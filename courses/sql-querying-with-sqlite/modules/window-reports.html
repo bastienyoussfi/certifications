@@ -11,4 +11,17 @@ FROM ranked
 WHERE position = 1
 ORDER BY team_id;</code></pre>
 <p>The output contains (1, 13, 2026-04-02) and (2, 14, 2026-04-03). There is no row to rank for team 3. To include team 3, left join from team to the ranked rows, with the position condition in the join.</p>
-<h3>Choose how ties behave</h3><p>To retain every ticket on a team’s newest date, use <code>RANK() OVER (PARTITION BY team_id ORDER BY opened DESC)</code> and keep rank one. North then contributes tickets 12 and 13. Keep a deterministic order in the outer query when displaying tied rows. The CTE names an intermediate query for this statement and makes its window result available to the outer WHERE.</p><p><a href="https://sqlite.org/windowfunctions.html">Window functions</a> · <a href="https://sqlite.org/lang_with.html">Common table expressions</a></p>
+<h3>Choose how ties behave</h3><p>To retain every ticket on a team’s newest date, use <code>RANK() OVER (PARTITION BY team_id ORDER BY opened DESC)</code> and keep rank one. North then contributes tickets 12 and 13. Keep a deterministic order in the outer query when displaying tied rows. The CTE names an intermediate query for this statement and makes its window result available to the outer WHERE.</p>
+<h3>Exercise 2 · Calculate a running total for each team</h3>
+<p>Keep every ticket and show its team, ticket ID and cumulative known hours. Restart the total for each team. Within a team, use opening date followed by ticket ID so that two tickets on the same day have a reproducible order. An unknown estimate should leave the running total where it was.</p>
+<details><summary>Check your query and result</summary>
+<pre><code>SELECT team_id, id,
+       SUM(COALESCE(hours, 0)) OVER (
+         PARTITION BY team_id ORDER BY opened, id
+         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+       ) AS cumulative_hours
+FROM ticket
+ORDER BY team_id, opened, id;</code></pre>
+<p>Expect <code>(1, 11, 3)</code>, <code>(1, 12, 3)</code>, <code>(1, 13, 8)</code> and <code>(2, 14, 2)</code>. The frame ends at the current ticket. Ticket 12 contributes zero to this particular measure while its stored estimate remains unknown. Dropping the partition would incorrectly carry North’s eight hours into South’s first ticket.</p></details>
+<p><a href="https://sqlite.org/windowfunctions.html">Window functions</a> · <a href="https://sqlite.org/lang_with.html">Common table expressions</a></p>
+<p>Compare your SQL window with the partitioning and ordering operations in the <a href="/courses/databricks-data-engineer-associate/modules/spark-dataframes">Spark DataFrame lesson</a>.</p>

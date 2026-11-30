@@ -21,4 +21,14 @@ ORDER BY opened DESC, id DESC
 LIMIT 2;</code></pre>
 <p>Expect ticket 12 followed by 11. ORDER BY chooses the newest date first. The unique ID breaks ties. LIMIT alone gives no ordering guarantee. A SELECT lists exactly the fields a report needs.</p>
 <h3>Try it</h3><p>Find open tickets without an estimate. Add <code>AND hours IS NULL</code> to the filter. Only ticket 12 remains. <code>hours = NULL</code> produces an unknown comparison and cannot select that row. An estimate of zero, if present, is a known value.</p>
+<h3>Exercise 2 · Pick the newest estimated ticket</h3>
+<p>A dispatcher can assign only tickets with a known estimate. Return the ID, date and hours for the newest estimated ticket opened on or before April 2. Include closed tickets. If two tickets qualify on the same day, choose the larger ID. Write the query before opening the solution.</p>
+<details><summary>Check your query and result</summary>
+<pre><code>SELECT id, opened, hours
+FROM ticket
+WHERE opened &lt;= '2026-04-02' AND hours IS NOT NULL
+ORDER BY opened DESC, id DESC
+LIMIT 1;</code></pre>
+<p>Expect one row, <code>(13, '2026-04-02', 5)</code>. Ticket 14 is newer but falls outside the reporting period. Ticket 12 shares the cutoff date but has no estimate. SQLite can compare these dates as text because the fixture uses a fixed year-month-day format. Change the cutoff to April 1 and predict which row becomes eligible.</p></details>
 <p><a href="https://sqlite.org/fiddle/index.html">Open SQLite Fiddle</a> · <a href="https://sqlite.org/lang_select.html">SELECT reference</a></p>
+<p>Compare the ticket fixture with the source types in the <a href="/courses/databricks-data-engineer-associate/modules/data-basics">Databricks data basics lesson</a>. Ask which fields must retain their types when the data moves.</p>

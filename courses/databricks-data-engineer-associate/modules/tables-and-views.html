@@ -8,7 +8,7 @@
 <div class="tbl"><table>
 <tr><th></th><th>Managed</th><th>External</th></tr>
 <tr><td>Data location</td><td>Unity Catalog's managed storage for the metastore, catalog or schema</td><td>A path you give with <code>LOCATION</code>, inside a registered external location</td></tr>
-<tr><td><code>DROP TABLE</code></td><td>Removes the table from the active catalog. Data files are deleted after the configured recovery period (7 days by default). During that period, use <code>UNDROP TABLE</code>.</td><td>Deletes metadata only; files remain</td></tr>
+<tr><td><code>DROP TABLE</code></td><td>Removes the table from the active catalog. Data files are deleted asynchronously after the <a href="https://docs.databricks.com/aws/en/tables/managed">configured recovery period (7 days by default)</a>. During that period, use <code>UNDROP TABLE</code>.</td><td>Deletes metadata only; files remain</td></tr>
 <tr><td>Formats</td><td>Delta (or Iceberg)</td><td>Delta, Parquet, CSV, JSON, Avro, ORC, text</td></tr>
 <tr><td>Optimization</td><td>Predictive optimization, automatic features</td><td>You manage maintenance</td></tr>
 <tr><td>Recommended</td><td>Yes, the default</td><td>When other tools must read the same path or data must stay in a given location</td></tr>
@@ -97,3 +97,4 @@ SHOW CREATE TABLE main.todos.completions; -- reveals identity, defaults and cons
 
 <h2>Product reference</h2>
 <p><a href="https://docs.databricks.com/aws/en/tables/">Databricks tables in the Databricks documentation</a></p>
+<p>Decide which table should be authoritative and which view can be rebuilt in the <a href="/courses/aws-certified-solutions-architect-professional/modules/data-platform">AWS data platform exercise</a>.</p>

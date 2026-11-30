@@ -22,7 +22,7 @@
 <p>On its first run Auto Loader processes the files already in the input directory as well as new ones (<code>cloudFiles.includeExistingFiles</code> defaults to <code>true</code>; set it to <code>false</code> to ingest only files that arrive after the stream starts). The option only has effect on the first run of a stream.</p>
 
 <h3>Schema inference and evolution</h3>
-<p>Without a provided schema, Auto Loader samples files (up to 50 GB or 1000 files) to infer it and stores it in <code>cloudFiles.schemaLocation</code>. By default JSON and CSV columns are inferred as strings unless <code>inferColumnTypes</code> is true. <code>cloudFiles.schemaHints</code> fixes types for specific columns.</p>
+<p>Without a provided schema, Auto Loader samples files (<a href="https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema">up to 50 GB or 1,000 files, whichever limit is crossed first</a>) to infer it and stores it in <code>cloudFiles.schemaLocation</code>. By default JSON and CSV columns are inferred as strings unless <code>inferColumnTypes</code> is true. <code>cloudFiles.schemaHints</code> fixes types for specific columns.</p>
 <p>You can also provide the schema yourself, and then nothing is inferred:</p>
 <pre><code>(spark.readStream.format("cloudFiles")
    .option("cloudFiles.format", "json")
@@ -117,3 +117,4 @@ COPY_OPTIONS ('mergeSchema' = 'true');           -- 'force' = 'true' reloads alr
 
 <h2>Product reference</h2>
 <p><a href="https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/">Auto Loader in the Databricks documentation</a></p>
+<p>Compare file discovery with partitioned stream ingestion in the <a href="/courses/aws-certified-solutions-architect-associate/modules/ingestion-pipeline">AWS arrival-to-query exercise</a>.</p>

@@ -8,4 +8,17 @@ LEFT JOIN ticket AS t ON t.team_id = g.id AND t.state = 'open'
 GROUP BY g.id, g.name
 ORDER BY g.id;</code></pre>
 <p>North returns 2 open tickets, 1 estimated ticket, and 3 known hours. South and West each return zero tickets, zero estimates, and NULL hours. COUNT(*) would include a placeholder row for each unmatched team. Use COALESCE on SUM only when the report explicitly defines an empty sum as zero.</p>
-<h3>Try it</h3><p>Show teams with at least two open tickets by inserting <code>HAVING COUNT(t.id) &gt;= 2</code> after GROUP BY. North remains. WHERE filters input rows before grouping. HAVING tests the resulting groups. Group by stable identity even when different teams happen to share a display name.</p><p><a href="https://sqlite.org/lang_aggfunc.html">Aggregate function reference</a></p>
+<h3>Try it</h3><p>Show teams with at least two open tickets by inserting <code>HAVING COUNT(t.id) &gt;= 2</code> after GROUP BY. North remains. WHERE filters input rows before grouping. HAVING tests the resulting groups. Group by stable identity even when different teams happen to share a display name.</p>
+<h3>Exercise 2 · Find the missing estimates</h3>
+<p>The planning team needs the names of teams that still have unestimated open work, with the number of missing estimates for each. A team with no open tickets should be absent. Count the difference between open tickets and known estimates. Predict what happens to a ticket with an estimate of zero.</p>
+<details><summary>Check your query and result</summary>
+<pre><code>SELECT g.name, COUNT(t.id) - COUNT(t.hours) AS missing
+FROM team AS g
+JOIN ticket AS t ON t.team_id = g.id
+WHERE t.state = 'open'
+GROUP BY g.id, g.name
+HAVING COUNT(t.id) &gt; COUNT(t.hours)
+ORDER BY g.id;</code></pre>
+<p>Expect <code>('North', 1)</code>. Tickets 11 and 12 count as open, but only 11 has a known estimate. An estimate of zero would count as known. Grouping by name alone could merge unrelated teams with the same label. The inner join is sufficient here because the report includes only teams with missing work estimates.</p></details>
+<p><a href="https://sqlite.org/lang_aggfunc.html">Aggregate function reference</a></p>
+<p>Apply the same counting rule to a distributed dataset in the <a href="/courses/databricks-data-engineer-associate/modules/spark-sql">Databricks Spark SQL lesson</a>.</p>

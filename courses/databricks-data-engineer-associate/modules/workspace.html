@@ -22,7 +22,7 @@
 <li><b>Shift+Enter</b> runs the cell and moves to the next one (creating a new cell at the end). <b>Interrupt</b> stops a running cell.</li>
 <li>The <b>Schedule</b> button in a notebook creates a job that runs that notebook.</li>
 <li>You can also develop locally with the Databricks extension for VS Code (Databricks Connect) and run code on remote compute.</li>
-<li>Result limits: <code>display()</code> renders the first 10,000 rows; the SQL editor applies a 1,000-row limit by default. Add your own <code>LIMIT</code> when exploring big tables.</li>
+<li>Result limits: Databricks limits a notebook table result to <a href="https://docs.databricks.com/aws/en/notebooks/notebook-limitations">10,000 rows or 2 MB, whichever comes first</a>. The SQL editor has separate <a href="https://docs.databricks.com/aws/en/sql/user/sql-editor/results">result and download controls</a>. Add your own <code>LIMIT</code> when exploring big tables.</li>
 </ul>
 <h3>Magic commands</h3>
 <div class="tbl"><table>
@@ -95,3 +95,4 @@ LIST '/Volumes/main/raw/landing/';            -- needs READ VOLUME on the volume
 
 <h2>Product reference</h2>
 <p><a href="https://docs.databricks.com/aws/en/notebooks/">Databricks notebooks in the Databricks documentation</a></p>
+<p>When notebooks and code share a repository, use the <a href="/courses/anthropic-claude-certified-architect-foundations/modules/project-instructions">Claude project instructions lesson</a> to decide where team-wide development rules belong.</p>

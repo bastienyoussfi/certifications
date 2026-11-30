@@ -11,7 +11,7 @@
 <h4>A cheaper tier costs more this month</h4>
 <p>A team holds 10,000 GB. An illustrative class saves $0.008 per stored GB-month but costs $0.01 per GB retrieved. The team reads 9,000 GB each month. Ignore fees equal in both choices.</p>
 <p>How much does switching save, and which additional costs should be checked before applying a rule?</p>
-<details><summary>Compare your design with the worked answer</summary><p>Storage falls by $80 and retrieval adds $90. The new class costs $10 more for this workload. Break-even is 8,000 GB retrieved per month with these inputs. Inspect object sizes, transition request count, minimum duration and retention rules before using an estimate for a real bucket.</p><p>If only 500 GB is read each month, the modeled saving is $75 before other charges. Use current prices for the actual Region and class.</p></details>
+<details><summary>Compare your design with the worked answer</summary><p>Storage falls by $80 and retrieval adds $90. The new class costs $10 more for this workload. Break-even is 8,000 GB retrieved per month with these inputs. Inspect object sizes, transition request count, minimum duration and retention rules before using an estimate for a real bucket.</p><p>If only 500 GB is read each month, the modeled saving is $75 before other charges. Use <a href="https://aws.amazon.com/s3/pricing/">Amazon S3 prices for the actual Region and class</a>.</p></details>
 </section>
 <h3>Apply the video example</h3>
 <p>The S3 comparison brings minimum storage duration into the decision. Give a 20-day object and a 200-day object their own cost lines. For each, include the destination class&#x27;s minimum billable duration, request fee and expected retrieval. An average age over the entire bucket hides early-deletion charges.</p>
@@ -31,3 +31,4 @@ for retrieved in (500, 8000, 9000):
 8000 GB retrieved: saving 0.00 USD
 9000 GB retrieved: saving -10.00 USD</code></pre><p>The saving changes sign where retrieval charges exhaust the $80 storage saving. Add a $12 monthly transition charge to the second class. Its break-even retrieval falls to 6,800 GB. Replace these assumptions with Region-specific rates, billable sizes, duration and retrieval requirements for a real decision.</p></details>
 <p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain4.html">AWS exam guide for this domain</a> · <a href="./exam-field-guide#objective-map">Return to the objective map</a></p>
+<p>Extend the break-even calculation to a workload with mandatory recovery history in the <a href="/courses/aws-certified-solutions-architect-professional/modules/storage-and-database-cost">Professional storage and database cost case</a>.</p>

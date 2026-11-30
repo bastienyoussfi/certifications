@@ -62,7 +62,7 @@ export function layout(
   const canonical = ctx.origin + ctx.path;
   const publisher = { '@type': 'Organization', '@id': ctx.origin + '/#publisher', name: brand, url: ctx.origin + '/' };
   const structured = [];
-  if (schema) structured.push({ ...schema, publisher });
+  if (schema) structured.push(schema['@type'] === 'ItemList' ? schema : { ...schema, publisher });
   if (ctx.path === '/courses' && publicPage) {
     structured.push({ '@context': 'https://schema.org', '@type': 'WebSite',
       '@id': ctx.origin + '/#website', name: brand, url: ctx.origin + '/', inLanguage: 'en', publisher });

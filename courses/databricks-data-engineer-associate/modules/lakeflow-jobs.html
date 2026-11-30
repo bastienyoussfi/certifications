@@ -71,7 +71,7 @@ n = dbutils.jobs.taskValues.get(taskKey="validate", key="row_count", default=0)<
 </ul>
 <p>Cron in Databricks is Quartz cron. Quartz cron has a seconds field first: <code>seconds minutes hours day-of-month month day-of-week</code>, and one of day-of-month or day-of-week must be <code>?</code>. Every day at 2:30 a.m.: <code>0 30 2 * * ?</code> (Unix cron would be <code>30 2 * * *</code>). Always set the time zone.</p>
 <h3>Other job settings</h3>
-<p>Other job settings: <b>maximum concurrent runs</b> (default 1; extra triggers are skipped or queued when <b>queueing</b> is enabled), <b>notifications</b> on start, success, failure, duration warning (email, Slack, Teams, webhooks), <b>Run as</b> (user or service principal), tags, permissions (Can View, Can Manage Run, Is Owner, Can Manage).</p>
+<p>Other job settings: <b>maximum concurrent runs</b> (<a href="https://docs.databricks.com/aws/en/jobs/configure-job">default of one active run per new job</a>; extra triggers are skipped or queued when <b>queueing</b> is enabled), <b>notifications</b> on start, success, failure, duration warning (email, Slack, Teams, webhooks), <b>Run as</b> (user or service principal), tags, permissions (Can View, Can Manage Run, Is Owner, Can Manage).</p>
 <p>Email notifications work out of the box. Slack, Microsoft Teams, PagerDuty and webhooks need a <b>notification destination</b> created first by a workspace admin (Settings, Notifications, Manage destinations).</p>
 
 <h2>Monitoring jobs</h2>
@@ -101,3 +101,4 @@ n = dbutils.jobs.taskValues.get(taskKey="validate", key="row_count", default=0)<
 
 <h2>Product reference</h2>
 <p><a href="https://docs.databricks.com/aws/en/jobs/">Lakeflow Jobs in the Databricks documentation</a></p>
+<p>Before configuring a task retry, test the repeated side effect against the <a href="/courses/aws-certified-solutions-architect-professional/modules/safe-operations">AWS safe recovery case</a>.</p>

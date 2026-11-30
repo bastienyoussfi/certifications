@@ -5,11 +5,11 @@
 <figure class="shot"><a href="/screenshots/compute-tabs.png" target="_blank" rel="noopener"><img src="/screenshots/compute-tabs.png" alt="Tabs of the Compute page" loading="lazy" width="1326" height="345"></a><figcaption><b>In the UI.</b> The Compute page has one tab per compute family: <b>Serverless</b>, <b>All-purpose compute</b>, <b>Job compute</b>, <b>SQL warehouses</b>, <b>Pools</b> and <b>Policies</b> (plus AI Search, Apps and Lakebase, which are outside this exam).</figcaption></figure>
 <div class="tbl"><table>
 <tr><th>Compute</th><th>Use it for</th><th>Key traits</th></tr>
-<tr><td><b>All-purpose (interactive) cluster</b></td><td>Interactive development in notebooks, shared by several users</td><td>Created manually, can be restarted, stays up until auto-termination. Highest DBU rate. Do not use for production jobs.</td></tr>
-<tr><td><b>Job cluster</b></td><td>Scheduled production jobs</td><td>Created by Lakeflow Jobs when a run starts and terminated when it ends. Cannot be restarted. Lower DBU rate. Isolates each run.</td></tr>
-<tr><td><b>SQL warehouse</b></td><td>SQL queries, BI tools, dashboards, analysts</td><td>Types: <b>Serverless</b>, <b>Pro</b>, <b>Classic</b>. Photon always on. Sized in T-shirt sizes (2X-Small to 4X-Large). Scales by adding clusters for concurrency.</td></tr>
+<tr><td><b>All-purpose (interactive) cluster</b></td><td>Interactive development in notebooks, shared by several users</td><td>Created manually, can be restarted, stays up until auto-termination. For a comparison on AWS Premium, select the same region and instance type for All-Purpose Compute and Jobs Compute in the <a href="https://www.databricks.com/product/pricing/product-pricing/instance-types">Databricks pricing calculator</a>.</td></tr>
+<tr><td><b>Job cluster</b></td><td>Scheduled production jobs</td><td>Created by Lakeflow Jobs when a run starts and terminated when it ends. Cannot be restarted. Billed under the applicable jobs SKU. A new job cluster isolates its workload from interactive sessions.</td></tr>
+<tr><td><b>SQL warehouse</b></td><td>SQL queries, BI tools, dashboards, analysts</td><td>Types: <b>Serverless</b>, <b>Pro</b>, <b>Classic</b>. Photon always on. Choose from the <a href="https://docs.databricks.com/aws/en/compute/sql-warehouse/warehouse-behavior">warehouse sizes available on AWS</a>. Scales by adding clusters for concurrency.</td></tr>
 <tr><td><b>Serverless compute</b> for notebooks, jobs and pipelines</td><td>Most new workloads</td><td>No cluster configuration, starts in seconds, autoscaling managed by Databricks, billed only while running. You cannot set most Spark configs or install init scripts.</td></tr>
-<tr><td><b>Instance pools</b></td><td>Faster startup of classic clusters</td><td>Keep idle, ready VMs. Databricks charges no DBUs for idle pool instances, but the cloud provider still bills the VMs.</td></tr>
+<tr><td><b>Instance pools</b></td><td>Faster startup of classic clusters</td><td>Keep idle, ready VMs. Databricks <a href="https://docs.databricks.com/aws/en/compute/pool-index">charges no DBUs for idle pool instances</a>, but the cloud provider still bills the VMs.</td></tr>
 </table></div>
 <div class="call exam"><b class="h">Exam pattern</b>
 <ul>
@@ -68,10 +68,10 @@
 
 <h3>Photon in more detail</h3>
 <ul>
-<li>Enabled by default on compute running Databricks Runtime 9.1 LTS and above, and always on for SQL warehouses and serverless notebooks, jobs and pipelines. On classic clusters it is the <b>Photon acceleration</b> checkbox (Compute, Create compute).</li>
+<li>The <a href="https://docs.databricks.com/aws/en/compute/photon">Photon configuration guide</a> distinguishes classic compute created in the UI, where Photon is enabled by default, from API-created classic clusters, where you must explicitly select Photon. SQL warehouses and serverless compute use Photon. On classic clusters it is the <b>Photon acceleration</b> checkbox (Compute, Create compute).</li>
 <li>Speeds up scans, joins (it uses hash joins in place of sort-merge joins), aggregations, and Delta and Parquet writes. Benefits Spark SQL and DataFrame code, with no code change.</li>
 <li>It has some unsupported operations, which simply fall back to the standard Spark engine.</li>
-<li>Photon is on by default in new compute forms but raises the DBU rate on classic compute and does not speed up every workload (for example Python UDF-heavy or RDD code).</li>
+<li>Photon is on by default in new compute forms but can change DBU consumption on classic compute (see the <a href="https://docs.databricks.com/aws/en/compute/photon">Photon pricing notes</a>) and does not speed up every workload (for example Python UDF-heavy or RDD code).</li>
 </ul>
 
 <h3>Instance pools in more detail</h3>
@@ -79,7 +79,7 @@
 <li>A pool is a set of idle, ready-to-use cloud instances. Clusters attached to the pool take nodes from it, so cluster start and autoscaling are faster.</li>
 <li>If the pool has no idle instance, it expands by requesting a new instance from the cloud provider. When a cluster releases an instance, it returns to the pool for another cluster to use.</li>
 <li>Only clusters attached to a pool can use its idle instances.</li>
-<li>Idle instances cost cloud VM fees but no DBUs.</li>
+<li><a href="https://docs.databricks.com/aws/en/compute/pool-index">Idle pool instances incur cloud VM charges but no DBUs</a>.</li>
 <li>If the workload supports serverless compute, Databricks recommends serverless instead of pools.</li>
 </ul>
 
@@ -99,15 +99,15 @@
 </table></div>
 <ul>
 <li>Restarting a cluster clears all variables and cached data, and detaches notebooks' state.</li>
-<li>Terminated clusters keep their configuration and can be started again. All-purpose cluster configurations are kept for 30 days after termination unless pinned.</li>
+<li>Terminated clusters keep their configuration and can be started again. All-purpose cluster configurations are kept for <a href="https://docs.databricks.com/aws/en/compute/clusters-manage">30 days after termination unless pinned</a>.</li>
 <li>A running but idle classic cluster still bills DBUs and VM time. A terminated cluster does not bill compute.</li>
 </ul>
 
 <h2>Cost model</h2>
-<p>You pay in <b>DBUs</b> (Databricks Units), a normalized unit of processing per hour. The DBU rate depends on compute type: jobs compute is cheaper than all-purpose; SQL and serverless have their own rates. For classic compute you <b>also</b> pay your cloud provider for VMs. For serverless, the DBU price includes the infrastructure. Track spend with the <code>system.billing.usage</code> system table, and attribute it with <b>tags</b> on clusters, jobs and warehouses.</p>
+<p>You pay in <b>DBUs</b> (Databricks Units), a normalized unit of processing per hour. The DBU rate depends on compute type: classic jobs, all-purpose compute, SQL warehouses and serverless workloads have different SKUs. Compare the same cloud, region and edition in the <a href="https://www.databricks.com/product/pricing/product-pricing/instance-types">Databricks pricing calculator</a>. For classic compute you <b>also</b> pay your cloud provider for VMs. For serverless, the DBU price includes the infrastructure. Track spend with the <code>system.billing.usage</code> system table, and attribute it with <b>tags</b> on clusters, jobs and warehouses.</p>
 <h3>Cost details in the UI</h3>
 <ul>
-<li>The create compute form shows an estimated <b>DBU/hour</b> (for example 0.75 DBU/h for an Azure DS3_v2 node, 1 DBU/h for an AWS i3.xlarge). That is a number of units, not dollars. Cost = DBUs x price per DBU (depends on compute type, tier and cloud) + the cloud VM price on classic compute.</li>
+<li>The create compute form shows an estimated <b>DBU/hour</b> for the selected configuration. For example, an illustrative cluster averaging 2 DBU/h for 3 hours uses 6 DBUs before applying the <a href="https://www.databricks.com/product/pricing/product-pricing/instance-types">Databricks pricing calculator</a> unit price. That is a number of units, not dollars. Cost = DBUs x price per DBU (depends on compute type, tier and cloud) + the cloud VM price on classic compute.</li>
 <li><b>DSU</b> (Databricks Storage Unit) is the billing unit for Databricks-managed storage, the storage counterpart of the DBU.</li>
 <li>Databricks publishes a pricing calculator on its pricing page.</li>
 <li>Account console &gt; <b>Usage</b>: the <b>usage dashboard</b> (an AI/BI dashboard on system billing tables, imported into a workspace) replaces the legacy <b>Consumption</b> page.</li>
@@ -120,3 +120,4 @@
 
 <h2>Product reference</h2>
 <p><a href="https://docs.databricks.com/aws/en/compute/">Compute options in the Databricks documentation</a></p>
+<p>Practice separating baseline and burst demand in the <a href="/courses/aws-certified-solutions-architect-associate/modules/compute-economics">AWS compute purchasing exercise</a> before comparing cluster costs.</p>

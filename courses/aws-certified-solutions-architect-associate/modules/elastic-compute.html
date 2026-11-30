@@ -34,3 +34,4 @@ minute 2: 5 workers, 0 waiting
 minute 1: 6 workers, 120 waiting
 minute 2: 6 workers, 0 waiting</code></pre><p>The first minute starts at the calculated target capacity. Increasing arrivals by 60 jobs per minute needs one additional worker just to maintain the same drain rate. Modify the loop to use only two workers in minute one. The original deadline is missed unless later capacity compensates for startup delay.</p></details>
 <p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html">AWS exam guide for this domain</a> · <a href="./exam-field-guide#objective-map">Return to the objective map</a></p>
+<p>For a distributed workload, use the <a href="/courses/databricks-data-engineer-associate/modules/troubleshooting">Databricks Spark troubleshooting case</a> to distinguish a single slow task from a shortage of workers.</p>

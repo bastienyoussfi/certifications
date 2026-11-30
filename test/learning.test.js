@@ -105,13 +105,27 @@ test('course discovery, server-rendered lessons, sources, image routes and searc
   const structured = (html) => JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1]);
   for (const path of ['/courses', '/exams']) {
     const visible = [...catalog.values()].filter(c => path === '/courses' || c.exams.length);
-    const { mainEntity } = structured((await visit(path)).body);
-    assert.equal(mainEntity.numberOfItems, visible.length);
-    assert.deepEqual(mainEntity.itemListElement.map(item => item.url),
-      visible.map(c => origin + coursePath(c) + (path === '/exams' ? '/exams' : '')));
+    const directoryHtml = (await visit(path)).body;
+    const schema = structured(directoryHtml);
+    const list = path === '/courses' ? schema : schema.mainEntity;
+    assert.equal(list['@type'], 'ItemList');
+    assert.equal(list.numberOfItems, visible.length);
+    assert.deepEqual(list.itemListElement.map(entry => entry.url ?? entry.item.url),
+      visible.map(c => path === '/exams' ? origin + coursePath(c) + '/exams' : origin + '/courses#' + c.id));
+    if (path === '/courses') {
+      for (const { item, url } of list.itemListElement) {
+        const detail = structured((await visit(new URL(item['@id']).pathname)).body);
+        assert.equal(item['@type'], 'Course');
+        assert.equal(url, undefined, 'Course carousel entries must use only the nested item URL');
+        assert.ok(directoryHtml.includes('id="' + new URL(item.url).hash.slice(1) + '"'));
+        for (const field of ['@id', 'name', 'description', 'provider']) assert.deepEqual(item[field], detail[field]);
+        assert.ok(detail.syllabusSections.every(section => section['@type'] === 'Syllabus'));
+        assert.equal(detail.hasPart, undefined);
+      }
+    }
   }
-  const filteredList = structured((await visit('/courses?provider=AWS')).body).mainEntity;
-  assert.deepEqual(filteredList.itemListElement.map(item => item.name),
+  const filteredList = structured((await visit('/courses?provider=AWS')).body);
+  assert.deepEqual(filteredList.itemListElement.map(entry => entry.item.name),
     [...catalog.values()].filter(c => c.provider === 'AWS').map(c => c.title));
   for (const c of catalog.values()) {
     for (const m of c.modules) {
@@ -119,6 +133,13 @@ test('course discovery, server-rendered lessons, sources, image routes and searc
       assert.equal(page.status, 200);
       assert.ok(page.body.includes('LearningResource'));
       assert.ok(structured(page.body).citation.includes(c.sources[0].url));
+      for (const [, ref] of m.body.matchAll(/<a href="(https?:[^"]+)"/g))
+        assert.ok(structured(page.body).citation.includes(ref.replaceAll('&amp;', '&')));
+      const related = [...m.body.matchAll(/<a href="\/courses\/([^/]+)\/modules\/([\w-]+)"/g)]
+        .filter(([, id]) => id !== c.id);
+      assert.ok(related.length, 'Missing cross-course lesson link on ' + m.id);
+      for (const [, id, target] of related)
+        assert.ok(catalog.get(id)?.modules.some(module => module.id === target), 'Missing lesson ' + target);
       assert.ok(page.body.includes(m.body));
       assert.ok(!page.body.includes(m.questions[0].e));
       for (const [, src] of m.body.matchAll(/<img[^>]+src="([^"]+)"/g))
@@ -458,12 +479,16 @@ test('all displayed SQLite queries run against the workshop dataset', () => {
   const db = new DatabaseSync(':memory:');
   try {
     db.exec(setup);
-    const results = queries.map(query => db.prepare(query).all().map(row => Object.values(row)));
+    const results = queries.map(query => db.prepare(query.replaceAll('&lt;', '<').replaceAll('&gt;', '>')).all().map(row => Object.values(row)));
     assert.deepEqual(results, [
       [[12, '2026-04-02', null], [11, '2026-04-01', 3]],
+      [[13, '2026-04-02', 5]],
       [['North', 11], ['North', 12], ['South', null], ['West', null]],
+      [['South'], ['West']],
       [['North', 2, 1, 3], ['South', 0, 0, null], ['West', 0, 0, null]],
+      [['North', 1]],
       [[1, 13, '2026-04-02'], [2, 14, '2026-04-03']],
+      [[1, 11, 3], [1, 12, 3], [1, 13, 8], [2, 14, 2]],
     ]);
   } finally { db.close(); }
 });

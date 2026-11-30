@@ -80,7 +80,11 @@ function loadCourse(folder, directoryName) {
         );
         const body = readFileSync(prefix + '.html', 'utf8');
         assert(hasText(body), 'Empty lesson at ' + prefix);
-        return { ...entry, index, questions, body };
+        const references = [...body.matchAll(/<a\b[^>]*?\shref=(["'])(https?:\/\/[^"']+)\1/gi)]
+          .map(match => match[2].replaceAll('&amp;', '&'));
+        const citations = [...new Set([course.sources[0].url, course.sources.find(s => s.official)?.url,
+          entry.videoUrl, ...references].filter(Boolean))];
+        return { ...entry, index, questions, body, citations };
       }
       assert(
         questions.some(q => !q.unscored) && Number.isInteger(entry.minutes) && entry.minutes > 0,

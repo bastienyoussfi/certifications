@@ -6,4 +6,16 @@ LEFT JOIN ticket AS t
 ORDER BY g.id, t.id;</code></pre>
 <p>Expect (North, 11), (North, 12), (South, NULL), and (West, NULL). South owns a closed ticket. West owns no ticket. Neither has a matching open ticket, so the left join preserves both teams with null ticket columns.</p>
 <h3>Change one condition</h3><p>Move the state filter into a WHERE clause. North still contributes two rows. The placeholders cannot satisfy the filter and both other teams disappear. An inner join is appropriate if the report asks only for teams with matches.</p>
-<h3>Check for accidental multiplication</h3><p>Join on the unique team ID and its foreign key. Adding another one-to-many relation, such as ticket comments, can repeat ticket rows. Count the rows per ticket after the join before using the result to total hours.</p><p><a href="https://sqlite.org/lang_select.html">SQLite join processing</a></p>
+<h3>Check for accidental multiplication</h3><p>Join on the unique team ID and its foreign key. Adding another one-to-many relation, such as ticket comments, can repeat ticket rows. Count the rows per ticket after the join before using the result to total hours.</p>
+<h3>Exercise 2 · Find teams with no open work</h3>
+<p>Operations wants one row for each team with zero open tickets. A team with only closed tickets must still appear. Return team names in ID order using the existing fixture. Decide which column can reliably tell you that the join found no matching ticket.</p>
+<details><summary>Check your query and result</summary>
+<pre><code>SELECT g.name
+FROM team AS g
+LEFT JOIN ticket AS t
+  ON t.team_id = g.id AND t.state = 'open'
+WHERE t.id IS NULL
+ORDER BY g.id;</code></pre>
+<p>Expect <code>South</code> and <code>West</code>. South has a closed ticket and West has no tickets. Testing <code>t.hours IS NULL</code> would also return North because ticket 12 is open with an unknown estimate. Remove the state condition from the join to answer a different question: which team has never had a ticket? Only West qualifies.</p></details>
+<p><a href="https://sqlite.org/lang_select.html">SQLite join processing</a></p>
+<p>Use the distinction between ticket and team grain in the <a href="/courses/databricks-data-engineer-associate/modules/data-models">Databricks data modeling lesson</a> when choosing fact and dimension tables.</p>

@@ -89,7 +89,7 @@ DROP TABLE prod.sales.orders_ext;  -- external: metadata only, files stay
 ALTER TABLE prod.sales.orders_ext SET MANAGED;
 -- roll back that conversion (within 14 days)
 ALTER TABLE prod.sales.orders_ext UNSET MANAGED;</code></pre>
-<div class="call exam"><b class="h">Converting an external table to a managed table</b><p><code>SET MANAGED</code> moves the table's data into managed storage and keeps history. To undo it, use <code>ALTER TABLE ... UNSET MANAGED</code>, which points the table back to its original external location. It is available for <b>14 days</b> after conversion. <code>RESTORE TABLE ... VERSION AS OF</code> restores data versions, not the table type.</p></div>
+<div class="call exam"><b class="h">Converting an external table to a managed table</b><p><code>SET MANAGED</code> moves the table's data into managed storage and keeps history. To undo it, use <code>ALTER TABLE ... UNSET MANAGED</code>, which points the table back to its original external location. Databricks supports <a href="https://docs.databricks.com/aws/en/tables/convert-to-managed">rollback within 14 days of conversion</a>. The separate <a href="https://docs.databricks.com/aws/en/tables/managed">7-day default recovery period for dropped tables</a> applies to the UNDROP example above. <code>RESTORE TABLE ... VERSION AS OF</code> restores data versions, not the table type.</p></div>
 <p>Converting managed to external has no single command: create an external table from the data (for example <code>CREATE TABLE ... LOCATION ... AS SELECT</code> or <code>DEEP CLONE</code> to a location), then swap names.</p>
 
 <h2>Volumes</h2>
@@ -133,7 +133,7 @@ LIMIT 100;</code></pre>
 <ul>
 <li>Captured at runtime for queries in all supported languages (SQL, Python, Scala, R), down to column level.</li>
 <li>Visible in all workspaces attached to the same metastore.</li>
-<li>View it in Catalog Explorer (Lineage tab), query it in system tables, or fetch it with the REST API. Lineage data is retained for <b>1 year</b>.</li>
+<li>View it in Catalog Explorer (Lineage tab), query it in system tables, or fetch it with the REST API. The lineage system tables provide a rolling one-year window. Catalog Explorer retains lineage captured after September 1, 2024 indefinitely. See <a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-lineage">Databricks lineage retention by interface</a>.</li>
 </ul>
 
 <h2>Other Unity Catalog features</h2>
@@ -151,3 +151,4 @@ LIMIT 100;</code></pre>
 
 <h2>Product reference</h2>
 <p><a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/">Unity Catalog in the Databricks documentation</a></p>
+<p>Trace a catalog permission through a complete data flow in the <a href="/courses/aws-certified-solutions-architect-professional/modules/regulated-data">AWS regulated data exercise</a> to decide what an auditor can verify.</p>

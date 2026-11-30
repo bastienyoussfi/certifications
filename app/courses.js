@@ -78,6 +78,18 @@ function sourceList(course) {
   return `<p class="section-intro">${esc(course.version)}. Sources checked ${day(course.reviewed)}.</p><div class="source-list">${course.sources.map((source) => `<a href="${esc(source.url)}" rel="noopener"><span><strong>${esc(source.title)}</strong><small>${esc(new URL(source.url).hostname)}</small></span>${icon('external', 16)}</a>`).join('')}</div>`;
 }
 
+function courseSchema(origin, course) {
+  const url = origin + coursePath(course);
+  return {
+    '@type': 'Course',
+    '@id': url + '#course',
+    url,
+    name: course.title,
+    description: course.description,
+    provider: { '@type': 'Organization', '@id': origin + '/#publisher', name: brand, url: origin + '/' },
+  };
+}
+
 export function coursePage(ctx, course, progress, tab) {
   const url = coursePath(course);
   const state = courseState(progress, course);
@@ -122,17 +134,13 @@ export function coursePage(ctx, course, progress, tab) {
       tab === 'curriculum'
         ? {
             '@context': 'https://schema.org',
-            '@type': 'Course',
-            name: course.title,
-            description: course.description,
-            url: ctx.origin + url,
-            provider: { '@type': 'Organization', '@id': ctx.origin + '/#publisher', name: brand },
+            ...courseSchema(ctx.origin, course),
             educationalLevel: course.level,
             isAccessibleForFree: true,
             dateModified: course.reviewed,
             citation: course.sources.map((s) => s.url),
-            hasPart: course.modules.map((m) => ({
-              '@type': 'LearningResource',
+            syllabusSections: course.modules.map((m) => ({
+              '@type': 'Syllabus',
               name: m.title,
               url: ctx.origin + modulePath(course, m),
             })),
@@ -189,11 +197,11 @@ export function lessonPage(ctx, course, mod, progress) {
       name: mod.title,
       description: mod.description,
       url: ctx.origin + url,
-      isPartOf: { '@type': 'Course', name: course.title, url: ctx.origin + coursePath(course) },
+      isPartOf: { '@id': ctx.origin + coursePath(course) + '#course' },
       teaches: course.domains[mod.domain],
       isAccessibleForFree: true,
       inLanguage: 'en',
-      citation: [...new Set([course.sources[0].url, official?.url, mod.videoUrl].filter(Boolean))],
+      citation: mod.citations,
     },
     content: `<div class="inner">${crumbs(breadcrumbs)}
     <div class="lesson-grid"><article class="reader">${eyebrow('Module ' + number(mod.index + 1) + ' / ' + number(course.modules.length) + ' · ' + mod.group, 'book')}<h1>${esc(mod.title)}</h1><p class="lead">${esc(mod.description)}</p>
@@ -238,6 +246,18 @@ export function library(ctx, catalog, progress, exams, params) {
     [...new Set(courses.filter(course => course.type === 'Certification prep').map(course => course.provider))].sort(),
   );
   const subject = providers ? ` for ${providers} certifications` : '';
+  const listing = {
+    '@type': 'ItemList',
+    name: title,
+    numberOfItems: matching.length,
+    itemListElement: matching.map((course, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      ...(exams
+        ? { name: course.title, url: ctx.origin + coursePath(course) + '/exams' }
+        : { item: { ...courseSchema(ctx.origin, course), url: ctx.origin + '/courses#' + course.id } }),
+    })),
+  };
   return layout(ctx, {
     title: exams ? 'Free certification practice exams' : 'Free certification study guides and courses',
     description: exams ? `Take timed mock exams${subject}. Review explanations and scores by exam objective.`
@@ -246,19 +266,7 @@ export function library(ctx, catalog, progress, exams, params) {
     active: exams ? 'exams' : 'library',
     schema: {
       '@context': 'https://schema.org',
-      '@type': 'CollectionPage',
-      name: title,
-      url: ctx.origin + ctx.path,
-      mainEntity: {
-        '@type': 'ItemList',
-        numberOfItems: matching.length,
-        itemListElement: matching.map((course, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          name: course.title,
-          url: ctx.origin + coursePath(course) + (exams ? '/exams' : ''),
-        })),
-      },
+      ...(exams ? { '@type': 'CollectionPage', name: title, url: ctx.origin + ctx.path, mainEntity: listing } : listing),
     },
     content: `<div class="inner directory"><div class="page-intro"><h1>${title}</h1></div>
     <form class="catalog-filters" role="search" aria-label="Filter courses" method="get" action="${ctx.path}">
@@ -266,6 +274,6 @@ export function library(ctx, catalog, progress, exams, params) {
       ${selects.join('')}${submitButton('Apply filters', 'primary')}
     </form>
     <div class="filter-summary"><p>${matching.length} ${matching.length === 1 ? 'course' : 'courses'}</p>${filtered ? `<a href="${ctx.path}">Clear filters</a>` : ''}</div>
-    ${matching.length ? matching.map(course => `<section class="directory-item">${courseLabel(course, [course.type, course.level])}<h2><a href="${coursePath(course)}">${esc(course.shortTitle)}</a></h2><p>${esc(course.description)}</p>${exams ? mockList(ctx, course, courseState(progress, course).attempts) : `<div class="inline-meta">${icon('book', 16)} ${course.modules.length} modules${course.exams.length ? ` <span>·</span> ${course.exams.length} mock exams` : ''}</div><div class="actions">${button('Explore course', coursePath(course), 'primary', 'arrow')}</div>`}</section>`).join('') : '<p>No courses match these filters. Try another keyword or clear the filters.</p>'}</div>`,
+    ${matching.length ? matching.map(course => `<section class="directory-item" id="${esc(course.id)}">${courseLabel(course, [course.type, course.level])}<h2><a href="${coursePath(course)}">${esc(course.shortTitle)}</a></h2><p>${esc(course.description)}</p>${exams ? mockList(ctx, course, courseState(progress, course).attempts) : `<div class="inline-meta">${icon('book', 16)} ${course.modules.length} modules${course.exams.length ? ` <span>·</span> ${course.exams.length} mock exams` : ''}</div><div class="actions">${button('Explore course', coursePath(course), 'primary', 'arrow')}</div>`}</section>`).join('') : '<p>No courses match these filters. Try another keyword or clear the filters.</p>'}</div>`,
   });
 }

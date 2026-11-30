@@ -101,7 +101,7 @@ SELECT * FROM main.silver.customers TIMESTAMP AS OF '2026-11-01';
 SELECT * FROM main.silver.customers@v3;          -- shorthand
 RESTORE TABLE main.silver.customers TO VERSION AS OF 3;   -- roll back; creates a new version</code></pre>
 <pre><code>spark.read.option("versionAsOf", 3).table("main.silver.customers")</code></pre>
-<p>Time travel works only while the old data files still exist (VACUUM) and the log entries are retained (<code>delta.logRetentionDuration</code>, default <b>30 days</b>).</p>
+<p>Time travel works only while the old data files still exist (VACUUM) and the log entries are retained (<code>delta.logRetentionDuration</code>, default <a href="https://docs.databricks.com/aws/en/tables/history">30 days</a>).</p>
 <h3>DESCRIBE HISTORY output</h3>
 <p><code>DESCRIBE HISTORY</code> columns you should recognize: <code>version</code>, <code>timestamp</code>, <code>userName</code>, <code>operation</code> (WRITE, MERGE, DELETE, OPTIMIZE, RESTORE, CREATE TABLE...), <code>operationParameters</code>, <code>notebook</code>, <code>clusterId</code>, <code>readVersion</code>, <code>operationMetrics</code> (rows and files added or removed).</p>
 <h3>RESTORE forms</h3>
@@ -115,21 +115,21 @@ RESTORE TABLE main.hr.employee TO TIMESTAMP AS OF current_timestamp() - INTERVAL
 <tr><th>Command</th><th>Purpose</th></tr>
 <tr><td><code>OPTIMIZE t</code></td><td>Compacts many small files into larger ones (bin-packing). Fixes the "small files problem".</td></tr>
 <tr><td><code>OPTIMIZE t ZORDER BY (col)</code></td><td>Legacy: co-locates related values in files to improve data skipping on filter columns. Not compatible with liquid clustering.</td></tr>
-<tr><td><code>VACUUM t [RETAIN n HOURS]</code></td><td>Deletes data files no longer referenced by the table and older than the retention threshold. Default <b>7 days</b> (168 hours). After vacuum you cannot time travel before that point.</td></tr>
+<tr><td><code>VACUUM t [RETAIN n HOURS]</code></td><td>Deletes data files no longer referenced by the table and older than the retention threshold. The <a href="https://docs.databricks.com/aws/en/delta/vacuum">default retention is 7 days</a> (168 hours). A historical version becomes unreadable if it needs files removed by vacuum.</td></tr>
 <tr><td><code>ANALYZE TABLE t COMPUTE STATISTICS FOR ALL COLUMNS</code></td><td>Collects statistics for the optimizer</td></tr>
 <tr><td><code>DESCRIBE DETAIL t</code></td><td>Location, format, number of files, size, partitioning, clustering columns</td></tr>
 <tr><td><code>DESCRIBE EXTENDED t</code></td><td>Columns plus metadata such as Type (MANAGED or EXTERNAL), Location, Owner</td></tr>
 </table></div>
 <h3>OPTIMIZE in practice</h3>
 <ul>
-<li><code>OPTIMIZE</code> bin-packs small files toward a target of about <b>1 GB</b> per file.</li>
+<li><code>OPTIMIZE</code> bin-packs small files toward a size appropriate to the table. With <a href="https://docs.databricks.com/aws/en/tables/tune-file-size">Databricks file-size autotuning</a>, the target ranges from 256 MB for tables smaller than 2.56 TB to 1 GB for tables larger than 10 TB.</li>
 <li><code>OPTIMIZE t WHERE date &gt;= '2026-11-01'</code> limits compaction to a subset (partition columns only).</li>
 <li>Manual maintenance practice: run OPTIMIZE as a separate scheduled job (daily or weekly), on compute-optimized workers. On Unity Catalog managed tables, predictive optimization does this automatically (<a href="./troubleshooting">Troubleshooting and optimization</a>).</li>
 </ul>
 <h3>VACUUM in practice</h3>
 <ul>
 <li>Run <code>VACUUM</code> regularly and after heavy <code>DELETE</code>, <code>UPDATE</code> or <code>MERGE</code> activity to control storage cost.</li>
-<li>Vacuuming with less than 7 days requires disabling a safety check (<code>spark.databricks.delta.retentionDurationCheck.enabled = false</code>) and risks breaking long-running readers.</li>
+<li>Vacuuming with <a href="https://docs.databricks.com/aws/en/delta/vacuum">less than 7 days of retention</a> requires disabling a safety check (<code>spark.databricks.delta.retentionDurationCheck.enabled = false</code>) and risks breaking long-running readers.</li>
 <li><code>VACUUM ... DRY RUN</code> lists files it would delete.</li>
 </ul>
 <h3>Other Delta statements</h3>
@@ -185,7 +185,7 @@ DeltaTable.forPath(spark, "/tmp/delta-table").update("id % 2 = 0", {"id": "id + 
 <div class="call exam"><b class="h">Most tested Delta facts</b>
 <ul><li>Transaction log = source of truth; ACID; optimistic concurrency.</li>
 <li>Time travel syntax, <code>RESTORE</code>, <code>DESCRIBE HISTORY</code>.</li>
-<li>VACUUM default 7 days and its effect on time travel.</li>
+<li><a href="https://docs.databricks.com/aws/en/delta/vacuum">VACUUM’s default 7-day retention</a> and its effect on time travel.</li>
 <li>OPTIMIZE for small files; liquid clustering preferred over partitioning and Z-order.</li>
 <li>CTAS vs INSERT OVERWRITE vs CREATE OR REPLACE; MERGE syntax.</li></ul></div>
 
@@ -195,3 +195,4 @@ DeltaTable.forPath(spark, "/tmp/delta-table").update("id % 2 = 0", {"id": "id + 
 
 <h2>Product reference</h2>
 <p><a href="https://docs.databricks.com/aws/en/delta/">Delta Lake in Databricks in the Databricks documentation</a></p>
+<p>Use the <a href="/courses/aws-certified-solutions-architect-professional/modules/storage-and-database-cost">AWS recovery history and storage cost case</a> to decide how long old versions need to remain usable.</p>
