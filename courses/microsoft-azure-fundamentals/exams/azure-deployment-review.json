@@ -1,0 +1,895 @@
+[
+  {
+    "task": "1.2",
+    "domain": "concepts",
+    "q": "A service owner repeats recovery drills and compares forecast response times with actual results. Which pair is the focus?",
+    "o": [
+      "Security and governance",
+      "Cost allocation",
+      "Reliability and predictability",
+      "Manageability"
+    ],
+    "a": 2,
+    "e": "Reliability and predictability. Recovery tests establish whether a system can meet its operating targets. Observed load and usage also improve performance and budget forecasts. A target still needs representative measurements.",
+    "skills": [
+      "1.2.2"
+    ]
+  },
+  {
+    "task": "2.1",
+    "domain": "architecture",
+    "q": "Facilities staff discuss a building’s backup generators rather than a logical subscription. Which component are they discussing?",
+    "o": [
+      "Resource group",
+      "Azure datacenter",
+      "Subscription",
+      "Azure region"
+    ],
+    "a": 1,
+    "e": "Azure datacenter. A datacenter houses the physical equipment on which services run. Customers normally select regions or zones rather than specifying the exact building and rack.",
+    "skills": [
+      "2.1.3"
+    ]
+  },
+  {
+    "task": "3.1",
+    "domain": "governance",
+    "q": "Finance wants to group incurred charges by service and track budget trends. Which capability should it use?",
+    "o": [
+      "Azure Advisor",
+      "Azure pricing calculator",
+      "Region, SKU and measured usage",
+      "Microsoft Cost Management"
+    ],
+    "a": 3,
+    "e": "Microsoft Cost Management. Cost analysis shows actual or amortized spending and supports filtering, forecasting and budgets. Budget alerts notify people. Reaching a threshold alone does not stop every running resource.",
+    "skills": [
+      "3.1.3"
+    ]
+  },
+  {
+    "task": "3.1",
+    "domain": "governance",
+    "q": "A team wants to compare the projected costs of two regions before purchasing anything. What should it use?",
+    "o": [
+      "Azure pricing calculator",
+      "Microsoft Cost Management",
+      "Region, SKU and measured usage",
+      "Azure Advisor"
+    ],
+    "a": 0,
+    "e": "Azure pricing calculator. The calculator models a proposed workload from assumptions. Include realistic quantities and keep the inputs with the estimate. An estimate is useful before you have actual usage records.",
+    "skills": [
+      "3.1.2"
+    ]
+  },
+  {
+    "task": "2.4",
+    "domain": "architecture",
+    "q": "A guest passes MFA but still cannot read the target resource group. Which evidence would best explain the failure?",
+    "o": [
+      "Whether the group has an approved cost-center tag",
+      "The guest’s role assignment, its scope and the requested operation",
+      "Whether the guest used the same phone for MFA twice",
+      "Whether a region pair was configured"
+    ],
+    "a": 1,
+    "e": "Authentication establishes identity. Azure RBAC evaluates the principal’s applicable role assignments for the action and scope.",
+    "skills": [
+      "2.4.5"
+    ]
+  },
+  {
+    "task": "3.4",
+    "domain": "governance",
+    "q": "Checkout requests fail only when calling one dependency. Which monitoring approach gives the best starting evidence?",
+    "o": [
+      "Check only the subscription’s list of resource groups",
+      "Estimate replacement capacity in the pricing calculator",
+      "Inspect request and dependency telemetry in Application Insights",
+      "Read Azure Advisor cost recommendations only"
+    ],
+    "a": 2,
+    "e": "Application Insights correlates application requests, dependencies and exceptions. That correlation can isolate the call associated with failures.",
+    "skills": [
+      "3.4.3"
+    ]
+  },
+  {
+    "task": "2.2",
+    "domain": "architecture",
+    "q": "A team wants one managed platform for a supported web runtime and another for a short handler triggered by each upload. Which pairing fits?",
+    "o": [
+      "App Service for the website and Azure Functions for the handler",
+      "Azure Files for the website and Azure DNS for the handler",
+      "A private endpoint for the website and Managed Disks for the handler",
+      "Virtual Desktop for the website and a NAT gateway for the handler"
+    ],
+    "a": 0,
+    "e": "App Service hosts the web application without guest maintenance. Functions executes event-triggered code. A full VM would add host administration that this team wants to avoid.",
+    "skills": [
+      "2.2.1",
+      "2.2.4"
+    ]
+  },
+  {
+    "task": "3.1",
+    "domain": "governance",
+    "q": "A team doubled retained data and moved to another region. What inputs explain a changed estimate?",
+    "o": [
+      "Region, SKU and measured usage",
+      "Azure pricing calculator",
+      "Microsoft Cost Management",
+      "Azure Advisor"
+    ],
+    "a": 0,
+    "e": "Region, SKU and measured usage. Cost depends on the selected service, region, performance tier, quantity and billing dimensions such as data transfer. Compare equivalent workloads over the same period and check what is still allocated.",
+    "skills": [
+      "3.1.1"
+    ]
+  },
+  {
+    "task": "2.2",
+    "domain": "architecture",
+    "q": "A design intentionally omits public IPs. Which component still attaches each VM to a subnet?",
+    "o": [
+      "Virtual network peering",
+      "Azure App Service",
+      "Network interface connected to a subnet",
+      "ExpressRoute"
+    ],
+    "a": 2,
+    "e": "Network interface connected to a subnet. A VM needs compute, an OS disk and network connectivity. A NIC attaches it to a subnet in a virtual network. Public IP addresses and separate data disks depend on the workload.",
+    "skills": [
+      "2.2.3"
+    ]
+  },
+  {
+    "task": "3.4",
+    "domain": "governance",
+    "q": "Operations wants notice of planned Azure maintenance affecting its deployed services. Which service fits?",
+    "o": [
+      "Azure Monitor",
+      "Azure Advisor",
+      "Microsoft Cost Management",
+      "Azure Service Health"
+    ],
+    "a": 3,
+    "e": "Azure Service Health. Service Health reports Azure incidents, planned maintenance and advisories relevant to your services and regions. Resource Health narrows the lens to an individual resource. Application telemetry answers a different question.",
+    "skills": [
+      "3.4.2"
+    ]
+  },
+  {
+    "task": "3.4",
+    "domain": "governance",
+    "q": "The provider reports healthy service but checkout is slow. Which platform includes Application Insights for dependency timing?",
+    "o": [
+      "Azure Advisor",
+      "Azure Monitor",
+      "Microsoft Cost Management",
+      "Azure Service Health"
+    ],
+    "a": 1,
+    "e": "Azure Monitor. Monitor collects metrics and logs. Log Analytics supports queries, alerts evaluate conditions and trigger actions, and Application Insights traces application requests and dependencies. Correlate timestamps before assigning a cause.",
+    "skills": [
+      "3.4.3"
+    ]
+  },
+  {
+    "task": "2.1",
+    "domain": "architecture",
+    "q": "A team wants one deployment scope for a web app and its supporting resources. Which container groups their lifecycle?",
+    "o": [
+      "Resource group",
+      "Azure tenant",
+      "Management group → subscription → resource group → resource",
+      "Azure datacenter"
+    ],
+    "a": 0,
+    "e": "Resource group. A resource belongs to one resource group at a time. Group by management and disposal lifecycle. A group can contain resources in different regions, and deleting the group can delete its members.",
+    "skills": [
+      "2.1.4"
+    ]
+  },
+  {
+    "task": "2.1",
+    "domain": "architecture",
+    "q": "Two departments need separate Azure billing scopes but must receive the same inherited policy. Which design fits?",
+    "o": [
+      "Use two zones under a common resource lock",
+      "Give each department a tag on one VM",
+      "Use two management groups under a single resource group",
+      "Give each department a subscription under a common management group"
+    ],
+    "a": 3,
+    "e": "Subscriptions provide the billing boundaries. Assigning policy at the common management group allows its child subscriptions to inherit it.",
+    "skills": [
+      "2.1.5",
+      "2.1.6"
+    ]
+  },
+  {
+    "task": "2.4",
+    "domain": "architecture",
+    "q": "A partner already has an identity in its own organization. The host wants the partner to sign in to a shared application and needs a directory record for the invited user. Which design fits?",
+    "o": [
+      "Invite the partner through Entra External ID collaboration and represent the guest in the host Entra tenant",
+      "Deploy Entra Domain Services and create a Windows forest trust for every guest invitation",
+      "Replicate the partner’s Azure files into the host directory",
+      "Give the partner a subscription Owner role instead of an identity"
+    ],
+    "a": 0,
+    "e": "Entra ID supplies the host directory and B2B collaboration represents the external identity there. Authentication and the application’s actual authorization remain separate.",
+    "skills": [
+      "2.4.1",
+      "2.4.3"
+    ]
+  },
+  {
+    "task": "1.3",
+    "domain": "concepts",
+    "q": "A company wants a ready-to-use online collaboration suite and has no application code to deploy. Which service type fits?",
+    "o": [
+      "Private cloud",
+      "Platform as a service",
+      "Software as a service",
+      "Infrastructure as a service"
+    ],
+    "a": 2,
+    "e": "Software as a service. The provider supplies an application that users consume directly. The customer still manages users, sharing settings and its data retention choices.",
+    "skills": [
+      "1.3.3"
+    ]
+  },
+  {
+    "task": "1.2",
+    "domain": "concepts",
+    "q": "Operators use the portal for investigation and a script for repeat changes. Which cloud benefit are they exercising?",
+    "o": [
+      "High availability and scalability",
+      "Security and governance",
+      "Reliability and predictability",
+      "Manageability"
+    ],
+    "a": 3,
+    "e": "Manageability. Management of the cloud includes automated deployment and scaling. Management in the cloud includes tools such as the portal, scripts and monitoring for operating the environment.",
+    "skills": [
+      "1.2.4"
+    ]
+  },
+  {
+    "task": "1.1",
+    "domain": "concepts",
+    "q": "A customer moves to a managed database and still needs to revoke a former employee’s access. Which principle explains why?",
+    "o": [
+      "Private cloud",
+      "Commitment-based pricing",
+      "Shared responsibility",
+      "Consumption-based pricing"
+    ],
+    "a": 2,
+    "e": "Shared responsibility. The physical facility belongs to the provider’s side of the boundary. The customer retains responsibility for its data, identities and access choices across all service models.",
+    "skills": [
+      "1.1.2"
+    ]
+  },
+  {
+    "task": "3.2",
+    "domain": "governance",
+    "q": "A policy definition with an audit effect flags existing resources. An auditor expects them to move automatically. What should the owner explain?",
+    "o": [
+      "Audit migrates resources after the next invoice",
+      "Only tags can show policy compliance",
+      "Every policy assignment deletes noncompliant deployments",
+      "Audit records noncompliance and remediation needs a separate suitable action"
+    ],
+    "a": 3,
+    "e": "A policy effect determines what Azure does when a resource matches. Audit provides evidence and does not migrate resources.",
+    "skills": [
+      "3.2.2"
+    ]
+  },
+  {
+    "task": "2.4",
+    "domain": "architecture",
+    "q": "A team asks which independent layer would protect data after a network rule is misconfigured. Which approach is it applying?",
+    "o": [
+      "Azure role-based access control",
+      "Conditional Access",
+      "Defense in depth",
+      "External identities"
+    ],
+    "a": 2,
+    "e": "Defense in depth. Use controls at multiple layers, including identity, perimeter, network, compute, application and data. A failure at one layer should leave other controls capable of limiting the impact.",
+    "skills": [
+      "2.4.7"
+    ]
+  },
+  {
+    "task": "2.2",
+    "domain": "architecture",
+    "q": "A storage service now has a private endpoint, yet a client still resolves its public address. What should the engineer check first?",
+    "o": [
+      "Whether the pricing tier includes a cost budget",
+      "Whether DNS resolves the service name to the private endpoint address from the client network",
+      "Whether tags include the word private",
+      "Whether the account moved into the client’s resource group"
+    ],
+    "a": 1,
+    "e": "A private endpoint places a private IP in a VNet. Clients must resolve and route to that IP to use the intended path.",
+    "skills": [
+      "2.2.6"
+    ]
+  },
+  {
+    "task": "2.4",
+    "domain": "architecture",
+    "q": "A sign-in requires a password and a proof from a registered device. What method is being used?",
+    "o": [
+      "Zero Trust",
+      "Defense in depth",
+      "Azure resource locks",
+      "Multifactor authentication"
+    ],
+    "a": 3,
+    "e": "Multifactor authentication. MFA combines factors from distinct categories. Single sign-on lets users reuse an authenticated session across apps. Passwordless sign-in removes a reusable password and may itself use multiple factors.",
+    "skills": [
+      "2.4.2"
+    ]
+  },
+  {
+    "task": "3.4",
+    "domain": "governance",
+    "q": "An owner needs optimization suggestions before the next architecture review. Which Azure service provides them?",
+    "o": [
+      "Azure Monitor",
+      "Microsoft Cost Management",
+      "Azure Advisor",
+      "Azure Service Health"
+    ],
+    "a": 2,
+    "e": "Azure Advisor. Advisor analyzes resource configuration and usage to recommend improvements across areas such as cost, reliability and performance. A recommendation is a prompt to validate the workload’s requirements.",
+    "skills": [
+      "3.4.1"
+    ]
+  },
+  {
+    "task": "1.3",
+    "domain": "concepts",
+    "q": "A VM becomes unreachable after a customer installs an incompatible guest update. Which responsibility follows from choosing IaaS?",
+    "o": [
+      "The customer plans guest recovery and patch validation",
+      "The cloud provider owns every application dependency",
+      "The incident transfers all identity decisions to the provider",
+      "Microsoft rewrites the customer’s guest configuration as part of physical maintenance"
+    ],
+    "a": 0,
+    "e": "IaaS exposes the guest OS to the customer. Provider maintenance of the underlying infrastructure does not repair customer-managed guest changes.",
+    "skills": [
+      "1.3.1"
+    ]
+  },
+  {
+    "task": "1.1",
+    "domain": "concepts",
+    "q": "A team accepts a term in return for a lower effective rate on a predictable workload. Which pricing model did it select?",
+    "o": [
+      "Consumption-based pricing",
+      "Serverless computing",
+      "Commitment-based pricing",
+      "Private cloud"
+    ],
+    "a": 2,
+    "e": "Commitment-based pricing. A commitment discounts eligible usage in exchange for an agreed term or spend. Compare it with pay-as-you-go for the stable portion of a workload. A short-lived prototype provides weak evidence for a long commitment.",
+    "skills": [
+      "1.1.6"
+    ]
+  },
+  {
+    "task": "2.4",
+    "domain": "architecture",
+    "q": "A team limits each identity, checks context and assumes one segment could already be compromised. What approach is it using?",
+    "o": [
+      "Conditional Access",
+      "Zero Trust",
+      "Microsoft Entra Domain Services",
+      "External identities"
+    ],
+    "a": 1,
+    "e": "Zero Trust. Explicit verification, least privilege and assuming breach guide access decisions. A request originating on a corporate network still needs an authenticated identity and appropriate authorization.",
+    "skills": [
+      "2.4.6"
+    ]
+  },
+  {
+    "task": "1.1",
+    "domain": "concepts",
+    "q": "A city provisions temporary storage from a provider without installing disks. Which concept enables this?",
+    "o": [
+      "Fixed-capacity hardware procurement",
+      "Colocation with only customer-owned servers",
+      "Cloud computing",
+      "Offline tape rotation"
+    ],
+    "a": 2,
+    "e": "Cloud computing. A provider makes compute, storage and other resources available over a network on demand. A team can provision a resource before it knows whether the idea warrants a hardware purchase.",
+    "skills": [
+      "1.1.1"
+    ]
+  },
+  {
+    "task": "2.2",
+    "domain": "architecture",
+    "q": "A fleet of interchangeable VM workers must grow when demand rises. Which Azure resource manages that fleet?",
+    "o": [
+      "Network interface connected to a subnet",
+      "Virtual Machine Scale Sets",
+      "Azure Functions",
+      "ExpressRoute"
+    ],
+    "a": 1,
+    "e": "Virtual Machine Scale Sets. Scale sets manage a group of similar VMs and can change the instance count. Availability sets distribute VMs across fault and update domains. Azure Virtual Desktop supplies remote desktops and applications.",
+    "skills": [
+      "2.2.2"
+    ]
+  },
+  {
+    "task": "1.2",
+    "domain": "concepts",
+    "q": "A university applies a location policy to every department and restricts who can waive it. Which benefits does that illustrate?",
+    "o": [
+      "Cost allocation",
+      "Security and governance",
+      "Manageability",
+      "High availability and scalability"
+    ],
+    "a": 1,
+    "e": "Security and governance. Central policy can enforce allowed locations and baseline controls while access rules limit who can change them. Evidence of enforcement lets reviewers check consistency across teams.",
+    "skills": [
+      "1.2.3"
+    ]
+  },
+  {
+    "task": "1.3",
+    "domain": "concepts",
+    "q": "Three projects need a kernel extension, an ordinary web API, and a finished mailbox respectively. How should the architect choose their service models?",
+    "o": [
+      "Match the service to the control required",
+      "Platform as a service",
+      "Software as a service",
+      "Infrastructure as a service"
+    ],
+    "a": 0,
+    "e": "Match the service to the control required. Work backward from the lowest layer the customer must change. Guest OS changes need infrastructure control, application code can often run on a managed platform and finished business functions can be consumed as software.",
+    "skills": [
+      "1.3.4"
+    ]
+  },
+  {
+    "task": "1.1",
+    "domain": "concepts",
+    "q": "An organization contracts an off-site cloud environment exclusively for its own workloads. Which model describes the environment?",
+    "o": [
+      "Shared responsibility",
+      "Hybrid cloud",
+      "Private cloud",
+      "Commitment-based pricing"
+    ],
+    "a": 2,
+    "e": "Private cloud. A private cloud dedicates its cloud environment to one organization. It can run on premises or be hosted elsewhere. Exclusivity is a deployment decision, separate from who patches its software.",
+    "skills": [
+      "1.1.3"
+    ]
+  },
+  {
+    "task": "3.3",
+    "domain": "governance",
+    "q": "Servers will stay in a company datacenter, but its operators want supported management and governance through Azure. Which action fits?",
+    "o": [
+      "Replace each server with a resource-group tag",
+      "Move every server into Azure as a prerequisite for Arc",
+      "Connect the supported servers through Azure Arc",
+      "Register a new DNS alias as the entire management solution"
+    ],
+    "a": 2,
+    "e": "Azure Arc extends Azure management to supported resources outside Azure. The machines can remain in their current environment.",
+    "skills": [
+      "3.3.3"
+    ]
+  },
+  {
+    "task": "3.2",
+    "domain": "governance",
+    "q": "A platform team wants a compliance report showing resources missing a required tag. What should it assign?",
+    "o": [
+      "Resource lock",
+      "Azure Policy",
+      "Azure RBAC",
+      "Microsoft Purview"
+    ],
+    "a": 1,
+    "e": "Azure Policy. Policy evaluates resource configurations against definitions and can audit, deny or support remediation depending on the effect. Scope and exemptions determine where the rule applies.",
+    "skills": [
+      "3.2.2"
+    ]
+  },
+  {
+    "task": "1.1",
+    "domain": "concepts",
+    "q": "A retailer leaves its warehouse database in a private cloud and adds an integrated public storefront. Which deployment model fits?",
+    "o": [
+      "Hybrid cloud",
+      "Public cloud",
+      "Commitment-based pricing",
+      "Serverless computing"
+    ],
+    "a": 0,
+    "e": "Hybrid cloud. Hybrid designs connect private infrastructure to a public cloud. They suit a dependency that must stay on premises while another part of the application needs elastic capacity.",
+    "skills": [
+      "1.1.4"
+    ]
+  },
+  {
+    "task": "3.3",
+    "domain": "governance",
+    "q": "A support engineer needs a graphical view of one VM’s settings. Which management surface should they open?",
+    "o": [
+      "Azure Arc",
+      "Azure portal",
+      "Azure Resource Manager and ARM templates",
+      "Azure Policy"
+    ],
+    "a": 1,
+    "e": "Azure portal. The portal is a browser-based interface for managing Azure. It suits exploration and one-off inspections. Record repeatable changes as commands or templates when the same setup must be reproduced.",
+    "skills": [
+      "3.3.1"
+    ]
+  },
+  {
+    "task": "1.1",
+    "domain": "concepts",
+    "q": "An API team wants to ship a handler and let the platform allocate execution capacity. Which model is it choosing?",
+    "o": [
+      "Customer-managed physical hosting",
+      "Serverless computing",
+      "Dedicated hardware procurement",
+      "Manual VM fleet provisioning"
+    ],
+    "a": 1,
+    "e": "Serverless computing. The platform provisions and manages the underlying hosts. The team supplies code, triggers and permissions. Execution limits, state and the selected hosting plan still affect the design.",
+    "skills": [
+      "1.1.7"
+    ]
+  },
+  {
+    "task": "3.2",
+    "domain": "governance",
+    "q": "A data steward needs a catalog that helps teams find and understand governed data. What should be evaluated?",
+    "o": [
+      "Microsoft Purview",
+      "Resource lock",
+      "Azure RBAC",
+      "Azure Policy"
+    ],
+    "a": 0,
+    "e": "Microsoft Purview. Purview helps organizations discover, classify and govern data. It addresses questions about the data estate, its meaning and ownership. An Azure resource deployment rule answers a different question.",
+    "skills": [
+      "3.2.1"
+    ]
+  },
+  {
+    "task": "3.3",
+    "domain": "governance",
+    "q": "Two environments have drifted after manual edits. What practice can declare a common intended configuration in version control?",
+    "o": [
+      "Azure portal",
+      "Azure Cloud Shell",
+      "Azure Policy",
+      "Infrastructure as code"
+    ],
+    "a": 3,
+    "e": "Infrastructure as code. IaC expresses desired infrastructure in versioned files. Reviews, previews and repeat deployments make changes reproducible. Storing only screenshots of portal settings leaves the team without an executable definition.",
+    "skills": [
+      "3.3.4"
+    ]
+  },
+  {
+    "task": "3.2",
+    "domain": "governance",
+    "q": "An operator has an appropriate role but cannot delete a protected resource group. What control should they inspect?",
+    "o": [
+      "Microsoft Purview",
+      "Azure Policy",
+      "Azure RBAC",
+      "Resource lock"
+    ],
+    "a": 3,
+    "e": "Resource lock. A CanNotDelete lock protects against control-plane deletion while allowing permitted changes. ReadOnly is stronger. Locks can be inherited, so inspect parent scopes when troubleshooting.",
+    "skills": [
+      "3.2.3"
+    ]
+  },
+  {
+    "task": "2.3",
+    "domain": "architecture",
+    "q": "A workload requires storage to tolerate a zone failure while keeping its primary copies in one supported region. Which redundancy setting fits?",
+    "o": [
+      "ZRS",
+      "LRS alone within one local physical location",
+      "Read-access geo-redundancy as a mandatory first step",
+      "One blob snapshot with no replication requirement"
+    ],
+    "a": 0,
+    "e": "Zone-redundant storage maintains copies in separate availability zones in the primary region. Geo-redundancy addresses a different failure boundary.",
+    "skills": [
+      "2.3.3"
+    ]
+  },
+  {
+    "task": "1.1",
+    "domain": "concepts",
+    "q": "A team deletes test compute after each run but retains its data for a month. What should finance expect under usage-based billing?",
+    "o": [
+      "Retained data is always included indefinitely in the old compute price",
+      "Deleting compute stops every related meter automatically",
+      "Every charge is a fixed capital purchase",
+      "Compute usage can stop while retained data continues to incur storage charges"
+    ],
+    "a": 3,
+    "e": "Consumption is measured per service and unit. Ending the compute allocation does not remove a separately retained storage resource.",
+    "skills": [
+      "1.1.5"
+    ]
+  },
+  {
+    "task": "2.3",
+    "domain": "architecture",
+    "q": "A branch must keep a local Windows file server for frequently used files and synchronize its folders with a managed Azure SMB share. Which two components fit?",
+    "o": [
+      "Azure Queue Storage",
+      "Azure Files",
+      "Azure File Sync",
+      "Azure Blob Archive tier",
+      "Azure Table Storage"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "Azure Files provides the managed file share. Azure File Sync connects the Windows Server endpoint and cloud share and can tier infrequently used files.",
+    "skills": [
+      "2.3.1",
+      "2.3.5"
+    ]
+  },
+  {
+    "task": "2.4",
+    "domain": "architecture",
+    "q": "A cloud team wants to track security recommendations across its resources and evaluate workload protection. Which service should it open?",
+    "o": [
+      "External identities",
+      "Azure role-based access control",
+      "Microsoft Entra Domain Services",
+      "Microsoft Defender for Cloud"
+    ],
+    "a": 3,
+    "e": "Microsoft Defender for Cloud. Defender for Cloud provides security-posture recommendations and workload protection capabilities. Review recommendations in context and assign remediation to the resource owner.",
+    "skills": [
+      "2.4.8"
+    ]
+  },
+  {
+    "task": "1.3",
+    "domain": "concepts",
+    "q": "A team publishes its own API on a managed runtime and retains ownership of its code. Which service type is it using?",
+    "o": [
+      "Platform as a service",
+      "Software as a service",
+      "Private cloud",
+      "Match the service to the control required"
+    ],
+    "a": 0,
+    "e": "Platform as a service. A managed application platform operates the underlying runtime or infrastructure. The team deploys its code, selects supported configurations and protects its application data.",
+    "skills": [
+      "1.3.2"
+    ]
+  },
+  {
+    "task": "2.3",
+    "domain": "architecture",
+    "q": "A field site has intermittent connectivity and can ship an encrypted appliance to move its data. Which service fits?",
+    "o": [
+      "Azure Data Box",
+      "Zone-redundant storage",
+      "Azure Queue Storage",
+      "Standard general-purpose v2 storage account"
+    ],
+    "a": 0,
+    "e": "Azure Data Box. Data Box provides a physical transfer option for large datasets where network capacity is the constraint. Azure Migrate assesses and migrates servers and dependencies. Distinguish shipping bytes from moving a running application.",
+    "skills": [
+      "2.3.6"
+    ]
+  },
+  {
+    "task": "2.3",
+    "domain": "architecture",
+    "q": "A team wants general-purpose Azure storage supporting multiple data services without a specialist premium workload. What account fits?",
+    "o": [
+      "Archive access tier",
+      "Standard general-purpose v2 storage account",
+      "Azure Files",
+      "AzCopy"
+    ],
+    "a": 1,
+    "e": "Standard general-purpose v2 storage account. An account determines which storage services, performance tiers and redundancy options are available. General-purpose v2 supports common blob, file, queue and table needs. Specialized premium options target particular workloads.",
+    "skills": [
+      "2.3.4"
+    ]
+  },
+  {
+    "task": "2.4",
+    "domain": "architecture",
+    "q": "A sign-in can continue inside a managed environment but needs another verification step under a different condition. Which feature makes that decision?",
+    "o": [
+      "Azure role-based access control",
+      "Microsoft Defender for Cloud",
+      "Azure resource locks",
+      "Conditional Access"
+    ],
+    "a": 3,
+    "e": "Conditional Access. Conditional Access evaluates signals such as user, device and location and applies a grant or block decision. A policy can require MFA or a compliant device for a sensitive application.",
+    "skills": [
+      "2.4.4"
+    ]
+  },
+  {
+    "task": "3.3",
+    "domain": "governance",
+    "q": "A Bicep deployment ultimately targets which Azure management layer and declarative representation?",
+    "o": [
+      "Azure Resource Manager and ARM templates",
+      "Azure Arc",
+      "Azure portal",
+      "Azure Policy"
+    ],
+    "a": 0,
+    "e": "Azure Resource Manager and ARM templates. ARM is the Azure management and deployment layer. A JSON ARM template declares resources, properties and dependencies. Bicep is a higher-level authoring language compiled for ARM deployments.",
+    "skills": [
+      "3.3.5"
+    ]
+  },
+  {
+    "task": "2.3",
+    "domain": "architecture",
+    "q": "A compliance copy can tolerate delayed retrieval and is almost never read. Which blob tier should finance compare?",
+    "o": [
+      "Archive access tier",
+      "Azure Files",
+      "Azure Queue Storage",
+      "AzCopy"
+    ],
+    "a": 0,
+    "e": "Archive access tier. Archive is an offline blob tier. Rehydration takes time and retrieval can add cost. Hot, cool and cold tiers remain online. Choose by access frequency, latency tolerance and retention.",
+    "skills": [
+      "2.3.2"
+    ]
+  },
+  {
+    "task": "2.1",
+    "domain": "architecture",
+    "q": "A team documents how a control flows from its corporate subscription hierarchy to a storage account. Which order is correct?",
+    "o": [
+      "Azure region",
+      "Management group",
+      "Azure tenant",
+      "Management group → subscription → resource group → resource"
+    ],
+    "a": 3,
+    "e": "Management group → subscription → resource group → resource. Trace from the assignment down to the resource. Check inherited rules before changing a local assignment. A group under one subscription cannot contain resources from multiple subscriptions.",
+    "skills": [
+      "2.1.7"
+    ]
+  },
+  {
+    "task": "2.1",
+    "domain": "architecture",
+    "q": "Payroll must remain in an approved geography and withstand a local datacenter outage. Which two placement decisions address those constraints?",
+    "o": [
+      "Deploy a zone-resilient configuration within that region",
+      "Choose a region that meets residency requirements",
+      "Create two subscriptions in the same datacenter",
+      "Duplicate the resource group name",
+      "Assume every service is automatically replicated to its region pair"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Region selection governs geographic placement. Supported zonal placement or zone redundancy helps the workload tolerate a local fault. Billing and naming scopes cannot supply this redundancy.",
+    "skills": [
+      "2.1.1",
+      "2.1.2"
+    ]
+  },
+  {
+    "task": "3.1",
+    "domain": "governance",
+    "q": "Finance adds a project tag to a resource group. The cost view still has unallocated resources. What assumption should it verify first?",
+    "o": [
+      "Whether a delete lock changes the charge meter",
+      "Whether every tag creates its own subscription",
+      "Whether the tag automatically grants Billing Reader",
+      "Whether each resource or the applicable cost-inheritance configuration actually supplies the tag"
+    ],
+    "a": 3,
+    "e": "Resource tags are metadata. Check actual tag coverage and any configured inheritance for billing analysis before interpreting totals.",
+    "skills": [
+      "3.1.4"
+    ]
+  },
+  {
+    "task": "3.1",
+    "domain": "governance",
+    "q": "Operations wants queries grouped by both project and owner without moving the resources. Which metadata should it use?",
+    "o": [
+      "Resource tags",
+      "Azure pricing calculator",
+      "Azure Advisor",
+      "Region, SKU and measured usage"
+    ],
+    "a": 0,
+    "e": "Resource tags. Tags are key-value metadata such as owner or cost center. Adopt consistent values and check inheritance and resource support. A tag alone does not grant access or enforce a spending limit.",
+    "skills": [
+      "3.1.4"
+    ]
+  },
+  {
+    "task": "3.3",
+    "domain": "governance",
+    "q": "An analyst needs Bash or PowerShell for an Azure maintenance script from a borrowed workstation. Which browser service fits?",
+    "o": [
+      "Azure portal",
+      "Infrastructure as code",
+      "Azure Resource Manager and ARM templates",
+      "Azure Cloud Shell"
+    ],
+    "a": 3,
+    "e": "Azure Cloud Shell. Cloud Shell provides an authenticated browser-accessible shell with Azure CLI and Azure PowerShell. Choose the command family that matches your scripts, such as az commands or Az PowerShell cmdlets.",
+    "skills": [
+      "3.3.2"
+    ]
+  },
+  {
+    "task": "2.2",
+    "domain": "architecture",
+    "q": "A company splits its app and shared services into separate VNets and wants direct private routing between them. What should it configure?",
+    "o": [
+      "Azure App Service",
+      "Azure Functions",
+      "Virtual network peering",
+      "Network interface connected to a subnet"
+    ],
+    "a": 2,
+    "e": "Virtual network peering. Peering connects virtual networks using private IP routing over the Microsoft backbone. Subnets divide a network, Azure DNS resolves names, VPN Gateway can encrypt an internet path and ExpressRoute provides private connectivity from on premises.",
+    "skills": [
+      "2.2.5"
+    ]
+  },
+  {
+    "task": "1.2",
+    "domain": "concepts",
+    "q": "An application adds workers at peak and routes around an unhealthy worker. Which benefits are demonstrated?",
+    "o": [
+      "Manageability",
+      "High availability and scalability",
+      "Cost allocation",
+      "Security and governance"
+    ],
+    "a": 1,
+    "e": "High availability and scalability. Redundant healthy instances can continue serving during a fault. Scaling changes capacity as demand changes. Measure both the loss of an instance and the response to a traffic surge.",
+    "skills": [
+      "1.2.1"
+    ]
+  }
+]

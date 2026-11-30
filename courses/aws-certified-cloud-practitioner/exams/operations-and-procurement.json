@@ -1,0 +1,878 @@
+[
+  {
+    "task": "1.1",
+    "domain": "concepts",
+    "q": "A temporary concert stream needs extra capacity for one evening and gives it back afterward. Which characteristic controls idle capacity?",
+    "o": [
+      "Vertical scaling",
+      "Elasticity",
+      "Economies of scale",
+      "Agility"
+    ],
+    "a": 1,
+    "e": "Elasticity. Capacity expands when demand rises and contracts when demand falls. A larger permanent server can raise capacity without being elastic. Check both the scale-out and scale-in behavior.",
+    "unscored": true
+  },
+  {
+    "task": "2.1",
+    "domain": "security",
+    "q": "A customer wants assurance about controlled access to racks in an AWS facility. Whose responsibility is that control?",
+    "o": [
+      "AWS protects the physical infrastructure",
+      "Customer maintains function code and its packaged dependencies",
+      "Customer patches the EC2 guest OS",
+      "Customer chooses data access policies"
+    ],
+    "a": 0,
+    "e": "AWS protects the physical infrastructure. AWS operates datacenter buildings, physical hosts and the underlying virtualization infrastructure. Customers control the workloads they deploy and should use assurance documentation for facility-level evidence.",
+    "unscored": true
+  },
+  {
+    "task": "1.4",
+    "domain": "concepts",
+    "q": "A migration depends on a per-host license from a third party. What should be verified before choosing tenancy?",
+    "o": [
+      "Estimate compute alone",
+      "Rightsize the workload",
+      "Check BYOL eligibility and license-included terms",
+      "Trade fixed capacity for variable expense"
+    ],
+    "a": 2,
+    "e": "Check BYOL eligibility and license-included terms. License portability depends on the vendor agreement, tenancy and product. Count license costs for both proposals before claiming savings. A technically movable image can still have restrictive license terms."
+  },
+  {
+    "task": "3.1",
+    "domain": "technology",
+    "q": "A technician using CloudShell wants to run an AWS service command directly at the prompt. Which interface is being used?",
+    "o": [
+      "AWS CloudFormation",
+      "AWS CLI",
+      "An AWS SDK",
+      "AWS Management Console"
+    ],
+    "a": 1,
+    "e": "AWS CLI. The CLI accepts service commands in a terminal and can run in AWS CloudShell. Select the intended account and Region before running a script. A console is convenient for exploration but does not record a reusable sequence by itself."
+  },
+  {
+    "task": "3.3",
+    "domain": "technology",
+    "q": "A team needs to choose a compute-optimized VM and manage its operating system. Which service provides that boundary?",
+    "o": [
+      "Amazon EKS on EC2",
+      "AWS Fargate",
+      "Amazon EC2",
+      "AWS Lambda"
+    ],
+    "a": 2,
+    "e": "Amazon EC2. Choose an instance when the application requires guest OS control, custom drivers or a long-running process. Select the family for the bottleneck, balance traffic across healthy targets and let an Auto Scaling group adjust fleet size."
+  },
+  {
+    "task": "1.3",
+    "domain": "concepts",
+    "q": "An estate review finds an unused portal and a database that can move to a managed engine with minor changes. Which pair of strategies fits those findings?",
+    "o": [
+      "Retire the unused portal and replatform the database",
+      "Relocate all systems unchanged to a different rack",
+      "Rehost the unused portal and retain the database forever",
+      "Repurchase both applications without analysis"
+    ],
+    "a": 0,
+    "e": "Retire removes a capability with no remaining users. Replatform makes a targeted platform improvement and preserves the application’s main behavior."
+  },
+  {
+    "task": "2.2",
+    "domain": "security",
+    "q": "Responders must identify the caller who changed a resource and separately inspect application latency during the incident. Which two sources fit those questions?",
+    "o": [
+      "Recorded CloudTrail API events",
+      "Appropriate CloudWatch application metrics",
+      "A support plan comparison",
+      "An RI utilization estimate",
+      "A provider assurance report in Artifact"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "CloudTrail supplies recorded API activity and caller details. CloudWatch metrics help establish what the workload experienced around the same time."
+  },
+  {
+    "task": "3.4",
+    "domain": "technology",
+    "q": "An application reads preferences by a known key and needs a durable managed key-value system of record. Which option suits it?",
+    "o": [
+      "Amazon RDS",
+      "Amazon DynamoDB",
+      "Amazon Redshift",
+      "Amazon ElastiCache"
+    ],
+    "a": 1,
+    "e": "Amazon DynamoDB. Start a key-value design with the reads and writes that must be fast. Pick partition keys that spread demand. Rebuilding an application that depends on arbitrary joins can cost more than any infrastructure savings."
+  },
+  {
+    "task": "1.4",
+    "domain": "concepts",
+    "q": "A lab automatically removes its temporary stacks to reduce metered usage. Which economic principle makes that worthwhile?",
+    "o": [
+      "Check BYOL eligibility and license-included terms",
+      "Estimate compute alone",
+      "Trade fixed capacity for variable expense",
+      "Rightsize the workload"
+    ],
+    "a": 2,
+    "e": "Trade fixed capacity for variable expense. Usage-based spending shifts some upfront investment into costs that vary with consumption. Automation can stop unused environments. AWS aggregates demand across customers to obtain economies of scale."
+  },
+  {
+    "task": "3.2",
+    "domain": "technology",
+    "q": "A service has application targets in two zones and its only writable database in one of them. What still needs to be demonstrated before claiming zone resilience?",
+    "o": [
+      "The instances share the same DNS suffix",
+      "The whole request, including the database operation, succeeds after loss of that zone",
+      "The two application targets have different private addresses",
+      "The build can run twice in the original zone"
+    ],
+    "a": 1,
+    "e": "A multi-zone frontend cannot compensate for a dependency that has no surviving write path. Test the business operation during the fault."
+  },
+  {
+    "task": "3.2",
+    "domain": "technology",
+    "q": "A video provider wants to reduce the distance traveled on repeated requests for public segments. Where should CloudFront cache them?",
+    "o": [
+      "AWS Local Zone",
+      "Availability Zones",
+      "AWS Region",
+      "CloudFront edge locations"
+    ],
+    "a": 3,
+    "e": "CloudFront edge locations. For cacheable objects, an edge cache shortens the request path to the user. The origin can stay in its existing Region. Decide separately whether the data is safe to cache and how quickly clients must see a changed object."
+  },
+  {
+    "task": "3.7",
+    "domain": "technology",
+    "q": "A benefits chatbot must recognize an intent and collect missing slots. Which managed service supports this interaction?",
+    "o": [
+      "AWS Glue",
+      "Amazon Athena",
+      "Amazon Lex",
+      "Amazon SageMaker AI"
+    ],
+    "a": 2,
+    "e": "Amazon Lex. Lex helps an application recognize intents and collect inputs in a conversation. A scheduling bot might recognize a booking and ask for the date. SageMaker AI is for the broader machine learning lifecycle, including building, training and deploying custom models."
+  },
+  {
+    "task": "3.1",
+    "domain": "technology",
+    "q": "A team wants native service clients inside its application and automatic request signing. What should it use?",
+    "o": [
+      "AWS CloudFormation",
+      "An AWS SDK",
+      "AWS CLI",
+      "AWS Management Console"
+    ],
+    "a": 1,
+    "e": "An AWS SDK. Use the SDK for the application's language when a running service calls AWS APIs. Grant the application a role. The SDK can obtain temporary credentials and sign requests without an embedded long-lived key."
+  },
+  {
+    "task": "3.5",
+    "domain": "technology",
+    "q": "An enterprise requires dedicated physical connectivity instead of relying solely on an internet VPN. Which product meets the connectivity requirement?",
+    "o": [
+      "Security group",
+      "AWS Direct Connect",
+      "Network ACL",
+      "Amazon Route 53"
+    ],
+    "a": 1,
+    "e": "AWS Direct Connect. Use Direct Connect for a dedicated network connection between the premises and AWS. A Site-to-Site VPN can use the public internet with encryption. Decide separately how to encrypt the private path and how connectivity survives an outage.",
+    "unscored": true
+  },
+  {
+    "task": "1.2",
+    "domain": "concepts",
+    "q": "A design review asks whether a recovery procedure meets the business recovery target. Which pillar is central?",
+    "o": [
+      "Sustainability",
+      "Cost optimization",
+      "Reliability",
+      "Security"
+    ],
+    "a": 2,
+    "e": "Reliability. Design for recovery, test restoration and spread dependent components across failure boundaries. Reliability also needs adequate quotas and capacity during a recovery event."
+  },
+  {
+    "task": "1.2",
+    "domain": "concepts",
+    "q": "A streaming workload must maintain throughput as input grows. Which pillar asks whether the selected resource type is efficient?",
+    "o": [
+      "Security",
+      "Cost optimization",
+      "Sustainability",
+      "Performance efficiency"
+    ],
+    "a": 3,
+    "e": "Performance efficiency. Measure response time and throughput against the real workload. Compare storage, compute and database choices on representative data. Better performance per unit can also help other pillars."
+  },
+  {
+    "task": "2.3",
+    "domain": "security",
+    "q": "A contractor leaves the workforce. The company federates employee sign-in to AWS. Which change addresses the human access path while preserving ordinary application roles?",
+    "o": [
+      "Rotate every application’s database password as the sole action",
+      "Remove the public DNS record for the management console",
+      "Rename the contractor’s home directory",
+      "Remove or disable the contractor’s workforce identity and assignments and address active sessions"
+    ],
+    "a": 3,
+    "e": "Workforce access comes through the identity provider and its assignments. Deal with already-issued sessions according to the identity system and its revocation controls."
+  },
+  {
+    "task": "1.1",
+    "domain": "concepts",
+    "q": "A nonprofit tests a new donor portal without waiting for a procurement cycle. What benefit shortened the feedback loop?",
+    "o": [
+      "Global reach",
+      "Agility",
+      "Vertical scaling",
+      "Economies of scale"
+    ],
+    "a": 1,
+    "e": "Agility. Self-service provisioning shortens the time between a hypothesis and a tested result. The important measurement is lead time for a useful change, separate from raw CPU speed."
+  },
+  {
+    "task": "1.4",
+    "domain": "concepts",
+    "q": "A migration proposal treats existing spare hardware as free but ignores maintenance and disaster recovery. How should it be evaluated?",
+    "o": [
+      "Trade fixed capacity for variable expense",
+      "Compare total cost of ownership",
+      "Rightsize the workload",
+      "Check BYOL eligibility and license-included terms"
+    ],
+    "a": 1,
+    "e": "Compare total cost of ownership. Include facilities, power, licenses, staff effort, network charges and recovery capacity on comparable terms. A cloud price alone cannot be compared directly to a server purchase with no operating costs.",
+    "unscored": true
+  },
+  {
+    "task": "4.1",
+    "domain": "billing",
+    "q": "A large fleet must restart in a specific zone even when spare capacity is scarce. Which option reserves matching slots?",
+    "o": [
+      "Savings Plans",
+      "On-Demand Capacity Reservation",
+      "On-Demand Instances",
+      "Spot Instances"
+    ],
+    "a": 1,
+    "e": "On-Demand Capacity Reservation. A Capacity Reservation secures matching EC2 capacity in a specific zone. You can pay for unused reserved capacity. Confirm the workload actually needs a capacity guarantee and compare that requirement separately with any available billing discount."
+  },
+  {
+    "task": "2.3",
+    "domain": "security",
+    "q": "An operations team wants to retrieve credentials at runtime and rotate them through a supported integration. Which service should it evaluate?",
+    "o": [
+      "Apply least privilege",
+      "IAM policy",
+      "AWS IAM Identity Center",
+      "AWS Secrets Manager"
+    ],
+    "a": 3,
+    "e": "AWS Secrets Manager. Secrets Manager stores sensitive material such as database credentials and supports rotation. Systems Manager Parameter Store can hold configuration and encrypted parameters. Restrict permission to retrieve any secret."
+  },
+  {
+    "task": "1.4",
+    "domain": "concepts",
+    "q": "A VM averages low CPU use but has occasional memory spikes. A reviewer suggests buying a long commitment on a smaller VM immediately. What should happen first?",
+    "o": [
+      "Scale down storage because CPU is low",
+      "Buy the commitment before examining capacity",
+      "Use the average CPU alone to set every resource limit",
+      "Measure peak memory and test the smaller size on representative demand"
+    ],
+    "a": 3,
+    "e": "Rightsizing considers the actual constraints. A smaller instance that runs out of memory changes the delivered service and invalidates the apparent saving."
+  },
+  {
+    "task": "2.3",
+    "domain": "security",
+    "q": "Which account protection choice reduces routine exposure of an identity with exceptional permissions?",
+    "o": [
+      "IAM policy",
+      "Protect root access with MFA and avoid routine use",
+      "AWS IAM Identity Center",
+      "Root user"
+    ],
+    "a": 1,
+    "e": "Protect root access with MFA and avoid routine use. Reserve the account root identity for tasks that specifically require it. Protect its sign-in and recovery channels, avoid root access keys and use delegated roles for daily work. IAM groups and policies can organize permissions without sharing credentials."
+  },
+  {
+    "task": "2.4",
+    "domain": "security",
+    "q": "Several unwanted request patterns must be filtered at the HTTP layer on a supported distribution. Which control should the owner configure?",
+    "o": [
+      "AWS WAF",
+      "AWS Marketplace",
+      "Amazon GuardDuty",
+      "Amazon Inspector"
+    ],
+    "a": 0,
+    "e": "AWS WAF. WAF applies web rules to requests reaching supported resources. It suits application-layer controls such as rate-based rules. Firewall Manager can distribute policy across accounts. Monitoring alone does not enforce a rule.",
+    "unscored": true
+  },
+  {
+    "task": "4.1",
+    "domain": "billing",
+    "q": "A queue worker can be interrupted with little lost work and can use multiple instance types. Which pricing option fits this part of the fleet?",
+    "o": [
+      "Spot Instances",
+      "Savings Plans",
+      "On-Demand Instances",
+      "On-Demand Capacity Reservation"
+    ],
+    "a": 0,
+    "e": "Spot Instances. Spot uses spare capacity and can be interrupted. A batch job should checkpoint progress or safely repeat a unit of work. Compare cost per completed job when retries matter. Keep baseline capacity separate from interruptible workers.",
+    "unscored": true
+  },
+  {
+    "task": "3.8",
+    "domain": "technology",
+    "q": "Two consumers each need the complete order feed and must tolerate independent periods of downtime. Which two components together meet these requirements?",
+    "o": [
+      "One DNS record for both consumers",
+      "An SNS topic with both destinations subscribed",
+      "A shared local file on the producer’s instance",
+      "A separate SQS queue for each consumer",
+      "One shared queue from which both consumers remove messages"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "SNS fans out a copy. Each queue then retains its consumer’s work. A single shared queue distributes work across competing consumers."
+  },
+  {
+    "task": "3.2",
+    "domain": "technology",
+    "q": "A design already spans zones, but must recover from failure of an entire geographic AWS deployment. Which additional unit should host its recovery environment?",
+    "o": [
+      "AWS Local Zone",
+      "CloudFront edge locations",
+      "AWS Region",
+      "Availability Zones"
+    ],
+    "a": 2,
+    "e": "AWS Region. Start placement with the required country or geography, service availability, latency and cost. Disaster recovery across Regions also requires data replication, sufficient permissions and a tested way to direct traffic to the surviving location.",
+    "unscored": true
+  },
+  {
+    "task": "4.3",
+    "domain": "billing",
+    "q": "A reviewer wants to examine AWS best-practice check results and follow up on flagged resources. Where should they look?",
+    "o": [
+      "AWS re:Post",
+      "AWS Trusted Advisor",
+      "AWS Health Dashboard",
+      "AWS Support Center"
+    ],
+    "a": 1,
+    "e": "AWS Trusted Advisor. Trusted Advisor runs checks against an account and offers recommendations such as cost, security or service quota improvements. Available checks depend on support entitlements. Treat a recommendation as a lead to investigate against actual needs and ownership."
+  },
+  {
+    "task": "3.5",
+    "domain": "technology",
+    "q": "An organization wants DNS answers to direct users to a healthy endpoint. Which service manages these routing policies?",
+    "o": [
+      "AWS Direct Connect",
+      "Security group",
+      "Amazon Route 53",
+      "Network ACL"
+    ],
+    "a": 2,
+    "e": "Amazon Route 53. DNS resolves names and can select a destination according to routing policy and health. A VPC route table forwards packets inside a network. Neither service opens an application port on a network interface."
+  },
+  {
+    "task": "1.3",
+    "domain": "concepts",
+    "q": "The first phase runs the unchanged payroll service on EC2 and defers redesign. What strategy is this?",
+    "o": [
+      "Retire",
+      "AWS Cloud Adoption Framework",
+      "Replatform",
+      "Rehost"
+    ],
+    "a": 3,
+    "e": "Rehost. Move an existing application to cloud infrastructure with little change to its architecture. This can meet a near-term exit date but usually preserves existing operating burdens.",
+    "unscored": true
+  },
+  {
+    "task": "4.2",
+    "domain": "billing",
+    "q": "A consolidated invoice rises while usage in the team’s own account stays flat. Which investigation best tests whether another account drove the increase?",
+    "o": [
+      "Create a new budget for the same amount as the old invoice",
+      "Compare costs grouped by linked account over the two billing periods",
+      "Read the current list of security groups in the team account",
+      "Estimate the price of an unused instance type"
+    ],
+    "a": 1,
+    "e": "Grouping the consolidated billing data by account identifies which accounts contributed to the change before examining their underlying usage."
+  },
+  {
+    "task": "1.2",
+    "domain": "concepts",
+    "q": "A design review compares monthly costs of alternatives that already meet service targets. Which pillar is being evaluated?",
+    "o": [
+      "Security",
+      "Operational excellence",
+      "Reliability",
+      "Cost optimization"
+    ],
+    "a": 3,
+    "e": "Cost optimization. Compare spending with delivered value. Remove unused resources and measure the effect on service requirements. Sustainability also considers environmental impact. Security protects systems and information."
+  },
+  {
+    "task": "2.3",
+    "domain": "security",
+    "q": "A review finds obsolete write permissions after an employee changes roles. What principle supports removing them?",
+    "o": [
+      "Apply least privilege",
+      "IAM policy",
+      "Protect root access with MFA and avoid routine use",
+      "Root user"
+    ],
+    "a": 0,
+    "e": "Apply least privilege. Start from the actions, resources and conditions the job requires. A managed or custom IAM policy can grant this scope. Review unused access and remove it when job duties change."
+  },
+  {
+    "task": "4.2",
+    "domain": "billing",
+    "q": "A startup wants to define a monthly target and alert before forecast costs exceed it. Which tool should it configure?",
+    "o": [
+      "AWS Pricing Calculator",
+      "AWS Cost and Usage Report",
+      "AWS Budgets",
+      "AWS Cost Explorer"
+    ],
+    "a": 2,
+    "e": "AWS Budgets. Define an actual or forecasted threshold and send a notification to an owner. Check which accounts, services or tags are included. A budget alert is a signal with reporting delay and does not by itself cap consumption.",
+    "unscored": true
+  },
+  {
+    "task": "4.2",
+    "domain": "billing",
+    "q": "Before moving a system, finance wants estimates for two proposed configurations. Which service should produce them?",
+    "o": [
+      "AWS Budgets",
+      "AWS Cost Explorer",
+      "AWS Cost and Usage Report",
+      "AWS Pricing Calculator"
+    ],
+    "a": 3,
+    "e": "AWS Pricing Calculator. Model a proposed workload using the Region, expected hours, quantity, storage tier and transfer. Include the assumptions with the estimate. A calculator estimates prospective usage. It does not import proof that the application actually used those resources."
+  },
+  {
+    "task": "3.6",
+    "domain": "technology",
+    "q": "Multiple compute workers expect shared POSIX filesystem semantics through NFS. Which option should they use?",
+    "o": [
+      "Amazon EFS",
+      "Amazon EBS",
+      "Amazon EC2 instance store",
+      "Amazon S3"
+    ],
+    "a": 0,
+    "e": "Amazon EFS. Multiple Linux instances can mount the same managed NFS filesystem. Check mount targets and network permissions. FSx offers other managed file-system families, including Windows File Server when the application requires SMB and Windows integration."
+  },
+  {
+    "task": "4.3",
+    "domain": "billing",
+    "q": "An administrator needs the account-specific notice for upcoming AWS maintenance. Where should they look first?",
+    "o": [
+      "AWS re:Post",
+      "AWS Support Center",
+      "AWS Trusted Advisor",
+      "AWS Health Dashboard"
+    ],
+    "a": 3,
+    "e": "AWS Health Dashboard. Check whether a published event applies to the account, Region and resources. Use the account view for personalized events and the public service health view for broad status. A support case is appropriate for an issue that needs investigation."
+  },
+  {
+    "task": "3.3",
+    "domain": "technology",
+    "q": "A developer has a short event handler and wants AWS to provision its execution environment for each burst. Which service fits?",
+    "o": [
+      "AWS Fargate",
+      "Amazon EKS on EC2",
+      "AWS Lambda",
+      "Amazon EC2"
+    ],
+    "a": 2,
+    "e": "AWS Lambda. A function runs in response to an event. Keep state outside the invocation and design for retries. The managed runtime removes the need to provision servers, but the function still needs permissions, configuration and a suitable execution duration."
+  },
+  {
+    "task": "2.4",
+    "domain": "security",
+    "q": "Unusual activity needs a threat finding that analysts can investigate. Which AWS detection service is relevant?",
+    "o": [
+      "Amazon GuardDuty",
+      "Amazon Inspector",
+      "AWS Firewall Manager",
+      "AWS WAF"
+    ],
+    "a": 0,
+    "e": "Amazon GuardDuty. GuardDuty analyzes supported data sources to identify potential threats. Findings need triage. Security Hub can bring security findings together. Inspector assesses software vulnerabilities on supported workloads."
+  },
+  {
+    "task": "4.1",
+    "domain": "billing",
+    "q": "A stable compute fleet needs a lower effective rate, while a future launch separately needs matching EC2 slots in one zone. Which pair should the buyer evaluate?",
+    "o": [
+      "A Savings Plan for eligible steady usage and a matching Capacity Reservation for the launch",
+      "Only a Spot request because it cannot be interrupted after launch",
+      "Only a Savings Plan because it guarantees physical capacity in any zone",
+      "A billing budget and a public DNS record"
+    ],
+    "a": 0,
+    "e": "Cost commitment and capacity assurance are separate requirements. Eligible usage can benefit from a Savings Plan, while the zonal reservation addresses available slots."
+  },
+  {
+    "task": "3.1",
+    "domain": "technology",
+    "q": "An engineer wants to preview how an infrastructure template would change a running stack. Which service provides change sets?",
+    "o": [
+      "AWS Management Console",
+      "An AWS SDK",
+      "AWS CloudFormation",
+      "AWS CLI"
+    ],
+    "a": 2,
+    "e": "AWS CloudFormation. Store a declarative template in source control, review the proposed change set, and apply it as a stack. Repeating a series of console clicks makes it harder to discover which parameter differed between environments.",
+    "unscored": true
+  },
+  {
+    "task": "3.4",
+    "domain": "technology",
+    "q": "A cache outage increases load but also reveals that some orders existed only in memory. Which design change addresses the durability flaw?",
+    "o": [
+      "Persist committed orders in the authoritative database and rebuild cache entries from it",
+      "Increase cache TTL and continue acknowledging memory-only orders",
+      "Increase the number of readers without altering the write path",
+      "Enable CDN caching for order submissions"
+    ],
+    "a": 0,
+    "e": "Data required after a cache loss needs durable authoritative storage. A longer TTL does not establish a durable system of record."
+  },
+  {
+    "task": "2.2",
+    "domain": "security",
+    "q": "A procurement review requests a published AWS audit report rather than a history of IAM actions. What should the owner open?",
+    "o": [
+      "Amazon Inspector",
+      "AWS CloudTrail",
+      "TLS on the connection",
+      "AWS Artifact"
+    ],
+    "a": 3,
+    "e": "AWS Artifact. Artifact provides on-demand access to AWS compliance reports and certain agreements. A provider report documents a defined service and period. It does not certify the customer’s application or data flows.",
+    "unscored": true
+  },
+  {
+    "task": "1.2",
+    "domain": "concepts",
+    "q": "An operations team measures deployment quality and turns incident findings into repeatable procedures. Which pillar is it applying?",
+    "o": [
+      "Sustainability",
+      "Operational excellence",
+      "Reliability",
+      "Performance efficiency"
+    ],
+    "a": 1,
+    "e": "Operational excellence. Monitoring, small reversible changes and reviews of operating events improve how a team runs a workload. A clear runbook includes an owner, evidence and a rollback decision.",
+    "unscored": true
+  },
+  {
+    "task": "2.2",
+    "domain": "security",
+    "q": "A provider report covers the platform, but a customer must protect data crossing its network path. Which connection control fits?",
+    "o": [
+      "TLS on the connection",
+      "Amazon CloudWatch",
+      "AWS Config",
+      "AWS Security Hub"
+    ],
+    "a": 0,
+    "e": "TLS on the connection. Use transport encryption to protect data between endpoints. Encryption at rest uses a different mechanism, often with keys managed through AWS KMS. Verify that every hop handling sensitive data meets the applicable requirement."
+  },
+  {
+    "task": "3.8",
+    "domain": "technology",
+    "q": "An operations team wants to add new subscribers to alert fan-out without changing the producing application. What service provides this subscription model?",
+    "o": [
+      "Amazon SQS",
+      "Amazon SES",
+      "Amazon EventBridge",
+      "Amazon SNS"
+    ],
+    "a": 3,
+    "e": "Amazon SNS. A publisher can send one notification to a topic with multiple subscribers. Give each independent consumer its own SQS subscription queue when it must retain work. Email delivery for transactional messages is a separate SES use case."
+  },
+  {
+    "task": "2.1",
+    "domain": "security",
+    "q": "A serverless package includes an outdated third-party dependency. Which side of the responsibility boundary owns the package?",
+    "o": [
+      "AWS patches a managed host",
+      "Customer patches the EC2 guest OS",
+      "Customer maintains function code and its packaged dependencies",
+      "AWS protects the physical infrastructure"
+    ],
+    "a": 2,
+    "e": "Customer maintains function code and its packaged dependencies. Lambda removes the need to administer the host. A vulnerable package bundled by the team remains part of its deployment. Select a supported runtime and review its update behavior."
+  },
+  {
+    "task": "2.3",
+    "domain": "security",
+    "q": "A short-lived workload needs credentials that rotate without storing a long-lived IAM user key. Which identity mechanism fits?",
+    "o": [
+      "Root user",
+      "IAM role",
+      "AWS Secrets Manager",
+      "Apply least privilege"
+    ],
+    "a": 1,
+    "e": "IAM role. A role supplies temporary credentials to an authorized principal. Workloads on EC2 can use an instance role. Cross-account access also needs a trust relationship and permission to assume the role.",
+    "unscored": true
+  },
+  {
+    "task": "1.3",
+    "domain": "concepts",
+    "q": "Executives want cloud adoption outcomes and a cross-functional transformation plan. Which AWS resource structures that discussion?",
+    "o": [
+      "Replatform",
+      "Retire",
+      "Refactor",
+      "AWS Cloud Adoption Framework"
+    ],
+    "a": 3,
+    "e": "AWS Cloud Adoption Framework. AWS CAF organizes business, people, governance, platform, security and operations perspectives. Map capability gaps to outcomes such as reduced risk, increased revenue or improved operating efficiency. Replication tools move data after the organization selects a migration path."
+  },
+  {
+    "task": "2.2",
+    "domain": "security",
+    "q": "A change ticket must be matched to the principal that submitted a management API call. Where should the auditor look?",
+    "o": [
+      "AWS Artifact",
+      "Amazon CloudWatch",
+      "AWS CloudTrail",
+      "TLS on the connection"
+    ],
+    "a": 2,
+    "e": "AWS CloudTrail. CloudTrail records account activity such as API calls and the identities making them. Configure retention and relevant events for the question under investigation. Request histories and performance metrics answer different questions."
+  },
+  {
+    "task": "3.6",
+    "domain": "technology",
+    "q": "A server expects to format and mount a persistent virtual disk. Which AWS storage should it use?",
+    "o": [
+      "Amazon EC2 instance store",
+      "Amazon EFS",
+      "Amazon EBS",
+      "Amazon S3"
+    ],
+    "a": 2,
+    "e": "Amazon EBS. An EBS volume provides block storage in its Availability Zone and can persist independently of an EC2 instance. Snapshots provide recovery points. Verify the termination setting before assuming a volume will survive instance deletion."
+  },
+  {
+    "task": "2.2",
+    "domain": "security",
+    "q": "A reviewer asks when a bucket’s recorded configuration ceased to meet a rule. Which service supplies configuration history?",
+    "o": [
+      "Amazon Inspector",
+      "AWS Config",
+      "AWS Security Hub",
+      "Amazon CloudWatch"
+    ],
+    "a": 1,
+    "e": "AWS Config. Config records supported resource configurations and evaluates rules. A configuration timeline can show when a resource was out of compliance. CloudTrail supplies the associated API event if actor details are needed."
+  },
+  {
+    "task": "1.1",
+    "domain": "concepts",
+    "q": "Customers far from the only application region see high round-trip times. Which cloud benefit enables moving service nearer to them?",
+    "o": [
+      "High availability",
+      "Global reach",
+      "Economies of scale",
+      "Elasticity"
+    ],
+    "a": 1,
+    "e": "Global reach. Deploying in a suitable region closer to users can reduce network distance and time to market. Check data-location rules and measure latency for the complete request."
+  },
+  {
+    "task": "1.3",
+    "domain": "concepts",
+    "q": "The company funds an application rewrite to benefit from managed event-driven services. Which approach is it taking?",
+    "o": [
+      "AWS Cloud Adoption Framework",
+      "Retire",
+      "Replatform",
+      "Refactor"
+    ],
+    "a": 3,
+    "e": "Refactor. Rework architecture or code when an existing application cannot meet a new requirement. The return must justify development time, migration risk and new operational skills."
+  },
+  {
+    "task": "2.4",
+    "domain": "security",
+    "q": "A team distinguishes web request filtering from AWS’s DDoS protection offering. Which product is the latter?",
+    "o": [
+      "AWS WAF",
+      "AWS Firewall Manager",
+      "AWS Shield",
+      "AWS Marketplace"
+    ],
+    "a": 2,
+    "e": "AWS Shield. Shield provides DDoS protection. Evaluate supported resources and protection levels for the workload. Application request rules can complement volumetric protection."
+  },
+  {
+    "task": "1.1",
+    "domain": "concepts",
+    "q": "An architect measures service continuity during loss of a location. Which cloud benefit is under test?",
+    "o": [
+      "Vertical scaling",
+      "High availability",
+      "Global reach",
+      "Economies of scale"
+    ],
+    "a": 1,
+    "e": "High availability. A highly available application has healthy capacity that can continue serving through an expected fault. Redundant instances alone do little if they all depend on the same failed database."
+  },
+  {
+    "task": "2.1",
+    "domain": "security",
+    "q": "Which task is performed as part of the managed database platform while the customer continues managing SQL permissions?",
+    "o": [
+      "Customer classifies data and controls access",
+      "AWS protects the physical infrastructure",
+      "AWS manages the underlying RDS host and engine maintenance",
+      "Customer maintains function code and its packaged dependencies"
+    ],
+    "a": 2,
+    "e": "AWS manages the underlying RDS host and engine maintenance. RDS performs host maintenance and managed engine patching within supported settings and maintenance policies. Customers still manage database users, schema, data classification and configuration choices."
+  },
+  {
+    "task": "3.6",
+    "domain": "technology",
+    "q": "A system writes immutable media assets and reads them by object key. Which service provides this storage interface?",
+    "o": [
+      "Amazon EFS",
+      "Amazon EBS",
+      "Amazon EC2 instance store",
+      "Amazon S3"
+    ],
+    "a": 3,
+    "e": "Amazon S3. Use an object key and API to store files such as images or backups. Compare access frequency, retrieval time, requests and minimum storage durations before selecting a class. A lifecycle rule can transition objects as they age.",
+    "unscored": true
+  },
+  {
+    "task": "3.5",
+    "domain": "technology",
+    "q": "A connection works in one direction after an engineer changes a subnet ACL. Which two properties matter when comparing it with a security group?",
+    "o": [
+      "A security group has numbered explicit deny rules",
+      "An ACL is attached only to one application process",
+      "A security group tracks allowed connections",
+      "A DNS record bypasses both controls",
+      "A network ACL evaluates return traffic independently"
+    ],
+    "a": [
+      2,
+      4
+    ],
+    "e": "Subnet ACLs are stateless and process ordered rules. Security groups are stateful allow controls associated with interfaces."
+  },
+  {
+    "task": "3.7",
+    "domain": "technology",
+    "q": "An auditor wants to run a one-time SQL aggregation over archived CSV objects in S3. Which service executes the query?",
+    "o": [
+      "AWS Glue",
+      "Amazon Athena",
+      "Amazon SageMaker AI",
+      "Amazon Lex"
+    ],
+    "a": 1,
+    "e": "Amazon Athena. Athena can run SQL over a dataset in S3 without loading it into a traditional database. Organize files into useful partitions and suitable formats. Glue can catalog the schema and transform data, while Amazon Quick can present an interactive dashboard."
+  },
+  {
+    "task": "3.4",
+    "domain": "technology",
+    "q": "A line-of-business application needs foreign keys and managed database backups. Which of these fits?",
+    "o": [
+      "Amazon DynamoDB",
+      "Amazon RDS",
+      "Amazon Redshift",
+      "Amazon ElastiCache"
+    ],
+    "a": 1,
+    "e": "Amazon RDS. A relational engine suits joins and transactions across related records. RDS manages infrastructure tasks such as backups and patching within the service boundary. The customer still owns schema design, access and query performance. Aurora is a managed relational alternative.",
+    "unscored": true
+  },
+  {
+    "task": "3.3",
+    "domain": "technology",
+    "q": "Operators already built an ECS task definition and want to remove EC2 host management. Which compute choice satisfies them?",
+    "o": [
+      "Amazon EC2",
+      "Amazon EKS on EC2",
+      "AWS Fargate",
+      "AWS Lambda"
+    ],
+    "a": 2,
+    "e": "AWS Fargate. Fargate supplies compute for container tasks or pods without requiring the team to operate worker instances. ECS and EKS provide orchestration. Specify the image, resource requirements, networking and task permissions."
+  },
+  {
+    "task": "2.1",
+    "domain": "security",
+    "q": "For a Linux application on EC2, which two duties belong to the customer?",
+    "o": [
+      "Secure access to the AWS datacenter floor",
+      "Maintain libraries packaged with the application",
+      "Patch the provider’s hypervisor",
+      "Apply guest operating system security updates",
+      "Replace failed physical memory on the host"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "EC2 gives the customer control of the guest and its installed software. AWS operates the virtualization layer and physical facility."
+  },
+  {
+    "task": "2.4",
+    "domain": "security",
+    "q": "An engineering team needs a managed vulnerability assessment service rather than a provider audit report. What fits?",
+    "o": [
+      "AWS Shield",
+      "AWS Firewall Manager",
+      "AWS Marketplace",
+      "Amazon Inspector"
+    ],
+    "a": 3,
+    "e": "Amazon Inspector. Inspector assesses supported workloads for software vulnerabilities and certain exposure conditions. For third-party products consult AWS Marketplace. AWS security documentation, blogs and re:Post provide service-specific guidance."
+  },
+  {
+    "task": "2.1",
+    "domain": "security",
+    "q": "A document is encrypted but a broad policy allows unnecessary readers. Which responsibility remains with the tenant?",
+    "o": [
+      "AWS protects the physical infrastructure",
+      "Customer chooses data access policies",
+      "Customer classifies data and controls access",
+      "AWS manages the underlying RDS host and engine maintenance"
+    ],
+    "a": 2,
+    "e": "Customer classifies data and controls access. The customer knows what information its objects contain and who may read it. Storage encryption by the provider cannot replace authorization decisions about legitimate readers."
+  }
+]

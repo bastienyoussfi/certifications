@@ -1,0 +1,67 @@
+[
+  {
+    "task": "4.1",
+    "domain": "billing",
+    "q": "A batch processor can lose workers and resume from checkpoints. Which purchase option uses spare capacity?",
+    "o": [
+      "Spot Instances",
+      "On-Demand Capacity Reservation",
+      "Savings Plans",
+      "On-Demand Instances"
+    ],
+    "a": 0,
+    "e": "Spot Instances. Spot uses spare capacity and can be interrupted. A batch job should checkpoint progress or safely repeat a unit of work. Compare cost per completed job when retries matter. Keep baseline capacity separate from interruptible workers."
+  },
+  {
+    "task": "4.1",
+    "domain": "billing",
+    "q": "Which option discounts eligible compute in return for a consistent hourly spending commitment?",
+    "o": [
+      "Spot Instances",
+      "Savings Plans",
+      "On-Demand Capacity Reservation",
+      "On-Demand Instances"
+    ],
+    "a": 1,
+    "e": "Savings Plans. A Savings Plan exchanges a commitment to an eligible amount of hourly usage for lower prices. Measure a durable baseline first. The commitment is a billing decision and alone does not guarantee capacity in a chosen zone."
+  },
+  {
+    "task": "4.1",
+    "domain": "billing",
+    "q": "An event needs EC2 capacity guaranteed in a particular Availability Zone. Which option addresses that requirement directly?",
+    "o": [
+      "On-Demand Instances",
+      "Spot Instances",
+      "Savings Plans",
+      "On-Demand Capacity Reservation"
+    ],
+    "a": 3,
+    "e": "On-Demand Capacity Reservation. A Capacity Reservation secures matching EC2 capacity in a specific zone. You can pay for unused reserved capacity. Confirm the workload actually needs a capacity guarantee and compare that requirement separately with any available billing discount."
+  },
+  {
+    "task": "4.1",
+    "domain": "billing",
+    "q": "A team proposes a long commitment based on one exceptional sales day. Which evidence should it collect first?",
+    "o": [
+      "The original load test’s peak concurrency alone",
+      "The largest instance used at any point in the launch",
+      "A representative baseline of eligible hourly usage",
+      "Only the lowest advertised rate across all Regions"
+    ],
+    "a": 2,
+    "e": "The commitment applies across its term. A single burst can overstate how much usage will consistently receive the benefit."
+  },
+  {
+    "task": "4.1",
+    "domain": "billing",
+    "q": "A storage price comparison includes only monthly capacity. Which omitted factor matters for regularly retrieved archived objects?",
+    "o": [
+      "Retrieval charges and relevant duration or request charges",
+      "Whether the archive is attached to a compute Savings Plan",
+      "The reserve capacity price for an unrelated EC2 instance",
+      "The number of IAM groups in the billing account"
+    ],
+    "a": 0,
+    "e": "Storage economics includes access, duration and transfer patterns as well as stored capacity."
+  }
+]

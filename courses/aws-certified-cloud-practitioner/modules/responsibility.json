@@ -1,0 +1,67 @@
+[
+  {
+    "task": "2.1",
+    "domain": "security",
+    "q": "Who maintains the physical security controls around AWS datacenter hardware?",
+    "o": [
+      "AWS protects the physical infrastructure",
+      "Customer maintains function code and its packaged dependencies",
+      "Customer classifies data and controls access",
+      "Customer chooses data access policies"
+    ],
+    "a": 0,
+    "e": "AWS protects the physical infrastructure. AWS operates datacenter buildings, physical hosts and the underlying virtualization infrastructure. Customers control the workloads they deploy and should use assurance documentation for facility-level evidence."
+  },
+  {
+    "task": "2.1",
+    "domain": "security",
+    "q": "A security update is released for Linux installed inside a customer-managed EC2 instance. Who applies it?",
+    "o": [
+      "AWS protects the physical infrastructure",
+      "Customer patches the EC2 guest OS",
+      "Customer chooses data access policies",
+      "Customer classifies data and controls access"
+    ],
+    "a": 1,
+    "e": "Customer patches the EC2 guest OS. With EC2 the customer operates the guest, including hardening, updates and installed applications. AWS manages the underlying hardware. Managed services change that boundary."
+  },
+  {
+    "task": "2.1",
+    "domain": "security",
+    "q": "A team moves a database from EC2 to RDS. Which maintenance responsibility moves toward AWS?",
+    "o": [
+      "Customer classifies data and controls access",
+      "AWS manages the underlying RDS host and engine maintenance",
+      "Customer chooses data access policies",
+      "AWS protects the physical infrastructure"
+    ],
+    "a": 1,
+    "e": "AWS manages the underlying RDS host and engine maintenance. RDS performs host maintenance and managed engine patching within supported settings and maintenance policies. Customers still manage database users, schema, data classification and configuration choices."
+  },
+  {
+    "task": "2.1",
+    "domain": "security",
+    "q": "A vulnerable library is bundled in a function deployment ZIP. Which responsibility applies?",
+    "o": [
+      "Customer patches the EC2 guest OS",
+      "AWS protects the physical infrastructure",
+      "Customer maintains function code and its packaged dependencies",
+      "AWS manages the underlying RDS host and engine maintenance"
+    ],
+    "a": 2,
+    "e": "Customer maintains function code and its packaged dependencies. Lambda removes the need to administer the host. A vulnerable package bundled by the team remains part of its deployment. Select a supported runtime and review its update behavior."
+  },
+  {
+    "task": "2.1",
+    "domain": "security",
+    "q": "A bucket holds support records with different confidentiality requirements. Who determines classification and access?",
+    "o": [
+      "AWS manages the underlying RDS host and engine maintenance",
+      "Customer chooses data access policies",
+      "AWS patches a managed host",
+      "Customer classifies data and controls access"
+    ],
+    "a": 3,
+    "e": "Customer classifies data and controls access. The customer knows what information its objects contain and who may read it. Storage encryption by the provider cannot replace authorization decisions about legitimate readers."
+  }
+]

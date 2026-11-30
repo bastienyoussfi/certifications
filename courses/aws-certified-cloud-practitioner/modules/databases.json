@@ -1,0 +1,67 @@
+[
+  {
+    "task": "3.4",
+    "domain": "technology",
+    "q": "A purchasing system needs SQL joins and a managed relational engine. Which service fits?",
+    "o": [
+      "Amazon DynamoDB",
+      "Amazon ElastiCache",
+      "Amazon Redshift",
+      "Amazon RDS"
+    ],
+    "a": 3,
+    "e": "Amazon RDS. A relational engine suits joins and transactions across related records. RDS manages infrastructure tasks such as backups and patching within the service boundary. The customer still owns schema design, access and query performance. Aurora is a managed relational alternative."
+  },
+  {
+    "task": "3.4",
+    "domain": "technology",
+    "q": "A game stores a small player record accessed by player ID and needs a managed key-value database. Which service fits?",
+    "o": [
+      "Amazon ElastiCache",
+      "Amazon Redshift",
+      "Amazon DynamoDB",
+      "Amazon RDS"
+    ],
+    "a": 2,
+    "e": "Amazon DynamoDB. Start a key-value design with the reads and writes that must be fast. Pick partition keys that spread demand. Rebuilding an application that depends on arbitrary joins can cost more than any infrastructure savings."
+  },
+  {
+    "task": "3.4",
+    "domain": "technology",
+    "q": "Repeated reads of the same product record overload a database. Which managed in-memory service can cache it?",
+    "o": [
+      "Amazon Redshift",
+      "Amazon RDS",
+      "Amazon DynamoDB",
+      "Amazon ElastiCache"
+    ],
+    "a": 3,
+    "e": "Amazon ElastiCache. Cache frequently read data in memory to take pressure off the durable database. Define expiration and a miss path. A stale cache needs a freshness strategy and cannot replace the original database simply by adding memory."
+  },
+  {
+    "task": "3.4",
+    "domain": "technology",
+    "q": "A database requires an unsupported engine extension and OS-level control. Which trade-off most directly follows from hosting it on EC2?",
+    "o": [
+      "The team takes responsibility for guest and database operations",
+      "The team no longer needs a recovery plan",
+      "AWS automatically converts its schema to DynamoDB",
+      "Managed RDS backups cover it automatically"
+    ],
+    "a": 0,
+    "e": "Running a database on EC2 restores flexibility but also transfers more patching, backup and recovery work to the customer."
+  },
+  {
+    "task": "3.4",
+    "domain": "technology",
+    "q": "A team copies a source database once, then leaves writes active for a week. What must it resolve before final cutover?",
+    "o": [
+      "Whether DNS records can point at the new host",
+      "Whether the original snapshot is retained in a cheaper tier",
+      "How changes since the copy reach the target and are validated",
+      "Whether the initial copy included the schema"
+    ],
+    "a": 2,
+    "e": "Initial loading and ongoing replication are separate stages. Uncaptured changes can produce stale data."
+  }
+]

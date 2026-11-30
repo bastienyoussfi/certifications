@@ -1,0 +1,67 @@
+[
+  {
+    "task": "3.5",
+    "domain": "technology",
+    "q": "Which stateful control allows an application port on a specific EC2 network interface?",
+    "o": [
+      "Security group",
+      "AWS Direct Connect",
+      "Network ACL",
+      "Amazon Route 53"
+    ],
+    "a": 0,
+    "e": "Security group. A security group controls allowed traffic on associated network interfaces and tracks connection state. A subnet network ACL is stateless and can explicitly deny traffic. A route tells traffic where to go but does not grant application access."
+  },
+  {
+    "task": "3.5",
+    "domain": "technology",
+    "q": "A company wants a dedicated network connection from its premises to AWS. Which service should it procure?",
+    "o": [
+      "Security group",
+      "Network ACL",
+      "AWS Direct Connect",
+      "Amazon Route 53"
+    ],
+    "a": 2,
+    "e": "AWS Direct Connect. Use Direct Connect for a dedicated network connection between the premises and AWS. A Site-to-Site VPN can use the public internet with encryption. Decide separately how to encrypt the private path and how connectivity survives an outage."
+  },
+  {
+    "task": "3.5",
+    "domain": "technology",
+    "q": "A team wants authoritative public DNS with health-based routing for an application. Which service fits?",
+    "o": [
+      "Network ACL",
+      "Amazon Route 53",
+      "Security group",
+      "AWS Direct Connect"
+    ],
+    "a": 1,
+    "e": "Amazon Route 53. DNS resolves names and can select a destination according to routing policy and health. A VPC route table forwards packets inside a network. Neither service opens an application port on a network interface."
+  },
+  {
+    "task": "3.5",
+    "domain": "technology",
+    "q": "A small office accepts an encrypted tunnel over its existing internet connection. Which service is the natural starting point?",
+    "o": [
+      "AWS Site-to-Site VPN",
+      "Amazon EFS",
+      "A new Direct Connect circuit as a mandatory first step",
+      "AWS Artifact"
+    ],
+    "a": 0,
+    "e": "A site-to-site VPN provides encrypted connectivity over the internet and does not inherently require a dedicated circuit."
+  },
+  {
+    "task": "3.5",
+    "domain": "technology",
+    "q": "A server is allowed by its security group but its subnet has no route to the destination network. What should the operator inspect?",
+    "o": [
+      "Its Cost Explorer filter",
+      "The subnet route table and target gateway or connection",
+      "The S3 lifecycle policy",
+      "The root user’s billing address"
+    ],
+    "a": 1,
+    "e": "Permissions do not create reachability. Routing determines the network next hop."
+  }
+]

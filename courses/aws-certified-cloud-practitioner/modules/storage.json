@@ -1,0 +1,67 @@
+[
+  {
+    "task": "3.6",
+    "domain": "technology",
+    "q": "A publisher stores images by key and wants a lifecycle rule for older objects. Which storage service fits?",
+    "o": [
+      "Amazon EC2 instance store",
+      "Amazon EFS",
+      "Amazon S3",
+      "Amazon EBS"
+    ],
+    "a": 2,
+    "e": "Amazon S3. Use an object key and API to store files such as images or backups. Compare access frequency, retrieval time, requests and minimum storage durations before selecting a class. A lifecycle rule can transition objects as they age."
+  },
+  {
+    "task": "3.6",
+    "domain": "technology",
+    "q": "An EC2 database needs a persistent block device for its filesystem. Which service provides it?",
+    "o": [
+      "Amazon S3",
+      "Amazon EC2 instance store",
+      "Amazon EFS",
+      "Amazon EBS"
+    ],
+    "a": 3,
+    "e": "Amazon EBS. An EBS volume provides block storage in its Availability Zone and can persist independently of an EC2 instance. Snapshots provide recovery points. Verify the termination setting before assuming a volume will survive instance deletion."
+  },
+  {
+    "task": "3.6",
+    "domain": "technology",
+    "q": "Several Linux instances need concurrent access to the same managed NFS directory. Which service fits?",
+    "o": [
+      "Amazon S3",
+      "Amazon EBS",
+      "Amazon EC2 instance store",
+      "Amazon EFS"
+    ],
+    "a": 3,
+    "e": "Amazon EFS. Multiple Linux instances can mount the same managed NFS filesystem. Check mount targets and network permissions. FSx offers other managed file-system families, including Windows File Server when the application requires SMB and Windows integration."
+  },
+  {
+    "task": "3.6",
+    "domain": "technology",
+    "q": "A backup restore works, but archived objects take too long to retrieve for urgent requests. Which assumption was wrong?",
+    "o": [
+      "Object versioning tracked changes to object contents",
+      "The filesystem mount supported enough concurrent clients",
+      "The compute fleet had enough baseline CPU",
+      "The chosen storage class’s retrieval time met the access requirement"
+    ],
+    "a": 3,
+    "e": "Availability of a recovery point and meeting a retrieval-time objective are different requirements."
+  },
+  {
+    "task": "3.6",
+    "domain": "technology",
+    "q": "A Windows application requires a managed Windows file server with SMB integration. Which service should the architect evaluate?",
+    "o": [
+      "An SNS topic",
+      "An EC2 instance store with no file server",
+      "An S3 Glacier archive",
+      "Amazon FSx for Windows File Server"
+    ],
+    "a": 3,
+    "e": "FSx offers a managed Windows filesystem that supports the required file-sharing protocol."
+  }
+]

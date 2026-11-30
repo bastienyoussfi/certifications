@@ -1,0 +1,26 @@
+<h2 id="task-2-4">An external auditor needs temporary access</h2>
+<p>An auditor signs in successfully but cannot read a resource group. The company requires additional verification for unusual sign-ins and wants access removed at the end of the engagement. Trace the decision chain.</p>
+<h3 id="skill-2-4-1">Cloud directory and managed domains</h3>
+<p>Entra ID provides cloud identity for applications and tenants. Entra Domain Services supplies managed domain capabilities, including domain join, LDAP and Kerberos, for legacy applications that need those protocols.</p>
+<h3 id="skill-2-4-2">Verifying a user</h3>
+<p>MFA combines factors from distinct categories. Single sign-on lets users reuse an authenticated session across apps. Passwordless sign-in removes a reusable password and may itself use multiple factors.</p>
+<h3 id="skill-2-4-3">Inviting a partner</h3>
+<p>Collaboration can give a partner access using an identity associated with its home organization. Limit its assigned rights and review access when the project ends.</p>
+<h3 id="skill-2-4-4">Evaluating sign-in context</h3>
+<p>Conditional Access evaluates signals such as user, device and location and applies a grant or block decision. A policy can require MFA or a compliant device for a sensitive application.</p>
+<h3 id="skill-2-4-5">Granting resource permissions</h3>
+<p>Azure RBAC binds a security principal, a role definition and a scope. A successful sign-in identifies the requester. A role assignment controls allowed management or data operations.</p>
+<h3 id="skill-2-4-6">Verifying every access path</h3>
+<p>Explicit verification, least privilege and assuming breach guide access decisions. A request originating on a corporate network still needs an authenticated identity and appropriate authorization.</p>
+<h3 id="skill-2-4-7">Layering safeguards</h3>
+<p>Use controls at multiple layers, including identity, perimeter, network, compute, application and data. A failure at one layer should leave other controls capable of limiting the impact.</p>
+<h3 id="skill-2-4-8">Assessing cloud security posture</h3>
+<p>Defender for Cloud provides security-posture recommendations and workload protection capabilities. Review recommendations in context and assign remediation to the resource owner.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Use an appropriate external identity, evaluate Conditional Access for sign-in conditions and grant a scoped reader role through Azure RBAC. MFA adds proof of identity. Passwordless sign-in and SSO change the authentication experience, but neither establishes permission to a particular resource. Review the assignment when the engagement ends.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>Where do legacy directory protocols and security posture fit?</p><details><summary>Check your answer</summary><p>Entra ID supplies the cloud directory. Entra Domain Services offers managed domain capabilities such as domain join and LDAP for compatible legacy workloads. Defender for Cloud evaluates posture and workload protection. Verify each request and combine identity controls with network and data controls.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>Directory and sign-in examples distinguish identity, authentication and domain services. Match a legacy domain dependency to the directory service it actually needs. <a href="https://www.youtube.com/watch?v=5abffC-K40c&amp;t=12790s">Microsoft Entra ID · 3:33:10</a>.</p>
+<p>Zero Trust and layered controls are illustrated alongside workload security. Ask what would still protect data if one perimeter check failed. <a href="https://www.youtube.com/watch?v=5abffC-K40c&amp;t=13786s">Security · 3:49:46</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900#describe-azure-identity-access-and-security">Microsoft exam guide for this objective</a> · <a href="https://learn.microsoft.com/en-us/entra/fundamentals/whatis">Microsoft documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/aws-certified-cloud-practitioner/modules/identity">Grant the right identity temporary access (CLF-C02)</a>.</p>

@@ -1,0 +1,13 @@
+<h2 id="task-3-7">From activity records to an answer</h2>
+<p>A product manager wants a weekly count by device type. Events arrive continuously, files live in S3 and the output should be visible to business users. Sketch what each stage contributes.</p>
+<h3>Query files in place</h3>
+<p>Athena can run SQL over a dataset in S3 without loading it into a traditional database. Organize files into useful partitions and suitable formats. Glue can catalog the schema and transform data, while Amazon Quick can present an interactive dashboard.</p>
+<h3>Conversational interfaces</h3>
+<p>Lex helps an application recognize intents and collect inputs in a conversation. A scheduling bot might recognize a booking and ask for the date. SageMaker AI is for the broader machine learning lifecycle, including building, training and deploying custom models.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Kinesis can ingest a stream, Glue can transform records or catalog their schema, and Athena can query the files with SQL. A dashboard in Amazon Quick can present results. Keep timestamps, partitions and the event definition consistent to make the weekly counts meaningful.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>A separate team wants a virtual assistant and a custom prediction model. Can either reuse the dashboard engine?</p><details><summary>Check your answer</summary><p>Use Lex for conversational intents and slots. Evaluate SageMaker AI to build, train and deploy a custom model. A dashboard displays results, while an inference service produces predictions.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>The analytics examples move from stored data to SQL and visualization, alongside model training. Choose the output needed before naming the product. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=37870s">ML and AI and Big Data · 10:31:10</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html#cloud-practitioner-02-task3.7">AWS exam guide for this objective</a> · <a href="https://aws.amazon.com/athena/">AWS documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/microsoft-azure-fundamentals/modules/observe-and-diagnose">Choose evidence for an Azure incident (AZ-900)</a>.</p>

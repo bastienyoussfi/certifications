@@ -1,0 +1,67 @@
+[
+  {
+    "task": "2.2",
+    "domain": "security",
+    "q": "An auditor needs an AWS compliance report covering underlying services. Where should the team obtain it?",
+    "o": [
+      "TLS on the connection",
+      "Amazon CloudWatch",
+      "AWS Artifact",
+      "AWS Security Hub"
+    ],
+    "a": 2,
+    "e": "AWS Artifact. Artifact provides on-demand access to AWS compliance reports and certain agreements. A provider report documents a defined service and period. It does not certify the customer’s application or data flows."
+  },
+  {
+    "task": "2.2",
+    "domain": "security",
+    "q": "A reviewer wants the identity that invoked an API to change an access policy. Which evidence source fits?",
+    "o": [
+      "TLS on the connection",
+      "AWS CloudTrail",
+      "Amazon Inspector",
+      "AWS Security Hub"
+    ],
+    "a": 1,
+    "e": "AWS CloudTrail. CloudTrail records account activity such as API calls and the identities making them. Configure retention and relevant events for the question under investigation. Request histories and performance metrics answer different questions."
+  },
+  {
+    "task": "2.2",
+    "domain": "security",
+    "q": "An auditor wants the sequence of configuration states for a security group. What service fits?",
+    "o": [
+      "AWS Artifact",
+      "TLS on the connection",
+      "Amazon CloudWatch",
+      "AWS Config"
+    ],
+    "a": 3,
+    "e": "AWS Config. Config records supported resource configurations and evaluates rules. A configuration timeline can show when a resource was out of compliance. CloudTrail supplies the associated API event if actor details are needed."
+  },
+  {
+    "task": "2.2",
+    "domain": "security",
+    "q": "Which service should alarm on sustained application errors using a published workload metric?",
+    "o": [
+      "AWS Security Hub",
+      "Amazon CloudWatch",
+      "TLS on the connection",
+      "Amazon Inspector"
+    ],
+    "a": 1,
+    "e": "Amazon CloudWatch. CloudWatch collects operational logs and metrics, presents dashboards and evaluates alarms. For an investigation, correlate monitoring data with account actions and configuration histories instead of treating one as proof of the others."
+  },
+  {
+    "task": "2.2",
+    "domain": "security",
+    "q": "A client sends private information to an HTTPS endpoint. What protects the traffic while it is traveling?",
+    "o": [
+      "AWS Security Hub",
+      "TLS on the connection",
+      "AWS CloudTrail",
+      "AWS Config"
+    ],
+    "a": 1,
+    "e": "TLS on the connection. Use transport encryption to protect data between endpoints. Encryption at rest uses a different mechanism, often with keys managed through AWS KMS. Verify that every hop handling sensitive data meets the applicable requirement."
+  }
+]

@@ -1,0 +1,24 @@
+<h2 id="task-2-2">Trace a web request into a private service</h2>
+<p>A team wants managed hosting for a standard web application, private connectivity to storage and a background function when an upload arrives. A separate application requires a custom guest driver. Where does each requirement belong?</p>
+<h3 id="skill-2-2-1">Comparing execution models</h3>
+<p>Functions run event-triggered code without requiring the author to operate VMs. Choose containers for packaged runtime dependencies and VMs for OS control. Match duration and networking to the hosting plan.</p>
+<h3 id="skill-2-2-2">Operating a VM fleet</h3>
+<p>Scale sets manage a group of similar VMs and can change the instance count. Availability sets distribute VMs across fault and update domains. Azure Virtual Desktop supplies remote desktops and applications.</p>
+<h3 id="skill-2-2-3">Required VM networking</h3>
+<p>A VM needs compute, an OS disk and network connectivity. A NIC attaches it to a subnet in a virtual network. Public IP addresses and separate data disks depend on the workload.</p>
+<h3 id="skill-2-2-4">Managed web hosting</h3>
+<p>App Service hosts supported web runtimes and containers and offers features such as deployment slots on eligible tiers. It suits an HTTP application whose team wants platform-managed hosting.</p>
+<h3 id="skill-2-2-5">Connecting virtual networks</h3>
+<p>Peering connects virtual networks using private IP routing over the Microsoft backbone. Subnets divide a network, Azure DNS resolves names, VPN Gateway can encrypt an internet path and ExpressRoute provides private connectivity from on premises.</p>
+<h3 id="skill-2-2-6">Accessing a service privately</h3>
+<p>A private endpoint places a private IP interface in a VNet for a supported service. Configure DNS so clients resolve the intended address and separately restrict public access where required.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Use App Service for supported web runtimes, a private endpoint with correct DNS for storage, and a function triggered by uploads. Put the custom driver on a VM. A VM needs a disk, network interface, virtual network and subnet. A public IP is optional.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>The business now requires branch connectivity and persistent user desktops. What options should it compare?</p><details><summary>Check your answer</summary><p>A VPN gateway supplies encrypted connectivity across a public network. ExpressRoute supplies private connectivity through a provider. Peering connects eligible VNets. Azure Virtual Desktop delivers desktops. Scale Sets manage VM fleets and availability sets separate fault and update domains within their scope.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>VM scale and desktop examples both involve virtual machines but serve different needs. Match a growing worker fleet and an employee desktop to the correct offering. <a href="https://www.youtube.com/watch?v=5abffC-K40c&amp;t=6268s">Compute Services · 1:44:28</a>.</p>
+<p>The App Service deployment discusses runtimes, plans and slots. Write down which parts of an application release remain under the developer’s control. <a href="https://www.youtube.com/watch?v=5abffC-K40c&amp;t=7617s">Azure App Service · 2:06:57</a>.</p>
+<p>The container instance example changes execution settings. Explain why persistence and restart behavior must be designed separately from choosing an image. <a href="https://www.youtube.com/watch?v=5abffC-K40c&amp;t=8833s">Azure Container Instances · 2:27:13</a>.</p>
+<p>The networking walkthrough links subnets, gateways and peering. Draw the route to a branch office and the route between two virtual networks. <a href="https://www.youtube.com/watch?v=5abffC-K40c&amp;t=9289s">Virtual Networking · 2:34:49</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900#describe-azure-compute-and-networking-services">Microsoft exam guide for this objective</a> · <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree">Microsoft documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/aws-certified-cloud-practitioner/modules/compute">Select a compute model from the unit of work (CLF-C02)</a>.</p>

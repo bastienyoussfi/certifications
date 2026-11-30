@@ -1,0 +1,15 @@
+<h2 id="task-3-2">Two subnets, one outage</h2>
+<p>An inventory site has two replicas in differently named subnets. Both subnets belong to the same zone. Its product images are cached globally. What still fails if that zone goes offline?</p>
+<h3>Independent local failure</h3>
+<p>An Availability Zone has isolated infrastructure within a Region. Put healthy application capacity and its dependencies in separate zones if the workload must survive a local site fault. Merely choosing another subnet can leave both copies in one zone.</p>
+<h3>Geographic boundary</h3>
+<p>Start placement with the required country or geography, service availability, latency and cost. Disaster recovery across Regions also requires data replication, sufficient permissions and a tested way to direct traffic to the surviving location.</p>
+<h3>Nearby delivery</h3>
+<p>For cacheable objects, an edge cache shortens the request path to the user. The origin can stay in its existing Region. Decide separately whether the data is safe to cache and how quickly clients must see a changed object.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>An edge cache may serve old images while uncached requests and writes to the origin fail. Place serving replicas and required state across zones, then test routing to the healthy copy. For a Region-wide event, evaluate recovery in another Region and cross-Region data constraints.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>Draw the route for a cache hit and a cache miss.</p><details><summary>Check your answer</summary><p>A hit can end at an edge location. A miss reaches the origin and its dependencies. Check which path users require before claiming the system is highly available.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>The geography walkthrough drills down from Regions to zones and physical infrastructure. Place two application replicas and identify the first failure they still share. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=5214s">AWS Global Infrastructure · 1:26:54</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html#cloud-practitioner-02-task3.2">AWS exam guide for this objective</a> · <a href="https://aws.amazon.com/about-aws/global-infrastructure/regions_az/">AWS documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/microsoft-azure-fundamentals/modules/azure-footprint">Place resources and inherit controls (AZ-900)</a>.</p>

@@ -1,0 +1,67 @@
+[
+  {
+    "task": "3.8",
+    "domain": "technology",
+    "q": "A single alarm must notify several subscribed teams through a topic. Which service fits?",
+    "o": [
+      "Amazon SES",
+      "Amazon SQS",
+      "Amazon SNS",
+      "Amazon EventBridge"
+    ],
+    "a": 2,
+    "e": "Amazon SNS. A publisher can send one notification to a topic with multiple subscribers. Give each independent consumer its own SQS subscription queue when it must retain work. Email delivery for transactional messages is a separate SES use case."
+  },
+  {
+    "task": "3.8",
+    "domain": "technology",
+    "q": "Which service should hold jobs until a pool of workers can process them?",
+    "o": [
+      "Amazon SNS",
+      "Amazon SES",
+      "Amazon EventBridge",
+      "Amazon SQS"
+    ],
+    "a": 3,
+    "e": "Amazon SQS. A queue retains messages until workers process and delete them or retention expires. Consumers should tolerate redelivery, select an appropriate visibility timeout and decide how to isolate repeatedly failing work. Queues decouple the producers’ and consumers’ rates."
+  },
+  {
+    "task": "3.8",
+    "domain": "technology",
+    "q": "A company wants a contact center for incoming customer calls. Which service should it evaluate?",
+    "o": [
+      "Amazon SES",
+      "Amazon SQS",
+      "AWS CodeBuild",
+      "Amazon Connect"
+    ],
+    "a": 3,
+    "e": "Connect is the contact center offering. SES handles email and SQS buffers messages."
+  },
+  {
+    "task": "3.8",
+    "domain": "technology",
+    "q": "An organization needs to route matching events from several sources to different targets by rule. Which service is designed for this?",
+    "o": [
+      "AWS CodeBuild",
+      "Amazon EBS",
+      "AWS Support Center",
+      "Amazon EventBridge"
+    ],
+    "a": 3,
+    "e": "EventBridge can match rules against events and send matches to configured targets."
+  },
+  {
+    "task": "3.8",
+    "domain": "technology",
+    "q": "A developer wants to trace a slow request through several application components. Which service targets that task?",
+    "o": [
+      "Amazon WorkSpaces",
+      "AWS CodeBuild",
+      "AWS X-Ray",
+      "AWS IoT Core"
+    ],
+    "a": 2,
+    "e": "A distributed trace links segments of the request. Building code or connecting a device answers a different question."
+  }
+]

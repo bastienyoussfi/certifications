@@ -1,0 +1,82 @@
+[
+  {
+    "task": "3.1",
+    "domain": "governance",
+    "q": "Two designs use the same service name yet have different bills. Which inputs should be compared first?",
+    "o": [
+      "Azure Advisor",
+      "Region, SKU and measured usage",
+      "Resource tags",
+      "Azure pricing calculator"
+    ],
+    "a": 1,
+    "e": "Region, SKU and measured usage. Cost depends on the selected service, region, performance tier, quantity and billing dimensions such as data transfer. Compare equivalent workloads over the same period and check what is still allocated.",
+    "skills": [
+      "3.1.1"
+    ]
+  },
+  {
+    "task": "3.1",
+    "domain": "governance",
+    "q": "A proposal needs a monthly estimate for a web tier that has not been deployed. Which tool fits?",
+    "o": [
+      "Azure pricing calculator",
+      "Azure Advisor",
+      "Microsoft Cost Management",
+      "Resource tags"
+    ],
+    "a": 0,
+    "e": "Azure pricing calculator. The calculator models a proposed workload from assumptions. Include realistic quantities and keep the inputs with the estimate. An estimate is useful before you have actual usage records.",
+    "skills": [
+      "3.1.2"
+    ]
+  },
+  {
+    "task": "3.1",
+    "domain": "governance",
+    "q": "A team needs to investigate yesterday’s actual spend and set monthly threshold alerts. Which tool fits?",
+    "o": [
+      "Region, SKU and measured usage",
+      "Microsoft Cost Management",
+      "Azure pricing calculator",
+      "Azure Advisor"
+    ],
+    "a": 1,
+    "e": "Microsoft Cost Management. Cost analysis shows actual or amortized spending and supports filtering, forecasting and budgets. Budget alerts notify people. Reaching a threshold alone does not stop every running resource.",
+    "skills": [
+      "3.1.3"
+    ]
+  },
+  {
+    "task": "3.1",
+    "domain": "governance",
+    "q": "Departments share a subscription and need to label resources for cost reporting. Which feature fits?",
+    "o": [
+      "Region, SKU and measured usage",
+      "Microsoft Cost Management",
+      "Resource tags",
+      "Azure Advisor"
+    ],
+    "a": 2,
+    "e": "Resource tags. Tags are key-value metadata such as owner or cost center. Adopt consistent values and check inheritance and resource support. A tag alone does not grant access or enforce a spending limit.",
+    "skills": [
+      "3.1.4"
+    ]
+  },
+  {
+    "task": "3.1",
+    "domain": "governance",
+    "q": "A cost alert reaches the team while the application continues to run. Which explanation fits?",
+    "o": [
+      "A budget notification can alert an owner without shutting down the workload",
+      "The pricing calculator has already prepaid the invoice",
+      "Resource tags guarantee a strict spending cap",
+      "Azure budgets always delete resources after an alert"
+    ],
+    "a": 0,
+    "e": "Budget notifications support action by owners or configured automation. A threshold alone is not a hard cap.",
+    "skills": [
+      "3.1.3"
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+<h2 id="task-3-4">Move a catalog while the shop stays open</h2>
+<p>Orders use relational transactions. Product lookups repeatedly access the same subset of records. A migration must keep new writes synchronized until cutover. Name the store, accelerator and migration role.</p>
+<h3>Relational transactions</h3>
+<p>A relational engine suits joins and transactions across related records. RDS manages infrastructure tasks such as backups and patching within the service boundary. The customer still owns schema design, access and query performance. Aurora is a managed relational alternative.</p>
+<h3>Keyed requests</h3>
+<p>Start a key-value design with the reads and writes that must be fast. Pick partition keys that spread demand. Rebuilding an application that depends on arbitrary joins can cost more than any infrastructure savings.</p>
+<h3>Repeated hot reads</h3>
+<p>Cache frequently read data in memory to take pressure off the durable database. Define expiration and a miss path. A stale cache needs a freshness strategy and cannot replace the original database simply by adding memory.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>A managed relational database such as RDS or Aurora can preserve SQL behavior. An in-memory cache can offload reads while the database remains authoritative. Assess schema differences before migration. DMS can replicate supported data changes and schema conversion tools help translate incompatible database objects.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>When would a database on EC2 be reasonable?</p><details><summary>Check your answer</summary><p>If the application depends on an unsupported engine or requires OS-level access, self-management may be justified. The design must budget for patching, backups, monitoring and restore tests.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>The database survey contrasts relational tables and specialized stores. Give the service one example query before selecting a database. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=21167s">Databases · 5:52:47</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html#cloud-practitioner-02-task3.4">AWS exam guide for this objective</a> · <a href="https://aws.amazon.com/dms/">AWS documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/microsoft-azure-fundamentals/modules/storage-and-migration">Choose storage and move a dataset (AZ-900)</a>.</p>

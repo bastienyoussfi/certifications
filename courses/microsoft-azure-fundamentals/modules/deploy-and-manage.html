@@ -1,0 +1,19 @@
+<h2 id="task-3-3">Repeat a deployment from Cloud Shell</h2>
+<p>A developer creates a test environment in the portal. The team wants production deployed through a reviewed change and an administrator wants to inventory machines in another datacenter. Which interfaces and services will help?</p>
+<h3 id="skill-3-3-1">Interactive management</h3>
+<p>The portal is a browser-based interface for managing Azure. It suits exploration and one-off inspections. Record repeatable changes as commands or templates when the same setup must be reproduced.</p>
+<h3 id="skill-3-3-2">Command-line operations</h3>
+<p>Cloud Shell provides an authenticated browser-accessible shell with Azure CLI and Azure PowerShell. Choose the command family that matches your scripts, such as az commands or Az PowerShell cmdlets.</p>
+<h3 id="skill-3-3-3">Managing resources outside Azure</h3>
+<p>Arc projects supported resources outside Azure into its management plane. An on-premises server can be inventoried and governed without moving the workload into an Azure VM.</p>
+<h3 id="skill-3-3-4">Versioning desired state</h3>
+<p>IaC expresses desired infrastructure in versioned files. Reviews, previews and repeat deployments make changes reproducible. Storing only screenshots of portal settings leaves the team without an executable definition.</p>
+<h3 id="skill-3-3-5">Submitting declarative deployments</h3>
+<p>ARM is the Azure management and deployment layer. A JSON ARM template declares resources, properties and dependencies. Bicep is a higher-level authoring language compiled for ARM deployments.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Use a reviewed Bicep file or ARM JSON template with environment-specific parameters. Resource Manager processes the declarative deployment. Run Azure CLI or PowerShell from Cloud Shell for inspection. Use Azure Arc for supported external resources that need Azure-based management. Start from the intended subscription context.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>What evidence would persuade a reviewer that tomorrow’s redeployment targets the right resource group?</p><details><summary>Check your answer</summary><p>Record the subscription, resource group and deployment parameters, then inspect a what-if result for unexpected creates, modifications or deletes. Portal browsing and a successful login alone cannot prove deployment scope.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>The extended management chapter follows Cloud Shell, SDK calls, templates, Bicep and deployment commands. Compare the intended resource group and the proposed change before deploying. <a href="https://www.youtube.com/watch?v=5abffC-K40c&amp;t=18931s">Azure Management Tools · 5:15:31</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900#describe-features-and-tools-for-managing-and-deploying-azure-resources">Microsoft exam guide for this objective</a> · <a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview">Microsoft documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/aws-certified-cloud-practitioner/modules/deploy-and-operate">Choose how to deploy and operate AWS resources (CLF-C02)</a>.</p>

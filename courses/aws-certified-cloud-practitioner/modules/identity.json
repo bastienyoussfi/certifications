@@ -1,0 +1,67 @@
+[
+  {
+    "task": "2.3",
+    "domain": "security",
+    "q": "Employees need single sign-on into several AWS accounts from a corporate identity provider. Which service fits?",
+    "o": [
+      "IAM role",
+      "AWS IAM Identity Center",
+      "Apply least privilege",
+      "AWS Secrets Manager"
+    ],
+    "a": 1,
+    "e": "AWS IAM Identity Center. Centralize workforce access to applications and AWS accounts, often using an existing identity provider. Permission sets map identities to authorized account roles, and joiner and leaver processes stay manageable."
+  },
+  {
+    "task": "2.3",
+    "domain": "security",
+    "q": "An EC2 workload needs S3 access without embedding static access keys. What should it use?",
+    "o": [
+      "IAM role",
+      "AWS Secrets Manager",
+      "Protect root access with MFA and avoid routine use",
+      "AWS IAM Identity Center"
+    ],
+    "a": 0,
+    "e": "IAM role. A role supplies temporary credentials to an authorized principal. Workloads on EC2 can use an instance role. Cross-account access also needs a trust relationship and permission to assume the role."
+  },
+  {
+    "task": "2.3",
+    "domain": "security",
+    "q": "A team proposes sharing account root credentials for routine deployments. What should it do instead?",
+    "o": [
+      "Apply least privilege",
+      "Protect root access with MFA and avoid routine use",
+      "Root user",
+      "IAM policy"
+    ],
+    "a": 1,
+    "e": "Protect root access with MFA and avoid routine use. Reserve the account root identity for tasks that specifically require it. Protect its sign-in and recovery channels, avoid root access keys and use delegated roles for daily work. IAM groups and policies can organize permissions without sharing credentials."
+  },
+  {
+    "task": "2.3",
+    "domain": "security",
+    "q": "A workload needs managed storage and coordinated rotation of database passwords. Which service fits?",
+    "o": [
+      "Root user",
+      "AWS Secrets Manager",
+      "IAM policy",
+      "IAM role"
+    ],
+    "a": 1,
+    "e": "AWS Secrets Manager. Secrets Manager stores sensitive material such as database credentials and supports rotation. Systems Manager Parameter Store can hold configuration and encrypted parameters. Restrict permission to retrieve any secret."
+  },
+  {
+    "task": "2.3",
+    "domain": "security",
+    "q": "A reader of one report bucket has broad administrative permissions. Which principle should guide the replacement policy?",
+    "o": [
+      "AWS Secrets Manager",
+      "Apply least privilege",
+      "Root user",
+      "Protect root access with MFA and avoid routine use"
+    ],
+    "a": 1,
+    "e": "Apply least privilege. Start from the actions, resources and conditions the job requires. A managed or custom IAM policy can grant this scope. Review unused access and remove it when job duties change."
+  }
+]

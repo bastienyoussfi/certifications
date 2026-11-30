@@ -1,0 +1,15 @@
+<h2 id="task-3-2">One incident, three governance requests</h2>
+<p>A team must find sensitive customer data, prevent deployments outside approved regions and stop accidental deletion of a production resource group. Design one control for each need.</p>
+<h3 id="skill-3-2-1">Discovering governed data</h3>
+<p>Purview helps organizations discover, classify and govern data. It addresses questions about the data estate, its meaning and ownership. An Azure resource deployment rule answers a different question.</p>
+<h3 id="skill-3-2-2">Enforcing resource standards</h3>
+<p>Policy evaluates resource configurations against definitions and can audit, deny or support remediation depending on the effect. Scope and exemptions determine where the rule applies.</p>
+<h3 id="skill-3-2-3">Preventing accidental changes</h3>
+<p>A CanNotDelete lock protects against control-plane deletion while allowing permitted changes. ReadOnly is stronger. Locks can be inherited, so inspect parent scopes when troubleshooting.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Use Purview capabilities to discover and classify data. Assign an Azure Policy definition with the appropriate effect at the intended scope. Add a CanNotDelete resource lock where deletion should be blocked. Consider who may alter the assignment or remove the lock.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>A new Policy assignment audits an existing resource outside the allowed region. Has the resource moved?</p><details><summary>Check your answer</summary><p>Read the definition and its effect. Audit reports a condition. Deny can block a matching request. Existing data or resources may require an explicit remediation or migration plan. A resource lock also has management-plane boundaries and is no substitute for backups.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>Data classification is discussed alongside governance artifacts such as Blueprints. For the current exam, practice the distinct roles of Purview, Policy and resource locks. <a href="https://www.youtube.com/watch?v=5abffC-K40c&amp;t=18467s">Governance and Compliance · 5:07:47</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900#describe-features-and-tools-in-azure-for-governance-and-compliance">Microsoft exam guide for this objective</a> · <a href="https://learn.microsoft.com/en-us/azure/governance/policy/overview">Microsoft documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/aws-certified-cloud-practitioner/modules/audit-evidence">Choose evidence for governance and compliance (CLF-C02)</a>.</p>

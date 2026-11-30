@@ -1,0 +1,18 @@
+<h2 id="task-1-3">Three applications with three owners</h2>
+<p>A clinic uses a finished email service, maintains a custom appointment web application and operates imaging software with a required OS driver. Assign the operating system, application code and data permissions for each.</p>
+<h3 id="skill-1-3-1">Controlling the guest</h3>
+<p>A VM exposes the guest OS to its customer. Choose IaaS when an application must install unusual drivers or needs administrative control over the OS. Plan for patching and backup.</p>
+<h3 id="skill-1-3-2">Deploying an application</h3>
+<p>A managed application platform operates the underlying runtime or infrastructure. The team deploys its code, selects supported configurations and protects its application data.</p>
+<h3 id="skill-1-3-3">Consuming a finished product</h3>
+<p>The provider supplies an application that users consume directly. The customer still manages users, sharing settings and its data retention choices.</p>
+<h3 id="skill-1-3-4">Choosing by operating boundary</h3>
+<p>Work backward from the lowest layer the customer must change. Guest OS changes need infrastructure control, application code can often run on a managed platform and finished business functions can be consumed as software.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>In SaaS the provider operates the finished email application. In PaaS the team deploys and maintains its appointment code while the provider runs the platform. For imaging, a VM gives guest OS control and the clinic maintains that guest. In all three, decide who may read patient information.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>The vendor starts offering the imaging software through a browser. What evidence would justify changing the service type in your design?</p><details><summary>Check your answer</summary><p>Verify who now operates and patches the application and guest OS, and whether the customer consumes a finished product. Browser access by itself does not establish SaaS.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>Dedicated servers, virtual machines and containers illustrate different isolation and utilization decisions. Identify which layers the application team must maintain. <a href="https://www.youtube.com/watch?v=5abffC-K40c&amp;t=3464s">Evolution of Compute · 0:57:44</a>.</p>
+<p>The broad platform tour includes managed databases, analytics and machine learning. Compare an operator-managed database with a finished platform capability when assigning responsibility. <a href="https://www.youtube.com/watch?v=5abffC-K40c&amp;t=15369s">Technology Overview · 4:16:09</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900#describe-cloud-service-types">Microsoft exam guide for this objective</a> · <a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility">Microsoft documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/aws-certified-cloud-practitioner/modules/responsibility">Draw the line between AWS and the customer (CLF-C02)</a>.</p>

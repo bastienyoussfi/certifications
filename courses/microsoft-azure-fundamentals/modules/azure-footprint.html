@@ -1,0 +1,31 @@
+<h2 id="task-2-1">Place an application and govern it</h2>
+<p>Two new subscriptions hold payroll production and testing. Leadership requires an inherited governance rule for both and resilience to a local facility failure in production. Can choosing a resource group solve both?</p>
+<h3 id="skill-2-1-1">Geography and sovereignty</h3>
+<p>A region is a geographic deployment area. Check service availability and residency obligations before selecting it. Region pairing and sovereign clouds address different requirements. A pair alone does not configure a backup or failover.</p>
+<h3 id="skill-2-1-2">Separating failure domains</h3>
+<p>Zones are physically separate locations in a region, with independent power, cooling and networking. The application and its state must support the zone layout for it to survive a zone failure.</p>
+<h3 id="skill-2-1-3">The physical facility</h3>
+<p>A datacenter houses the physical equipment on which services run. Customers normally select regions or zones rather than specifying the exact building and rack.</p>
+<h3 id="skill-2-1-4">A shared lifecycle</h3>
+<p>A resource belongs to one resource group at a time. Group by management and disposal lifecycle. A group can contain resources in different regions, and deleting the group can delete its members.</p>
+<h3 id="skill-2-1-5">A billing and management boundary</h3>
+<p>A subscription links resources to billing and creates an administrative scope for limits, access and policy. A project needing a separate billing boundary may warrant its own subscription.</p>
+<h3 id="skill-2-1-6">Organizing subscriptions</h3>
+<p>Management groups collect subscriptions under a common governance scope. A policy or access assignment at a parent can apply down the hierarchy to many teams.</p>
+<h3 id="skill-2-1-7">Tracing inherited rules</h3>
+<p>Trace from the assignment down to the resource. Check inherited rules before changing a local assignment. A group under one subscription cannot contain resources from multiple subscriptions.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Place subscriptions under the intended management group and apply the governance rule there. Put resources that share a lifecycle in resource groups. Use services with suitable zonal support across independent zones in a supported Region. A management boundary alone gives no physical redundancy.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>The deployment must also meet residency requirements. Which assumption about paired regions would you check?</p><details><summary>Check your answer</summary><p>Verify the geography and region availability of the services, replication settings and applicable sovereign cloud. Some regions are unpaired and a pair does not automatically replicate every workload. Record which data can actually leave the chosen region.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>Regions, fault domains and update domains are discussed together. Check the size of the failure each placement choice can tolerate. <a href="https://www.youtube.com/watch?v=5abffC-K40c&amp;t=3817s">Global Infrastructure · 1:03:37</a>.</p>
+<p>The portal follow-along creates users and a resource group. Identify the directory that holds a user and the subscription that holds the group. <a href="https://www.youtube.com/watch?v=5abffC-K40c&amp;t=4766s">Getting Started Follow Along · 1:19:26</a>.</p>
+<h3 id="local-lab">Trace an inherited region rule</h3>
+<p>Use these imaginary assignments to trace a deployment in North Europe. The parent allows two regions, and the subscription allows one. Assume both are simple deny policies for locations outside their allowlists, with no exemptions. Run the example locally with Python 3 or trace it on paper.</p>
+<pre><code>rules = [{&#x27;westeurope&#x27;, &#x27;northeurope&#x27;}, {&#x27;westeurope&#x27;}]
+for region in (&#x27;westeurope&#x27;, &#x27;northeurope&#x27;, &#x27;eastus&#x27;):
+    allowed = all(region in rule for rule in rules)
+    print(region, &#x27;allowed&#x27; if allowed else &#x27;denied&#x27;)</code></pre>
+<details><summary>Check the output</summary><p>Only westeurope passes both rules. northeurope passes the parent and fails the subscription. eastus fails both. Moving a resource to a different resource group within the same subscription does not escape either inherited assignment.</p></details>
+<h3>Sources and further practice</h3>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900#describe-the-core-architectural-components-of-azure">Microsoft exam guide for this objective</a> · <a href="https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview">Microsoft documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/aws-certified-cloud-practitioner/modules/regions-zones-edge">Place workloads in Regions, zones and edge locations (CLF-C02)</a>.</p>

@@ -1,0 +1,15 @@
+<h2 id="task-3-6">Choose storage at each boundary</h2>
+<p>A recorder writes scratch data, analysts share a directory and legal staff keep closed case files. Putting all three on the same virtual disk makes retention and access hard to reason about. Match each to its access pattern.</p>
+<h3>Objects and retention</h3>
+<p>Use an object key and API to store files such as images or backups. Compare access frequency, retrieval time, requests and minimum storage durations before selecting a class. A lifecycle rule can transition objects as they age.</p>
+<h3>Attached disks</h3>
+<p>An EBS volume provides block storage in its Availability Zone and can persist independently of an EC2 instance. Snapshots provide recovery points. Verify the termination setting before assuming a volume will survive instance deletion.</p>
+<h3>Shared Linux filesystem</h3>
+<p>Multiple Linux instances can mount the same managed NFS filesystem. Check mount targets and network permissions. FSx offers other managed file-system families, including Windows File Server when the application requires SMB and Windows integration.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Disposable scratch can use suitable instance store. A persistent virtual disk can use EBS. Shared POSIX files can use EFS and Windows SMB workloads can use an appropriate FSx filesystem. Store archive objects in S3 and choose a storage class only after checking retrieval needs.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>A branch office needs local file access to cloud data and the central team needs recovery points. What are these two requests asking for?</p><details><summary>Check your answer</summary><p>Evaluate an appropriate Storage Gateway cached interface for the branch. Use AWS Backup where supported to coordinate recovery points, retention and restore tests. An S3 lifecycle transition alone changes storage treatment without proving recoverability.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>Object storage and mounted filesystems expose different operations. Decide whether an application needs an object key, shared path or writable block device. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=18736s">Storage · 5:12:16</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html#cloud-practitioner-02-task3.6">AWS exam guide for this objective</a> · <a href="https://aws.amazon.com/products/storage/">AWS documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/microsoft-azure-fundamentals/modules/storage-and-migration">Choose storage and move a dataset (AZ-900)</a>.</p>

@@ -1,0 +1,15 @@
+<h2 id="task-3-4">Triage an afternoon of slow requests</h2>
+<p>Support receives customer timeouts. One engineer suspects an Azure incident and another suspects a recent code release. Operations also has a list of long-term improvement recommendations. Where should each investigator start?</p>
+<h3 id="skill-3-4-1">Improvement recommendations</h3>
+<p>Advisor analyzes resource configuration and usage to recommend improvements across areas such as cost, reliability and performance. A recommendation is a prompt to validate the workload’s requirements.</p>
+<h3 id="skill-3-4-2">Provider-side incidents</h3>
+<p>Service Health reports Azure incidents, planned maintenance and advisories relevant to your services and regions. Resource Health narrows the lens to an individual resource. Application telemetry answers a different question.</p>
+<h3 id="skill-3-4-3">Application and resource telemetry</h3>
+<p>Monitor collects metrics and logs. Log Analytics supports queries, alerts evaluate conditions and trigger actions, and Application Insights traces application requests and dependencies. Correlate timestamps before assigning a cause.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Look at Azure Service Health for incidents and maintenance relevant to the subscription. Use Application Insights to correlate requests, dependencies and failures, and Log Analytics to query collected records. Configure an Azure Monitor alert and action group for recurrence. Advisor recommendations contribute to the longer-term review.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>A chart briefly improves after a rollback. How would you check whether the system really recovered?</p><details><summary>Check your answer</summary><p>Compare the affected route, failure rate, latency and sample volume across comparable periods. Check for a Service Health update as well. A quiet chart may indicate that telemetry or traffic disappeared.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>The closing monitoring examples connect telemetry to alerts and application performance. Specify a signal, an alert condition and an owner who would receive the action. <a href="https://www.youtube.com/watch?v=5abffC-K40c&amp;t=29531s">Monitoring Tools · 8:12:11</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900#describe-monitoring-tools-in-azure">Microsoft exam guide for this objective</a> · <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/overview">Microsoft documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/aws-certified-cloud-practitioner/modules/support">Route a question to the right AWS resource (CLF-C02)</a>.</p>

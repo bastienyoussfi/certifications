@@ -1,0 +1,24 @@
+<h2 id="task-3-8">An order must reach billing and shipping</h2>
+<p>After an order arrives, billing and shipping each need their own copy. Shipping also needs to survive a slow worker. Would one shared queue meet both requirements?</p>
+<h3>Fan-out notifications</h3>
+<p>A publisher can send one notification to a topic with multiple subscribers. Give each independent consumer its own SQS subscription queue when it must retain work. Email delivery for transactional messages is a separate SES use case.</p>
+<h3>Buffering work</h3>
+<p>A queue retains messages until workers process and delete them or retention expires. Consumers should tolerate redelivery, select an appropriate visibility timeout and decide how to isolate repeatedly failing work. Queues decouple the producers’ and consumers’ rates.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>A shared queue distributes work among competing consumers and could give the order to just one team. Publish a notification to an SNS topic and give each team its own SQS queue. For routing across sources by event pattern, consider EventBridge. For customer email choose SES, and for a contact center evaluate Amazon Connect.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>Assign tools to four other requests from this product team.</p><details><summary>Check your answer</summary><p>Use CodeBuild for builds, CodePipeline for release stages and X-Ray for tracing. Amplify helps deploy a web or mobile frontend and IoT Core connects devices. For an end-user environment, compare WorkSpaces desktops, streamed apps and Secure Browser. For support assistance use the account’s support plan.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>Messaging and event examples change the relationship between producers and subscribers. Check whether each consumer needs its own retained copy. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=31562s">Application Integration · 8:46:02</a>.</p>
+<p>The closing comparisons put similarly named messaging, delivery and configuration products next to each other. Explain who sends, who receives and whether work must be retained. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=48687s">Variation Study · 13:31:27</a>.</p>
+<h3 id="local-lab">Trace two independent acknowledgments</h3>
+<p>Billing and shipping must both process the same order. Predict what each consumer sees when billing succeeds immediately and shipping retries. Use two ordinary lists to model independent backlogs. Run the example locally with Python 3 or trace it on paper.</p>
+<pre><code>billing = [&#x27;order-17&#x27;]
+shipping = [&#x27;order-17&#x27;]
+billing.remove(&#x27;order-17&#x27;)  # Billing acknowledges its copy.
+print(&#x27;After billing:&#x27;, billing, shipping)
+print(&#x27;Shipping retries:&#x27;, shipping[0])
+shipping.remove(&#x27;order-17&#x27;)
+print(&#x27;After shipping:&#x27;, billing, shipping)</code></pre>
+<details><summary>Check the output</summary><p>Billing empties its queue while shipping still has order-17. Shipping can retry its own copy. A real SQS worker receives a message, acts idempotently and deletes it after success. The list models ownership of the backlog, without simulating visibility timeouts or delivery timing.</p></details>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html#cloud-practitioner-02-task3.8">AWS exam guide for this objective</a> · <a href="https://aws.amazon.com/products/application-integration/">AWS documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/microsoft-azure-fundamentals/modules/deploy-and-manage">Choose the management surface and repeat a deployment (AZ-900)</a>.</p>

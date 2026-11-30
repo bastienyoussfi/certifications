@@ -1,0 +1,17 @@
+<h2 id="task-1-1">The ticket release</h2>
+<p>A theater sells most tickets in a short window. It runs its web tier at launch-day size all month. Management wants to shorten the queue without paying for idle nights. Which two measurements would you ask for?</p>
+<h3>Scaling with demand</h3>
+<p>Capacity expands when demand rises and contracts when demand falls. A larger permanent server can raise capacity without being elastic. Check both the scale-out and scale-in behavior.</p>
+<h3>Continuing through failure</h3>
+<p>A highly available application has healthy capacity that can continue serving through an expected fault. Redundant instances alone do little if they all depend on the same failed database.</p>
+<h3>Reducing experiment time</h3>
+<p>Self-service provisioning shortens the time between a hypothesis and a tested result. The important measurement is lead time for a useful change, separate from raw CPU speed.</p>
+<h3>Reaching users nearby</h3>
+<p>Deploying in a suitable region closer to users can reduce network distance and time to market. Check data-location rules and measure latency for the complete request.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Plot arriving requests and their waiting time alongside the worker count. If waiting time rises with load, test scaling out and back in. If the payment provider limits requests, scaling workers alone will only move the queue.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>What changes if the theater also opens sales in a distant country?</p><details><summary>Check your answer</summary><p>Measure customer round-trip time and check data-location constraints before choosing a closer Region. More workers in the original Region solve a different problem.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>Separate a speed-of-delivery benefit from elasticity and fault tolerance by naming the event that would demonstrate each. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=5001s">The Benefits of Cloud · 1:23:21</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html#cloud-practitioner-02-task1.1">AWS exam guide for this objective</a> · <a href="https://aws.amazon.com/what-is-cloud-computing/">AWS documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/microsoft-azure-fundamentals/modules/benefits">Match cloud benefits to failure and demand (AZ-900)</a>.</p>

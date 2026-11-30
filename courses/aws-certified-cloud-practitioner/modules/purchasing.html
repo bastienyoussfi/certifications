@@ -1,0 +1,15 @@
+<h2 id="task-4-1">Buy a baseline without buying a shortage</h2>
+<p>A payroll fleet runs all month. Extra workers for an overnight report may be interrupted. A licensing agreement might also require dedicated physical hosts. Which decisions should purchasing make separately?</p>
+<h3>Interruptible work</h3>
+<p>Spot uses spare capacity and can be interrupted. A batch job should checkpoint progress or safely repeat a unit of work. Compare cost per completed job when retries matter. Keep baseline capacity separate from interruptible workers.</p>
+<h3>Commitment to usage</h3>
+<p>A Savings Plan exchanges a commitment to an eligible amount of hourly usage for lower prices. Measure a durable baseline first. The commitment is a billing decision and alone does not guarantee capacity in a chosen zone.</p>
+<h3>Capacity assurance</h3>
+<p>A Capacity Reservation secures matching EC2 capacity in a specific zone. You can pay for unused reserved capacity. Confirm the workload actually needs a capacity guarantee and compare that requirement separately with any available billing discount.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Measure baseline usage before a commitment. Consider Spot for resumable work and On-Demand for uncertain needs. A Dedicated Host exposes physical host allocation for eligible licenses. Dedicated Instances offer isolated tenancy with different placement and visibility. A zonal capacity requirement needs an explicit matching capacity arrangement.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>A finance team wants to pool discounts and archive old results. What other costs should it model?</p><details><summary>Check your answer</summary><p>Check RI type, scope, size flexibility and discount sharing in Organizations. Regional RI discounts and zonal reservations differ. Include storage duration, retrieval and transfer for the actual route, especially cross-zone, cross-Region and internet egress.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>Regional and zonal reservations raise different discount and capacity questions. Write the required zone and the unit of commitment on separate lines. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=27721s">EC2 Pricing Models · 7:42:01</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html#cloud-practitioner-02-task4.1">AWS exam guide for this objective</a> · <a href="https://aws.amazon.com/ec2/pricing/">AWS documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/microsoft-azure-fundamentals/modules/cost-controls">Forecast a workload and explain the bill (AZ-900)</a>.</p>

@@ -1,0 +1,82 @@
+[
+  {
+    "task": "3.2",
+    "domain": "governance",
+    "q": "A compliance team wants to discover and classify sensitive datasets across its estate. Which product fits?",
+    "o": [
+      "Azure RBAC",
+      "Azure Policy",
+      "Resource lock",
+      "Microsoft Purview"
+    ],
+    "a": 3,
+    "e": "Microsoft Purview. Purview helps organizations discover, classify and govern data. It addresses questions about the data estate, its meaning and ownership. An Azure resource deployment rule answers a different question.",
+    "skills": [
+      "3.2.1"
+    ]
+  },
+  {
+    "task": "3.2",
+    "domain": "governance",
+    "q": "New resources must be denied outside approved Azure locations. Which service can enforce this?",
+    "o": [
+      "Resource lock",
+      "Microsoft Purview",
+      "Azure RBAC",
+      "Azure Policy"
+    ],
+    "a": 3,
+    "e": "Azure Policy. Policy evaluates resource configurations against definitions and can audit, deny or support remediation depending on the effect. Scope and exemptions determine where the rule applies.",
+    "skills": [
+      "3.2.2"
+    ]
+  },
+  {
+    "task": "3.2",
+    "domain": "governance",
+    "q": "A resource owner must keep updating a database but avoid accidentally deleting its resource. Which control should be considered?",
+    "o": [
+      "Microsoft Purview",
+      "Azure Policy",
+      "Azure RBAC",
+      "Resource lock"
+    ],
+    "a": 3,
+    "e": "Resource lock. A CanNotDelete lock protects against control-plane deletion while allowing permitted changes. ReadOnly is stronger. Locks can be inherited, so inspect parent scopes when troubleshooting.",
+    "skills": [
+      "3.2.3"
+    ]
+  },
+  {
+    "task": "3.2",
+    "domain": "governance",
+    "q": "An operator has Contributor rights but cannot delete a protected resource group. What should they check?",
+    "o": [
+      "The resource group’s location setting",
+      "The subscription’s budget alert threshold",
+      "An inherited or directly assigned CanNotDelete resource lock",
+      "Whether the group has a cost-center tag"
+    ],
+    "a": 2,
+    "e": "A lock can block management-plane deletion even when a role grants permissions for the operation.",
+    "skills": [
+      "3.2.3"
+    ]
+  },
+  {
+    "task": "3.2",
+    "domain": "governance",
+    "q": "The data office needs to find where sensitive information resides before choosing retention controls. What capability should it use?",
+    "o": [
+      "A subscription cost budget",
+      "Data discovery and classification in Microsoft Purview",
+      "Azure DNS resolution",
+      "VM scale-out"
+    ],
+    "a": 1,
+    "e": "Purview can help discover and classify data assets. Provisioning or billing tools do not inventory those data meanings.",
+    "skills": [
+      "3.2.1"
+    ]
+  }
+]

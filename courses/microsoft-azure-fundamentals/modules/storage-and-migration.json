@@ -1,0 +1,98 @@
+[
+  {
+    "task": "2.3",
+    "domain": "architecture",
+    "q": "A legacy application opens a shared folder using SMB paths. Which storage service fits?",
+    "o": [
+      "AzCopy",
+      "Azure Files",
+      "Standard general-purpose v2 storage account",
+      "Azure Queue Storage"
+    ],
+    "a": 1,
+    "e": "Azure Files. Files provides managed file shares for workloads that expect a shared filesystem. Blob Storage serves objects, managed disks serve VM block I/O, queues hold messages and tables store key-value entities.",
+    "skills": [
+      "2.3.1"
+    ]
+  },
+  {
+    "task": "2.3",
+    "domain": "architecture",
+    "q": "A company keeps rarely accessed blobs for years and can wait through rehydration. Which tier is appropriate?",
+    "o": [
+      "Azure Queue Storage",
+      "Archive access tier",
+      "Azure Data Box",
+      "AzCopy"
+    ],
+    "a": 1,
+    "e": "Archive access tier. Archive is an offline blob tier. Rehydration takes time and retrieval can add cost. Hot, cool and cold tiers remain online. Choose by access frequency, latency tolerance and retention.",
+    "skills": [
+      "2.3.2"
+    ]
+  },
+  {
+    "task": "2.3",
+    "domain": "architecture",
+    "q": "A storage service needs synchronous copies across zones while keeping replication within its region. Which redundancy option fits?",
+    "o": [
+      "Standard general-purpose v2 storage account",
+      "AzCopy",
+      "Azure Data Box",
+      "Zone-redundant storage"
+    ],
+    "a": 3,
+    "e": "Zone-redundant storage. ZRS replicates synchronously across zones in one region. LRS stays in one physical location. Geo-redundant options also copy data asynchronously to a secondary region, with different read and recovery behavior.",
+    "skills": [
+      "2.3.3"
+    ]
+  },
+  {
+    "task": "2.3",
+    "domain": "architecture",
+    "q": "A small app needs blobs and queues in a standard account. Which account type should be evaluated first?",
+    "o": [
+      "AzCopy",
+      "Standard general-purpose v2 storage account",
+      "Zone-redundant storage",
+      "Azure Queue Storage"
+    ],
+    "a": 1,
+    "e": "Standard general-purpose v2 storage account. An account determines which storage services, performance tiers and redundancy options are available. General-purpose v2 supports common blob, file, queue and table needs. Specialized premium options target particular workloads.",
+    "skills": [
+      "2.3.4"
+    ]
+  },
+  {
+    "task": "2.3",
+    "domain": "architecture",
+    "q": "An overnight script must copy a directory of objects into Blob Storage. Which file-transfer tool fits?",
+    "o": [
+      "Standard general-purpose v2 storage account",
+      "Azure Data Box",
+      "AzCopy",
+      "Zone-redundant storage"
+    ],
+    "a": 2,
+    "e": "AzCopy. AzCopy is a command-line utility for copying data to or from supported Azure storage. Storage Explorer offers a graphical workflow. Azure File Sync keeps Windows Server file shares synchronized with Azure Files.",
+    "skills": [
+      "2.3.5"
+    ]
+  },
+  {
+    "task": "2.3",
+    "domain": "architecture",
+    "q": "Copying a large archive over the available WAN would miss the deadline. Which offline migration option should be considered?",
+    "o": [
+      "Archive access tier",
+      "Zone-redundant storage",
+      "Azure Data Box",
+      "AzCopy"
+    ],
+    "a": 2,
+    "e": "Azure Data Box. Data Box provides a physical transfer option for large datasets where network capacity is the constraint. Azure Migrate assesses and migrates servers and dependencies. Distinguish shipping bytes from moving a running application.",
+    "skills": [
+      "2.3.6"
+    ]
+  }
+]

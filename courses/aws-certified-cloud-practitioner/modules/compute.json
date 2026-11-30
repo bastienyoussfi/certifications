@@ -1,0 +1,67 @@
+[
+  {
+    "task": "3.3",
+    "domain": "technology",
+    "q": "A vendor application requires an administrator to install a custom kernel component. Which compute service fits?",
+    "o": [
+      "AWS Fargate",
+      "Amazon EKS on EC2",
+      "Amazon EC2",
+      "AWS Lambda"
+    ],
+    "a": 2,
+    "e": "Amazon EC2. Choose an instance when the application requires guest OS control, custom drivers or a long-running process. Select the family for the bottleneck, balance traffic across healthy targets and let an Auto Scaling group adjust fleet size."
+  },
+  {
+    "task": "3.3",
+    "domain": "technology",
+    "q": "A small handler validates a newly uploaded object and exits. Which service can invoke the code directly on the event?",
+    "o": [
+      "AWS Fargate",
+      "AWS Lambda",
+      "Amazon EC2",
+      "Amazon EKS on EC2"
+    ],
+    "a": 1,
+    "e": "AWS Lambda. A function runs in response to an event. Keep state outside the invocation and design for retries. The managed runtime removes the need to provision servers, but the function still needs permissions, configuration and a suitable execution duration."
+  },
+  {
+    "task": "3.3",
+    "domain": "technology",
+    "q": "A team uses ECS tasks and wants AWS to run the underlying compute for its containers. Which option fits?",
+    "o": [
+      "Amazon EKS on EC2",
+      "Amazon EC2",
+      "AWS Fargate",
+      "AWS Lambda"
+    ],
+    "a": 2,
+    "e": "AWS Fargate. Fargate supplies compute for container tasks or pods without requiring the team to operate worker instances. ECS and EKS provide orchestration. Specify the image, resource requirements, networking and task permissions."
+  },
+  {
+    "task": "3.3",
+    "domain": "technology",
+    "q": "Which pairing correctly separates traffic distribution from changing the number of EC2 instances?",
+    "o": [
+      "Elastic Load Balancing directs traffic and EC2 Auto Scaling adjusts capacity",
+      "A launch template automatically replaces every load balancer",
+      "CloudTrail routes requests and EBS launches instances",
+      "EC2 Auto Scaling resolves DNS and S3 changes instance count"
+    ],
+    "a": 0,
+    "e": "A load balancer selects healthy targets. A scaling group adjusts or maintains fleet capacity."
+  },
+  {
+    "task": "3.3",
+    "domain": "technology",
+    "q": "A team wants the Kubernetes API for orchestration and will decide separately how to run worker compute. Which AWS service matches the API?",
+    "o": [
+      "Amazon S3",
+      "Amazon EKS",
+      "Amazon Route 53",
+      "Amazon ECS without Kubernetes"
+    ],
+    "a": 1,
+    "e": "EKS provides managed Kubernetes. The worker compute choice follows the orchestration requirement."
+  }
+]

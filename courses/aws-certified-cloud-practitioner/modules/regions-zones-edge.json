@@ -1,0 +1,67 @@
+[
+  {
+    "task": "3.2",
+    "domain": "technology",
+    "q": "A system must survive a local facility outage while remaining in one Region. Across what should replicas be distributed?",
+    "o": [
+      "AWS Region",
+      "Availability Zones",
+      "AWS Local Zone",
+      "CloudFront edge locations"
+    ],
+    "a": 1,
+    "e": "Availability Zones. An Availability Zone has isolated infrastructure within a Region. Put healthy application capacity and its dependencies in separate zones if the workload must survive a local site fault. Merely choosing another subnet can leave both copies in one zone."
+  },
+  {
+    "task": "3.2",
+    "domain": "technology",
+    "q": "A company needs an independent geographic deployment for disaster recovery. Which boundary should it use?",
+    "o": [
+      "AWS Local Zone",
+      "CloudFront edge locations",
+      "Availability Zones",
+      "AWS Region"
+    ],
+    "a": 3,
+    "e": "AWS Region. Start placement with the required country or geography, service availability, latency and cost. Disaster recovery across Regions also requires data replication, sufficient permissions and a tested way to direct traffic to the surviving location."
+  },
+  {
+    "task": "3.2",
+    "domain": "technology",
+    "q": "A publisher wants cached images served close to international viewers. Which infrastructure serves the cache?",
+    "o": [
+      "Availability Zones",
+      "CloudFront edge locations",
+      "AWS Local Zone",
+      "AWS Region"
+    ],
+    "a": 1,
+    "e": "CloudFront edge locations. For cacheable objects, an edge cache shortens the request path to the user. The origin can stay in its existing Region. Decide separately whether the data is safe to cache and how quickly clients must see a changed object."
+  },
+  {
+    "task": "3.2",
+    "domain": "technology",
+    "q": "What else must be validated before relying on a second Region for disaster recovery?",
+    "o": [
+      "A new billing contact only",
+      "Public DNS records with no functioning backend",
+      "Replicated data, a working traffic switch and a tested recovery procedure",
+      "A shared name for both subnets"
+    ],
+    "a": 2,
+    "e": "Geographic separation provides a location. Recovery needs usable data and a functioning application path."
+  },
+  {
+    "task": "3.2",
+    "domain": "technology",
+    "q": "Two subnets in the same VPC have different address ranges. What must be checked before calling the placement multi-AZ?",
+    "o": [
+      "Whether each subnet has its own address range",
+      "The zone assigned to each subnet",
+      "Whether the subnets share a route table",
+      "Whether the two instances have different security groups"
+    ],
+    "a": 1,
+    "e": "An address range does not establish a zone boundary. Each subnet resides in one Availability Zone."
+  }
+]

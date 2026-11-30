@@ -1,0 +1,16 @@
+<h2 id="task-3-1">A working console experiment becomes a deployment</h2>
+<p>A trainee created an environment once in the console. The team needs another copy and a reviewable record of what differs. How should the next deployment work?</p>
+<h3>Repeatable environments</h3>
+<p>Store a declarative template in source control, review the proposed change set, and apply it as a stack. Repeating a series of console clicks makes it harder to discover which parameter differed between environments.</p>
+<h3>Application calls</h3>
+<p>Use the SDK for the application&#x27;s language when a running service calls AWS APIs. Grant the application a role. The SDK can obtain temporary credentials and sign requests without an embedded long-lived key.</p>
+<h3>Shell automation</h3>
+<p>The CLI accepts service commands in a terminal and can run in AWS CloudShell. Select the intended account and Region before running a script. A console is convenient for exploration but does not record a reusable sequence by itself.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Represent dependencies and inputs in a template, review a change set, and deploy a stack. Use a role and an explicit Region for operations. An SDK can call APIs from a running application. The CLI works well for scripted inspection. In a hybrid model, document what remains on premises and which path connects it.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>Sketch the smallest preflight check for a read-only inventory script.</p><details><summary>Check your answer</summary><p>Identify the caller and Region first, then query the resource. If the inventory is empty, confirm both before assuming the resource was deleted. CloudShell gives a shell in the console but the account and permissions still matter.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>Shell and PowerShell demonstrations operate on buckets using credentials. Confirm caller identity and Region before interpreting an empty list. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=9332s">Management and Development Tools · 2:35:32</a>.</p>
+<p>The Elastic Beanstalk example deploys an application environment. Compare the work a developer delegates with the resources still present underneath. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=34990s">Provisioning · 9:43:10</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html#cloud-practitioner-02-task3.1">AWS exam guide for this objective</a> · <a href="https://aws.amazon.com/cloudformation/">AWS documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/microsoft-azure-fundamentals/modules/deploy-and-manage">Choose the management surface and repeat a deployment (AZ-900)</a>.</p>

@@ -1,0 +1,22 @@
+<h2 id="task-2-3">Move a file archive before a deadline</h2>
+<p>A branch stores 12 TB on an SMB file share. Its link can carry at most 0.1 TB a day, and the office closes in 20 days. Staff need the same shared-file protocol afterward. Which two decisions are separate?</p>
+<h3 id="skill-2-3-1">Matching the access protocol</h3>
+<p>Files provides managed file shares for workloads that expect a shared filesystem. Blob Storage serves objects, managed disks serve VM block I/O, queues hold messages and tables store key-value entities.</p>
+<h3 id="skill-2-3-2">Trading access time for storage cost</h3>
+<p>Archive is an offline blob tier. Rehydration takes time and retrieval can add cost. Hot, cool and cold tiers remain online. Choose by access frequency, latency tolerance and retention.</p>
+<h3 id="skill-2-3-3">Keeping copies in multiple zones</h3>
+<p>ZRS replicates synchronously across zones in one region. LRS stays in one physical location. Geo-redundant options also copy data asynchronously to a secondary region, with different read and recovery behavior.</p>
+<h3 id="skill-2-3-4">Choosing an account type</h3>
+<p>An account determines which storage services, performance tiers and redundancy options are available. General-purpose v2 supports common blob, file, queue and table needs. Specialized premium options target particular workloads.</p>
+<h3 id="skill-2-3-5">Moving files online</h3>
+<p>AzCopy is a command-line utility for copying data to or from supported Azure storage. Storage Explorer offers a graphical workflow. Azure File Sync keeps Windows Server file shares synchronized with Azure Files.</p>
+<h3 id="skill-2-3-6">Migrating without enough bandwidth</h3>
+<p>Data Box provides a physical transfer option for large datasets where network capacity is the constraint. Azure Migrate assesses and migrates servers and dependencies. Distinguish shipping bytes from moving a running application.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>The illustrative link could transfer at most 2 TB in the window, before retries. Evaluate an offline Data Box workflow and its shipping lead time. Select Azure Files to retain SMB semantics. If users instead needed objects by key, evaluate Blob Storage and an appropriate tier.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>What if only frequently changed files need to stay on a local Windows file server?</p><details><summary>Check your answer</summary><p>Azure File Sync can synchronize an Azure file share and local servers. For one-time online copies use AzCopy or graphical Storage Explorer. Azure Migrate supports discovery, assessment and migration planning for workloads. Redundancy, archive rehydration time and restore tests remain separate decisions.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>The storage walkthrough compares blobs, file shares, tiers and replication. Select the access protocol before selecting a redundancy or cost tier. <a href="https://www.youtube.com/watch?v=5abffC-K40c&amp;t=10167s">Storage Accounts · 2:49:27</a>.</p>
+<p>The migration survey distinguishes assessing an estate from transferring its data. Estimate what the available network can move by the deadline. <a href="https://www.youtube.com/watch?v=5abffC-K40c&amp;t=12254s">Migration Options · 3:24:14</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900#describe-azure-storage-services">Microsoft exam guide for this objective</a> · <a href="https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction">Microsoft documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/aws-certified-cloud-practitioner/modules/storage">Choose object, block or shared file storage (CLF-C02)</a>.</p>

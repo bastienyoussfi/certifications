@@ -1,0 +1,26 @@
+<h2 id="task-1-4">A server has already been paid for</h2>
+<p>A finance analyst compares a new monthly cloud bill with a zero-cost entry for an owned server. The server still needs power, license renewals, administration and a future replacement. How would you repair the estimate?</p>
+<h3>Sizing for measured demand</h3>
+<p>Use actual CPU, memory, I/O and peak requirements to match resources to need. Shrinking a memory-bound service from CPU data alone can make it slower and more expensive per successful request.</p>
+<h3>Counting the whole alternative</h3>
+<p>Include facilities, power, licenses, staff effort, network charges and recovery capacity on comparable terms. A cloud price alone cannot be compared directly to a server purchase with no operating costs.</p>
+<h3>Choosing how to license</h3>
+<p>License portability depends on the vendor agreement, tenancy and product. Count license costs for both proposals before claiming savings. A technically movable image can still have restrictive license terms.</p>
+<h3>Matching spend to use</h3>
+<p>Usage-based spending shifts some upfront investment into costs that vary with consumption. Automation can stop unused environments. AWS aggregates demand across customers to obtain economies of scale.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Use a common period and unit of useful work. Distinguish sunk costs from avoidable operating and replacement costs, then add cloud compute, storage, transfer and labor. Check usage rights before counting a license saving. Automation can remove repetitive work while volume purchasing can lower unit cost.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>Using illustrative monthly costs of 300 for hosting, 150 for labor and 50 for transfer, what is the cost per 10,000 completed jobs if 50,000 jobs complete?</p><details><summary>Check your answer</summary><p>The total is 500, or 100 per 10,000 jobs. If volume halves and the costs stay fixed, the unit cost doubles. These figures are exercise inputs.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>The starting infrastructure examples compare buying machines and renting their capacity. Rebuild the comparison with labor and retained storage included. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=530s">Cloud Concepts · 0:08:50</a>.</p>
+<p>The Windows launch and remote desktop examples bring licensing and software inventory into the estimate. Verify license eligibility before assuming portability. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=36515s">Windows on AWS · 10:08:35</a>.</p>
+<p>Migration and total-cost examples include personnel and operating expenses. Compare both options over the same period before using savings to justify a move. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=41662s">TCO and Migration · 11:34:22</a>.</p>
+<h3 id="local-lab">Compare costs at two demand levels</h3>
+<p>An always-on environment costs 180 units for a sample month. A managed alternative costs 30 fixed units plus 0.015 units per completed job. Predict which one costs less at 6,000 jobs, then double the demand. Run the example locally with Python 3 or trace it on paper.</p>
+<pre><code>from decimal import Decimal
+for jobs in (6000, 12000):
+    usage_cost = Decimal(&#x27;30&#x27;) + jobs * Decimal(&#x27;0.015&#x27;)
+    print(jobs, usage_cost, usage_cost - Decimal(&#x27;180&#x27;))</code></pre>
+<details><summary>Check the output</summary><p>At 6,000 jobs the usage-based design costs 120 units, 60 less than the always-on design. At 12,000 it costs 210, or 30 more. Both cost 180 at 10,000 jobs. Add transfer, licensing and operator time before applying the comparison to a real system.</p></details>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html#cloud-practitioner-02-task1.4">AWS exam guide for this objective</a> · <a href="https://aws.amazon.com/economics/">AWS documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/microsoft-azure-fundamentals/modules/cost-controls">Forecast a workload and explain the bill (AZ-900)</a>.</p>

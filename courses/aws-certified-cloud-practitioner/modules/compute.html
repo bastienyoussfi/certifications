@@ -1,0 +1,17 @@
+<h2 id="task-3-3">A function, a task and a fleet</h2>
+<p>A web API, a short image-transform handler and a licensed driver need compute. Which constraint makes each deployment decision different?</p>
+<h3>Control of the guest</h3>
+<p>Choose an instance when the application requires guest OS control, custom drivers or a long-running process. Select the family for the bottleneck, balance traffic across healthy targets and let an Auto Scaling group adjust fleet size.</p>
+<h3>Event handlers</h3>
+<p>A function runs in response to an event. Keep state outside the invocation and design for retries. The managed runtime removes the need to provision servers, but the function still needs permissions, configuration and a suitable execution duration.</p>
+<h3>Managed container compute</h3>
+<p>Fargate supplies compute for container tasks or pods without requiring the team to operate worker instances. ECS and EKS provide orchestration. Specify the image, resource requirements, networking and task permissions.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>For the handler, consider event-driven Lambda. For an already containerized API, choose ECS or Kubernetes through EKS, then decide who operates the workers. Fargate removes worker host management for supported tasks. Use EC2 for the licensed driver if it needs control of the guest.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>A CPU-bound EC2 fleet keeps failing health checks at peak. Is a load balancer enough?</p><details><summary>Check your answer</summary><p>A load balancer routes requests to healthy instances. Check whether enough healthy capacity exists. Select a compute-optimized family for measured CPU demand or a storage-optimized family for local I/O, and use Auto Scaling to adjust capacity as demand changes.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>The compute tour places functions and container tasks alongside specialized infrastructure. Start from the runtime contract and whether a host must be administered. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=15629s">Compute · 4:20:29</a>.</p>
+<p>The instance launch, load balancer and scaling examples have separate jobs. Keep a healthy target, a routing decision and a capacity decision distinct. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=24619s">EC2 · 6:50:19</a>.</p>
+<p>Container tooling moves packaged applications between runtimes. Distinguish the image, the orchestrator and the compute that runs a task. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=32583s">Containers · 9:03:03</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html#cloud-practitioner-02-task3.3">AWS exam guide for this objective</a> · <a href="https://aws.amazon.com/fargate/">AWS documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/microsoft-azure-fundamentals/modules/hosting-and-networking">Connect a workload to the right hosting platform (AZ-900)</a>.</p>

@@ -1,0 +1,98 @@
+[
+  {
+    "task": "2.2",
+    "domain": "architecture",
+    "q": "A short piece of code should react to queue arrivals without the team maintaining hosts. Which compute service fits?",
+    "o": [
+      "Virtual Machine Scale Sets",
+      "Network interface connected to a subnet",
+      "Azure Functions",
+      "Private endpoint"
+    ],
+    "a": 2,
+    "e": "Azure Functions. Functions run event-triggered code without requiring the author to operate VMs. Choose containers for packaged runtime dependencies and VMs for OS control. Match duration and networking to the hosting plan.",
+    "skills": [
+      "2.2.1"
+    ]
+  },
+  {
+    "task": "2.2",
+    "domain": "architecture",
+    "q": "An API needs ten identically configured VMs and automatic changes to fleet size. Which option fits?",
+    "o": [
+      "Azure App Service",
+      "Azure Functions",
+      "Virtual network peering",
+      "Virtual Machine Scale Sets"
+    ],
+    "a": 3,
+    "e": "Virtual Machine Scale Sets. Scale sets manage a group of similar VMs and can change the instance count. Availability sets distribute VMs across fault and update domains. Azure Virtual Desktop supplies remote desktops and applications.",
+    "skills": [
+      "2.2.2"
+    ]
+  },
+  {
+    "task": "2.2",
+    "domain": "architecture",
+    "q": "A private VM already has compute and an OS disk. What connects it to its virtual network?",
+    "o": [
+      "Azure App Service",
+      "Network interface connected to a subnet",
+      "Virtual Machine Scale Sets",
+      "Azure Functions"
+    ],
+    "a": 1,
+    "e": "Network interface connected to a subnet. A VM needs compute, an OS disk and network connectivity. A NIC attaches it to a subnet in a virtual network. Public IP addresses and separate data disks depend on the workload.",
+    "skills": [
+      "2.2.3"
+    ]
+  },
+  {
+    "task": "2.2",
+    "domain": "architecture",
+    "q": "A team ships a conventional website and wants a managed runtime and deployment slots. Which hosting option fits?",
+    "o": [
+      "Virtual Machine Scale Sets",
+      "Azure App Service",
+      "Virtual network peering",
+      "Private endpoint"
+    ],
+    "a": 1,
+    "e": "Azure App Service. App Service hosts supported web runtimes and containers and offers features such as deployment slots on eligible tiers. It suits an HTTP application whose team wants platform-managed hosting.",
+    "skills": [
+      "2.2.4"
+    ]
+  },
+  {
+    "task": "2.2",
+    "domain": "architecture",
+    "q": "Two Azure virtual networks must communicate over private IPs without using an internet VPN. Which feature fits?",
+    "o": [
+      "ExpressRoute",
+      "Virtual network peering",
+      "Azure App Service",
+      "Network interface connected to a subnet"
+    ],
+    "a": 1,
+    "e": "Virtual network peering. Peering connects virtual networks using private IP routing over the Microsoft backbone. Subnets divide a network, Azure DNS resolves names, VPN Gateway can encrypt an internet path and ExpressRoute provides private connectivity from on premises.",
+    "skills": [
+      "2.2.5"
+    ]
+  },
+  {
+    "task": "2.2",
+    "domain": "architecture",
+    "q": "A storage account must be reached through a private IP from a corporate VNet. Which endpoint fits?",
+    "o": [
+      "Private endpoint",
+      "Azure Functions",
+      "Azure App Service",
+      "Virtual Machine Scale Sets"
+    ],
+    "a": 0,
+    "e": "Private endpoint. A private endpoint places a private IP interface in a VNet for a supported service. Configure DNS so clients resolve the intended address and separately restrict public access where required.",
+    "skills": [
+      "2.2.6"
+    ]
+  }
+]

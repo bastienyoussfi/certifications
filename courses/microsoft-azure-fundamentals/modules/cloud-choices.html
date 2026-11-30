@@ -1,0 +1,25 @@
+<h2 id="task-1-1">A seasonal booking service</h2>
+<p>A sports club owns a member database that must stay on its premises. It wants an online booking site with seasonal demand and little initial capital investment. Describe the deployment model and how it can pay for use.</p>
+<h3 id="skill-1-1-1">Renting capacity on demand</h3>
+<p>A provider makes compute, storage and other resources available over a network on demand. A team can provision a resource before it knows whether the idea warrants a hardware purchase.</p>
+<h3 id="skill-1-1-2">Drawing the responsibility boundary</h3>
+<p>The physical facility belongs to the provider’s side of the boundary. The customer retains responsibility for its data, identities and access choices across all service models.</p>
+<h3 id="skill-1-1-3">Exclusive infrastructure</h3>
+<p>A private cloud dedicates its cloud environment to one organization. It can run on premises or be hosted elsewhere. Exclusivity is a deployment decision, separate from who patches its software.</p>
+<h3 id="skill-1-1-4">Connecting two environments</h3>
+<p>Hybrid designs connect private infrastructure to a public cloud. They suit a dependency that must stay on premises while another part of the application needs elastic capacity.</p>
+<h3 id="skill-1-1-5">Metered consumption</h3>
+<p>Usage meters convert quantities such as running time, requests or stored bytes into charges. Stopping one meter can leave another running, for example storage attached to a stopped workload.</p>
+<h3 id="skill-1-1-6">Trading flexibility for a discount</h3>
+<p>A commitment discounts eligible usage in exchange for an agreed term or spend. Compare it with pay-as-you-go for the stable portion of a workload. A short-lived prototype provides weak evidence for a long commitment.</p>
+<h3 id="skill-1-1-7">Executing on an event</h3>
+<p>The platform provisions and manages the underlying hosts. The team supplies code, triggers and permissions. Execution limits, state and the selected hosting plan still affect the design.</p>
+<p>A public cloud offers provider-operated infrastructure to many customers with logical isolation. A new team that needs a small environment immediately can use that public capacity. A private cloud instead serves one organization exclusively, including when a third party hosts it.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Connecting its on-premises environment to a public-cloud service makes this a hybrid design. List the units being charged, including compute time, storage and transfer. An event-driven service can reduce idle compute, but storage and networking can still incur charges.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>What would change if all the applications moved to a dedicated cloud environment for the club alone?</p><details><summary>Check your answer</summary><p>That can be a private cloud. Exclusivity describes the deployment model. Who maintains the software, and whether capacity is prepaid or metered, are separate agreements.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>The cloud concepts discussion moves from datacenter ownership to renting capacity. Write a separate owner and charging unit for the compute and stored data. <a href="https://www.youtube.com/watch?v=5abffC-K40c&amp;t=1464s">Cloud Concepts · 0:24:24</a>.</p>
+<p>A function is created in a resource group and wired for telemetry. Identify the trigger, code owner and surviving resources after execution ends. <a href="https://www.youtube.com/watch?v=5abffC-K40c&amp;t=16774s">Follow Alongs · 4:39:34</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900#describe-cloud-computing">Microsoft exam guide for this objective</a> · <a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility">Microsoft documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/aws-certified-cloud-practitioner/modules/cloud-value">Explain why a workload belongs in the cloud (CLF-C02)</a>.</p>

@@ -1,0 +1,19 @@
+<h2 id="task-2-3">A role for a nightly import</h2>
+<p>A scheduled process on EC2 needs to read one bucket. Someone proposes keeping an administrator access key and a database password in the startup script. Replace both credentials.</p>
+<h3>Federating the workforce</h3>
+<p>Centralize workforce access to applications and AWS accounts, often using an existing identity provider. Permission sets map identities to authorized account roles, and joiner and leaver processes stay manageable.</p>
+<h3>Issuing temporary credentials</h3>
+<p>A role supplies temporary credentials to an authorized principal. Workloads on EC2 can use an instance role. Cross-account access also needs a trust relationship and permission to assume the role.</p>
+<h3>Protecting the account owner</h3>
+<p>Reserve the account root identity for tasks that specifically require it. Protect its sign-in and recovery channels, avoid root access keys and use delegated roles for daily work. IAM groups and policies can organize permissions without sharing credentials.</p>
+<h3>Handling application secrets</h3>
+<p>Secrets Manager stores sensitive material such as database credentials and supports rotation. Systems Manager Parameter Store can hold configuration and encrypted parameters. Restrict permission to retrieve any secret.</p>
+<h3>Reducing excessive permissions</h3>
+<p>Start from the actions, resources and conditions the job requires. A managed or custom IAM policy can grant this scope. Review unused access and remove it when job duties change.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Attach a workload role with only the required bucket operations. Use a secret store such as Secrets Manager, or an appropriate encrypted Systems Manager parameter, for the database credential. Allow retrieval only by the intended role. Review the CloudTrail identity when testing.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>Separate the duties of an employee, an application and the account owner.</p><details><summary>Check your answer</summary><p>Federate employees and assign permissions by group. Give applications short-lived role credentials. Protect recovery channels and root access with MFA and reserve root for tasks that require it. A managed or custom IAM policy should still grant only the needed actions.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>Policy and directory examples distinguish a trust decision from a permissions decision. Identify who can assume a role and what the resulting session can do. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=28860s">Identity · 8:01:00</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain2.html#cloud-practitioner-02-task2.3">AWS exam guide for this objective</a> · <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html">AWS documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/microsoft-azure-fundamentals/modules/identity-and-access">Verify identity and limit the blast radius (AZ-900)</a>.</p>

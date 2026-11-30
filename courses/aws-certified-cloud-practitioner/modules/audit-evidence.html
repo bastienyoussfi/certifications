@@ -1,0 +1,20 @@
+<h2 id="task-2-2">Answer an auditor’s three questions</h2>
+<p>An auditor wants the provider’s assurance report, the identity that changed a policy and a history of a bucket’s configuration. Can one screenshot of the running bucket answer all three?</p>
+<h3>Retrieving provider assurance</h3>
+<p>Artifact provides on-demand access to AWS compliance reports and certain agreements. A provider report documents a defined service and period. It does not certify the customer’s application or data flows.</p>
+<h3>Auditing API activity</h3>
+<p>CloudTrail records account activity such as API calls and the identities making them. Configure retention and relevant events for the question under investigation. Request histories and performance metrics answer different questions.</p>
+<h3>Tracking configuration state</h3>
+<p>Config records supported resource configurations and evaluates rules. A configuration timeline can show when a resource was out of compliance. CloudTrail supplies the associated API event if actor details are needed.</p>
+<h3>Observing workload behavior</h3>
+<p>CloudWatch collects operational logs and metrics, presents dashboards and evaluates alarms. For an investigation, correlate monitoring data with account actions and configuration histories instead of treating one as proof of the others.</p>
+<h3>Protecting data in transit</h3>
+<p>Use transport encryption to protect data between endpoints. Encryption at rest uses a different mechanism, often with keys managed through AWS KMS. Verify that every hop handling sensitive data meets the applicable requirement.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Use Artifact for provider reports, CloudTrail for recorded API activity and Config for configuration history when recording was enabled. A CloudWatch graph can support an operational investigation but cannot establish who granted a permission.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>A regulated team wants an encrypted connection and proof of service eligibility for its geography. What would you check?</p><details><summary>Check your answer</summary><p>Verify TLS on the client connection, key/access settings for stored data and the provider’s current services-in-scope information for the relevant program. Eligibility alone cannot establish that the customer configured the workload correctly.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>Organizational groupings, configuration rules and tagging support different kinds of evidence. A grouping can scope a rule without proving compliance. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=33232s">Governance · 9:13:52</a>.</p>
+<p>CloudTrail events and CloudWatch logs answer different operational questions. Match a configuration change and an application symptom to their evidence. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=37037s">Logging · 10:17:17</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain2.html#cloud-practitioner-02-task2.2">AWS exam guide for this objective</a> · <a href="https://aws.amazon.com/artifact/">AWS documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/microsoft-azure-fundamentals/modules/governance">Separate data governance, policy and protection (AZ-900)</a>.</p>

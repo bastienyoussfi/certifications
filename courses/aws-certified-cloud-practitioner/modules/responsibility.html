@@ -1,0 +1,20 @@
+<h2 id="task-2-1">Who missed the patch?</h2>
+<p>A team moves a web application from an EC2 guest into a Lambda function. The auditor asks who maintains the operating system and who must update a vulnerable library bundled with the function.</p>
+<h3>Securing the facilities</h3>
+<p>AWS operates datacenter buildings, physical hosts and the underlying virtualization infrastructure. Customers control the workloads they deploy and should use assurance documentation for facility-level evidence.</p>
+<h3>Maintaining an EC2 guest</h3>
+<p>With EC2 the customer operates the guest, including hardening, updates and installed applications. AWS manages the underlying hardware. Managed services change that boundary.</p>
+<h3>Operating a managed engine</h3>
+<p>RDS performs host maintenance and managed engine patching within supported settings and maintenance policies. Customers still manage database users, schema, data classification and configuration choices.</p>
+<h3>Deploying a function</h3>
+<p>Lambda removes the need to administer the host. A vulnerable package bundled by the team remains part of its deployment. Select a supported runtime and review its update behavior.</p>
+<h3>Classifying business records</h3>
+<p>The customer knows what information its objects contain and who may read it. Storage encryption by the provider cannot replace authorization decisions about legitimate readers.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>AWS runs the underlying Lambda infrastructure. The application owner must replace and redeploy the packaged library, set execution permissions and select a supported runtime. On an EC2 guest the owner also maintains the guest OS. Controls such as patching and configuration exist on both sides at different layers.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>Write an owner next to a failed disk, an overly broad role and a publicly exposed document.</p><details><summary>Check your answer</summary><p>AWS replaces the underlying physical disk. The customer corrects the role and data access. Moving the application to a managed service does not classify the customer’s records.</p></details></section>
+<h3>Revisit the demonstration</h3>
+<p>The responsibility comparison moves between a guest OS and managed compute. Reassign each patching duty when the execution model changes. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=14492s">Shared Responsibility Model · 4:01:32</a>.</p>
+<p>Managed functions and other serverless offerings still depend on permissions and settings. Name the customer-owned artifact for each example. <a href="https://www.youtube.com/watch?v=7HKot-brXFE&amp;t=36245s">Serverless Services · 10:04:05</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain2.html#cloud-practitioner-02-task2.1">AWS exam guide for this objective</a> · <a href="https://aws.amazon.com/compliance/shared-responsibility-model/">AWS documentation for this case</a></p>
+<p>Compare the decision in the other cloud. <a href="/courses/microsoft-azure-fundamentals/modules/service-boundaries">Choose how much of the stack to operate (AZ-900)</a>.</p>
