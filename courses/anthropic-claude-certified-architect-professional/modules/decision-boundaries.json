@@ -1,0 +1,116 @@
+[
+  {
+    "task": "1.1",
+    "q": "An inspector must personally authorize a depot release. Which step can the assistant take before the inspection?",
+    "o": [
+      "Treat a successful inventory lookup as release approval",
+      "Prepare a cited summary of faults for review",
+      "Sign the release when fault classification confidence exceeds 99%"
+    ],
+    "a": 1,
+    "e": "Drafting evidence is reversible and assists the accountable person. Confidence cannot supply the inspector’s authority."
+  },
+  {
+    "task": "1.1",
+    "q": "A team wants to automate an operator’s entire job. Which two properties most help decide where to retain human control?",
+    "o": [
+      "Whether the action can be undone safely",
+      "The average length of the input text",
+      "Whether the interface uses natural language",
+      "Consequences of a mistaken action"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "Stakes, reversibility, and accountability determine how much authority to delegate."
+  },
+  {
+    "task": "1.2",
+    "q": "A queue receives 170 jobs per minute and processes 140. How many extra jobs accumulate after ten minutes at those rates?",
+    "o": [
+      "30",
+      "1,400",
+      "300"
+    ],
+    "a": 2,
+    "e": "The net increase is 30 jobs each minute for ten minutes."
+  },
+  {
+    "task": "1.2",
+    "q": "An asynchronous request was authorized at intake, but its background worker has lost tenant context. Which boundary needs repair?",
+    "o": [
+      "Carry trusted identity and resource scope through the queue into retrieval",
+      "Increase the number of consumer threads",
+      "Give the worker access to a single global search index and filter its prose later"
+    ],
+    "a": 0,
+    "e": "The worker must enforce the requester’s authority before sensitive evidence enters context."
+  },
+  {
+    "task": "1.3",
+    "q": "Every claim follows the same five required stages. Which design makes missing a mandatory stage easiest to detect?",
+    "o": [
+      "One long prompt that lists the stages in prose",
+      "An explicit workflow with stage transitions and recorded outcomes",
+      "An unconstrained investigator choosing its own order"
+    ],
+    "a": 1,
+    "e": "A workflow can enforce and observe state transitions directly."
+  },
+  {
+    "task": "1.3",
+    "q": "Six internal assistants need the same on-demand inspection procedure. What is the best unit of reuse?",
+    "o": [
+      "A versioned Skill with documented invocation and permissions",
+      "Six personal copies of the procedure inside chat histories",
+      "A new independent agent runtime for each invocation"
+    ],
+    "a": 0,
+    "e": "A shared Skill packages an optional procedure and allows it to be versioned and reviewed once."
+  },
+  {
+    "task": "1.1",
+    "q": "A service can restore a deleted draft, but deleting it also emails a cancellation to a customer. Which authority should its draft-cleanup worker receive?",
+    "o": [
+      "Delete any draft that can be recovered from storage",
+      "Archive local drafts and request approval for actions that notify customers",
+      "Delete drafts and ask a supervisor to review the email log at the end of the day"
+    ],
+    "a": 1,
+    "e": "Restoring the local record cannot recall an external cancellation. Separate reversible cleanup from the customer-facing action."
+  },
+  {
+    "task": "1.2",
+    "q": "A queue receives 110 jobs per minute for six minutes. Its workers process 120 per minute, but each job makes two calls to a backend limited to 180 calls per minute. Starting empty, how many jobs remain after the burst?",
+    "o": [
+      "0",
+      "60",
+      "120"
+    ],
+    "a": 2,
+    "e": "The backend supports 90 completed jobs per minute. Demand exceeds that by 20 jobs per minute for six minutes."
+  },
+  {
+    "task": "1.3",
+    "q": "An assistant must run the same three approval stages for every expense. Its policy for classifying receipts is reused by four teams. Which design fits both facts?",
+    "o": [
+      "A fixed workflow that invokes a versioned classification Skill and enforces the approval transitions in code",
+      "An independent agent per receipt that chooses the approval sequence after it classifies the expense",
+      "A shared classification Skill that grants whichever approvals an expense requires"
+    ],
+    "a": 0,
+    "e": "The ordered stages are known, while classification is the reusable procedure. The host controls the transition that authorizes a payment."
+  },
+  {
+    "task": "1.3",
+    "q": "Two safe lookups are requested together. Their replies arrive in reverse order and one lookup fails. How should the host continue the Messages API exchange?",
+    "o": [
+      "Attach responses by completion order and omit the failed lookup",
+      "Return one matching result per tool-use ID, marking the failed result as an error",
+      "Send the successful text as a new user question and discard the original tool requests"
+    ],
+    "a": 1,
+    "e": "The IDs tie outcomes to the assistant’s requests. Omitting or misassigning an outcome changes the evidence available to the next turn."
+  }
+]

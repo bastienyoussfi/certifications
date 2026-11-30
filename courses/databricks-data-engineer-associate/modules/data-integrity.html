@@ -1,0 +1,81 @@
+<h2>Data corruption and how integrity is protected</h2>
+<p><b>Data corruption</b> is data that is not in its intended state, causing data loss or misinformation. It comes from hardware failures, human input errors, malicious changes, or code with unforeseen side effects. Validation alone does not guarantee integrity; integrity covers the whole life cycle.</p>
+<div class="tbl"><table>
+<tr><th>Technique (video)</th><th>Databricks mechanism</th></tr>
+<tr><td>Well-defined, documented data model</td><td>Table schemas, comments and tags in Unity Catalog</td></tr>
+<tr><td>Logical constraints</td><td><code>NOT NULL</code>, <code>CHECK</code>, pipeline expectations</td></tr>
+<tr><td>Redundant versions to compare and restore</td><td>Delta time travel and <code>RESTORE TABLE</code> (<a href="./delta-lake">Delta Lake</a>)</td></tr>
+<tr><td>Human review</td><td>Data quality monitoring, dashboards, alerts</td></tr>
+<tr><td>Hash functions to detect tampering (for example an MD5 checksum on a download)</td><td><code>md5()</code>, <code>sha2()</code> SQL functions to fingerprint rows or files</td></tr>
+<tr><td>Principle of least privilege</td><td>Grant only the Unity Catalog privileges a role needs (<a href="./access-control">Access control</a>)</td></tr>
+</table></div>
+
+<h2>Kinds of integrity</h2>
+<ul>
+<li><b>Entity integrity:</b> each row is uniquely identifiable (primary key). In Databricks, <code>PRIMARY KEY</code> and <code>FOREIGN KEY</code> constraints on Unity Catalog tables are <b>informational only</b>: they are not enforced, but they help the optimizer and BI tools.</li>
+<li><b>Referential integrity:</b> foreign keys point to rows that exist.</li>
+<li><b>Domain integrity:</b> values are valid for their column (type, range, allowed set).</li>
+</ul>
+
+<h2>Normalized vs denormalized</h2>
+<p>How a model is designed also affects integrity. A normalized model protects it by design; a denormalized model trades that for read speed.</p>
+<div class="tbl"><table>
+<tr><th>Normalized</th><th>Denormalized</th></tr>
+<tr><td>Little or no redundant data</td><td>Redundant data is common</td></tr>
+<tr><td>Integrity maintained by design</td><td>Integrity needs extra work</td></tr>
+<tr><td>Many tables, more joins</td><td>Fewer, wider tables, faster reads</td></tr>
+<tr><td>Storage-efficient</td><td>Uses more storage</td></tr>
+<tr><td>Typical of OLTP and silver layers</td><td>Typical of NoSQL and gold layers</td></tr>
+</table></div>
+
+<h2>ACID transactions</h2>
+<div class="tbl"><table>
+<tr><th>Property</th><th>Guarantee</th><th>In Delta Lake</th></tr>
+<tr><td><b>Atomicity</b></td><td>A write fully succeeds or fully fails</td><td>A commit to the transaction log is all or nothing. A failed job leaves no partial files visible.</td></tr>
+<tr><td><b>Consistency</b></td><td>Data moves from one valid state to another</td><td>Schema enforcement and constraints reject invalid writes</td></tr>
+<tr><td><b>Isolation</b></td><td>Concurrent transactions do not see each other's partial work</td><td>Optimistic concurrency control. Readers see a snapshot. Conflicting writers retry or fail.</td></tr>
+<tr><td><b>Durability</b></td><td>Committed data survives failures</td><td>Data and log live in durable cloud object storage</td></tr>
+</table></div>
+
+<h2>Consistency models</h2>
+<ul>
+<li><b>Strongly consistent:</b> every read returns the latest committed data, possibly after waiting a defined time. Never stale.</li>
+<li><b>Eventually consistent:</b> a read may briefly return stale data, in exchange for faster responses. Wait and it converges.</li>
+</ul>
+<p>Delta Lake gives readers a consistent <b>snapshot</b>: a query sees one committed table version, never a half-written one. Cloud object stores used by Databricks (S3 since December 2020, ADLS, GCS) provide strong read-after-write consistency.</p>
+
+<h2>Synchronous vs asynchronous replication</h2>
+<div class="tbl"><table>
+<tr><th></th><th>Synchronous</th><th>Asynchronous</th></tr>
+<tr><td>Timing</td><td>Guaranteed; data is readable only once the transfer completes</td><td>No guarantee; readable any time</td></tr>
+<tr><td>Consistency</td><td>Guaranteed (strong)</td><td>May return an older version or an empty placeholder</td></tr>
+<tr><td>Speed</td><td>Slower</td><td>Faster</td></tr>
+<tr><td>Typical use</td><td>Standby backup database that must not lose any data</td><td>Read replica for heavy analytical reports</td></tr>
+</table></div>
+
+<h2>Enforced constraints in Delta</h2>
+<pre><code>-- NOT NULL is enforced
+ALTER TABLE silver.orders ALTER COLUMN order_id SET NOT NULL;
+
+-- CHECK constraints are enforced; a violating write fails as a whole
+ALTER TABLE silver.orders ADD CONSTRAINT valid_qty CHECK (quantity &gt; 0);
+ALTER TABLE silver.orders DROP CONSTRAINT valid_qty;</code></pre>
+<p>Adding a CHECK constraint fails if existing rows already violate it.</p>
+
+<h2>Schema enforcement and schema evolution</h2>
+<p><b>Schema enforcement</b> (schema on write): Delta rejects appends whose columns or types do not match the table. <b>Schema evolution</b> lets you allow additive changes deliberately:</p>
+<pre><code>df.write.mode("append").option("mergeSchema", "true").saveAsTable("bronze.events")</code></pre>
+<p>Overwriting a table's schema entirely uses <code>.option("overwriteSchema", "true")</code> with <code>mode("overwrite")</code>.</p>
+
+<h2>Data quality dimensions</h2>
+<p>Accuracy, completeness (no missing values), consistency (same value everywhere), timeliness (fresh enough), validity (conforms to rules), uniqueness (no duplicates). Tools on Databricks: Delta constraints, pipeline <b>expectations</b> (<a href="./declarative-pipelines">Lakeflow Declarative Pipelines</a>), deduplication (<a href="./spark-dataframes">Spark DataFrame API</a>), and data quality monitoring on Unity Catalog tables.</p>
+
+<h2>Idempotency</h2>
+<p>An operation is <b>idempotent</b> if running it twice has the same effect as running it once. It matters because jobs get retried. <code>COPY INTO</code> and Auto Loader are idempotent (they track loaded files). A keyed <code>MERGE</code> that sets target fields to deterministic source values is idempotent. A merge that increments a target counter each time is replayed twice after a retry. A plain <code>INSERT INTO</code> is not: rerunning duplicates rows.</p>
+
+<h2>Predict the effect of a retry</h2>
+<p>Replay a file that contains a single payment. Compare an unconditional append, a key-based merge that sets the amount, and a merge that adds the amount to the existing balance.</p>
+<details><summary>Check your reasoning</summary><p>The append duplicates the row. Reassigning the same amount by key preserves the result. Adding to the balance applies the payment twice.</p></details>
+
+<h2>Product reference</h2>
+<p><a href="https://docs.databricks.com/aws/en/tables/constraints">Constraints on Databricks in the Databricks documentation</a></p>

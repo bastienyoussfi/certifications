@@ -1,0 +1,101 @@
+[
+  {
+    "task": "1.1",
+    "q": "Claude emits a reassurance followed by a tool request in the same message. Which part controls the next iteration?",
+    "o": [
+      "The stop reason and matching tool-use blocks",
+      "The first complete sentence in the response",
+      "The presence of any text content"
+    ],
+    "a": 0,
+    "e": "Text can accompany a pending action. The host inspects the stop reason and resolves the requested calls."
+  },
+  {
+    "task": "1.1",
+    "q": "One assistant turn asks for two independent ledger reads. What should the host preserve for the next call?",
+    "o": [
+      "Only whichever result arrived last",
+      "Two assistant messages inferred from the tool outputs",
+      "The assistant turn and results correlated to both call IDs"
+    ],
+    "a": 2,
+    "e": "Keeping the original call blocks and their matching results lets Claude associate each observation with its request."
+  },
+  {
+    "task": "1.4",
+    "q": "A billing request includes a plausible member ID but there is no verification event. What should the adjustment handler do?",
+    "o": [
+      "Block the write until trusted verification matches the target",
+      "Accept the ID because it satisfies the schema",
+      "Apply the adjustment and verify during the post-call hook"
+    ],
+    "a": 0,
+    "e": "Schema validity does not establish identity or permission to change a charge."
+  },
+  {
+    "task": "1.4",
+    "q": "A person must take over a partially resolved two-charge dispute. Which detail is essential?",
+    "o": [
+      "The number of tokens used during the investigation",
+      "An unqualified statement that both charges were handled",
+      "Which action was completed and which still awaits approval"
+    ],
+    "a": 2,
+    "e": "Explicit action state prevents a second refund or a missed approval."
+  },
+  {
+    "task": "1.5",
+    "q": "Which stage can normalize an epoch timestamp returned by a billing tool before another model decision?",
+    "o": [
+      "Post-call processing",
+      "An approval check that runs before the tool",
+      "A later customer satisfaction survey"
+    ],
+    "a": 0,
+    "e": "Normalization depends on the returned value and belongs between tool execution and its use by the model."
+  },
+  {
+    "task": "1.5",
+    "q": "A worker is permitted to issue credits only below a fixed limit. Where should that limit be checked?",
+    "o": [
+      "In the explanation generated after issuing the credit",
+      "In an optional note in the sample responses",
+      "At a pre-call or backend authorization boundary"
+    ],
+    "a": 2,
+    "e": "A deterministic check can prevent an impermissible side effect."
+  },
+  {
+    "task": "1.1",
+    "q": "A turn includes a paragraph, two tool-use blocks and a tool_use stop reason. The first lookup succeeds and the second fails. Which next message allows the model to reason from both outcomes?",
+    "o": [
+      "A user message containing only the successful lookup, since the other has no value",
+      "A repeat of the original request with the failed tool removed",
+      "One user message containing results for both IDs, with the failed result identified as an error"
+    ],
+    "a": 2,
+    "e": "Preserve the assistant turn and fulfill each tool-use block. A failure is information for the next decision."
+  },
+  {
+    "task": "1.4",
+    "q": "Identity is verified for order L3. A customer asks about L3 and requests a credit on L9. The L3 receipt is available and ownership of L9 remains unknown. What is a valid combined disposition?",
+    "o": [
+      "Mark both requests resolved once the customer confirms the display name",
+      "Provide the authorized L3 receipt and hand off the L9 request with its ownership check pending",
+      "Hold the L3 receipt until an operator approves L9, then assume both orders share an owner"
+    ],
+    "a": 1,
+    "e": "Separate the concerns. Progress on a permitted read cannot satisfy the independent identity gate on a write."
+  },
+  {
+    "task": "1.5",
+    "q": "Two tools return the same numeric status code but document different meanings. Which design prevents a pending transaction from becoming eligible for an automatic adjustment?",
+    "o": [
+      "Normalize using the provider-specific mapping after the read and enforce eligibility independently before the write",
+      "Map solely by numeric code and let the model infer the provider from the latest user turn",
+      "Dispatch the adjustment first, then attach the original provider status to a review report"
+    ],
+    "a": 0,
+    "e": "The meaning depends on the provider. A trusted pre-write gate can use normalized, verified state before any effect occurs."
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "task": "1.2",
+    "q": "An ALB accepts HTTPS. Its private targets listen on port 8080. Which target security group rule restricts the intended path?",
+    "o": [
+      "Allow TCP 8080 only from the database group",
+      "Allow all ports from the internet",
+      "Allow TCP 8080 from the ALB security group",
+      "Allow HTTPS from any public address only"
+    ],
+    "a": 2,
+    "e": "The ALB forwards on the target port. Referencing its group limits the permitted source to the load balancer path."
+  },
+  {
+    "task": "1.2",
+    "q": "An application must refresh database passwords without baking them into an AMI. Which design meets the requirement?",
+    "o": [
+      "Put the password in a DNS TXT record",
+      "Write the password in the AMI description",
+      "Store the secret in Secrets Manager and grant the instance role scoped retrieval",
+      "Add the password to a public launch template tag"
+    ],
+    "a": 2,
+    "e": "Secrets Manager supports controlled retrieval and rotation. The application must handle refreshed credentials."
+  },
+  {
+    "task": "1.2",
+    "q": "A private API client needs to reach a supported AWS service through an interface endpoint. Which two checks belong in the design?",
+    "o": [
+      "The client has a public IPv4 address",
+      "A NAT instance is attached to every endpoint ENI",
+      "Endpoint security group permits the client connection",
+      "DNS resolves the service name to the intended endpoint when using private DNS",
+      "The endpoint policy grants a new IAM role to the client"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Interface endpoints use private ENIs and security groups. DNS and authorization both still have to direct and permit the request."
+  },
+  {
+    "task": "1.2",
+    "q": "A private server needs inbound maintenance access with no public IP or open SSH ingress. It supports Systems Manager. What must the design provide?",
+    "o": [
+      "A security group allowing TCP 22 from the whole VPC without an administrative path",
+      "A managed-node role, agent and outbound connectivity to required Systems Manager endpoints",
+      "Only a VPC Flow Logs role and a private hosted zone",
+      "A public NAT gateway configured to receive unsolicited SSH from engineers"
+    ],
+    "a": 1,
+    "e": "Session Manager works through an authenticated agent connection. Supply the role, agent and service reachability and authorize operator sessions."
+  },
+  {
+    "task": "1.2",
+    "q": "A WAF rule blocks legitimate checkout requests after rollout. Which sequence lets the team tune a replacement rule using evidence?",
+    "o": [
+      "Switch to Shield to edit HTTP matching expressions",
+      "Run the candidate rule in count mode, review sampled requests or logs, then enforce after validation",
+      "Block all matching users permanently and remove the logs",
+      "Add a database subnet NACL deny for the same URL"
+    ],
+    "a": 1,
+    "e": "WAF count mode can reveal the impact of a match before blocking it. Use scoped exceptions and verify the intended traffic."
+  }
+]

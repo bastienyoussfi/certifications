@@ -1,0 +1,57 @@
+[
+  {
+    "q": "A user has SELECT on prod.sales.orders but gets permission denied. What is most likely missing?",
+    "o": [
+      "MODIFY",
+      "USE CATALOG on prod and/or USE SCHEMA on prod.sales",
+      "ALL PRIVILEGES on the metastore",
+      "EXECUTE"
+    ],
+    "a": 1,
+    "e": "Reading requires USE CATALOG + USE SCHEMA + SELECT."
+  },
+  {
+    "q": "Which statement removes a privilege in Unity Catalog?",
+    "o": [
+      "DROP GRANT",
+      "REVOKE",
+      "DELETE PRIVILEGE",
+      "UNSET"
+    ],
+    "a": 1,
+    "e": "REVOKE privilege ON object FROM principal."
+  },
+  {
+    "q": "How do privileges granted on a schema apply?",
+    "o": [
+      "Only to existing tables",
+      "To all current and future objects in the schema (inheritance)",
+      "Only to views",
+      "Only to the schema metadata"
+    ],
+    "a": 1,
+    "e": "Privileges inherit downward to current and future child objects."
+  },
+  {
+    "q": "You want every current and future column tagged pii=ssn across a catalog masked automatically for non-HR users. What is designed for this?",
+    "o": [
+      "A column mask on each table",
+      "An ABAC policy using governed tags",
+      "A dynamic view per table",
+      "Workspace ACLs"
+    ],
+    "a": 1,
+    "e": "ABAC policies apply filters and masks centrally by tag across catalogs and schemas."
+  },
+  {
+    "q": "Which SQL attaches a row filter to a table?",
+    "o": [
+      "ALTER TABLE t SET ROW FILTER f ON (region)",
+      "GRANT FILTER f ON t",
+      "CREATE ROW POLICY t",
+      "ALTER TABLE t ADD CONSTRAINT f"
+    ],
+    "a": 0,
+    "e": "Row filters are SQL UDFs attached with ALTER TABLE ... SET ROW FILTER ... ON (columns)."
+  }
+]

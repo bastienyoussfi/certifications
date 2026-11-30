@@ -1,0 +1,79 @@
+[
+  {
+    "q": "Which compute is best for a nightly scheduled production ETL notebook?",
+    "o": [
+      "An all-purpose cluster kept running",
+      "Job compute (or serverless jobs compute)",
+      "A SQL warehouse",
+      "A single-node cluster shared by the team"
+    ],
+    "a": 1,
+    "e": "Job clusters are created for the run and terminated after, at a lower DBU rate, with isolation per run."
+  },
+  {
+    "q": "Which statement about job clusters is true?",
+    "o": [
+      "They can be restarted manually",
+      "They are terminated when the job run ends",
+      "They cost more DBUs than all-purpose clusters",
+      "They are shared by all users for development"
+    ],
+    "a": 1,
+    "e": "Job clusters exist only for the run. They cannot be restarted and are cheaper than all-purpose compute."
+  },
+  {
+    "q": "Which access mode lets several users share a cluster with Unity Catalog and user isolation?",
+    "o": [
+      "Dedicated (single user)",
+      "Standard (formerly shared)",
+      "No isolation shared",
+      "Single node"
+    ],
+    "a": 1,
+    "e": "Standard access mode provides multi-user isolation with Unity Catalog. No isolation shared is legacy and not UC-enabled."
+  },
+  {
+    "q": "What reduces cost most for an interactive cluster that people forget to stop?",
+    "o": [
+      "Enabling Photon",
+      "Auto termination after N idle minutes",
+      "Using an ML runtime",
+      "Adding more workers"
+    ],
+    "a": 1,
+    "e": "Auto termination stops idle all-purpose clusters automatically."
+  },
+  {
+    "q": "An analyst opens the SQL editor and wants to run queries on the team's running all-purpose cluster. What happens?",
+    "o": [
+      "The cluster appears in the compute selector",
+      "The SQL editor only runs on SQL warehouses",
+      "The cluster must first be converted to a job cluster",
+      "The SQL editor runs on the driver of any cluster"
+    ],
+    "a": 1,
+    "e": "The SQL editor, dashboards and alerts use SQL warehouses. Notebooks are what attach to all-purpose clusters."
+  },
+  {
+    "q": "A user clicks 'Create with Personal Compute'. What does this button actually do?",
+    "o": [
+      "Creates a serverless SQL warehouse",
+      "Pre-selects the Personal Compute policy, which limits the cluster to a single node for one user",
+      "Creates a job cluster",
+      "Enables Photon"
+    ],
+    "a": 1,
+    "e": "The create buttons pick a compute policy. Personal Compute is a default policy for single-node, single-user clusters."
+  },
+  {
+    "q": "Which action stops DBU and VM billing for a classic all-purpose cluster while keeping its configuration?",
+    "o": [
+      "Restart",
+      "Detach all notebooks",
+      "Terminate",
+      "Uninstall libraries"
+    ],
+    "a": 2,
+    "e": "Terminate stops all VMs and billing and keeps the configuration so the cluster can be started again. Restart keeps it running."
+  }
+]

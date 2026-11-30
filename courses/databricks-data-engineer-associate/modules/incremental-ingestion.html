@@ -1,0 +1,119 @@
+<h2>Auto Loader</h2>
+<p>Auto Loader incrementally and efficiently processes new files as they arrive in cloud storage. It is a Structured Streaming source called <code>cloudFiles</code>. It remembers which files it has processed (in the checkpoint, using RocksDB), so each file is loaded <b>exactly once</b>, and it scales to millions of files.</p>
+<pre><code>(spark.readStream.format("cloudFiles")
+   .option("cloudFiles.format", "json")                         # json, csv, parquet, avro, orc, text, binaryFile, xml
+   .option("cloudFiles.schemaLocation", "/Volumes/main/chk/orders_schema")   # where inferred schema is tracked
+   .option("cloudFiles.inferColumnTypes", "true")               # otherwise JSON/CSV columns are strings
+   .option("cloudFiles.schemaEvolutionMode", "addNewColumns")
+   .load("/Volumes/main/raw/landing/orders/")
+   .select("*", F.col("_metadata.file_path").alias("source_file"),
+           F.current_timestamp().alias("ingested_at"))
+ .writeStream
+   .option("checkpointLocation", "/Volumes/main/chk/orders")
+   .option("mergeSchema", "true")
+   .trigger(availableNow=True)                                  # incremental batch
+   .toTable("main.bronze.orders"))</code></pre>
+<p>In SQL (Databricks SQL and pipelines), the equivalent is a streaming table over <code>STREAM read_files(...)</code>.</p>
+
+<h3>Supported sources and JSON layout</h3>
+<p>Supported sources: Amazon S3 (<code>s3://</code>), ADLS Gen2 (<code>abfss://</code>), Azure Blob Storage (<code>wasbs://</code>), Google Cloud Storage (<code>gs://</code>), and Unity Catalog volumes (<code>/Volumes/...</code>). The JSON format expects one object per line (JSON Lines) by default; add <code>.option("multiLine", "true")</code> for pretty-printed files.</p>
+
+<h3>New and existing files</h3>
+<p>On its first run Auto Loader processes the files already in the input directory as well as new ones (<code>cloudFiles.includeExistingFiles</code> defaults to <code>true</code>; set it to <code>false</code> to ingest only files that arrive after the stream starts). The option only has effect on the first run of a stream.</p>
+
+<h3>Schema inference and evolution</h3>
+<p>Without a provided schema, Auto Loader samples files (up to 50 GB or 1000 files) to infer it and stores it in <code>cloudFiles.schemaLocation</code>. By default JSON and CSV columns are inferred as strings unless <code>inferColumnTypes</code> is true. <code>cloudFiles.schemaHints</code> fixes types for specific columns.</p>
+<p>You can also provide the schema yourself, and then nothing is inferred:</p>
+<pre><code>(spark.readStream.format("cloudFiles")
+   .option("cloudFiles.format", "json")
+   .schema("order_id BIGINT, price DOUBLE, in_stock BOOLEAN")   # explicit schema: no inference
+   .load("s3://acme-landing/orders/"))</code></pre>
+<div class="call exam"><b class="h">Fixing all-string columns</b><p>Python <code>cloudFiles</code> infers JSON and CSV columns as strings by default. Fix types with an explicit schema, <code>cloudFiles.schemaHints</code>, or <code>cloudFiles.inferColumnTypes = true</code>. <code>cloudFiles.schemaLocation</code> only stores and tracks the inferred schema, it does not change types. In SQL, <code>read_files</code> infers column types by default.</p></div>
+<p>When the source later gains a column, the evolution mode decides what happens:</p>
+<div class="tbl"><table>
+<tr><th><code>cloudFiles.schemaEvolutionMode</code></th><th>When a new column appears</th></tr>
+<tr><td><b><code>addNewColumns</code></b> (default when no schema is provided)</td><td>The stream <b>fails</b> with an <code>UnknownFieldException</code>, the new column is added to the stored schema, and the stream works after a <b>restart</b>. Run it in a job with retries so restarts are automatic.</td></tr>
+<tr><td><code>rescue</code></td><td>Schema never evolves; new columns go into <code>_rescued_data</code>. Stream does not fail.</td></tr>
+<tr><td><code>failOnNewColumns</code></td><td>Stream fails and does not update the schema until you change it.</td></tr>
+<tr><td><code>none</code> (default when a schema is provided)</td><td>New columns are ignored. Data is not rescued unless <code>rescuedDataColumn</code> is set.</td></tr>
+</table></div>
+<p>The <b><code>_rescued_data</code></b> column collects data that does not match the schema (wrong type, new column, case mismatch) as JSON, so nothing is silently lost. Schema enforcement on the target table still applies.</p>
+
+<h3>File detection modes</h3>
+<div class="tbl"><table>
+<tr><th>Mode</th><th>How</th><th>Use when</th></tr>
+<tr><td><b>Directory listing</b></td><td>Lists the input directory to find new files. No extra cloud setup.</td><td>Most cases; moderate file volumes</td></tr>
+<tr><td><b>File notification</b> (<code>cloudFiles.useNotifications</code> = true)</td><td>Uses cloud events and queues (SNS/SQS, Event Grid, Pub/Sub) to learn about new files without listing. With Unity Catalog, <b>managed file events</b> on the external location set this up for you.</td><td>Very large directories, high file volumes, lower latency</td></tr>
+</table></div>
+<p>On Runtime 18.1 and later, Auto Loader can use managed file events automatically when the source location has file events enabled. Check the <a href="https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/file-events-faq">file events FAQ</a> for runtime-specific behavior. Why file notification scales better: directory listing must list the whole input path on every micro-batch, which gets slower and costs more cloud API calls as the directory grows. File notification reads events from a queue instead, but needs cloud permissions to create the notification and queue resources (or managed file events on the external location).</p>
+<p>Both modes work with any trigger, including batch-style <code>availableNow</code> runs.</p>
+
+<h2>COPY INTO</h2>
+<pre><code>CREATE TABLE IF NOT EXISTS main.bronze.orders;     -- schemaless placeholder is allowed
+
+COPY INTO main.bronze.orders
+FROM 's3://acme-landing/orders/'
+FILEFORMAT = CSV
+FORMAT_OPTIONS ('header' = 'true', 'inferSchema' = 'true')
+COPY_OPTIONS ('mergeSchema' = 'true');           -- 'force' = 'true' reloads already-loaded files</code></pre>
+<ul>
+<li>SQL command, <b>idempotent</b>: files already loaded are skipped on rerun.</li>
+<li>Re-scans the source directory each run; suited to thousands of files, not millions.</li>
+<li>Options: <code>PATTERN = '*.csv'</code>, <code>FILES = ('a.csv','b.csv')</code>, <code>VALIDATE ALL</code> (dry run).</li>
+<li>Source can be a Unity Catalog volume or a cloud storage path governed by an external location. Put sample files in a volume rather than a workspace folder.</li>
+</ul>
+<h3>Auto Loader vs COPY INTO</h3>
+<div class="tbl"><table>
+<tr><th></th><th>Auto Loader</th><th>COPY INTO</th></tr>
+<tr><td>Interface</td><td>Python / streaming tables in SQL</td><td>SQL command</td></tr>
+<tr><td>Scale</td><td>Millions of files, efficient discovery</td><td>Thousands of files</td></tr>
+<tr><td>Schema evolution</td><td>Rich (modes, rescued data, hints)</td><td><code>mergeSchema</code></td></tr>
+<tr><td>Continuous / streaming</td><td>Yes</td><td>No, batch only</td></tr>
+<tr><td>Recommendation</td><td>Default choice for file ingestion</td><td>Simple, ad hoc or SQL-only loads</td></tr>
+</table></div>
+
+<h2>Lakeflow Connect <span class="tag new">New exam</span></h2>
+<figure class="shot"><a href="/screenshots/add-data.png" target="_blank" rel="noopener"><img src="/screenshots/add-data.png" alt="Add data page with Lakeflow Connect connectors" loading="lazy" width="1235" height="794"></a><figcaption><b>In the UI.</b> The <b>Data Ingestion</b> (Add data) page: <b>Create or modify table</b> and <b>Upload files to a volume</b> for local files, then the Databricks connectors (Salesforce, SQL Server, Workday Reports, ServiceNow, SharePoint, Google Analytics and more).</figcaption></figure>
+<p>Lakeflow Connect is Databricks' ingestion family. It has two kinds of connectors:</p>
+<div class="tbl"><table>
+<tr><th>Kind</th><th>What it is</th><th>Examples</th></tr>
+<tr><td><b>Standard connectors</b></td><td>Building blocks you configure in your own pipeline or job code</td><td>Auto Loader and cloud storage, <code>COPY INTO</code>, Kafka, Kinesis, Event Hubs, Pub/Sub, Pulsar, SFTP, file upload</td></tr>
+<tr><td><b>Managed connectors</b></td><td>Fully managed, point-and-click (or API/bundle) ingestion from enterprise apps and databases. Databricks handles authentication, incremental reads, CDC, schema changes and retries. Runs on serverless and lands data in Unity Catalog streaming tables.</td><td>SaaS: Salesforce, Workday, ServiceNow, Google Analytics, SharePoint, others. Databases: SQL Server, PostgreSQL, MySQL, Oracle and more.</td></tr>
+</table></div>
+<h3>How a managed connector is set up</h3>
+<ol>
+<li>Create a Unity Catalog <b>connection</b> holding the source credentials (needs <code>CREATE CONNECTION</code>).</li>
+<li>Create an <b>ingestion pipeline</b> in the UI ("Data ingestion" page), with an API, or in a bundle. Pick source objects (tables, reports) and a destination catalog and schema.</li>
+<li>Database connectors also need an <b>ingestion gateway</b>: a pipeline on classic compute that reads the change log (CDC) continuously and stages changes in a volume. The ingestion pipeline (serverless) applies them to the destination tables.</li>
+<li>Schedule the ingestion pipeline with a Lakeflow Job, or a schedule on the pipeline.</li>
+</ol>
+<p>Destination tables are streaming tables; SCD Type 1 (default) or Type 2 history can be configured. Nested and semi-structured fields from SaaS APIs (JSON objects, arrays) land as structs, arrays, or strings that you parse in silver.</p>
+
+<h3>Other ingestion paths</h3>
+<ul>
+<li><b>Partner Connect / partner tools</b> (Fivetran, Qlik, others) for sources without a native connector.</li>
+<li><b>JDBC/ODBC or REST in notebooks</b>, scheduled by Lakeflow Jobs, landing data in volumes or directly in tables.</li>
+<li><b>Lakehouse Federation</b>: query an external database in place through a foreign catalog, without copying data.</li>
+<li><b>File upload UI</b> for small local files.</li>
+</ul>
+
+<h2>Choosing an ingestion method</h2>
+<div class="tbl"><table>
+<tr><th>Situation</th><th>Choose</th></tr>
+<tr><td>Files landing in cloud storage, growing to millions, need schema evolution</td><td><b>Auto Loader</b></td></tr>
+<tr><td>SQL-only team, a few thousand files, idempotent loads</td><td><b>COPY INTO</b></td></tr>
+<tr><td>Salesforce, Workday, ServiceNow, or CDC from SQL Server, with minimal code and maintenance</td><td><b>Lakeflow Connect managed connector</b></td></tr>
+<tr><td>Kafka or other event bus with low latency</td><td>Structured Streaming / streaming table (standard connector)</td></tr>
+<tr><td>Source has no native connector but a partner has one</td><td>Partner connector (Partner Connect)</td></tr>
+<tr><td>Custom API with paging and auth logic</td><td>Python in a notebook, scheduled by Lakeflow Jobs, land then Auto Loader</td></tr>
+<tr><td>Occasional analysis of operational data without copying</td><td>Lakehouse Federation</td></tr>
+<tr><td>A one-off CSV from your laptop</td><td>UI upload</td></tr>
+</table></div>
+<div class="call exam"><b class="h">Decision factors named in the guide</b><p>Data volume, ingestion frequency, data types (structured vs semi- vs unstructured), and governance needs in Unity Catalog. Managed connectors and Auto Loader both land in Unity Catalog-governed tables; a managed connector removes custom code and maintenance.</p></div>
+
+<h2>Handle a new field</h2>
+<p>A JSON source acquires a field called currency. You run Auto Loader with addNewColumns and a persisted schema location. Describe the first failure and the next run.</p>
+<details><summary>Check your reasoning</summary><p>Discovery records the evolved schema and interrupts the stream. Restart it with the same schema and checkpoint locations to process the batch using the new column.</p></details>
+
+<h2>Product reference</h2>
+<p><a href="https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/">Auto Loader in the Databricks documentation</a></p>

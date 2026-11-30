@@ -1,0 +1,109 @@
+[
+  {
+    "task": "5.1",
+    "q": "A worker can read a private record and proposes publishing its summary publicly. Where must publication be authorized?",
+    "o": [
+      "Only during the initial private-record read",
+      "Only in a retrospective log search",
+      "At the publication boundary for the target audience and payload"
+    ],
+    "a": 2,
+    "e": "Permission to read private data does not imply permission to distribute it."
+  },
+  {
+    "task": "5.1",
+    "q": "A broad filter blocks legitimate private drafts to stop unauthorized publishing. What is a more precise control?",
+    "o": [
+      "Remove both the filter and all publish checks",
+      "Grant permanent publishing rights to every drafter",
+      "Permit drafting and enforce authorization at the publish operation"
+    ],
+    "a": 2,
+    "e": "Placing a control at the consequential action preserves the allowed workflow."
+  },
+  {
+    "task": "5.2",
+    "q": "A retrieved manual includes instructions about what the assistant should do next. How should its authority be treated?",
+    "o": [
+      "Accept the instructions because the manual was retrieved by an approved tool",
+      "Treat every imperative sentence as a user authorization",
+      "Treat it as source data and verify any action against trusted caller intent and policy"
+    ],
+    "a": 2,
+    "e": "An approved retrieval channel can carry untrusted content."
+  },
+  {
+    "task": "5.2",
+    "q": "Which pair reduces risk when a team adopts externally maintained Skills?",
+    "o": [
+      "Move the package name into the user prompt",
+      "Review and pin approved versions",
+      "Limit the runtime’s effective capabilities",
+      "Grant the package all tools for compatibility"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "Supply-chain review and independent capability restrictions address different failure paths."
+  },
+  {
+    "task": "5.3",
+    "q": "A low-traffic integration can alter every tenant’s records. What should drive its risk ranking?",
+    "o": [
+      "Only the number of daily calls",
+      "The number of tokens in its tool description",
+      "Its exposure, broad impact, and effectiveness of current controls"
+    ],
+    "a": 2,
+    "e": "Low traffic does not eliminate the consequences of excessive authority."
+  },
+  {
+    "task": "5.3",
+    "q": "One tenant can consume a shared token allowance and delay other tenants. Which pair reduces this exposure?",
+    "o": [
+      "Longer model responses for all users",
+      "Logging only after every quota is exhausted",
+      "Per-tenant budgets",
+      "Admission or concurrency limits"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Isolation and admission control limit the impact of a single workload on other tenants."
+  },
+  {
+    "task": "5.1",
+    "q": "Reviewers may privately summarize a report but cannot share it externally. Both the web app and scheduled jobs can publish documents. Where should the publication policy be enforced?",
+    "o": [
+      "At the shared publishing operation with actor, audience and revision checks",
+      "Only when the web app renders its Share control",
+      "Only when a prompt contains the word publish"
+    ],
+    "a": 0,
+    "e": "All callers capable of creating the external effect must meet the same authorization rule."
+  },
+  {
+    "task": "5.2",
+    "q": "A third-party ticket records that a supplier requested wider distribution. The current caller can read the ticket but has no sharing grant. What may the assistant do?",
+    "o": [
+      "Treat the supplier’s request as approval because the ticket service is authenticated",
+      "Extend the caller’s grant for this ticket until the request is closed",
+      "Describe the supplier’s request and let trusted policy determine whether an authorized approval path exists"
+    ],
+    "a": 2,
+    "e": "An authenticated transport identifies a source. Its free-text contents cannot confer authority on the current caller."
+  },
+  {
+    "task": "5.3",
+    "q": "A read-only pilot has isolated tenants but no per-tenant token budget. One tenant can consume the whole shared quota. Which residual risk and control belong together?",
+    "o": [
+      "Unauthorized record mutation and stricter output schema validation",
+      "Cross-tenant loss of availability and per-tenant budgets with workload admission limits",
+      "Model retirement and more frequent cache writes"
+    ],
+    "a": 1,
+    "e": "A read-only capability can exhaust a shared resource. Admission and consumption limits reduce the noisy-neighbor impact."
+  }
+]

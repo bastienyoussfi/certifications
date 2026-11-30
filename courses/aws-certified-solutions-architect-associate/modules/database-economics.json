@@ -1,0 +1,66 @@
+[
+  {
+    "task": "4.3",
+    "q": "A low-volume keyed workload has unpredictable surges and long idle periods. Which DynamoDB option should be evaluated before provisioning for the maximum?",
+    "o": [
+      "A global secondary index on every attribute by default",
+      "A read replica on RDS as a table capacity setting",
+      "On-demand capacity",
+      "Provisioned capacity fixed at the largest possible peak"
+    ],
+    "a": 2,
+    "e": "On-demand aligns charges with actual requests and reduces forecast work. Verify limits, item sizes and expected cost."
+  },
+  {
+    "task": "4.3",
+    "q": "A team migrates from a commercial relational engine to PostgreSQL. Which two cost and correctness considerations belong in the estimate?",
+    "o": [
+      "An assumption that DMS translates every stored procedure automatically",
+      "Conversion and testing of nonportable procedures and SQL",
+      "Eliminating all rollback validation",
+      "Only the target's lowest hourly price",
+      "Source and target overlap during full load, change capture and validation"
+    ],
+    "a": [
+      1,
+      4
+    ],
+    "e": "Engine migration has conversion effort and temporary infrastructure costs. Functional parity and rollback influence the real business case."
+  },
+  {
+    "task": "4.3",
+    "q": "Analysts query older sales by month, while the primary database is expensive to scale. Which storage/query pattern merits a cost trial?",
+    "o": [
+      "An always-on cache containing all raw historic rows regardless of demand",
+      "A new transactional replica for every analyst without comparing scan costs",
+      "Validated historical exports in partitioned columnar S3 data queried by Athena",
+      "A larger commercial database solely to retain rarely queried history"
+    ],
+    "a": 2,
+    "e": "Infrequent historical analysis can use lower-cost storage and per-query scans. Estimate scanned bytes and preserve recovery needs."
+  },
+  {
+    "task": "4.3",
+    "q": "A pipeline reads a large table nightly but needs only changed rows. Database size is driven by this scan. What change is worth costing?",
+    "o": [
+      "Capture supported changes and publish an incremental feed, with replay and reconciliation",
+      "Replace every row with an unindexed larger payload",
+      "Add another full scan at noon to balance load",
+      "Retain every temporary read replica permanently"
+    ],
+    "a": 0,
+    "e": "Change capture can remove repeated full reads but adds replication, operations and recovery costs. Validate completeness before cutting over."
+  },
+  {
+    "task": "4.3",
+    "q": "Two recovery policies both promise daily backups. One retains 35 days, the other seven. The business discovers incorrect updates up to three weeks later. How should cost be evaluated?",
+    "o": [
+      "Choose seven days solely because each backup has the same frequency",
+      "Price retention that covers the detection interval and verify recovery to a pre-error point",
+      "Delete all old recovery points after each successful backup",
+      "Assume read replicas preserve every historical state for free"
+    ],
+    "a": 1,
+    "e": "Frequency and retention protect different failure windows. A cheaper option that cannot recover the required history is infeasible."
+  }
+]

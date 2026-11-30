@@ -1,0 +1,66 @@
+[
+  {
+    "task": "2.2",
+    "q": "A test loses eight minutes of data and restores service after 47 minutes. The limits are RPO 15 minutes and RTO 30 minutes. What failed?",
+    "o": [
+      "The recovery-point target only",
+      "The recovery-time target only",
+      "Both targets",
+      "Neither target"
+    ],
+    "a": 1,
+    "e": "Eight minutes of loss fits the 15-minute allowance. The 47-minute outage exceeds 30 minutes."
+  },
+  {
+    "task": "2.2",
+    "q": "A regional standby has current replicas and deployable templates but cannot scale after cutover. Which two dependencies should a rehearsal exercise?",
+    "o": [
+      "The count of documentation pages",
+      "Only the primary Region's instance size recommendations",
+      "Dependency access including keys, secrets and routing",
+      "The colors of the standby dashboards",
+      "Standby service quotas and attainable capacity"
+    ],
+    "a": [
+      2,
+      4
+    ],
+    "e": "A standby can have healthy data and still fail to serve load if it lacks capacity or cannot reach a dependency."
+  },
+  {
+    "task": "2.2",
+    "q": "A legacy relational application's primary fails in one AZ. The team wants automatic database failover with synchronous standby replication. Which RDS configuration directly fits?",
+    "o": [
+      "A single-AZ instance with a weekly manual snapshot",
+      "An RDS Proxy without database redundancy",
+      "Multi-AZ DB instance deployment",
+      "A lone asynchronous read replica without a promotion procedure"
+    ],
+    "a": 2,
+    "e": "A Multi-AZ DB instance includes managed failover to its synchronous standby. A proxy or backup does not provide a standby on its own."
+  },
+  {
+    "task": "2.2",
+    "q": "Two Regions serve writes for the same inventory item. A regional outage is tolerated, but simultaneous sales can oversell. What design decision remains open?",
+    "o": [
+      "What color to use for the failover alarm",
+      "How to coordinate ownership, consistency or conflict resolution for writes to that item",
+      "How to shorten object lifecycle retention",
+      "How many extra DNS records to add for the same writer"
+    ],
+    "a": 1,
+    "e": "Active-active availability does not settle business invariants. Assign ownership or choose coordination and reconciliation with documented behavior under failure."
+  },
+  {
+    "task": "2.2",
+    "q": "An order confirmation depends on a managed speech service that temporarily throttles requests. Orders must remain available, and narration can arrive later. What design fits?",
+    "o": [
+      "Commit the order, queue narration, retry within bounds and surface delayed narration separately",
+      "Repeat the entire order on every speech timeout",
+      "Keep the order transaction open until speech succeeds regardless of wait",
+      "Discard the order whenever narration is throttled"
+    ],
+    "a": 0,
+    "e": "Separate the core outcome from the deferrable dependency and make its retry path observable."
+  }
+]

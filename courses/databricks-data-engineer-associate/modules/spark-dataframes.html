@@ -1,0 +1,154 @@
+<h2>Spark building blocks</h2>
+<p>Spark is made of libraries on top of one engine. <b>Spark Core</b> is the engine and low-level API (Python, SQL, Scala, Java, R). <b>Spark SQL</b> adds DataFrames and SQL. <b>Structured Streaming</b> handles streams (it replaced the legacy DStream "Spark Streaming"). <b>MLlib</b> is the machine learning library and <b>GraphX</b> the graph library. The old "100x faster than Hadoop in memory" figure is a historical benchmark, not something the exam tests.</p>
+<p><b>PySpark</b> is the Python API for Spark. A PySpark DataFrame looks like pandas but is distributed across the cluster, and you can mix it with SQL through <code>spark.sql(...)</code>.</p>
+<h3>RDDs</h3>
+<p>An <b>RDD</b> (Resilient Distributed Dataset) is Spark's original low-level, immutable distributed collection. DataFrames are built on top of it and are optimized by Catalyst, so prefer DataFrames. RDD functions you may see in options: <code>map</code>, <code>flatMap</code>, <code>filter</code>, <code>distinct</code>, <code>reduce</code>, <code>reduceByKey</code>, <code>count</code>, <code>first</code>, <code>take</code>, <code>countByValue</code>, <code>sortBy</code>, <code>groupBy</code>.</p>
+<pre><code>rdd = spark.sparkContext.textFile("/Volumes/main/raw/landing/book.txt")
+counts = (rdd.flatMap(lambda line: line.split(" "))
+             .map(lambda w: (w, 1))
+             .reduceByKey(lambda a, b: a + b))</code></pre>
+<p>RDD APIs are not supported on serverless compute or on Standard (shared) access mode clusters.</p>
+
+<h2>How Spark executes code</h2>
+<ul>
+<li>A <b>DataFrame</b> is an immutable, distributed table with a schema. Each transformation returns a new DataFrame.</li>
+<li><b>Transformations</b> (<code>select</code>, <code>filter</code>, <code>join</code>, <code>groupBy</code>) are <b>lazy</b>: they build a plan. <b>Actions</b> (<code>count</code>, <code>collect</code>, <code>show</code>, <code>display</code>, <code>write</code>) trigger execution.</li>
+<li>The Catalyst optimizer turns the plan into physical steps. See it with <code>df.explain()</code>.</li>
+<li>An action creates a <b>job</b>. A job is split into <b>stages</b> at each <b>shuffle</b> boundary. A stage runs as <b>tasks</b>, one per data <b>partition</b>, on executor cores.</li>
+<li><b>Narrow</b> transformations (<code>filter</code>, <code>select</code>, <code>withColumn</code>) work within a partition. <b>Wide</b> ones (<code>groupBy</code>, <code>join</code>, <code>distinct</code>, <code>orderBy</code>) need a <b>shuffle</b>, moving data across the network. Shuffles are the main cost.</li>
+</ul>
+
+<h2>Reading and writing</h2>
+<pre><code>df = spark.read.table("main.bronze.orders")              # or spark.table(...)
+df = spark.sql("SELECT * FROM main.bronze.orders")
+df = (spark.read.format("csv").option("header", True)
+      .option("inferSchema", True).load("/Volumes/main/raw/landing/orders/"))
+df.write.mode("overwrite").saveAsTable("main.silver.orders")   # modes: append, overwrite, ignore, error/errorifexists (default)</code></pre>
+
+<h2>Cleaning bronze into silver</h2>
+<pre><code>from pyspark.sql import functions as F
+
+silver = (spark.read.table("main.bronze.orders")
+  .filter(F.col("order_id").isNotNull())                   # drop rows missing the key
+  .withColumn("amount", F.col("amount").cast("decimal(10,2)"))   # standardize types
+  .withColumn("order_ts", F.to_timestamp("order_ts", "yyyy-MM-dd HH:mm:ss"))
+  .withColumn("country", F.upper(F.trim("country")))
+  .fillna({"channel": "unknown", "discount": 0})          # replace nulls per column
+  .dropDuplicates(["order_id"]))
+silver.write.mode("overwrite").saveAsTable("main.silver.orders")</code></pre>
+<div class="tbl"><table>
+<tr><th>Null handling</th><th>Effect</th></tr>
+<tr><td><code>df.na.drop()</code> / <code>dropna(how="any")</code></td><td>Drop rows with any null. <code>how="all"</code>: only rows where all columns are null. <code>subset=[...]</code> limits columns. <code>thresh=n</code> keeps rows with at least n non-null values.</td></tr>
+<tr><td><code>df.na.fill(0)</code> / <code>fillna({...})</code></td><td>Replace nulls (value type must match column type)</td></tr>
+<tr><td><code>F.coalesce(a, b, F.lit(0))</code></td><td>First non-null value</td></tr>
+<tr><td><code>col.isNull()</code>, <code>isNotNull()</code></td><td>Filter on nulls. <code>col == None</code> does not work: comparisons with null return null.</td></tr>
+</table></div>
+
+<h2>Column and row manipulation</h2>
+<pre><code>df.select("id", F.col("name").alias("customer_name"))
+df.withColumn("total", F.col("qty") * F.col("price"))      # add or replace a column
+df.withColumnRenamed("cust_nm", "customer_name")
+df.withColumnsRenamed({"a": "x", "b": "y"})
+df.drop("tmp_col", "other")
+df.filter((F.col("country") == "FR") &amp; (F.col("amount") &gt; 100))   # same as .where(); use &amp; | ~
+df.withColumn("parts", F.split("full_name", " "))           # string -&gt; array
+  .withColumn("first", F.col("parts")[0])                   # or F.split(...).getItem(0)
+df.withColumn("item", F.explode("items"))                   # one row per array element; drops null/empty arrays
+df.withColumn("item", F.explode_outer("items"))             # keeps rows with null/empty arrays
+df.select("order.id", "order.customer.name")               # struct fields with dot notation
+df.withColumn("status", F.when(F.col("amt") &gt; 0, "paid").otherwise("free"))
+df.orderBy(F.col("amount").desc()).limit(10)</code></pre>
+<h3>Arrays: explode, flatten and helpers</h3>
+<p><code>explode</code> adds rows (one per array element, or one per key/value for a map). <code>flatten</code> turns an array of arrays into one array and keeps the row count. Both are built-in Spark SQL functions. Other array helpers: <code>sort_array(a)</code>, <code>element_at(a, 1)</code> (1-based; negative counts from the end).</p>
+<h3>Dates, strings and regex</h3>
+<pre><code>-- SQL
+SELECT year(order_ts), month(order_ts), dayofmonth(order_ts),
+       regexp_extract(email, '@(.*)$', 1) AS domain
+FROM main.silver.orders;
+# PySpark: same function names
+df.select(F.year("order_ts"), F.month("order_ts"), F.dayofmonth("order_ts"),
+          F.regexp_extract("email", r"@(.*)$", 1).alias("domain"))</code></pre>
+
+<h2>Combining DataFrames</h2>
+<pre><code>orders.join(customers, on="customer_id", how="inner")         # default how is inner
+orders.join(customers, on=["customer_id", "region"], how="left")   # multiple keys
+orders.join(customers, orders.cust == customers.id, "left")   # different key names
+orders.join(F.broadcast(countries), "country_code")          # broadcast join hint
+sizes.crossJoin(colors)                                      # cartesian product
+df1.union(df2)            # by POSITION, keeps duplicates (like SQL UNION ALL)
+df1.unionByName(df2, allowMissingColumns=True)   # by column NAME
+df1.union(df2).distinct() # like SQL UNION</code></pre>
+<div class="tbl"><table>
+<tr><th>Join type</th><th>Returns</th></tr>
+<tr><td>inner</td><td>Rows with a match on both sides</td></tr>
+<tr><td>left / left_outer</td><td>All left rows; right columns null when no match</td></tr>
+<tr><td>right, full / outer</td><td>All right rows; all rows from both</td></tr>
+<tr><td>left_semi</td><td>Left rows that have a match (no right columns). Like <code>WHERE EXISTS</code>.</td></tr>
+<tr><td>left_anti</td><td>Left rows with no match. Like <code>WHERE NOT EXISTS</code>. Good for finding new records.</td></tr>
+<tr><td>cross</td><td>Every combination (rows = left × right)</td></tr>
+</table></div>
+<p><b>Broadcast join:</b> Spark copies a small table to every executor so the large table does not need to be shuffled. Spark does it automatically when a side is smaller than <code>spark.sql.autoBroadcastJoinThreshold</code> (default 10 MB). A broadcast that is too big can cause driver or executor out-of-memory errors.</p>
+
+<h2>Deduplication and aggregation</h2>
+<pre><code>df.distinct()                                  # full-row duplicates
+df.dropDuplicates(["order_id"])                # duplicates on key columns (keeps an arbitrary row)
+
+# keep the latest row per key
+from pyspark.sql.window import Window
+w = Window.partitionBy("order_id").orderBy(F.col("updated_at").desc())
+latest = df.withColumn("rn", F.row_number().over(w)).filter("rn = 1").drop("rn")
+
+(df.groupBy("country")
+   .agg(F.count("*").alias("orders"),
+        F.countDistinct("customer_id").alias("customers"),
+        F.approx_count_distinct("customer_id").alias("customers_approx"),  # HyperLogLog, much faster
+        F.sum("amount").alias("revenue"),
+        F.avg("amount").alias("avg_amount"),      # mean
+        F.max("order_ts").alias("last_order")))
+
+df.describe("amount").show()     # count, mean, stddev, min, max
+df.summary().show()              # adds 25%, 50%, 75% percentiles
+df.count()                       # number of rows (action)</code></pre>
+<p><code>F.count("col")</code> skips nulls; <code>F.count("*")</code> counts every row. <code>approx_count_distinct</code> trades a small error (default relative standard deviation of 5%) for speed on large data.</p>
+
+<h2>User-defined functions</h2>
+<pre><code>from pyspark.sql.types import StringType
+@F.udf(returnType=StringType())
+def mask_email(e): return None if e is None else e[0] + "***@" + e.split("@")[1]
+df.withColumn("email_masked", mask_email("email"))
+
+spark.udf.register("mask_email", mask_email)     # make it callable from SQL</code></pre>
+<p>Python UDFs are slow (row-by-row serialization between JVM and Python). Prefer built-in functions; if you need Python, prefer <b>pandas UDFs</b> (<code>@F.pandas_udf</code>), which are vectorized with Apache Arrow.</p>
+
+<h2>Basic tuning parameters <span class="tag new">New exam</span></h2>
+<div class="tbl"><table>
+<tr><th>Parameter</th><th>Default</th><th>What it controls</th></tr>
+<tr><td><code>spark.sql.shuffle.partitions</code></td><td>200</td><td>Number of partitions after a shuffle in DataFrame/SQL operations (joins, groupBy). Too high: many tiny tasks. Too low: huge partitions, spills, skew pain. Adaptive Query Execution (AQE, on by default) coalesces shuffle partitions automatically; you can also set it to <code>auto</code> on Databricks.</td></tr>
+<tr><td><code>spark.default.parallelism</code></td><td>Total executor cores</td><td>Default number of partitions for <b>RDD</b> operations (e.g. <code>parallelize</code>). Does not affect DataFrame shuffles.</td></tr>
+<tr><td><code>spark.executor.memory</code> / <code>spark.driver.memory</code></td><td>Set by node type</td><td>Heap memory per executor or driver. Raise (or choose larger or memory-optimized nodes) for OOM and spill. Set in cluster config, not at runtime.</td></tr>
+<tr><td><code>spark.sql.autoBroadcastJoinThreshold</code></td><td>10 MB</td><td>Max size of a table to broadcast automatically. <code>-1</code> disables auto broadcast.</td></tr>
+</table></div>
+<pre><code>spark.conf.set("spark.sql.shuffle.partitions", 64)
+spark.conf.set("spark.sql.autoBroadcastJoinThreshold", 50 * 1024 * 1024)
+spark.conf.get("spark.sql.shuffle.partitions")</code></pre>
+<p>Method the exam expects: change one parameter, <b>re-run and re-measure</b> (wall time, stage times in the Spark UI), keep it only if it helps. Serverless compute manages most of these for you and does not allow setting many of them.</p>
+<p>Other tools: <code>df.repartition(n, "col")</code> (full shuffle, can increase partitions), <code>df.coalesce(n)</code> (reduce partitions without a full shuffle), <code>df.cache()</code> / <code>persist()</code> for reused DataFrames.</p>
+<h3>Spark cache statements (SQL)</h3>
+<p>The SQL counterparts of <code>df.cache()</code> are the statements below.</p>
+<div class="tbl"><table>
+<tr><th>Statement</th><th>Effect</th></tr>
+<tr><td><code>CACHE [LAZY] TABLE t [OPTIONS ('storageLevel' 'MEMORY_ONLY')] [AS SELECT ...]</code></td><td>Caches a table or query result. Caching a query creates a temp view named <code>t</code>. Avoids re-scanning source files.</td></tr>
+<tr><td><code>UNCACHE TABLE [IF EXISTS] t</code></td><td>Removes one table or view from the cache</td></tr>
+<tr><td><code>CLEAR CACHE</code></td><td>Removes every cached table and view</td></tr>
+<tr><td><code>REFRESH TABLE t</code></td><td>Invalidates cached data and metadata for <code>t</code>. The cache is refilled lazily the next time <code>t</code> is queried. Use it when files under a table changed outside Spark.</td></tr>
+<tr><td><code>REFRESH 'path'</code></td><td>Invalidates cached data for every dataset whose source path starts with that prefix</td></tr>
+<tr><td><code>REFRESH FUNCTION f</code></td><td>Invalidates the cached entry of a permanent function (not temporary ones)</td></tr>
+</table></div>
+<div class="call exam"><b class="h">Exam pattern</b><p>After source files change outside Spark, <code>REFRESH TABLE</code> invalidates cached data and metadata. The next query repopulates the cache as needed. Serverless compute and SQL warehouses manage caching automatically, so these statements mainly apply to classic clusters.</p></div>
+
+<h2>Select the latest event</h2>
+<p>A device emits three records with the same ID and different timestamps. Explain why dropDuplicates on the ID alone cannot promise to retain the newest event.</p>
+<details><summary>Check your reasoning</summary><p>It can keep any matching row. Use a window partitioned by device ID and ordered by descending event time, then keep row number 1. Add a deterministic tie-breaker if event times can match.</p></details>
+
+<h2>Product reference</h2>
+<p><a href="https://docs.databricks.com/aws/en/pyspark/">PySpark on Databricks in the Databricks documentation</a></p>

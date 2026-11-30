@@ -1,0 +1,78 @@
+[
+  {
+    "q": "Six teams share a Bedrock invocation broker. Finance needs attribution and security requires a model allowlist. What belongs on its request path?",
+    "o": [
+      "Give every caller the broker’s permanent credentials",
+      "Grant unrestricted model invocation and aggregate only the monthly total",
+      "Rely on model output to report the correct cost center",
+      "Authenticate the caller, enforce approved model access and record attributable usage"
+    ],
+    "a": 3,
+    "e": "A trusted entry point can enforce model selection and carry an authenticated consuming identity into usage accounting.",
+    "task": "1.2",
+    "skills": [
+      "1.2.1"
+    ]
+  },
+  {
+    "q": "A support agent can propose delivery-date changes. Which component should enforce the permitted order and authenticated customer before a write?",
+    "o": [
+      "The tool handler or gateway using trusted identity and resource checks",
+      "A paragraph retrieved from the customer’s uploaded document",
+      "A reminder inside the customer’s free-text question",
+      "The model’s confidence score alone"
+    ],
+    "a": 0,
+    "e": "The enforcement point must have an independently verified identity and authority over the target resource.",
+    "task": "1.2",
+    "skills": [
+      "1.2.2"
+    ]
+  },
+  {
+    "q": "A retailer scores its entire catalog nightly and needs no interactive endpoint. Which SageMaker AI option is a natural baseline?",
+    "o": [
+      "An always-provisioned interactive endpoint sized for all nightly input at once",
+      "A provisioned endpoint in every consumer VPC regardless of load",
+      "Batch transform over the staged input dataset",
+      "A synchronous call held open until the next morning"
+    ],
+    "a": 2,
+    "e": "Offline batch jobs match a complete dataset and remove the need to continuously serve online traffic.",
+    "task": "1.2",
+    "skills": [
+      "1.2.3"
+    ]
+  },
+  {
+    "q": "A handbook answer cites an obsolete policy after its replacement was ingested. Which fix addresses the retrieval store?",
+    "o": [
+      "Increase model temperature",
+      "Replace or invalidate superseded chunks and test retrieval against current document versions",
+      "Grant every user unfiltered access to the whole vector index",
+      "Increase the maximum response size"
+    ],
+    "a": 1,
+    "e": "Embedding new text does not automatically retire earlier indexed evidence.",
+    "task": "1.2",
+    "skills": [
+      "1.2.4"
+    ]
+  },
+  {
+    "q": "A team proposes sending every live customer question and the entire private document collection into one nightly model batch. Which constraints does that violate?",
+    "o": [
+      "The assumption that the largest prompt is always cheapest",
+      "A requirement for every RAG request to train a new model",
+      "The need for all models to use public data",
+      "Interactive response time and entitlement-filtered evidence retrieval"
+    ],
+    "a": 3,
+    "e": "Interactive inference needs an appropriate response path. Retrieval should select authorized current evidence for that user.",
+    "task": "1.2",
+    "skills": [
+      "1.2.3",
+      "1.2.4"
+    ]
+  }
+]

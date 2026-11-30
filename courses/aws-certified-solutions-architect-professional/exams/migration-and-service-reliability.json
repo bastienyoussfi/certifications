@@ -1,0 +1,1292 @@
+[
+  {
+    "q": "An ECS fleet has recurring task restarts in one AZ, hidden by normal service-wide averages. What should trigger an operational response?",
+    "o": [
+      "Alarm on service and AZ restarts, correlate user impact and route to the owner",
+      "Page when the total number of regional tasks falls below desired count, excluding replacements that restart successfully within the sample interval",
+      "Alarm on regional average CPU and total running task count, using the service’s steady desired count as evidence that every AZ remains healthy",
+      "Wait for all AZs to fail before collecting task events"
+    ],
+    "a": 0,
+    "e": "The failing slice needs workload-level evidence and a route to someone who can act.",
+    "task": "5.3",
+    "skills": [
+      "5.3.2",
+      "5.3.4"
+    ],
+    "domain": "operations"
+  },
+  {
+    "q": "A queue worker fleet scales aggressively on backlog, while its partner API has a fixed rate limit. The oldest-message age is rising. Which response protects both systems?",
+    "o": [
+      "Double workers for every error without measuring completions",
+      "Cap concurrency, bound retries with jitter and scale within the partner’s sustainable rate",
+      "Increase concurrency until the queue-age target is met and add exponential backoff per worker without limiting total concurrent requests across the fleet",
+      "Treat a longer queue retention period as additional processing throughput"
+    ],
+    "a": 1,
+    "e": "Capacity helps only while it increases successful processing. Throttle-aware scaling and retry limits prevent amplification.",
+    "task": "5.4",
+    "skills": [
+      "5.4.2",
+      "5.4.3"
+    ],
+    "domain": "operations"
+  },
+  {
+    "q": "A server image rehost carries the application but its active database is migrated separately. Which cutover test protects consistency?",
+    "o": [
+      "Run source and destination writers indefinitely without reconciliation",
+      "Declare success when the replicated application disk boots",
+      "Coordinate application writes with the target database watermark and verify a full business transaction",
+      "Compare the operating-system hostname only"
+    ],
+    "a": 2,
+    "e": "A successful server launch does not validate a separately migrated stateful dependency.",
+    "task": "4.1",
+    "skills": [
+      "4.1.2",
+      "4.1.3"
+    ],
+    "domain": "resilience",
+    "unscored": true
+  },
+  {
+    "q": "A log archive has a contractual retrieval deadline of minutes. A proposal assumes every cold tier restores within that deadline. What should be checked?",
+    "o": [
+      "Only the archive's compression ratio",
+      "The number of dashboards reading hot logs",
+      "Only the smallest per-GB storage fee",
+      "Class-specific restore behavior, eligible objects, retrieval charges and a timed retrieval drill"
+    ],
+    "a": 3,
+    "e": "Tier selection must satisfy access time and total cost for the archive in question.",
+    "task": "3.4",
+    "skills": [
+      "3.4.1",
+      "3.4.5"
+    ],
+    "domain": "economics",
+    "unscored": true
+  },
+  {
+    "q": "An auditor asks whether a customer-operated recovery control worked in March. A provider attestation is already available. What else is needed?",
+    "o": [
+      "Provide the latest successful recovery exercise and the provider’s March audit report as evidence of customer control operation during March",
+      "A future planned exercise with no results",
+      "An invoice showing a backup product charge",
+      "March-specific customer configuration, execution evidence and restore test results linked to the control"
+    ],
+    "a": 3,
+    "e": "Historical effectiveness requires evidence from the customer implementation for the relevant period.",
+    "task": "2.4",
+    "skills": [
+      "2.4.5"
+    ],
+    "domain": "governance"
+  },
+  {
+    "q": "A public HTTP catalog uses host-based ingress, internal services span several VPCs and a tiny viewer-specific URL rewrite should run before cache lookup. Which design fits?",
+    "o": [
+      "Use ALB host rules, VPC Lattice for internal calls and a viewer-request edge function",
+      "Use an NLB with a target group per hostname, VPC Lattice for authenticated internal calls and a viewer-request rewrite",
+      "Use a Lambda at the origin for every cache hit and remove internal access policies",
+      "Place an ALB at the origin and perform the rewrite in an origin-response function after content arrives"
+    ],
+    "a": 0,
+    "e": "The three decisions apply at different boundaries: public routing, service-to-service access and viewer-side edge execution.",
+    "task": "1.1",
+    "skills": [
+      "1.1.7",
+      "1.1.10",
+      "1.1.11"
+    ],
+    "domain": "architecture"
+  },
+  {
+    "q": "A cross-account service loses trace continuity and some logs arrive twice in a common archive. What design makes the records usable?",
+    "o": [
+      "Propagate trace and source IDs, monitor delivery and handle duplicates at ingestion",
+      "Drop all duplicated-looking timestamps even if they are separate requests",
+      "Collect only raw byte counts from inter-account links",
+      "Use a common log group name and join spans by their nearest timestamps, dropping all records with the same timestamp as duplicates"
+    ],
+    "a": 0,
+    "e": "Correlation identifies a request across boundaries. Delivery provenance and deduplication protect the central evidence.",
+    "task": "5.3",
+    "skills": [
+      "5.3.1",
+      "5.3.3"
+    ],
+    "domain": "operations"
+  },
+  {
+    "q": "A customer assistant still returns HTTP 200 but loops through the same tool repeatedly and abandons more requests. Which metrics reveal this regression?",
+    "o": [
+      "Only input byte size at the ALB",
+      "Compare p99 model latency and successful HTTP response count by release, and treat each successful invocation as one successful customer task",
+      "Track loops, tool calls per completed task and outcome quality by release",
+      "Only the count of active containers"
+    ],
+    "a": 2,
+    "e": "Agent task success depends on its sequence of actions, not just the transport status of the model call.",
+    "task": "5.3",
+    "skills": [
+      "5.3.5"
+    ],
+    "domain": "operations"
+  },
+  {
+    "q": "A model-serving container has a clean image scan but its new prompt causes policy violations. Which two production gates cover the distinct risks?",
+    "o": [
+      "Assume a signed digest certifies generated content accuracy",
+      "Compare only the prompt file size across builds",
+      "Evaluate the candidate’s outputs against versioned quality and safety cases before promotion",
+      "Require approved scanning and signer verification of the exact container artifact",
+      "Ignore image findings if all human evaluations pass"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Supply-chain checks and behavioral evaluations measure different failure modes of the same release.",
+    "task": "5.2",
+    "skills": [
+      "5.2.2",
+      "5.2.4"
+    ],
+    "domain": "operations"
+  },
+  {
+    "q": "A relational reporting database runs steadily, but weekly backups are sometimes retained manually for years. The business needs six weeks of clean history. Which cost plan is defensible?",
+    "o": [
+      "Commit to the observed peak, retain daily backups for one week and depend on an operator’s manually retained snapshot for any older restore request",
+      "Keep only the current replica and classify it as six weeks of history",
+      "Price steady database demand and enforce a tested backup lifecycle covering six weeks",
+      "Reserve peak database capacity before identifying the steady floor"
+    ],
+    "a": 2,
+    "e": "Evaluate steady database costs separately from retention, including manual exceptions and recoverability.",
+    "task": "3.4",
+    "skills": [
+      "3.4.3",
+      "3.4.4"
+    ],
+    "domain": "economics"
+  },
+  {
+    "q": "A retailer extracts order tracking with a strangler pattern. Replaying change events doubles some customer notifications. What corrective design preserves incremental deployment?",
+    "o": [
+      "Remove the old tracking service before reconciling new behavior",
+      "Let both old and new services publish during the transition and use independent FIFO message groups keyed by the emitting service name",
+      "Assign one delivery owner and deduplicate by stable effect ID across the route change",
+      "Route half of retries to each implementation using random IDs"
+    ],
+    "a": 2,
+    "e": "Separating the slice is insufficient when both sides can repeat its external side effect.",
+    "task": "4.1",
+    "skills": [
+      "4.1.5"
+    ],
+    "domain": "resilience"
+  },
+  {
+    "q": "A design board must prioritize risks before a new multi-account data exchange goes live. Which deliverable is actionable?",
+    "o": [
+      "Rank the components by their number of service findings and treat the highest count as the business’s greatest residual risk after migration",
+      "A list of theoretical issues without affected assets or decision owners",
+      "A diagram containing only VPC names and monthly costs",
+      "Map trust boundaries, impact, controls, owners, validation and residual risk"
+    ],
+    "a": 3,
+    "e": "An actionable assessment connects risk to concrete architecture decisions and a verifiable control.",
+    "task": "2.4",
+    "skills": [
+      "2.4.6"
+    ],
+    "domain": "governance"
+  },
+  {
+    "q": "A lake emits one custom time series per user request and retains diagnostic logs in premium searchable storage indefinitely. Compliance requires only a smaller audit stream for years. What should change?",
+    "o": [
+      "Sample all diagnostic and mandatory audit records at the same percentage, while retaining high-cardinality metrics in full",
+      "Bound metric dimensions and separate diagnostic retention from mandatory audit retention",
+      "Disable all logging and use billing data for audit",
+      "Move every stream immediately to the coldest tier without checking investigation deadlines"
+    ],
+    "a": 1,
+    "e": "Aggregate where individual labels are unnecessary and distinguish query needs from mandated retention.",
+    "task": "3.4",
+    "skills": [
+      "3.4.5"
+    ],
+    "domain": "economics"
+  },
+  {
+    "q": "After a regional drill, a standby cluster's pods run but their workload identities are not recognized by the target datastore. Which dependency must join the recovery baseline?",
+    "o": [
+      "Workload identity associations, trust and scoped resource authorization for the standby cluster",
+      "The primary cluster's current pod count",
+      "The number of DNS health-check attempts",
+      "A second copy of the image tag without testing identity"
+    ],
+    "a": 0,
+    "e": "Compute readiness does not establish permission to use external state after failover.",
+    "task": "4.2",
+    "skills": [
+      "4.2.4",
+      "4.2.6"
+    ],
+    "domain": "resilience",
+    "unscored": true
+  },
+  {
+    "q": "A team promises 99.95% successful end-user checkout. Fast API pings remain healthy while a payment screen fails. What should it measure and alert on?",
+    "o": [
+      "Define availability as successful frontend health probes divided by attempted probes, and use that ratio as the end-to-end checkout completion objective",
+      "All homepage views counted as successful checkouts",
+      "Eligible completed checkout outcomes, representative synthetic/RUM evidence and burn against the 0.05% bad-event allowance",
+      "A weekly total of initiated transactions without completion status"
+    ],
+    "a": 2,
+    "e": "The indicator must match the promise. Synthetic probes and real sessions expose client-path failures; burn measures their budget impact.",
+    "task": "5.3",
+    "skills": [
+      "5.3.6",
+      "5.3.7"
+    ],
+    "domain": "operations"
+  },
+  {
+    "q": "An online availability API performs keyed lookups while a stream feeds a dashboard and nightly reconciliation. Checkout must see authoritative stock; browsing may use a two-minute-old value. What design is appropriate?",
+    "o": [
+      "Keep confirmed inventory in a keyed database and use a single unversioned aggregate as the sole source for historical reconciliation",
+      "Use the same stale cache for reservations and confirmations",
+      "Cache the stock API for all readers including order admission, then correct oversells when a nightly batch reconciles the identified events",
+      "Use a suitable keyed store for stock, cache only the permitted browse view and reconcile identified stream events in a separate batch path"
+    ],
+    "a": 3,
+    "e": "Separate transactional and analytical access patterns, then apply freshness and replay rules to the appropriate paths.",
+    "task": "1.5",
+    "skills": [
+      "1.5.2",
+      "1.5.3",
+      "1.5.6"
+    ],
+    "domain": "architecture"
+  },
+  {
+    "q": "A shared inference service mixes tenants and has expenses that cannot be tagged directly to consumer accounts. Which design supports internal chargeback without pretending every item can be tagged?",
+    "o": [
+      "Use a tag policy alone to generate tenant-specific model usage records",
+      "Bill every application identically regardless of token mix and describe that as measured usage",
+      "Tag the shared inference endpoint with its platform owner and divide the entire bill equally by tenant account count, independent of usage",
+      "Enforce supported allocation tags, detect exceptions and split shared spend using measured tenant/model token classes and documented residuals"
+    ],
+    "a": 3,
+    "e": "Tag governance and usage-based allocation solve different pieces of attribution. Shared cost needs a defensible driver.",
+    "task": "3.3",
+    "skills": [
+      "3.3.3",
+      "3.3.4"
+    ],
+    "domain": "economics"
+  },
+  {
+    "q": "A remediation runbook is triggered three times for the same event. Which outcome shows safe repeat execution?",
+    "o": [
+      "One intended state transition, recorded execution identities and subsequent no-op or verification steps",
+      "Three independent restarts of the entire target fleet",
+      "Three new privileges added for each retry",
+      "A cleared execution log after each attempt"
+    ],
+    "a": 0,
+    "e": "Idempotent steps and recorded outcomes preserve state during repeated delivery.",
+    "task": "5.4",
+    "skills": [
+      "5.4.2",
+      "5.4.5"
+    ],
+    "domain": "operations",
+    "unscored": true
+  },
+  {
+    "q": "A Kubernetes-based image renderer needs custom controllers. A large queue spike must place more pods, and every clean node must be able to pull its approved image. Which two choices meet the requirements?",
+    "o": [
+      "Run the unmodified Kubernetes controllers as standalone ECS tasks",
+      "Use EKS with pod scaling and compatible node capacity scaling",
+      "Rely solely on a pod replica target with a fixed full node group",
+      "Promote scanned image digests and retain the active and rollback images in ECR",
+      "Run only from the image cache on yesterday’s nodes"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "The orchestration API, schedulable resources and retained artifact all matter when capacity increases.",
+    "task": "1.1",
+    "skills": [
+      "1.1.6",
+      "1.1.8",
+      "1.1.9"
+    ],
+    "domain": "architecture"
+  },
+  {
+    "q": "Three zones share traffic and one independent dependency might be undersized after losing a zone. Which experiment should the reliability team run?",
+    "o": [
+      "A CPU-only benchmark with the dependency excluded",
+      "A change to DNS names without removing any real test capacity",
+      "Load-test one zone at expected failover traffic and approve all three zones once it passes, without exercising a shared dependency during the simulated loss",
+      "A tightly scoped zone-loss simulation with a predicted survivor capacity, customer-health abort condition and monitored dependencies"
+    ],
+    "a": 3,
+    "e": "A bounded hypothesis can reveal a dependency bottleneck under a realistic failure while providing a stop condition.",
+    "task": "4.3",
+    "skills": [
+      "4.3.3",
+      "4.3.5"
+    ],
+    "domain": "resilience"
+  },
+  {
+    "q": "A replacement worker receives an already-approved repair order after the previous worker crashed. A supplier reservation must happen only once, and final confirmation may arrive tomorrow. Which design is sufficient?",
+    "o": [
+      "Serialize all requests for an order in a FIFO group and wait for confirmation in worker memory",
+      "Keep a local completion flag and increase worker lifetime to two days",
+      "Rely only on ordered delivery and keep the confirmation state in RAM",
+      "Persist the wait and order state, and reuse the supplier’s reservation key"
+    ],
+    "a": 3,
+    "e": "Redelivery, process replacement and a long wait each require durable state. The external reservation needs its own stable identity.",
+    "task": "1.1",
+    "skills": [
+      "1.1.1",
+      "1.1.2",
+      "1.1.4"
+    ],
+    "domain": "architecture"
+  },
+  {
+    "q": "AWS workloads must resolve private office names while branch users resolve a private hosted zone. Which configuration handles both directions without a forwarding loop?",
+    "o": [
+      "Associate both private hosted zones with the VPC and rely on ordinary public recursion from the branch office",
+      "Forward the office suffix from the VPC to an inbound endpoint and point the branch conditional forwarder at an outbound endpoint",
+      "Send office suffixes through outbound Resolver and AWS suffixes to inbound endpoints",
+      "Publish the entire private namespace as public records"
+    ],
+    "a": 2,
+    "e": "Each suffix needs a reachable authoritative path and the correct query direction.",
+    "task": "1.3",
+    "skills": [
+      "1.3.4"
+    ],
+    "domain": "architecture"
+  },
+  {
+    "q": "Two compatible container fleets complete the same work. The cheaper hourly fleet retries more jobs and misses peak latency. Which comparison gives a defensible architecture decision?",
+    "o": [
+      "Benchmark both instance types with the same number of requests admitted per second and use hourly cost divided by admissions as the deciding ratio",
+      "Benchmark candidate family, per-worker load and scaling policy at p99, then price successful completions including retries",
+      "Buy the fleet with the highest average CPU even when tail latency fails",
+      "Compare steady idle costs while excluding peak capacity"
+    ],
+    "a": 1,
+    "e": "A valid design must satisfy the service target. Normalizing cost by completed work exposes overhead, architecture and sizing tradeoffs.",
+    "task": "3.1",
+    "skills": [
+      "3.1.2",
+      "3.1.3"
+    ],
+    "domain": "economics"
+  },
+  {
+    "q": "Two accounts need consistent historical tables with schema evolution. Internal analysts may query selected columns; an outside collaborator may get aggregate results only. Which design fits?",
+    "o": [
+      "Grant partners administrative catalog roles to preserve snapshot consistency",
+      "Give all parties direct object reads and rely on dashboard filters",
+      "Use a nightly file listing as both transaction protocol and authorization system",
+      "Use cataloged Iceberg tables, column grants and an aggregate-only collaboration rule"
+    ],
+    "a": 3,
+    "e": "Table snapshots govern consistency, Lake Formation can narrow internal access, and collaboration rules constrain external results.",
+    "task": "1.5",
+    "skills": [
+      "1.5.1",
+      "1.5.7"
+    ],
+    "domain": "architecture"
+  },
+  {
+    "q": "Three accounts publish metering events in different Regions. Finance needs reconstructible daily totals in a central account. Which path preserves attribution and permits a corrected replay?",
+    "o": [
+      "Permit the central bucket to read sender logs but omit forwarding-role and destination grants",
+      "Forward through authorized regional buses and save the daily totals, then recompute earlier partitions from the latest totals",
+      "Store only the most recent total per account and replay retained events into that total without first clearing the affected partition",
+      "Forward selected events through authorized cross-account bus targets, retain identified raw records and recompute daily partitions"
+    ],
+    "a": 3,
+    "e": "The route must be permitted in both accounts. Identified raw input makes the consolidated results reproducible.",
+    "task": "1.1",
+    "skills": [
+      "1.1.3",
+      "1.1.5"
+    ],
+    "domain": "architecture"
+  },
+  {
+    "q": "A Control Tower environment has preventive guardrails but auditors also ask which existing databases currently violate an encryption configuration rule. Which service path provides that view?",
+    "o": [
+      "Show only the encrypted status of resources created today",
+      "Aggregate Control Tower enrollment and preventive control status, and count enrollment as evidence that every existing resource satisfies the configuration rule",
+      "Aggregate the Config evaluation results from every enrolled account",
+      "Export the preventive control configuration weekly and use change detection on its definitions as the database compliance result"
+    ],
+    "a": 2,
+    "e": "Preventive controls and observed compliance inventories answer different questions.",
+    "task": "2.3",
+    "skills": [
+      "2.3.5"
+    ],
+    "domain": "governance"
+  },
+  {
+    "q": "A proposed transit hub removes many peering links but adds attachment and processing charges to a busy internal API. Some consumers need only that one service. What comparison is appropriate?",
+    "o": [
+      "Price only one endpoint hour irrespective of AZs and consumers",
+      "Compare peering and transit by attachment count, assume equal transfer costs per directional GB and treat interface endpoints as a fixed monthly charge",
+      "Model volume by application but aggregate both traffic directions before applying a single data-transfer rate per route",
+      "Compare directional bytes, AZ crossings, attachment charges and service endpoint costs"
+    ],
+    "a": 3,
+    "e": "The topology changes fixed and variable charges. A service endpoint can solve less than a full routing requirement.",
+    "task": "3.2",
+    "skills": [
+      "3.2.2",
+      "3.2.4"
+    ],
+    "domain": "economics"
+  },
+  {
+    "q": "A company keeps database files locally, but a disaster-recovery copy and some support access cross a restricted jurisdiction. How should the architect assess compliance?",
+    "o": [
+      "Map residency and administrative jurisdiction for every copy, route and recovery role",
+      "Pin the primary database to the required Region and inherit its compliance designation for encrypted replicas and offshore recovery administrators",
+      "Validate the backup’s Region and permit cross-border privileged support sessions whenever their transport uses mutual TLS",
+      "Move only the billing account without changing data or administrator paths"
+    ],
+    "a": 0,
+    "e": "Residency and sovereignty cover different obligations. A local primary does not settle remote access and replica location.",
+    "task": "2.4",
+    "skills": [
+      "2.4.2",
+      "2.4.4"
+    ],
+    "domain": "governance"
+  },
+  {
+    "q": "An emergency rollback needs version N-1 in a target Region, but lifecycle cleanup has removed the artifact. Which release control was missing?",
+    "o": [
+      "Retain and verify authorized regional rollback artifacts through the recovery window",
+      "Increase traffic-shift speed while leaving the digest unavailable",
+      "Depend on a single developer workstation as the release registry",
+      "Rebuild from a mutable branch after directing all traffic back"
+    ],
+    "a": 0,
+    "e": "Rollback requires the exact usable artifact under the target account's access policy.",
+    "task": "5.2",
+    "skills": [
+      "5.2.3",
+      "5.2.5"
+    ],
+    "domain": "operations",
+    "unscored": true
+  },
+  {
+    "q": "A shared zonal egress appliance reduces hourly charges, but another AZ sends most traffic across to reach it. Which evidence should determine whether to decentralize?",
+    "o": [
+      "Only the fixed price of one appliance",
+      "The account's unused address count",
+      "Only the number of subnets per AZ",
+      "Directional traffic volume, actual inter-AZ/service charges and required failure isolation"
+    ],
+    "a": 3,
+    "e": "Local egress can avoid paid hops and a common failure, at the cost of added fixed resources.",
+    "task": "3.2",
+    "skills": [
+      "3.2.2",
+      "3.2.4"
+    ],
+    "domain": "economics",
+    "unscored": true
+  },
+  {
+    "q": "A tax platform must show precisely who accessed an encrypted report and what authorized AI-assisted change followed. Which evidence and protection design fits?",
+    "o": [
+      "Log scoped object access and key use, then link the approved action to its protected result",
+      "Record KMS key use and model invocation totals, using the key ARN and daily report count as the evidence of who read each individual report",
+      "Save only the assistant's final natural-language explanation",
+      "Disable object access logging because KMS protects the data"
+    ],
+    "a": 0,
+    "e": "Encryption protects stored data. Attributable access and action records establish the regulated chain of events.",
+    "task": "2.4",
+    "skills": [
+      "2.4.1",
+      "2.4.3"
+    ],
+    "domain": "governance"
+  },
+  {
+    "q": "An auditor selects a historical recovery copy. The inventory says it is domestic but gives no evidence of its Region at the time of copying. What should be retained?",
+    "o": [
+      "Only the company's current list of approved Regions",
+      "Time-linked copy/configuration and policy records for the selected resource and destination",
+      "A generic certification logo for the provider",
+      "A statement that recent copies were domestic"
+    ],
+    "a": 1,
+    "e": "Residency evidence must refer to the relevant copy, time and control.",
+    "task": "2.4",
+    "skills": [
+      "2.4.4",
+      "2.4.5"
+    ],
+    "domain": "governance",
+    "unscored": true
+  },
+  {
+    "q": "A Config rule detects newly public resources only after provisioning, but policy requires blocking supported noncompliant stack operations before creation. What should be added?",
+    "o": [
+      "An additional detective dashboard without enforcement",
+      "Block the operation using an enforcing Hook or appropriate preventive policy",
+      "A daily email listing noncompliant resources",
+      "Reduce the Config evaluation interval and use automated remediation to reverse any public configuration shortly after the resource becomes available"
+    ],
+    "a": 1,
+    "e": "Proactive validation can reject a proposed operation, while ongoing detective rules cover drift.",
+    "task": "5.1",
+    "skills": [
+      "5.1.2"
+    ],
+    "domain": "operations"
+  },
+  {
+    "q": "A departing engineer is removed from the corporate identity provider but already holds a temporary AWS session. What must the runbook account for?",
+    "o": [
+      "A billing tag change that revokes the active AWS session",
+      "Assuming a SCIM group deletion destroys all issued credentials instantly",
+      "Provisioning removal and the expiry or supported revocation of already-issued sessions",
+      "Only removing the user from the company mailing list"
+    ],
+    "a": 2,
+    "e": "Preventing new sessions and addressing existing session lifetime are separate parts of offboarding.",
+    "task": "2.1",
+    "skills": [
+      "2.1.1",
+      "2.1.3"
+    ],
+    "domain": "governance",
+    "unscored": true
+  },
+  {
+    "q": "A field assistant retrieves device manuals and may create a maintenance ticket. Some manuals belong to other customers. Which controls should operate before evidence reaches the model and before a write is committed?",
+    "o": [
+      "Give the model all manuals and remove unauthorized quotes after generation",
+      "Trust a manual’s text to authorize the ticket creation",
+      "Let each tool retry create a new ticket regardless of the original result",
+      "Check tool parameters, entitlement and an idempotency key in the ticket handler",
+      "Filter retrieved chunks by verified customer and current document version"
+    ],
+    "a": [
+      3,
+      4
+    ],
+    "e": "Retrieval-time access and action-time authorization address separate risks in the same workflow.",
+    "task": "1.2",
+    "skills": [
+      "1.2.2",
+      "1.2.4"
+    ],
+    "domain": "architecture"
+  },
+  {
+    "q": "A multi-tenant assistant uses one tool connector per SaaS provider. One user revokes consent. What should happen on the next delegated action?",
+    "o": [
+      "Recheck current user consent and authorization before invoking the tool",
+      "Honor the delegation captured at conversation start until the agent workflow completes, even when the SaaS provider has since revoked user consent",
+      "Let the model infer consent from previous successful responses",
+      "Reuse another employee’s valid token from the same tenant"
+    ],
+    "a": 0,
+    "e": "Delegation remains tied to the user and permitted action at execution time.",
+    "task": "2.5",
+    "skills": [
+      "2.5.2"
+    ],
+    "domain": "governance"
+  },
+  {
+    "q": "A migration wave contains an immutable third-party VM and a conventional PostgreSQL service whose operators want managed backups. Which strategy suits each workload?",
+    "o": [
+      "Move both onto VM copies and assume this removes database administration",
+      "Replace both with object storage because the data center is closing",
+      "Refactor the licensed binary and grant host root on the managed database",
+      "Rehost the immutable VM and separately qualify the database for a managed service"
+    ],
+    "a": 3,
+    "e": "Rehosting preserves an unchangeable runtime. Replatforming can shift database operations once compatibility and recovery are proven.",
+    "task": "4.1",
+    "skills": [
+      "4.1.2",
+      "4.1.4"
+    ],
+    "domain": "resilience"
+  },
+  {
+    "q": "A broker indexes multiple model knowledge sources across accounts. A document is revoked but remains retrievable through the shared index. Which fix enforces the revocation?",
+    "o": [
+      "Increase output filtering while continuing to supply the revoked document",
+      "Propagate entitlement changes to retrieval filtering and update or remove stale indexed chunks",
+      "Move the same unfiltered index to another account",
+      "Rotate the broker log encryption key only"
+    ],
+    "a": 1,
+    "e": "Permissions must govern retrieval at request time and indexing must reflect source changes.",
+    "task": "1.2",
+    "skills": [
+      "1.2.1",
+      "1.2.4"
+    ],
+    "domain": "architecture",
+    "unscored": true
+  },
+  {
+    "q": "After a database migration, record counts match but the source has accepted writes since the recorded comparison. What should the team require before changing authority?",
+    "o": [
+      "Switch clients once counts match and keep the source writable as an immediate rollback target without replaying writes accepted by the target",
+      "Permit both databases to remain independently writable forever",
+      "Wait until CDC lag first reaches zero, then continue writes to the source throughout DNS propagation without a final reconciliation",
+      "Drain or capture writes, reconcile the final position and plan rollback for target writes"
+    ],
+    "a": 3,
+    "e": "A cutover needs a consistent point in time and a single source of truth.",
+    "task": "4.1",
+    "skills": [
+      "4.1.3"
+    ],
+    "domain": "resilience"
+  },
+  {
+    "q": "A platform needs employees to use corporate groups for AWS account assignments and customers to receive OAuth-based application tokens. Which design preserves the two identity lifecycles?",
+    "o": [
+      "Use IAM Identity Center for workforce groups and a Cognito user pool for customers",
+      "Treat an identity pool alone as the corporate directory lifecycle system",
+      "Create an AWS IAM user for every customer and use SCIM access tokens as AWS console sessions",
+      "Let customers join workforce administrator groups and authorize by email suffix"
+    ],
+    "a": 0,
+    "e": "Workforce assignments and customer application tokens are distinct identity requirements with different authorization boundaries.",
+    "task": "2.1",
+    "skills": [
+      "2.1.1",
+      "2.1.2"
+    ],
+    "domain": "governance"
+  },
+  {
+    "q": "A financial dashboard sends live trade updates. Tenant A reconnects and requests the same numeric portfolio ID used by tenant B. What should the gateway application do?",
+    "o": [
+      "Share a cached WebSocket connection identifier across users with matching portfolio numbers",
+      "Bind the cursor and subscription to the verified tenant and reauthorize the reconnect",
+      "Replay every tenant’s events and rely on the UI to discard unrelated trades",
+      "Validate the access token during reconnect, resume from the supplied cursor and reuse the tenant field last written by the client"
+    ],
+    "a": 1,
+    "e": "Live subscription and replay both require tenant-scoped authorization; a numeric ID alone carries no tenant boundary.",
+    "task": "1.1",
+    "skills": [
+      "1.1.12",
+      "1.1.13"
+    ],
+    "domain": "architecture"
+  },
+  {
+    "q": "A security team narrows a VPC endpoint policy but access analysis still shows a supported bucket trusted outside the organization. What observation explains both results?",
+    "o": [
+      "An explicit deny in the endpoint policy overrides direct bucket grants for the same principal on both endpoint and public service paths",
+      "Endpoint policies automatically override all resource policies globally",
+      "Removing a route always erases external principals from the resource policy",
+      "An endpoint policy governs requests through that endpoint, while independent bucket trust can allow another path"
+    ],
+    "a": 3,
+    "e": "Validate both perimeter paths and remove or explicitly justify external resource trust.",
+    "task": "2.1",
+    "skills": [
+      "2.1.4"
+    ],
+    "domain": "governance"
+  },
+  {
+    "q": "A regulated OU must inherit governance when a new account is created. Member roles must stay within a ceiling and supported buckets must resist externally granted access beyond policy. Which approach fits?",
+    "o": [
+      "Attach an SCP to the governed OU and rely on its explicit denies to limit resource access by principals from other organizations as well",
+      "Vend into the governed OU and apply both principal- and resource-side controls",
+      "Require a compliant account name and leave privileged role creation unrestricted",
+      "Apply controls to the central billing role and assume they flow to all resource policies"
+    ],
+    "a": 1,
+    "e": "OU enrollment gives the account an inherited baseline. SCPs and RCPs limit applicable principals and resource access.",
+    "task": "2.3",
+    "skills": [
+      "2.3.1",
+      "2.3.4"
+    ],
+    "domain": "governance"
+  },
+  {
+    "q": "Every account has a backup policy but no one knows how long a cross-account restore takes for the whole payroll application. Which exercise provides evidence?",
+    "o": [
+      "Measure only the time to download the runbook",
+      "Time a real cross-account restore through a verified payroll transaction",
+      "Restore a selected workload in its production account and report the backup service’s internal duration as cross-account payroll recovery time",
+      "Read the nominal backup schedule and assume it equals restoration time"
+    ],
+    "a": 1,
+    "e": "The exercise checks effective protection and the end-to-end recovery time experienced by the business.",
+    "task": "4.3",
+    "skills": [
+      "4.3.1",
+      "4.3.2"
+    ],
+    "domain": "resilience"
+  },
+  {
+    "q": "A mesh uses internal certificates and mutual TLS. A renewal broke communication even though the new server certificate has not expired. Which validation is essential?",
+    "o": [
+      "Pin the renewed server certificate and treat server validation as evidence that the server also accepts the client’s renewed issuer",
+      "Verify only that TCP connects to port 443",
+      "Validate peer identities and both trust chains across the renewal rollout",
+      "Confirm both leaf certificates are within their validity periods and roll the new server chain while preserving the original client trust bundles"
+    ],
+    "a": 2,
+    "e": "mTLS requires each endpoint to validate the peer identity and trusted issuer after renewal.",
+    "task": "2.2",
+    "skills": [
+      "2.2.2"
+    ],
+    "domain": "governance"
+  },
+  {
+    "q": "A scheduled on-premises file copy targets AWS over private connectivity. It works by IP, but the corporate forwarder cannot resolve the approved private destination name. What should be corrected before tuning copy throughput?",
+    "o": [
+      "The RDS instance class of the catalog",
+      "The appropriate suffix forwarding, inbound Resolver reachability and private-zone associations",
+      "The compression level for all transferred files",
+      "Only the polling schedule for changed files"
+    ],
+    "a": 1,
+    "e": "A working transport test by IP does not establish a working hybrid DNS path.",
+    "task": "1.3",
+    "skills": [
+      "1.3.2",
+      "1.3.4"
+    ],
+    "domain": "architecture",
+    "unscored": true
+  },
+  {
+    "q": "One replica consistently fails a local integrity health check. Peers and dependencies are healthy. Which self-healing behavior is appropriate?",
+    "o": [
+      "Retry each failed client transaction indefinitely inside the damaged process",
+      "Restart the affected replica in place and restore it to service when the process starts, using the next periodic integrity check for later validation",
+      "Drain and replace it, then wait for readiness before readmission",
+      "Increase the replacement threshold for the entire fleet and keep routing a normal share to the locally failing replica while waiting"
+    ],
+    "a": 2,
+    "e": "A localized failure is a replacement candidate. Controlled drainage and readiness protect the rest of the fleet.",
+    "task": "5.4",
+    "skills": [
+      "5.4.4"
+    ],
+    "domain": "operations"
+  },
+  {
+    "q": "An artifact passes staging, but a target Region rebuilds from source and uses a different dependency. What should the pipeline do?",
+    "o": [
+      "Approve target-local rebuilds without artifact verification",
+      "Call the same branch name sufficient proof of byte identity",
+      "Promote the tested digest to each Region using scoped deployment roles",
+      "Pin the dependencies in the second build but deploy whatever digest the target build publishes without comparing it to the tested artifact"
+    ],
+    "a": 2,
+    "e": "A continuous delivery path must preserve artifact identity and target-account authorization.",
+    "task": "5.2",
+    "skills": [
+      "5.2.1",
+      "5.2.3"
+    ],
+    "domain": "operations"
+  },
+  {
+    "q": "One application needs direct dedicated HSM operations. A different team needs S3 encryption with manageable key rotation and controlled recovery access. Which allocation fits?",
+    "o": [
+      "Assume KMS automatic rotation eliminates dedicated HSM and recovery requirements",
+      "Force the HSM application to use S3 object encryption as its cryptographic interface",
+      "Use one application administrator’s local RSA key to encrypt both estates",
+      "Use CloudHSM for direct operations and a policy-controlled KMS key for S3"
+    ],
+    "a": 3,
+    "e": "The direct HSM interface and the managed service envelope-encryption use case have different operational requirements.",
+    "task": "2.2",
+    "skills": [
+      "2.2.1",
+      "2.2.3"
+    ],
+    "domain": "governance"
+  },
+  {
+    "q": "A board selects warm standby for a 25-minute recovery objective. Detection takes 6 minutes and traffic validation 5. How should the design and runbook be accepted?",
+    "o": [
+      "Measure only the database promotion command",
+      "Exclude detection and validation because AWS operates the regional network",
+      "Demonstrate all remaining critical-path recovery steps in at most 14 minutes under designated operators",
+      "Assume a warm standby always meets 25 minutes"
+    ],
+    "a": 2,
+    "e": "The budget applies end to end. A documented and rehearsed procedure must fit the remaining critical path.",
+    "task": "4.2",
+    "skills": [
+      "4.2.1",
+      "4.2.3"
+    ],
+    "domain": "resilience"
+  },
+  {
+    "q": "A new platform doubled spend midmonth. Finance needs team-level attribution, contributing usage types and early warning if it happens again. Which solution fits?",
+    "o": [
+      "Set one forecast budget for each linked account and infer service-level causes from the change in the account’s total",
+      "Set a CPU alarm across all accounts and discard usage details",
+      "Tag only the finance IAM user and review annual totals",
+      "Activate allocation tags, inspect billing line items and route budget and anomaly alerts"
+    ],
+    "a": 3,
+    "e": "Tags and billing data support investigation. Anomaly and budget monitors cover unexpected patterns and spending thresholds.",
+    "task": "3.3",
+    "skills": [
+      "3.3.1",
+      "3.3.2",
+      "3.3.5"
+    ],
+    "domain": "economics"
+  },
+  {
+    "q": "An application combines an Aurora writer with shared SMB documents. A zone failure promotes a small reader while Windows workers lose their only file server. What changes address both bottlenecks?",
+    "o": [
+      "Add an asynchronous database reader in place of the shared SMB service",
+      "Increase Aurora read capacity and mount a Single-AZ FSx for Windows share from clients in two zones through its regional DNS name",
+      "Size the Aurora promotion target for writes and use Multi-AZ FSx for Windows",
+      "Attach the single zonal block volume to every AZ and keep database capacity unchanged"
+    ],
+    "a": 2,
+    "e": "Database promotion capacity and shared durable file access are distinct availability requirements.",
+    "task": "1.5",
+    "skills": [
+      "1.5.4",
+      "1.5.5"
+    ],
+    "domain": "architecture"
+  },
+  {
+    "q": "An organization wants identical baseline infrastructure in every new account, including custom logic that may receive duplicate update callbacks. Which architecture works?",
+    "o": [
+      "Use governed StackSets and make custom actions idempotent on desired state",
+      "Create resources imperatively on every callback without reading current state",
+      "Version the template and replay every successful external creation during a stack update to enforce the desired state",
+      "Assume StackSets invoke custom operations exactly once under every retry"
+    ],
+    "a": 0,
+    "e": "Multi-account distribution and safe imperative behavior are separate requirements of a repeatable rollout.",
+    "task": "5.1",
+    "skills": [
+      "5.1.1",
+      "5.1.4"
+    ],
+    "domain": "operations"
+  },
+  {
+    "q": "A contact center has a small continuous model workload and a much larger nonurgent monthly summarization run. Which purchasing and serving strategy should it evaluate?",
+    "o": [
+      "Make every request wait for the monthly batch",
+      "Reserve enough always-on model capacity to clear the monthly backlog during office hours and amortize it over that job’s short active interval",
+      "Price steady serving capacity against the baseline and batch inference for the monthly job",
+      "Use batch for summaries and reserve the interactive model’s combined online and offline peak request rate"
+    ],
+    "a": 2,
+    "e": "Capacity and commitment economics depend on steady demand. Offline and interactive requests can use separate serving arrangements.",
+    "task": "3.1",
+    "skills": [
+      "3.1.1",
+      "3.1.4"
+    ],
+    "domain": "economics"
+  },
+  {
+    "q": "A blue/green shift back to the old web tier succeeds, but old workers cannot read messages emitted by the new tier. What release change is needed?",
+    "o": [
+      "Keep fewer old workers available during rollback",
+      "Increase green capacity while claiming the old system can resume",
+      "Use a backward-compatible schema transition or a rehearsed migration reversal",
+      "Keep the old and new compute groups ready and roll traffic back to the old group immediately after publishing the new incompatible events"
+    ],
+    "a": 2,
+    "e": "Traffic rollback does not repair incompatible persistent records or queued events.",
+    "task": "5.2",
+    "skills": [
+      "5.2.5"
+    ],
+    "domain": "operations"
+  },
+  {
+    "q": "A streaming portal configures CloudFront origin failover and expects every customer POST to transparently fail over like public GETs. What should be changed in the cost and continuity plan?",
+    "o": [
+      "Use Origin Shield as a durable queue for write requests",
+      "Disable the secondary origin and increase the public TTL for writes",
+      "Model cacheable reads and supported origin failover methods separately from a dedicated resilient write path",
+      "Count all POSTs as guaranteed edge cache hits"
+    ],
+    "a": 2,
+    "e": "Origin failover and caching have method constraints. A write path needs its own continuity design and cost model.",
+    "task": "3.2",
+    "skills": [
+      "3.2.1"
+    ],
+    "domain": "economics"
+  },
+  {
+    "q": "A secret rotates centrally. A CloudFormation-managed workload still authenticates with an old value cached in its configuration. What should the team design?",
+    "o": [
+      "Rotate the value in Secrets Manager and rely on CloudFormation to refresh each dependent resource immediately without a stack or application change",
+      "An explicit supported refresh/redeployment or runtime retrieval behavior with scoped credentials",
+      "Disable rotation to avoid decision points",
+      "Export plaintext into a global stack output to simplify refresh"
+    ],
+    "a": 1,
+    "e": "A reference avoids storing secrets in source. Consumers still need a defined way to acquire the current credential.",
+    "task": "5.1",
+    "skills": [
+      "5.1.3"
+    ],
+    "domain": "operations"
+  },
+  {
+    "q": "A plant is choosing between Regional compute reached by two links and a local runtime. Safety monitoring must continue through a total WAN outage. Which plan distinguishes the two failure modes?",
+    "o": [
+      "Exercise each link failure and then the local runtime with both links disconnected",
+      "Count two tunnels on a common last mile as proof of offline compute",
+      "Use a nearby metro Region and waive the complete-disconnection test",
+      "Replace Direct Connect with diverse VPNs terminating in the same Region, then keep all scheduling and state in that Region"
+    ],
+    "a": 0,
+    "e": "Network redundancy improves connectivity but cannot meet disconnected operation on its own. Local dependencies must survive isolation.",
+    "task": "1.3",
+    "skills": [
+      "1.3.1",
+      "1.3.5"
+    ],
+    "domain": "architecture"
+  },
+  {
+    "q": "A grant assistant proposes an award after generating a compliant explanation. The policy requires a reviewer for every award. Which design provides evidence for both content control and the human decision?",
+    "o": [
+      "Record tested guardrail behavior and bind human approval to the exact award",
+      "Log the versioned guardrail decision and allow a reviewer to approve aggregate disbursements after the individual awards have already been committed",
+      "Approve one generic workflow and let subsequent award amounts change freely",
+      "Let a model’s second opinion substitute for the approval record"
+    ],
+    "a": 0,
+    "e": "A guardrail outcome is evidence about content. A reviewer must approve the actual consequential operation separately.",
+    "task": "2.5",
+    "skills": [
+      "2.5.1",
+      "2.5.3"
+    ],
+    "domain": "governance"
+  },
+  {
+    "q": "A regional container service fails back to the original cluster after a day of new writes at the secondary. What precondition protects the recovered system?",
+    "o": [
+      "Promote stale primary data when kubelet reports healthy",
+      "Reconcile reverse changes, fence the writer and validate the returning cluster",
+      "Treat image availability as proof of database synchronization",
+      "Scale the original cluster first and switch traffic back when probes pass, then copy any changes from the recovery Region while both accept writes"
+    ],
+    "a": 1,
+    "e": "Failback involves current write ownership and cluster readiness. Either alone leaves risks of stale data or an unusable deployment.",
+    "task": "4.2",
+    "skills": [
+      "4.2.4",
+      "4.2.6"
+    ],
+    "domain": "resilience"
+  },
+  {
+    "q": "A manufacturer wants to retire a mainframe batch estate. Online discovery missed a fiscal close process and one downstream tape layout. What should happen before locking the migration waves?",
+    "o": [
+      "Compare monthly compute cost as the sole acceptance criterion",
+      "Map business-cycle dependencies with owners and validate golden outputs and file/encoding contracts in parallel runs",
+      "Derive the wave from a week of process traces, then run only migrated jobs in parallel and compare the completion status of each scheduler entry",
+      "Inventory every active job during daytime and infer month-end compatibility from a matching total of processed rows"
+    ],
+    "a": 1,
+    "e": "Legacy modernization depends on business dependencies and output semantics that short discovery windows can miss.",
+    "task": "4.1",
+    "skills": [
+      "4.1.1",
+      "4.1.6"
+    ],
+    "domain": "resilience"
+  },
+  {
+    "q": "A central networking account connects spokes through Transit Gateway and a shared stateful inspection VPC. Replies bypass inspection after a new propagation setting. Which correction preserves the design?",
+    "o": [
+      "Add only a WAF rule to an unrelated public ALB",
+      "Place stateful rule copies in every AZ and keep the outbound and reply paths independent of the inspecting endpoint",
+      "Review attachment/route-table associations and ensure symmetric traffic through the inspection path, using appliance mode where applicable",
+      "Propagate all routes to every table and ignore return paths"
+    ],
+    "a": 2,
+    "e": "The routed topology and stateful appliance design must agree in both directions.",
+    "task": "1.4",
+    "skills": [
+      "1.4.1",
+      "1.4.3"
+    ],
+    "domain": "architecture"
+  },
+  {
+    "q": "A replicated recovery server boots successfully. The business asks whether peak-hour orders meet a two-minute RPO. Which test answers it?",
+    "o": [
+      "Compare the replica’s latest storage timestamp with detection time and assume that all application transactions committed at that timestamp",
+      "Recover during peak write load and compare the newest committed test transaction",
+      "Measure average replication lag while booting the recovery server and treat a successful OS login as proof of the newest recoverable business write",
+      "Compare the sizes of two server images"
+    ],
+    "a": 1,
+    "e": "Known transactions and observed lag during peak writes establish how much acknowledged work survives.",
+    "task": "4.2",
+    "skills": [
+      "4.2.2",
+      "4.2.5"
+    ],
+    "domain": "resilience"
+  },
+  {
+    "q": "Developers are piloting IPv6-only containers while growth exhausts the remaining IPv4 pool. A partner still publishes only IPv4. Which two measures belong in the design?",
+    "o": [
+      "Allocate IPv6 prefixes and plan IPv4 capacity for the remaining dual-stack dependencies",
+      "Publish AAAA records without allocating routable prefixes",
+      "Use a supported DNS64/NAT64 path for the IPv4-only dependency and test both families",
+      "Assume native IPv6 connections reach an IPv4 literal through egress-only IGW",
+      "Count future IPv6 addresses as available IPv4 ENI addresses"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "Address management must cover mixed workloads. Translation supplies a separate interoperable route where supported.",
+    "task": "1.4",
+    "skills": [
+      "1.4.2",
+      "1.4.4"
+    ],
+    "domain": "architecture"
+  },
+  {
+    "q": "An organization wants to recover from accidental deletion discovered a month later even if its primary account is inaccessible. Which solution meets both constraints?",
+    "o": [
+      "Retain immutable, independently decryptable versions beyond the detection window and test them",
+      "Retain seven days of frequent snapshots and replicate all deletes",
+      "Keep a continuously replicated read replica in another account and rely on its current state for historical recovery after deletion is discovered",
+      "Store recovery credentials solely on the failed primary instance"
+    ],
+    "a": 0,
+    "e": "An independent history, key access and tested restoration all matter when a recent current copy is unusable.",
+    "task": "4.3",
+    "skills": [
+      "4.3.4"
+    ],
+    "domain": "resilience"
+  },
+  {
+    "q": "A travel company can change DNS but cannot change an existing client's long-lived TCP session. During controlled regional cutover what should the runbook expect?",
+    "o": [
+      "TTL zero recreates server-side session state in the new Region",
+      "An ALB health check updates every resolver's cached result immediately",
+      "New connections can move after resolution. Interrupted sessions need reconnect and state recovery",
+      "Existing sessions transfer when the DNS TTL expires if both endpoint certificates cover the hostname and the secondary is already healthy"
+    ],
+    "a": 2,
+    "e": "Global routing changes selection for new traffic. Existing sessions need application-level recovery.",
+    "task": "1.4",
+    "skills": [
+      "1.4.5"
+    ],
+    "domain": "architecture"
+  },
+  {
+    "q": "Container findings were remediated in a repository, yet an old vulnerable digest still runs in production. What evidence should be required to close remediation?",
+    "o": [
+      "Change the ECR lifecycle policy to retain only the newest scanned image and rely on that deletion to replace running tasks",
+      "Rebuild and scan the production image tag, then close findings as soon as the registry reports that the tag now resolves to a clean digest",
+      "Inventory the deployed digest, replace affected deployments and verify the running version against scanning results",
+      "A successful patch run on the image repository's client laptop"
+    ],
+    "a": 2,
+    "e": "Closing the loop requires the corrected artifact to reach the affected runtime.",
+    "task": "2.3",
+    "skills": [
+      "2.3.6"
+    ],
+    "domain": "governance"
+  },
+  {
+    "q": "A team plans to duplicate a 200 TB vector source in five Regions for occasional remote model calls. Only one geography is permitted. What should be evaluated first?",
+    "o": [
+      "Compare regional token rates and use the cheapest destination, modeling the 200 TB replica as free once the initial copy has finished",
+      "Estimate output tokens only and ignore replicated storage and write traffic",
+      "Compare approved inference destinations and selective replication against moving the source",
+      "Use a model profile as an automatic replacement for the vector store's recovery copies"
+    ],
+    "a": 2,
+    "e": "Selective replication and inference placement address different obligations. Include storage, writes, retrieval and actual processing geography.",
+    "task": "3.2",
+    "skills": [
+      "3.2.3",
+      "3.2.5"
+    ],
+    "domain": "economics"
+  },
+  {
+    "q": "A media service keeps short-lived previews on expensive SSD volumes and years of immutable masters as objects. What two analyses can identify savings without missing playback deadlines?",
+    "o": [
+      "Use Deep Archive as a low-latency block device for previews",
+      "Measure IOPS, throughput and EC2 limits before sizing the block tier",
+      "Estimate only the nominal monthly GB rate for every object",
+      "Size all drives for peak storage capacity alone",
+      "Model object lifetimes, retrieval and minimum-duration fees before choosing transitions"
+    ],
+    "a": [
+      1,
+      4
+    ],
+    "e": "Different interfaces and access patterns determine viable tiers. Include minimum charges and sustained performance.",
+    "task": "3.4",
+    "skills": [
+      "3.4.1",
+      "3.4.2"
+    ],
+    "domain": "economics"
+  },
+  {
+    "q": "A vendor proposes replacing a software-release signature with post-quantum TLS on the upload connection. The artifact must remain independently verifiable offline. What should the architect require?",
+    "o": [
+      "Distribute the release using a hybrid post-quantum TLS session and retain the negotiated session details as its long-term publisher signature",
+      "A one-time shared secret from ML-KEM without signing the artifact",
+      "A shorter TLS session ticket lifetime",
+      "Sign the release with a supported post-quantum scheme and retain its verification material"
+    ],
+    "a": 3,
+    "e": "Transport confidentiality ends with the connection. An offline verifier needs the signed artifact and verification material.",
+    "task": "2.2",
+    "skills": [
+      "2.2.4"
+    ],
+    "domain": "governance"
+  },
+  {
+    "q": "Partners send fixed-format SFTP files and a new cloud service requires validated canonical objects. The partners cannot update their clients. How should the boundary work?",
+    "o": [
+      "Transform files only in memory and discard rejected originals",
+      "Move the SFTP host to another subnet and leave schema conversion to DNS",
+      "Retain the SFTP originals and run a versioned, idempotent translation after landing",
+      "Translate files during SFTP admission and keep the transformed result as the sole record for replay when the mapping changes"
+    ],
+    "a": 2,
+    "e": "Preserve the transfer protocol and implement explicit transformation, validation and replay after landing.",
+    "task": "1.3",
+    "skills": [
+      "1.3.2",
+      "1.3.3"
+    ],
+    "domain": "architecture"
+  },
+  {
+    "q": "A group has an interactive image model with strict p99 requirements and several business accounts calling approved foundation models. Which design supports predictable inference and governed access?",
+    "o": [
+      "Benchmark a real-time endpoint at p99 and govern model calls per consumer account",
+      "Invoke every model through the training job queue without a latency benchmark",
+      "Govern foundation models per account and size the interactive endpoint from average daily image volume without a tail-latency test",
+      "Load-test the image endpoint at peak concurrency and issue every account the same role with no consumer attribution"
+    ],
+    "a": 0,
+    "e": "Benchmark the real-time serving mode against p99 and establish a separate controlled account boundary for foundation-model invocation.",
+    "task": "1.2",
+    "skills": [
+      "1.2.1",
+      "1.2.3"
+    ],
+    "domain": "architecture"
+  },
+  {
+    "q": "Application teams must use a shared transit gateway and security requires account-attributed change evidence. Neither team may administer the other’s estate. Which combination fits?",
+    "o": [
+      "Share the transit gateway through RAM and retain separate, locally administered trails in each account, using the network account to list their status",
+      "Share the gateway through RAM and deliver an organization trail to a protected account",
+      "Copy a gateway ID into tags and rely on application access logs for every AWS API call",
+      "Create independent unlogged gateways and reconcile only on billing date"
+    ],
+    "a": 1,
+    "e": "Resource sharing avoids administrative handoff. Central API evidence preserves actor and account context.",
+    "task": "2.3",
+    "skills": [
+      "2.3.2",
+      "2.3.3"
+    ],
+    "domain": "governance"
+  },
+  {
+    "q": "A partner’s on-premises ingestion daemon has an approved X.509 identity. It needs temporary write access to one prefix in a receiving account. What is a suitable design?",
+    "o": [
+      "Use scoped Roles Anywhere sessions and the destination’s required resource grants",
+      "Use a long-lived access key scoped to the correct prefix and protect the key file with the partner’s corporate certificate",
+      "Share the receiving application's EC2 instance profile credentials with the daemon",
+      "Issue a temporary role from the partner’s certificate chain and restrict its trust policy, without permitting that partner role through the receiving account’s resource policy"
+    ],
+    "a": 0,
+    "e": "Workload authentication establishes the session. Role and bucket policies still constrain the permitted writes.",
+    "task": "2.1",
+    "skills": [
+      "2.1.3",
+      "2.1.5"
+    ],
+    "domain": "governance"
+  },
+  {
+    "q": "An alarm predicts disk exhaustion in four hours. The runbook may expand volumes only within an approved quota and budget. What should the automation do?",
+    "o": [
+      "Run volume expansion at a fixed increment on every alarm delivery and stop after the first reported increase in provisioned capacity",
+      "Check state and limits, expand idempotently, verify filesystem space and escalate exceptions",
+      "Increase the volume when the forecast crosses the threshold and close the incident when the API returns success, before confirming filesystem capacity",
+      "Depend on the original developer's personal credentials"
+    ],
+    "a": 1,
+    "e": "Capacity planning must lead to a bounded, verified operation that can be audited and retried.",
+    "task": "5.4",
+    "skills": [
+      "5.4.1",
+      "5.4.5"
+    ],
+    "domain": "operations"
+  }
+]

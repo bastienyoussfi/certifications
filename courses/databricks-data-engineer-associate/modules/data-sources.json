@@ -1,0 +1,46 @@
+[
+  {
+    "q": "What is the recommended way to supply a database password to a JDBC read in a notebook?",
+    "o": [
+      "Type it in the notebook and clear outputs",
+      "Store it in a widget default value",
+      "Use dbutils.secrets.get(scope, key)",
+      "Save it in a CSV file in a volume"
+    ],
+    "a": 2,
+    "e": "Secrets keep credentials out of code, and their values are redacted in notebook output."
+  },
+  {
+    "q": "You need to query a production PostgreSQL table occasionally without copying it into Databricks. What fits?",
+    "o": [
+      "Auto Loader",
+      "Lakehouse Federation through a foreign catalog",
+      "COPY INTO",
+      "Delta Sharing"
+    ],
+    "a": 1,
+    "e": "Lakehouse Federation queries external databases in place, governed by Unity Catalog."
+  },
+  {
+    "q": "Which is an example of a push-based source?",
+    "o": [
+      "A nightly JDBC query",
+      "A vendor writing files into your storage bucket",
+      "Calling a REST API every hour",
+      "Reading a table with spark.read"
+    ],
+    "a": 1,
+    "e": "The vendor pushes data to you. Databricks can react with Auto Loader or a file arrival trigger."
+  },
+  {
+    "q": "What is a good pattern for ingesting a custom REST API?",
+    "o": [
+      "Call it from a SQL dashboard",
+      "Call it in Python, land raw JSON in a volume, then ingest with Auto Loader, scheduled by Lakeflow Jobs",
+      "Use COPY INTO with the API URL",
+      "Use Delta Sharing"
+    ],
+    "a": 1,
+    "e": "Landing raw responses keeps ingestion replayable; Auto Loader then loads incrementally into bronze."
+  }
+]

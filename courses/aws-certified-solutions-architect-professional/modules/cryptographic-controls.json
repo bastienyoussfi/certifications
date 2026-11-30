@@ -1,0 +1,78 @@
+[
+  {
+    "q": "A team rotates its symmetric KMS key and immediately schedules deletion of the original logical key. Old archives must remain readable. What should it do?",
+    "o": [
+      "Assume automatic rotation moves old objects to an unrelated key",
+      "Delete the alias to decrypt old backups",
+      "Retain the governing key or re-encrypt and verify every dependency before deletion",
+      "Give readers only permission to encrypt with a replacement key"
+    ],
+    "a": 2,
+    "e": "Rotation within a key preserves the old material. Deleting the key can destroy access to retained ciphertext.",
+    "task": "2.2",
+    "skills": [
+      "2.2.1"
+    ]
+  },
+  {
+    "q": "Clients use HTTPS to a public ALB, but a policy requires encryption to each application target as well. What must the design specify?",
+    "o": [
+      "An HTTPS target connection and the trust/identity controls required for the backend hop",
+      "Only KMS encryption on target storage",
+      "Only renewal of the public listener certificate",
+      "A shorter public DNS TTL"
+    ],
+    "a": 0,
+    "e": "TLS termination ends one protected connection. Design and verify the next hop and any backend identity requirement separately.",
+    "task": "2.2",
+    "skills": [
+      "2.2.2"
+    ]
+  },
+  {
+    "q": "A payment service requires a dedicated HSM cluster with customer-controlled crypto users and a supported PKCS#11 interface. Which design fits?",
+    "o": [
+      "CloudHSM with redundant HSMs and a tested client/recovery process",
+      "An ACM certificate on the ALB alone",
+      "A standard KMS symmetric key accessed directly as a PKCS#11 slot",
+      "A seal stored in an encrypted S3 object"
+    ],
+    "a": 0,
+    "e": "Direct HSM administration and interfaces are explicit requirements. The team also owns HSM user and availability planning.",
+    "task": "2.2",
+    "skills": [
+      "2.2.3"
+    ]
+  },
+  {
+    "q": "An archive needs clients to verify the publisher of a signed manifest years later. Which primitive directly provides this property?",
+    "o": [
+      "ML-DSA signatures with retained verification keys and metadata",
+      "ML-KEM encapsulation alone",
+      "Automatic rotation of a symmetric storage key alone",
+      "TLS termination at the archive’s current load balancer"
+    ],
+    "a": 0,
+    "e": "A signature binds the manifest to the signing identity. Establishing a shared secret or encrypting stored data does not provide public verification.",
+    "task": "2.2",
+    "skills": [
+      "2.2.4"
+    ]
+  },
+  {
+    "q": "A client authenticates successfully with mTLS but still cannot decrypt a protected object. Which permission boundary should be evaluated?",
+    "o": [
+      "Only the negotiated TLS cipher suite",
+      "The client’s DNS resolver cache",
+      "Only the server certificate’s remaining validity",
+      "Data access and the relevant KMS key policy/identity authorization"
+    ],
+    "a": 3,
+    "e": "Authenticated transit and authorization to use the encryption key are separate decisions.",
+    "task": "2.2",
+    "skills": [
+      "2.2.1",
+      "2.2.2"
+    ]
+  }
+]

@@ -1,0 +1,81 @@
+[
+  {
+    "q": "A managed Unity Catalog table using the default seven-day recovery window is dropped today. What can its owner do tomorrow?",
+    "o": [
+      "Query it by name without any recovery action",
+      "Use UNDROP TABLE to restore it during the recovery period",
+      "Use VACUUM to restore its registration",
+      "Recover the schema only because managed files are erased immediately"
+    ],
+    "a": 1,
+    "e": "DROP removes the table from the active catalog. During its recovery window, UNDROP restores the table and access to the original data. VACUUM handles obsolete data files and cannot restore a table registration.",
+    "domain": "governance"
+  },
+  {
+    "q": "Which object stores precomputed results that are refreshed on a schedule?",
+    "o": [
+      "View",
+      "Temporary view",
+      "Materialized view",
+      "Global temporary view"
+    ],
+    "a": 2,
+    "e": "Materialized views store results and refresh (incrementally where possible). Views store nothing."
+  },
+  {
+    "q": "A temp view created in notebook A on cluster X. Can notebook B on the same cluster query it?",
+    "o": [
+      "Yes, temp views are shared across the cluster",
+      "No, temp views are scoped to the Spark session (notebook); use a global temp view or a table",
+      "Yes, via global_temp.view",
+      "Only if B uses %run A"
+    ],
+    "a": 1,
+    "e": "Temp views are session-scoped. Global temp views are cluster-scoped, read via global_temp."
+  },
+  {
+    "q": "Dashboards repeatedly run an expensive aggregation over silver tables; data can be up to an hour stale. Best gold object?",
+    "o": [
+      "A standard view",
+      "A materialized view refreshed hourly",
+      "A temp view",
+      "A streaming table over the aggregation"
+    ],
+    "a": 1,
+    "e": "A materialized view precomputes the expensive result and refreshes on schedule. A view would recompute each time."
+  },
+  {
+    "q": "Which object is best for continuously ingesting append-only events from cloud files with each record processed once?",
+    "o": [
+      "Materialized view",
+      "Streaming table",
+      "View",
+      "Global temp view"
+    ],
+    "a": 1,
+    "e": "Streaming tables process new input incrementally and once each; ideal for append-only ingestion."
+  },
+  {
+    "q": "Which generated column definition is valid on a Delta table?",
+    "o": [
+      "age INT GENERATED ALWAYS AS (year(current_date()) - year(birthday))",
+      "event_date DATE GENERATED ALWAYS AS (CAST(event_ts AS DATE))",
+      "total DOUBLE GENERATED ALWAYS AS (qty * price) VIRTUAL",
+      "total DOUBLE AS (qty * price) STORED"
+    ],
+    "a": 1,
+    "e": "Delta generated columns use GENERATED ALWAYS AS (expr), are always stored, and need a deterministic expression. current_date() is not deterministic and VIRTUAL/STORED keywords do not exist in Databricks."
+  },
+  {
+    "q": "A foreign catalog created with Lakehouse Federation exposes a PostgreSQL database. What can you do with its tables from Databricks?",
+    "o": [
+      "Read and write, with predictive optimization",
+      "Read only",
+      "Write only",
+      "Nothing until you copy them into managed tables"
+    ],
+    "a": 1,
+    "e": "Foreign tables are read-only in Databricks and get no Unity Catalog managed-table optimizations.",
+    "domain": "ingestion"
+  }
+]

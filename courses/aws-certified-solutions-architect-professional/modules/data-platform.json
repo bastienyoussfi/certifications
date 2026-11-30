@@ -1,0 +1,107 @@
+[
+  {
+    "q": "Concurrent writers update analytical tables and readers need a consistent published snapshot. What design fits?",
+    "o": [
+      "One object prefix per writer with no shared table metadata",
+      "A crawler that lists every file while writers mutate the prefix",
+      "An Iceberg table with a compatible catalog and transactional commit protocol",
+      "An Athena result bucket as the authoritative transaction coordinator"
+    ],
+    "a": 2,
+    "e": "Readers bind to a table snapshot. File listing alone does not establish an atomic table version.",
+    "task": "1.5",
+    "skills": [
+      "1.5.1"
+    ]
+  },
+  {
+    "q": "Late sensor events arrive after a daily dashboard closes. How can the total become correct without counting replay twice?",
+    "o": [
+      "Drop all late readings without recording them",
+      "Recompute or merge the affected event-time partition using stable IDs",
+      "Assign every replay a fresh business ID",
+      "Add the complete stream total to every batch rerun"
+    ],
+    "a": 1,
+    "e": "A defined correction and identity scheme reconciles late arrivals with previously published data.",
+    "task": "1.5",
+    "skills": [
+      "1.5.2"
+    ]
+  },
+  {
+    "q": "A fraud analyst repeatedly explores relationships of variable depth among accounts, devices and merchants. Which primary query model fits?",
+    "o": [
+      "A FIFO queue with one group per relationship",
+      "A graph database such as Neptune",
+      "A cache keyed only by the customer’s latest request",
+      "A flat object listing with a prefix for every possible join"
+    ],
+    "a": 1,
+    "e": "Vertices and edges represent variable-length relationships directly. Size and index for the actual traversal.",
+    "task": "1.5",
+    "skills": [
+      "1.5.3"
+    ]
+  },
+  {
+    "q": "A small Aurora reader is promoted during a drill and the database saturates immediately. What should change?",
+    "o": [
+      "Size an eligible failover reader for writer load and set promotion priority accordingly",
+      "Increase DNS TTLs to keep connections on the failed instance",
+      "Add another tiny reader but leave promotion unplanned",
+      "Increase the query cache on the defunct writer"
+    ],
+    "a": 0,
+    "e": "Failover success requires a survivor capable of serving the write workload as well as a promotion path.",
+    "task": "1.5",
+    "skills": [
+      "1.5.4"
+    ]
+  },
+  {
+    "q": "A Windows application needs shared SMB file locking and directory integration from multiple hosts. Which service matches its interface?",
+    "o": [
+      "Separate gp3 volumes with identical labels",
+      "An S3 bucket accessed as a block device",
+      "FSx for Windows File Server",
+      "EFS presented directly as a native SMB share"
+    ],
+    "a": 2,
+    "e": "File protocol and locking semantics narrow the candidates before price or throughput comparison.",
+    "task": "1.5",
+    "skills": [
+      "1.5.5"
+    ]
+  },
+  {
+    "q": "After a price update, a receipt must show the committed price immediately while browsing pages may lag. Which read design fits?",
+    "o": [
+      "Pin the old value for the customer’s session",
+      "Increase cache capacity while keeping indefinite expiry",
+      "Use authoritative pricing for checkout and bounded cache expiry for browsing",
+      "Force both paths through a long-lived stale cache"
+    ],
+    "a": 2,
+    "e": "Separate consistency requirements allow caching for browsing while protecting the transaction.",
+    "task": "1.5",
+    "skills": [
+      "1.5.6"
+    ]
+  },
+  {
+    "q": "Two retailers want only approved aggregate overlap statistics, without giving one another raw customer rows. Which pattern fits?",
+    "o": [
+      "A full export of both customer tables to a shared bucket",
+      "Cross-account access to every raw S3 object",
+      "Granting both sides ownership of the other’s Glue database",
+      "A Clean Rooms collaboration with suitable analysis rules and output constraints"
+    ],
+    "a": 3,
+    "e": "A collaboration can constrain permitted analyses and outputs. Broad raw access exceeds the stated agreement.",
+    "task": "1.5",
+    "skills": [
+      "1.5.7"
+    ]
+  }
+]

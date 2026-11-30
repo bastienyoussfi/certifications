@@ -1,0 +1,66 @@
+[
+  {
+    "task": "1.1",
+    "q": "A new EC2 service reads a single input prefix. Which identity lifecycle avoids distributing credentials to the application?",
+    "o": [
+      "Create one IAM group per instance",
+      "Store an IAM user's access keys in user data",
+      "Attach a least-privilege instance role",
+      "Reuse the deployment engineer's CLI profile"
+    ],
+    "a": 2,
+    "e": "The instance receives rotating temporary credentials from its role. Scope object access to the input prefix."
+  },
+  {
+    "task": "1.1",
+    "q": "An engineer can assume a reporting role but cannot read its reports. Which two policies could independently block the read of SSE-KMS objects?",
+    "o": [
+      "A key policy that gives the role no usable decrypt authorization",
+      "A trust policy that already allowed the session",
+      "A budget notification threshold",
+      "An explicit deny in the bucket policy",
+      "The resource account’s DNS delegation"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "Assuming the role establishes a session. The subsequent S3 and KMS operations still need authorization."
+  },
+  {
+    "task": "1.1",
+    "q": "A company adds an SCP allowing one service. No identity policy grants a new analyst actions in that service. What should the analyst expect?",
+    "o": [
+      "The SCP grants administrator access to the service",
+      "An identity grant is still required for the intended actions",
+      "The SCP provisions an IAM group automatically",
+      "All analysts inherit root permissions"
+    ],
+    "a": 1,
+    "e": "An SCP defines the maximum permissions available to governed principals. Assign an appropriate permission set or policy to authorize the work."
+  },
+  {
+    "task": "1.1",
+    "q": "A developer needs access to three separate test accounts for an incident. Access should end after the incident without leaving local IAM users behind. What should the incident lead do?",
+    "o": [
+      "Share an administrator's current CLI session with the developer",
+      "Grant time-bounded federated role access to the intended accounts and audit session use",
+      "Place the developer in a same-named IAM group in only one account",
+      "Create three new IAM users and leave credential cleanup to each account"
+    ],
+    "a": 1,
+    "e": "Federated access preserves attribution. Remove the assignment and account for the remaining lifetime of existing sessions."
+  },
+  {
+    "task": "1.1",
+    "q": "An organization centralizes logs in a bucket in the audit account. Which design best limits a member account’s log delivery role?",
+    "o": [
+      "Make all member account principals bucket administrators",
+      "Allow the required writes to that account’s prefix and restrict bucket-side access accordingly",
+      "Give each sender read/write on every audit object so it can check delivery",
+      "Allow the role to delete or overwrite every member account’s log prefix"
+    ],
+    "a": 1,
+    "e": "Scope the producer to its own delivery path and separate audit readers from writers. Cross-account permission evaluation includes the resource side."
+  }
+]

@@ -1,0 +1,59 @@
+<h2>Data, information, and the data engineer's job</h2>
+<p>Data is raw recorded facts: a sensor reading, a click, an order row. Information is data that has been processed into something useful, such as "revenue per region last week". A <b>data engineer</b> builds and runs the systems that move data from where it is created to where it is useful, reliably, at scale, with governance. Data analysts query the result and data scientists build models on it.</p>
+<div class="call warn"><b class="h">Note on the video's foundation chapters</b><p>The video's chapters on data basics, models, integrity and sources are reused from an Azure fundamentals course, so the examples name Azure SQL, Azure Data Lake, Synapse Analytics, Stream Analytics, Event Hubs, Cosmos DB and Power BI. The concepts are general. The Databricks equivalents are shown in these modules.</p></div>
+
+<h2>Three shapes of data</h2>
+<div class="tbl"><table>
+<tr><th>Shape</th><th>What it looks like</th><th>Examples</th></tr>
+<tr><td><b>Structured</b></td><td>Fixed schema of rows and columns with types</td><td>SQL tables, CSV with a known header, Parquet</td></tr>
+<tr><td><b>Semi-structured</b></td><td>Self-describing, flexible, can be nested</td><td>JSON, XML, Avro, log lines with key=value pairs</td></tr>
+<tr><td><b>Unstructured</b></td><td>No tabular schema</td><td>Images, PDFs, audio, video, free text</td></tr>
+</table></div>
+<p>Databricks handles all three. Structured and semi-structured data go into Delta tables. Unstructured files usually live in a Unity Catalog <b>volume</b> (<a href="./unity-catalog">Unity Catalog</a>) and can be read with the <code>binaryFile</code> format.</p>
+
+<h2>Data sets</h2>
+<p>A <b>data set</b> is a logical grouping of closely related data that shares a structure. Having a structure does not make data "structured": a set of JSON or XML files is semi-structured. Well-known public data sets include MNIST (handwritten digits), COCO (labelled images, JSON annotations) and the IMDb reviews set (sentiment analysis). For practice in Databricks, use the built-in <code>samples</code> catalog (for example <code>samples.nyctaxi.trips</code>) and the files under <code>/databricks-datasets</code>.</p>
+
+<h2>Data types</h2>
+<p>A <b>data type</b> tells the engine how a single value is meant to be used: how it is stored, compared and computed. Names differ by language, so map them:</p>
+<div class="tbl"><table>
+<tr><th>General concept</th><th>Spark SQL type</th></tr>
+<tr><td>32-bit integer (int32)</td><td><code>INT</code></td></tr>
+<tr><td>64-bit integer (int64)</td><td><code>BIGINT</code></td></tr>
+<tr><td>Float (approximate decimal)</td><td><code>FLOAT</code>, <code>DOUBLE</code></td></tr>
+<tr><td>Exact decimal</td><td><code>DECIMAL(p,s)</code></td></tr>
+<tr><td>Character / string</td><td><code>STRING</code> (also <code>CHAR(n)</code>, <code>VARCHAR(n)</code>)</td></tr>
+<tr><td>Array, hash/dictionary, record</td><td><code>ARRAY</code>, <code>MAP</code>, <code>STRUCT</code></td></tr>
+<tr><td>Enumeration (enum)</td><td>No enum type. Use a <code>STRING</code> with a <code>CHECK (col IN (...))</code> constraint.</td></tr>
+</table></div>
+<p>Spark SQL types you will meet: <code>STRING</code>, <code>INT</code>, <code>BIGINT</code>, <code>DOUBLE</code>, <code>DECIMAL(p,s)</code> (exact, use for money), <code>BOOLEAN</code>, <code>DATE</code>, <code>TIMESTAMP</code>, <code>BINARY</code>, and the complex types <code>ARRAY&lt;T&gt;</code>, <code>MAP&lt;K,V&gt;</code>, <code>STRUCT&lt;a:T,...&gt;</code>. Databricks also has a <code>VARIANT</code> type for storing semi-structured JSON efficiently.</p>
+
+<h2>Schemas and schemaless stores</h2>
+<p>A <b>schema</b> is the formal description of the structure of data: the blueprint of tables, columns, types, views and other objects. <b>Schemaless</b> stores (key-value, document, wide-column, graph) still have structure, but each record can hold different fields and types, so you skip upfront modeling and interpret structure when reading (schema on read). In Databricks, Delta tables enforce a schema on write; semi-structured payloads can be kept flexible with the <code>VARIANT</code> type or a JSON string column, and Auto Loader can capture unexpected fields in a rescued data column (<a href="./incremental-ingestion">Auto Loader, COPY INTO, and Lakeflow Connect</a>).</p>
+
+<h2>Storage systems</h2>
+<div class="tbl"><table>
+<tr><th>System</th><th>Optimized for</th><th>Weakness</th></tr>
+<tr><td><b>Relational database (OLTP)</b></td><td>Many small, fast reads and writes; transactions. Example: an e-commerce order system.</td><td>Not built for scanning billions of rows for analytics</td></tr>
+<tr><td><b>Data warehouse (OLAP)</b></td><td>Analytical SQL on structured, cleaned data; BI</td><td>Expensive, proprietary formats, poor for unstructured data and ML</td></tr>
+<tr><td><b>Data lake</b></td><td>Cheap storage of any file in cloud object storage (S3, ADLS, GCS)</td><td>No transactions, no schema enforcement, easily becomes a "data swamp"</td></tr>
+<tr><td><b>Lakehouse</b></td><td>Lake storage costs plus warehouse reliability and performance</td><td>Needs a table format layer such as Delta Lake</td></tr>
+</table></div>
+<div class="call"><b class="h">The lakehouse idea</b><p>Keep data in open file formats in your own cloud storage, and add a transaction log on top (Delta Lake) so that you get ACID transactions, schema enforcement, versioning, and fast queries. One copy of data then serves BI, data engineering, streaming and ML. This is Databricks' core architectural claim.</p></div>
+
+<h2>OLTP vs OLAP</h2>
+<ul>
+<li><b>OLTP</b> (online transaction processing): row-oriented, normalized, many concurrent small transactions, current state.</li>
+<li><b>OLAP</b> (online analytical processing): column-oriented, denormalized for reads, large scans and aggregations, history.</li>
+</ul>
+<p>Column-oriented storage (Parquet, Delta) is fast for analytics because a query reads only the columns it needs and similar values compress well.</p>
+
+<h2>Scale words</h2>
+<p>The "3 Vs" (sometimes 5): <b>Volume</b> (how much), <b>Velocity</b> (how fast it arrives), <b>Variety</b> (how many shapes), plus <b>Veracity</b> (how trustworthy) and <b>Value</b>. Spark was built for volume, Structured Streaming for velocity, and Delta for veracity.</p>
+
+<h2>Classify a dataset</h2>
+<p>A delivery service receives order totals as decimals, changing JSON payloads from drivers, and JPEGs of signed packages. Where would you store each, and why?</p>
+<details><summary>Check your reasoning</summary><p>Order totals fit typed table columns. Store a raw JSON payload before parsing the fields you need. Keep image files in a volume and reference their paths from a table.</p></details>
+
+<h2>Product reference</h2>
+<p><a href="https://docs.databricks.com/aws/en/lakehouse/">What is a data lakehouse? in the Databricks documentation</a></p>

@@ -1,0 +1,92 @@
+[
+  {
+    "q": "A low-traffic application is scheduled in wave one, but it shares a nightly database write with a regulated service. What should the planner do first?",
+    "o": [
+      "Validate the dependency and establish a compatible cutover or coexistence plan",
+      "Remove the observed database route without consulting owners",
+      "Migrate it solely because CPU is low",
+      "Assume discovery during business hours captured all coupling"
+    ],
+    "a": 0,
+    "e": "A quiet service may carry critical dependencies. Wave boundaries must preserve business transactions.",
+    "task": "4.1",
+    "skills": [
+      "4.1.1"
+    ]
+  },
+  {
+    "q": "A licensed appliance cannot be refactored during the data-center exit. What rehost rehearsal is most informative?",
+    "o": [
+      "Launch an isolated replicated test instance and validate boot, license, data and upstream clients",
+      "Change its database engine before discovering dependencies",
+      "Restore production DNS during the first test launch",
+      "Check only replication bytes and skip launch testing"
+    ],
+    "a": 0,
+    "e": "A viable rehost must run in the target and interact correctly with dependencies.",
+    "task": "4.1",
+    "skills": [
+      "4.1.2"
+    ]
+  },
+  {
+    "q": "Full load is complete but the source continues receiving 500 writes/s. When can the target become authoritative?",
+    "o": [
+      "After a controlled write transition, acceptable CDC lag and reconciliation to a cutover watermark",
+      "After deleting source transaction logs",
+      "As soon as the destination accepts a TCP connection",
+      "Immediately when the bulk copy reaches 100%"
+    ],
+    "a": 0,
+    "e": "A bulk load alone does not include later changes. A controlled handoff avoids divergent histories.",
+    "task": "4.1",
+    "skills": [
+      "4.1.3"
+    ]
+  },
+  {
+    "q": "A self-managed PostgreSQL estate will move to RDS to reduce administration. What should be proved before procurement?",
+    "o": [
+      "Developers can retain host-level superuser access unchanged",
+      "The target's smallest instance is cheaper at list price",
+      "Required extensions, privileges, representative SQL and recovery procedures work on the target",
+      "Both products mention PostgreSQL, so compatibility is complete"
+    ],
+    "a": 2,
+    "e": "Managed engines intentionally constrain some host and database capabilities. Test what the workload actually needs.",
+    "task": "4.1",
+    "skills": [
+      "4.1.4"
+    ]
+  },
+  {
+    "q": "A new invoice service shadows the legacy system. What is a safe promotion gate?",
+    "o": [
+      "Retire the old path before measuring agreement",
+      "Reconcile shadow results and assign one authoritative writer for the migrated slice",
+      "Allow both systems to post charges independently indefinitely",
+      "Route a random half of writes to each without shared identity"
+    ],
+    "a": 1,
+    "e": "Incremental routing reduces cutover scope only if write ownership and reconciliation are explicit.",
+    "task": "4.1",
+    "skills": [
+      "4.1.5"
+    ]
+  },
+  {
+    "q": "A rewritten mainframe payroll job matches row counts but pay totals differ by cents. Which validation is missing?",
+    "o": [
+      "The number of source-code lines",
+      "Only whether the new job finishes before the old one",
+      "Whether both jobs create the same filename",
+      "Field-level numeric semantics and reconciled business totals on golden data"
+    ],
+    "a": 3,
+    "e": "Equivalent record counts cannot prove decimal handling, rounding or business rule parity.",
+    "task": "4.1",
+    "skills": [
+      "4.1.6"
+    ]
+  }
+]

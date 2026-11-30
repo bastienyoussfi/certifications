@@ -1,0 +1,19 @@
+<h2 id="task-3-1">Task 3.1 · Size object, file and block storage</h2>
+<h3>Begin with the application interface</h3>
+<p>S3 serves objects through an API and scales across clients. It suits immutable assets and parallel range reads. EBS provides AZ-local block devices and filesystem control for EC2. EFS gives multiple Linux clients a managed NFS filesystem with shared semantics. FSx for Windows File Server supplies SMB and Active Directory integration. FSx for Lustre supports parallel file access for compute-heavy jobs and can integrate with S3. Match locking and permissions before checking throughput.</p>
+<h3>Quantify the limiting dimension</h3>
+<p>Measure I/O size, operations per second, throughput, latency distribution, queue depth and concurrency. A job issuing 4,000 operations/s at 16 KiB transfers about 62.5 MiB/s. A volume capable of the MiB/s target can still miss the IOPS target. Check the instance&#x27;s EBS limits as well as volume configuration. gp3 allows IOPS and throughput provisioning independently from capacity. For stringent sustained I/O needs evaluate io2 against measured latency and costs. Size EFS throughput for shared traffic and use the right mount targets.</p>
+<h3>Bridge a data center</h3>
+<p>S3 File Gateway exposes a file interface with local caching while storing objects in S3. Cache misses still cross the WAN. DataSync copies and verifies datasets between supported endpoints and works well for scheduled migration or synchronization. It does not act as the application&#x27;s mounted live filesystem. Storage choice for a growing data set should include expected working set, growth and recovery behavior.</p>
+<h3>Test the steady state and the replacement path</h3>
+<p>Run representative clients concurrently for long enough to leave any initial burst period. Separate cache hits from reads that reach storage. Include metadata operations such as listing, creating and renaming files if the workload uses them. A normal EBS volume belongs to one AZ. To recover in another, create a replacement from a usable snapshot there. Benchmark both the first read of restored data and steady-state throughput before accepting the recovery time.</p>
+<section class="worked-case">
+<h4>A render farm scales from 5 to 80 nodes</h4>
+<p>Linux render workers concurrently open, seek and rename files in one namespace. The home directories stay live between jobs. A separate simulation needs very fast shared scratch space and can reload input from S3.</p>
+<p>Which storage interfaces should the two teams benchmark first?</p>
+<details><summary>Compare your design with the worked answer</summary><p>Benchmark Regional EFS with mount targets near workers for the durable shared directories. For the parallel scratch workload evaluate FSx for Lustre integrated with the S3 dataset. Validate representative metadata operations as well as read bandwidth. Independent EBS disks would leave each worker with a different namespace.</p><p>If each worker only reads immutable records addressed by object key and needs no file locks, parallel S3 requests or byte-range reads can eliminate the shared filesystem.</p></details>
+</section>
+<h3>Apply the video example</h3>
+<p>Repeat the I/O comparison with two clients at 1,000 operations/s. A 4 KiB random request transfers roughly 3.9 MiB/s at that rate. A 256 KiB request transfers 250 MiB/s. Use the two dimensions to explain why the same IOPS number produces two very different volume choices.</p>
+<p class="case-source"><a href="https://www.youtube.com/watch?v=c3Cn4xYfxJY&amp;t=81021s">freeCodeCamp at 22:30:21</a> · <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html">EBS volume types</a></p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html">AWS exam guide for this domain</a> · <a href="./exam-field-guide#objective-map">Return to the objective map</a></p>

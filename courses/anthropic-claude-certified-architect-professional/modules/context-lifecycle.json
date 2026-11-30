@@ -1,0 +1,116 @@
+[
+  {
+    "task": "2.4",
+    "q": "A 24,000-token budget reserves 4,000 for output and 15,000 for other input. What remains for evidence?",
+    "o": [
+      "20,000 tokens",
+      "5,000 tokens",
+      "9,000 tokens"
+    ],
+    "a": 1,
+    "e": "The evidence must fit after both the output reserve and existing input are accounted for."
+  },
+  {
+    "task": "2.4",
+    "q": "A cached prefix is 12,000 tokens long. Which design assumption would cause an unexpected overflow?",
+    "o": [
+      "That cached tokens occupy zero context capacity",
+      "That cache reads may reduce billed input cost",
+      "That expiry can cause a cache miss"
+    ],
+    "a": 0,
+    "e": "Reusing a prefix changes its processing economics while its content still participates in the request."
+  },
+  {
+    "task": "2.5",
+    "q": "An exact timestamp changes before a large policy block on every call. Why might caching that block be ineffective?",
+    "o": [
+      "Policy text must be placed after user questions",
+      "Cache reads are possible only when the generated answer is identical",
+      "The shared prefix diverges before the intended breakpoint"
+    ],
+    "a": 2,
+    "e": "Prefix caching depends on stable preceding content, not identical completions."
+  },
+  {
+    "task": "2.5",
+    "q": "Which two measurements help estimate whether prefix caching pays off in deployment?",
+    "o": [
+      "Creation and read volumes",
+      "Request spacing relative to cache lifetime",
+      "The number of people who wrote the original prompt",
+      "Only the longest output token count"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Reuse frequency and eligibility determine how often writes turn into lower-cost reads."
+  },
+  {
+    "task": "2.6",
+    "q": "A long session needs exact case commitments even after compaction. Which design fits?",
+    "o": [
+      "Persist verified case facts with scope and source references, then reintroduce relevant facts",
+      "Repeatedly summarize the summary with more compression",
+      "Store every tenant’s working state in one shared note"
+    ],
+    "a": 0,
+    "e": "A scoped facts record preserves decision-critical values across context changes."
+  },
+  {
+    "task": "2.6",
+    "q": "Raising effort helps complex comparisons but delays routine lookups. What policy should be tested?",
+    "o": [
+      "Allocate higher effort to identified hard cases and evaluate the router and outcomes",
+      "Set maximum effort everywhere because mean quality improved",
+      "Disable higher effort entirely because some cases got slower"
+    ],
+    "a": 0,
+    "e": "Task-sensitive routing can preserve the latency budget while targeting the measured quality gain."
+  },
+  {
+    "task": "2.4",
+    "q": "An input budget of 22,000 tokens includes an eligible cached prefix. The prefix is 14,000 tokens, evidence is 3,000, and a tool wants to add 7,000. What is the minimum reduction that will fit?",
+    "o": [
+      "None if the first prefix read is a hit",
+      "1,000 tokens",
+      "2,000 tokens"
+    ],
+    "a": 2,
+    "e": "The serialized input consumes 24,000 tokens including the cached prefix, which exceeds the input allowance by 2,000."
+  },
+  {
+    "task": "2.5",
+    "q": "An illustrative cache charges 1.25 units for a prefix write and 0.1 for a read, compared with 1 unit uncached. Three requests arrive within one lifetime. Only the first and third share a prefix. What is the combined prefix cost if each cold prefix is written?",
+    "o": [
+      "2.60 units",
+      "1.45 units",
+      "3.75 units"
+    ],
+    "a": 0,
+    "e": "The first and second requests each create an entry. The third reads the first. Two writes and one read cost 2.60 units in total."
+  },
+  {
+    "task": "2.6",
+    "q": "After a case is reopened, an exact prior authorization matters, but a newer source revision changes one approved condition. What should the resumed agent do?",
+    "o": [
+      "Treat the last compacted summary as approval of the newest revision",
+      "Raise effort and infer whether the change would have been approved",
+      "Reload the scoped approval with its source revision, identify the material change and request a current decision"
+    ],
+    "a": 2,
+    "e": "A summary or plausible inference cannot extend an authorization to a materially changed condition."
+  },
+  {
+    "task": "2.6",
+    "q": "Two investigations fork from the same conversation with access to one shared workspace. Branch A updates a source file. Before replaying branch B as a controlled comparison, what is needed?",
+    "o": [
+      "A shorter summary of B’s conversation",
+      "A repeated model call using the same output limit",
+      "An isolated or restored source snapshot and verification of any external state the comparison uses"
+    ],
+    "a": 2,
+    "e": "The fork separates conversation histories. Reproducibility also requires controlling the evidence and resources outside the conversation."
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "task": "4.2",
+    "q": "A compute fleet uses 100 units on weekdays and 20 on nights and weekends. What is the safest starting point for a long-term spend commitment?",
+    "o": [
+      "The durable hourly floor after rightsizing and planned migrations",
+      "The single highest observed hour",
+      "All capacity currently offered in the Region",
+      "The sum of one year's peak days only"
+    ],
+    "a": 0,
+    "e": "Unused hourly commitments cost money. Cover the stable floor and handle variable demand with flexible capacity."
+  },
+  {
+    "task": "4.2",
+    "q": "An interruptible overnight renderer can restart but some scenes take two hours. Which two practices make Spot a better fit?",
+    "o": [
+      "Persist checkpoints to durable storage",
+      "Require one rare instance type in one AZ",
+      "Keep the only checkpoint on instance store",
+      "Diversify supported capacity pools and retry unfinished jobs",
+      "Treat every interruption as job completion"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "Checkpointing limits redo and diversification improves access to capacity. Both influence cost per completed scene."
+  },
+  {
+    "task": "4.2",
+    "q": "Two function configurations meet the latency target. Using illustrative identical per-GB-second pricing, 1 GB runs for 2 s and 2 GB runs for 0.8 s. Which uses less billed compute per invocation?",
+    "o": [
+      "The duration is irrelevant to compute cost",
+      "They both use 2 GB-seconds",
+      "The 1 GB configuration at 0.8 GB-seconds",
+      "The 2 GB configuration at 1.6 GB-seconds"
+    ],
+    "a": 3,
+    "e": "Multiply memory by billed duration. The larger allocation completes fast enough to consume fewer GB-seconds under the stated assumptions."
+  },
+  {
+    "task": "4.2",
+    "q": "Some images require x86-only vendor plugins. A recommendation forecasts savings on Arm instances. Which action should precede a purchase?",
+    "o": [
+      "Assume every x86 binary runs natively on Arm",
+      "Test compatible images, dependencies and representative jobs, then compare cost per completed job",
+      "Compare the instance family names only",
+      "Reserve the entire Arm fleet before recompiling or testing"
+    ],
+    "a": 1,
+    "e": "Architecture compatibility is a deployment constraint. A lower hourly rate does not help a job that cannot run or needs expensive workarounds."
+  },
+  {
+    "task": "4.2",
+    "q": "A factory has strict local control latency and intermittent WAN links. What should a cost comparison of on-site AWS infrastructure and a regional design include?",
+    "o": [
+      "Local latency and outage requirements, capacity utilization, network charges and ongoing operating costs",
+      "The number of dashboard widgets",
+      "An assumption that all edge capacity is billed only while busy",
+      "Only the Region's cheapest hourly compute rate"
+    ],
+    "a": 0,
+    "e": "Local constraints can eliminate otherwise cheaper designs. Compare viable options including standing edge capacity, WAN and operations."
+  }
+]

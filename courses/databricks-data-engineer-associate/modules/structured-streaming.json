@@ -1,0 +1,57 @@
+[
+  {
+    "q": "What is required for a Structured Streaming query to resume where it stopped after a restart?",
+    "o": [
+      "A watermark",
+      "A checkpoint location",
+      "Complete output mode",
+      "A SQL warehouse"
+    ],
+    "a": 1,
+    "e": "The checkpoint stores progress and state; each stream needs its own."
+  },
+  {
+    "q": "A scheduled job should process all new data since the last run and then shut down. Which trigger?",
+    "o": [
+      "processingTime='1 minute'",
+      "Default trigger",
+      "availableNow=True",
+      "continuous='1 second'"
+    ],
+    "a": 2,
+    "e": "availableNow processes everything available in one or more batches and stops. once is deprecated."
+  },
+  {
+    "q": "Which output mode rewrites the entire result table on every trigger?",
+    "o": [
+      "append",
+      "update",
+      "complete",
+      "overwrite"
+    ],
+    "a": 2,
+    "e": "Complete mode writes the whole result each trigger; used with aggregations."
+  },
+  {
+    "q": "Why add withWatermark to a streaming aggregation?",
+    "o": [
+      "To speed up reading files",
+      "To bound how late data may arrive so old state can be dropped",
+      "To enable checkpointing",
+      "To change the output to complete mode"
+    ],
+    "a": 1,
+    "e": "Watermarks limit state growth and let append mode emit finished windows."
+  },
+  {
+    "q": "A Delta source table receives UPDATE statements and the downstream stream fails. Why?",
+    "o": [
+      "Delta tables cannot be streamed",
+      "Streaming from Delta expects append-only changes unless skipChangeCommits or change data feed is used",
+      "The checkpoint is too large",
+      "Photon is disabled"
+    ],
+    "a": 1,
+    "e": "Streams from Delta tables assume appends; updates and deletes break them unless handled."
+  }
+]

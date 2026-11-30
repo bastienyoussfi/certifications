@@ -1,0 +1,77 @@
+[
+  {
+    "q": "A team wants to move short-lived small logs into a cheaper class immediately. Which evidence determines whether this really saves money?",
+    "o": [
+      "Only the number of collection accounts",
+      "Only the maximum bucket size",
+      "Object-size and age distribution plus minimum charges, transitions and retrievals",
+      "Only the destination class’s GB-month price"
+    ],
+    "a": 2,
+    "e": "Minimum per-object and duration charges can exceed the nominal storage saving.",
+    "task": "3.4",
+    "skills": [
+      "3.4.1"
+    ]
+  },
+  {
+    "q": "A 4 TiB gp2 volume holds 250 GiB and was oversized solely for performance. What is the most informative trial?",
+    "o": [
+      "Benchmark a properly sized gp3 target with required IOPS and throughput against the EC2 limits",
+      "Shrink a live volume in place without a data migration plan",
+      "Select the smallest disk that fits the filesystem with no performance measurements",
+      "Reduce only IOPS while ignoring large sequential reads"
+    ],
+    "a": 0,
+    "e": "Sizing independent dimensions can remove unused capacity while protecting throughput and latency.",
+    "task": "3.4",
+    "skills": [
+      "3.4.2"
+    ]
+  },
+  {
+    "q": "A steady Aurora workload spends heavily on I/O. How should the team decide whether to move to I/O-Optimized?",
+    "o": [
+      "Compare only storage capacity prices",
+      "Switch solely because per-request I/O is listed as zero on the new option",
+      "Ignore replica compute because reads are distributed",
+      "Compare total compute, storage and I/O under each configuration using measured usage"
+    ],
+    "a": 3,
+    "e": "Changing the pricing configuration changes more than the I/O line. Total cost under equivalent performance is the decision.",
+    "task": "3.4",
+    "skills": [
+      "3.4.3"
+    ]
+  },
+  {
+    "q": "Corruption is typically discovered 18 days later. Which lower-cost proposal is still potentially viable?",
+    "o": [
+      "Keep hourly copies for only seven days",
+      "Replace all old backups with one latest snapshot",
+      "Keep verified pre-corruption recovery points beyond 18 days and test an affordable tier against RTO",
+      "Keep only a current synchronous replica"
+    ],
+    "a": 2,
+    "e": "Frequency cannot compensate for a retention horizon shorter than discovery time.",
+    "task": "3.4",
+    "skills": [
+      "3.4.4"
+    ]
+  },
+  {
+    "q": "A monitoring bill jumps after each order ID becomes a metric dimension. The team still needs individual-order investigation. What should change?",
+    "o": [
+      "Discard mandatory audit events to offset the bill",
+      "Aggregate bounded metric dimensions and keep searchable order identifiers in controlled logs or traces",
+      "Keep one custom metric per order and shorten only dashboard titles",
+      "Disable every production signal"
+    ],
+    "a": 1,
+    "e": "High-cardinality metrics multiply time series. Correlated logs or traces preserve individual detail where needed.",
+    "task": "3.4",
+    "skills": [
+      "3.4.5"
+    ]
+  }
+]

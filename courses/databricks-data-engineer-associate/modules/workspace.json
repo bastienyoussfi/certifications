@@ -1,0 +1,80 @@
+[
+  {
+    "q": "A notebook needs helper functions defined in another notebook, available as variables in the current session. What should you use?",
+    "o": [
+      "dbutils.notebook.run(\"./helpers\", 60)",
+      "%run ./helpers",
+      "%sh python helpers.py",
+      "%fs cp ./helpers"
+    ],
+    "a": 1,
+    "e": "%run executes the other notebook inline in the same context, so its functions and variables become available."
+  },
+  {
+    "q": "What does dbutils.notebook.run return to the caller?",
+    "o": [
+      "All variables defined in the child",
+      "The child's DataFrames",
+      "The string passed to dbutils.notebook.exit in the child",
+      "Nothing"
+    ],
+    "a": 2,
+    "e": "dbutils.notebook.run runs the child as a separate run and returns only its exit value (a string)."
+  },
+  {
+    "q": "In a Python notebook, how can a %sql cell query a DataFrame df?",
+    "o": [
+      "Reference df directly in SQL",
+      "Call df.createOrReplaceTempView(\"v\") and query v",
+      "Use %run df",
+      "It is not possible"
+    ],
+    "a": 1,
+    "e": "Languages share data through tables and views, not variables."
+  },
+  {
+    "q": "Where does a %sh command run?",
+    "o": [
+      "On all worker nodes",
+      "On the driver node only",
+      "In the control plane",
+      "On a SQL warehouse"
+    ],
+    "a": 1,
+    "e": "%sh runs shell commands on the driver only."
+  },
+  {
+    "q": "How does a notebook task in a job receive a parameter named run_date?",
+    "o": [
+      "Through an environment variable",
+      "Through a widget of the same name: dbutils.widgets.get(\"run_date\")",
+      "Through %run",
+      "Through spark.conf only"
+    ],
+    "a": 1,
+    "e": "Task and job parameters populate notebook widgets with matching names.",
+    "domain": "jobs"
+  },
+  {
+    "q": "Which cell creates a folder in a Unity Catalog volume?",
+    "o": [
+      "%fs mkdirs(\"/Volumes/main/raw/v/new\")",
+      "%fs mkdirs /Volumes/main/raw/v/new",
+      "%fs mkdir new",
+      "%sh dbutils.fs.mkdirs new"
+    ],
+    "a": 1,
+    "e": "%fs is shorthand for dbutils.fs, takes space-separated arguments without parentheses, and the command is plural (mkdirs). Use a full /Volumes path; relative paths resolve against dbfs:/."
+  },
+  {
+    "q": "Which statement about %run is true?",
+    "o": [
+      "It accepts a quoted path with a .py extension",
+      "It must be the only command in its cell and takes a relative or absolute workspace path",
+      "It returns the value of dbutils.notebook.exit",
+      "It runs the child notebook on a separate job cluster"
+    ],
+    "a": 1,
+    "e": "%run ./child includes the child inline in the current session. It must be alone in its cell, uses a workspace path without extension or quotes."
+  }
+]

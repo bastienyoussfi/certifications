@@ -1,0 +1,66 @@
+<h2>File formats</h2>
+<div class="tbl"><table>
+<tr><th>Format</th><th>Type</th><th>Schema</th><th>Notes</th></tr>
+<tr><td><b>Delta</b></td><td>Columnar (Parquet + log)</td><td>Enforced</td><td>Default for tables. ACID, time travel.</td></tr>
+<tr><td><b>Parquet</b></td><td>Columnar, binary</td><td>Embedded in file</td><td>Compressed, column pruning, predicate pushdown. Base of Delta.</td></tr>
+<tr><td><b>ORC</b></td><td>Columnar, binary</td><td>Embedded</td><td>Hadoop/Hive ecosystem</td></tr>
+<tr><td><b>Avro</b></td><td>Row-based, binary</td><td>Embedded, supports evolution</td><td>Common in Kafka and streaming</td></tr>
+<tr><td><b>CSV</b></td><td>Row-based text</td><td>None (header optional)</td><td>Needs options: header, delimiter (<code>sep</code>), quote, escape, inferSchema. Everything is string unless inferred or given a schema.</td></tr>
+<tr><td><b>JSON</b></td><td>Text, semi-structured</td><td>Inferred</td><td>Nested data. One object per line by default; use <code>multiLine</code> for pretty-printed files.</td></tr>
+<tr><td><b>Text</b></td><td>Lines</td><td>Single <code>value</code> column</td><td>Logs</td></tr>
+<tr><td><b>binaryFile</b></td><td>Whole file</td><td>path, modificationTime, length, content</td><td>Images, PDFs, unstructured data</td></tr>
+<tr><td><b>XML</b></td><td>Text</td><td>Inferred</td><td>Native support with <code>rowTag</code> option</td></tr>
+</table></div>
+
+<h2>Paths</h2>
+<ul>
+<li>Volume: <code>/Volumes/catalog/schema/volume/dir/file</code> (recommended).</li>
+<li>Cloud URI: <code>s3://bucket/path</code>, <code>abfss://container@account.dfs.core.windows.net/path</code>, <code>gs://bucket/path</code>, accessed through Unity Catalog external locations.</li>
+<li>Workspace files: <code>/Workspace/Users/you/...</code>. Legacy: <code>dbfs:/</code>.</li>
+</ul>
+<h3>Files or folders</h3>
+<p>A path to a file reads that file. A path to a directory reads every file in it, no wildcard needed. Directory reads suit daily drops, partitioned data sets and logs.</p>
+
+<h2>Reading with options and explicit schemas</h2>
+<pre><code>schema = "order_id BIGINT, amount DECIMAL(10,2), order_ts TIMESTAMP"   # DDL string
+df = (spark.read.format("csv")
+      .schema(schema)                     # explicit: faster and safer than inferSchema
+      .option("header", "true")
+      .option("sep", ";")
+      .option("mode", "PERMISSIVE")       # PERMISSIVE (default), DROPMALFORMED, FAILFAST
+      .option("rescuedDataColumn", "_rescued_data")
+      .load("/Volumes/main/raw/landing/orders/*.csv"))
+
+df_json = spark.read.option("multiLine", True).json("/Volumes/main/raw/landing/api/")
+df_bin  = spark.read.format("binaryFile").option("pathGlobFilter", "*.pdf").load("/Volumes/main/raw/docs/")</code></pre>
+<p>Inferring a schema requires an extra pass over data, so give an explicit schema in production. Malformed CSV rows go to <code>_corrupt_record</code> in PERMISSIVE mode, or to the rescued data column if configured.</p>
+
+<h2>Querying files in SQL by format prefix</h2>
+<p>In SQL, a format prefix followed by a file or directory path queries the files directly:</p>
+<pre><code>SELECT * FROM parquet.`/Volumes/main/raw/landing/orders/`;
+SELECT * FROM csv.`/Volumes/main/raw/landing/file.csv`;    -- no options: prefer read_files for CSV
+SELECT * FROM json.`/Volumes/main/raw/landing/events/`;
+SELECT * FROM delta.`s3://acme-data/tables/orders`;        -- path-based Delta read</code></pre>
+<p>The path goes in backticks, not quotes.</p>
+
+<h2>File metadata</h2>
+<pre><code>df.select("*", "_metadata.file_path", "_metadata.file_modification_time")</code></pre>
+<p>The hidden <code>_metadata</code> column gives the source file of each row. Add it in bronze for lineage and debugging. (<code>input_file_name()</code> is the older function.)</p>
+
+<h2>Writing files</h2>
+<pre><code>df.write.mode("overwrite").partitionBy("country").parquet("/Volumes/main/exports/out/orders")
+df.coalesce(1).write.mode("overwrite").option("header", True).csv("/Volumes/main/exports/out/one_file")</code></pre>
+<p>Spark writes a directory of part files, one per partition, plus marker files (<code>_SUCCESS</code>, <code>_committed_*</code>).</p>
+<h3>INSERT OVERWRITE DIRECTORY</h3>
+<p>The SQL way to write files. It writes query results out to files; it does not load files into a table.</p>
+<pre><code>INSERT OVERWRITE DIRECTORY '/Volumes/main/app/exports/tasks'
+USING JSON
+SELECT * FROM main.app.tasks;      -- also PARQUET, CSV, TEXT, ...</code></pre>
+<p>To load files into a table, use <code>COPY INTO</code>, Auto Loader, or <code>read_files</code>.</p>
+
+<h2>Preserve a leading zero</h2>
+<p>A CSV feed contains ZIP codes 02115 and 10001. An inferred numeric schema loses a leading zero. How would you change the read?</p>
+<details><summary>Check your reasoning</summary><p>Supply an explicit string field for ZIP codes. A ZIP code is an identifier. Its leading zero is meaningful and arithmetic on it is unnecessary.</p></details>
+
+<h2>Product reference</h2>
+<p><a href="https://docs.databricks.com/aws/en/query/formats/">Data format options in the Databricks documentation</a></p>

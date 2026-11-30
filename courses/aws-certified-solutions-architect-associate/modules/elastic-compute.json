@@ -1,0 +1,66 @@
+[
+  {
+    "task": "3.2",
+    "q": "A batch queue receives 12 jobs/s. Each worker completes 3/s and 360 waiting jobs must drain in one minute. Ignoring startup, how many workers are needed?",
+    "o": [
+      "6",
+      "5",
+      "12",
+      "4"
+    ],
+    "a": 0,
+    "e": "Drain demand adds 360/60 = 6 jobs/s to arrivals. Eighteen jobs/s divided by 3 requires six workers."
+  },
+  {
+    "task": "3.2",
+    "q": "A function is CPU-bound. The team wants the lowest cost while holding p95 latency below a target. What experiment is appropriate?",
+    "o": [
+      "Double the timeout to increase CPU allocation",
+      "Benchmark memory settings and compare measured latency and billed duration",
+      "Assume memory allocation cannot affect execution time",
+      "Always choose the minimum memory for the lowest cost"
+    ],
+    "a": 1,
+    "e": "Memory affects Lambda CPU allocation. A higher rate can be offset by shorter execution, subject to the latency requirement."
+  },
+  {
+    "task": "3.2",
+    "q": "Which two metrics are most informative for scaling a queue worker service before a latency breach?",
+    "o": [
+      "Total lifetime messages ever processed",
+      "Length of the queue's display name",
+      "Backlog per active worker",
+      "DNS TTL of the queue endpoint",
+      "Age of the oldest waiting message"
+    ],
+    "a": [
+      2,
+      4
+    ],
+    "e": "Per-worker backlog can drive target tracking, while age shows how close the service is to its waiting-time objective."
+  },
+  {
+    "task": "3.2",
+    "q": "A fleet starts warming new tasks only when yesterday's queue is already overdue. Arrivals vary, but processing time is measured at five seconds per item. The queue-wait target is 60 seconds. What initial backlog-per-worker target follows?",
+    "o": [
+      "About 60 workers per message",
+      "About five messages across the entire fleet regardless of size",
+      "About 300 messages per worker",
+      "About 12 messages per worker"
+    ],
+    "a": 3,
+    "e": "One worker can process 60/5 = 12 messages within the target wait under the simplified steady-rate assumption. Validate with age, startup and variability."
+  },
+  {
+    "task": "3.2",
+    "q": "A CPU-bound simulation can parallelize independent trials but one large trial can use only one core. Which proposed change can improve fleet throughput?",
+    "o": [
+      "Increase the number of retries for completed trials",
+      "Add memory without measuring any memory pressure",
+      "Put every independent trial in one ordered queue group with one worker",
+      "Distribute independent trials across workers and benchmark the per-worker CPU family"
+    ],
+    "a": 3,
+    "e": "Parallelism comes from independent work units. CPU speed and cost matter for each indivisible trial."
+  }
+]

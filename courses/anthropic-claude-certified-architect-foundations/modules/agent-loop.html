@@ -1,0 +1,74 @@
+<h2>Follow one support request</h2>
+<p>A member asks why a renewal was charged twice. Before acting, the assistant must identify the correct account, read both charge records, and distinguish a duplicate capture from a pending authorization. The host application owns the conversation and the billing tools.</p>
+<h3 id="task-1-1">1.1 · Read the response before choosing the next step</h3>
+<p>Send the available tool definitions and conversation to the Messages API. Save the complete assistant message, including text and tool-use blocks. When <code>stop_reason</code> is <code>tool_use</code>, execute each authorized call, then send a user message containing a <code>tool_result</code> for each matching <code>tool_use_id</code>. Claude can now decide whether it needs another lookup. If the reason is <code>end_turn</code>, return the answer. Text such as “I have finished checking” can appear alongside an outstanding tool request.</p>
+<pre><code>assistant: text + tool_use(id=A, read_charge)
+user:      tool_result(tool_use_id=A, capture_status=pending)
+assistant: text + end_turn</code></pre>
+<p>Handle other stops explicitly. A token limit can leave an incomplete response. Record the interruption and recover or hand off. A time or cost limit bounds a runaway loop. Reaching that limit is an incomplete run, even when the last message sounds final.</p>
+<section class="worked-case">
+<h4>Finish a turn with two outstanding reads</h4>
+<p>The assistant writes “I can finish this now” and requests <code>charge_lookup</code> with ID C7 and <code>receipt_lookup</code> with ID R2. The response stops with <code>tool_use</code>. R2 finishes first. C7 times out. Write the next message and decide whether the host can mark the support case resolved.</p>
+<details><summary>Reconstruct the exchange</summary><p>Keep the assistant’s entire message. Send the receipt result under R2 and a tool error under C7 in the next user message. Putting the receipt under C7 would make a real receipt look like evidence about a charge. The model can use both outcomes to choose another permitted lookup, ask a question, or explain the gap. The timeline records that charge verification is incomplete.</p><p>If the next response stops at <code>end_turn</code>, the model has returned control. The application still checks its resolution criteria. A limit reached while an essential check is pending should yield an incomplete case. The same rule applies when the assistant produced convincing prose on the interrupted turn.</p></details>
+<p class="case-source">Video background · <a href="https://www.youtube.com/watch?v=reDRM0tqhNs&amp;t=3654s">freeCodeCamp at 1:00:54 · Returning tool results to the loop</a></p>
+</section>
+<h3 id="task-1-4">1.4 · Guard state changes and prepare a handoff</h3>
+<p>Store the verified member ID in trusted application state. A billing write must check that the charge belongs to that member, the amount is within the approved limit, and the adjustment has not already been applied. A plausible ID in a model argument cannot establish verification. Investigate independent issues such as a missing receipt and a duplicate charge in parallel under the same verified identity. Combine the outcomes into one reply.</p>
+<p>A person picking up a case needs the member and charge references, the customer’s request, the suspected cause, the amount and currency, completed checks, and the next decision. Mark actions that still need approval so the next handler can distinguish a proposed reversal from a completed one.</p>
+<section class="worked-case">
+<h4>Separate two requests before a financial handoff</h4>
+<p>A customer requests a missing receipt and a credit for order O8. The member was verified for account A, the receipt belongs to A, and the proposed credit target belongs to account B. The operator taking over cannot open the chat. What can finish now, and what information should travel with the unresolved part?</p>
+<details><summary>Draft the handoff record</summary><p>Under A’s authority, finish the receipt lookup. At the write boundary compare the verified subject, order owner, requested amount, currency and policy. Refuse the credit on B. A model suggestion to reuse A’s verification cannot satisfy the ownership prerequisite. Keep the successful receipt result when preparing the reply.</p><p>The handoff should identify A and O8 using permitted references, the requested credit, the observed ownership mismatch, checks already performed, and the authorized operator’s next decision. Label the credit pending and explain that no adjustment was executed. Avoid exposing B’s unrelated details to A.</p></details>
+<p class="case-source">Video background · <a href="https://www.youtube.com/watch?v=reDRM0tqhNs&amp;t=19391s">freeCodeCamp at 5:23:11 · Enforcing prerequisites before a downstream operation</a></p>
+</section>
+<h3 id="task-1-5">1.5 · Choose a hook on the correct side of the call</h3>
+<p>Use a pre-call hook or backend check to deny an adjustment above the operator’s limit before it reaches billing. Route the case to approval. Use post-call handling to normalize results, for example converting epoch seconds and ISO strings into a common UTC field and mapping provider-specific status codes to named states. Preserve the raw value and source for audit. Post-processing arrives too late to prevent a charge.</p>
+<section class="worked-case">
+<h4>Normalize a receipt without approving a refund</h4>
+<p>The billing adapter returns <code>1704067200</code> epoch seconds and status <code>7</code>. Its documented mapping defines 7 as pending. A second adapter returns an ISO timestamp and the text “pending.” A refund proposal for $325 then reaches an operator whose cap is $300. Which transformations and enforcement decisions must happen, and when?</p>
+<details><summary>Place each hook</summary><p>After each read, normalize the timestamps to an explicit UTC representation and the statuses to the common pending value. The epoch value in this fixture is 2024-01-01 at 00:00 UTC. Preserve the original value, units and provider so another reviewer can reproduce the conversion. An unknown numeric status should remain unresolved.</p><p>Before dispatching the refund, a pre-call check or the billing backend compares the authorized amount and currency against the cap. Route the $325 proposal to approval and record that billing did not receive it. A post-call hook that warns about the cap would run after the possible financial effect.</p></details>
+<p class="case-source">Video background · <a href="https://www.youtube.com/watch?v=reDRM0tqhNs&amp;t=20521s">freeCodeCamp at 5:42:01 · Pre-call and post-call hooks</a></p>
+</section>
+<h3>Trace exercise</h3><p>The lookup completes, a proposed adjustment exceeds the limit, and the receipt service times out. Write the next two actions. The adjustment goes to approval with the verified lookup attached. The receipt lookup can be retried independently. Neither event establishes that money has moved.</p>
+<h3>Replay a tool turn locally</h3>
+<p>Run this Python 3 fixture with no API key. It represents one assistant message and two completed read attempts. Before running it, predict which ID receives the timeout and whether the host needs another model turn.</p>
+<pre><code>assistant = {
+    &quot;stop_reason&quot;: &quot;tool_use&quot;,
+    &quot;content&quot;: [
+        {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;I have a receipt update.&quot;},
+        {&quot;type&quot;: &quot;tool_use&quot;, &quot;id&quot;: &quot;a1&quot;, &quot;name&quot;: &quot;read_charge&quot;},
+        {&quot;type&quot;: &quot;tool_use&quot;, &quot;id&quot;: &quot;a2&quot;, &quot;name&quot;: &quot;read_receipt&quot;},
+    ],
+}
+# Simulated completion order differs from request order.
+outcomes = {
+    &quot;a2&quot;: (&quot;receipt found&quot;, False),
+    &quot;a1&quot;: (&quot;charge lookup timed out&quot;, True),
+}
+
+def next_turn(message, finished):
+    if message[&quot;stop_reason&quot;] == &quot;end_turn&quot;:
+        return &quot;finished&quot;, []
+    if message[&quot;stop_reason&quot;] != &quot;tool_use&quot;:
+        return &quot;interrupted&quot;, []
+    results = []
+    for call in message[&quot;content&quot;]:
+        if call[&quot;type&quot;] != &quot;tool_use&quot;:
+            continue
+        text, failed = finished[call[&quot;id&quot;]]
+        results.append({&quot;type&quot;: &quot;tool_result&quot;, &quot;tool_use_id&quot;: call[&quot;id&quot;],
+                        &quot;content&quot;: text, &quot;is_error&quot;: failed})
+    return &quot;continue&quot;, results
+
+state, results = next_turn(assistant, outcomes)
+print(state)
+for item in results:
+    print(item[&quot;tool_use_id&quot;], item[&quot;content&quot;], item[&quot;is_error&quot;])
+for reason in [&quot;end_turn&quot;, &quot;max_tokens&quot;]:
+    print(reason, next_turn({&quot;stop_reason&quot;: reason}, {})[0])</code></pre>
+<details class="lab-answer"><summary>Check the output and explain the result</summary><pre><code>continue
+a1 charge lookup timed out True
+a2 receipt found False
+end_turn finished
+max_tokens interrupted</code></pre><p>Swapping the order of the two entries in outcomes should leave the result unchanged. A host records the assistant content and appends the results as one user message on the continuing path. This fixture has no outstanding read after the failures have been reported. A genuinely unfinished read would still need a result or an explicit recovery decision.</p></details>
+<p>Further reading · <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf">Official CCAR-F exam guide, sample questions and practice exercises</a> · <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a></p>

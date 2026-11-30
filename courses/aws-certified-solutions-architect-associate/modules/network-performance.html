@@ -1,0 +1,19 @@
+<h2 id="task-3-4">Task 3.4 · Select the network path and front door</h2>
+<h3>Draw address space and paths</h3>
+<p>Start with current and projected subnets, AZs and nonoverlapping CIDRs for networks that will route to each other. Allow for addresses used by containers, load balancers and interface endpoints. VPC peering connects two VPCs directly without transitive routing. Transit Gateway provides hub routing with route tables for segmentation. PrivateLink can expose a particular service over private IPs to consumers, including in overlapping networks, without routing entire VPCs together.</p>
+<h3>Choose the front door from the protocol</h3>
+<p>An ALB understands HTTP requests and can route by host or path. An NLB handles Layer 4 flows such as TCP or UDP, with predictable per-zone addresses where required. A Gateway Load Balancer integrates transparent network appliances. CloudFront serves cacheable HTTP content near viewers and can accelerate delivery from origins. Global Accelerator offers stable anycast IPs and steers TCP or UDP connections to healthy regional endpoints over the AWS global network. Route 53 makes DNS decisions that can persist in resolver caches.</p>
+<h3>Design a hybrid route</h3>
+<p>Site-to-Site VPN can be provisioned quickly over internet connectivity. Direct Connect offers private, more predictable connectivity with a provisioning lead time. Size for peak demand and for failure of a connection. A second connection on the same physical path may share a failure. For a resilient design, check diverse locations, routing preferences, available backup bandwidth and encryption requirements. Test failover under representative load.</p>
+<h3>Budget for the surviving link</h3>
+<p>A 700 Mbit/s primary and a 200 Mbit/s VPN backup provide excellent normal capacity but only 200 Mbit/s after primary loss. If critical requests need 180 Mbit/s, reserve that share and defer bulk replication, or increase backup capacity. Consider routing preferences, path diversity and available bandwidth in both directions. Test using application payloads during the failure, including encryption overhead and client reconnect behavior.</p>
+<section class="worked-case">
+<h4>A game session cannot be cached</h4>
+<p>Players connect by UDP. Corporate firewalls permit only stable destination IPs. Two Regions can host a session, and unhealthy regional endpoints should stop receiving new sessions.</p>
+<p>Choose the global entry point and describe an end-to-end check.</p>
+<details><summary>Compare your design with the worked answer</summary><p>Use Global Accelerator with supported endpoints such as regional NLBs. Register and health-check endpoints and verify new connections reach the surviving Region during a drill. Store or replicate session state according to the game&#x27;s recovery needs. Routing new flows does not reconstruct an interrupted session.</p><p>For downloadable character artwork requested repeatedly by many players, CloudFront with an S3 origin has a different advantage: cache hits avoid repeated origin reads.</p></details>
+</section>
+<h3>Apply the video example</h3>
+<p>The accelerator walkthrough distinguishes a regional endpoint group from an individual endpoint. For a rehearsal, reduce traffic to one group and observe new flows at healthy endpoints. Track in-flight sessions separately so rerouting and application recovery can be evaluated independently.</p>
+<p class="case-source"><a href="https://www.youtube.com/watch?v=c3Cn4xYfxJY&amp;t=80394s">freeCodeCamp at 22:19:54</a> · <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoint-groups-traffic-dial.html">Global Accelerator traffic dials</a></p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html">AWS exam guide for this domain</a> · <a href="./exam-field-guide#objective-map">Return to the objective map</a></p>

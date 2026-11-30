@@ -1,0 +1,77 @@
+[
+  {
+    "q": "The build pipeline rebuilds from a mutable branch after manual approval. Which modification ensures approved bits are deployed?",
+    "o": [
+      "Promote the immutable artifact produced and tested before approval",
+      "Use a longer build timeout",
+      "Tag the branch latest after approval and rebuild twice",
+      "Allow production to resolve dependencies independently at startup"
+    ],
+    "a": 0,
+    "e": "Approval must bind to artifact identity, not a branch that can change later.",
+    "task": "5.2",
+    "skills": [
+      "5.2.1"
+    ]
+  },
+  {
+    "q": "An image has a valid signature but an unresolved critical package finding outside policy. What should the release gate do?",
+    "o": [
+      "Block promotion until policy is satisfied or an authorized exception is recorded",
+      "Approve because signature verification supersedes scanning",
+      "Retag the same digest as patched",
+      "Remove the finding from the build log only"
+    ],
+    "a": 0,
+    "e": "A valid signature establishes who signed which bytes, not that they meet the vulnerability policy.",
+    "task": "5.2",
+    "skills": [
+      "5.2.2"
+    ]
+  },
+  {
+    "q": "A cross-account deployment assumes the target role successfully but cannot read the encrypted release artifact. Which pair needs review?",
+    "o": [
+      "The pipeline stage name and Region display label",
+      "Only the source repository webhook",
+      "Only the target stack’s public DNS",
+      "Artifact bucket access and decrypt authorization on the artifact key"
+    ],
+    "a": 3,
+    "e": "Role assumption, object access and key use are separate authorization steps.",
+    "task": "5.2",
+    "skills": [
+      "5.2.3"
+    ]
+  },
+  {
+    "q": "A new model cuts latency by half but may return unsupported answers. What gate measures the tradeoff before promotion?",
+    "o": [
+      "Run candidate and baseline on the same representative set and compare grounding, quality and latency thresholds",
+      "Compare one candidate example with a recollection of the old answer",
+      "Use total output length as the only accuracy metric",
+      "Approve solely on average response time"
+    ],
+    "a": 0,
+    "e": "A controlled evaluation isolates the change and measures whether faster output remains acceptable.",
+    "task": "5.2",
+    "skills": [
+      "5.2.4"
+    ]
+  },
+  {
+    "q": "A canary writes a new required database format that the stable version cannot read. What is missing from the rollback design?",
+    "o": [
+      "Backward-compatible data migration or an explicit verified data rollback path",
+      "A second identical canary with the same incompatible writes",
+      "A longer health check interval",
+      "A faster DNS switch alone"
+    ],
+    "a": 0,
+    "e": "Reverting code or traffic cannot automatically undo incompatible persistent state.",
+    "task": "5.2",
+    "skills": [
+      "5.2.5"
+    ]
+  }
+]

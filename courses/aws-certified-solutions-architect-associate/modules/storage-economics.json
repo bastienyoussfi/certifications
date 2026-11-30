@@ -1,0 +1,66 @@
+[
+  {
+    "task": "4.1",
+    "q": "A hypothetical storage class saves $120/month in storage and adds $0.02 per GB retrieved. Ignoring other differences, what monthly retrieval makes the choices equal?",
+    "o": [
+      "12,000 GB",
+      "2,400 GB",
+      "6,000 GB",
+      "600 GB"
+    ],
+    "a": 2,
+    "e": "Divide the fixed $120 saving by the marginal $0.02/GB retrieval charge."
+  },
+  {
+    "task": "4.1",
+    "q": "Which two costs deserve special attention when applying a transition to millions of small S3 objects?",
+    "o": [
+      "The number of subnets in the VPC",
+      "Monthly number of IAM console passwords",
+      "The size of the bucket name in characters",
+      "Minimum billable object size or duration for the destination class",
+      "Per-object transition request charges"
+    ],
+    "a": [
+      3,
+      4
+    ],
+    "e": "Per-object costs and minimum charges can outweigh lower nominal storage rates for small or short-lived objects."
+  },
+  {
+    "task": "4.1",
+    "q": "A researcher wants to publish a large S3 dataset while shifting eligible request and download charges to authenticated consumers. Which feature fits?",
+    "o": [
+      "Requester Pays",
+      "S3 Object Lock",
+      "S3 Inventory",
+      "S3 Multipart Upload"
+    ],
+    "a": 0,
+    "e": "Requester Pays assigns eligible request and data download costs to requesters. The bucket owner continues paying storage."
+  },
+  {
+    "task": "4.1",
+    "q": "A backup repository grows only during quarterly releases and must retain a hard upper spending limit. What controls are worth evaluating before enabling automatic storage growth?",
+    "o": [
+      "Reducing recovery retention silently whenever storage grows",
+      "Unlimited automatic expansion with no monitoring",
+      "A realistic growth trigger, a tested upper bound and alerts before that bound is reached",
+      "Auto scaling solely from average CPU utilization"
+    ],
+    "a": 2,
+    "e": "Growth protection should prevent outages while preserving visibility and authorized cost limits. A hard cap also needs an operational response."
+  },
+  {
+    "task": "4.1",
+    "q": "A developer compares uploading 40,000 tiny files individually with batching them. Each file might be requested independently during recovery. Which comparison is complete?",
+    "o": [
+      "Only storage price per GB",
+      "Only the theoretical maximum parallel upload count",
+      "Only the number of object key characters saved",
+      "Request savings and compression versus read amplification, restore granularity and workload constraints"
+    ],
+    "a": 3,
+    "e": "Batching can reduce requests yet force more data to be retrieved per restore. Price the entire lifecycle and verify access semantics."
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "task": "4.5",
+    "q": "The retrieved passage is correct but the final assembled prompt omits it. Where should troubleshooting start?",
+    "o": [
+      "Context assembly, projection, and truncation",
+      "The document indexing algorithm alone",
+      "The model’s general knowledge"
+    ],
+    "a": 0,
+    "e": "Trace evidence places the first loss between retrieval and the model call."
+  },
+  {
+    "task": "4.5",
+    "q": "A worker marks a timeout as an empty successful search, and the report claims no incidents. What should be repaired first?",
+    "o": [
+      "The output token cap",
+      "The tool-result contract and failure propagation",
+      "The style guide for the final report"
+    ],
+    "a": 1,
+    "e": "The collector destroyed the distinction between missing evidence and a completed negative search."
+  },
+  {
+    "task": "4.6",
+    "q": "A trace spends 70% of its elapsed time generating unnecessary narrative. Which experiment targets the main delay?",
+    "o": [
+      "Always retrieve more supporting passages",
+      "Request the four needed fields and measure quality and output time",
+      "Double storage replicas first"
+    ],
+    "a": 1,
+    "e": "Shortening unnecessary output targets the measured critical stage."
+  },
+  {
+    "task": "4.6",
+    "q": "Two workers take four and six seconds in parallel. Synthesis takes two more. Ignoring overhead, what is the critical-path time?",
+    "o": [
+      "Six seconds",
+      "Eight seconds",
+      "Twelve seconds"
+    ],
+    "a": 1,
+    "e": "The join waits six seconds, followed by two seconds of dependent synthesis."
+  },
+  {
+    "task": "4.7",
+    "q": "A model version retires next month and its replacement fails a rare but consequential segment. What is the sound next step?",
+    "o": [
+      "Triage the segment, retest on held-out cases, and qualify a fallback before cutoff",
+      "Pin the retiring version indefinitely",
+      "Remove the segment from the evaluation to facilitate release"
+    ],
+    "a": 0,
+    "e": "A finite support window requires a remediation deadline and a viable operating alternative."
+  },
+  {
+    "task": "4.7",
+    "q": "When is updating the expected output in a frozen regression set defensible?",
+    "o": [
+      "When the desired behavior legitimately changed and its owner records why",
+      "Whenever the latest model’s answer differs",
+      "Whenever updating the label yields a higher score"
+    ],
+    "a": 0,
+    "e": "A changed product requirement can justify a re-baseline. A model discrepancy alone cannot."
+  },
+  {
+    "task": "4.5",
+    "q": "A coordinator receives a successful child status with an empty array. The child trace contains a parser exception after a nonempty tool response. Which repair follows the first divergence?",
+    "o": [
+      "Fix the adapter to preserve the parse failure as an error and test the join on that state",
+      "Retrieve more documents until a nonempty final answer appears",
+      "Ask the coordinator to convert empty arrays to a default finding"
+    ],
+    "a": 0,
+    "e": "The adapter changes an error into a successful empty result. Fix that boundary so the coordinator receives evidence it can act upon."
+  },
+  {
+    "task": "4.6",
+    "q": "A request waits 0.2 seconds, runs parallel reads of 1.2 and 0.7 seconds, then generates for 1.1 seconds. A change halves only the shorter read. What happens to this trace’s elapsed time?",
+    "o": [
+      "It drops from 3.2 to 2.85 seconds",
+      "It drops from 2.5 to 2.15 seconds",
+      "It remains 2.5 seconds because the longer read still controls the join"
+    ],
+    "a": 2,
+    "e": "Only the longest required parallel branch contributes to this join’s elapsed time. Shortening the other branch does not shorten this trace."
+  },
+  {
+    "task": "4.7",
+    "q": "A candidate passes a canary except for a required document class. The current model retires on Friday and an approved manual queue can handle that class. What is a viable fallback after Friday?",
+    "o": [
+      "Pin the retiring version for just this class indefinitely",
+      "Rehearse routing that class to the manual queue and qualify the new model on the rest",
+      "Remove the document class from the quality dashboard until the new model improves"
+    ],
+    "a": 1,
+    "e": "A fallback must remain available and have enough capacity. The approved queue can preserve the class-specific requirement through retirement."
+  },
+  {
+    "task": "4.6",
+    "q": "A team wants to cache generated answers across a support portal. Which replay tests a failure that input-token billing statistics cannot reveal?",
+    "o": [
+      "Display the cache’s total number of keys at the end of the month",
+      "Issue the same authorized request twice within one second",
+      "Warm an answer, revoke that caller’s source entitlement, then repeat the request before expiry"
+    ],
+    "a": 2,
+    "e": "An answer cache can serve content without contacting the model or source. Test current authorization and freshness on the hit path."
+  }
+]

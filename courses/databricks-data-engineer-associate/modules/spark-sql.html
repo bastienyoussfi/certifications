@@ -1,0 +1,144 @@
+<h2>Conditional logic and CTEs</h2>
+<pre><code>WITH recent AS (
+  SELECT * FROM main.silver.orders WHERE order_date &gt;= current_date() - INTERVAL 30 DAYS
+)
+SELECT customer_id,
+       CASE WHEN SUM(amount) &gt; 1000 THEN 'gold'
+            WHEN SUM(amount) &gt; 100  THEN 'silver'
+            ELSE 'bronze' END AS tier,
+       COUNT_IF(status = 'returned') AS returns,
+       COALESCE(MAX(coupon), 'none') AS last_coupon
+FROM recent
+GROUP BY customer_id
+HAVING COUNT(*) &gt;= 2;</code></pre>
+<ul>
+<li><code>CASE WHEN</code> works in <code>SELECT</code>, <code>WHERE</code> and <code>ORDER BY</code>.</li>
+<li><code>COUNT(*)</code> counts rows; <code>COUNT(col)</code> ignores nulls; <code>COUNT(DISTINCT col)</code>; <code>approx_count_distinct(col)</code>.</li>
+<li>Gotcha: <code>COUNT(age IS NULL)</code> counts every row because the boolean is never null. Use <code>COUNT_IF(age IS NULL)</code> or <code>COUNT(*) - COUNT(age)</code>.</li>
+<li><code>WHERE</code> filters rows before grouping; <code>HAVING</code> filters groups. <code>QUALIFY</code> filters on window function results.</li>
+<li>Null comparisons: <code>col = NULL</code> is never true; use <code>IS NULL</code>. <code>&lt;=&gt;</code> is null-safe equality.</li>
+<li><code>try_cast(x AS INT)</code> returns null instead of failing on bad values.</li>
+</ul>
+
+<h2>Joins in SQL</h2>
+<pre><code>SELECT o.order_id, o.customer_name, p.amount
+FROM orders o
+LEFT JOIN payments p ON o.order_id = p.order_id;      -- all orders, amount null if unpaid
+
+SELECT * FROM customers c LEFT SEMI JOIN orders o ON c.id = o.customer_id;  -- customers with orders
+SELECT * FROM customers c LEFT ANTI JOIN orders o ON c.id = o.customer_id;  -- customers without orders
+SELECT * FROM sizes CROSS JOIN colors;                                      -- Cartesian product</code></pre>
+
+<h2>Window functions</h2>
+<pre><code>SELECT *,
+  ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_ts DESC) AS rn,
+  SUM(amount)  OVER (PARTITION BY customer_id ORDER BY order_ts
+                     ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total,
+  LAG(amount)  OVER (PARTITION BY customer_id ORDER BY order_ts) AS prev_amount
+FROM main.silver.orders
+QUALIFY rn = 1;      -- latest order per customer</code></pre>
+<p><code>ROW_NUMBER</code> gives unique numbers; <code>RANK</code> leaves gaps after ties; <code>DENSE_RANK</code> does not.</p>
+
+<h2>PIVOT, UNPIVOT and set operations</h2>
+<h3>PIVOT</h3>
+<pre><code>SELECT * FROM (SELECT country, quarter, amount FROM sales)
+PIVOT (SUM(amount) FOR quarter IN ('Q1', 'Q2', 'Q3', 'Q4'));</code></pre>
+<h3>UNPIVOT</h3>
+<p><code>UNPIVOT</code> does the reverse:</p>
+<pre><code>SELECT * FROM sales_wide
+UNPIVOT (amount FOR quarter IN (q1, q2, q3, q4));    -- wide to long</code></pre>
+<h3>Set operations</h3>
+<pre><code>SELECT id FROM a UNION SELECT id FROM b;      -- removes duplicates
+SELECT id FROM a UNION ALL SELECT id FROM b;  -- keeps duplicates
+SELECT id FROM a INTERSECT SELECT id FROM b;
+SELECT id FROM a EXCEPT SELECT id FROM b;     -- in a, not in b</code></pre>
+
+<h2>Semi-structured and nested data</h2>
+<pre><code>-- JSON stored as a STRING column: colon syntax
+SELECT raw:customer.name, raw:items[0].sku, raw:total::double FROM bronze.events;
+
+-- parse JSON string into a STRUCT
+SELECT from_json(raw, schema_of_json('{"id":1,"tags":["a"]}')) AS parsed FROM bronze.events;
+
+-- STRUCT fields: dot notation; expand all fields with .*
+SELECT parsed.id, parsed.* FROM t;
+
+-- arrays
+SELECT order_id, explode(items) AS item FROM orders;      -- one row per element
+SELECT size(items), array_contains(tags, 'vip'), array_distinct(tags), flatten(nested_arrays),
+       collect_list(sku), collect_set(sku) FROM ...;     -- collect_* aggregate rows into arrays
+
+-- VARIANT type
+SELECT parse_json(raw) AS v FROM bronze.events;          -- then v:customer.name</code></pre>
+
+<h2>Higher-order functions</h2>
+<p>They apply a lambda to every array element without exploding:</p>
+<pre><code>SELECT
+  FILTER(items, i -&gt; i.qty &gt; 0)                     AS valid_items,
+  TRANSFORM(items, i -&gt; i.price * 1.2)             AS prices_with_vat,
+  EXISTS(items, i -&gt; i.sku = 'X1')                 AS has_x1,
+  AGGREGATE(items, 0D, (acc, i) -&gt; acc + i.price)  AS total     -- also called REDUCE
+FROM orders;</code></pre>
+
+<h2>SQL user-defined functions</h2>
+<pre><code>CREATE OR REPLACE FUNCTION main.util.vat(price DOUBLE)
+RETURNS DOUBLE
+RETURN price * 1.2;
+
+SELECT main.util.vat(amount) FROM orders;
+DESCRIBE FUNCTION EXTENDED main.util.vat;</code></pre>
+<p>SQL UDFs are stored in Unity Catalog (governed with <code>EXECUTE</code> privilege), are optimized like built-in SQL, and are the basis of row filters and column masks (<a href="./access-control">Access control</a>). Python UDFs can also be registered in Unity Catalog with <code>LANGUAGE PYTHON</code>.</p>
+<h3>Hashing with a SQL UDF</h3>
+<pre><code>CREATE OR REPLACE FUNCTION main.util.hash_email(email STRING)
+RETURNS STRING
+RETURN sha2(lower(email), 256);
+SELECT main.util.hash_email(email) FROM main.silver.customers;</code></pre>
+<p>Hashing is one-way, not encryption: you cannot get the email back.</p>
+
+<h2>Parameters and variables</h2>
+<pre><code>DECLARE VARIABLE run_date DATE DEFAULT current_date();
+SET VAR run_date = DATE'2026-11-01';
+SELECT * FROM orders WHERE order_date = run_date;
+SELECT * FROM orders WHERE order_date = :run_date;     -- named parameter from a job, widget or dashboard
+SELECT * FROM IDENTIFIER(:table_name);                  -- parameterized object name</code></pre>
+<div class="call warn"><b class="h">SET vs SET VAR</b><p><code>SET x = 1</code> sets a Spark configuration, not a SQL variable. Referencing <code>x</code> later fails with "Configuration x is not available". Declare the variable, then assign it with <code>SET VAR</code> (or <code>SET VARIABLE</code>); a scalar subquery is allowed:</p>
+<pre><code>DECLARE VARIABLE project_id BIGINT;
+SET VAR project_id = (SELECT id FROM main.app.projects ORDER BY id LIMIT 1);
+SELECT * FROM main.app.tasks AS t WHERE t.project_id = session.project_id;</code></pre>
+<p>Variables work in notebooks and in the SQL editor. Legacy <code>${var}</code> substitution is deprecated in favor of named parameter markers (<code>:param</code>).</p></div>
+
+<h2>DESCRIBE commands</h2>
+<p><code>DESCRIBE FUNCTION</code>, used above on a UDF, is one of a family of commands that return the metadata of an object:</p>
+<div class="tbl"><table>
+<tr><th>Command</th><th>Returns</th></tr>
+<tr><td><code>DESCRIBE CATALOG [EXTENDED] main</code></td><td>Name, comment, owner, type; EXTENDED adds properties, created by/at</td></tr>
+<tr><td><code>DESCRIBE SCHEMA [EXTENDED] main.sales</code> (= DATABASE)</td><td>Name, comment, location, properties</td></tr>
+<tr><td><code>DESCRIBE TABLE [EXTENDED] t</code></td><td>Columns; EXTENDED adds type, location, owner, properties</td></tr>
+<tr><td><code>DESCRIBE VOLUME v</code></td><td>Volume type (MANAGED or EXTERNAL) and storage location</td></tr>
+<tr><td><code>DESCRIBE EXTERNAL LOCATION loc</code></td><td>Name, URL (cloud path), storage credential, owner</td></tr>
+<tr><td><code>DESCRIBE CREDENTIAL c</code></td><td>Name, owner, cloud identity it wraps</td></tr>
+<tr><td><code>DESCRIBE CONNECTION c</code></td><td>Federation connection: type, URL/host, owner, options</td></tr>
+<tr><td><code>DESCRIBE FUNCTION [EXTENDED] f</code></td><td>Signature, class, usage; EXTENDED adds body or examples</td></tr>
+<tr><td><code>DESCRIBE QUERY SELECT ...</code></td><td>Output columns and types of a query (no data)</td></tr>
+<tr><td><code>DESCRIBE SHARE / RECIPIENT / PROVIDER x</code></td><td>Delta Sharing objects: share contents and owner; recipient auth type and activation link; provider auth type, cloud, region, metastore id</td></tr>
+</table></div>
+<div class="call exam"><b class="h">Exam pattern</b><p>"Where is this data stored?" Table: <code>DESCRIBE DETAIL</code> or <code>DESCRIBE TABLE EXTENDED</code> (Location). External location: <code>DESCRIBE EXTERNAL LOCATION</code> (URL). Volume: <code>DESCRIBE VOLUME</code>. The video author got the external location question on the real exam.</p></div>
+
+<h2>Loading and querying files from SQL</h2>
+<pre><code>SELECT * FROM json.`/Volumes/main/raw/landing/events/`;           -- direct query of files
+SELECT * FROM read_files('/Volumes/main/raw/landing/orders/',
+                         format =&gt; 'csv', header =&gt; true);        -- schema inference, options
+
+COPY INTO main.bronze.orders
+FROM '/Volumes/main/raw/landing/orders/'
+FILEFORMAT = CSV
+FORMAT_OPTIONS ('header' = 'true', 'inferSchema' = 'true')
+COPY_OPTIONS ('mergeSchema' = 'true');</code></pre>
+<p><code>COPY INTO</code> is covered in depth in <a href="./incremental-ingestion">Auto Loader, COPY INTO, and Lakeflow Connect</a>.</p>
+
+<h2>Predict null behavior</h2>
+<p>Three payment rows have amounts 10, NULL, and 30. Predict COUNT(*), COUNT(amount), and AVG(amount).</p>
+<details><summary>Check your reasoning</summary><p>The results are 3, 2, and 20. The aggregate over the column omits the null amount.</p></details>
+
+<h2>Product reference</h2>
+<p><a href="https://docs.databricks.com/aws/en/sql/language-manual/">SQL language reference in the Databricks documentation</a></p>

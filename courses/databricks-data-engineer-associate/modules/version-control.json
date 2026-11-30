@@ -1,0 +1,46 @@
+[
+  {
+    "q": "Where is a pull request created and reviewed when using Databricks Git folders?",
+    "o": [
+      "Inside the notebook revision history",
+      "In the Git provider (e.g. GitHub), reached from the Git folder dialog",
+      "In Catalog Explorer",
+      "In the Jobs UI"
+    ],
+    "a": 1,
+    "e": "Git folders support branch, commit, push, pull and merge; PRs are created and reviewed in the Git provider."
+  },
+  {
+    "q": "Which CLI command checks a bundle's configuration for errors before deploying?",
+    "o": [
+      "databricks bundle run",
+      "databricks bundle validate",
+      "databricks bundle summary",
+      "databricks bundle destroy"
+    ],
+    "a": 1,
+    "e": "validate parses YAML, resolves variables and reports errors. deploy uploads and creates resources; run starts a job or pipeline."
+  },
+  {
+    "q": "What does mode: development do for a bundle target?",
+    "o": [
+      "Requires a service principal",
+      "Prefixes resource names with [dev <user>] and pauses schedules",
+      "Deletes production resources",
+      "Disables Git"
+    ],
+    "a": 1,
+    "e": "Development mode isolates each developer's deployment and pauses triggers. Production mode enforces best practices like run_as a service principal."
+  },
+  {
+    "q": "Which capability distinguishes Databricks Git folders from notebook revision history?",
+    "o": [
+      "Automatic saving of each edit",
+      "Restoring an earlier version of a notebook",
+      "Branching, committing and pushing to a remote repo, with pull requests and CI/CD integration",
+      "Adding a comment to a saved version"
+    ],
+    "a": 2,
+    "e": "Revision history is a per-notebook linear list of autosaved versions. Git folders bring full Git workflows: branches, commits, push/pull, PRs in the provider and CI/CD."
+  }
+]

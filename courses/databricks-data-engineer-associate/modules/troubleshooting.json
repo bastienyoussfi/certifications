@@ -1,0 +1,68 @@
+[
+  {
+    "q": "Stage metrics show large Spill (Disk) values. What is the likely cause?",
+    "o": [
+      "Too many small files",
+      "Execution memory pressure: partitions too large for executor memory",
+      "Missing permissions",
+      "A broadcast join"
+    ],
+    "a": 1,
+    "e": "Spill means data did not fit in memory. Use more partitions, larger or memory-optimized nodes, or fix skew."
+  },
+  {
+    "q": "A notebook calls df.toPandas() on a 200 GB DataFrame and the cluster fails. What failed?",
+    "o": [
+      "Executor disk",
+      "Driver memory (driver OOM)",
+      "The metastore",
+      "Shuffle service"
+    ],
+    "a": 1,
+    "e": "collect and toPandas bring all data to the driver, causing out-of-memory errors."
+  },
+  {
+    "q": "What does predictive optimization do?",
+    "o": [
+      "Automatically runs OPTIMIZE, VACUUM and ANALYZE on Unity Catalog managed tables",
+      "Predicts query results",
+      "Sizes SQL warehouses",
+      "Converts external tables to managed"
+    ],
+    "a": 0,
+    "e": "It handles maintenance on UC managed tables automatically on serverless compute."
+  },
+  {
+    "q": "An analyst wants Databricks to select liquid clustering keys as query patterns evolve. Which statement describes that feature?",
+    "o": [
+      "Keys are fixed at creation",
+      "It can be combined with PARTITIONED BY",
+      "CLUSTER BY AUTO lets Databricks choose keys from query patterns",
+      "It requires a full rewrite on every OPTIMIZE"
+    ],
+    "a": 2,
+    "e": "Keys can change, it cannot be combined with partitioning or Z-order, and OPTIMIZE is incremental."
+  },
+  {
+    "q": "A cluster fails to start right after an admin added an init script. Where do you look first?",
+    "o": [
+      "The Delta transaction log",
+      "The cluster event log and init script logs",
+      "DESCRIBE HISTORY",
+      "The SQL editor"
+    ],
+    "a": 1,
+    "e": "Init script failures stop startup; the cluster event log and init script logs show the error."
+  },
+  {
+    "q": "How do you spot that a job is gradually getting slower?",
+    "o": [
+      "Compare durations in the Lakeflow Jobs run history (matrix view) against the baseline",
+      "Check the notebook revision history",
+      "Run VACUUM",
+      "Look at Catalog Explorer lineage"
+    ],
+    "a": 0,
+    "e": "Run history and the matrix view show task durations across runs; system.lakeflow tables give longer history."
+  }
+]

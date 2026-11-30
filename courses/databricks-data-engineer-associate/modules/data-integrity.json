@@ -1,0 +1,69 @@
+[
+  {
+    "q": "A Spark job writing to a Delta table fails halfway. What do readers see?",
+    "o": [
+      "The partially written files",
+      "The table as it was before the write, because the commit never happened",
+      "An empty table",
+      "A corrupted table that must be restored"
+    ],
+    "a": 1,
+    "e": "Atomicity: a write becomes visible only when its commit is added to the transaction log. A failed write leaves no visible change."
+  },
+  {
+    "q": "Which Delta constraint is NOT enforced in Unity Catalog?",
+    "o": [
+      "NOT NULL",
+      "CHECK",
+      "PRIMARY KEY",
+      "All of them are enforced"
+    ],
+    "a": 2,
+    "e": "PRIMARY KEY and FOREIGN KEY constraints are informational only. NOT NULL and CHECK are enforced: a violating write fails.",
+    "domain": "governance"
+  },
+  {
+    "q": "An append fails because the DataFrame has an extra column. How do you allow it deliberately?",
+    "o": [
+      "Disable the transaction log",
+      "Use .option(\"mergeSchema\", \"true\") on the write",
+      "Use mode(\"ignore\")",
+      "Convert the table to CSV"
+    ],
+    "a": 1,
+    "e": "mergeSchema enables schema evolution for additive changes. By default Delta's schema enforcement rejects mismatched writes."
+  },
+  {
+    "q": "The same immutable input files are processed twice. Which operation would duplicate the target rows on the second run?",
+    "o": [
+      "COPY INTO, keeping its default file tracking",
+      "A keyed MERGE that sets values from the same unique source rows",
+      "An Auto Loader stream writing to Delta with its original checkpoint",
+      "A plain INSERT INTO target SELECT * FROM source"
+    ],
+    "a": 3,
+    "e": "The plain insert appends each source row on both runs. COPY INTO records loaded files, the stream resumes from its checkpoint, and this merge reapplies the same field values to the same keys."
+  },
+  {
+    "q": "What happens if you add a CHECK constraint that existing rows violate?",
+    "o": [
+      "The violating rows are deleted",
+      "The ALTER TABLE fails",
+      "The constraint is added but only checked for new rows",
+      "The rows are moved to a quarantine table"
+    ],
+    "a": 1,
+    "e": "Delta validates existing data when adding a CHECK constraint; if any row violates it, the command fails."
+  },
+  {
+    "q": "A database must acknowledge a successful commit only after a standby has durably received the same change. Which replication approach meets that requirement?",
+    "o": [
+      "Asynchronous, because it is faster",
+      "Synchronous, because data is guaranteed consistent before it is acknowledged",
+      "Eventually consistent read replica",
+      "Daily batch export"
+    ],
+    "a": 1,
+    "e": "Synchronous replication waits for the standby before acknowledging the commit. Asynchronous replication can acknowledge a change that the standby has yet to receive. A backup restores a past snapshot."
+  }
+]

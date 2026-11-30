@@ -1,0 +1,145 @@
+[
+  {
+    "q": "What makes a Delta table transactional?",
+    "o": [
+      "Parquet files alone",
+      "The _delta_log transaction log of ordered JSON commits and checkpoints",
+      "A Hive metastore lock",
+      "Storing data in a database"
+    ],
+    "a": 1,
+    "e": "The transaction log is the source of truth for which files make up each table version."
+  },
+  {
+    "q": "How do you query a Delta table as it was at version 5?",
+    "o": [
+      "SELECT * FROM t WHERE version = 5",
+      "SELECT * FROM t VERSION AS OF 5",
+      "RESTORE t 5",
+      "SELECT * FROM t HISTORY 5"
+    ],
+    "a": 1,
+    "e": "VERSION AS OF (or t@v5). TIMESTAMP AS OF uses a time. RESTORE rolls the table back instead of querying.",
+    "domain": "transformation"
+  },
+  {
+    "q": "After running VACUUM with default settings, what is lost?",
+    "o": [
+      "Nothing",
+      "The ability to time travel to versions whose data files were older than 7 days and no longer referenced",
+      "The current data",
+      "The transaction log"
+    ],
+    "a": 1,
+    "e": "VACUUM deletes unreferenced files older than the retention period (7 days by default), which removes time travel beyond that point.",
+    "domain": "troubleshooting"
+  },
+  {
+    "q": "A table has thousands of tiny files and queries are slow. What command helps directly?",
+    "o": [
+      "VACUUM",
+      "OPTIMIZE",
+      "DESCRIBE HISTORY",
+      "REFRESH TABLE"
+    ],
+    "a": 1,
+    "e": "OPTIMIZE compacts small files into larger ones.",
+    "domain": "troubleshooting"
+  },
+  {
+    "q": "You need to replace a table's data AND change its schema while keeping its history. Which statement?",
+    "o": [
+      "INSERT OVERWRITE",
+      "DROP TABLE then CREATE TABLE",
+      "CREATE OR REPLACE TABLE ... AS SELECT",
+      "TRUNCATE TABLE"
+    ],
+    "a": 2,
+    "e": "CREATE OR REPLACE replaces data and schema and adds a version. INSERT OVERWRITE requires the existing schema. DROP loses history.",
+    "domain": "transformation"
+  },
+  {
+    "q": "Which statement about liquid clustering is true?",
+    "o": [
+      "It requires PARTITIONED BY",
+      "Clustering keys can be changed later without rewriting all data",
+      "It can be combined with ZORDER",
+      "It only works on external tables"
+    ],
+    "a": 1,
+    "e": "Liquid clustering replaces partitioning and Z-order; keys can be changed with ALTER TABLE ... CLUSTER BY.",
+    "domain": "troubleshooting"
+  },
+  {
+    "q": "A completions table declares FOREIGN KEY (project_id) REFERENCES projects(id). You insert a row with a project_id that does not exist in projects. What happens?",
+    "o": [
+      "The insert fails with a constraint violation",
+      "The insert succeeds, because primary and foreign keys are informational in Databricks",
+      "The row is silently dropped",
+      "The transaction is rolled back and the table restored"
+    ],
+    "a": 1,
+    "e": "PRIMARY KEY and FOREIGN KEY constraints are not enforced in Databricks. Only NOT NULL and CHECK constraints reject writes.",
+    "domain": "transformation"
+  },
+  {
+    "q": "You run ALTER TABLE t ADD COLUMN created_at TIMESTAMP DEFAULT current_timestamp() on an existing Delta table and it fails. What is the correct approach?",
+    "o": [
+      "Recreate the table as Parquet",
+      "Enable delta.feature.allowColumnDefaults, add the column without a default, then ALTER COLUMN created_at SET DEFAULT current_timestamp()",
+      "Use INSERT OVERWRITE with the new column",
+      "Defaults are impossible on Delta tables"
+    ],
+    "a": 1,
+    "e": "Column defaults need the allowColumnDefaults table feature, and a default cannot be set while adding a column to an existing Delta table. Add it first, then SET DEFAULT.",
+    "domain": "transformation"
+  },
+  {
+    "q": "Which statement about defining a primary key on a Delta table in Unity Catalog is true?",
+    "o": [
+      "An identity column is automatically the primary key",
+      "Primary key columns must be NOT NULL and the key must be declared explicitly",
+      "A foreign key can reference any column",
+      "Primary keys are enforced on insert"
+    ],
+    "a": 1,
+    "e": "GENERATED ALWAYS AS IDENTITY does not create a key. Declare PRIMARY KEY explicitly on NOT NULL columns; foreign keys must reference a primary key.",
+    "domain": "transformation"
+  },
+  {
+    "q": "Which statement rolls a Delta table back to its state one hour ago?",
+    "o": [
+      "RESTORE TABLE emp TO TIMESTAMP AS OF current_timestamp() - INTERVAL 1 HOUR",
+      "ROLLBACK TABLE emp TO current_timestamp() - INTERVAL 1 HOUR",
+      "RESTORE TABLE emp VERSION -1",
+      "ALTER TABLE emp RESTORE TIMESTAMP current_timestamp() - INTERVAL 1 HOUR"
+    ],
+    "a": 0,
+    "e": "RESTORE TABLE t TO VERSION AS OF n or TO TIMESTAMP AS OF expr are the valid forms. RESTORE creates a new version.",
+    "domain": "transformation"
+  },
+  {
+    "q": "A column has already been dropped from Delta metadata. Which operation rewrites the active data files without the old column values so the obsolete files can later be vacuumed?",
+    "o": [
+      "VACUUM t RETAIN 0 HOURS",
+      "REORG TABLE t APPLY (PURGE)",
+      "FSCK REPAIR TABLE t",
+      "OPTIMIZE t ZORDER BY (id)"
+    ],
+    "a": 1,
+    "e": "REORG TABLE … APPLY (PURGE) rewrites the current files. After the retention period, VACUUM can remove obsolete copies. VACUUM alone does not rewrite active files.",
+    "domain": "troubleshooting"
+  },
+  {
+    "q": "Which command converts an existing Parquet directory into a Delta table without copying the data?",
+    "o": [
+      "CREATE TABLE t DEEP CLONE parquet.`/path`",
+      "GENERATE symlink_format_manifest FOR TABLE parquet.`/path`",
+      "CONVERT TO DELTA parquet.`/path`",
+      "COPY INTO t FROM '/path' FILEFORMAT = PARQUET"
+    ],
+    "a": 2,
+    "e": "CONVERT TO DELTA builds a transaction log over the existing Parquet files in place. COPY INTO and DEEP CLONE copy data.",
+    "domain": "ingestion"
+  }
+]

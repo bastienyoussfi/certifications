@@ -1,0 +1,32 @@
+[
+  {
+    "q": "On a null-extended row from a left join, what does COUNT(t.ticket_id) contribute?",
+    "o": [
+      "Zero",
+      "One",
+      "NULL to the group count"
+    ],
+    "a": 0,
+    "e": "COUNT of a column ignores NULL. COUNT(*) would count the physical row."
+  },
+  {
+    "q": "Which clause filters teams after computing their open ticket counts?",
+    "o": [
+      "ORDER BY",
+      "HAVING",
+      "WHERE before grouping"
+    ],
+    "a": 1,
+    "e": "A threshold on an aggregate operates on groups after their counts exist."
+  },
+  {
+    "q": "A team has no estimated hours. What is the result of SUM(hours) over only NULL values?",
+    "o": [
+      "The number of matched tickets",
+      "NULL",
+      "Zero in all cases"
+    ],
+    "a": 1,
+    "e": "SUM returns NULL when it has no non-NULL inputs. COALESCE can apply an explicit reporting convention."
+  }
+]

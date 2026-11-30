@@ -1,0 +1,68 @@
+[
+  {
+    "q": "In a declarative pipeline, rows failing EXPECT (amount >= 0) with no ON VIOLATION clause are:",
+    "o": [
+      "Dropped",
+      "Kept, and the violation is recorded in metrics",
+      "Cause the update to fail",
+      "Moved to a quarantine table automatically"
+    ],
+    "a": 1,
+    "e": "The default action is warn: rows are kept and violations are counted."
+  },
+  {
+    "q": "Which clause stops the pipeline update when a row violates a rule?",
+    "o": [
+      "ON VIOLATION DROP ROW",
+      "ON VIOLATION FAIL UPDATE",
+      "ON VIOLATION WARN",
+      "ON VIOLATION STOP"
+    ],
+    "a": 1,
+    "e": "FAIL UPDATE fails the update and rolls back the transaction. Python: @dp.expect_or_fail."
+  },
+  {
+    "q": "How do you read upstream dataset orders_bronze incrementally in pipeline SQL?",
+    "o": [
+      "SELECT * FROM orders_bronze",
+      "SELECT * FROM STREAM(orders_bronze)",
+      "SELECT * FROM LIVE.orders_bronze VERSION AS OF 1",
+      "SELECT * FROM read_files(orders_bronze)"
+    ],
+    "a": 1,
+    "e": "STREAM() reads incrementally. Without it the read is batch."
+  },
+  {
+    "q": "You need SCD Type 2 history from a CDC feed with out-of-order events. What do you use?",
+    "o": [
+      "MERGE with INSERT only",
+      "AUTO CDC ... SEQUENCE BY ... STORED AS SCD TYPE 2",
+      "A materialized view",
+      "COPY INTO"
+    ],
+    "a": 1,
+    "e": "AUTO CDC (formerly APPLY CHANGES) handles ordering via SEQUENCE BY and maintains SCD Type 1 or 2."
+  },
+  {
+    "q": "Which pipeline mode reuses the cluster and does not retry, for fast iteration?",
+    "o": [
+      "Production mode",
+      "Development mode",
+      "Continuous mode",
+      "Full refresh"
+    ],
+    "a": 1,
+    "e": "Development mode reuses compute and disables retries. Production restarts and retries on recoverable errors."
+  },
+  {
+    "q": "Where can you query a pipeline's data quality metrics and flow progress with SQL?",
+    "o": [
+      "DESCRIBE HISTORY",
+      "The pipeline event log (event_log function)",
+      "system.billing.usage",
+      "SHOW GRANTS"
+    ],
+    "a": 1,
+    "e": "The event log records progress, expectation results, lineage and errors."
+  }
+]

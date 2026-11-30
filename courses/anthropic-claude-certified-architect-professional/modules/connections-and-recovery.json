@@ -1,0 +1,112 @@
+[
+  {
+    "task": "3.6",
+    "q": "A backend already knows the one low-latency lookup it must perform. What is the simplest appropriate integration?",
+    "o": [
+      "A direct typed API call under the application’s identity policy",
+      "A new agent handoff for each request",
+      "Runtime discovery of every tool before each fixed call"
+    ],
+    "a": 0,
+    "e": "A stable known operation usually needs no delegation or discovery round trip."
+  },
+  {
+    "task": "3.6",
+    "q": "A separately owned service performs long-running investigations and can report progress or cancellation. What contract fits best?",
+    "o": [
+      "A fire-and-forget text response with no task identifier",
+      "A local CLI command that assumes shared process memory",
+      "A task handoff with task identity, state, and result semantics"
+    ],
+    "a": 2,
+    "e": "The boundary spans time and ownership, so explicit lifecycle semantics matter."
+  },
+  {
+    "task": "3.7",
+    "q": "A loader sends 80 tool descriptions at 150 tokens each. What is its upfront context cost?",
+    "o": [
+      "1,200 tokens",
+      "80 tokens",
+      "12,000 tokens"
+    ],
+    "a": 2,
+    "e": "The fixed cost is the number of descriptions times the tokens per description."
+  },
+  {
+    "task": "3.7",
+    "q": "A latency-sensitive helper uses the same two small tools on nearly every call. What should be measured before introducing discovery?",
+    "o": [
+      "Whether the catalog could theoretically contain many future tools",
+      "Whether the tools have different authors",
+      "Whether a discovery round trip costs more than the small upfront context saving"
+    ],
+    "a": 2,
+    "e": "The best strategy depends on actual access patterns and latency constraints."
+  },
+  {
+    "task": "3.8",
+    "q": "The service receives a rate-limit response with a retry interval. Which behavior supports recovery under load?",
+    "o": [
+      "Retry all pending jobs immediately",
+      "Switch operation keys after every retry regardless of effect",
+      "Honor the interval, bound retries, and reduce competing concurrency"
+    ],
+    "a": 2,
+    "e": "Controlled retry and admission prevent load amplification."
+  },
+  {
+    "task": "3.8",
+    "q": "A reservation write times out after the server may have committed. Which retry is safe by design?",
+    "o": [
+      "Assume a timeout guarantees no side effect",
+      "Reconcile using a durable operation key tied to the intended write",
+      "Retry with a new unique operation identity every time"
+    ],
+    "a": 1,
+    "e": "Reusing a server-enforced key lets the caller recover the original outcome."
+  },
+  {
+    "task": "3.6",
+    "q": "A specialist service accepts work today, may ask the caller for clarification, and completes tomorrow. Which addition to its existing connection contract is most important?",
+    "o": [
+      "A durable task handle, status transitions, a response owner, and cancellation behavior",
+      "A larger synchronous response timeout with the same empty acknowledgement",
+      "A richer description of the specialist’s tools in the caller’s system prompt"
+    ],
+    "a": 0,
+    "e": "Long-lived delegated work needs a recoverable identity and explicit ownership even if the original connection closes."
+  },
+  {
+    "task": "3.7",
+    "q": "A workflow always uses all four tiny tool definitions. A discovery call saves no input tokens in this traffic and adds 200 ms before each request can proceed. Which configuration should the team test first?",
+    "o": [
+      "Load all organization-wide schemas to amortize future discovery",
+      "Provide the four authorized definitions up front and measure the end-to-end tail",
+      "Discover each tool separately and increase model effort to mask the delay"
+    ],
+    "a": 1,
+    "e": "The relevant set is small and predictable. The discovery round trip has a measurable cost without a token saving here."
+  },
+  {
+    "task": "3.8",
+    "q": "A remote write times out. The provider supports neither idempotency keys nor a reliable status lookup. A duplicate has material cost. What should happen next?",
+    "o": [
+      "Generate a new request ID and retry until an acknowledgement arrives",
+      "Retry the original payload after exponential backoff and assume success after two attempts",
+      "Record the unresolved operation and route it to reconciliation before authorizing another write"
+    ],
+    "a": 2,
+    "e": "Backoff controls load but cannot tell whether a side effect committed. Without deduplication or authoritative status, blind replay can duplicate it."
+  },
+  {
+    "task": "3.6",
+    "q": "An MCP server needs a missing delivery date from a user. Its connected client did not advertise elicitation. Which outcome supports an unattended workflow?",
+    "o": [
+      "Return a pending status and route the question through a supported, authorized channel",
+      "Interpret successful initialization as approval of a default date",
+      "Wait indefinitely for a response to an unnegotiated capability"
+    ],
+    "a": 0,
+    "e": "Capability negotiation and user authorization are independent. Record the unresolved input so the workflow can resume explicitly."
+  }
+]

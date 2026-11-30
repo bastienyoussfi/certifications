@@ -1,0 +1,22 @@
+{
+  "name": "strata-study",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test --test-isolation=none",
+    "test:browser": "playwright test",
+    "dev:cloudflare": "wrangler dev --local --ip 127.0.0.1 --port 8787",
+    "deploy:cloudflare": "wrangler deploy",
+    "test:cloudflare": "node cloudflare/verify.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "wrangler": "^4.168.0"
+  }
+}

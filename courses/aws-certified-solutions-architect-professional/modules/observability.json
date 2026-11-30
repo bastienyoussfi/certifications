@@ -1,0 +1,107 @@
+[
+  {
+    "q": "Operators have logs from four services but cannot locate the slow hop in a single checkout. Which change helps most?",
+    "o": [
+      "Propagate trace context and correlate spans and structured logs across the request path",
+      "Increase uncorrelated average CPU metrics",
+      "Give every instance the same static request ID",
+      "Retain only load balancer request counts"
+    ],
+    "a": 0,
+    "e": "Trace context ties timings and events to the same logical request.",
+    "task": "5.3",
+    "skills": [
+      "5.3.1"
+    ]
+  },
+  {
+    "q": "A service requests 50 tasks but only 30 run, while mean cluster CPU is modest. Which data best explains the shortfall?",
+    "o": [
+      "Placement events, task resource requirements and available per-node/AZ capacity",
+      "A monthly average across all account services",
+      "Only the HTTP cache hit ratio",
+      "The repository’s image tag count"
+    ],
+    "a": 0,
+    "e": "A desired/running gap can reflect placement constraints or capacity fragmentation despite low fleet averages.",
+    "task": "5.3",
+    "skills": [
+      "5.3.2"
+    ]
+  },
+  {
+    "q": "A central log archive is missing one account’s records while local logs continue. Which first check traces the missing hop?",
+    "o": [
+      "Subscription filter, destination permissions and delivery errors for that account",
+      "The source application’s user-facing TLS certificate",
+      "The number of dashboard widgets",
+      "The archive bucket display name alone"
+    ],
+    "a": 0,
+    "e": "Local capture and successful cross-account delivery are separate obligations.",
+    "task": "5.3",
+    "skills": [
+      "5.3.3"
+    ]
+  },
+  {
+    "q": "A pager fires every minute on an expected queue burst that drains within the agreed wait time. What redesign improves actionability?",
+    "o": [
+      "Use a shorter evaluation period on raw queue depth alone",
+      "Alert on sustained delay or error-budget impact and route it to the owning team",
+      "Page on each message arrival",
+      "Remove all alarm notifications permanently"
+    ],
+    "a": 1,
+    "e": "Alerting should reflect the customer objective and a condition that warrants an action.",
+    "task": "5.3",
+    "skills": [
+      "5.3.4"
+    ]
+  },
+  {
+    "q": "Inference latency and HTTP success remain stable, but reviewers report worse classifications for a new cohort. Which investigation fits?",
+    "o": [
+      "Add more endpoint replicas without checking quality",
+      "Use only monthly aggregate HTTP uptime",
+      "Disable model version labels",
+      "Check cohort-specific quality, input distribution drift and the deployed model version"
+    ],
+    "a": 3,
+    "e": "Infrastructure health cannot establish model quality or detect a cohort-specific distribution shift.",
+    "task": "5.3",
+    "skills": [
+      "5.3.5"
+    ]
+  },
+  {
+    "q": "Synthetic checkout succeeds but users on one browser report slow rendering after an update. What measurement addresses the discrepancy?",
+    "o": [
+      "Real user monitoring segmented by browser and release alongside the synthetic baseline",
+      "A longer RDS backup retention",
+      "A second identical server-side heartbeat only",
+      "A broader CPU alarm for the whole Region"
+    ],
+    "a": 0,
+    "e": "RUM measures affected user environments, while probes provide a stable comparison path.",
+    "task": "5.3",
+    "skills": [
+      "5.3.6"
+    ]
+  },
+  {
+    "q": "A service targets 99.9% successful eligible requests. Of 200,000 eligible requests, how many failures consume the entire budget?",
+    "o": [
+      "20",
+      "1,998",
+      "2,000",
+      "200"
+    ],
+    "a": 3,
+    "e": "The allowed bad fraction is 0.001. Multiplying by 200,000 yields 200 failures.",
+    "task": "5.3",
+    "skills": [
+      "5.3.7"
+    ]
+  }
+]

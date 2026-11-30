@@ -1,0 +1,542 @@
+[
+  {
+    "domain": "platform",
+    "q": "An analyst detaches a notebook and later starts a new compute session. Which earlier action lets another authorized analyst query the derived route data by name from a different warehouse?",
+    "o": [
+      "Calling cache() on the route DataFrame",
+      "Creating a local temporary view named route_summary",
+      "Writing the result to the Unity Catalog table fleet.gold.route_summary",
+      "Displaying the DataFrame and saving the notebook revision"
+    ],
+    "a": 2,
+    "e": "A registered table persists across compute sessions and is addressable by its catalog, schema and table. Cached results and temporary views depend on the session. Saving a notebook preserves its source, not a queryable dataset."
+  },
+  {
+    "domain": "troubleshooting",
+    "q": "A Python notebook calls collect() on several years of GPS readings, builds a local list, then loops to compute a mean. It fails with a driver memory error although many executors are idle. Which rewrite addresses the cause?",
+    "o": [
+      "Increase the number of executor cores but keep collect().",
+      "Calculate the aggregate with Spark and collect only the small result.",
+      "Call cache() before collecting the entire table.",
+      "Add a global ORDER BY so Spark returns the list in sequence."
+    ],
+    "a": 1,
+    "e": "collect() transfers the entire result to the driver. A distributed aggregation leaves the bulk work on executors and returns only the summary. Caching, sorting and extra executor cores do not make an oversized Python list fit on the driver."
+  },
+  {
+    "domain": "cicd",
+    "q": "A bundle defines a pipeline with the resource key gps_clean and a job with a pipeline task. The pipeline receives a different workspace ID in staging and production. What should the task use for its pipeline_id?",
+    "o": [
+      "The pipeline’s display name as a literal string",
+      "${resources.pipelines.gps_clean.id}",
+      "The ID copied from the first successful development deployment",
+      "The job run identifier generated at execution time"
+    ],
+    "a": 1,
+    "e": "The resource reference resolves to the pipeline created for the selected target. Display names and job run identifiers are different identifiers, and a development ID can point to the wrong resource."
+  },
+  {
+    "domain": "platform",
+    "q": "An engineer can see another team’s table from a SQL warehouse. The team stops that warehouse for the weekend. What should the engineer expect when using a different authorized warehouse on Monday?",
+    "o": [
+      "The table is still available because the warehouse and table storage have separate lifecycles.",
+      "Only the warehouse that originally wrote the table can reopen it.",
+      "Restarting the original warehouse is necessary to regenerate the Delta log.",
+      "The new warehouse can see the table name but must rebuild its Parquet files."
+    ],
+    "a": 0,
+    "e": "A warehouse provides compute for queries. The table metadata and its durable data files survive a warehouse shutdown, so another authorized warehouse can read them."
+  },
+  {
+    "domain": "troubleshooting",
+    "q": "A notebook writes a large fleet extract with df.coalesce(1).write.parquet(path). The final stage shows exactly one task and most executors idle. Downstream readers accept multiple files. Which first change addresses the observed bottleneck?",
+    "o": [
+      "Add workers while retaining the single output partition.",
+      "Increase the SQL warehouse size used by the dashboard.",
+      "VACUUM the output location before writing.",
+      "Remove coalesce(1) and let multiple output partitions write in parallel."
+    ],
+    "a": 3,
+    "e": "coalesce(1) funnels the write into one partition and one task. More workers cannot parallelize that task. Dashboard compute and file retention settings are unrelated to write parallelism."
+  },
+  {
+    "domain": "transformation",
+    "q": "Some GPS payloads contain a speed string of unknown or malformed text. Analysts need a numeric column with null for bad readings while preserving every record. Which SQL projection does that under ANSI mode?",
+    "o": [
+      "CAST(speed_text AS DOUBLE)",
+      "TRY_CAST(speed_text AS DOUBLE)",
+      "COUNT(speed_text)",
+      "COALESCE(speed_text, '0')"
+    ],
+    "a": 1,
+    "e": "TRY_CAST returns null for invalid input when the source and target types support casting. CAST can raise an error under ANSI mode. COUNT aggregates, and COALESCE does not validate or convert text."
+  },
+  {
+    "domain": "troubleshooting",
+    "q": "A dashboard has the same SQL text as yesterday but runs much slower. The engineer wants operator-level row counts and time spent scanning versus joining for this particular warehouse query. Where should they inspect it first?",
+    "o": [
+      "The query profile for the slow execution in query history",
+      "The Git commit history of the dashboard owner",
+      "The result schema shown by DESCRIBE TABLE",
+      "The database permissions on the warehouse owner"
+    ],
+    "a": 0,
+    "e": "The execution profile exposes operator metrics for the specific run, which can isolate a large scan or expensive join. Source history, schema and privileges do not report the work performed by that query."
+  },
+  {
+    "domain": "cicd",
+    "q": "An overnight job tracks a moving Git branch. A future replay must use exactly the revision that was tested, even after new changes land. Which job Git reference provides that guarantee?",
+    "o": [
+      "The default branch",
+      "The feature branch name",
+      "The pull request title",
+      "The tested commit SHA"
+    ],
+    "a": 3,
+    "e": "A commit SHA identifies a particular revision. Branches move as commits are added, and a pull request title does not identify source code. Pinning the reviewed revision makes reruns reproducible."
+  },
+  {
+    "domain": "jobs",
+    "q": "A repairable multi-task job finishes extracting and validating GPS data. Its final publish task fails because its target schema privilege was missing. The privilege has been granted. How can the operator finish this run while preserving the successful upstream work?",
+    "o": [
+      "Repair the failed run, rerunning the failed publish task and any dependent work.",
+      "Delete the successful extraction output and start a new run.",
+      "Increase retries for tomorrow and treat this failed run as completed.",
+      "Rerun the entire job with the original permission error still present."
+    ],
+    "a": 0,
+    "e": "A repair reuses successful task results and reruns the selected failed tasks and relevant downstream tasks. A fresh full run repeats the upstream work. Changing future retry settings does not complete this failed publish."
+  },
+  {
+    "domain": "cicd",
+    "q": "A bundle-managed production job has an incorrect cron schedule. A one-off edit in the Jobs UI fixes today’s run. How should the team make the correction durable across future deployments?",
+    "o": [
+      "Change the cron expression in the bundle resource and deploy the reviewed change to the production target.",
+      "Disable Git integration on every engineer’s workspace.",
+      "Rename the job in the workspace and leave its source untouched.",
+      "Run bundle validate repeatedly until the YAML imports the UI change."
+    ],
+    "a": 0,
+    "e": "The bundle is the deployable definition. A subsequent deployment can reapply the configured schedule, so commit the correction there. Validation inspects configuration and does not import UI edits."
+  },
+  {
+    "domain": "platform",
+    "q": "A dispatch analyst wants to explore a trip table in SQL without choosing virtual machine types. A serverless SQL warehouse already exists. Which two permissions cover the separate compute and data requirements, assuming catalog and schema usage are already granted?",
+    "o": [
+      "CAN MANAGE on the warehouse and MODIFY on the table",
+      "CAN USE on the warehouse and SELECT on the table",
+      "SELECT on the warehouse and CAN USE on the table",
+      "CAN ATTACH TO on any cluster and BROWSE on the catalog"
+    ],
+    "a": 1,
+    "e": "CAN USE allows queries on the warehouse, while SELECT permits reading the table. Management and write privileges are unnecessary. Compute permissions and Unity Catalog data privileges govern different resources."
+  },
+  {
+    "domain": "troubleshooting",
+    "q": "A stage slows across many tasks after a much wider payload begins flowing through an aggregation. Task durations are similar, but the Spark UI shows substantial disk spill. Which interpretation best guides the investigation?",
+    "o": [
+      "The scheduler failed to launch the stage on any worker.",
+      "One unusually hot key is proven to be the only problem.",
+      "Intermediate data exceeded execution memory, so inspect partition sizes and reduce data carried through the shuffle.",
+      "The cluster cannot write Delta transaction history."
+    ],
+    "a": 2,
+    "e": "Spill means intermediate execution data moved to disk under memory pressure. Here it affects many similarly sized tasks. Inspecting shuffle volume, partition size and unnecessary columns addresses the evidence."
+  },
+  {
+    "domain": "jobs",
+    "q": "An upstream Python notebook calculates a small depot count used by a later task in the same job run. The two tasks use separate compute. How should the value be shared?",
+    "o": [
+      "Declare a Python global in the first notebook.",
+      "Put the value into a temporary view in the first Spark session.",
+      "Write the number into the job definition’s default argument before every run.",
+      "Set a task value and reference that upstream task value in the downstream task parameters."
+    ],
+    "a": 3,
+    "e": "Task values carry small, run-specific values through the job graph and work across compute. Python globals and local temporary views are session-bound. Changing the job definition would affect other runs."
+  },
+  {
+    "domain": "ingestion",
+    "q": "A truck event feed supplies event_id, event_ts and GPS coordinates. The broker can deliver old events after newer ones. A bronze audit requires both the time of the event and when it entered the lakehouse. Which mapping preserves that distinction?",
+    "o": [
+      "Keep event_ts from the payload and add a separate ingestion timestamp during the write.",
+      "Replace event_ts with the write timestamp in every bronze row.",
+      "Use file modification time as both event time and ingestion time.",
+      "Keep only the broker partition number and calculate both timestamps from it."
+    ],
+    "a": 0,
+    "e": "Event time describes when a sensor measurement occurred. A separate ingestion timestamp records when the pipeline processed it. Storage metadata and broker partition identifiers cannot substitute for both clocks."
+  },
+  {
+    "domain": "transformation",
+    "q": "A shipment fact table stores one freight charge per shipment. The scan table stores many scans per shipment. The dashboard must report total freight and scan count by depot. Which preparation avoids multiplying the charge?",
+    "o": [
+      "Join every scan to its shipment and sum the charge at the depot level.",
+      "Use SUM(DISTINCT charge) after joining, even if shipments have equal charges.",
+      "Aggregate scans to one row per shipment, left join to shipments, then aggregate by depot.",
+      "Discard all scans except one random scan per depot before joining."
+    ],
+    "a": 2,
+    "e": "Align the scan data to the shipment grain before summing freight. A left join also keeps shipments with no scans, whose count can be treated as zero. DISTINCT charge can collapse unrelated shipments that cost the same amount."
+  },
+  {
+    "domain": "ingestion",
+    "q": "A Kafka topic sends truck readings as UTF-8 JSON in the message value. The Spark Kafka source exposes value as binary. Which transformation gives the silver pipeline typed fields using a known schema?",
+    "o": [
+      "Group by partition and use offset as the payload.",
+      "Cast topic to a struct with the expected fields.",
+      "Read the checkpoint log as JSON instead of reading value.",
+      "Decode value as a string and use from_json with the expected schema."
+    ],
+    "a": 3,
+    "e": "The message payload resides in value. For UTF-8 JSON, cast the binary payload to STRING and parse it with from_json. Kafka offsets, topic names and the checkpoint describe transport or progress."
+  },
+  {
+    "domain": "ingestion",
+    "q": "A depot delivers two files with different names containing the same scan_id. A COPY INTO operation loads both into a bronze table. Why can silver still contain duplicate scans if it simply selects all bronze rows?",
+    "o": [
+      "COPY INTO always ignores the first file in each pair.",
+      "COPY INTO only checks duplicate records when the input is Parquet.",
+      "The second load replaced rows from the first file.",
+      "File tracking prevents reloading a processed file. It does not compare business keys across different files."
+    ],
+    "a": 3,
+    "e": "Separate input files are eligible for ingestion even when some records describe the same event. Deduplicate on scan_id during transformation if that key identifies a single scan."
+  },
+  {
+    "domain": "jobs",
+    "q": "A depot job runs tasks ingest_north and ingest_south independently. The task summarize needs both inputs, and neither ingest task depends on the other. Which dependency graph permits the fastest valid execution?",
+    "o": [
+      "Chain ingest_north to ingest_south to summarize.",
+      "Start summarize first and make both ingests depend on it.",
+      "Put all three tasks at the root and schedule them at the same minute.",
+      "Make both ingests root tasks and make summarize depend on both with All succeeded."
+    ],
+    "a": 3,
+    "e": "Independent roots can run in parallel. The fan-in dependency blocks summarize until both inputs succeed. Serializing ingestion adds a needless wait, while independent schedules provide no completion guarantee."
+  },
+  {
+    "domain": "transformation",
+    "q": "A manifest has an array parcel_ids. A reporting table needs one row per parcel and one row with a null parcel ID for each empty manifest. Which PySpark expression satisfies both cases?",
+    "o": [
+      "size('parcel_ids')",
+      "explode_outer('parcel_ids')",
+      "explode('parcel_ids')",
+      "array_distinct('parcel_ids')"
+    ],
+    "a": 1,
+    "e": "explode_outer emits elements individually and keeps a null-valued output row for an empty or null collection. explode loses the empty manifests. size and array_distinct each return one value per input row."
+  },
+  {
+    "domain": "jobs",
+    "q": "A dispatch job must process one route per nested task run. The list of routes changes daily and a preceding task returns a JSON array. Which job task can consume that array and control iteration concurrency?",
+    "o": [
+      "A file arrival trigger",
+      "A For each task",
+      "A SQL alert task",
+      "An If/else task"
+    ],
+    "a": 1,
+    "e": "For each runs a nested task for every input element and can limit concurrent iterations. Triggers start job runs, alerts evaluate conditions and If/else picks a branch."
+  },
+  {
+    "domain": "jobs",
+    "q": "The hourly depot reconciliation must have at most one active run. A second scheduled invocation should wait for the first to finish instead of being skipped because the job is already running. Which settings fit?",
+    "o": [
+      "Increase maximum concurrent runs to two and disable queueing.",
+      "Allow unlimited concurrent runs and add a task timeout.",
+      "Set maximum concurrent runs to one and enable queueing.",
+      "Use two independent schedules offset by one minute."
+    ],
+    "a": 2,
+    "e": "The concurrency limit prevents overlapping active runs. Queueing lets an eligible incoming run wait when the limit is reached, subject to the service’s queue retention limits. More concurrency or another schedule does not serialize the work."
+  },
+  {
+    "domain": "governance",
+    "q": "A depot supervisor can SELECT a delivery table with a Unity Catalog row filter bound to its depot_id. The function returns TRUE for depot East and FALSE for depot West for this supervisor. What happens when the supervisor queries all deliveries?",
+    "o": [
+      "Both depots appear but West values are masked.",
+      "Only East rows are returned, while stored West rows remain available to authorized readers.",
+      "West rows are physically deleted during the query.",
+      "The whole query fails because some rows return FALSE."
+    ],
+    "a": 1,
+    "e": "A row filter evaluates access for each record at query time. Rows with a false result are omitted for this caller. Column masks transform individual values, and row filtering does not delete stored records."
+  },
+  {
+    "domain": "governance",
+    "q": "A dispatcher may query fleet.share.public_routes through a SQL warehouse. The view owner has appropriate privileges on its base tables. What allows the dispatcher to read only the view’s projected columns, assuming namespace usage is in place?",
+    "o": [
+      "Grant MODIFY on both underlying tables.",
+      "Give the dispatcher the view owner’s credentials.",
+      "Grant SELECT on the view and leave the base tables inaccessible to the dispatcher.",
+      "Grant SELECT on all base tables and remove SELECT on the view."
+    ],
+    "a": 2,
+    "e": "On a SQL warehouse the view owner’s privileges authorize access to referenced data. A caller with SELECT on the view can query its projection without direct grants to the base tables. Direct base access would bypass the projection."
+  },
+  {
+    "domain": "governance",
+    "q": "An operator has USE CATALOG, USE SCHEMA and SELECT on the parcels table. A job running as that identity must update existing parcel states with SQL. Which additional privilege on the existing table should the owner grant?",
+    "o": [
+      "CREATE TABLE",
+      "BROWSE",
+      "READ VOLUME",
+      "MODIFY"
+    ],
+    "a": 3,
+    "e": "MODIFY covers data changes on an existing table. SELECT alone is read-only. CREATE TABLE authorizes a different operation on the schema, and volume privileges control files."
+  },
+  {
+    "domain": "transformation",
+    "q": "An inbound scan has a nullable trailer suffix. For reconciliation, two missing suffixes count as equal. Which Databricks SQL predicate matches both equal non-null suffixes and two null suffixes?",
+    "o": [
+      "a.suffix = b.suffix",
+      "a.suffix <> b.suffix",
+      "a.suffix <=> b.suffix",
+      "a.suffix IS NOT NULL AND b.suffix IS NOT NULL"
+    ],
+    "a": 2,
+    "e": "The null-safe equality operator returns true when both operands are null or when their values are equal. Ordinary equality produces unknown for null operands. A non-null check also omits the pair of missing values."
+  },
+  {
+    "domain": "ingestion",
+    "q": "A manual backfill of new sensor files uses one Auto Loader run. The team limits each micro-batch to a manageable number of files and wants the query to exit after processing the backlog available at startup. Which trigger fits?",
+    "o": [
+      "processingTime='15 minutes' with continuous scheduling",
+      "A watermark of 15 minutes on the sensor timestamp",
+      "availableNow=True with the existing checkpoint",
+      "A file arrival job trigger with a streaming query that never terminates"
+    ],
+    "a": 2,
+    "e": "AvailableNow processes the available input, potentially across several micro-batches, and terminates. A processing-time trigger keeps polling. A watermark controls event-time state, and a job trigger alone does not terminate its query."
+  },
+  {
+    "domain": "transformation",
+    "q": "An odometer reading is cumulative. A vehicle reports 100 km, 115 km and 128 km in successive unique event times. Which expression yields the per-vehicle distance since the preceding reading, leaving the first distance null?",
+    "o": [
+      "MAX(odometer) OVER (PARTITION BY vehicle_id) - odometer",
+      "odometer - MIN(odometer) OVER (PARTITION BY vehicle_id)",
+      "odometer - LEAD(odometer) OVER (ORDER BY event_ts)",
+      "odometer - LAG(odometer) OVER (PARTITION BY vehicle_id ORDER BY event_ts)"
+    ],
+    "a": 3,
+    "e": "LAG obtains the previous row for the same vehicle. Subtraction yields null, 15 and 13. Using a minimum measures distance from the earliest reading, and an unpartitioned window can mix vehicles."
+  },
+  {
+    "domain": "ingestion",
+    "q": "A stream reads JSON drop files whose records have no source path field. A dispatcher needs the exact file path alongside each bronze row. Which expression should the engineer explicitly project while reading the files?",
+    "o": [
+      "_metadata.file_path AS source_path",
+      "current_catalog() AS source_path",
+      "_commit_version AS source_path",
+      "current_timestamp() AS source_path"
+    ],
+    "a": 0,
+    "e": "The hidden file metadata struct exposes the path for each record read from a file. Catalog names and timestamps cannot reconstruct a file path. A change data feed commit version identifies a table commit."
+  },
+  {
+    "domain": "governance",
+    "q": "A retiring employee owns the production telemetry table. The fleet platform team should collectively administer the table and future membership changes should require no ownership edits. Which change meets the requirement?",
+    "o": [
+      "Transfer table ownership to an account group maintained for the fleet platform team.",
+      "Grant SELECT to everyone and leave ownership with the retiring employee.",
+      "Copy the table into the employee’s personal catalog.",
+      "Set the table comment to the platform team’s email address."
+    ],
+    "a": 0,
+    "e": "A group can own the table and manage its grants. Team membership can change without reassigning the object. A comment or a read grant does not transfer administrative responsibility."
+  },
+  {
+    "domain": "transformation",
+    "q": "A MERGE updates a current-state table using incoming rows matched on vehicle_id. Two incoming updates for the same existing vehicle both qualify for the same update clause. The larger source sequence represents the authoritative state. What preparation should happen before MERGE?",
+    "o": [
+      "Call distinct() across all columns and preserve different payloads.",
+      "Keep only the greatest source sequence per vehicle_id in the update batch.",
+      "Order the batch by arrival time and rely on Delta to apply every match in order.",
+      "Append a new target row first so each source row has a match."
+    ],
+    "a": 1,
+    "e": "A merge can fail when multiple source rows ambiguously update the same target. Choose the intended source state per key first. Full-row distinct does not remove different events, and input ordering does not define an update sequence in MERGE."
+  },
+  {
+    "domain": "governance",
+    "q": "Before renaming a telemetry column, an engineer wants to identify Databricks dashboards and derived tables that have consumed it through captured queries. Which starting point best supports this impact analysis?",
+    "o": [
+      "The cluster autoscaling event timeline",
+      "The table’s VACUUM retention setting",
+      "The list of notebooks currently attached to a cluster",
+      "Downstream lineage in Unity Catalog for the source table and column"
+    ],
+    "a": 3,
+    "e": "Unity Catalog records data dependencies for supported workloads. Downstream lineage helps find affected consumers. Runtime events and retention settings do not describe those dependencies, and current notebook attachments omit past usage."
+  },
+  {
+    "domain": "governance",
+    "q": "A carrier needs to read scanned proof-of-delivery documents under an existing Unity Catalog volume. It already has USE CATALOG and USE SCHEMA. Which additional volume privilege permits reading the files with least access?",
+    "o": [
+      "SELECT",
+      "READ VOLUME",
+      "WRITE VOLUME",
+      "CREATE VOLUME"
+    ],
+    "a": 1,
+    "e": "READ VOLUME permits listing and reading files. SELECT applies to tables and views. Creating volumes and changing their contents are separate operations the carrier does not need."
+  },
+  {
+    "domain": "ingestion",
+    "q": "A depot has a folder of proof-of-delivery images. A validation job needs one DataFrame row per file with its original bytes and path so it can check a signature. Which Spark file source yields that shape?",
+    "o": [
+      "Read as text because each file contains exactly one UTF-8 line.",
+      "Read as CSV with header inference disabled.",
+      "Read as Parquet and select its first row group.",
+      "Read with format(\"binaryFile\") and select the path and content fields."
+    ],
+    "a": 3,
+    "e": "The binary file source presents one record per file with path and binary content. Text and CSV readers interpret textual records, while a Parquet reader expects the source files to be Parquet documents."
+  },
+  {
+    "domain": "ingestion",
+    "q": "A partner occasionally adds unannounced telemetry fields. The target schema must stay fixed until review, but engineers must retain unexpected fields for inspection. Which Auto Loader configuration fits?",
+    "o": [
+      "Use addNewColumns and automatically publish new columns to consumers.",
+      "Use failOnNewColumns and delete rejected files.",
+      "Use schema evolution mode rescue and retain the rescued data column.",
+      "Disable schema tracking and select only the existing columns."
+    ],
+    "a": 2,
+    "e": "Rescue mode preserves previously unknown fields in the rescued data column without evolving the declared schema. Automatic addition exposes changes immediately, while discarding or deleting input loses evidence."
+  },
+  {
+    "domain": "cicd",
+    "q": "A deployment bundle defines a catalog variable and a job parameter called operating_day. Operators rerun the same deployed job for different dates. Which value belongs in the per-run parameters?",
+    "o": [
+      "operating_day, because it can change on each execution of the deployed job",
+      "The catalog variable, because bundle variables can only be set after a job starts",
+      "Both values must be committed and redeployed for every rerun",
+      "The deployment workspace host, because it selects the reporting date"
+    ],
+    "a": 0,
+    "e": "The operating day is run-specific input. Bundle variables configure deployment-time settings such as target catalog or workspace resources. Varying the date should not require redeploying the job."
+  },
+  {
+    "domain": "transformation",
+    "q": "A manifest has many scans per shipment. Scan sequence is unique within a shipment. A silver query must return all columns from the last scan for each shipment. Which selection is deterministic?",
+    "o": [
+      "GROUP BY shipment_id and select any_value(payload)",
+      "ORDER BY scan_seq DESC LIMIT 1 on the entire input",
+      "Use ROW_NUMBER() OVER (PARTITION BY shipment_id ORDER BY scan_seq DESC) and keep row 1",
+      "Use RANK() OVER (ORDER BY shipment_id) and keep rank 1"
+    ],
+    "a": 2,
+    "e": "Partitioning restarts the ranking for each shipment. Descending sequence selects its newest scan and the unique sequence resolves ties. A global limit returns a single shipment, while any_value need not come from the last scan."
+  },
+  {
+    "domain": "ingestion",
+    "q": "Two Auto Loader queries independently load ferry GPS and cargo scans into separate Delta tables. An engineer assigns both streams the same checkpoint directory. How should the configuration change?",
+    "o": [
+      "Partition the checkpoint path by processing date on every restart.",
+      "Use one stable checkpoint directory per streaming query.",
+      "Point both checkpoints at the common input directory.",
+      "Set the same query name so Spark merges the two offsets."
+    ],
+    "a": 1,
+    "e": "A checkpoint belongs to one query and records its progress and state. Separate stable locations let both streams resume independently. Changing directory on each restart discards that continuity."
+  },
+  {
+    "domain": "transformation",
+    "q": "A batch contains four arrival-delay values for a route: NULL, 0, 10 and NULL. What does SELECT COUNT(*), COUNT(delay), AVG(delay) return for this group?",
+    "o": [
+      "4, 2, 5",
+      "2, 2, 5",
+      "4, 4, 2.5",
+      "4, 2, 2.5"
+    ],
+    "a": 0,
+    "e": "COUNT(*) includes every row. COUNT(delay) and AVG(delay) skip nulls. The numeric values are 0 and 10, giving a mean of 5."
+  },
+  {
+    "domain": "transformation",
+    "q": "A quality dashboard must count invalid latitude values, while bronze must retain those rows for a sensor investigation. The pipeline defines an expectation with predicate latitude BETWEEN -90 AND 90. Which expectation action fits?",
+    "o": [
+      "Use the default warning behavior and inspect its expectation metrics.",
+      "Set ON VIOLATION DROP ROW and inspect the retained invalid rows in bronze.",
+      "Set ON VIOLATION FAIL UPDATE and let the same update complete normally.",
+      "Replace the expectation with WHERE latitude BETWEEN -90 AND 90 in the bronze query."
+    ],
+    "a": 0,
+    "e": "The default behavior records expectation outcomes and keeps the rows. Drop and WHERE remove failing rows from this output. Fail update interrupts the affected update."
+  },
+  {
+    "domain": "jobs",
+    "q": "An ingest task publishes rows_loaded. A job should publish the downstream forecast only when that value is greater than zero. A successful ingest with zero rows is normal. Which design models this?",
+    "o": [
+      "Add an If/else condition on rows_loaded and connect publish to the true branch.",
+      "Set publish to run if All succeeded after ingest.",
+      "Retry the ingest task until at least one row appears.",
+      "Mark every empty ingest as a failed run and repair it later."
+    ],
+    "a": 0,
+    "e": "An If/else task evaluates a data value and selects a branch. A success dependency only observes task status, and converting an expected empty batch into an error complicates the run history."
+  },
+  {
+    "domain": "ingestion",
+    "q": "A producer sends route_code values such as 001 and 010 in CSV. Converting the field to an integer would lose information. Which choice preserves it through bronze ingestion?",
+    "o": [
+      "Infer integers in bronze and cast back to STRING in silver.",
+      "Declare route_code as STRING in the input schema before parsing.",
+      "Remove leading zeros before the first write.",
+      "Apply a numeric CHECK constraint to route_code."
+    ],
+    "a": 1,
+    "e": "Route codes are identifiers. Explicitly reading them as strings preserves their lexical form, including leading zeros. A later cast cannot infer the original width."
+  },
+  {
+    "domain": "ingestion",
+    "q": "Every midnight a partner sends a complete driver roster. There is no CDC feed, but the partner preserves earlier dated snapshots. Which declarative ingestion approach can infer inserts, updates and removals from these inputs?",
+    "o": [
+      "Feed ordered snapshots to AUTO CDC FROM SNAPSHOT.",
+      "Read all snapshots as an append-only CDC feed with no comparison.",
+      "Use a row filter on the most recent CSV file.",
+      "Set cloudFiles.maxFilesPerTrigger to one and append each roster."
+    ],
+    "a": 0,
+    "e": "AUTO CDC FROM SNAPSHOT compares successive snapshots to derive changes. File discovery and append-only ingestion move data but do not identify missing or changed drivers across snapshots."
+  },
+  {
+    "domain": "transformation",
+    "q": "A consignments DataFrame has one row per consignment. A restricted_routes DataFrame can have multiple matching rows per route. Analysts need each consignment on any restricted route exactly once and need no columns from the list. Which join directly expresses this?",
+    "o": [
+      "A cross join followed by selecting consignment columns",
+      "A left outer join with no filter",
+      "An inner join on route with no aggregation",
+      "A left semi join from consignments to restricted_routes on route"
+    ],
+    "a": 3,
+    "e": "A semi join returns each matching left input row once even if several right rows match. An inner join could multiply consignments. A left outer join also keeps unmatched rows."
+  },
+  {
+    "domain": "cicd",
+    "q": "A reviewer requests evidence that a proposed change to the route transformation handles missing coordinates before it reaches production. Which release sequence supplies that evidence?",
+    "o": [
+      "Deploy to production and accept the PR if the schedule starts.",
+      "Validate the bundle syntax and assume that proves data quality.",
+      "Run the transformation against a fixture with missing coordinates, assert the expected rows, then promote the tested revision.",
+      "Increase the production timeout and rerun last night’s successful workflow."
+    ],
+    "a": 2,
+    "e": "Behavioral assertions exercise the edge case directly. Bundle validation checks configuration, and a successful schedule start says little about transformed rows. Promoting the tested revision keeps release evidence tied to the deployed code."
+  },
+  {
+    "domain": "jobs",
+    "q": "Unload and reconcile are both upstream of a cleanup task. Both upstream tasks will actually run. Cleanup should run after they both finish, even if one fails. Which Run if condition should cleanup use?",
+    "o": [
+      "All succeeded",
+      "At least one failed",
+      "All done",
+      "None failed"
+    ],
+    "a": 2,
+    "e": "All done waits for dependencies to finish and allows any outcome. All succeeded and None failed exclude a failure. At least one failed would skip cleanup when both succeed."
+  }
+]

@@ -1,0 +1,65 @@
+<h2>What Databricks is</h2>
+<p>Databricks is a unified data and AI platform built on open source projects its founders created: <b>Apache Spark</b> (distributed processing), <b>Delta Lake</b> (table format), and <b>MLflow</b> (ML lifecycle). It runs on AWS, Azure and Google Cloud. The current branding is the <b>Data Intelligence Platform</b>: a lakehouse plus AI features that understand your data's semantics (Genie, AI/BI dashboards, Databricks Assistant).</p>
+
+<h2>Architecture: control plane and compute plane</h2>
+<div class="tbl"><table>
+<tr><th>Plane</th><th>Managed by</th><th>Contains</th></tr>
+<tr><td><b>Control plane</b></td><td>Databricks, in Databricks' cloud account</td><td>Web application, notebooks' source, job scheduler, cluster manager, Unity Catalog metadata, REST APIs</td></tr>
+<tr><td><b>Classic compute plane</b></td><td>Runs in <b>your</b> cloud account and network</td><td>VMs for all-purpose and job clusters, classic SQL warehouses</td></tr>
+<tr><td><b>Serverless compute plane</b></td><td>Runs in <b>Databricks'</b> cloud account, isolated per workspace</td><td>Serverless SQL warehouses, serverless notebooks, jobs and pipelines</td></tr>
+</table></div>
+<p>Terminology: older material calls the compute plane the <b>data plane</b>. Same idea: the control plane runs the interface and orchestration, the data (compute) plane runs your data processing.</p>
+<p>Your data stays in cloud object storage (your S3 bucket, ADLS container or GCS bucket), with Unity Catalog managing access to it.</p>
+
+<h2>Account, workspace, metastore</h2>
+<ul>
+<li><b>Account:</b> the top level. Holds users, groups, service principals, workspaces and Unity Catalog metastores. Managed in the account console.</li>
+<li><b>Workspace:</b> an environment where teams work (notebooks, jobs, clusters, SQL). A company has several, for example dev, test, prod.</li>
+<li><b>Metastore:</b> the top-level Unity Catalog container, one per region, attached to one or more workspaces.</li>
+</ul>
+<h3>Creating a workspace</h3>
+<p>Workspaces are created in the <b>account console</b> (top-right workspace menu, Manage account, then Workspaces, Create workspace). Each workspace lives in <b>one cloud region</b>, so data residency, sovereignty and latency are common reasons to run several workspaces (for example a separate prod workspace in Tokyo for Japanese data), alongside dev/test/prod separation.</p>
+<ul>
+<li><b>Classic workspace:</b> linked to your own cloud account (credentials, storage, network). Supports classic clusters.</li>
+<li><b>Serverless workspace:</b> serverless compute with Databricks-managed default storage; fewer settings to configure.</li>
+</ul>
+<p>An empty workspace costs nothing; you pay when compute runs. A workspace has no DBU cost while nothing runs in it, though a classic workspace can still incur cloud charges in your account. Switch between workspaces with the workspace dropdown in the top bar.</p>
+
+<h2>Core components</h2>
+<div class="tbl"><table>
+<tr><th>Component</th><th>Role</th></tr>
+<tr><td>Apache Spark</td><td>Distributed engine for batch and streaming, in Python (PySpark), SQL, Scala, R</td></tr>
+<tr><td>Photon</td><td>Databricks' vectorized native (C++) query engine. Speeds up SQL and DataFrame workloads with no code change. Always on in SQL warehouses and serverless.</td></tr>
+<tr><td>Delta Lake</td><td>Default table format: Parquet files plus a transaction log, giving ACID, time travel, schema enforcement (<a href="./delta-lake">Delta Lake</a>)</td></tr>
+<tr><td>Unity Catalog</td><td>Unified governance: access control, lineage, auditing, discovery across workspaces (Modules 19, 20)</td></tr>
+<tr><td>Lakeflow</td><td>Data engineering suite. For the exam, distinguish <b>Lakeflow Connect</b> (ingestion), <b>Lakeflow Declarative Pipelines</b> (transformation), <b>Lakeflow Jobs</b> (orchestration)</td></tr>
+<tr><td>Databricks SQL</td><td>SQL warehouses, SQL editor, AI/BI dashboards, alerts, Genie spaces</td></tr>
+<tr><td>Mosaic AI / MLflow</td><td>ML and generative AI (not on this exam beyond recognition)</td></tr>
+<tr><td>Delta Sharing</td><td>Open protocol for sharing live data with other organizations</td></tr>
+</table></div>
+<p>Older material says "Databricks SQL Analytics": that is today's <b>Databricks SQL</b>.</p>
+
+<h2>Storage: DBFS and volumes</h2>
+<p><b>DBFS</b> (Databricks File System) is a legacy abstraction over storage with paths like <code>dbfs:/</code>. The DBFS root and mounts are now deprecated for storing data. The current way to hold files is a <b>Unity Catalog volume</b>, with paths like <code>/Volumes/&lt;catalog&gt;/&lt;schema&gt;/&lt;volume&gt;/path/file.csv</code>. Volumes are governed by Unity Catalog permissions.</p>
+
+<h2>Why the lakehouse beats lake plus warehouse</h2>
+<p>For a shared BI and machine learning dataset, Delta provides a versioned snapshot that readers can query during a write. Unity Catalog adds permissions, lineage, and audit data around that table.</p>
+
+<h2>Getting a workspace</h2>
+<p>There are several ways to get Databricks:</p>
+<ul>
+<li><b>Databricks directly</b> (databricks.com): free trial with <b>Express setup</b> (Databricks manages the cloud infrastructure, serverless) or <b>use an existing cloud account</b> (you control compute and storage in your own AWS, Azure or GCP account).</li>
+<li><b>Through a cloud marketplace:</b> AWS Marketplace and Google Cloud Marketplace list Databricks; billing then goes through your cloud bill.</li>
+<li><b>Azure Databricks:</b> a first-party Azure service, jointly offered by Microsoft and Databricks, created from the Azure portal (workspace name, region, pricing tier, managed resource group). It integrates with Azure Data Factory (batch), Event Hubs, IoT Hub and Kafka (streaming), and Blob Storage and ADLS (storage).</li>
+</ul>
+<h3>Pricing tiers</h3>
+<p><b>Premium</b> and <b>Enterprise</b> on AWS and GCP; Azure has offered <b>Standard</b> and <b>Premium</b> plus a 14-day trial with free DBUs. Role-based access control and Unity Catalog features need Premium or higher.</p>
+<h3>Free Edition for learning</h3>
+<p><b>Databricks Free Edition</b> gives you a free serverless workspace for learning. It replaced the older Community Edition. Some features, such as classic clusters and some admin settings, are not available there, so read the UI sections of this course even if you cannot click them.</p>
+
+<h2>Trace a notebook query</h2>
+<p>You submit a query against a Delta table from a notebook on classic compute. Identify where you edit the notebook, where Spark runs the tasks, and where the table data lives.</p>
+<details><summary>Check your reasoning</summary><p>The workspace is the editing surface. Spark runs the work on the compute plane, and table data and the transaction log live in cloud storage. Unity Catalog governs the table reference and access.</p></details>
+
+<h2>Product reference</h2>
+<p><a href="https://docs.databricks.com/aws/en/getting-started/concepts">Databricks components in the Databricks documentation</a></p>

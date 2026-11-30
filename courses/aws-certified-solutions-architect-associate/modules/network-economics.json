@@ -1,0 +1,70 @@
+[
+  {
+    "task": "4.4",
+    "q": "A private subnet moves 12 TB each month to S3 in the same Region through a NAT gateway. Which route change can avoid eligible NAT processing?",
+    "o": [
+      "Add a public DNS hosted zone for the bucket",
+      "Increase the NAT gateway's idle timeout",
+      "Add a second NAT gateway and split the same S3 traffic evenly",
+      "Add the S3 gateway endpoint to the subnet's route table"
+    ],
+    "a": 3,
+    "e": "The gateway endpoint routes eligible S3 traffic independently of NAT and has no endpoint hourly or data processing charge."
+  },
+  {
+    "task": "4.4",
+    "q": "A shared zonal NAT gateway costs less per hour than gateways in every AZ. Which two effects can reverse or qualify that apparent saving?",
+    "o": [
+      "The number of letters in the VPC ID",
+      "The operational impact of losing the NAT gateway's AZ",
+      "An automatic reduction of NAT processing charges for remote clients",
+      "Cross-AZ traffic charges for clients using the remote gateway",
+      "A mandatory database license per gateway"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "Model inter-AZ bytes and the required availability as well as fixed costs. The cheapest viable design depends on workload and topology."
+  },
+  {
+    "task": "4.4",
+    "q": "A fast-changing personalized page has a near-zero hit ratio. Why might a CDN fail to reduce costs?",
+    "o": [
+      "Most requests still use the origin and the CDN adds delivery or request charges",
+      "CDNs can never deliver any personalized response",
+      "Cache hits increase all origin processing traffic",
+      "A high miss rate removes all origin egress by definition"
+    ],
+    "a": 0,
+    "e": "Estimate actual cacheability, safe cache keys, origin load and delivery charges before projecting savings."
+  },
+  {
+    "task": "4.4",
+    "q": "A NAT instance appears cheaper than a managed NAT gateway on a spreadsheet. Which two costs or requirements should the team add?",
+    "o": [
+      "Savings from ignoring failed connections",
+      "Patching, failover and recovery ownership for the instance",
+      "A rule that managed NAT has zero usage charges",
+      "Measured traffic throughput, capacity and transfer charges",
+      "A guarantee that a single small instance handles any future peak"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "The alternatives differ in operational ownership, throughput and availability. Compare the full cost of a design that satisfies the same requirement."
+  },
+  {
+    "task": "4.4",
+    "q": "A global application frequently requests a dynamic per-user response and a public static stylesheet. Where is edge caching most likely to reduce origin work safely?",
+    "o": [
+      "Forward a unique tracking value in the stylesheet cache key for every visitor",
+      "Disable all caching to preserve freshness of one personalized response",
+      "Cache all personalized responses under the same public key",
+      "Cache the shared stylesheet with an appropriate versioned key and TTL"
+    ],
+    "a": 3,
+    "e": "Shared stable assets are good cache candidates. Keep private responses isolated and handle updates through versioning or invalidation."
+  }
+]

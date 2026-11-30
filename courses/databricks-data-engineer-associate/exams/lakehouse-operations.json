@@ -1,0 +1,542 @@
+[
+  {
+    "domain": "ingestion",
+    "q": "Loyalty data is extracted from a relational database with a JDBC query that filters on created_at. A member changes their email six months after joining. Why can this increment miss the change?",
+    "o": [
+      "The original creation time stays outside the new extraction window.",
+      "JDBC queries cannot read updated rows from a relational table.",
+      "Delta automatically rejects changes to string fields.",
+      "The connector must use a new username for each extract."
+    ],
+    "a": 0,
+    "e": "A creation timestamp captures inserts but can stay fixed across updates. A reliable last-modified watermark or source change feed can surface later edits. The connection protocol and target column type do not fix the selection predicate."
+  },
+  {
+    "domain": "jobs",
+    "q": "A receipt notebook times out after writing its daily rows, and an automatic retry may run it again. Which write strategy protects daily totals from duplicates?",
+    "o": [
+      "Increase the retry delay but retain the unconditional append.",
+      "Merge on a stable receipt key with deterministic updates and inserts.",
+      "Append each retry with a different run ID and sum every row.",
+      "Change the notebook to another compute cluster for each attempt."
+    ],
+    "a": 1,
+    "e": "A deterministic upsert can safely replay the same receipts when the first write already committed. Extra delays, unique attempt labels or fresh compute do not remove the duplicate effects of an append."
+  },
+  {
+    "domain": "jobs",
+    "q": "Delivery and inventory extracts are independent, and a reconciliation task needs both outputs. Which task graph starts reconciliation as soon as both extracts succeed?",
+    "o": [
+      "Depend delivery on inventory and reconciliation only on delivery.",
+      "Give reconciliation only a delivery dependency and configure extra retries.",
+      "Launch all three tasks without dependencies using a common schedule.",
+      "Give reconciliation two upstream dependencies with All succeeded, leaving the extracts independent."
+    ],
+    "a": 3,
+    "e": "Two independent source tasks can run in parallel, and the join point waits for both successes. Serializing them adds an unnecessary delay. Retries and a shared schedule do not enforce both prerequisites."
+  },
+  {
+    "domain": "cicd",
+    "q": "A production bundle target specifies git.branch: main. An engineer tries a normal production-mode deployment from a feature branch. What check should they expect?",
+    "o": [
+      "The CLI checks the current branch against the configured production branch.",
+      "The job runs against main but deploys the feature configuration without checking.",
+      "The CLI automatically merges the feature branch into main.",
+      "The production target pushes the feature branch as a tagged release."
+    ],
+    "a": 0,
+    "e": "Production mode can validate the configured Git branch before deployment. The check does not merge, push, or tag code on the engineer's behalf."
+  },
+  {
+    "domain": "transformation",
+    "q": "A discount table has one row per (store_id, sku). A price table has one row per (store_id, sku) as well. Joining only on sku produces plausible prices but too many rows. Which correction preserves the intended grain?",
+    "o": [
+      "Replace the join with a UNION ALL of both tables.",
+      "Use a cross join and sort by store_id.",
+      "Keep the sku join and take DISTINCT price only.",
+      "Join on both store_id and sku."
+    ],
+    "a": 3,
+    "e": "The composite key identifies a store-specific product price. Matching only the product pairs records across stores. Sorting or deduplicating the output cannot reliably restore the intended relationships."
+  },
+  {
+    "domain": "governance",
+    "q": "Before removing a discount field, the retailer wants to identify downstream Unity Catalog tables that consumed it through supported Databricks queries. Where should the engineer look?",
+    "o": [
+      "Column-level lineage for the field in Catalog Explorer",
+      "The warehouse's auto-stop setting",
+      "Only the schema owner's membership list",
+      "The catalog's list of storage credentials"
+    ],
+    "a": 0,
+    "e": "Lineage records observed data dependencies and can show downstream use of a column for supported workloads. Credentials describe storage access, compute settings manage capacity, and ownership lists describe principals."
+  },
+  {
+    "domain": "jobs",
+    "q": "An inventory snapshot run overlaps the next scheduled start. The job must never process two snapshots concurrently, and the new run should wait instead of being skipped when the limit is reached. Which settings fit?",
+    "o": [
+      "Increase maximum concurrent runs to two and disable retries.",
+      "Disable queueing and add a longer task timeout.",
+      "Allow concurrent runs and set the same run name for every snapshot.",
+      "Set maximum concurrent runs to one and enable job queueing."
+    ],
+    "a": 3,
+    "e": "The concurrency limit bounds simultaneous executions. Queueing lets an eligible run wait when the limit is reached. A timeout, retry count or run name does not serialize pending starts."
+  },
+  {
+    "domain": "governance",
+    "q": "An ABAC masking policy matches only columns carrying the governed tag classification=loyalty_id. A newly added member_number column contains a loyalty identifier but has no matching tag. What should the steward do to bring that column under this policy?",
+    "o": [
+      "Rename the column to loyalty_id without applying a tag.",
+      "Restart the SQL warehouse until the policy detects the data pattern.",
+      "Attach a descriptive comment containing the word loyalty.",
+      "Apply the matching governed tag to the column and verify the policy scope."
+    ],
+    "a": 3,
+    "e": "The policy matches the configured tag condition. A similar name, a comment, or warehouse restart does not apply a governed tag. Testing with the intended principal confirms the effective policy."
+  },
+  {
+    "domain": "ingestion",
+    "q": "A supplier corrects yesterday's file by replacing its contents at the same path. A standard COPY INTO command had already loaded the original. What should the engineer expect on a normal rerun?",
+    "o": [
+      "The previously loaded file is skipped, so corrections need an explicit processing strategy.",
+      "The modification timestamp causes COPY INTO to overwrite the target table.",
+      "Both old and new contents are removed by schema enforcement.",
+      "The target rows are updated wherever the supplier's primary keys match."
+    ],
+    "a": 0,
+    "e": "COPY INTO tracks previously loaded files and skips them by default even if their contents change. It does not reconcile corrections by business key. An explicit correction feed and merge can handle updates."
+  },
+  {
+    "domain": "platform",
+    "q": "A regional retail team creates a second workspace attached to the same Unity Catalog metastore. Its data catalog is accessible from both workspaces. How should its analysts read the same sales table?",
+    "o": [
+      "Use the same catalog.schema.table name from either workspace with the necessary permissions.",
+      "Copy the table to each workspace's notebook folder first.",
+      "Create a new metastore and replay the transaction log for every query.",
+      "Mount one workspace's compute storage inside the other workspace."
+    ],
+    "a": 0,
+    "e": "Unity Catalog registers the table in the shared metastore. Catalog access, usage privileges and table permissions govern the read. A workspace does not need its own copy of the data."
+  },
+  {
+    "domain": "jobs",
+    "q": "A validation task produces an integer discrepancy count. The exception branch should run only when the count is greater than 10. Which If/else expression uses the validation task's value?",
+    "o": [
+      "{{tasks.validate.values.discrepancies}} == 'nonzero'",
+      "{{job.run_id}} > 10",
+      "{{job.parameters.threshold}} == 10 without referencing the measured count",
+      "{{tasks.validate.values.discrepancies}} > 10"
+    ],
+    "a": 3,
+    "e": "The dynamic reference reads the named value from the validate task, and the greater-than operator compares numeric values. A run ID, fixed threshold or string label does not measure discrepancies."
+  },
+  {
+    "domain": "jobs",
+    "q": "A reporting job launches exactly one hour apart throughout the year. In the local time zone, the daylight-saving transition can skip or repeat a wall-clock hour. Which schedule avoids those clock changes?",
+    "o": [
+      "Configure an hourly schedule in UTC.",
+      "Use a daily schedule with 24 retries.",
+      "Use the local time zone and double the task timeout.",
+      "Trigger the job whenever its output table changes."
+    ],
+    "a": 0,
+    "e": "UTC has no daylight-saving clock changes, so an hourly schedule in UTC follows absolute hours. Timeouts and retries affect execution, and an output-table trigger is data-driven."
+  },
+  {
+    "domain": "troubleshooting",
+    "q": "A large liquid-clustered receipts table changes from store-based to date-based lookup patterns. After changing its clustering keys, the team wants existing records reorganized on the new keys, including previously clustered data. Which maintenance operation should it choose on a supported runtime?",
+    "o": [
+      "ANALYZE TABLE receipts COMPUTE STATISTICS",
+      "DESCRIBE DETAIL receipts",
+      "VACUUM receipts",
+      "OPTIMIZE receipts FULL"
+    ],
+    "a": 3,
+    "e": "A full optimize reclusters existing data for a liquid-clustered table, including previously clustered files. VACUUM removes old files, ANALYZE gathers statistics, and DESCRIBE displays metadata."
+  },
+  {
+    "domain": "cicd",
+    "q": "Two engineers edit different tasks in the same bundle. A notebook passes in a personal workspace, but the integrated changes have not run together. What should happen before production promotion?",
+    "o": [
+      "Change the production job in the UI and skip the bundle to preserve the passing notebook.",
+      "Deploy the reviewed combined revision to a test target and run integration checks there.",
+      "Create a new production job for each test with an unrelated Git revision.",
+      "Promote each engineer's uncommitted workspace files independently."
+    ],
+    "a": 1,
+    "e": "The test deployment exercises the exact integrated revision and its resource configuration. Personal runs miss those interactions, and manual production edits disconnect deployed settings from versioned source."
+  },
+  {
+    "domain": "cicd",
+    "q": "A store backfill must process a different business date at each invocation of a deployed job. Which input should the release team expose?",
+    "o": [
+      "A bundle variable baked into the notebook path at deployment",
+      "A new Git branch named after each business date",
+      "A separate bundle target for every date",
+      "A job parameter the caller can override at run time"
+    ],
+    "a": 3,
+    "e": "Job parameters vary between runs of the same deployment. Bundle variables resolve during deployment. Branches and targets are unnecessary for a date supplied by an operator."
+  },
+  {
+    "domain": "ingestion",
+    "q": "Store exports normally send a JSON loyalty_points field as an integer. A malformed upstream field arrives as the string 'bonus'. Under a fixed INT schema with rescued data enabled, where should an engineer look for the unexpected value?",
+    "o": [
+      "The Auto Loader checkpoint's last processed offset",
+      "The affected record's rescued-data field",
+      "The target table's DESCRIBE HISTORY operation field",
+      "The Delta table's numeric column with the value converted to zero"
+    ],
+    "a": 1,
+    "e": "The rescued-data field retains values that cannot be parsed under the expected type. A checkpoint tracks progress, table history records operations, and an invalid integer does not become zero."
+  },
+  {
+    "domain": "transformation",
+    "q": "A daily dashboard must include every shop, even when no sales occurred. It left joins shops to sales, then applies WHERE sales.sale_date = current_date(). Shops without sales disappear. How can the engineer keep them?",
+    "o": [
+      "Change the final projection to DISTINCT shop_id.",
+      "Keep the WHERE clause and use COUNT(*) instead of SUM(amount).",
+      "Move the date condition into the join condition or prefilter sales before the left join.",
+      "Sort missing sale dates first inside the WHERE clause."
+    ],
+    "a": 2,
+    "e": "A filter on the right side after a left join rejects null-extended rows. Filtering the sales relation first preserves unmatched shops. A projection or aggregate cannot bring back eliminated rows."
+  },
+  {
+    "domain": "governance",
+    "q": "A store manager should see the same returns table as head office, limited to the rows belonging to their region. Which control can enforce this across queries against the table?",
+    "o": [
+      "A column mask on the transaction amount alone",
+      "A default dashboard filter that users may clear",
+      "A Unity Catalog row filter evaluated for the querying principal",
+      "A column comment describing the assigned region"
+    ],
+    "a": 2,
+    "e": "A table row filter determines which rows the principal may see. Dashboard controls and comments provide no table-level enforcement. Masking an amount changes a field's displayed value while leaving the row visible."
+  },
+  {
+    "domain": "transformation",
+    "q": "A spark DataFrame contains orders with an array named coupons. The analyst wants one row per coupon and a row with a null coupon for orders with no coupons. Which transformation fits?",
+    "o": [
+      "size(coupons)",
+      "array_distinct(coupons)",
+      "explode_outer(coupons)",
+      "explode(coupons)"
+    ],
+    "a": 2,
+    "e": "explode_outer expands the elements while preserving null or empty arrays with a null output. Ordinary explode produces no output for such arrays. Size and array_distinct leave one value per input row."
+  },
+  {
+    "domain": "governance",
+    "q": "A retail analyst can read a table through a grant to analysts on its parent schema. The owner revokes a direct SELECT grant on the table from that individual, yet querying still works. Why?",
+    "o": [
+      "A table owner must rename the schema to clear permission caches.",
+      "Revocations only take effect after VACUUM.",
+      "A SELECT privilege can never be revoked on a managed table.",
+      "The analyst still receives SELECT through group membership and the inherited schema grant."
+    ],
+    "a": 3,
+    "e": "Effective access can come from more than one grant. Removing the direct path leaves the group and schema path active. File maintenance and schema naming are unrelated to the privilege evaluation."
+  },
+  {
+    "domain": "ingestion",
+    "q": "Two independent Auto Loader queries read tills and website clicks from different paths. Each writes to its own Delta table. Which checkpoint layout supports independent recovery?",
+    "o": [
+      "A new empty checkpoint directory at every scheduled run",
+      "The input directory itself as a shared checkpoint for both queries",
+      "One common checkpoint directory because both targets use Delta",
+      "One persistent checkpoint directory per query"
+    ],
+    "a": 3,
+    "e": "A checkpoint belongs to a particular streaming query and records its progress and state. Replacing it discards that continuity. Sharing it between independent inputs mixes incompatible state."
+  },
+  {
+    "domain": "troubleshooting",
+    "q": "The final stage of an inventory export has one long task and otherwise idle workers. The notebook uses coalesce(1) before writing, and the downstream reader accepts many files. What should change first?",
+    "o": [
+      "Remove the forced single output partition and allow parallel writes.",
+      "Increase the SQL warehouse auto-stop interval.",
+      "Add workers while retaining the same one-task stage.",
+      "Move the write into a one-iteration loop."
+    ],
+    "a": 0,
+    "e": "coalesce(1) funnels the output through one partition. Restoring parallel output allows multiple tasks to use the workers. Additional idle workers, longer uptime or a loop do not increase that stage's parallelism."
+  },
+  {
+    "domain": "ingestion",
+    "q": "A distributor adds a second CSV layout to a volume. Before modifying the live receipt table, the team wants COPY INTO to check all candidate rows for parsing and schema problems. Which clause fits?",
+    "o": [
+      "FILES = ('ALL')",
+      "COPY_OPTIONS ('force' = 'true')",
+      "VALIDATE ALL",
+      "COPY_OPTIONS ('mergeSchema' = 'true')"
+    ],
+    "a": 2,
+    "e": "VALIDATE ALL checks the incoming rows without writing them. Force requests reloading, FILES selects specific names, and mergeSchema changes schema-evolution behavior."
+  },
+  {
+    "domain": "governance",
+    "q": "A data steward wants analysts to inspect which group has table grants before assigning another grant. The steward has permission to inspect all grants. Which command shows the existing assignments?",
+    "o": [
+      "DESCRIBE DETAIL retail.gold.sales",
+      "SHOW GRANTS ON TABLE retail.gold.sales",
+      "SHOW COLUMNS IN retail.gold.sales",
+      "DESCRIBE HISTORY retail.gold.sales"
+    ],
+    "a": 1,
+    "e": "SHOW GRANTS lists privilege assignments. Table history lists operations, SHOW COLUMNS describes fields, and DESCRIBE DETAIL returns table metadata."
+  },
+  {
+    "domain": "troubleshooting",
+    "q": "A delivery-report job suddenly fails after morning deployment. Its graph shows the dashboard task skipped and the upstream SQL task failed. Where should diagnosis start?",
+    "o": [
+      "Open the first failed upstream SQL task's output and error details for that run.",
+      "Grant every dashboard reader additional catalog privileges.",
+      "Increase dashboard refresh frequency to rerun skipped work.",
+      "Replace the dashboard task because it was last in the graph."
+    ],
+    "a": 0,
+    "e": "The skipped task may be a consequence of a failed dependency. The upstream task's error gives evidence about the primary failure. Dashboard permissions and scheduling should be changed only if they address the cause."
+  },
+  {
+    "domain": "transformation",
+    "q": "A PySpark transformation calls receipts.withColumn('net', col('gross') - col('tax')), then immediately writes receipts. The new column is missing. What change persists net?",
+    "o": [
+      "Assign or chain the returned DataFrame and write that result.",
+      "Persist the original DataFrame in memory before calling withColumn.",
+      "Call count() before writing the original DataFrame.",
+      "Enable schema inference during the read and keep the write unchanged."
+    ],
+    "a": 0,
+    "e": "DataFrame transformations return a new logical plan. Writing the original reference still executes its original plan. Evaluating or caching that original plan does not append the new expression."
+  },
+  {
+    "domain": "ingestion",
+    "q": "A gateway-based Lakeflow Connect SQL Server pipeline shows its gateway capturing changes, yet the destination table has stopped advancing. Which component should be checked next?",
+    "o": [
+      "The SQL warehouse that the reporting dashboard uses",
+      "The ingestion pipeline that applies staged changes to destination tables",
+      "A second gateway pointing directly at the destination table",
+      "The local Git folder that contains the report definitions"
+    ],
+    "a": 1,
+    "e": "In this setup the gateway stages captured changes and the ingestion pipeline applies them. A reporting warehouse reads the published data. Adding another gateway does not apply the existing staged changes."
+  },
+  {
+    "domain": "platform",
+    "q": "At closing time, two queries read the same Delta sales table. A correction commits after query A starts and before query B starts. Which result is consistent with Delta snapshot isolation?",
+    "o": [
+      "A must incorporate the correction midway through its scan.",
+      "A can keep reading its original snapshot while B sees the committed correction.",
+      "Both queries must wait until the writer releases every data file.",
+      "The writer must make a second table and redirect B to it."
+    ],
+    "a": 1,
+    "e": "Each reader sees a consistent table snapshot. A later reader can see a newer commit while the earlier reader finishes against its original files."
+  },
+  {
+    "domain": "transformation",
+    "q": "An inventory system defines a stock record by both product and depot. Repeated input rows for the same key have identical measurements. Which PySpark expression removes those repeats without discarding other depots?",
+    "o": [
+      "stock.orderBy('product_id', 'depot_id')",
+      "stock.select('product_id').distinct()",
+      "stock.dropDuplicates(['product_id', 'depot_id'])",
+      "stock.dropDuplicates(['product_id'])"
+    ],
+    "a": 2,
+    "e": "Deduplicating on the full business key retains one record per product and depot. Product-only operations lose depot distinctions, while sorting leaves duplicates intact."
+  },
+  {
+    "domain": "transformation",
+    "q": "One store reports receipt totals of 10, 20, and NULL. The query uses AVG(total) with no imputation step. Which result should appear?",
+    "o": [
+      "NULL",
+      "30",
+      "15",
+      "10"
+    ],
+    "a": 2,
+    "e": "AVG ignores null inputs, so the calculation is (10 + 20) / 2. Treating the missing report as zero would change the denominator, and returning 30 would omit the division."
+  },
+  {
+    "domain": "troubleshooting",
+    "q": "A Spark stage groups transactions into only two shuffle partitions on a cluster with many idle cores. Both tasks process similarly sized inputs and spill. Which change addresses this pattern?",
+    "o": [
+      "Salt one hot store key even though both tasks receive balanced amounts.",
+      "Increase the number of shuffle partitions or use automatic shuffle partition sizing, then compare stage metrics.",
+      "Reduce the partition count to one to keep related data together.",
+      "Increase driver memory while leaving the oversized executor partitions unchanged."
+    ],
+    "a": 1,
+    "e": "The work is balanced across too few partitions. More appropriately sized tasks can use available cores and reduce per-task memory pressure. The observations do not indicate a single skewed key or a driver-only problem."
+  },
+  {
+    "domain": "transformation",
+    "q": "Sales amounts arrive as strings including '49.95' and 'price pending'. The silver load must keep every row while flagging unparseable amounts. Which expression can produce the numeric field without aborting on that malformed string?",
+    "o": [
+      "coalesce(raw_amount, '0.00')",
+      "cast(raw_amount AS DECIMAL(12,2)) with ANSI errors enabled",
+      "length(raw_amount)",
+      "try_cast(raw_amount AS DECIMAL(12,2))"
+    ],
+    "a": 3,
+    "e": "For this supported conversion, try_cast returns NULL when the text is invalid. The raw column can be retained for review. Coalesce only replaces null inputs, while length measures text and a strict cast can fail."
+  },
+  {
+    "domain": "transformation",
+    "q": "A dashboard should calculate sell-through from the current contents of two small Delta tables at query time. It needs a reusable SQL name but no stored result or refresh schedule. Which object fits?",
+    "o": [
+      "A materialized view refreshed nightly",
+      "A streaming table ingesting an append-only source",
+      "A persistent view",
+      "A table populated once by CTAS"
+    ],
+    "a": 2,
+    "e": "A persistent view stores the query definition and evaluates it against the underlying tables when read. CTAS creates stored rows, while a materialized view and streaming table maintain stored results."
+  },
+  {
+    "domain": "ingestion",
+    "q": "A supplier directory contains receipts and reference catalogs in CSV format. Both use a header row, but only receipt files match receipt_*.csv. How can a COPY INTO receipt load avoid trying to parse the catalogs?",
+    "o": [
+      "Select matching files with PATTERN and configure the CSV header reader option.",
+      "Specify the target columns and allow both file families into the load.",
+      "Set mergeSchema to false and treat every CSV as a receipt.",
+      "Raise the number of output partitions until catalogs are excluded."
+    ],
+    "a": 0,
+    "e": "PATTERN constrains which file names the command reads. Header handling controls the parsing of selected files. Schema enforcement, partition count and target column lists do not select file names."
+  },
+  {
+    "domain": "transformation",
+    "q": "Daily sales must be reported at store grain, while a drill-down should retain each receipt. Which SQL expression adds each store's total to every receipt row?",
+    "o": [
+      "ROW_NUMBER() OVER (PARTITION BY store_id ORDER BY amount)",
+      "SUM(amount) OVER (PARTITION BY store_id)",
+      "SUM(amount) GROUP BY store_id",
+      "SUM(DISTINCT amount) OVER ()"
+    ],
+    "a": 1,
+    "e": "A partitioned window aggregates over the store while retaining the detail rows. GROUP BY reduces them, the empty window would combine stores, and a row number supplies a rank rather than a sum."
+  },
+  {
+    "domain": "ingestion",
+    "q": "A store receipt contains nested line items. Two downstream teams disagree about how to flag promotional items. What should the bronze ingestion preserve so both teams can replay their logic?",
+    "o": [
+      "Only the first team's final promotional-item totals",
+      "Only the most recent receipt per store",
+      "The original receipt payload and enough source metadata to identify its origin",
+      "A sample of the lines that passed the current promotion rule"
+    ],
+    "a": 2,
+    "e": "A replayable bronze layer retains source-level detail. Aggregates, latest-only rows and filtered samples discard information needed to reconstruct another interpretation."
+  },
+  {
+    "domain": "transformation",
+    "q": "A holiday promotion batch sends two different updates for SKU 51. Both match the same existing inventory row and satisfy an unconditional WHEN MATCHED THEN UPDATE. What should the engineer do before MERGE?",
+    "o": [
+      "Change the target to a managed table to make the later value take priority.",
+      "Resolve the competing changes by business sequence to one update per target key.",
+      "Add an ORDER BY to the MERGE source and let each match overwrite the preceding one.",
+      "Add more executors so both matching updates can run simultaneously."
+    ],
+    "a": 1,
+    "e": "Multiple competing updates make the intended target value ambiguous. Derive a single deterministic source record per SKU before the merge. Physical ordering, concurrency and storage management do not establish the winning change."
+  },
+  {
+    "domain": "troubleshooting",
+    "q": "A daily receipts job takes an hour longer than yesterday. Its stage durations are unchanged, but the run details show most of the extra time before the first task starts. What should the engineer investigate first?",
+    "o": [
+      "The query's shuffle partition count",
+      "Skew in the longest running shuffle stage",
+      "Queueing and compute acquisition delays before task execution",
+      "A new column on the Delta target"
+    ],
+    "a": 2,
+    "e": "The extra time occurs before Spark stages begin. Queue and compute startup timing can explain that gap. Stage metrics and SQL tuning are more relevant when actual task execution has slowed."
+  },
+  {
+    "domain": "ingestion",
+    "q": "A wholesaler's REST API returns a page of products and a next_cursor. The ingestion task can fail between fetching a page and committing it to Delta. Which design makes a retry recoverable?",
+    "o": [
+      "Start from the last page number inferred from the count of rows in Delta.",
+      "Keep only the current cursor in a Python variable and append every page.",
+      "Commit the page idempotently using stable keys, then durably advance the cursor.",
+      "Advance the cursor before making each request to avoid repeated requests."
+    ],
+    "a": 2,
+    "e": "Saving the cursor after the data avoids skipping an uncommitted page. If recording the cursor fails, an idempotent write handles the replay. Row counts cannot reliably identify a cursor."
+  },
+  {
+    "domain": "platform",
+    "q": "A merchandising notebook spends most of its time reading a large Delta table into a Spark DataFrame. The engineer doubles the number of worker nodes. Which part of this workload can use the new nodes?",
+    "o": [
+      "Parsing a single local configuration file with ordinary Python",
+      "Python statements evaluated only on the driver",
+      "Executor tasks that scan different input partitions",
+      "The notebook widget that collects the reporting date"
+    ],
+    "a": 2,
+    "e": "Spark schedules partitioned work on executors. Ordinary Python statements and notebook controls on the driver do not automatically become distributed when workers are added."
+  },
+  {
+    "domain": "governance",
+    "q": "The finance catalog is bound exclusively to the production workspace. An analyst with catalog and schema usage and table SELECT tries reading it from the development workspace attached to the same metastore. What happens?",
+    "o": [
+      "SELECT grants access from every workspace despite the binding.",
+      "The catalog binding prevents access from the development workspace.",
+      "The analyst can access the catalog by omitting its name from the query.",
+      "Databricks creates a writable replica in the development workspace."
+    ],
+    "a": 1,
+    "e": "Workspace bindings limit which workspaces can access the catalog even when individual grants exist. Name resolution or a common metastore cannot bypass the binding."
+  },
+  {
+    "domain": "governance",
+    "q": "An external partner owns a Delta directory and controls whether its underlying files are deleted. The retailer may register and query it but must leave the storage lifecycle with the partner. Which registration fits?",
+    "o": [
+      "A volume created inside the Delta table's data path",
+      "An external table referencing the authorized existing location",
+      "A temp view over literal sample records",
+      "A managed table populated with a full copy in the retailer's managed storage"
+    ],
+    "a": 1,
+    "e": "An external table registers an existing data location while its files remain externally managed. A managed copy has its own lifecycle. A sample view cannot expose the full dataset, and overlapping a volume with table storage is inappropriate."
+  },
+  {
+    "domain": "jobs",
+    "q": "A promotion reconciliation job should alert the on-call team when it runs longer than 20 minutes but continue processing. Which configuration meets both requirements?",
+    "o": [
+      "Set an expected-duration warning and configure a duration warning notification.",
+      "Set the job's maximum concurrency to 20.",
+      "Add a second scheduled trigger at the 20-minute mark.",
+      "Set a 20-minute timeout and disable retries."
+    ],
+    "a": 0,
+    "e": "An expected-duration warning can generate a notification while the run continues. A timeout ends the run. Schedule and concurrency settings control starts, not elapsed-time alerts."
+  },
+  {
+    "domain": "jobs",
+    "q": "The overnight retail pipeline must refresh one published AI/BI dashboard only after its aggregate table finishes updating. What expresses this dependency in Lakeflow Jobs?",
+    "o": [
+      "Add a dashboard task downstream of the aggregate task.",
+      "Increase the dashboard warehouse size until refresh order becomes predictable.",
+      "Set the dashboard to refresh at the aggregate's average completion time.",
+      "Run the dashboard and aggregate as parallel root tasks."
+    ],
+    "a": 0,
+    "e": "A dependent dashboard task follows the successful upstream update. A fixed time, parallel start or faster warehouse cannot guarantee the aggregate is current."
+  },
+  {
+    "domain": "cicd",
+    "q": "The release pipeline previously deployed a bundle to staging. A test now needs to execute its resource key inventory_check on staging. Which CLI command expresses that action?",
+    "o": [
+      "databricks bundle deploy -t inventory_check staging",
+      "databricks bundle validate -t staging inventory_check",
+      "databricks bundle schema inventory_check",
+      "databricks bundle run -t staging inventory_check"
+    ],
+    "a": 3,
+    "e": "bundle run invokes an existing deployed resource for the selected target. Validation inspects configuration, deployment publishes resources, and schema describes the bundle configuration model."
+  }
+]

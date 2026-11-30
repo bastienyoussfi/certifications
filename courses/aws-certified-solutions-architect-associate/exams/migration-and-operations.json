@@ -1,0 +1,894 @@
+[
+  {
+    "task": "1.2",
+    "q": "Only the application tier should reach PostgreSQL. Auto Scaling replaces application instances every day. What keeps the allowed source accurate?",
+    "o": [
+      "Copy individual instance public addresses into the database ACL daily",
+      "Give the database subnet a public IP allocation setting",
+      "Reference the application security group in the database group's inbound database-port rule",
+      "Allow the public ALB listener port from the internet at the database"
+    ],
+    "a": 2,
+    "e": "Membership tracks the changing application fleet while keeping the permitted protocol and port narrow.",
+    "domain": "secure"
+  },
+  {
+    "task": "4.4",
+    "q": "A public download site serves one popular binary millions of times. Which two inputs matter most when evaluating CloudFront savings?",
+    "o": [
+      "Expected edge hit ratio for the binary",
+      "Comparable viewer delivery, origin requests and origin transfer costs",
+      "Number of unrelated EBS volumes",
+      "The database's password rotation interval",
+      "The exact name of the billing IAM group"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Hits reduce origin work, while edge delivery still costs money. Compare the whole delivery path with the original bill.",
+    "domain": "cost"
+  },
+  {
+    "task": "4.4",
+    "q": "A partner floods a public API with optional refresh calls each Monday. Legitimate paid traffic must continue, and compute cost rises with every request. What design bounds discretionary demand?",
+    "o": [
+      "Apply appropriate per-consumer throttling and have clients respect backoff",
+      "Retry every throttled call immediately and indefinitely",
+      "Disable caching on all responses",
+      "Increase every backend quota without changing callers"
+    ],
+    "a": 0,
+    "e": "Rate and burst controls can protect shared capacity. A deliberate retry policy keeps rejected work from creating another spike.",
+    "domain": "cost"
+  },
+  {
+    "task": "3.4",
+    "q": "A new container fleet runs out of private addresses during deployments that temporarily double task count. Which two factors should inform a subnet redesign?",
+    "o": [
+      "Peak ENI and address demand including overlapping deployments",
+      "A promise that DNS will manufacture unused IPv4 addresses",
+      "The length of container image names",
+      "Number of open support cases",
+      "Room for growth and nonoverlap with connected networks"
+    ],
+    "a": [
+      0,
+      4
+    ],
+    "e": "Plan address space for peak placement and routing constraints, also allowing for AWS-reserved addresses and infrastructure.",
+    "domain": "performance"
+  },
+  {
+    "task": "1.1",
+    "q": "A new operations lead inherits the root password for a standalone AWS account. Which two actions support secure routine administration?",
+    "o": [
+      "Create a federated administrative path for routine work",
+      "Configure an EC2 instance profile as the account owner",
+      "Generate permanent root access keys for CLI use",
+      "Protect root access with MFA",
+      "Give each operator a copy of the root password"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "Protect highly privileged root use and delegate everyday operations to attributable identities with temporary access.",
+    "domain": "secure"
+  },
+  {
+    "task": "1.2",
+    "q": "A service owner rotates a database secret. An existing application fetches it once at startup and continues opening connections with the old value. What change supports rotation?",
+    "o": [
+      "Pin the application permanently to the previous Secrets Manager version",
+      "Rotate the stored password on schedule while leaving the database password unchanged",
+      "Increase the pool lifetime so existing connections avoid rotation as long as possible",
+      "Refresh the cached credential on a bounded schedule and retry authentication with the current value"
+    ],
+    "a": 3,
+    "e": "The client must obtain the new password to establish new connections. A managed secret store alone cannot refresh process memory.",
+    "domain": "secure"
+  },
+  {
+    "task": "3.5",
+    "q": "The processing team needs Kafka client compatibility and independent consumer-group offsets without operating Kafka brokers itself. Which ingestion platform best fits?",
+    "o": [
+      "Data Firehose used as the Kafka consumer-group coordinator",
+      "Kinesis Data Streams with no Kafka-compatible client adaptation",
+      "SQS FIFO presented to clients as Kafka brokers",
+      "Amazon Managed Streaming for Apache Kafka"
+    ],
+    "a": 3,
+    "e": "MSK provides managed Kafka infrastructure and the Kafka consumer model required by the existing applications.",
+    "domain": "performance"
+  },
+  {
+    "task": "4.2",
+    "q": "A periodic job needs 30 seconds of compute a few times a day. There is no host-level dependency or persistent local state. What is a suitable cost comparison against an always-on VM?",
+    "o": [
+      "Commit to a continuously running VM before measuring whether the job stays sparse",
+      "Lambda invocation and duration charges for the actual events",
+      "Compare a 24/7 single-task container at peak size while ignoring its idle hours",
+      "Assume reserved Lambda concurrency alone reduces compute charges per second"
+    ],
+    "a": 1,
+    "e": "A short sparse workload may avoid idle charges through per-use execution. Benchmark memory, duration and ancillary services.",
+    "domain": "cost"
+  },
+  {
+    "task": "1.1",
+    "q": "An organization wants repeatable governed accounts, centralized audit logs and controls when teams provision new accounts. Which service best fits the starting point?",
+    "o": [
+      "Amazon Cognito user pools",
+      "AWS Certificate Manager",
+      "Amazon Inspector",
+      "AWS Control Tower"
+    ],
+    "a": 3,
+    "e": "Control Tower establishes a landing zone and account governance using Organizations and related services.",
+    "domain": "secure"
+  },
+  {
+    "task": "2.2",
+    "q": "A retailer needs a functional secondary Region serving test traffic at reduced capacity and capable of scaling during failover. Which strategy matches?",
+    "o": [
+      "Warm standby",
+      "Backup and restore only",
+      "Full active-active at both sites",
+      "Pilot light with data only"
+    ],
+    "a": 0,
+    "e": "Warm standby already runs a functional stack, reducing the amount to build at failover while costing less than full capacity.",
+    "domain": "resilient"
+  },
+  {
+    "task": "4.1",
+    "q": "Backups preserve a test environment indefinitely. The recovery owner only requires 14 days and has validated restores. What change addresses recurring cost?",
+    "o": [
+      "Archive active database volumes without a restore test",
+      "Disable every backup job including production",
+      "Apply the approved retention policy to recovery points and account for separately managed snapshots",
+      "Keep all old backups but reduce the alert frequency"
+    ],
+    "a": 2,
+    "e": "Align retention with recovery requirements and identify copies outside the automated policy before expecting savings.",
+    "domain": "cost",
+    "unscored": true
+  },
+  {
+    "task": "4.1",
+    "q": "Archive reads vary unpredictably by object, recent objects must remain instantly readable and the team cannot forecast hot versus cold keys. What should it evaluate?",
+    "o": [
+      "Use only a weekly full copy on EBS",
+      "Delete and reupload all objects each time they are read",
+      "S3 Intelligent-Tiering with suitable tiers, object sizes and monitoring costs",
+      "Immediately transition all objects to Deep Archive"
+    ],
+    "a": 2,
+    "e": "Intelligent-Tiering can adapt placement to access behavior. Optional archive tiers and monitoring charges affect suitability.",
+    "domain": "cost"
+  },
+  {
+    "task": "4.1",
+    "q": "A data lake ingests 20 million tiny JSON objects each month and analysts read entire daily partitions. What change can reduce request overhead and analytical storage costs?",
+    "o": [
+      "Compact the files into appropriately sized partitioned Parquet objects after validating retention needs",
+      "Increase the frequency of lifecycle transitions per object",
+      "Store each JSON property in its own new object",
+      "Maintain an uncompressed duplicate for every single read"
+    ],
+    "a": 0,
+    "e": "Fewer columnar objects reduce request count and scanned bytes. Preserve any required raw records and cost the transformation.",
+    "domain": "cost"
+  },
+  {
+    "task": "4.2",
+    "q": "A team is comparing two batch fleets. The cheaper hourly fleet loses many partially finished jobs. Which metric best compares economics?",
+    "o": [
+      "The number of different AZ labels",
+      "The lowest single listed instance-hour price",
+      "Only the count of launched workers",
+      "Total compute and retry cost per successful completed job"
+    ],
+    "a": 3,
+    "e": "Retries and lost work can erase hourly savings. Completed output makes the comparison meaningful.",
+    "domain": "cost",
+    "unscored": true
+  },
+  {
+    "task": "1.3",
+    "q": "A report owner wants to share access to one S3 object for ten minutes without making the bucket public. How should the download be authorized?",
+    "o": [
+      "Issue a short-lived presigned GET URL from an appropriately scoped principal",
+      "Give the recipient a reusable IAM access key",
+      "Enable anonymous listing of the bucket",
+      "Remove the object's encryption"
+    ],
+    "a": 0,
+    "e": "A presigned URL delegates a specific signed operation for a bounded lifetime subject to the signer's permissions and credentials.",
+    "domain": "secure"
+  },
+  {
+    "task": "3.3",
+    "q": "A workload has a fixed lookup pattern by customer and order ID, very high unpredictable request rates, and no cross-order joins. Which design fits a scalable primary path?",
+    "o": [
+      "A warehouse performing a full table scan per request",
+      "A DynamoDB table with a distributed customer/order key design",
+      "A single EBS file scanned for each lookup",
+      "A small single-node SQL instance with unindexed text search"
+    ],
+    "a": 1,
+    "e": "A well-distributed keyed data model supports efficient item access at scale. Check any unusually hot customers.",
+    "domain": "performance"
+  },
+  {
+    "task": "1.3",
+    "q": "The audit team needs to know who read specific S3 objects. Management event logging is already enabled. What should it add for the specified bucket?",
+    "o": [
+      "Another Region in the billing dashboard",
+      "Appropriate CloudTrail S3 object-level data events",
+      "An increase in lifecycle transition frequency",
+      "Only DNS query logging"
+    ],
+    "a": 1,
+    "e": "Object-level reads are data events and require suitable event selection for audit coverage and cost control.",
+    "domain": "secure",
+    "unscored": true
+  },
+  {
+    "task": "3.5",
+    "q": "The lake's ingestion job transforms records successfully but occasionally reprocesses yesterday's partition after a retry. How can downstream totals remain correct?",
+    "o": [
+      "Keep only a row count without a recovery watermark",
+      "Disable all retries and silently skip failures",
+      "Append a second copy on every retry and omit record IDs",
+      "Use stable record identities and an idempotent partition write or merge verified by counts"
+    ],
+    "a": 3,
+    "e": "Stable identities and controlled writes make replay safe. Reconcile the output with source counts and a known processing boundary.",
+    "domain": "performance",
+    "unscored": true
+  },
+  {
+    "task": "4.4",
+    "q": "A field office sends a small encrypted feed hourly. Traffic is low and no dedicated throughput is required. Which first comparison is reasonable?",
+    "o": [
+      "Internet Site-to-Site VPN costs versus Direct Connect port and provider charges",
+      "Purchase a high-bandwidth dedicated circuit based only on its per-GB transfer rate",
+      "Compare connection fees while excluding required encryption and backup capacity",
+      "Use a single unencrypted public application path despite the stated feed requirement"
+    ],
+    "a": 0,
+    "e": "Low utilization can make fixed circuit fees dominate. Include VPN throughput, redundancy and required encryption.",
+    "domain": "cost"
+  },
+  {
+    "task": "4.3",
+    "q": "An importer incurs database charges proportional to written units. It adds several indexes with projected attributes and writes rise sharply with unchanged traffic. What should be examined?",
+    "o": [
+      "A read-replica latency change even though the additional usage is billed as index writes",
+      "Write amplification and storage from maintained secondary indexes",
+      "Only the base table's item count, while excluding index projections and updated attributes",
+      "An increase in provisioned table storage caused solely by unused read capacity"
+    ],
+    "a": 1,
+    "e": "Each affected secondary index can consume write capacity and storage. Keep indexes justified by actual access patterns.",
+    "domain": "cost"
+  },
+  {
+    "task": "4.3",
+    "q": "A cache tier costs an illustrative $240/month and is expected to remove only $150/month of database capacity. Freshness and latency already meet targets. What does the financial model indicate?",
+    "o": [
+      "It saves $390/month",
+      "It adds $90/month under the stated assumptions",
+      "Its cost is unrelated to origin capacity",
+      "It necessarily saves $150/month"
+    ],
+    "a": 1,
+    "e": "The incremental cost is $240 minus $150. Verify real reductions in billed database resources before adopting it for savings.",
+    "domain": "cost"
+  },
+  {
+    "task": "3.3",
+    "q": "The primary database spends most of its capacity answering the same eventually consistent catalog lookups. What change can directly remove repeated origin queries?",
+    "o": [
+      "Add a synchronous standby to a classic RDS Multi-AZ DB instance and send it the catalog reads",
+      "Partition the cache by a new random key for each request, preventing reuse",
+      "Increase connection pool size while executing every identical query on the writer",
+      "Introduce cache-aside reads with bounded expiry and a miss path"
+    ],
+    "a": 3,
+    "e": "Cache hits serve repeated reads without executing the underlying query. Size and invalidate the cache to meet freshness needs.",
+    "domain": "performance"
+  },
+  {
+    "task": "2.1",
+    "q": "A web tier scales out, but each request still performs a slow third-party lookup. Public reference values can be 15 minutes old. How can the dependency be removed from most requests?",
+    "o": [
+      "Enable synchronous retries without a limit",
+      "Cache lookups with an expiry consistent with the 15-minute freshness bound",
+      "Add more web instances while retaining a lookup for every hit",
+      "Require every client request to refresh the reference value"
+    ],
+    "a": 1,
+    "e": "Repeated reads can use cached data during its validity period. Account for cache misses and backend protection on expiry.",
+    "domain": "resilient"
+  },
+  {
+    "task": "3.4",
+    "q": "Customers download the same signed application release from distant Regions. The origin has spare bandwidth, but long paths dominate download times. What should the team evaluate?",
+    "o": [
+      "CloudFront with appropriate cache keys, TTLs and origin controls",
+      "RDS read replicas for the binary file",
+      "A shorter SQS visibility timeout",
+      "A regional NLB that forces every download to the original host"
+    ],
+    "a": 0,
+    "e": "An edge cache can serve repeated object requests near clients, reducing origin round trips and traffic.",
+    "domain": "performance"
+  },
+  {
+    "task": "2.2",
+    "q": "A company's restore plan meets its RTO only when a specialist manually configures network routes. What improvement reduces this dependency?",
+    "o": [
+      "Rely on a database snapshot to reconstruct VPC routing and service access",
+      "Version the network and application infrastructure as code and rehearse recovery from it",
+      "Keep manual routes and document only the specialist's phone number in the runbook",
+      "Increase backup frequency without measuring the unchanged manual recovery steps"
+    ],
+    "a": 1,
+    "e": "A repeatable deployment and measured exercise verify that others can restore the required routes, configuration and application.",
+    "domain": "resilient"
+  },
+  {
+    "task": "3.3",
+    "q": "Warehousing dashboards run long aggregations across years of sales and disrupt small transactional updates. Which separation best fits the access patterns?",
+    "o": [
+      "Feed a columnar analytical store and retain the relational writer for transactions",
+      "Add one index for every possible combination without measuring",
+      "Move all transactions into an application cache",
+      "Route analytics to the synchronous standby of an RDS Multi-AZ DB instance"
+    ],
+    "a": 0,
+    "e": "A warehouse can isolate scans and aggregates. A classic Multi-AZ DB instance standby is reserved for failover.",
+    "domain": "performance",
+    "unscored": true
+  },
+  {
+    "task": "4.3",
+    "q": "A transactional database includes a large analytical read replica used for one monthly report. What is the best first step toward reducing recurring cost?",
+    "o": [
+      "Remove reporting isolation and run all monthly scans on the writer without load testing",
+      "Commit to another full year of replica capacity before measuring its use",
+      "Measure the report and price a scheduled export/query path including freshness, scans and retained backups",
+      "Increase replica size and compare only its hourly price, leaving it active between reports"
+    ],
+    "a": 2,
+    "e": "A monthly analytical path may cost less than a continuously provisioned replica if it meets data freshness and restore requirements.",
+    "domain": "cost"
+  },
+  {
+    "task": "3.5",
+    "q": "Nontechnical managers need refreshed charts from curated sales data already available through Athena. Which presentation layer fits?",
+    "o": [
+      "Amazon Quick dashboards connected to the governed dataset",
+      "Lake Formation column grants used as a chart-rendering tool",
+      "A Glue crawler scheduled hourly to discover schema changes",
+      "An Athena workgroup that exposes only raw query output to managers"
+    ],
+    "a": 0,
+    "e": "A business intelligence dashboard provides visualization while Athena and lake permissions govern the query path.",
+    "domain": "performance",
+    "unscored": true
+  },
+  {
+    "task": "2.1",
+    "q": "Billing uses SQS. Product wants to add an independent near-real-time analytics feed without stealing items from billing. What should change at publication?",
+    "o": [
+      "Read and delete billing messages before the billing workers",
+      "Attach analytics as another competing billing worker",
+      "Reduce the billing queue visibility timeout to zero",
+      "Fan out order events to separate delivery paths for billing and analytics"
+    ],
+    "a": 3,
+    "e": "Fan-out gives each consumer its own copy and lifecycle. Shared consumption cannot guarantee both see each order.",
+    "domain": "resilient"
+  },
+  {
+    "task": "3.1",
+    "q": "A block application needs 5,000 IOPS at 64 KiB each. Which pair of targets must both the EBS volume and EC2 path support?",
+    "o": [
+      "A minimum of five independent filesystems",
+      "Exactly 64 network interfaces",
+      "At least 5,000 IOPS",
+      "At least 312.5 MiB/s before overhead",
+      "At least 5,000 TiB of allocated capacity"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "5,000 × 64 KiB equals 312.5 MiB/s. Meeting capacity or only one performance dimension cannot satisfy this pattern.",
+    "domain": "performance"
+  },
+  {
+    "task": "1.2",
+    "q": "A team routes public traffic through CloudFront and WAF to a private S3 origin. Which two settings help ensure users fetch content through that path?",
+    "o": [
+      "Make all objects publicly readable",
+      "Restrict the bucket policy to the intended distribution",
+      "Use an S3 website endpoint as a private OAC origin",
+      "Use CloudFront origin access control for the S3 origin",
+      "Share a bucket-owner access key with browsers"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "OAC signs origin requests and the bucket policy limits who may read. Use a supported S3 bucket origin for this arrangement.",
+    "domain": "secure"
+  },
+  {
+    "task": "2.1",
+    "q": "One container takes 40 minutes to process a document and uses a custom OS package. The team wants managed capacity and no host maintenance. Which execution option fits?",
+    "o": [
+      "An ECS service on customer-managed EC2 hosts with manually patched worker images",
+      "An ECS task on Fargate triggered from queued work",
+      "An individual Lambda invocation configured with a 40-minute timeout",
+      "An always-on self-managed Kubernetes cluster solely for this occasional conversion"
+    ],
+    "a": 1,
+    "e": "Fargate can run the packaged task without managing hosts or fitting the work inside the Lambda invocation limit.",
+    "domain": "resilient"
+  },
+  {
+    "task": "4.2",
+    "q": "A stateless HTTP service has many tenants with small route-specific services. The monolith uses one lightly utilized ALB per tenant. Isolation policy permits shared ingress. What should be priced?",
+    "o": [
+      "Create a new shared ALB but leave every original one serving the same traffic indefinitely",
+      "Use only a shared Layer 4 listener while preserving host/path isolation without application routing",
+      "Consolidating behind host/path rules on a shared ALB within quotas and isolation requirements",
+      "Retain a separate idle ALB for every tenant and purchase compute discounts for the load balancers"
+    ],
+    "a": 2,
+    "e": "Sharing ALB fixed costs can help where routing rules, security and capacity limits allow. Compare usage charges too.",
+    "domain": "cost"
+  },
+  {
+    "task": "1.2",
+    "q": "A new subnet ACL permits inbound HTTPS to a public endpoint but denies all outbound traffic. Clients time out. Which change addresses the reply path?",
+    "o": [
+      "Allow the required outbound client ephemeral ports for the intended traffic",
+      "Add an inbound rule for client ephemeral ports while leaving all outbound traffic denied",
+      "Add only a stateful security group rule and keep the denying ACL",
+      "Permit outbound traffic whose destination port equals the server's HTTPS port only"
+    ],
+    "a": 0,
+    "e": "ACLs evaluate each direction independently. Server replies target the client's source port.",
+    "domain": "secure"
+  },
+  {
+    "task": "1.1",
+    "q": "A staff member keeps switching between two AWS accounts and sharing access keys with the next shift. What should replace the handoff?",
+    "o": [
+      "One IAM user for both shifts with quarterly key rotation",
+      "A shared Cognito application client secret as AWS credentials",
+      "Per-person federated sessions with role assignments in both accounts",
+      "An unrestricted bucket policy for the team"
+    ],
+    "a": 2,
+    "e": "Federation supplies temporary, attributable sessions and allows access to be revoked centrally.",
+    "domain": "secure",
+    "unscored": true
+  },
+  {
+    "task": "2.1",
+    "q": "Thumbnail jobs are independent and many workers can process them in any order. Successful jobs should be removed. What is the simplest durable handoff?",
+    "o": [
+      "A synchronous chain through every thumbnail worker",
+      "One FIFO message group with a single worker for all jobs",
+      "A DNS weighted record per job",
+      "An SQS standard queue with competing idempotent consumers"
+    ],
+    "a": 3,
+    "e": "A work queue buffers load, distributes jobs and allows success acknowledgements without unnecessary ordering constraints.",
+    "domain": "resilient",
+    "unscored": true
+  },
+  {
+    "task": "2.1",
+    "q": "A queue consumer needs six minutes on a normal job, but visibility is 30 seconds. What behavior and adjustment should the architect expect?",
+    "o": [
+      "SQS deletes the job after 30 seconds; increase retention only",
+      "The queue cannot receive new messages during processing; add a topic",
+      "The job changes its FIFO group automatically; disable grouping",
+      "Other workers may receive in-progress jobs; set or extend visibility to fit processing and retain idempotency"
+    ],
+    "a": 3,
+    "e": "Visibility is a processing lease. Expiry allows redelivery before the original worker finishes.",
+    "domain": "resilient"
+  },
+  {
+    "task": "2.2",
+    "q": "A recovery exercise reveals 7 minutes of detection, 25 of scaling and 9 for traffic cutover. The RTO is 35 minutes. By how much must the sequential path improve?",
+    "o": [
+      "At least 16 minutes",
+      "At least 6 minutes",
+      "The path already meets the RTO",
+      "At least 2 minutes"
+    ],
+    "a": 1,
+    "e": "The path totals 41 minutes, six over the 35-minute requirement. Confirm overlapping activities before claiming a shorter measured time.",
+    "domain": "resilient"
+  },
+  {
+    "task": "2.2",
+    "q": "An organization cannot modify its legacy VM application and requires a shorter regional recovery than restoring a weekly image. What should it evaluate?",
+    "o": [
+      "Rewriting it immediately as a stateless function",
+      "Only a longer DNS TTL",
+      "An extra weekly copy of the same image in its source AZ",
+      "Continuous block-level replication with rehearsed recovery launches and dependency checks"
+    ],
+    "a": 3,
+    "e": "Replicating eligible server disks can reduce data loss and recovery build time while preserving the application's runtime.",
+    "domain": "resilient"
+  },
+  {
+    "task": "1.3",
+    "q": "A European dataset has residency restrictions. Which two design decisions directly affect compliance for protected backups?",
+    "o": [
+      "Apply appropriate destination access and encryption policies",
+      "Choose the shortest S3 object key",
+      "Reduce the number of CloudWatch dashboards",
+      "Enable an internet-facing listener in every Region",
+      "Select permitted destination Regions for backups and replicas"
+    ],
+    "a": [
+      0,
+      4
+    ],
+    "e": "Residency follows the data to each copy. Permissions and encryption controls must also cover those destinations.",
+    "domain": "secure"
+  },
+  {
+    "task": "1.2",
+    "q": "Security needs to inventory S3 objects likely to contain sensitive personal identifiers. Which managed service should it evaluate?",
+    "o": [
+      "Amazon Macie",
+      "Amazon GuardDuty threat detection across workload signals",
+      "AWS Config checks for bucket encryption settings",
+      "Amazon Inspector package vulnerability assessment"
+    ],
+    "a": 0,
+    "e": "Macie discovers sensitive data in S3 and produces findings that owners can investigate.",
+    "domain": "secure"
+  },
+  {
+    "task": "2.2",
+    "q": "A regional outage test must verify both recovery and eventual return to the primary. Which two actions belong in the plan?",
+    "o": [
+      "Validate consistency and replication direction before failback",
+      "Assume the first successful DNS query proves all dependencies work",
+      "Test client writes and reads through the public service path after cutover",
+      "Reset the original writer with stale data immediately",
+      "Delete all recovery copies before checking the application"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "Failback needs a controlled source of truth. End-to-end transactions exercise the recovered service and its dependencies.",
+    "domain": "resilient"
+  },
+  {
+    "task": "3.2",
+    "q": "A daily predictable surge arrives at 08:00. New application nodes take 12 minutes to become ready. How can the service preserve its latency objective?",
+    "o": [
+      "Disable health checks to route traffic to unready nodes",
+      "Wait until latency exceeds its limit before launching every node",
+      "Shorten the application request timeout to zero",
+      "Schedule capacity ahead of the surge and keep reactive scaling for variation"
+    ],
+    "a": 3,
+    "e": "Pre-scaling accounts for startup delay. Reactive scaling still helps with deviations after the initial peak.",
+    "domain": "performance"
+  },
+  {
+    "task": "1.1",
+    "q": "Application developers may create IAM roles but must never grant those roles access outside an approved service set. Which control should the provisioning policy require on new roles?",
+    "o": [
+      "Limit the developers’ own permissions while allowing them to create roles with unrestricted attached policies",
+      "Attach an advisory policy to development groups without restricting the roles they create",
+      "Require a naming convention for new roles and review names quarterly",
+      "A permissions boundary that limits the maximum allowed actions"
+    ],
+    "a": 3,
+    "e": "A boundary caps permissions granted by identity policies. Requiring it on creation and protecting it from removal preserves that delegation model.",
+    "domain": "secure"
+  },
+  {
+    "task": "4.3",
+    "q": "A rarely used relational application needs SQL joins but sees variable demand. Which comparison is technically valid?",
+    "o": [
+      "Replace SQL with a key-value table solely because serverless is in its name",
+      "Price compatible serverless and provisioned relational options using measured activity and minimum capacity",
+      "Use the storage price alone to choose the database",
+      "Assume all database engines scale to zero in every configuration"
+    ],
+    "a": 1,
+    "e": "Requirements constrain the engines. Model actual scaling behavior, storage, I/O and availability to compare cost.",
+    "domain": "cost",
+    "unscored": true
+  },
+  {
+    "task": "3.2",
+    "q": "A search process swaps heavily with modest CPU use. Which next experiment tests the likely vertical scaling dimension?",
+    "o": [
+      "Add more network bandwidth while keeping the same working set and memory",
+      "Add a second application replica without checking whether each still needs the full in-memory dataset",
+      "Benchmark a memory-optimized instance with a representative working set",
+      "Choose a compute-optimized instance with less memory solely on average CPU"
+    ],
+    "a": 2,
+    "e": "Memory pressure and paging point to working-set fit. Verify latency and cost after the change rather than relying only on CPU.",
+    "domain": "performance"
+  },
+  {
+    "task": "2.1",
+    "q": "A team migrates containerized services that require existing Kubernetes manifests and controllers. Which managed orchestration choice preserves that tooling?",
+    "o": [
+      "Amazon ECS with a direct import of unmodified Kubernetes controller definitions",
+      "Amazon EKS",
+      "Fargate standalone tasks addressed directly through the Kubernetes API without a Kubernetes control plane",
+      "AWS Batch using Kubernetes manifests as native ECS job definitions"
+    ],
+    "a": 1,
+    "e": "EKS provides a managed Kubernetes control plane. The existing Kubernetes resources require that API and ecosystem.",
+    "domain": "resilient"
+  },
+  {
+    "task": "1.1",
+    "q": "An importer needs to list one S3 prefix and read objects below it. The policy grants GetObject on the object ARNs. Listing still fails. Which addition is appropriate?",
+    "o": [
+      "Expand the IAM session duration",
+      "Grant GetObject on the Region ARN",
+      "Add PutObject on the object ARNs",
+      "Grant ListBucket on the bucket ARN with an appropriate prefix condition"
+    ],
+    "a": 3,
+    "e": "Listing addresses the bucket resource and supports a prefix condition. Reading an object addresses its object ARN.",
+    "domain": "secure"
+  },
+  {
+    "task": "2.1",
+    "q": "A file can arrive twice with the same source version ID. Which two design choices make its internal ledger update safe?",
+    "o": [
+      "Use an atomic conditional or transactional write for the ledger effect",
+      "Assume an S3 notification is unique",
+      "Delete the source version before recording the outcome",
+      "Use the source version ID as a stable business key",
+      "Generate a random business key on every delivery"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "The same logical event must resolve to one identity, and the store must enforce that uniqueness during concurrent attempts.",
+    "domain": "resilient"
+  },
+  {
+    "task": "1.3",
+    "q": "A developer wants to destroy a KMS key while archives encrypted under it are still within retention. What should the data owner do first?",
+    "o": [
+      "Repoint the alias and assume old ciphertext automatically follows the alias",
+      "Store only the encrypted data keys and delete the wrapping key immediately",
+      "Rotate the existing key and assume rotation re-encrypts every archive under a separate key",
+      "Inventory dependent ciphertext and preserve authorized decryption through the retention term"
+    ],
+    "a": 3,
+    "e": "Key deletion can render retained archives unreadable. Rotation and aliases do not detach historical ciphertext from its key.",
+    "domain": "secure"
+  },
+  {
+    "task": "1.3",
+    "q": "A company needs an independent backup account resistant to the loss of production administrative control. Which design best meets the objective?",
+    "o": [
+      "Store recovery scripts and snapshots under the production administrator's sole control",
+      "Replace backups with database read replicas",
+      "Keep only screenshots of daily backup jobs",
+      "Copy eligible backups into a separately governed vault with appropriate retention and recovery key access"
+    ],
+    "a": 3,
+    "e": "Independent authorization reduces common failure modes. Verify destination permissions, encryption and an actual restore.",
+    "domain": "secure"
+  },
+  {
+    "task": "3.4",
+    "q": "A TCP service requires fixed per-AZ ingress addresses, preserves long-lived connections and does not need HTTP path routing. Which regional load balancer fits?",
+    "o": [
+      "An ALB using HTTP path rules for the raw TCP sessions",
+      "A Gateway Load Balancer intended for transparent appliance fleets",
+      "CloudFront as a regional arbitrary TCP listener",
+      "Network Load Balancer"
+    ],
+    "a": 3,
+    "e": "NLB handles Layer 4 connections and supports stable addresses per enabled AZ when configured.",
+    "domain": "performance"
+  },
+  {
+    "task": "3.1",
+    "q": "Linux application replicas in several AZs need concurrent NFS access to one persistent directory tree. Which design is suitable?",
+    "o": [
+      "Regional EFS with mount targets in the client AZs",
+      "Attach one ordinary single-attach EBS volume to all instances in multiple AZs",
+      "Use independent instance stores with a startup-time copy of the initial directory",
+      "Place a gateway endpoint in each subnet to expose the S3 API as a native shared NFS mount"
+    ],
+    "a": 0,
+    "e": "Regional EFS provides the shared file interface and local mount targets while decoupling storage from individual instances.",
+    "domain": "performance"
+  },
+  {
+    "task": "3.5",
+    "q": "A 9 TB decimal dataset must reach AWS through a link with 1 Gbit/s usable payload throughput. Ignore overhead. What is the minimum transfer time?",
+    "o": [
+      "20 hours",
+      "2.5 hours",
+      "72 hours",
+      "9 hours"
+    ],
+    "a": 0,
+    "e": "9 trillion bytes × 8 divided by one billion bits/s equals 72,000 seconds, or 20 hours. A real migration takes longer.",
+    "domain": "performance"
+  },
+  {
+    "task": "1.2",
+    "q": "An internal application reaches a supported API through PrivateLink. DNS and connectivity work, but the workload role lacks the API action. What change is needed?",
+    "o": [
+      "Replace the interface endpoint with NAT and leave the workload IAM permissions unchanged",
+      "Broaden the endpoint policy without adding the missing permission to the role",
+      "Grant the scoped service action to the workload role, subject to other policies",
+      "Add an allow rule to the endpoint security group for the API action name"
+    ],
+    "a": 2,
+    "e": "Private reachability and IAM authorization are independent. Endpoint policies can further restrict permitted calls.",
+    "domain": "secure"
+  },
+  {
+    "task": "2.2",
+    "q": "A failover sends DNS queries to a healthy Region, but some clients still use the earlier destination temporarily. What should the runbook account for?",
+    "o": [
+      "Resolver and client caching governed in part by DNS TTLs",
+      "Assume all open connections move when the authoritative DNS record changes",
+      "Assume DNS health checking removes the need for standby application state",
+      "Assume a healthy authoritative response guarantees every client has switched immediately"
+    ],
+    "a": 0,
+    "e": "DNS changes affect new resolutions. Cached records and existing connections can delay observed traffic changes.",
+    "domain": "resilient"
+  },
+  {
+    "task": "2.2",
+    "q": "A healthy promoted database becomes unreachable because thousands of functions reconnect at once. Which design can reduce connection churn for a supported RDS engine?",
+    "o": [
+      "A longer DNS TTL for the old database writer during failover",
+      "An additional read replica used as the only writer connection endpoint",
+      "One unbounded database pool per function execution environment",
+      "RDS Proxy plus bounded client retries and backoff"
+    ],
+    "a": 3,
+    "e": "Proxy pooling and controlled retries can absorb reconnect pressure. The database still needs an appropriate availability design.",
+    "domain": "resilient"
+  },
+  {
+    "task": "1.2",
+    "q": "An application in a private subnet must send S3 traffic privately. The existing NAT route must remain for other destinations. Which addition is sufficient for routing supported same-Region S3 traffic?",
+    "o": [
+      "Add an inbound internet gateway route to the bucket policy",
+      "Assign a public IP to the application",
+      "Attach an internet gateway directly to S3",
+      "Associate an S3 gateway endpoint with the workload route table"
+    ],
+    "a": 3,
+    "e": "The more specific S3 prefix-list route directs eligible requests to the gateway endpoint. IAM and endpoint policies still apply.",
+    "domain": "secure",
+    "unscored": true
+  },
+  {
+    "task": "4.4",
+    "q": "An office needs sustained transfer of 90 GB decimal in 20 minutes. The finance team compares a smaller link with a more expensive circuit. What minimum payload rate should it model?",
+    "o": [
+      "600 Mbit/s before overhead and headroom",
+      "60 Mbit/s",
+      "90 Mbit/s",
+      "6 Gbit/s"
+    ],
+    "a": 0,
+    "e": "90 billion bytes × 8 / 1,200 seconds equals 600 million bits/s. Price realistic capacity, backup service and link fees against that floor.",
+    "domain": "cost",
+    "unscored": true
+  },
+  {
+    "task": "3.1",
+    "q": "An on-premises SMB workload needs local access to frequently used files while backing objects with S3. Internet latency makes reading every object remotely too slow. What should be evaluated?",
+    "o": [
+      "An S3 Glacier restore job per access",
+      "S3 File Gateway with a correctly sized local cache",
+      "A daily DataSync task as a live SMB file server",
+      "An EC2 instance store volume mounted across the WAN"
+    ],
+    "a": 1,
+    "e": "File Gateway presents a supported file protocol and caches the working set locally. Size for misses and available uplink.",
+    "domain": "performance"
+  },
+  {
+    "task": "2.2",
+    "q": "The primary search service briefly throttles callers. Retries immediately double its traffic and prolong the outage. What should clients implement?",
+    "o": [
+      "A new DNS lookup before every unbounded retry",
+      "Synchronized retries at the same fixed instant",
+      "Bounded exponential backoff with jitter and a retry budget",
+      "Unlimited immediate retries on every failure"
+    ],
+    "a": 2,
+    "e": "Spreading and limiting retries reduces synchronized load and allows the dependency to recover.",
+    "domain": "resilient",
+    "unscored": true
+  },
+  {
+    "task": "1.3",
+    "q": "An HTTPS listener uses an ACM-issued certificate with DNS validation. A team plans to delete the validation DNS record after issuance. What operational risk should it address?",
+    "o": [
+      "Automatic renewal may fail without the validation record",
+      "All KMS ciphertext will become unreadable",
+      "TLS clients will stop checking hostnames immediately",
+      "RDS snapshots will stop replicating"
+    ],
+    "a": 0,
+    "e": "Keep the required DNS validation record and verify the certificate remains eligible and in use. Monitor renewal status.",
+    "domain": "secure"
+  },
+  {
+    "task": "3.4",
+    "q": "An on-premises analytics feed outgrows its best-effort internet path and needs consistent high throughput over years. Which connection should be assessed including lead time and redundant paths?",
+    "o": [
+      "A single client VPN login as a dedicated circuit",
+      "An extra DNS resolver endpoint as a WAN uplink",
+      "A local VPC peering connection to a physical router",
+      "AWS Direct Connect"
+    ],
+    "a": 3,
+    "e": "Direct Connect provides dedicated private connectivity options. Required throughput, availability, encryption and provider lead time inform the final design.",
+    "domain": "performance",
+    "unscored": true
+  },
+  {
+    "task": "3.2",
+    "q": "Work arrives faster than an external API will accept it. More Lambda concurrency makes throttling worse. What design keeps accepted work and respects the dependency?",
+    "o": [
+      "Increase concurrency until all warnings disappear",
+      "Invoke the external API without a timeout from every request",
+      "Drop all delayed records without monitoring",
+      "Buffer arrivals and cap processing concurrency with controlled retries"
+    ],
+    "a": 3,
+    "e": "A durable buffer absorbs bursts. Bound the processing rate and monitor age against the service objective.",
+    "domain": "performance",
+    "unscored": true
+  },
+  {
+    "task": "3.1",
+    "q": "A local scratch disk accelerates intermediate data, but jobs must survive EC2 replacement. How should the pipeline treat that scratch data?",
+    "o": [
+      "Store the only completed result on instance store",
+      "Assume stop/start always preserves instance store",
+      "Depend on the replacement instance inheriting old local disks",
+      "Keep durable inputs or checkpoints elsewhere and rebuild scratch on replacement"
+    ],
+    "a": 3,
+    "e": "Instance store is temporary. Reconstructing scratch from persistent data preserves correctness through replacement.",
+    "domain": "performance",
+    "unscored": true
+  }
+]

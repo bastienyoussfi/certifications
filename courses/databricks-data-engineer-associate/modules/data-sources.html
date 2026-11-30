@@ -1,0 +1,56 @@
+<h2>Data stores, databases, warehouses and marts</h2>
+<p>Four terms describe the systems data is kept in and read from. They overlap, so learn what each one implies.</p>
+<div class="tbl"><table>
+<tr><th>Term</th><th>What it means</th><th>Traits to remember</th></tr>
+<tr><td><b>Data store</b></td><td>Any repository that persistently stores and manages data. Broad term; usually implies unstructured or semi-structured data.</td><td>A database is a subset. Can be flat files, email, distributed storage, directory services.</td></tr>
+<tr><td><b>Database</b></td><td>A data store for structured or semi-structured data that needs formal design and modeling</td><td>Relational (row or column oriented) or non-relational. "Database" usually means a relational row store such as MySQL, SQL Server, PostgreSQL, MariaDB.</td></tr>
+<tr><td><b>Data warehouse</b></td><td>Store designed for analytics, generally column oriented, for terabytes and millions of rows</td><td>Optimized for aggregations; "hot" (fast answers) but queried for periodic reports rather than real time; fed by ETL from operational databases; essentially read-only (load, then read; not transactional).</td></tr>
+<tr><td><b>Data mart</b></td><td>A subset of a warehouse focused on one business area or team</td><td>Smaller (a common rule of thumb is under 100 GB), read-only, cheaper and faster to query, so accessed more often.</td></tr>
+</table></div>
+<p>In a lakehouse, a "data mart" is usually a gold schema per domain (for example <code>main.gold_finance</code>) with its own Unity Catalog grants, rather than a separate system.</p>
+
+<h2>Sources and their typical ingestion</h2>
+<p>BI and ETL tools connect to many sources and extract data in one of three ways: on demand when a report runs, on a schedule, or as a continuous stream. The mechanism differs by source.</p>
+<div class="tbl"><table>
+<tr><th>Source</th><th>Examples</th><th>Typical Databricks ingestion</th></tr>
+<tr><td>Files in cloud object storage</td><td>CSV, JSON, Parquet drops in S3, ADLS Gen2, GCS</td><td>Auto Loader, <code>COPY INTO</code>, <code>read_files</code></td></tr>
+<tr><td>Local files</td><td>A CSV on your laptop</td><td>UI "Create or modify table" upload, or upload to a volume</td></tr>
+<tr><td>Operational databases</td><td>SQL Server, PostgreSQL, MySQL, Oracle</td><td>Lakeflow Connect managed database connectors (CDC), JDBC reads, Lakehouse Federation (query in place)</td></tr>
+<tr><td>SaaS applications</td><td>Salesforce, Workday, ServiceNow, Google Analytics</td><td>Lakeflow Connect managed connectors, partner tools such as Fivetran</td></tr>
+<tr><td>Message buses / event streams</td><td>Apache Kafka, Amazon Kinesis, Azure Event Hubs, Google Pub/Sub</td><td>Structured Streaming source, streaming tables</td></tr>
+<tr><td>REST APIs</td><td>Vendor HTTP APIs</td><td>Python <code>requests</code> in a notebook, landing JSON to a volume or table, scheduled by Lakeflow Jobs</td></tr>
+<tr><td>Other Databricks / partners</td><td>Data shared by another company</td><td>Delta Sharing, Marketplace</td></tr>
+</table></div>
+
+<h2>Push vs pull</h2>
+<ul>
+<li><b>Pull:</b> Databricks reads from the source on a schedule (JDBC query, API call, listing files).</li>
+<li><b>Push:</b> the source sends data (to Kafka, to a storage bucket). Databricks reacts with a stream or a file arrival trigger.</li>
+</ul>
+
+<h2>Reading a database with JDBC</h2>
+<pre><code>df = (spark.read.format("jdbc")
+      .option("url", "jdbc:postgresql://host:5432/shop")
+      .option("dbtable", "public.orders")
+      .option("user", dbutils.secrets.get("shop-scope", "pg-user"))
+      .option("password", dbutils.secrets.get("shop-scope", "pg-pass"))
+      .load())
+df.write.mode("append").saveAsTable("main.bronze.orders")</code></pre>
+<div class="call exam"><b class="h">Exam focus</b><p>Never hardcode credentials. Use <b>secrets</b>: <code>dbutils.secrets.get(scope, key)</code>. Secret values are redacted (shown as <code>[REDACTED]</code>) in notebook output. Secret scopes are created with the Databricks CLI or API.</p></div>
+
+<h2>Reading from a REST API</h2>
+<pre><code>import requests, json
+resp = requests.get("https://api.example.com/v1/rates", timeout=30)
+resp.raise_for_status()
+dbutils.fs.put("/Volumes/main/raw/landing/rates_2026-11-17.json", resp.text, overwrite=True)</code></pre>
+<p>Land the raw response to a volume, then let Auto Loader pick it up into bronze. That keeps ingestion replayable.</p>
+
+<h2>Audit logs as a data source</h2>
+<p>Databricks itself produces data, such as audit logs and system tables. Audit logs delivered to your storage bucket are <b>JSON</b> files, typically delivered within <b>15 minutes</b> of the event, and a later delivery <b>can overwrite</b> an existing file. Pipelines reading them must tolerate overwrites. Today most teams query the <code>system.access.audit</code> system table instead.</p>
+
+<h2>Choose a source contract</h2>
+<p>A web API enforces a per-minute rate limit and supplies a cursor for its next page. When should the pipeline advance its stored cursor?</p>
+<details><summary>Check your reasoning</summary><p>Advance only after durably landing the page or committing its records. A retry can then re-read the previous page. Keep a stable record key or page identifier so replay is safe.</p></details>
+
+<h2>Product reference</h2>
+<p><a href="https://docs.databricks.com/aws/en/ingestion/">Ingest data with SQL and Spark APIs in the Databricks documentation</a></p>

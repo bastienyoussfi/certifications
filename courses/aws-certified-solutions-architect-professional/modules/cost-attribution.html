@@ -1,0 +1,46 @@
+<h2 id="task-3-3">Task 3.3 · Reconcile product charges to the consolidated bill</h2>
+<section class="worked-case"><h4>Two divisions dispute the model platform bill</h4><p>The broker account incurred $12,000 in direct model usage and $3,000 in shared operating cost. Division A consumed 75% of model cost after accounting for model and token classes. The divisions agreed to split operating cost equally. Who pays what, and how do you prove it?</p><details><summary>Compare your design with the worked answer</summary><p>Allocate $9,000 + $1,500 to A and $3,000 + $1,500 to B. Confirm both sum to the $15,000 bill on the agreed cost basis. Preserve usage records and the versioned split rule. For the rest of the estate, activate allocation tags, prevent invalid tagged creates where supported and report uncovered costs.</p><p>Implement both threshold and anomaly notifications. An unexpected model usage spike may merit investigation several weeks before the cumulative monthly budget is exceeded.</p></details></section>
+<h3 id="skill-3-3-1">3.3.1 · Use a durable attribution vocabulary</h3>
+<p>Agree on stable cost-center, workload and environment values, an owner for changes, and propagation rules for provisioned resources. Activate eligible cost allocation tags in Billing and monitor missing coverage. Shared and untaggable resources need a separate attribution method. Avoid sensitive information in tags.</p>
+<h3 id="skill-3-3-2">3.3.2 · Reconcile summarized spend to billing line items</h3>
+<p>Use Cost Explorer to find trends, then use Cost and Usage Reports or Data Exports for detailed line-item analysis. Select the cost basis deliberately, such as amortized commitments versus cash charges. Separate credits, refunds, shared costs and billing periods before comparing a team report to the consolidated bill.</p>
+<h3 id="skill-3-3-3">3.3.3 · Enforce tags where the API supports it</h3>
+<p>Tag policies standardize keys and permissible values on supported resources. For supported create APIs, an SCP or IAM condition can require request tags. Use Config or inventory to detect gaps, including existing resources or services without tag-on-create support. Design exceptions for trusted service-created resources.</p>
+<h3 id="skill-3-3-4">3.3.4 · Agree how shared spend will be distributed</h3>
+<p>Showback presents allocated spend; chargeback posts an internal financial charge. Specify how fixed shared capacity, variable usage and unattributed residuals are apportioned. For a central AI service, record tenant-specific usage with model and input/output token classes. Reconcile driver totals to billed cost and retain the attribution rule version.</p>
+<h3 id="skill-3-3-5">3.3.5 · Pair budget limits with unexpected-spend detection</h3>
+<p>Budgets tracks defined actual or forecast thresholds. Cost Anomaly Detection identifies unusual spend patterns and associated contributors. Route notifications to an owner who can inspect the line items and choose an appropriate response. Billing latency makes these unsuitable as hard real-time request cutoffs.</p>
+<h3>Apply the video example</h3>
+<p>The backup discussion locates a service charge in Cost Explorer. Take that billing entry as the starting point: reproduce its line items, identify the paying account, then decide which consumer or shared-cost pool should bear it.</p>
+<p class="case-source"><a href="https://www.youtube.com/watch?v=hyEw7dQ9-JE&amp;t=231900s">freeCodeCamp · 64:25:00 in AWS Backup</a></p>
+<h3 id="python-lab">Allocate a shared bill to the cent</h3>
+<p>Two teams own $9,000 and $3,000 of direct cost. A $3,000 shared bill is split evenly between a central budget and a metered team pool. Allocate that pool by a 3:1 usage ratio and reconcile the invoice. Then distribute one cent across two equally weighted teams. Predict which team receives it under the stated tie rule. Save the code as allocate.py and run python3 allocate.py.</p>
+<pre><code>def allocate(cents, weights):
+    total = sum(weights.values())
+    shares = {}
+    remainders = {}
+    for name, weight in weights.items():
+        shares[name], remainders[name] = divmod(cents * weight, total)
+    remaining = cents - sum(shares.values())
+    order = sorted(shares, key=lambda name: (-remainders[name], name))
+    for name in order[:remaining]:
+        shares[name] += 1
+    return shares
+
+direct = {&quot;claims&quot;: 900000, &quot;policy&quot;: 300000}
+shared = 300000
+central = shared // 2
+usage = {&quot;claims&quot;: 3, &quot;policy&quot;: 1}
+team_pool = allocate(shared - central, usage)
+totals = {team: direct[team] + team_pool[team] for team in direct}
+assert central + sum(totals.values()) == shared + sum(direct.values())
+for team, cents in totals.items():
+    print(f&quot;{team}: ${cents // 100:,}.{cents % 100:02}&quot;)
+print(f&quot;central: ${central // 100:,}.{central % 100:02}&quot;)
+print(allocate(1, {&quot;claims&quot;: 1, &quot;policy&quot;: 1}))</code></pre>
+<details class="lab-answer"><summary>Check the output and change one assumption</summary><pre><code>claims: $10,125.00
+policy: $3,375.00
+central: $1,500.00
+{&#x27;claims&#x27;: 1, &#x27;policy&#x27;: 0}</code></pre><p>Direct ownership stays fixed. The metered pool assigns $1,125 to claims and $375 to policy. Integer cents and allocation of the largest fractional remainders preserve the invoice total. The alphabetical tie rule makes repeated runs reproducible. Change the weights to 1:3 to see why a disputed usage metric changes chargeback even when the provider bill stays fixed.</p></details>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain3.html#solutions-architect-professional-03-domain3-task3">Official SAP-C03 task 3.3</a></p>
+<p><a href="./exam-field-guide#objective-map">Return to the objective map</a></p>

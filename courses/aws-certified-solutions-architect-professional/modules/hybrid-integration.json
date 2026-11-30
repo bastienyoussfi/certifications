@@ -1,0 +1,77 @@
+[
+  {
+    "q": "Two circuits terminate in the same facility. Which test establishes whether a site loss preserves critical connectivity?",
+    "o": [
+      "Ping both primary routers while the main facility is healthy",
+      "Inspect the sum of advertised access speeds",
+      "Withdraw both facility paths and measure traffic over a physically independent path",
+      "Disable one virtual interface on one circuit only"
+    ],
+    "a": 2,
+    "e": "A single-link test cannot establish independence from the shared facility.",
+    "task": "1.3",
+    "skills": [
+      "1.3.1"
+    ]
+  },
+  {
+    "q": "An office must keep an SMB interface with hot local reads while files are backed by S3. What should the architect benchmark?",
+    "o": [
+      "A DataSync task presented to clients as an SMB server",
+      "S3 File Gateway with an appropriately sized local cache",
+      "Transfer Family configured as an SMB mount",
+      "An S3 lifecycle rule on the WAN router"
+    ],
+    "a": 1,
+    "e": "A gateway serves continuing file operations. A copy job cannot supply the local live interface.",
+    "task": "1.3",
+    "skills": [
+      "1.3.2"
+    ]
+  },
+  {
+    "q": "An old AMQP publisher cannot change. New services expect a versioned JSON event. Where should the translation live?",
+    "o": [
+      "Inside every new consumer with a separately maintained undocumented mapping",
+      "At a compatible broker/consumer adapter preserving message identity",
+      "In a load balancer configured to change only HTTP headers",
+      "In a DNS forwarding rule"
+    ],
+    "a": 1,
+    "e": "The protocol boundary is a controlled place to translate and validate the legacy business contract.",
+    "task": "1.3",
+    "skills": [
+      "1.3.3"
+    ]
+  },
+  {
+    "q": "Office clients can resolve AWS private names, but AWS workloads cannot resolve payroll.corp. Where is the missing configuration most likely?",
+    "o": [
+      "An internet NAT for the private zone apex",
+      "Outbound Resolver endpoint and a forwarding rule for the corporate suffix",
+      "A second inbound-only endpoint for AWS private names",
+      "A public hosted zone publishing every payroll record"
+    ],
+    "a": 1,
+    "e": "Queries from the VPC toward corporate DNS require the outbound direction and a reachable upstream resolver.",
+    "task": "1.3",
+    "skills": [
+      "1.3.4"
+    ]
+  },
+  {
+    "q": "A plant must retain local Kubernetes scheduling during WAN outages and owns compatible servers. Which design merits a disconnected-operation test?",
+    "o": [
+      "An external ECS host assumed to supply a local ECS control plane",
+      "A Regional EKS control plane reachable only over the failed WAN",
+      "A Local Zone assumed to reside inside the plant",
+      "EKS Anywhere with local dependencies and lifecycle ownership planned"
+    ],
+    "a": 3,
+    "e": "Running the local cluster can preserve local control. The team must still validate registry, identity and storage dependencies.",
+    "task": "1.3",
+    "skills": [
+      "1.3.5"
+    ]
+  }
+]

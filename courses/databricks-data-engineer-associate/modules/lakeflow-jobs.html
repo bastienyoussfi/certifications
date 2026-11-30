@@ -1,0 +1,103 @@
+<h2>Jobs, tasks, and the DAG</h2>
+<p>A <b>job</b> contains one or more <b>tasks</b>. Each task has a <b>task key</b>, a type, compute, and optional <b>dependencies</b> (<code>depends_on</code>) on other tasks. Together they form a <b>DAG</b> (directed acyclic graph) shown in the Tasks tab. Tasks without dependencies between them run in parallel.</p>
+<h3>Task types</h3>
+<figure class="shot narrow"><a href="/screenshots/job-task-types.png" target="_blank" rel="noopener"><img src="/screenshots/job-task-types.png" alt="Add Task picker in a Lakeflow job" loading="lazy" width="380" height="622"></a><figcaption><b>In the UI.</b> The <b>Add Task</b> picker lists the task types: notebook, Python script, SQL query, SQL file, SQL alert and more further down.</figcaption></figure>
+<figure class="shot"><a href="/screenshots/job-task-form.png" target="_blank" rel="noopener"><img src="/screenshots/job-task-form.png" alt="Task configuration form of a job" loading="lazy" width="848" height="640"></a><figcaption><b>In the UI.</b> A task being configured: <b>Task name</b>, <b>Type</b>, <b>Source</b> (Workspace or a Git provider), <b>Path</b>, <b>Compute</b> (Serverless here), environment and libraries, and parameters. The canvas above draws the DAG.</figcaption></figure>
+<div class="tbl"><table>
+<tr><th>Task type</th><th>Runs</th></tr>
+<tr><td>Notebook</td><td>A notebook from the workspace or a Git provider, with parameters</td></tr>
+<tr><td>Python script, Python wheel, JAR, Spark Submit</td><td>Code packages</td></tr>
+<tr><td>SQL</td><td>A SQL query, SQL file, alert, or legacy dashboard on a SQL warehouse</td></tr>
+<tr><td>Pipeline</td><td>An update of a Lakeflow Declarative Pipeline (optionally full refresh)</td></tr>
+<tr><td>Dashboard</td><td>Refresh an AI/BI dashboard and optionally send it to subscribers</td></tr>
+<tr><td>dbt</td><td>dbt commands</td></tr>
+<tr><td>Run Job</td><td>Trigger another job (modular orchestration)</td></tr>
+<tr><td><b>If/else condition</b></td><td>Branching on a boolean expression</td></tr>
+<tr><td><b>For each</b></td><td>Looping: runs a nested task once per item of a list</td></tr>
+</table></div>
+<p>Compute per task: serverless jobs compute, a shared <b>job cluster</b> (reused by several tasks in the same run), or an existing all-purpose cluster (not recommended for production). SQL tasks use a SQL warehouse.</p>
+
+<h2>Control flow <span class="tag new">New exam</span></h2>
+<h3>Run if dependencies</h3>
+<p>Each task has a <b>Run if</b> condition evaluated on its upstream tasks:</p>
+<div class="tbl"><table>
+<tr><th>Run if</th><th>Task runs when</th></tr>
+<tr><td><b>All succeeded</b> (default)</td><td>Every dependency succeeded</td></tr>
+<tr><td>At least one succeeded</td><td>One or more dependencies succeeded</td></tr>
+<tr><td>None failed</td><td>No dependency failed (succeeded or skipped/excluded)</td></tr>
+<tr><td>All done</td><td>All dependencies finished, whatever the result (use for cleanup)</td></tr>
+<tr><td>At least one failed</td><td>One or more dependencies failed (use for alerting or fallback)</td></tr>
+<tr><td>All failed</td><td>Every dependency failed</td></tr>
+</table></div>
+<h3>Branching with If/else</h3>
+<p>An If/else condition task compares two operands with <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code>. Operands can be literals, job parameters, or <b>task values</b> from an upstream task. Downstream tasks depend on the <code>true</code> or <code>false</code> outcome.</p>
+<pre><code># In upstream task "validate":
+dbutils.jobs.taskValues.set(key="row_count", value=df.count())
+# If/else condition: {{tasks.validate.values.row_count}} &gt; 0
+# In a downstream task:
+n = dbutils.jobs.taskValues.get(taskKey="validate", key="row_count", default=0)</code></pre>
+<h3>Looping with For each</h3>
+<p>A For each task iterates over a JSON array (literal, job parameter, or task value) and runs one nested task per item, with configurable <b>concurrency</b>. Each iteration gets the item as <code>{{input}}</code>. Example: ingest the same way for a list of 20 countries.</p>
+<h3>Retries, timeouts and thresholds</h3>
+<figure class="shot"><a href="/screenshots/job-task-retries.png" target="_blank" rel="noopener"><img src="/screenshots/job-task-retries.png" alt="Notifications, retries and metric thresholds of a task" loading="lazy" width="1045" height="278"></a><figcaption><b>In the UI.</b> The bottom of the task form: <b>Parameters</b>, <b>Notifications</b>, <b>Retries</b> (this serverless task retries immediately, at most 3 times) and <b>Metric thresholds</b>.</figcaption></figure>
+<ul>
+<li><b>Retries:</b> per task, number of retries, minimum interval between attempts, and whether to retry on timeout. Use for transient failures (network, Auto Loader schema evolution restarts).</li>
+<li><b>Retry defaults:</b> retries default to none. For most job configurations the default is <b>no retry</b> on task failure; you set the number of attempts and the wait between them. <b>Serverless jobs</b> automatically optimize retries by default.</li>
+<li><b>Retry interval:</b> set in milliseconds, measured from the start of the failed run to the start of the retry.</li>
+<li><b>Timeout:</b> maximum task duration. When exceeded the run is stopped with status <b>Timed Out</b>. If healthy runs routinely exceed a configured timeout, check the job history to distinguish slower processing from an unrealistic limit. Warning thresholds notify operators and task timeouts stop the task.</li>
+<li><b>Timeout with retries:</b> if a task has both a timeout and retries, the <b>timeout applies to each attempt</b>.</li>
+<li><b>Duration warning threshold:</b> sends a notification when a task runs longer than expected, without stopping it.</li>
+<li><b>Streaming backlog thresholds</b> for streaming tasks.</li>
+</ul>
+<h3>Parameters</h3>
+<p><b>Job parameters</b> are key/value pairs applied to all tasks (override per run with "Run now with different parameters"). Dynamic value references inject run context: <code>{{job.id}}</code>, <code>{{job.run_id}}</code>, <code>{{job.start_time.iso_date}}</code>, <code>{{tasks.&lt;key&gt;.values.&lt;name&gt;}}</code>, <code>{{job.trigger.type}}</code>. Notebook tasks read them with <code>dbutils.widgets.get</code>.</p>
+
+<h2>Triggers and schedules <span class="tag new">New exam</span></h2>
+<figure class="shot"><a href="/screenshots/job-triggers.png" target="_blank" rel="noopener"><img src="/screenshots/job-triggers.png" alt="Trigger types of a Lakeflow job" loading="lazy" width="836" height="335"></a><figcaption><b>In the UI.</b> <b>Schedules &amp; Triggers</b>, opened with Add trigger in the job side panel. Trigger types: None (manual), <b>Scheduled</b>, <b>File arrival</b>, <b>Table update</b>, <b>Continuous</b>, Model update and Upstream job completion.</figcaption></figure>
+<div class="tbl"><table>
+<tr><th>Trigger</th><th>Starts a run</th><th>Good for</th></tr>
+<tr><td><b>Scheduled</b></td><td>On a time schedule (simple interval or Quartz <b>cron</b> syntax with time zone)</td><td>Data that arrives at known times; daily reports</td></tr>
+<tr><td><b>File arrival</b></td><td>When new files land in a Unity Catalog external location or volume path. Checks about every minute; optional minimum time between triggers and wait-after-last-change.</td><td>Unpredictable file drops; no idle compute, no empty runs</td></tr>
+<tr><td><b>Table update</b></td><td>When one or more Unity Catalog tables are updated (any or all of them)</td><td>Run downstream processing when upstream data changes, across teams or pipelines</td></tr>
+<tr><td><b>Continuous</b></td><td>Always keeps one run active; a new run starts when the previous ends</td><td>Streaming jobs that must always run</td></tr>
+<tr><td>Manual / API</td><td>"Run now", <code>databricks jobs run-now</code>, REST API, Run Job task</td><td>Ad hoc, external orchestrators (e.g. Airflow)</td></tr>
+</table></div>
+<p>A trigger can be <b>active</b> or <b>paused</b>. In a workspace with the <a href="https://docs.databricks.com/aws/en/jobs/triggers#add-multiple-triggers-to-a-job">Multiple Triggers beta</a> enabled, a job can have up to five triggers. Any active trigger can start a run. A continuous schedule runs alone.</p>
+<div class="call exam"><b class="h">Time-based vs data-driven</b><p>Choose <b>time-based</b> (scheduled) when data availability is predictable or the business needs output at a fixed time. Choose <b>data-driven</b> (file arrival, table update) when data arrives irregularly or a job depends on another team's table: it saves compute and reduces latency.</p></div>
+<h3>The schedule editor and Quartz cron</h3>
+<ul>
+<li>The schedule editor has <b>Simple</b> and <b>Advanced</b> (cron) modes, uses 24-hour time, and defaults to <b>UTC</b>: set the time zone explicitly.</li>
+<li>The notebook <b>Schedule</b> button is a shortcut that creates a single-task job.</li>
+</ul>
+<p>Cron in Databricks is Quartz cron. Quartz cron has a seconds field first: <code>seconds minutes hours day-of-month month day-of-week</code>, and one of day-of-month or day-of-week must be <code>?</code>. Every day at 2:30 a.m.: <code>0 30 2 * * ?</code> (Unix cron would be <code>30 2 * * *</code>). Always set the time zone.</p>
+<h3>Other job settings</h3>
+<p>Other job settings: <b>maximum concurrent runs</b> (default 1; extra triggers are skipped or queued when <b>queueing</b> is enabled), <b>notifications</b> on start, success, failure, duration warning (email, Slack, Teams, webhooks), <b>Run as</b> (user or service principal), tags, permissions (Can View, Can Manage Run, Is Owner, Can Manage).</p>
+<p>Email notifications work out of the box. Slack, Microsoft Teams, PagerDuty and webhooks need a <b>notification destination</b> created first by a workspace admin (Settings, Notifications, Manage destinations).</p>
+
+<h2>Monitoring jobs</h2>
+<ul>
+<li><b>Runs tab:</b> list of runs with status, start time, duration, trigger. The <b>matrix view</b> shows each task's status and duration across recent runs, so you can spot a task getting slower or failing often.</li>
+<li><b>Run details:</b> the DAG with each task colored by status; click a task for output, logs, Spark UI, and error message. An upstream failure shows downstream tasks as <b>Upstream failed</b> (or Skipped).</li>
+<li>Statuses: Pending, Queued, Running, Succeeded, Failed, Timed Out, Canceled, Skipped, Upstream failed, Excluded, Succeeded with failures.</li>
+<li><b>Repair run:</b> rerun only the failed and skipped tasks (and their dependents) of a failed run, keeping successful task results. Saves time and cost.</li>
+<li><b>Jobs monitoring page</b> and the <code>system.lakeflow</code> system tables (jobs, job_run_timeline, job_task_run_timeline) give history for trend analysis: compare current run duration against the historical baseline.</li>
+</ul>
+<h3>Diagnosing failures</h3>
+<p>In a failed task run or notebook cell, <b>Diagnose error</b> asks Databricks Assistant to explain the error and suggest a fix. Then fix the code and use <b>Repair run</b>.</p>
+
+<h2>Visualization: AI/BI dashboards, alerts, Genie</h2>
+<ul>
+<li><b>AI/BI dashboards</b> (formerly Lakeview): datasets from SQL queries, visual widgets, filters and parameters, scheduled refresh and email subscriptions, publish with embedded or viewer credentials. Can be refreshed by a Dashboard task in a job.</li>
+<li><b>Dashboard schedule:</b> Schedule, Add schedule: frequency (for example every 4 hours), start time, time zone, the SQL warehouse that runs the refresh, filter behavior (default or saved filters), and optional subscribers who receive an email snapshot.</li>
+<li><b>Notebook visualizations:</b> charts from <code>display()</code> output.</li>
+<li><b>SQL editor visualizations:</b> in the SQL editor, under the results, add a Visualization (bar, line, pie, scatter, map, counter...) and customize axes, colors and series; add it to a dashboard.</li>
+<li><b>SQL alerts:</b> run a query on a schedule and notify when a condition is met (e.g. error count &gt; 0). Can be a SQL task in a job. An alert is made of a query, a trigger condition on a value (for example error_count &gt; 0), a schedule, and destinations (email, Slack, webhooks). You can also notify when the condition returns to normal.</li>
+<li><b>Genie spaces:</b> natural-language questions over curated tables for business users.</li>
+</ul>
+
+<h2>Trace a dependency</h2>
+<p>A job runs ingest, then validate, then publish. Ingest succeeds and validate fails. What should happen to publish with its default dependency condition?</p>
+<details><summary>Check your reasoning</summary><p>Publish is skipped because its upstream dependency failed. After fixing the validation problem, repair the run so failed and affected downstream tasks can finish.</p></details>
+
+<h2>Product reference</h2>
+<p><a href="https://docs.databricks.com/aws/en/jobs/">Lakeflow Jobs in the Databricks documentation</a></p>

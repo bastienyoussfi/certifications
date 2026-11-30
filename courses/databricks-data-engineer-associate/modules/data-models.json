@@ -1,0 +1,90 @@
+[
+  {
+    "q": "In the medallion architecture, where does deduplication and type standardization usually happen?",
+    "o": [
+      "Bronze",
+      "Silver",
+      "Gold",
+      "In the source system"
+    ],
+    "a": 1,
+    "e": "Bronze holds raw data as ingested. Silver is cleaned, validated, deduplicated and conformed. Gold holds business aggregates."
+  },
+  {
+    "q": "Which pattern does a lakehouse typically follow?",
+    "o": [
+      "ETL, transforming before landing anything",
+      "ELT, landing raw data first and transforming inside the platform",
+      "Only streaming, never batch",
+      "Manual exports to spreadsheets"
+    ],
+    "a": 1,
+    "e": "Lakehouses land raw data in bronze (cheap, replayable) and transform inside the platform: ELT."
+  },
+  {
+    "q": "A job runs every hour, processes only files that arrived since the last run, then stops. What is this?",
+    "o": [
+      "Continuous streaming",
+      "Full batch reload",
+      "Incremental batch processing",
+      "OLTP"
+    ],
+    "a": 2,
+    "e": "Incremental processing with a batch-like schedule, e.g. Auto Loader with trigger availableNow."
+  },
+  {
+    "q": "You must keep the full history of a customer's address changes, with validity dates. Which approach?",
+    "o": [
+      "SCD Type 1",
+      "SCD Type 2",
+      "Overwrite the dimension daily",
+      "Delete old rows"
+    ],
+    "a": 1,
+    "e": "SCD Type 2 adds a new row per change with start/end columns. Type 1 overwrites and keeps no history."
+  },
+  {
+    "q": "In a star schema, what does a fact table contain?",
+    "o": [
+      "Descriptive attributes such as customer name and address",
+      "Measurable events with numeric measures and foreign keys to dimensions",
+      "Only lookup codes",
+      "Configuration settings"
+    ],
+    "a": 1,
+    "e": "Fact tables store events (sales, clicks) with measures and keys. Dimensions hold descriptive context."
+  },
+  {
+    "q": "How is a many-to-many relationship between students and classes physically stored in a relational model?",
+    "o": [
+      "A foreign key in the students table pointing to classes",
+      "A join (junction) table such as enrollments holding both foreign keys",
+      "A single table with one row per class and an array of students",
+      "A primary key shared by both tables"
+    ],
+    "a": 1,
+    "e": "Many-to-many is implemented through a join (junction) table that holds a foreign key to each side, for example enrollments(student_id, class_id)."
+  },
+  {
+    "q": "A colleague wants to speed up lookups on a Delta table by running CREATE INDEX on a column. What should you tell them?",
+    "o": [
+      "It works the same as in PostgreSQL",
+      "Delta has no B-tree indexes; use data skipping with Z-order or liquid clustering on that column",
+      "Indexes are only allowed on primary keys",
+      "Use a trigger instead"
+    ],
+    "a": 1,
+    "e": "Delta Lake does not support B-tree secondary indexes. It skips files using min/max statistics, improved by Z-ordering or liquid clustering on frequently filtered columns."
+  },
+  {
+    "q": "Which term is a synonym for the medallion architecture?",
+    "o": [
+      "Lambda architecture",
+      "Multi-hop architecture",
+      "Kappa architecture",
+      "Star architecture"
+    ],
+    "a": 1,
+    "e": "Medallion and multi-hop both describe moving data through bronze, silver and gold tables, each persisted at a higher level of refinement."
+  }
+]

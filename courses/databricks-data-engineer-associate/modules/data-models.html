@@ -1,0 +1,96 @@
+<h2>Queries and query languages</h2>
+<p>A <b>query</b> is a request to read data (a read) or to change it with <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> (a write). Queries can also run maintenance, for example <code>ANALYZE TABLE ... COMPUTE STATISTICS</code> or <code>OPTIMIZE</code>. The <b>result</b> is usually tabular but can be JSON or XML. A <b>query language</b> is the format of the request: SQL is the main one; GraphQL and vendor languages exist. In Databricks you submit queries from the SQL editor, notebooks, the CLI, JDBC/ODBC clients or the SQL Statement Execution API.</p>
+<h3>Pivot tables</h3>
+<p>A <b>pivot table</b> summarizes a larger table by rotating row values into columns and aggregating them (sum, average, min, max) by dimensions such as year, month or day. Excel popularized it; in Databricks SQL you write it with the <code>PIVOT</code> clause (<a href="./spark-sql">SQL commands and logic</a>).</p>
+
+<h2>Batch, streaming, and incremental</h2>
+<div class="tbl"><table>
+<tr><th>Pattern</th><th>Meaning</th><th>Databricks tools</th></tr>
+<tr><td><b>Batch</b></td><td>Process a bounded set of data at once, usually on a schedule</td><td><code>spark.read</code>, SQL, scheduled Lakeflow Jobs</td></tr>
+<tr><td><b>Streaming</b></td><td>Process an unbounded, continuously arriving data set</td><td>Structured Streaming, Auto Loader, streaming tables</td></tr>
+<tr><td><b>Incremental</b></td><td>Each run processes only data that is new since the last run</td><td>Auto Loader, <code>COPY INTO</code>, streaming with <code>availableNow</code> trigger, materialized views with incremental refresh</td></tr>
+</table></div>
+<p>Incremental batch is the most common real pattern: a job runs every hour, picks up only new files, then stops. You get streaming-style bookkeeping (checkpoints) at batch cost.</p>
+<h3>Batch vs streaming trade-offs</h3>
+<div class="tbl"><table>
+<tr><th></th><th>Batch</th><th>Streaming</th></tr>
+<tr><td>When it runs</td><td>On a schedule (for example daily at 1 p.m.) or on demand</td><td>Continuously, as each record arrives</td></tr>
+<tr><td>Latency</td><td>Not real time; results after the batch completes</td><td>Near real time</td></tr>
+<tr><td>Cost</td><td>Generally cheaper; compute runs only during the batch</td><td>Generally more expensive; compute stays on</td></tr>
+<tr><td>Best for</td><td>Very large processing workloads, reports</td><td>Real-time analytics, alerting, live dashboards</td></tr>
+</table></div>
+<h3>Producers, consumers and streams</h3>
+<p>In a streaming system, <b>producers</b> write events to a stream (Kafka topic, Kinesis stream, Event Hubs) and <b>consumers</b> read them. The stream keeps events for a retention period, so several consumers can read the same data independently. The Azure path in the video (Event Hubs to Stream Analytics to Cosmos DB to Power BI) maps in Databricks to: Kafka or Event Hubs, then Structured Streaming or a streaming table, then Delta tables, then AI/BI dashboards.</p>
+
+<h2>ETL vs ELT</h2>
+<ul>
+<li><b>ETL</b> (Extract, Transform, Load): transform before loading into the target. Classic warehouse pattern.</li>
+<li><b>ELT</b> (Extract, Load, Transform): land raw data first, then transform inside the platform. This is the lakehouse pattern, because storage is cheap and raw data is kept for replay.</li>
+</ul>
+
+<h2>The medallion architecture</h2>
+<div class="tbl"><table>
+<tr><th>Layer</th><th>Contents</th><th>Typical operations</th></tr>
+<tr><td><b>Bronze</b> (raw)</td><td>Data as ingested, append-only, often with metadata such as file name and ingestion time</td><td>Auto Loader, COPY INTO, Lakeflow Connect</td></tr>
+<tr><td><b>Silver</b> (cleaned)</td><td>Validated, deduplicated, typed, joined, conformed</td><td>Clean nulls, cast types, dedupe, quality checks, MERGE</td></tr>
+<tr><td><b>Gold</b> (curated)</td><td>Business-level aggregates and models for BI and ML</td><td>Aggregations, star schemas, materialized views</td></tr>
+</table></div>
+<p>The medallion architecture is also called the <b>multi-hop architecture</b>. Each layer is a set of <b>persisted tables</b>: the same data is stored three times at three levels of refinement, not just passed through a pipeline. Bronze keeps the raw history so you can <b>archive, reprocess and validate</b> (no schema needed at landing); silver <b>defines, enforces and evolves the schema</b> and gives the most flexibility; gold is the most refined, built for specific business use cases (KPIs, facts and dimensions for BI).</p>
+<div class="call exam"><b class="h">Exam focus</b><p>Know which layer an operation belongs to. "Read bronze, clean nulls, standardize types, write silver" is an explicit exam objective. Gold objects for BI (views, materialized views, streaming tables, tables) are another (<a href="./tables-and-views">Tables and views</a>).</p>
+<p>"Multi-hop" and "medallion" mean the same thing. If a question asks why you keep bronze after building silver, the answer is reprocessing: you can rebuild silver and gold from the raw data when logic changes or a bug is found.</p></div>
+
+<h2>Data modeling</h2>
+<p>A data model describes which objects hold the data and how they relate. Start with the classic relational building blocks, then the modeling styles used for analytics.</p>
+<h3>Relational objects and their Databricks equivalents</h3>
+<div class="tbl"><table>
+<tr><th>Classic RDBMS object</th><th>Meaning</th><th>In Databricks</th></tr>
+<tr><td>Table</td><td>Rows and columns</td><td>Delta table</td></tr>
+<tr><td>View</td><td>Saved query, a virtual table with no stored data. (The video says "stored in memory"; more precisely, it is recomputed each time it is read.)</td><td><code>CREATE VIEW</code>, temp views (<a href="./tables-and-views">Tables and views</a>)</td></tr>
+<tr><td>Materialized view</td><td>Query result stored on disk</td><td><code>CREATE MATERIALIZED VIEW</code> (<a href="./tables-and-views">Tables and views</a>)</td></tr>
+<tr><td>Index</td><td>Sorted redundant copy of some columns, usually a B-tree (balanced tree, not a binary tree), for faster reads at the cost of storage. Example: <code>CREATE INDEX idx_phone ON addresses (phone_number);</code> in PostgreSQL.</td><td>No B-tree indexes. Delta uses file-level min/max statistics (data skipping), Z-ordering and liquid clustering (<a href="./delta-lake">Delta Lake</a>).</td></tr>
+<tr><td>Constraint</td><td>Rule checked on writes</td><td><code>NOT NULL</code> and <code>CHECK</code> enforced; <code>PRIMARY KEY</code>, <code>FOREIGN KEY</code> informational only (<a href="./data-integrity">Data integrity</a>)</td></tr>
+<tr><td>Trigger</td><td>Function fired on a table event, for example generating a UUID after an insert</td><td>No DML triggers. Use identity columns (<code>GENERATED ALWAYS AS IDENTITY</code>), <code>uuid()</code> in the write, or job triggers on file arrival or table update (<a href="./lakeflow-jobs">Lakeflow Jobs and monitoring</a>).</td></tr>
+<tr><td>Primary / foreign key</td><td>PK uniquely identifies a row (often <code>id</code>); FK holds another table's PK (often <code>othertable_id</code>)</td><td>Declared, not enforced</td></tr>
+</table></div>
+<h3>Relationship types</h3>
+<ul>
+<li><b>One-to-one:</b> a country has one capital.</li>
+<li><b>One-to-many:</b> a store has many customers; a book has many pages.</li>
+<li><b>Many-to-many:</b> a book has many authors and an author writes many books.</li>
+<li><b>Many-to-many through a join (junction) table:</b> students and classes linked through an <code>enrollments</code> table that holds both foreign keys. This is how many-to-many is physically stored in a relational model.</li>
+</ul>
+<h3>Normalization</h3>
+<p>Normalization splits data into many tables to remove redundancy (1NF, 2NF, 3NF). It suits OLTP. Analytics prefers <b>denormalized</b> models to avoid many joins.</p>
+<h3>Dimensional modeling (Kimball)</h3>
+<ul>
+<li><b>Fact table:</b> measurable events (sales, clicks) with foreign keys and numeric measures. Long and narrow.</li>
+<li><b>Dimension table:</b> descriptive context (customer, product, date). Short and wide.</li>
+<li><b>Star schema:</b> one fact table surrounded by denormalized dimensions. <b>Snowflake schema:</b> dimensions further normalized into sub-dimensions.</li>
+</ul>
+<h3>Slowly changing dimensions (SCD)</h3>
+<ul>
+<li><b>SCD Type 1:</b> overwrite the old value. No history.</li>
+<li><b>SCD Type 2:</b> keep history by adding a new row with validity columns such as <code>__START_AT</code> / <code>__END_AT</code> or a current flag.</li>
+</ul>
+<p>Declarative Pipelines implement both with <code>AUTO CDC ... STORED AS SCD TYPE 1|2</code> (<a href="./declarative-pipelines">Lakeflow Declarative Pipelines</a>).</p>
+<h3>Data Vault and One Big Table</h3>
+<p>Data Vault (hubs, links, satellites) is used in some silver layers. "One big table" is a fully denormalized gold table. You only need to recognize the terms.</p>
+<h3>Non-relational (NoSQL) data models</h3>
+<div class="tbl"><table>
+<tr><th>Model</th><th>Structure</th><th>Good for</th></tr>
+<tr><td>Key-value</td><td>Each value retrieved by a unique key</td><td>Simple, very fast lookups at scale</td></tr>
+<tr><td>Document</td><td>JSON-like documents (a document store is a key-value store whose values are documents)</td><td>Flexible, nested records</td></tr>
+<tr><td>Wide-column / columnar</td><td>Table-like, stored by column families</td><td>Huge sparse data sets</td></tr>
+<tr><td>Graph</td><td>Nodes and edges</td><td>Data where relationships matter most</td></tr>
+</table></div>
+<p>Some services are multi-model, for example Azure Cosmos DB and Amazon DynamoDB (key-value and document). Note: the video calls column stores "basically NoSQL". Today columnar formats such as Parquet and Delta power mainstream SQL analytics, including Databricks SQL.</p>
+
+<h2>Change data capture (CDC)</h2>
+<p>CDC means capturing inserts, updates and deletes from a source system, typically as a feed of change rows with an operation type and a sequence or timestamp. You apply them to a target with <code>MERGE INTO</code> or <code>AUTO CDC</code>. Delta tables can also <i>produce</i> a change feed (Change Data Feed, <a href="./delta-lake">Delta Lake</a>).</p>
+
+<h2>Model a customer move</h2>
+<p>A customer orders in Paris, moves to Lyon, and orders again. Design a dimension that lets a report show the city at the time of each sale.</p>
+<details><summary>Check your reasoning</summary><p>Keep two dimension rows with distinct surrogate keys, the same customer business key, and non-overlapping validity intervals. Each sale joins to the applicable version.</p></details>
+
+<h2>Product reference</h2>
+<p><a href="https://docs.databricks.com/aws/en/lakehouse/medallion">Medallion lakehouse architecture in the Databricks documentation</a></p>

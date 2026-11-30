@@ -1,0 +1,116 @@
+[
+  {
+    "task": "3.3",
+    "q": "A retriever returns relevant passages for 99% of test cases. The model regularly misreads table units. What should be evaluated first?",
+    "o": [
+      "Evidence representation and unit interpretation",
+      "Retrieving twice as many similar passages for every case",
+      "Scaling the vector index without inspecting the assembled input"
+    ],
+    "a": 0,
+    "e": "The observed error occurs after evidence selection and may worsen with extra context."
+  },
+  {
+    "task": "3.3",
+    "q": "A configuration improves recall from 90% to 95% but breaks a binding p95 target. What comparison would be most useful next?",
+    "o": [
+      "Report only mean latency across all calls",
+      "Lower the recall requirement without consulting the owner",
+      "Target the expensive step to the weak query class and measure end-to-end performance"
+    ],
+    "a": 2,
+    "e": "A targeted change can improve the limiting cohort without paying its latency cost everywhere."
+  },
+  {
+    "task": "3.4",
+    "q": "A provider reports 99.9% successful calls while one locale receives old answers. Which signal would reveal the issue?",
+    "o": [
+      "The number of available models",
+      "Grounded-answer quality and index age by locale and revision",
+      "The fleet’s total HTTP success count alone"
+    ],
+    "a": 1,
+    "e": "Transport success does not measure evidence freshness or localized answer quality."
+  },
+  {
+    "task": "3.4",
+    "q": "Which trace relation exposes a failed subtask hidden by a successful parent request?",
+    "o": [
+      "The final answer length logged at the UI",
+      "Child spans with outcomes linked to the parent request ID",
+      "Separate uncorrelated totals for each service"
+    ],
+    "a": 1,
+    "e": "Linked spans preserve the causal path through delegated work."
+  },
+  {
+    "task": "3.5",
+    "q": "A small stable handbook fits comfortably in context and nearly every section is needed. Which option deserves a baseline test?",
+    "o": [
+      "Supply the full authorized handbook",
+      "Deploy a distributed index before measuring a simpler design",
+      "Require several agentic searches on every request"
+    ],
+    "a": 0,
+    "e": "Full context can avoid indexing and retrieval misses when corpus size and budget permit."
+  },
+  {
+    "task": "3.5",
+    "q": "Search by exact part code works poorly with semantic similarity alone. Which two changes address recall and interpretation?",
+    "o": [
+      "Add lexical matching for the identifier",
+      "Carry heading and revision metadata with each chunk",
+      "Increase output verbosity after retrieval",
+      "Remove access metadata to shorten records"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Lexical matching finds exact tokens and source context disambiguates the selected passages."
+  },
+  {
+    "task": "3.3",
+    "q": "In 200 cases, required evidence reaches the model in 165. A grounded success requires that evidence. The service needs at least 180 grounded successes. Which change alone could reach that goal?",
+    "o": [
+      "Perfect interpretation of the existing 165 evidence-bearing inputs",
+      "Longer output on the existing evidence-bearing inputs",
+      "A retrieval change that brings valid evidence to at least 180 cases, followed by verification of answers"
+    ],
+    "a": 2,
+    "e": "Generation cannot exceed the evidence-availability ceiling under the stated grading rule. Reaching 180 retrieved cases is necessary and still requires correct generation."
+  },
+  {
+    "task": "3.4",
+    "q": "An agent returns partial reports as HTTP 200, and each child span records a duration. Which extra signal lets operators distinguish a valid empty report from an omitted source?",
+    "o": [
+      "Required and completed source IDs with outcome per source on the parent trace",
+      "The maximum number of output tokens at the model endpoint",
+      "The average child duration summed across all reports"
+    ],
+    "a": 0,
+    "e": "The join must expose expected coverage and completion state. An elapsed duration does not establish that the source was read."
+  },
+  {
+    "task": "3.5",
+    "q": "A parts table has one row per region and puts the region names in a shared header. Random overlap sometimes retrieves the right rate under the wrong region. What is the most targeted reindexing experiment?",
+    "o": [
+      "Double the number of neighboring chunks and leave all rows unlabeled",
+      "Store each numeric cell separately and increase vector dimensionality",
+      "Serialize rows with their region headers, units and revision, then evaluate exact and paraphrased lookups"
+    ],
+    "a": 2,
+    "e": "The missing relationship is structural. Preserve it during indexing and test retrieval on representative query types."
+  },
+  {
+    "task": "3.5",
+    "q": "After replacing only the query encoder, semantic recall falls but lexical lookup stays healthy. Both encoder versions return vectors of the same size. What is the first controlled comparison?",
+    "o": [
+      "Increase the final answer length and replay the same searches",
+      "Restore the index-matched query encoder and compare on the same labeled queries",
+      "Rebuild only lexical postings using the same terms"
+    ],
+    "a": 1,
+    "e": "Equal dimensionality does not guarantee comparable vector spaces. A matched query/index replay isolates the encoder change."
+  }
+]

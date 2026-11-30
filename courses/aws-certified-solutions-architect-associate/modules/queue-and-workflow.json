@@ -1,0 +1,66 @@
+[
+  {
+    "task": "2.1",
+    "q": "Shipping and accounting each need every order event and must recover independently after an outage. What topology fits?",
+    "o": [
+      "Two consumers sharing a single SQS queue",
+      "One synchronous call to the slower subscriber",
+      "One queue with a shorter retention than the outage",
+      "An SNS topic feeding separate SQS queues"
+    ],
+    "a": 3,
+    "e": "Each subscriber's queue durably buffers its own copy. Competing on one queue distributes events instead."
+  },
+  {
+    "task": "2.1",
+    "q": "A worker finishes external work and then crashes before deleting its message. Which two practices protect the end result on replay?",
+    "o": [
+      "Reuse a stable business idempotency key",
+      "Give each retry a fresh transaction ID at the provider",
+      "Set visibility to zero on first receipt",
+      "Record success before attempting the external operation",
+      "Confirm or persist the outcome before acknowledging the message"
+    ],
+    "a": [
+      0,
+      4
+    ],
+    "e": "A durable record and a stable downstream identity let the consumer reconcile repeated delivery safely."
+  },
+  {
+    "task": "2.1",
+    "q": "A returns process must wait two days for a manager, then run a refund step with controlled retries. Which component should hold workflow state?",
+    "o": [
+      "An EC2 instance's temporary local file",
+      "A Step Functions Standard workflow",
+      "An individual Lambda invocation sleeping for two days",
+      "One ALB connection left open"
+    ],
+    "a": 1,
+    "e": "A Standard workflow can persist the wait and subsequent transitions across compute invocations."
+  },
+  {
+    "task": "2.1",
+    "q": "A migrated application relies on existing RabbitMQ clients and AMQP semantics. The team can change broker configuration but cannot rewrite clients in this release. Which managed service should it evaluate?",
+    "o": [
+      "SQS standard queues using the same AMQP wire protocol",
+      "An SNS topic as a drop-in RabbitMQ broker",
+      "A Kinesis stream addressed by the old broker connection string",
+      "Amazon MQ for RabbitMQ"
+    ],
+    "a": 3,
+    "e": "A managed compatible broker preserves the existing client protocol. Queue or stream services with different APIs require application changes."
+  },
+  {
+    "task": "2.1",
+    "q": "A product uses CQRS-style reporting: management reports may lag briefly but must not slow writes. Which design lets each tier scale independently?",
+    "o": [
+      "Put application session state on the reporting worker's local disk",
+      "Send all writes to an asynchronous read replica",
+      "Keep the transaction path on the writer and build a separate read model from durable changes",
+      "Run every report inside the checkout transaction"
+    ],
+    "a": 2,
+    "e": "A separate projection absorbs reporting traffic. Measure projection lag against the agreed freshness bound."
+  }
+]

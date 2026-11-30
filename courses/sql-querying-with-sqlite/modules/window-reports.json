@@ -1,0 +1,32 @@
+[
+  {
+    "q": "Why put ROW_NUMBER() into a CTE before filtering its value?",
+    "o": [
+      "Every CTE must contain a window function",
+      "The outer query can filter the computed window column",
+      "A window function permanently changes the table"
+    ],
+    "a": 1,
+    "e": "A query-level WHERE cannot reference a window result computed later at that level."
+  },
+  {
+    "q": "To return exactly one winner per team on tied dates, which combination fits?",
+    "o": [
+      "RANK with date alone and all rank-one rows",
+      "COUNT grouped by opening date",
+      "ROW_NUMBER partitioned by team with a unique final sort key"
+    ],
+    "a": 2,
+    "e": "ROW_NUMBER assigns distinct positions and the tie-breaker determines which row is first."
+  },
+  {
+    "q": "A window function includes ORDER BY. What determines the final display order of all returned rows?",
+    "o": [
+      "The order of CTE declarations",
+      "The outer query’s ORDER BY",
+      "The partition clause alone"
+    ],
+    "a": 1,
+    "e": "Window ordering controls calculation inside each partition. The outer sort controls presentation."
+  }
+]

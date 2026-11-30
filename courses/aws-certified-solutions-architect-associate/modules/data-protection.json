@@ -1,0 +1,66 @@
+[
+  {
+    "task": "1.3",
+    "q": "A KMS customer managed key rotates automatically. What happens to an existing object encrypted under earlier key material?",
+    "o": [
+      "The object must be renamed to match a new key ID",
+      "Authorized decrypts can still use the retained older material",
+      "The bucket automatically reuploads all old objects",
+      "The object immediately becomes unreadable"
+    ],
+    "a": 1,
+    "e": "Rotation retains the material needed for decryption under that logical key."
+  },
+  {
+    "task": "1.3",
+    "q": "A compliance officer must prevent administrators from shortening a seven-year retention period on protected S3 versions. Which option meets this?",
+    "o": [
+      "Object Lock compliance mode",
+      "A lifecycle expiration after seven years alone",
+      "An ordinary delete-marker rule",
+      "A tag named immutable"
+    ],
+    "a": 0,
+    "e": "Compliance-mode protection applies through the retention date. A lifecycle schedule or tag alone cannot enforce it."
+  },
+  {
+    "task": "1.3",
+    "q": "Which two checks prove a recovery copy of encrypted objects is usable by the recovery team?",
+    "o": [
+      "Restore a representative version and validate the data",
+      "Grant every principal KMS administrative actions",
+      "Verify the recovery principal can decrypt with the required key",
+      "Confirm that source objects have current timestamps",
+      "Check only that a replica object key exists"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "A copy is useful when the recovery identity can restore and read the expected bytes."
+  },
+  {
+    "task": "1.3",
+    "q": "A company encrypts new S3 objects by default and enables replication. Previously stored objects must also have a governed encrypted recovery copy. What must it check?",
+    "o": [
+      "Rotate the destination key to trigger a copy of old source objects",
+      "Inventory existing versions and deliberately copy or replicate eligible historical objects under the required key",
+      "Assume enabling a replication rule automatically backfills all historical versions",
+      "Change the source bucket name in the application"
+    ],
+    "a": 1,
+    "e": "A new default or ordinary live replication rule does not rewrite the historical inventory. Verify the copied versions, key access and restore."
+  },
+  {
+    "task": "1.3",
+    "q": "A legal hold ends on one version of a record that still has four years left in compliance retention. What does removing the hold allow?",
+    "o": [
+      "Automatic shortening of the retention for all versions",
+      "Normal compliance retention still protects that version until its retention date",
+      "Automatic deletion of the KMS key after four years",
+      "Immediate permanent deletion by any administrator"
+    ],
+    "a": 1,
+    "e": "Legal holds and retention periods are independent protections on object versions."
+  }
+]

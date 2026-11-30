@@ -1,0 +1,57 @@
+[
+  {
+    "q": "Why prefer an explicit schema over inferSchema when reading large CSVs in production?",
+    "o": [
+      "inferSchema is not supported",
+      "Inference needs an extra pass over the data and can guess types wrongly",
+      "Explicit schemas compress the data",
+      "CSV has an embedded schema"
+    ],
+    "a": 1,
+    "e": "Inference scans data and may infer wrong types; an explicit schema is faster and safer."
+  },
+  {
+    "q": "A JSON file contains one pretty-printed object spanning many lines. What option is needed?",
+    "o": [
+      "header",
+      "multiLine",
+      "sep",
+      "inferSchema"
+    ],
+    "a": 1,
+    "e": "By default Spark expects one JSON object per line. multiLine handles objects spanning lines."
+  },
+  {
+    "q": "Which format is row-based binary, with an embedded schema, common in Kafka?",
+    "o": [
+      "Parquet",
+      "ORC",
+      "Avro",
+      "CSV"
+    ],
+    "a": 2,
+    "e": "Avro is row-oriented and binary with schema evolution support."
+  },
+  {
+    "q": "How do you capture which source file each ingested row came from?",
+    "o": [
+      "_metadata.file_path",
+      "_rescued_data",
+      "DESCRIBE HISTORY",
+      "input_rows()"
+    ],
+    "a": 0,
+    "e": "The hidden _metadata column exposes file_path, file_name, file_modification_time and more."
+  },
+  {
+    "q": "Which format reads PDFs and images as whole files with path, length and content columns?",
+    "o": [
+      "text",
+      "binaryFile",
+      "json",
+      "delta"
+    ],
+    "a": 1,
+    "e": "binaryFile reads each file as one row with its bytes in the content column."
+  }
+]

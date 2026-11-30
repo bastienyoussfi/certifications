@@ -1,0 +1,47 @@
+[
+  {
+    "q": "Where do the VMs of a classic all-purpose cluster run?",
+    "o": [
+      "In the Databricks control plane",
+      "In the customer's cloud account (classic compute plane)",
+      "In Databricks' serverless plane",
+      "On the user's laptop"
+    ],
+    "a": 1,
+    "e": "Classic compute runs in your cloud account. Serverless compute runs in Databricks' account. The control plane hosts the web app, scheduler and metadata."
+  },
+  {
+    "q": "What is Photon?",
+    "o": [
+      "A visualization library",
+      "Databricks' vectorized native query engine that speeds up SQL and DataFrame workloads",
+      "A streaming source",
+      "A Git integration"
+    ],
+    "a": 1,
+    "e": "Photon is a C++ vectorized engine compatible with Spark APIs, always on in SQL warehouses and serverless."
+  },
+  {
+    "q": "Where should you store files such as raw CSVs and images in a Unity Catalog workspace today?",
+    "o": [
+      "The DBFS root",
+      "A DBFS mount",
+      "A Unity Catalog volume (/Volumes/catalog/schema/volume)",
+      "The driver's local disk"
+    ],
+    "a": 2,
+    "e": "Volumes are governed by Unity Catalog. DBFS root and mounts are deprecated for data storage.",
+    "domain": "governance"
+  },
+  {
+    "q": "Which three Lakeflow services handle ingestion, declarative transformation, and job orchestration respectively?",
+    "o": [
+      "Photon, Delta, MLflow",
+      "Lakeflow Connect, Lakeflow Declarative Pipelines, Lakeflow Jobs",
+      "Unity Catalog, Delta Sharing, Marketplace",
+      "Genie, Dashboards, Alerts"
+    ],
+    "a": 1,
+    "e": "Connect brings source data in, declarative pipelines define transformations, and Jobs coordinates tasks. Photon accelerates execution, Unity Catalog governs data, and MLflow tracks machine learning work."
+  }
+]

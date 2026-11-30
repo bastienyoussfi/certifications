@@ -1,0 +1,92 @@
+[
+  {
+    "q": "A production table is encrypted and private, but nightly CSV exports go to a broadly shared bucket. Where is the control gap?",
+    "o": [
+      "Change the table’s instance class",
+      "Increase encryption key rotation frequency only on the source table",
+      "Reduce database connection pool size",
+      "Apply the same classification-driven access, encryption and audit controls to the export"
+    ],
+    "a": 3,
+    "e": "The exported copy carries the data classification beyond the source boundary.",
+    "task": "2.4",
+    "skills": [
+      "2.4.1"
+    ]
+  },
+  {
+    "q": "A customer contract restricts both storage location and who may administer decryption keys. Which review is sufficient to begin approval?",
+    "o": [
+      "Map Regions, copies, administrators, key custody and support access to the contract",
+      "Show only the company’s billing address",
+      "Show only TLS use by clients",
+      "Show only that the main database is in the preferred Region"
+    ],
+    "a": 0,
+    "e": "Sovereignty can include control and jurisdiction in addition to where bytes are stored.",
+    "task": "2.4",
+    "skills": [
+      "2.4.2"
+    ]
+  },
+  {
+    "q": "An auditor can find a model invocation but cannot link a resulting payment adjustment to the reviewer. What should be added?",
+    "o": [
+      "More anonymous request counts",
+      "A copy of the generated text without identity or action metadata",
+      "An immutable correlation linking invocation, proposed action, approval and committed outcome",
+      "A capture of average token use only"
+    ],
+    "a": 2,
+    "e": "The audit question spans several components. A common identity and correlation trail joins their evidence.",
+    "task": "2.4",
+    "skills": [
+      "2.4.3"
+    ]
+  },
+  {
+    "q": "A model endpoint is invoked from an approved Region but the selected inference profile can process in other Regions. Which change meets a single-Region processing requirement?",
+    "o": [
+      "Keep the profile and store only its logs locally",
+      "Set the application timezone to the approved Region",
+      "Use a supported regional invocation path confined to the approved Region",
+      "Encrypt inputs with any regional KMS key and assume routing is restricted"
+    ],
+    "a": 2,
+    "e": "The processing destination matters independently of the request origin and log destination.",
+    "task": "2.4",
+    "skills": [
+      "2.4.4"
+    ]
+  },
+  {
+    "q": "An auditor asks for AWS’s controls report and proof that your own recovery vault obeyed retention last quarter. Which pair supplies both?",
+    "o": [
+      "Only the vault's current name and description",
+      "The relevant Artifact report plus historical configuration and restore evidence for your vault",
+      "A billing invoice plus a list of AWS Regions",
+      "Two copies of the provider report"
+    ],
+    "a": 1,
+    "e": "Provider attestation and the customer's operating evidence answer different parts of the audit.",
+    "task": "2.4",
+    "skills": [
+      "2.4.5"
+    ]
+  },
+  {
+    "q": "An export integration is added to a previously internal claims system. Which action meaningfully updates its threat model?",
+    "o": [
+      "Approve the vendor solely because TLS is enabled",
+      "Raise all detection thresholds until the export produces no findings",
+      "Reuse last year's diagram unchanged",
+      "Map the new trust boundary and data flows, assign mitigations and test export authorization"
+    ],
+    "a": 3,
+    "e": "A new external consumer changes exposure and applicable controls. Explicit boundaries make remaining risk reviewable.",
+    "task": "2.4",
+    "skills": [
+      "2.4.6"
+    ]
+  }
+]

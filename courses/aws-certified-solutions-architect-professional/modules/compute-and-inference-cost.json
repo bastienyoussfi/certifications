@@ -1,0 +1,82 @@
+[
+  {
+    "q": "A product launch needs capacity in one AZ on a fixed day. The company already has a Compute Savings Plan. What remains to be addressed?",
+    "o": [
+      "Arrange matching capacity through an appropriate reservation and verify quotas",
+      "Increase the commitment to cover annual peak spend",
+      "Use Spot as the sole guarantee of uninterrupted capacity",
+      "Assume the spend commitment guarantees instances in the chosen AZ"
+    ],
+    "a": 0,
+    "e": "A pricing commitment and an AZ capacity guarantee solve separate constraints.",
+    "task": "3.1",
+    "skills": [
+      "3.1.1"
+    ]
+  },
+  {
+    "q": "A high-volume workflow sometimes waits days for a callback. What must be considered before moving every run to Express to save money?",
+    "o": [
+      "Only the language used by the Lambda workers",
+      "Only the lowest per-request price",
+      "Only the number of states in the diagram",
+      "The wait duration and callback semantics as well as execution cost"
+    ],
+    "a": 3,
+    "e": "A cheaper execution model must support the workflow's duration and persistence requirements.",
+    "task": "3.1",
+    "skills": [
+      "3.1.2"
+    ]
+  },
+  {
+    "q": "CPU is low but a service is near its memory limit and misses p99 during peaks. How should a rightsizing recommendation be validated?",
+    "o": [
+      "Replay peak traffic on a memory-appropriate candidate and compare cost per successful request",
+      "Adopt the cheapest family regardless of architecture",
+      "Downsize immediately from average CPU alone",
+      "Measure only instance uptime after the change"
+    ],
+    "a": 0,
+    "e": "Memory and tail latency can determine viable capacity even when average CPU appears low.",
+    "task": "3.1",
+    "skills": [
+      "3.1.3"
+    ]
+  },
+  {
+    "q": "Product descriptions may finish overnight, but customer chat needs a prompt reply. Which change merits a cost trial?",
+    "o": [
+      "Buy peak provisioned throughput for both without usage measurements",
+      "Share all cached generated text across tenants regardless of input",
+      "Move all chat requests into the overnight job",
+      "Batch the offline descriptions and benchmark the interactive path separately"
+    ],
+    "a": 3,
+    "e": "Different deadlines allow separate serving tiers. Compare spend per accepted output at the required quality.",
+    "task": "3.1",
+    "skills": [
+      "3.1.4"
+    ]
+  },
+  {
+    "q": "A startup has no reliable model demand forecast and interactive latency is negotiable for half its workload. Which two steps give finance a defensible commitment estimate?",
+    "o": [
+      "Reserve the peak for three years before measuring",
+      "Measure a stable usage floor across representative periods before pricing a commitment",
+      "Assume an EC2 reservation covers all model APIs",
+      "Force offline and live demand into identical latency tiers",
+      "Benchmark the offline and online serving modes against each workload’s latency needs"
+    ],
+    "a": [
+      1,
+      4
+    ],
+    "e": "A measured floor and workload-specific service levels reduce the risk of paying for unused commitment.",
+    "task": "3.1",
+    "skills": [
+      "3.1.1",
+      "3.1.4"
+    ]
+  }
+]

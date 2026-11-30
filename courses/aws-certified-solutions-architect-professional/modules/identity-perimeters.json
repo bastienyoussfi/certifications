@@ -1,0 +1,77 @@
+[
+  {
+    "q": "Workers can sign in with corporate SAML, but transferred employees retain old group assignments. What additional integration addresses the lifecycle?",
+    "o": [
+      "Rotate the SAML certificate on every transfer",
+      "Configure SCIM provisioning and group updates from the authoritative directory",
+      "Create longer SAML sessions",
+      "Add all transferred workers to a permanent IAM group"
+    ],
+    "a": 1,
+    "e": "Federation authenticates users. Provisioning synchronizes the identities and memberships that drive assignments.",
+    "task": "2.1",
+    "skills": [
+      "2.1.1"
+    ]
+  },
+  {
+    "q": "One EKS workload reads invoices and another writes them. They share a node. How should AWS permissions be isolated?",
+    "o": [
+      "Associate distinct Kubernetes service accounts with scoped workload roles",
+      "Attach both permission sets to the node role and trust pod names",
+      "Give the cluster administrator’s credentials to each namespace",
+      "Use the same user-pool client secret as AWS credentials in both pods"
+    ],
+    "a": 0,
+    "e": "Workload identity scopes AWS access to the intended service account even on shared compute.",
+    "task": "2.1",
+    "skills": [
+      "2.1.2"
+    ]
+  },
+  {
+    "q": "A SaaS operator assumes monitoring roles for many customers. Which trust condition helps keep requests bound to the correct customer?",
+    "o": [
+      "A customer-specific external ID with the intended provider principal",
+      "The same session name for every customer",
+      "A common role name used in every account",
+      "A public external ID as the sole resource permission"
+    ],
+    "a": 0,
+    "e": "The external ID limits confused-deputy mistakes when coupled with scoped trust. The role still needs only the required read grants.",
+    "task": "2.1",
+    "skills": [
+      "2.1.3"
+    ]
+  },
+  {
+    "q": "A bucket is reachable through an approved S3 endpoint, but an external account still has a direct bucket grant. What should the owner change?",
+    "o": [
+      "Review the external finding and narrow the bucket/resource access policy",
+      "Restrict only the endpoint policy and keep every other route authorized",
+      "Rotate keys in the approved VPC to remove the external grant",
+      "Remove DNS for the approved endpoint"
+    ],
+    "a": 0,
+    "e": "A resource-side grant can be exercised independently of the specific endpoint. Validate the external trust relationship.",
+    "task": "2.1",
+    "skills": [
+      "2.1.4"
+    ]
+  },
+  {
+    "q": "An on-premises signing service has enterprise-issued X.509 identity and needs short-lived S3 access with no stored IAM keys. What should it evaluate?",
+    "o": [
+      "An EC2 instance profile attached directly to the physical server",
+      "An IAM user key encrypted inside each server image",
+      "IAM Roles Anywhere using a trusted CA and scoped role",
+      "A public ACM certificate used as an S3 access key"
+    ],
+    "a": 2,
+    "e": "Roles Anywhere exchanges an approved workload certificate for temporary credentials under the configured trust.",
+    "task": "2.1",
+    "skills": [
+      "2.1.5"
+    ]
+  }
+]

@@ -1,0 +1,851 @@
+[
+  {
+    "task": "1.1",
+    "q": "A research runner executes a source lookup but sends Claude the original prompt again. It keeps requesting the same source. Which missing information explains the loop?",
+    "o": [
+      "The assistant’s tool-use message and its correlated lookup result",
+      "The coordinator’s maximum word count",
+      "The source title in the runner’s log filename",
+      "The tool’s position in the system prompt"
+    ],
+    "a": 0,
+    "e": "The next model call needs the preceding action and observation in its message history.",
+    "domain": "orchestration",
+    "scenario": "Regional research desk"
+  },
+  {
+    "task": "1.1",
+    "q": "The archive returns a permissions error to one of two requested reads. How should the runner complete this tool-use exchange?",
+    "o": [
+      "Return only the successful call and omit the other ID",
+      "Invent an empty document for the denied read",
+      "Close every investigation that mentions the denied collection",
+      "Return a result for each call, marking the denied read as an error"
+    ],
+    "a": 3,
+    "e": "A paired result lets the model interpret each observation and consider authorized alternatives.",
+    "domain": "orchestration",
+    "scenario": "Regional research desk"
+  },
+  {
+    "task": "1.1",
+    "q": "An API response stops at max_tokens partway through a proposed search. What should the research host do?",
+    "o": [
+      "Treat it as interrupted, recover a complete request or surface the limit",
+      "Execute the incomplete arguments as a confirmed request",
+      "Publish the partial text as the final research finding",
+      "Log a successful end_turn and move on"
+    ],
+    "a": 0,
+    "e": "Truncation is a distinct stop condition and does not establish a complete action or conclusion.",
+    "domain": "orchestration",
+    "scenario": "Regional research desk"
+  },
+  {
+    "task": "1.2",
+    "q": "For a single published timetable, a coordinator always starts four research workers. What improvement best controls cost?",
+    "o": [
+      "Always double the number of sources per worker",
+      "Remove the coordinator and let each worker commission all others",
+      "Set all timeouts to the shortest observed response",
+      "Select workers based on the evidence needed for this brief"
+    ],
+    "a": 3,
+    "e": "Dynamic delegation avoids paying for research stages with no role in a narrow lookup.",
+    "domain": "orchestration",
+    "scenario": "Regional research desk"
+  },
+  {
+    "task": "1.2",
+    "q": "Two regional workers finish, but both summarize the capital’s figures from different newspapers. The sponsor asked for northern and coastal coverage. What should happen before the coordinator accepts the synthesis?",
+    "o": [
+      "Reconcile findings to the requested regions and original data sources, then assign bounded work for missing regions",
+      "Accept the report because the two independently invoked workers agreed",
+      "Ask the synthesizer to infer regional differences from the capital’s average",
+      "Re-run both workers with the same sources and take the longest response"
+    ],
+    "a": 0,
+    "e": "A successful worker does not establish coverage. The brief and evidence lineage expose the missing assignments and guide a targeted follow-up.",
+    "domain": "orchestration",
+    "scenario": "Regional research desk"
+  },
+  {
+    "task": "1.3",
+    "q": "A coordinator has specialist definitions but cannot start any research agents. What configuration should be checked?",
+    "o": [
+      "Whether the coordinator can invoke the SDK’s subagent tool",
+      "Whether the final report has enough heading levels",
+      "Whether every specialist has shell access",
+      "Whether the number of sources is odd"
+    ],
+    "a": 0,
+    "e": "Defining a worker and permitting its invocation are separate requirements.",
+    "domain": "orchestration",
+    "scenario": "Regional research desk"
+  },
+  {
+    "task": "1.3",
+    "q": "Two research assignments use the same collection but different time periods. Which return format prevents later confusion?",
+    "o": [
+      "Two lists of numbers in worker completion order",
+      "A recommendation to ask the original workers on every read",
+      "Evidence records with explicit period, source location, and observed value",
+      "A single aggregate paragraph without dates"
+    ],
+    "a": 2,
+    "e": "Explicit metadata survives delegation and permits meaningful comparison.",
+    "domain": "orchestration",
+    "scenario": "Regional research desk"
+  },
+  {
+    "task": "1.5",
+    "q": "Two archives return observation dates as local date strings and Unix milliseconds. What normalization preserves interpretability?",
+    "o": [
+      "Interpret every numeric time as seconds",
+      "Use publication date as the observation date when parsing fails",
+      "Strip dates and keep records in arrival order",
+      "Convert using documented source conventions while retaining the raw value and source"
+    ],
+    "a": 3,
+    "e": "A canonical field is trustworthy only when its transformation respects the original units and meaning.",
+    "domain": "orchestration",
+    "scenario": "Regional research desk"
+  },
+  {
+    "task": "1.7",
+    "q": "Two policy analysts branch from a shared research session. One adds an unsupported assumption. What must hold for the other branch to remain independent?",
+    "o": [
+      "Both analysts append all reasoning to the original session",
+      "The coordinator copies all tentative conclusions to every branch",
+      "Both branches use the same mutable scratch file for final conclusions",
+      "Later conversation state is maintained separately from the common checkpoint"
+    ],
+    "a": 3,
+    "e": "A branch shares initial evidence while keeping its subsequent reasoning distinct.",
+    "domain": "orchestration",
+    "scenario": "Regional research desk"
+  },
+  {
+    "task": "2.1",
+    "q": "An agent confuses a tool that finds studies with one that verifies a cited passage. What is the most informative test of a revised description?",
+    "o": [
+      "Inspect the punctuation in their names",
+      "Try neighboring requests that require discovery versus checking one exact citation",
+      "Count the number of words in both revised descriptions",
+      "Verify only that both tools have the same schema"
+    ],
+    "a": 1,
+    "e": "Near-boundary requests test the decision the tool contract is supposed to improve.",
+    "domain": "tools",
+    "scenario": "Regional research desk"
+  },
+  {
+    "task": "2.2",
+    "q": "An archive worker successfully reads public abstracts and receives a persistent permission denial for the restricted annex. Which two pieces belong in its response to the coordinator?",
+    "o": [
+      "The accessible abstract references and exactly which required annex scope remains unchecked",
+      "A successful empty annex result so synthesis can proceed with a uniform schema",
+      "A retry hint telling the next worker to send the same credential repeatedly",
+      "A permission-category error identifying that a grant or authorized alternative is required"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "Retain the verified partial work and the real cause of the gap. A denial establishes neither an empty collection nor a transient outage.",
+    "domain": "tools",
+    "scenario": "Regional research desk"
+  },
+  {
+    "task": "2.2",
+    "q": "A source worker reports that page three timed out after two pages were read. What belongs in the recovery response?",
+    "o": [
+      "The worker’s confidence alone",
+      "Completed page evidence, cursor, attempts, and retryability",
+      "A fabricated page-three record to preserve the output shape",
+      "A success flag covering all pages"
+    ],
+    "a": 1,
+    "e": "Partial data and a resume point reduce redundant work and reveal the true remaining scope.",
+    "domain": "tools",
+    "scenario": "Regional research desk"
+  },
+  {
+    "task": "2.3",
+    "q": "A synthesis worker requests a broad search tool just to check page references in already collected PDFs. Which grant is proportionate?",
+    "o": [
+      "Permission to create new source identities on demand",
+      "A tool that can update archived source records",
+      "A lookup restricted to the supplied document references and pages",
+      "Full publishing and network access"
+    ],
+    "a": 2,
+    "e": "The role needs verification of known evidence and can delegate broader discovery.",
+    "domain": "tools",
+    "scenario": "Regional research desk"
+  },
+  {
+    "task": "5.1",
+    "q": "A long synthesis prompt buries a critical sampling exception between long excerpts. Which layout reduces the risk of omission?",
+    "o": [
+      "Remove all qualifying information from the prompt",
+      "Sort evidence by string length alone",
+      "Summarize critical qualifications up front and link to labeled evidence sections",
+      "Duplicate every excerpt without headings"
+    ],
+    "a": 2,
+    "e": "A concise prominent summary plus navigable detail makes the exception easier to use.",
+    "domain": "reliability",
+    "scenario": "Regional research desk"
+  },
+  {
+    "task": "5.1",
+    "q": "Researchers repeatedly pass verbose raw reasoning to a small synthesis context. Which return contract best uses the budget?",
+    "o": [
+      "Only the final report title",
+      "Compact claims, citations, dates, relevance, and open questions",
+      "The full conversation of every worker without filtering",
+      "A single unlabeled score per worker"
+    ],
+    "a": 1,
+    "e": "Structured evidence retains decision-relevant context and lets synthesis inspect its basis.",
+    "domain": "reliability",
+    "scenario": "Regional research desk"
+  },
+  {
+    "task": "5.3",
+    "q": "A regional archive reliably reports zero results for 2024, while the 2025 archive never responds. Which synthesis is justified?",
+    "o": [
+      "Call both archives unavailable",
+      "Report no matches for the completed 2024 query and unknown coverage for 2025",
+      "State that both archives contain zero matching publications",
+      "Omit the year distinction and report no evidence"
+    ],
+    "a": 1,
+    "e": "A successful miss and an uncompleted query support different claims.",
+    "domain": "reliability",
+    "scenario": "Regional research desk"
+  },
+  {
+    "task": "5.6",
+    "q": "Two surveys disagree on satisfaction; one sampled commuters and the other occasional riders. What must be checked before comparing their percentages?",
+    "o": [
+      "Which source uses the more precise number of decimals",
+      "Which report is shorter",
+      "Which worker returned first",
+      "Their populations, collection periods, question wording, and source locations"
+    ],
+    "a": 3,
+    "e": "Differences in population and method can explain a numerical difference without a contradiction.",
+    "domain": "reliability",
+    "scenario": "Regional research desk"
+  },
+  {
+    "task": "5.6",
+    "q": "Editors merge source records into a short publication. Which two editorial choices preserve auditability?",
+    "o": [
+      "Label unresolved conflicts and uncovered areas",
+      "Replace all conflicting figures with a single midpoint",
+      "Remove collection dates to simplify the report",
+      "Attach each quantitative claim to its evidence"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "Claim-level evidence and explicit uncertainty let readers check exactly what the report supports.",
+    "domain": "reliability",
+    "scenario": "Regional research desk"
+  },
+  {
+    "task": "1.4",
+    "q": "An engineering helper can publish a generated runbook. The preview was approved, then the content changed. What prerequisite should guard publishing?",
+    "o": [
+      "Any approval ever recorded for the runbook title",
+      "The agent’s assurance that the edits are minor",
+      "A record that the publication tool exists",
+      "Approval bound to the exact content revision being published"
+    ],
+    "a": 3,
+    "e": "A prerequisite must apply to the specific side effect and artifact version.",
+    "domain": "orchestration",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "1.4",
+    "q": "A permissions issue prevents a runbook update after the draft and checks succeeded. What should a human receive?",
+    "o": [
+      "The verified draft revision, check results, failed operation, and remaining decision",
+      "A request to restart writing without any artifacts",
+      "Only a list of available tools",
+      "A success notice with a caveat hidden in debug logs"
+    ],
+    "a": 0,
+    "e": "A useful handoff retains completed work and identifies the authority still required.",
+    "domain": "orchestration",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "1.5",
+    "q": "The release-note publisher must never overwrite a locked version. Where should a proposed update be refused?",
+    "o": [
+      "In execution-time policy or pre-tool interception using current lock state",
+      "In the generated release summary after writing",
+      "During a periodic retrospective",
+      "In a formatting convention stored with the notes"
+    ],
+    "a": 0,
+    "e": "A state-sensitive guard must run before the write can change the locked version.",
+    "domain": "orchestration",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "1.6",
+    "q": "Engineers ask the helper to find where an obsolete service is still used. After finding a wrapper, what should happen?",
+    "o": [
+      "Search the same literal repeatedly until counts stabilize",
+      "Produce a migration plan without checking wrapper usage",
+      "Expand the investigation to the wrapper’s exported names and callers",
+      "Stop after listing the direct references discovered first"
+    ],
+    "a": 2,
+    "e": "New evidence changes the dependency graph and should change the search plan.",
+    "domain": "orchestration",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "1.7",
+    "q": "Yesterday’s named API-map session recorded two aliases for a routing helper. Overnight only the public re-export changed. An engineer wants to compare two migration strategies against today’s API. How should the assistant proceed?",
+    "o": [
+      "Restore the old conversation twice and treat each old export list as today’s ground truth",
+      "Discard every current finding and run identical full-repository searches in both branches",
+      "Fork immediately and let both branches edit a shared checkout to resolve the discrepancy",
+      "Resume the named investigation, invalidate the changed export and affected calls, then fork from the verified baseline with isolated change state"
+    ],
+    "a": 3,
+    "e": "Targeted refresh recovers valid prior work. Independent conversation histories do not isolate mutations to a shared checkout.",
+    "domain": "orchestration",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "2.1",
+    "q": "A helper silently searches by ticket title when a user supplies a case-sensitive ticket ID. What should the ticket tool specify?",
+    "o": [
+      "Which identifiers it accepts, exact-match semantics, and behavior on a miss",
+      "A command to choose whichever title is closest",
+      "Instructions to sort similar tickets by creation time",
+      "A reminder to always return at least one ticket"
+    ],
+    "a": 0,
+    "e": "An explicit identifier contract avoids silently changing the user’s lookup semantics.",
+    "domain": "tools",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "2.1",
+    "q": "Teams propose one tool named operate with dozens of unrelated modes. Which boundary most strongly justifies separating two modes?",
+    "o": [
+      "Both produce JSON records",
+      "Both are maintained by the same team",
+      "Their names are of similar length",
+      "The modes have different side effects, permissions, and required inputs"
+    ],
+    "a": 3,
+    "e": "Separate operations make materially different contracts and authority visible to the caller.",
+    "domain": "tools",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "2.4",
+    "q": "A developer wants to trial a personal issue connector before proposing it to the team. Which scope fits?",
+    "o": [
+      "User scope on the developer’s machine",
+      "Project scope committed to the shared repository by default",
+      "A production-wide service configuration",
+      "A literal credential embedded in a shared skill"
+    ],
+    "a": 0,
+    "e": "A user-scoped connection avoids imposing a personal experiment on teammates.",
+    "domain": "tools",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "2.4",
+    "q": "The engineering helper needs standard issue lookup and a company-specific change-approval operation. Which integration decision fits?",
+    "o": [
+      "Build a new ticket server whenever any custom operation exists",
+      "Grant a generic arbitrary write for all approvals",
+      "Use a new connector name as proof that authorization is enforced",
+      "Evaluate an existing issue connector and implement only the missing approval contract"
+    ],
+    "a": 3,
+    "e": "Reuse can cover standard functionality while a specific contract handles the organization’s policy.",
+    "domain": "tools",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "2.5",
+    "q": "The helper must locate all deployment files ending in .release.yaml without reading their contents. Which built-in tool applies?",
+    "o": [
+      "Glob with a filename pattern",
+      "Grep for the string release inside source code",
+      "Edit with a blank replacement",
+      "Read every directory as a single file"
+    ],
+    "a": 0,
+    "e": "This is a path-matching question, independent of file contents.",
+    "domain": "tools",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "2.5",
+    "q": "The helper found the right implementation and needs to run its existing regression command. Which action fits?",
+    "o": [
+      "Use Glob to infer the outcome from test filenames",
+      "Treat a successful file read as a passing test",
+      "Use Bash for the known project test command and capture the result",
+      "Use Write to replace the test with its expected output"
+    ],
+    "a": 2,
+    "e": "Executing the test produces evidence about behavior that source discovery alone cannot supply.",
+    "domain": "tools",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "3.1",
+    "q": "A monorepo’s root memory has grown to include detailed instructions for one adapter. How should maintainers localize that material?",
+    "o": [
+      "Delete the instructions and rely on past conversations",
+      "Keep shared conventions at root and import adapter-specific guidance in its subtree",
+      "Require every contributor to install the adapter rules personally",
+      "Copy the whole root document into each generated source file"
+    ],
+    "a": 1,
+    "e": "Instruction scope should follow the files and teams that need the convention.",
+    "domain": "workflows",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "3.1",
+    "q": "A shared memory file imports an outdated fixture document. What is the most direct repair?",
+    "o": [
+      "Increase the context window hoping both versions will average out",
+      "Edit the generated fixture output without correcting the instructions",
+      "Update the versioned import or its source and verify effective memory in a fresh session",
+      "Ask each developer to override the obsolete rule independently"
+    ],
+    "a": 2,
+    "e": "Fixing the shared source removes the inconsistency for future sessions.",
+    "domain": "workflows",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "3.2",
+    "q": "A diagnostic skill should inspect repository content but routinely emits long traces. Which two design choices fit?",
+    "o": [
+      "Move its entire procedure into always-loaded project memory",
+      "Run its exploratory work in a forked context",
+      "Specify only the read capabilities the procedure needs",
+      "Allow deployment commands for convenience"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "Isolation limits context growth and a narrow capability set matches the diagnostic job.",
+    "domain": "workflows",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "3.2",
+    "q": "A lint rule must apply to every change even when nobody invokes a workflow. Where should the rule live?",
+    "o": [
+      "In the model’s last review response",
+      "In shared project instructions or an appropriate path-scoped rule",
+      "Exclusively in an optional on-demand audit skill",
+      "Only in an individual’s shell history"
+    ],
+    "a": 1,
+    "e": "Always-applicable conventions need a source that loads for the relevant work.",
+    "domain": "workflows",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "3.3",
+    "q": "A rule with a test glob also affects generated tests that have different conventions. What should maintainers review?",
+    "o": [
+      "The number of prior conversations about generated code",
+      "The local machine’s default browser",
+      "The order in which engineers read the files manually",
+      "The match set and rule scope against representative real paths"
+    ],
+    "a": 3,
+    "e": "Rule behavior depends on which paths match and which other instructions apply.",
+    "domain": "workflows",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "3.3",
+    "q": "A rule is intended for manifests in every package, including newly added ones. Which test best verifies the rule’s scope?",
+    "o": [
+      "Open only the root README after checkout",
+      "Invoke an unrelated skill on a known package",
+      "Count the total number of rule files",
+      "Check one matching path in a new package and a nearby nonmatching path"
+    ],
+    "a": 3,
+    "e": "Positive and negative paths test both coverage and unwanted activation.",
+    "domain": "workflows",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "3.4",
+    "q": "A request to change retry defaults might affect public contracts and two deployment methods. What is a useful first deliverable?",
+    "o": [
+      "A plan identifying affected consumers, options, and verification steps",
+      "A blanket search-and-replace across every package",
+      "A final release note before dependencies are examined",
+      "The number of lines changed in the smallest implementation"
+    ],
+    "a": 0,
+    "e": "The uncertain impact and design choices justify exploration before edits.",
+    "domain": "workflows",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "3.4",
+    "q": "A planned migration is approved and the changes are well specified. What should the helper do next?",
+    "o": [
+      "Skip regression checks because planning succeeded",
+      "Switch to implementation and validate each change against the plan",
+      "Keep producing identical plans without touching the code",
+      "Discard the accepted constraints and redesign independently"
+    ],
+    "a": 1,
+    "e": "Planning establishes direction. Implementation and validation produce the actual result.",
+    "domain": "workflows",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "3.5",
+    "q": "A generated transformation works on the happy path but fails on missing source IDs. Which next input is most actionable?",
+    "o": [
+      "A failing fixture with missing ID, expected behavior, and actual output",
+      "A request to make the code “production quality”",
+      "The count of passing happy-path rows alone",
+      "A suggestion to remove the check for missing IDs"
+    ],
+    "a": 0,
+    "e": "A reproducible counterexample defines the specific behavior still required.",
+    "domain": "workflows",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "3.5",
+    "q": "A test generation task keeps duplicating existing coverage while missing a slow path. How can the owner guide iteration?",
+    "o": [
+      "Share the existing tests and a measurable slow-path acceptance case",
+      "Ask for twice as many tests using the same prompt",
+      "Remove the runtime requirement from the task",
+      "Accept any new test filename as coverage"
+    ],
+    "a": 0,
+    "e": "Observed coverage and a measurable requirement target the neglected behavior.",
+    "domain": "workflows",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "5.2",
+    "q": "An engineer is frustrated by a documentation search but asks the assistant to keep looking. What response best respects that request?",
+    "o": [
+      "Transfer immediately based only on tone",
+      "Treat frustration as permission to change documentation",
+      "Close the issue once sentiment is detected",
+      "Acknowledge the frustration and continue a concrete, authorized lookup"
+    ],
+    "a": 3,
+    "e": "Frustration alone does not override a clear request to continue a feasible task.",
+    "domain": "reliability",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "5.2",
+    "q": "Two internal services share a display name, and editing the wrong runbook would affect another team. What should the helper ask for?",
+    "o": [
+      "A distinguishing service ID, repository, or owning team",
+      "Permission to choose whichever service is newer",
+      "The assistant’s own confidence threshold",
+      "A broad release date that applies to both services"
+    ],
+    "a": 0,
+    "e": "A discriminating identifier resolves ambiguity before a consequential action.",
+    "domain": "reliability",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "5.4",
+    "q": "The engineering helper is about to compact a long investigation. What should it save first?",
+    "o": [
+      "A prompt to trust the next summary unconditionally",
+      "Verified symbols and paths, revisions, hypotheses, and next checks",
+      "Every speculative thought without source references",
+      "Only a count of tools called"
+    ],
+    "a": 1,
+    "e": "A durable, source-linked checkpoint protects observations and distinguishes them from hypotheses.",
+    "domain": "reliability",
+    "scenario": "Engineering knowledge assistant"
+  },
+  {
+    "task": "1.6",
+    "q": "Each release has the same artifact check, contract check, and final reporting stage. Which design makes the workflow easiest to verify?",
+    "o": [
+      "Collapse every artifact and decision into a single unstructured prompt",
+      "Chain evidence-producing stages with explicit inputs and acceptance checks",
+      "Allow any agent to skip stages based on the release title",
+      "Use independent final reports without stage outputs"
+    ],
+    "a": 1,
+    "e": "Predictable dependencies can be implemented as a sequence of auditable stages.",
+    "domain": "orchestration",
+    "scenario": "Release checks in CI"
+  },
+  {
+    "task": "3.6",
+    "q": "A pipeline expects machine-readable release findings with required locations. Which CLI controls should accompany the non-interactive prompt?",
+    "o": [
+      "A larger terminal width and color output",
+      "A saved interactive session and no prompt",
+      "A markdown table with an instruction never to change headings",
+      "JSON output format and a JSON schema for the result"
+    ],
+    "a": 3,
+    "e": "Structured CLI output can be parsed and checked against a contract before use.",
+    "domain": "workflows",
+    "scenario": "Release checks in CI"
+  },
+  {
+    "task": "3.6",
+    "q": "A release-review rerun sees a previously reported bug at a different line after a rebase. A second issue was fixed, and a third is new. Which publisher contract produces a useful review?",
+    "o": [
+      "Post every finding as new whenever the commit SHA changes",
+      "Suppress every finding whose file appeared in the prior review",
+      "Use the prior line numbers as the only stable identifiers",
+      "Provide current code and prior finding identities to a fresh reviewer, classify persistence or resolution, and publish new or updated evidence against the current revision"
+    ],
+    "a": 3,
+    "e": "Stable identities and current evidence distinguish moved, resolved and new findings. An old comment is evidence to recheck, not proof of current behavior.",
+    "domain": "workflows",
+    "scenario": "Release checks in CI"
+  },
+  {
+    "task": "4.1",
+    "q": "A review agent reports every deliberate compatibility fallback as a defect. What rubric change targets the false positives?",
+    "o": [
+      "Declare all fallback-related behavior correct",
+      "Define the precise unsupported case and request evidence of user-visible failure",
+      "Require higher self-reported confidence without changing the definition",
+      "Increase the minimum number of reported defects"
+    ],
+    "a": 1,
+    "e": "A categorical boundary with evidence separates intended compatibility from real failure.",
+    "domain": "extraction",
+    "scenario": "Release checks in CI"
+  },
+  {
+    "task": "4.1",
+    "q": "How should reviewers evaluate a revised severity rubric before restoring a noisy rule?",
+    "o": [
+      "Use a single successful example selected by the author",
+      "Enable the rule globally as soon as output parses",
+      "Replay representative accepted and dismissed cases and compare decisions with labels",
+      "Measure only the average length of comments"
+    ],
+    "a": 2,
+    "e": "Labeled cases test whether the refinement improves the decisions that caused loss of trust.",
+    "domain": "extraction",
+    "scenario": "Release checks in CI"
+  },
+  {
+    "task": "4.2",
+    "q": "Review output includes plausible findings but lacks reproducible locations. What few-shot example would most improve usability?",
+    "o": [
+      "A finding with an invented location and no evidence",
+      "A complete finding with path, location, trigger, effect, and suggested fix",
+      "A paragraph praising an especially thorough review",
+      "A list of rules without sample output"
+    ],
+    "a": 1,
+    "e": "A grounded example demonstrates both the expected record and how to support it.",
+    "domain": "extraction",
+    "scenario": "Release checks in CI"
+  },
+  {
+    "task": "4.5",
+    "q": "A mandatory check must answer during the merge job, while a trend report can finish tomorrow. Which API allocation fits?",
+    "o": [
+      "Use synchronous processing for the gate and batch the independent trend inputs",
+      "Batch both and assume the first queued result is immediate",
+      "Use one batch request that pauses until the merge check completes",
+      "Delay the merge for a full batch window by default"
+    ],
+    "a": 0,
+    "e": "Blocking and latency-tolerant workloads have different scheduling constraints.",
+    "domain": "extraction",
+    "scenario": "Release checks in CI"
+  },
+  {
+    "task": "4.6",
+    "q": "The CI author and reviewer reuse one session. Which observation most strongly suggests correlated review errors?",
+    "o": [
+      "Both repeat an unsupported assumption despite contradictory test evidence",
+      "They produce comments with different word counts",
+      "They run at different times of day",
+      "They refer to the same verified line in the patch"
+    ],
+    "a": 0,
+    "e": "Shared reasoning can anchor review and suppress challenges to an earlier assumption.",
+    "domain": "extraction",
+    "scenario": "Release checks in CI"
+  },
+  {
+    "task": "4.6",
+    "q": "A verification pass assigns confidence to release findings. How should those estimates affect automated comment posting?",
+    "o": [
+      "Calibrate them against labeled review outcomes and retain evidence requirements",
+      "Post every finding whose model-chosen score exceeds an arbitrary round number",
+      "Discard the underlying finding once a score exists",
+      "Treat identical scores as equivalent impact across all categories"
+    ],
+    "a": 0,
+    "e": "Calibration establishes how a score relates to observed correctness in its context.",
+    "domain": "extraction",
+    "scenario": "Release checks in CI"
+  },
+  {
+    "task": "1.4",
+    "q": "Two reports from one field visit require independent completeness checks and one approval before publication. Which dependency graph is appropriate?",
+    "o": [
+      "Run the independent checks together and gate publication on their results plus approval",
+      "Publish both reports first and check them later",
+      "Run every check only after publication approval has been consumed",
+      "Let the first completed check authorize both reports automatically"
+    ],
+    "a": 0,
+    "e": "Parallel reads can reduce latency while a deterministic publish gate preserves dependencies.",
+    "domain": "orchestration",
+    "scenario": "Field-report intake"
+  },
+  {
+    "task": "2.3",
+    "q": "Incoming field reports may be measurements or incident notes. Either specialized extraction tool is acceptable but free text breaks downstream handling. Which choice fits?",
+    "o": [
+      "Require the longest tool name to run first",
+      "Require any tool from the two allowed extraction tools",
+      "Use auto and accept an explanatory paragraph",
+      "Force the measurement tool for every source"
+    ],
+    "a": 1,
+    "e": "The host can require a tool call while leaving the schema choice to the model.",
+    "domain": "tools",
+    "scenario": "Field-report intake"
+  },
+  {
+    "task": "4.2",
+    "q": "Field reports contain approximate distances such as “about five kilometres”. Which example should guide normalization?",
+    "o": [
+      "One in which ambiguous distances are guessed from the location",
+      "One that drops every measurement written in words",
+      "One that preserves the value, unit, approximation qualifier, and excerpt",
+      "One that always converts approximate input to an exact survey measurement"
+    ],
+    "a": 2,
+    "e": "A labeled example can teach useful normalization without erasing source uncertainty.",
+    "domain": "extraction",
+    "scenario": "Field-report intake"
+  },
+  {
+    "task": "4.3",
+    "q": "Every incident record must include an observation_date key, even if there is no date on the form. Which design is appropriate?",
+    "o": [
+      "Make the entire record free-form text",
+      "Use a numeric confidence value as the observation date",
+      "Require the key and permit null when evidence is absent",
+      "Require an invented default of today’s date"
+    ],
+    "a": 2,
+    "e": "Presence of a field and availability of its value are separate requirements.",
+    "domain": "extraction",
+    "scenario": "Field-report intake"
+  },
+  {
+    "task": "4.3",
+    "q": "A strict typed record says distance=50 and unit=km, but the original form says metres. What should the validation workflow examine?",
+    "o": [
+      "The spelling of the JSON object type alone",
+      "The original field label and normalization rules",
+      "Whether the JSON braces balance",
+      "Whether the output fits in the API token budget"
+    ],
+    "a": 1,
+    "e": "Syntactic validity cannot establish the correctness of a unit conversion.",
+    "domain": "extraction",
+    "scenario": "Field-report intake"
+  },
+  {
+    "task": "4.4",
+    "q": "Incident review rejections spike after a form redesign. What stored metadata would best help diagnose a prompt failure?",
+    "o": [
+      "Only the operator’s session duration",
+      "The specific detected pattern, form version, and reviewer disposition",
+      "Only the number of model calls since launch",
+      "Only the global average confidence"
+    ],
+    "a": 1,
+    "e": "Linking patterns to versions and outcomes can reveal a systematic false-positive trigger.",
+    "domain": "extraction",
+    "scenario": "Field-report intake"
+  },
+  {
+    "task": "4.4",
+    "q": "A report contains the number of damaged panels and a separate count of inspected panels. The extractor swaps them. What feedback should a bounded retry receive?",
+    "o": [
+      "The original report, failed record, and the exact semantic field conflict",
+      "Only a request to regenerate syntactically valid JSON",
+      "An instruction to use the larger number for both fields",
+      "A demand for a higher confidence estimate"
+    ],
+    "a": 0,
+    "e": "The failure concerns field meaning. A targeted correction needs the source labels and previous assignment.",
+    "domain": "extraction",
+    "scenario": "Field-report intake"
+  },
+  {
+    "task": "4.5",
+    "q": "A field-report batch must first classify each document, then fetch a region-specific unit dictionary before enrichment. Classifications arrive out of order and a few fail. Which design preserves the dependency?",
+    "o": [
+      "Ask one batch request per document to pause for the application’s dictionary lookup",
+      "Join classification outputs to dictionaries by response position",
+      "Discard every successful classification if any report fails",
+      "Join successful classifications by custom ID, perform authorized lookups in the application and submit eligible enrichment inputs in a later stage"
+    ],
+    "a": 3,
+    "e": "Client-side tool results cannot be supplied partway through a batch request. Explicit stages preserve identity and allow selective recovery.",
+    "domain": "extraction",
+    "scenario": "Field-report intake"
+  },
+  {
+    "task": "5.5",
+    "q": "On labeled field reports, high-confidence typed dates are 198/200 correct and high-confidence handwritten dates are 28/40 correct. A manager proposes one automatic threshold for both. Which rollout is supported?",
+    "o": [
+      "Keep the handwritten date slice in review, calibrate by field and format, and audit held-out and accepted samples before expanding automation",
+      "Automate both because both were assigned high confidence",
+      "Raise the model’s written confidence requirement and keep the same unlabeled production check",
+      "Use the typed sample to estimate handwritten error because both predict dates"
+    ],
+    "a": 0,
+    "e": "The observed rates are 99% and 70%. A common reported confidence can mask large observed error differences across formats.",
+    "domain": "reliability",
+    "scenario": "Field-report intake"
+  }
+]

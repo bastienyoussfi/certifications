@@ -1,0 +1,101 @@
+[
+  {
+    "task": "5.4",
+    "q": "After a crash, several exploration workers have saved evidence. What should the coordinator read first?",
+    "o": [
+      "A list of worker names without their outputs",
+      "The latest unverified narrative summary alone",
+      "A manifest of tasks, revisions, statuses, and checkpoint locations"
+    ],
+    "a": 2,
+    "e": "The manifest identifies reusable evidence and work that needs to resume."
+  },
+  {
+    "task": "5.4",
+    "q": "A long session begins citing generic conventions in place of discovered symbols. What should restore grounding?",
+    "o": [
+      "Read a verified scratchpad and refresh the pertinent source locations",
+      "Increase the length of a speculative answer",
+      "Continue asking the same question without new evidence"
+    ],
+    "a": 0,
+    "e": "Checkpoints with source references let the session re-anchor in observed code."
+  },
+  {
+    "task": "5.5",
+    "q": "An extraction system is 98% accurate overall. Which analysis is needed before automating high-value fields?",
+    "o": [
+      "The total number of documents processed last month",
+      "Accuracy by field, document type, and confidence band on labeled examples",
+      "The most common self-reported confidence score alone"
+    ],
+    "a": 1,
+    "e": "A weighted average can hide systematic errors in smaller, costly segments."
+  },
+  {
+    "task": "5.5",
+    "q": "Why sample cases even after they pass the automatic acceptance threshold?",
+    "o": [
+      "To make every accepted case low confidence",
+      "To replace all labeled evaluation with model agreement",
+      "To measure confident errors and detect new failure modes"
+    ],
+    "a": 2,
+    "e": "Random checks within accepted strata reveal errors that review of rejected cases cannot observe."
+  },
+  {
+    "task": "5.6",
+    "q": "Two reports give different totals for a station. Which information should travel with each claim?",
+    "o": [
+      "Only the newest publication timestamp",
+      "Only the larger reported total",
+      "Source location, collection period, units, and method"
+    ],
+    "a": 2,
+    "e": "Comparable populations, periods, and definitions are needed to interpret the discrepancy."
+  },
+  {
+    "task": "5.6",
+    "q": "A synthesis has a bibliography but reviewers cannot trace an individual estimate. What output change fixes this?",
+    "o": [
+      "Sort the bibliography alphabetically",
+      "Replace individual claims with a global confidence score",
+      "Preserve a claim-to-source mapping through each stage"
+    ],
+    "a": 2,
+    "e": "Attribution must remain attached to the claim when findings are merged."
+  },
+  {
+    "task": "5.4",
+    "q": "After a restart, the coordinator finds a scratchpad from a completed parser investigation. Its source revision differs from the current release. What check belongs before reuse?",
+    "o": [
+      "Treat a completed task marker as proof that the finding is current",
+      "Replace all scratchpads with a model-generated overview of typical parsers",
+      "Check whether the cited files and dependencies changed, then revalidate or reassign the affected findings"
+    ],
+    "a": 2,
+    "e": "Completion and source validity are separate. A manifest plus evidence locations supports selective recovery."
+  },
+  {
+    "task": "5.5",
+    "q": "All low-confidence records go to humans. A team wants to estimate the error rate among automatically accepted high-confidence records, including rare formats. What sample is appropriate?",
+    "o": [
+      "The most recent low-confidence records because their labels already exist",
+      "A stratified random sample from the accepted population with labels by field and document type",
+      "Only accepted records that later generated customer complaints"
+    ],
+    "a": 1,
+    "e": "Sampling accepted records gives the relevant denominator. Stratifying reveals rare-format failures that a global sample can overlook."
+  },
+  {
+    "task": "5.6",
+    "q": "Two reports cite the same survey but one rounds the result and the other republishes the original table. How should synthesis treat them?",
+    "o": [
+      "Trace both to the survey, preserve their presentations and count one underlying observation",
+      "Count two independent confirmations because the publishers differ",
+      "Prefer the rounded value because it appears in prose"
+    ],
+    "a": 0,
+    "e": "Independent evidence depends on source lineage. Multiple accounts can repeat one observation."
+  }
+]

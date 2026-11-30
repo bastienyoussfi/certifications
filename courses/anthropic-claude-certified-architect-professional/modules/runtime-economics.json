@@ -1,0 +1,123 @@
+[
+  {
+    "task": "1.4",
+    "q": "One worker returns no rows and another times out before reading anything. What must the coordinator receive?",
+    "o": [
+      "Separate completion status, evidence, and error details for each worker",
+      "One combined empty collection",
+      "A single mean confidence across both workers"
+    ],
+    "a": 0,
+    "e": "The coordinator needs to distinguish a completed negative search from missing coverage."
+  },
+  {
+    "task": "1.4",
+    "q": "A coordinator restarts after two of four independent reads completed. Which checkpoint supports efficient recovery?",
+    "o": [
+      "Only the number of workers originally created",
+      "A copy of the final report template",
+      "Task IDs, source revisions, completion states, and evidence references"
+    ],
+    "a": 2,
+    "e": "The checkpoint identifies reusable work and the precise remaining assignments."
+  },
+  {
+    "task": "1.5",
+    "q": "Automating 40 accepted reports saves six minutes each. At $30 an hour, what gross weekly value do those reports produce?",
+    "o": [
+      "$120",
+      "$240",
+      "$1,200"
+    ],
+    "a": 0,
+    "e": "Forty times six minutes is four hours, worth $120 before operating costs."
+  },
+  {
+    "task": "1.5",
+    "q": "Two architectures satisfy the same quality floor. The cheaper design exceeds a binding interactive SLA. Which decision follows?",
+    "o": [
+      "Select the cheaper design because quality is equivalent",
+      "Average quality and latency into one score that hides the violation",
+      "Compare the remaining feasible designs or renegotiate the requirement"
+    ],
+    "a": 2,
+    "e": "An agreed hard constraint determines feasibility before preference-based optimization."
+  },
+  {
+    "task": "1.6",
+    "q": "A customer requires agent tool execution inside its own network. Which fact alone is insufficient to prove that condition?",
+    "o": [
+      "The cloud brand used to serve the model",
+      "Where the worker process executes",
+      "Which network contains the tool endpoints and runtime state"
+    ],
+    "a": 0,
+    "e": "Endpoint selection does not determine the location of orchestration and tool execution."
+  },
+  {
+    "task": "1.6",
+    "q": "What operational responsibility is explicit in an application-managed Messages API loop?",
+    "o": [
+      "Patching the provider’s model weights",
+      "Administering every provider-managed inference host",
+      "Dispatching authorized tool calls and persisting the state needed to resume"
+    ],
+    "a": 2,
+    "e": "The application controls loop state and tool effects when it implements the loop."
+  },
+  {
+    "task": "1.4",
+    "q": "Four independent workers report successful completion, but a published report omits an entire licensed region. No worker was assigned that region. Which change detects this before publication?",
+    "o": [
+      "Collect a longer status narrative from each successful worker",
+      "Retry successful branches with a larger output allowance",
+      "Compare the coordinator’s assignment manifest and completed evidence with the required region list"
+    ],
+    "a": 2,
+    "e": "A missing assignment leaves no worker error. Reconcile expected coverage against both assigned and completed regions at the join."
+  },
+  {
+    "task": "1.5",
+    "q": "A weekly upgrade converts 18 rejected cases into accepted ones. Each conversion saves 12 minutes worth $50 per hour, with no other benefit. It costs an extra $210 per week. What should the decision record say?",
+    "o": [
+      "Approve because the recovered time is worth $216 per week",
+      "Defer on these figures and seek evidence for at least three more weekly conversions to break even",
+      "Approve because the team recovers 18 hours each week"
+    ],
+    "a": 1,
+    "e": "A conversion is worth $10. Eighteen yield $180. At least 21 are needed to cover the $210 premium."
+  },
+  {
+    "task": "1.6",
+    "q": "A regional inference endpoint is approved. A proposed agent worker keeps files in-region but exports resumable session history to a different region. The contract covers case data in every store. What remains unresolved?",
+    "o": [
+      "The location and custody of the worker’s checkpoints, regardless of where inference ran",
+      "Whether a smaller model can keep the history inside its context window",
+      "Whether the tool files were written before or after the model call"
+    ],
+    "a": 0,
+    "e": "Session history is a separate data flow that can contain case data. Qualify that store or select a runtime with a compliant checkpoint path."
+  },
+  {
+    "task": "1.4",
+    "q": "Two research workers cite distinct summaries but both summaries quote the same underlying inspection. How much independent support does the coordinator have for the finding?",
+    "o": [
+      "Two independent observations because different workers returned them",
+      "Two independent observations if both workers report high confidence",
+      "One underlying observation with two derived references"
+    ],
+    "a": 2,
+    "e": "Independence follows the evidence lineage. Preserve the common source when synthesizing worker reports."
+  },
+  {
+    "task": "1.5",
+    "q": "Three thousand independent overnight jobs cost $0.06 each synchronously and $0.03 in batch. Another 500 jobs have an interactive deadline that batching cannot meet. What saving fits the stated deadline?",
+    "o": [
+      "$90 by batching only the overnight jobs",
+      "$105 by moving every job to batch",
+      "$15 by batching only interactive jobs"
+    ],
+    "a": 0,
+    "e": "The eligible workload saves 3,000 times $0.03. The other 500 cannot move under the stated deadline."
+  }
+]

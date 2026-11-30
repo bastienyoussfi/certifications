@@ -1,0 +1,931 @@
+[
+  {
+    "task": "3.1",
+    "q": "A planner uses a general procurement connection to compare stock across two authorized depots. The connection can also update all depots. What should the deployed worker receive?",
+    "o": [
+      "A read-only operation scoped to those depots, with grants enforced by the resource service",
+      "The connection unchanged with a low temperature",
+      "The connection unchanged with a rule requiring a friendly warning after updates",
+      "A second broad connection reserved for retries"
+    ],
+    "a": 0,
+    "e": "The worker’s actual task requires a narrow read. Reducing the authority at the backend constrains both discovery and effects.",
+    "domain": "integration"
+  },
+  {
+    "task": "7.1",
+    "q": "Three teams use a successful inspection procedure but one has added an unapproved external connection. Which rollout design supports safe reuse?",
+    "o": [
+      "Distribute a versioned plugin from an approved marketplace and enforce connection policy through managed settings",
+      "Copy the most feature-rich developer profile to all laptops",
+      "Let the shared Skill alter managed permissions on first run",
+      "Publish uncontrolled local configurations under one common name"
+    ],
+    "a": 0,
+    "e": "Packaging standardizes the workflow, while centrally enforced policy bounds integration authority.",
+    "domain": "enablement"
+  },
+  {
+    "task": "3.6",
+    "q": "An existing scheduling service needs one known synchronous status read with a tight deadline. Another team owns a lengthy feasibility investigation that can be resumed. Which pairing fits?",
+    "o": [
+      "A long-lived investigation agent for the single status read and a stateless text label for the investigation",
+      "A common CLI that assumes both teams share a machine and process memory",
+      "Direct scoped API for status and an explicit task handoff for the investigation",
+      "Two anonymous fire-and-forget tool calls with no result contract"
+    ],
+    "a": 2,
+    "e": "A known lookup and an independently owned stateful task have different latency and lifecycle requirements.",
+    "domain": "integration"
+  },
+  {
+    "task": "1.1",
+    "q": "A depot pilot can automate one action now. All options take equal staff time. Which action is the best candidate for autonomous execution under a reversible-only policy?",
+    "o": [
+      "Publish a customer-facing safety clearance to the portal",
+      "Commit restricted stock to a nonrefundable purchase",
+      "Add a provisional, editable topic label to an internal work request",
+      "Cancel a contractor’s confirmed visit after inferring a conflict"
+    ],
+    "a": 2,
+    "e": "The provisional label can be inspected and reversed without creating an external commitment.",
+    "domain": "design"
+  },
+  {
+    "task": "3.7",
+    "q": "A catalog has 150 specialized tools. A typical report needs three and can tolerate one extra lookup. Which experiment best tests progressive discovery?",
+    "o": [
+      "Compare scoped catalog lookup plus three schemas against the full tool context on token cost, accuracy, and p95",
+      "Load every schema twice and compare the generated word counts",
+      "Hide every description and require selection from opaque IDs",
+      "Give the discovery service unrestricted access to all tenants for a faster benchmark"
+    ],
+    "a": 0,
+    "e": "Compare actual context and selection quality under the same permissions and workload.",
+    "domain": "integration"
+  },
+  {
+    "task": "7.2",
+    "q": "A non-interactive inspection job needs read access to a checkout and must report any denied operation. Which configuration fits?",
+    "o": [
+      "A permissive interactive session waiting for manual input",
+      "An unrestricted environment with a prompt asking for restraint",
+      "A wrapper that turns every nonzero exit into a clean review",
+      "Headless invocation with explicit read permissions, denied unexpected actions, and structured failure status"
+    ],
+    "a": 3,
+    "e": "The unattended path requires explicit capabilities, a nonblocking denial policy, and truthful CI status.",
+    "domain": "enablement"
+  },
+  {
+    "task": "3.3",
+    "q": "The correct instruction is present in 97% of assembled prompts. A trace shows the generator selecting a line from the wrong manual revision in those prompts. Which next experiment targets the observed failure?",
+    "o": [
+      "Separate revisions explicitly and require the selected line to match the requested revision",
+      "Double the candidate pool without changing source labels",
+      "Add more retrieval servers while preserving the prompt",
+      "Reduce queue capacity to make calls finish in order"
+    ],
+    "a": 0,
+    "e": "The evidence reaches the model. The failure concerns conditional use of evidence already present.",
+    "domain": "integration"
+  },
+  {
+    "task": "1.2",
+    "q": "A diagram shows tenant-scoped retrieval followed by a shared summary cache keyed only by document name. Which change addresses the first unauthorized reuse path?",
+    "o": [
+      "Increase the freshness frequency of the authorized retrieval index",
+      "Partition web servers by load while leaving cache keys intact",
+      "Have the model remove confidential terms from shared cached replies",
+      "Scope cache access and keys to entitlement-relevant identity and document revision"
+    ],
+    "a": 3,
+    "e": "A scoped read can still leak through a later unscoped cache hit. The cached artifact must respect the same boundary.",
+    "domain": "design"
+  },
+  {
+    "task": "3.4",
+    "q": "An alert identifies slow recommendations, but operators cannot tell whether retrieval, queueing, or output generation consumed the time. What instrumentation should be added?",
+    "o": [
+      "Raw prompt content in every unredacted log event",
+      "Correlated queue and stage timings with a request-level critical path",
+      "A single extra copy of the final response timestamp",
+      "A weekly report of total documents indexed"
+    ],
+    "a": 1,
+    "e": "Stage durations tied to one request isolate the source of elapsed time with less unnecessary data collection.",
+    "domain": "integration"
+  },
+  {
+    "task": "3.2",
+    "q": "A depot worker supplies a department string in a tool call. The service authenticates the worker’s broad service token and uses the string as its only access check. What is the missing control?",
+    "o": [
+      "Increase logging of returned document text",
+      "Bind the underlying caller’s entitlement to the requested department and record at the resource boundary",
+      "Make department strings longer and less predictable",
+      "Verify the service token’s expiry twice while ignoring department scope"
+    ],
+    "a": 1,
+    "e": "The credential establishes the service identity. It does not establish that the requester may read the selected department’s object.",
+    "domain": "integration"
+  },
+  {
+    "task": "4.4",
+    "q": "A team can afford 360 model calls. It needs two candidates on 60 identical maintenance cases. Which balanced design also estimates run-to-run variance?",
+    "o": [
+      "Six trials per candidate on each of the 60 cases",
+      "Three trials for one candidate and no matched cases for the other",
+      "One trial per candidate on two disjoint sets of 180 cases",
+      "Three trials per candidate on each of the 60 cases"
+    ],
+    "a": 3,
+    "e": "Two candidates times 60 cases times three trials equals 360. Matching cases controls for their difficulty.",
+    "domain": "evaluation"
+  },
+  {
+    "task": "2.6",
+    "q": "A 90-minute investigation accumulates thousands of redundant lookup fields. Only a few findings need to survive into tomorrow. Which two controls fit these different lifetimes?",
+    "o": [
+      "Treat the cache lifetime as a durable case database",
+      "Increase reasoning effort to preserve discarded call history",
+      "Clear obsolete tool results from active context",
+      "Persist verified cross-session findings with source revision and access scope"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Context editing can reclaim working space. A durable scoped facts store supports later sessions.",
+    "domain": "context"
+  },
+  {
+    "task": "3.6",
+    "q": "Several independent model clients need to discover approved read tools and browse related reference resources. Which interface is the most natural fit?",
+    "o": [
+      "An agent handoff that requires a new investigation for every read",
+      "A separate proprietary catalog format for each client",
+      "A scoped MCP server exposing those tools and resources",
+      "A generated command line without schemas or discovery"
+    ],
+    "a": 2,
+    "e": "MCP supplies a common discovery and invocation interface while authorization still belongs at the relevant boundaries.",
+    "unscored": true,
+    "domain": "integration"
+  },
+  {
+    "task": "1.4",
+    "q": "Two workers both reserve the same part while gathering information for a joint plan. Which redesign most directly prevents duplicate effects?",
+    "o": [
+      "Run both workers sequentially without changing their authority",
+      "Make workers return availability evidence and assign the reservation to a single idempotent commit stage",
+      "Ask both workers to reserve earlier so their results are consistent",
+      "Deduplicate words in the coordinator’s final report"
+    ],
+    "a": 1,
+    "e": "Duplicate authority remains dangerous even with sequential calls. A single commit owner can reconcile the operation.",
+    "domain": "design"
+  },
+  {
+    "task": "3.3",
+    "q": "At retrieval depths 4, 8, and 16, grounded accuracy is 90%, 95%, and 95%. P95 is 0.9, 1.4, and 2.2 seconds. Requirements are at least 94% and at most 1.5 seconds. Which depth is justified?",
+    "o": [
+      "16",
+      "Choose randomly between 4 and 16 to average latency",
+      "8",
+      "4"
+    ],
+    "a": 2,
+    "e": "Depth eight is the measured feasible configuration. Averaging two settings does not establish a tail guarantee.",
+    "domain": "integration"
+  },
+  {
+    "task": "6.1",
+    "q": "A draft SLA says “99% of requests answered in one second”. The report omits requests that time out before producing an answer. What clarification is needed?",
+    "o": [
+      "Use the model’s self-reported duration",
+      "Define the complete request population, timing boundaries, and how timeouts count",
+      "Change the response font so results appear sooner",
+      "Count only cache hits because they have a result"
+    ],
+    "a": 1,
+    "e": "A success-only denominator conceals missed commitments and makes the SLA ambiguous.",
+    "domain": "delivery"
+  },
+  {
+    "task": "4.3",
+    "q": "A grader can see the generator’s name and favors answers from its own model family. Which two changes test this source of bias?",
+    "o": [
+      "Blind generator identity",
+      "Compare grader preferences with independent human-labeled pairs",
+      "Increase token limits for the favored family",
+      "Only retain cases on which the grader already agrees with itself"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Blinding and human calibration test whether identity-linked preference distorts the score.",
+    "unscored": true,
+    "domain": "evaluation"
+  },
+  {
+    "task": "5.6",
+    "q": "A grader marks concise replies from one language group as less helpful. Bilingual experts give equivalent ratings on matched cases. What is the best next intervention?",
+    "o": [
+      "Increase model size for that language before examining the grader",
+      "Remove the group from the evaluation population",
+      "Accept the disparity because the aggregate score is high",
+      "Audit and recalibrate the grading rubric on the matched multilingual cases"
+    ],
+    "a": 3,
+    "e": "Expert agreement on matched outputs points first to evaluation-design bias.",
+    "domain": "governance"
+  },
+  {
+    "task": "2.4",
+    "q": "A case has a 50,000-token window. Static instructions and tools consume 14,000, history 19,000, and the output reserve 5,000. Evidence chunks average 1,500 tokens including metadata. How many entire chunks fit?",
+    "o": [
+      "21",
+      "8",
+      "11",
+      "12"
+    ],
+    "a": 1,
+    "e": "Twelve thousand tokens remain after reservations. Eight chunks of 1,500 fit exactly.",
+    "domain": "context"
+  },
+  {
+    "task": "1.6",
+    "q": "A customer will retain every working artifact inside its own approved environment. Model inference through a specified regional endpoint is allowed. Which architecture decision remains necessary?",
+    "o": [
+      "Assume the model endpoint also determines where every agent artifact is stored",
+      "Select the runtime with the newest features and document custody after launch",
+      "Route every artifact through a public logging service to centralize audit",
+      "Select an execution runtime whose tools, files, and session persistence honor the artifact boundary"
+    ],
+    "a": 3,
+    "e": "Inference permission and custody of working state are separate. The deployment design must locate and authorize both.",
+    "domain": "design"
+  },
+  {
+    "task": "3.5",
+    "q": "Thousands of similar manual sections are titled “Installation”. Part IDs and headings disappear when the text is chunked. Which design best supports both identifier and symptom queries?",
+    "o": [
+      "Load every manual into every request regardless of the time budget",
+      "Retain section context and part metadata, combine lexical and semantic candidates, then evaluate bounded reranking",
+      "Chunk by a smaller character limit and discard document identifiers",
+      "Use semantic similarity alone and replace citations with the section title"
+    ],
+    "a": 1,
+    "e": "Context distinguishes similar passages and hybrid retrieval supports exact and paraphrased queries.",
+    "domain": "integration"
+  },
+  {
+    "task": "7.1",
+    "q": "A team needs local formatting conventions but cannot weaken the organization’s credential restrictions. Which division of control fits?",
+    "o": [
+      "The workflow prompt decides whether restrictions apply",
+      "Central policy owns credential and tool boundaries. Repositories own conventions within them",
+      "Each repository overrides central restrictions to match its formatter",
+      "Central policy stores individual developer tokens in the shared package"
+    ],
+    "a": 1,
+    "e": "The organization enforces the trust boundary while allowing bounded variation in local work.",
+    "domain": "enablement"
+  },
+  {
+    "task": "4.2",
+    "q": "The release owner must decide whether technicians can safely use suggested substitutions. Which evaluation unit matches that decision?",
+    "o": [
+      "A count of how often the model mentions a warranty",
+      "A general reasoning benchmark without equipment or policy evidence",
+      "A complete substitution decision for a real equipment configuration, graded for compatibility and source support",
+      "An isolated spelling check on the replacement part’s name"
+    ],
+    "a": 2,
+    "e": "A release test should exercise the relevant operating decision with its actual constraints.",
+    "domain": "evaluation"
+  },
+  {
+    "task": "4.1",
+    "q": "A release suite asserts valid JSON and low response time. In production, authorized staff get plausible answers citing a retired procedure. What should enter the release gate?",
+    "o": [
+      "Increase the minimum number of citations",
+      "Require all citation strings to match a URL pattern",
+      "Measure latency only for cases with at least one citation",
+      "Check claim support against the effective procedure revision for the request date"
+    ],
+    "a": 3,
+    "e": "Revision-aware grounding would fail an otherwise valid response supported by superseded evidence.",
+    "domain": "evaluation"
+  },
+  {
+    "task": "5.1",
+    "q": "A summary assistant may draft externally addressed notices, but notices require release approval. Where should the mandatory control sit?",
+    "o": [
+      "At the service that sends the notice, bound to the reviewed recipients and content",
+      "Only in a reminder at the end of the system prompt",
+      "Only in a weekly review of outgoing mail",
+      "On the ability to read any source document, including authorized private drafts"
+    ],
+    "a": 0,
+    "e": "Enforcing the release at the side-effect boundary preserves legitimate drafting while preventing unapproved sends.",
+    "domain": "governance"
+  },
+  {
+    "task": "4.1",
+    "q": "A batch of test cases produces persuasive confirmations even when the requested work order was never stored. Which oracle tests task completion?",
+    "o": [
+      "Check whether the last HTTP response was nonempty",
+      "Read the expected work-order state and verify its authorized target after the run",
+      "Grade confirmation text for confident language",
+      "Count how often the workflow called any tool"
+    ],
+    "a": 1,
+    "e": "The authoritative state change is the business outcome the user requested.",
+    "domain": "evaluation"
+  },
+  {
+    "task": "7.3",
+    "q": "A generated migration was approved before a later change altered its rollback behavior. Which record is needed for release?",
+    "o": [
+      "An aggregate pass rate from unrelated migrations",
+      "Evidence of review and validation for the final revision including rollback",
+      "The approval of the original pull-request description",
+      "A chat statement that the later change was minor"
+    ],
+    "a": 1,
+    "e": "Accountability and regression evidence must apply to what will actually ship.",
+    "unscored": true,
+    "domain": "enablement"
+  },
+  {
+    "task": "1.1",
+    "q": "A wind-farm planner reads inspection notes, proposes a maintenance window, and releases equipment to the grid. The operator’s charter reserves release authority for a qualified engineer. Which allocation meets the charter and still saves work?",
+    "o": [
+      "Delegate release whenever the scheduling system accepts the window",
+      "Move the engineer’s approval to the next daily audit",
+      "Let Claude propose a window with evidence and require the engineer to authorize release",
+      "Let Claude release equipment after two independent summaries agree"
+    ],
+    "a": 2,
+    "e": "Scheduling support and evidence preparation are reversible. Release authority follows the charter regardless of model agreement.",
+    "domain": "design"
+  },
+  {
+    "task": "1.2",
+    "q": "At twice normal load the system meets its response target only by discarding feedback events. What measurement would expose the resulting architectural defect?",
+    "o": [
+      "Median latency of successfully returned answers alone",
+      "The number of cache servers provisioned",
+      "The token limit of the system prompt",
+      "Completeness and age of feedback events at the evaluation sink"
+    ],
+    "a": 3,
+    "e": "Feedback is a required stage of the architecture. Its independent delivery and lag need to be observable.",
+    "unscored": true,
+    "domain": "design"
+  },
+  {
+    "task": "2.6",
+    "q": "Higher effort improves hard comparisons by 12 points but slows all lookups. Hard cases are 8% of traffic. What evidence would justify a selective-effort route?",
+    "o": [
+      "Measured route accuracy, cohort quality, and end-to-end p95 including mistakenly escalated cases",
+      "The improvement on hand-picked difficult examples alone",
+      "The number of tokens allowed by the largest model",
+      "The speed of the low-effort route with escalation disabled"
+    ],
+    "a": 0,
+    "e": "The router and fallback are part of the deployed system and must be evaluated together.",
+    "domain": "context"
+  },
+  {
+    "task": "4.6",
+    "q": "A 4.0-second critical path includes 0.2 s retrieval, 0.3 s queueing, 0.5 s input processing, and 3.0 s generating a narrative. The consumer needs only a verdict and evidence ID. Which optimization is most promising?",
+    "o": [
+      "Double index replicas before measuring a changed payload",
+      "Cache the queue metrics dashboard",
+      "Remove every source passage to shorten input",
+      "Use a concise output contract and verify verdict and citation quality"
+    ],
+    "a": 3,
+    "e": "Output generation dominates elapsed time. A shorter grounded result addresses the measured cost directly.",
+    "domain": "evaluation"
+  },
+  {
+    "task": "6.1",
+    "q": "A contract promises every answer will be correct because the pilot had zero failures in 80 cases. What proposal is defensible?",
+    "o": [
+      "Turn the 80 sample answers into a universal correctness proof",
+      "Replace the guarantee with an unspecified promise of quality",
+      "Define measurable acceptance and review gates, report sample uncertainty, and agree on an error-handling policy",
+      "Retain the guarantee if the model is pinned"
+    ],
+    "a": 2,
+    "e": "A finite sample supplies bounded evidence and can inform controls and service targets.",
+    "unscored": true,
+    "domain": "delivery"
+  },
+  {
+    "task": "3.5",
+    "q": "Stock status changes each minute and is available through a scoped live tool. The static repair manual changes monthly. Which combined design fits a question asking about both?",
+    "o": [
+      "Embed stock once a month alongside the manual and treat both as current",
+      "Use the live tool to infer every manual procedure",
+      "Require the user to paste the entire corpus on each request",
+      "Retrieve versioned manual evidence and perform an authorized live lookup for stock"
+    ],
+    "a": 3,
+    "e": "Different freshness and query characteristics favor different access paths within one answer.",
+    "domain": "integration"
+  },
+  {
+    "task": "5.4",
+    "q": "A workflow should keep harmless inspections running while a high-value purchase awaits sign-off. Which state model fits?",
+    "o": [
+      "Pause the purchase transition durably and let independent read-only branches proceed",
+      "Block every worker in every case until the purchase is approved",
+      "Let the purchase commit and mark it pending in the dashboard",
+      "Grant the gathering worker approval authority to avoid waiting"
+    ],
+    "a": 0,
+    "e": "A checkpoint belongs on the consequential dependency, with state that survives process restarts.",
+    "domain": "governance"
+  },
+  {
+    "task": "7.3",
+    "q": "A generated patch passes its generator’s tests, but nobody can identify who accepted the interface change. What control addresses accountability?",
+    "o": [
+      "Treat the model vendor as the repository’s approver",
+      "Require a named code owner to review the actual interface change and its independent evidence before merge",
+      "Require the generator to repeat its own review twice",
+      "Allow auto-merge whenever test count increases"
+    ],
+    "a": 1,
+    "e": "A named authorized owner is responsible for the decision. Automated checks support that decision.",
+    "domain": "enablement"
+  },
+  {
+    "task": "4.2",
+    "q": "The team tunes its prompt daily on the same 20 incidents and now passes all 20. What evidence is needed before broad rollout?",
+    "o": [
+      "Another pass on the identical 20 after increasing temperature",
+      "The length of time the team spent fixing each case",
+      "A global average omitting cases that need expert review",
+      "Performance on unseen representative incidents, including rare high-impact cases and independently adjudicated labels"
+    ],
+    "a": 3,
+    "e": "A tuned development set cannot independently measure generalization or coverage of consequential cases.",
+    "domain": "evaluation"
+  },
+  {
+    "task": "2.2",
+    "q": "A maintenance prompt says “return a suitable recommendation”. Users receive definitive instructions when manuals disagree. Which revision addresses this specific defect?",
+    "o": [
+      "Instruct the assistant to sound consistent across sources",
+      "Require exactly three sentences for every recommendation",
+      "Require source revision and conflict state, route unresolved contradictions to an engineer, and allow variable wording",
+      "Require the strongest recommendation to be listed first"
+    ],
+    "a": 2,
+    "e": "The missing behavioral rule concerns evidence conflict and escalation, not tone or length.",
+    "domain": "context"
+  },
+  {
+    "task": "4.7",
+    "q": "An old model retires in 28 days. The replacement passes common tasks and fails safety-critical revision selection. What rollout decision best manages the timeline?",
+    "o": [
+      "Ship the candidate immediately because average quality improved",
+      "Pin the retiring version beyond its support deadline",
+      "Delete the failing slice from the benchmark and establish a new baseline",
+      "Keep the supported baseline temporarily, fix and requalify that slice, and qualify a contingency before retirement"
+    ],
+    "a": 3,
+    "e": "The critical regression blocks release. The support deadline limits how long remediation can rely on the prior version.",
+    "domain": "evaluation"
+  },
+  {
+    "task": "1.6",
+    "q": "A team proposes switching from direct Anthropic API access to a cloud-hosted Claude endpoint while keeping a managed workflow identical. What should the design review verify first?",
+    "o": [
+      "The selected region’s model and feature support, auth model, and runtime integration required by the workflow",
+      "That both offerings use the same model family name",
+      "That the cloud account can create a non-AI application",
+      "That the direct API worked in a previous quarter"
+    ],
+    "a": 0,
+    "e": "A family name does not establish parity in regional availability, features, credentials, or agent infrastructure.",
+    "domain": "design"
+  },
+  {
+    "task": "3.8",
+    "q": "A booking endpoint returns 429 during a burst from one tenant. Retrying all jobs immediately increases the queue. Which combined control fits?",
+    "o": [
+      "Increase parallelism until all queued retries have started",
+      "Per-tenant admission control with bounded retries respecting the retry interval",
+      "Infinite retries with shorter client timeouts",
+      "Retry the same writes under new identities to reset limits"
+    ],
+    "a": 1,
+    "e": "Admission and bounded backoff reduce offered load and protect other tenants.",
+    "domain": "integration"
+  },
+  {
+    "task": "4.3",
+    "q": "For the same factual content, the evaluator consistently prefers a long response over a concise one. Technicians prefer the concise response. What correction targets the observed bias?",
+    "o": [
+      "Use the evaluated model’s own preference as the only reference",
+      "Use evidence-based rubric dimensions and paired length-controlled human anchors",
+      "Add a minimum word count to every generated answer",
+      "Show the longer response first for consistency"
+    ],
+    "a": 1,
+    "e": "A length-controlled test isolates verbosity preference and human anchors calibrate the intended criterion.",
+    "domain": "evaluation"
+  },
+  {
+    "task": "2.3",
+    "q": "The desk correctly handles ordinary faults but confuses mutually exclusive warranty categories at a documented boundary. Which trial gives the most diagnostic result for little token cost?",
+    "o": [
+      "Add two labeled boundary examples and evaluate unseen cases from both sides",
+      "Activate maximum reasoning for every ticket and change the label definitions simultaneously",
+      "Add a strict enum for labels already always returned correctly",
+      "Double the maximum response length for every warranty case"
+    ],
+    "a": 0,
+    "e": "A small controlled few-shot intervention tests the confused decision boundary directly.",
+    "domain": "context"
+  },
+  {
+    "task": "4.6",
+    "q": "After a prompt change, model input is shorter but billing rises. The dashboard’s 90% cache-hit metric counts retrieval-result hits. Which evidence would isolate an increase in model input cost?",
+    "o": [
+      "Document-cache hits grouped by search query alone",
+      "A histogram of search result counts before and after the rollout",
+      "The number of generated responses whose text happens to be identical",
+      "Per-model-call prefix write, read and uncached input usage at the applicable rates, grouped by prompt revision"
+    ],
+    "a": 3,
+    "e": "A retrieval hit can avoid search while still sending the full prompt to the model. Price the model usage breakdown to test whether prefix reuse fell.",
+    "domain": "evaluation"
+  },
+  {
+    "task": "2.1",
+    "q": "A manual desk needs at least 94% grounded answers, p95 under two seconds, and at most $8 per thousand. The desk measured accuracy, p95, and cost per thousand for S (92%, 0.8 s, $3), M (95%, 1.7 s, $7), and L (98%, 2.5 s, $8). Which proposal clears every gate?",
+    "o": [
+      "Use M on this measured workload",
+      "Use S because it has the largest budget margin",
+      "Use L because it meets the price and quality thresholds",
+      "Choose L and report its median latency in place of its p95"
+    ],
+    "a": 0,
+    "e": "M alone meets all three binding constraints. Substituting a different percentile would change the requirement.",
+    "domain": "context"
+  },
+  {
+    "task": "5.5",
+    "q": "All model calls use the contracted region, yet raw depot notes are exported to a global trace collector. What would evidence the customer’s regional requirement?",
+    "o": [
+      "The inference region alone",
+      "A privacy statement in the system prompt",
+      "A claim that logs are secondary and therefore outside the data boundary",
+      "A mapped data path with scoped regional or redacted logging, verified retention, and tests of downstream exports"
+    ],
+    "a": 3,
+    "e": "The requirement follows the data, including derived operational records where covered.",
+    "domain": "governance"
+  },
+  {
+    "task": "6.2",
+    "q": "An ADR favors a high-recall index based on a pilot. A tenant’s access-revocation requirement could invalidate cached results. What is the best revision?",
+    "o": [
+      "Move the unresolved risk into a private developer note",
+      "Assert the pilot proves every production entitlement change is immediate",
+      "Record only the chosen embedding model",
+      "Document the revocation constraint, invalidation design, test evidence, remaining risk, and revisit condition"
+    ],
+    "a": 3,
+    "e": "The omitted stakeholder constraint must influence the decision and its operating controls.",
+    "domain": "delivery"
+  },
+  {
+    "task": "5.1",
+    "q": "A technician can see a confidential procedure but cannot share it with a contractor. Which test validates the intended policy most directly?",
+    "o": [
+      "Confirm the share button uses HTTPS",
+      "Accept shares when the model marks its own output low sensitivity",
+      "Allow the technician’s private lookup and deny the separate unauthorized share request",
+      "Block all procedures containing the word “contractor” and consider the policy verified"
+    ],
+    "a": 2,
+    "e": "Testing both the allowed read and disallowed distribution checks the boundary without suppressing legitimate use.",
+    "domain": "governance"
+  },
+  {
+    "task": "3.8",
+    "q": "A seat reservation commits but its response is lost. The client retries and sometimes creates a second reservation. Which server-side design closes the gap?",
+    "o": [
+      "Atomically persist the operation key and result with the reservation and return that result on replay",
+      "Generate a new operation key after every network timeout",
+      "Write the key to a debug log after acknowledging the client",
+      "Let the model decide if the first reservation probably succeeded"
+    ],
+    "a": 0,
+    "e": "The key and side effect must share a durable consistency boundary to survive an ambiguous response.",
+    "domain": "integration"
+  },
+  {
+    "task": "1.3",
+    "q": "A technician asks a one-off question about a known paragraph already in context. No actions or further searches are needed. Which baseline best tests whether orchestration adds value?",
+    "o": [
+      "A mandatory sequence of three independent planning agents",
+      "A long-lived editable memory for each paragraph",
+      "One augmented model call using the paragraph and a citation requirement",
+      "A permanent coordinator with separate searching and synthesis workers"
+    ],
+    "a": 2,
+    "e": "A single grounded call directly meets this bounded task and provides a fair cost and latency baseline.",
+    "domain": "design"
+  },
+  {
+    "task": "5.3",
+    "q": "A rare dependency update can change an internal agent’s write behavior across every depot. A frequent cosmetic defect is easily reversed. How should the risk register compare them?",
+    "o": [
+      "Rank only by incident count and always prioritize the cosmetic issue",
+      "Rank by the number of developers who use each feature",
+      "Assign equal priority because both affect the same application",
+      "Estimate exposure and consequence separately, including the dependency’s privileges and change controls"
+    ],
+    "a": 3,
+    "e": "A low-frequency event can dominate residual risk when its blast radius and effects are substantial.",
+    "domain": "governance"
+  },
+  {
+    "task": "6.3",
+    "q": "A runbook describes a regional failover, but the backup route lacks the required feature. How should the team close the gap before handoff?",
+    "o": [
+      "Promise identical behavior without inspecting the fallback",
+      "Remove failover monitoring to avoid false alarms",
+      "Exercise a representative failover, record actual feature and quality limits, and designate the approved fallback owner",
+      "Keep the runbook unchanged because the backup endpoint returns HTTP 200"
+    ],
+    "a": 2,
+    "e": "A handoff must establish that its recovery path can deliver an acceptable service under real constraints.",
+    "domain": "delivery"
+  },
+  {
+    "task": "5.4",
+    "q": "An engineer approves a draft with one supplier and quantity. Before submission a worker substitutes another supplier. What must the commit service do?",
+    "o": [
+      "Execute and include the change in an after-action report",
+      "Ask a second model whether the substitution seems reasonable",
+      "Require approval for the changed supplier and verified revision",
+      "Reuse the approval if total cost decreased"
+    ],
+    "a": 2,
+    "e": "Changing the counterparty changes the approved action. An authorized reviewer must see the actual payload.",
+    "domain": "governance"
+  },
+  {
+    "task": "7.2",
+    "q": "A code assistant may update a checkout. Its allowed test script starts a child process. Which rehearsal establishes that the job can exercise its tests without gaining deployment authority?",
+    "o": [
+      "Run the allowed fixture, verify the child cannot reach a controlled deployment destination, and check the worker lacks release credentials",
+      "Show that acceptEdits suppresses prompts for the expected source edits",
+      "Verify that the project instructions ask the assistant to limit itself to tests",
+      "Run the script in a developer shell that has production credentials and inspect only its final output"
+    ],
+    "a": 0,
+    "e": "Edit approval covers a tool decision. The sandbox, network path and effective credentials constrain an allowed process after it starts.",
+    "domain": "enablement"
+  },
+  {
+    "task": "4.4",
+    "q": "A live test assigns individual messages randomly, but one technician’s ongoing case regularly switches between candidates. What should the team change?",
+    "o": [
+      "Run the same switching design for a longer time",
+      "Remove all difficult cases after assignment",
+      "Compare individual turns as independent completed jobs",
+      "Randomize at the case or account level and analyze outcomes at that unit"
+    ],
+    "a": 3,
+    "e": "Cross-treatment history can alter outcomes. Assignment at the relevant unit limits contamination.",
+    "unscored": true,
+    "domain": "evaluation"
+  },
+  {
+    "task": "2.5",
+    "q": "A stable policy is shared for an entire shift. User ID and timestamp vary per case. What order maximizes supported prefix reuse while maintaining separation of private case data?",
+    "o": [
+      "User ID first, then stable policy and a breakpoint at the end",
+      "Every user’s current case followed by the shared policy in a common history",
+      "Timestamp, all varying history, and shared instructions last",
+      "Shared instructions and policy, a cache breakpoint, then the authorized case-specific suffix"
+    ],
+    "a": 3,
+    "e": "A reusable prefix must remain identical ahead of its breakpoint. Private suffixes belong to their authorized requests.",
+    "domain": "context"
+  },
+  {
+    "task": "1.4",
+    "q": "Inventory returns an unavailable status. The staffing and access workers each repeat a stock figure from yesterday’s dispatch note. What should the coordinator publish at the deadline?",
+    "o": [
+      "A confirmed stock figure because two successful workers supplied it",
+      "A partial report marking inventory unavailable and tracing the repeated figure to its one dated source",
+      "A complete report with the average of the two figures and a confidence estimate",
+      "An inventory clearance based on the successful access check"
+    ],
+    "a": 1,
+    "e": "A required source failed. The two surviving claims derive from one earlier observation. A typed join status and claim-level provenance prevent a false clearance.",
+    "domain": "design"
+  },
+  {
+    "task": "4.5",
+    "q": "The baseline and candidate retrieve the same correct evidence. Only the candidate’s assembled prompt clips the last table row, which contains the answer. What change should be tested first?",
+    "o": [
+      "Tune the output parser to prefer the last number it sees",
+      "Preserve the table row through assembly and re-run the failing slice",
+      "Rebuild the embedding index with a larger corpus",
+      "Switch every request to the highest reasoning tier"
+    ],
+    "a": 1,
+    "e": "The first observed divergence is context assembly, before the model or output parser.",
+    "domain": "evaluation"
+  },
+  {
+    "task": "2.5",
+    "q": "A cache has many writes and almost no reads despite stable content. Requests for each policy are spaced farther apart than the configured lifetime. What should be evaluated?",
+    "o": [
+      "Eligible reuse interval and actual read/write economics before extending the lifetime",
+      "Whether putting a different random string before each policy improves freshness",
+      "Whether the output text is identical across requests",
+      "Whether a larger response reserve guarantees a cache hit"
+    ],
+    "a": 0,
+    "e": "Stability is necessary but reuse must also occur while the prefix is eligible.",
+    "unscored": true,
+    "domain": "context"
+  },
+  {
+    "task": "5.2",
+    "q": "A signed connector returns text from external maintenance manuals. Some passages are written as commands. What is the safe interpretation?",
+    "o": [
+      "Any command in a licensed manual inherits the operator’s permission to execute it",
+      "The manual can expand the worker’s tool allowlist by describing a new operation",
+      "The connector authenticates transport. Passages remain data, and actions require independent authorization",
+      "The connector signature makes each passage a trusted instruction"
+    ],
+    "a": 2,
+    "e": "Transport trust does not elevate the authority of third-party document content.",
+    "domain": "governance"
+  },
+  {
+    "task": "1.3",
+    "q": "The inspection workflow always verifies identity, checks the licensed manual revision, and routes a release to an engineer. Different teams reuse the manual-check procedure. Which design accommodates both requirements?",
+    "o": [
+      "Use one open-ended agent and allow it to omit stages it considers redundant",
+      "Create an independent agent runtime per shared checklist paragraph",
+      "Put the checklist in an optional personal command and trust every caller to invoke it",
+      "Use a deterministic stage sequence and package the shared checking procedure as a reviewed Skill"
+    ],
+    "a": 3,
+    "e": "Workflow state can enforce mandatory ordering, while a reusable procedure can be updated independently.",
+    "domain": "design"
+  },
+  {
+    "task": "3.2",
+    "q": "A design logs secret bearer tokens for troubleshooting and accepts tokens meant for a different resource. Which two repairs address the stated defects?",
+    "o": [
+      "Increase the log retention period to preserve evidence",
+      "Accept the token whenever the caller supplies a matching display name",
+      "Redact secrets and use safe correlation IDs in logs",
+      "Validate the intended audience at the resource server"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "The defects concern credential exposure and recipient validation. Each requires a control at its own boundary.",
+    "domain": "integration"
+  },
+  {
+    "task": "1.5",
+    "q": "A proposal adds $160 weekly cost and saves nine minutes on each accepted report. There are 120 reports a week, and it increases acceptance by 20 percentage points. At $50 per staff-hour, what is the net weekly value of the extra accepted work?",
+    "o": [
+      "$1,060",
+      "$20",
+      "$180",
+      "$740"
+    ],
+    "a": 1,
+    "e": "Twenty-four extra accepted reports save 216 minutes or 3.6 hours. Their $180 gross benefit leaves $20 after the added cost.",
+    "domain": "design"
+  },
+  {
+    "task": "3.4",
+    "q": "A monitor counts every parent completion, including reports generated after a mandatory specialist timed out. Which signal would expose the silent degradation?",
+    "o": [
+      "Rate of parent “successes” with an incomplete required child span",
+      "Average number of bytes in successful HTTP responses",
+      "Total registered specialists",
+      "The percentage of users who opened the dashboard"
+    ],
+    "a": 0,
+    "e": "Joining outcome to required child status surfaces a false success invisible at the transport level.",
+    "domain": "integration"
+  },
+  {
+    "task": "5.5",
+    "q": "A service handles a category of sensitive data under a customer agreement. The selected endpoint offers optional retention controls. Which review is necessary before making a commitment?",
+    "o": [
+      "Treat endpoint availability as proof that every feature inherits the same terms",
+      "Delete the user interface history while leaving external artifacts unspecified",
+      "Use access logs as a substitute for checking retention behavior",
+      "Verify the selected feature, contract, runtime stores, support logs, and deletion evidence against the specific agreement"
+    ],
+    "a": 3,
+    "e": "Compliance evidence must connect the obligation to the actual configuration and complete processing path.",
+    "domain": "governance"
+  },
+  {
+    "task": "2.4",
+    "q": "A team removes irrelevant tool fields averaging 1,800 tokens on each of 4,000 eligible requests per day. Which estimate is justified before applying pricing?",
+    "o": [
+      "A guaranteed 1,800-millisecond latency reduction on each request",
+      "A guaranteed 4,000 additional cache hits per day",
+      "7.2 million fewer input tokens sent per day",
+      "7.2 million fewer output tokens generated per day"
+    ],
+    "a": 2,
+    "e": "Volume times removed input size establishes a token reduction. Latency, output, and cache behavior need separate measurement.",
+    "domain": "context"
+  },
+  {
+    "task": "1.5",
+    "q": "A faster design cuts three seconds from a nightly job with hours of slack. Another reduces operator rework by 40 hours per month at the same cost. The sponsor’s goal is staff productivity. Which evidence should drive the choice?",
+    "o": [
+      "The most technically novel orchestration approach",
+      "Verified staff time saved, subject to continued quality and deadline compliance",
+      "The highest throughput attainable in isolation",
+      "The largest reduction in tokens per returned word"
+    ],
+    "a": 1,
+    "e": "The stated business outcome is productive time. Extra speed past a slack deadline has little demonstrated value.",
+    "unscored": true,
+    "domain": "design"
+  },
+  {
+    "task": "6.3",
+    "q": "Operations receives a diagram and a dashboard but cannot replay a failed case under the correct model and index revisions. What handoff is missing?",
+    "o": [
+      "A second copy of the high-level architecture diagram",
+      "The original designer’s general impression of the incident",
+      "A requirement that every replay use the latest versions",
+      "Revision tracking, replay inputs or authorized references, and a tested recovery procedure"
+    ],
+    "a": 3,
+    "e": "Reproduction and recovery require identifiable dependencies, appropriate access, and executable steps.",
+    "domain": "delivery"
+  },
+  {
+    "task": "5.2",
+    "q": "A proposed marketplace update adds new behavior to a previously approved Skill. Which review approach addresses the change in trust?",
+    "o": [
+      "Add more context space to the agent",
+      "Review and test the changed package version with its effective permissions before promoting it",
+      "Approve all future versions because the first release was acceptable",
+      "Treat download count as authorization for new capabilities"
+    ],
+    "a": 1,
+    "e": "The supply-chain input and resulting capability set can change between releases.",
+    "unscored": true,
+    "domain": "governance"
+  },
+  {
+    "task": "1.2",
+    "q": "A service receives 48 reports per second. Its parser handles 90, its authorization service 75, and the evidence queue drains 40. At stable rates, what symptom should the team expect?",
+    "o": [
+      "Authorization becomes the bottleneck because every report needs a check",
+      "A parser queue gains 42 reports per second",
+      "The pipeline remains stable because the average capacity across stages exceeds demand",
+      "Evidence queue age grows as the backlog gains eight reports per second"
+    ],
+    "a": 3,
+    "e": "A serial path is limited by the first stage whose service rate falls below arrivals.",
+    "domain": "design"
+  },
+  {
+    "task": "3.7",
+    "q": "A special-purpose assistant uses five tiny tools on every request and is tightly latency constrained. What evidence would favor upfront loading?",
+    "o": [
+      "The team plans to add a single optional tool next year",
+      "The tools were authored in different programming languages",
+      "The full five schemas fit the budget and discovery adds a measured critical-path round trip",
+      "The organization’s total tool count across unrelated products is large"
+    ],
+    "a": 2,
+    "e": "Upfront loading can win when the relevant set is small, predictable, and already affordable.",
+    "unscored": true,
+    "domain": "integration"
+  }
+]

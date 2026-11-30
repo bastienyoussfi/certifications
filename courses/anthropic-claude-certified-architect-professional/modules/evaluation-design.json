@@ -1,0 +1,145 @@
+[
+  {
+    "task": "4.1",
+    "q": "An evaluation checks that citations exist but users find the cited passage contradicts the answer. Which metric is missing?",
+    "o": [
+      "Whether the response contains a URL",
+      "Support of each material claim by the applicable passage",
+      "Average number of citations per paragraph"
+    ],
+    "a": 1,
+    "e": "Grounding requires an evidence-to-claim relationship, not merely a citation-shaped string."
+  },
+  {
+    "task": "4.1",
+    "q": "A model returns correct text while changing the wrong work record. Where should the evaluation look?",
+    "o": [
+      "At the resulting system state and authorized target",
+      "Only at the grammar of the final reply",
+      "Only at whether a tool call occurred"
+    ],
+    "a": 0,
+    "e": "A task with side effects must be graded against the actual business outcome."
+  },
+  {
+    "task": "4.2",
+    "q": "Which case should be held out of prompt tuning when selecting a release?",
+    "o": [
+      "Only examples the team already optimized until they pass",
+      "An independently labeled representative acceptance case",
+      "Every known failure, including development fixtures"
+    ],
+    "a": 1,
+    "e": "A held-out set estimates how the change generalizes beyond tuning examples."
+  },
+  {
+    "task": "4.2",
+    "q": "A procedure contains exact part IDs and nuanced diagnostic advice. Which evaluation mix fits?",
+    "o": [
+      "Expert review of filenames without the answers",
+      "Deterministic ID checks plus a calibrated rubric and expert adjudication for ambiguous advice",
+      "One text-length metric for the entire response"
+    ],
+    "a": 1,
+    "e": "Different output properties need different sources of ground truth."
+  },
+  {
+    "task": "4.3",
+    "q": "A grader chooses whichever candidate is shown first. What test isolates that bias?",
+    "o": [
+      "Change both candidates’ prompts and order together",
+      "Increase the number of words in the first candidate",
+      "Reverse presentation order while holding the answer pair fixed"
+    ],
+    "a": 2,
+    "e": "A controlled swap changes position while preserving content."
+  },
+  {
+    "task": "4.3",
+    "q": "Human labels stay stable while a grader update increases scores across archived outputs. What should be investigated?",
+    "o": [
+      "Judge drift against a fixed anchor set",
+      "A production model improvement on the already archived texts",
+      "A sudden change in the original users’ requests"
+    ],
+    "a": 0,
+    "e": "Only the evaluator changed, making anchor comparisons diagnostic."
+  },
+  {
+    "task": "4.4",
+    "q": "With 300 calls, two candidates, and 50 paired cases, how many trials per candidate per case fit?",
+    "o": [
+      "One hundred fifty",
+      "Three",
+      "Six"
+    ],
+    "a": 1,
+    "e": "The design uses 2 × 50 × 3 calls."
+  },
+  {
+    "task": "4.4",
+    "q": "A trial runs candidate A on easy cases and B on difficult cases. Which change makes the comparison interpretable?",
+    "o": [
+      "Compare the raw overall pass rates immediately",
+      "Repeat only the easy cases more often",
+      "Run both on the same stratified cases with matched settings"
+    ],
+    "a": 2,
+    "e": "Matched inputs remove case difficulty as a competing explanation."
+  },
+  {
+    "task": "4.1",
+    "q": "A draft-only assistant returns a correct answer and citation. The release suite checks both, but the test account’s notification count increases from zero to one. Which gate is missing?",
+    "o": [
+      "A lower maximum response length",
+      "A before-and-after check for prohibited state changes on the target service",
+      "A second semantic grader for citation style"
+    ],
+    "a": 1,
+    "e": "The unwanted effect occurs outside the answer text. Inspect the environment’s resulting state."
+  },
+  {
+    "task": "4.2",
+    "q": "A held-out suite intentionally samples equal numbers of ordinary and exceptional cases. Production traffic is 95% ordinary. How should the team report expected operating success?",
+    "o": [
+      "Report the unweighted suite average as the expected production rate",
+      "Drop exceptional cases before computing any rates",
+      "Report each slice, reweight for the production mix, and retain a separate gate for consequential exceptions"
+    ],
+    "a": 2,
+    "e": "Oversampling improves measurement on rare cases. Production weights estimate the overall rate while separate gates preserve visibility into costly failures."
+  },
+  {
+    "task": "4.3",
+    "q": "A grader suddenly gives lower scores to the same archived human-labeled answers. Model outputs and rubric text are identical. Which comparison should come first?",
+    "o": [
+      "Compare old and new judge configurations on the fixed anchors and inspect disagreement with human labels",
+      "Retrain the response generator on the archived answers",
+      "Replace the human labels with the new judge’s majority result"
+    ],
+    "a": 0,
+    "e": "Stable candidates with changing anchor scores implicate grading drift. A fixed reference can locate the change before any generator adjustment."
+  },
+  {
+    "task": "4.4",
+    "q": "A team has 192 calls, 32 cases and two configurations. It wants equal repeated trials on each pair. How many trials fit and what is the unit for comparing uncertainty across customer cases?",
+    "o": [
+      "Six per configuration, using each call as an independent customer",
+      "Three per configuration per case, using the case as the paired unit",
+      "Three per configuration for the entire suite, using prompt ID as the paired unit"
+    ],
+    "a": 1,
+    "e": "192 divided by 32 cases and two configurations yields three replicates. Repeated runs share the same case and should stay together in the analysis."
+  },
+  {
+    "task": "4.1",
+    "q": "A classifier labels 40 reviewed decisions with 90% confidence. Only 28 are correct. What does that band show?",
+    "o": [
+      "The predictions are underconfident by 20 percentage points",
+      "Observed accuracy is 70%, 20 percentage points below the stated confidence",
+      "Accuracy is 90% because the confidence labels are identical"
+    ],
+    "a": 1,
+    "e": "Calibration compares confidence to observed outcomes. Use held-out labels and sample sizes to judge whether the band supports automation."
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "task": "3.1",
+    "q": "A quotation-checking worker only reads prices, but it also discovers supplier-deletion tools. What is the best first change?",
+    "o": [
+      "Keep deletion and remind the model to avoid it",
+      "Hide the delete button in the operator UI only",
+      "Remove the unrelated grant and enforce scoped reads in the resource service"
+    ],
+    "a": 2,
+    "e": "Removing unused authority reduces risk and decision complexity at the actual enforcement point."
+  },
+  {
+    "task": "3.1",
+    "q": "A discovery broker reveals restricted tool descriptions to a low-privilege user. What should be checked in addition to invocation policy?",
+    "o": [
+      "Whether all users share the same introductory prompt",
+      "Whether discovery results themselves are filtered by the caller’s grants",
+      "Whether tool names are short enough"
+    ],
+    "a": 1,
+    "e": "Discovery can expose capabilities or metadata even when invocation is denied."
+  },
+  {
+    "task": "3.2",
+    "q": "A valid identity token is accepted for a different backend than its intended recipient. Which validation is missing?",
+    "o": [
+      "Audience validation at the receiving resource",
+      "An increase to the token lifetime",
+      "A check that the request body contains a display name"
+    ],
+    "a": 0,
+    "e": "The receiving service must establish that the credential was issued for it."
+  },
+  {
+    "task": "3.2",
+    "q": "A user authenticates successfully and requests another department’s private record. What additional control decides access?",
+    "o": [
+      "A successful parse of the record ID",
+      "An object-level authorization check bound to trusted identity",
+      "A successful TLS connection to the model endpoint"
+    ],
+    "a": 1,
+    "e": "Authenticating the user does not authorize access to every object."
+  },
+  {
+    "task": "3.1",
+    "q": "An assistant needs one invoice amount. Its current single read-only tool returns an entire department ledger including payroll. Which change improves both footprint and least privilege?",
+    "o": [
+      "A scoped lookup returning only authorized invoice fields for the requested ID",
+      "A shorter description for the existing ledger tool",
+      "A summarization call after the full ledger has entered model context"
+    ],
+    "a": 0,
+    "e": "Read-only access still exposes data. Scope the authorized operation and its output before the model receives it."
+  },
+  {
+    "task": "3.2",
+    "q": "A price service receives a signed, unexpired token with the correct price-read scope, issued for a separate reporting service. What is the appropriate result?",
+    "o": [
+      "Accept if the user has logged into both services recently",
+      "Reject the credential for this audience and use the supported flow for a price-service credential",
+      "Accept the token once an invoice exists in the requested tenant"
+    ],
+    "a": 1,
+    "e": "A valid signature and plausible scope do not make the receiving service an intended audience. Object-level entitlement is a further check."
+  }
+]

@@ -1,0 +1,153 @@
+<h2>What Unity Catalog provides</h2>
+<ul>
+<li><b>Define once, secure everywhere:</b> permissions apply in every workspace attached to the metastore.</li>
+<li><b>Standard SQL access control</b> (<code>GRANT</code>/<code>REVOKE</code>), row filters, column masks, ABAC policies.</li>
+<li><b>Auditing</b> of access (system tables <code>system.access.audit</code>).</li>
+<li><b>Lineage</b> at table and column level, captured automatically for queries run on Databricks (shown in Catalog Explorer and <code>system.access.table_lineage</code> / <code>column_lineage</code>).</li>
+<li><b>Discovery:</b> search, comments, tags, AI-generated documentation.</li>
+<li><b>Data sharing</b> with Delta Sharing; <b>federation</b> of external databases.</li>
+</ul>
+
+<h2>The object hierarchy</h2>
+<pre><code>Metastore (one per region; top-level container)
+ ├── Catalog                     e.g. dev, prod, main
+ │    └── Schema (database)      e.g. sales
+ │         ├── Table (managed / external)
+ │         ├── View, Materialized view, Streaming table
+ │         ├── Volume (managed / external) for files
+ │         ├── Function (UDF)
+ │         └── Model (registered ML model)
+ ├── Storage credential          cloud identity (IAM role, managed identity, service account)
+ ├── External location           storage path + storage credential
+ ├── Connection                  credentials for an external system (federation, Lakeflow Connect)
+ ├── Share / Recipient / Provider   Delta Sharing</code></pre>
+<p>Reference objects as <code>catalog.schema.object</code>. A common pattern is one catalog per environment (dev, test, prod) or per business domain.</p>
+<p>New workspaces are Unity Catalog enabled by default. Check in the account console (Workspaces, Metastore column) or with <code>SELECT CURRENT_METASTORE();</code>.</p>
+
+<h2>Storage: credentials, external locations, managed storage</h2>
+<ul>
+<li>A <b>storage credential</b> wraps a cloud identity that can access storage. It grants access to cloud storage; a <b>service credential</b> grants access to other cloud services (called from code). Instance profiles are the legacy compute-level alternative.</li>
+<li>An <b>external location</b> = a cloud path + a storage credential. It governs who can read or create tables and volumes under that path (<code>READ FILES</code>, <code>WRITE FILES</code>, <code>CREATE EXTERNAL TABLE</code>, <code>CREATE EXTERNAL VOLUME</code>).</li>
+<li><b>Managed storage</b> location can be set at metastore, catalog or schema level; managed tables and volumes go to the most specific one.</li>
+</ul>
+<pre><code>CREATE EXTERNAL LOCATION finance_raw URL 's3://acme-finance/raw'
+  WITH (STORAGE CREDENTIAL finance_cred);
+CREATE CATALOG finance MANAGED LOCATION 's3://acme-finance/managed';</code></pre>
+<h3>Connecting your own S3 bucket (AWS)</h3>
+<ol>
+<li><b>Easy path (recommended):</b> Catalog, External data, External locations, Create external location, <b>AWS Quick Start</b>. Give the bucket name and a personal access token; an AWS CloudFormation stack creates the IAM role, the storage credential and the external location for you.</li>
+<li><b>Manual path:</b> create an IAM role whose trust policy lets the Databricks Unity Catalog role assume it, with an <b>external ID</b> condition; attach an IAM policy granting S3 access on the bucket (plus a file events policy if you want managed file events); create a <b>storage credential</b> in Catalog, External data, Credentials using the role ARN; copy its external ID into the trust policy and make the role self-assuming; click <b>Validate configuration</b>; then create the external location.</li>
+</ol>
+<p>Creating the external location in SQL, followed by a grant on it:</p>
+<pre><code>CREATE EXTERNAL LOCATION IF NOT EXISTS landing
+  URL 's3://acme-landing/'
+  WITH (STORAGE CREDENTIAL acme_cred)
+  COMMENT 'Raw landing zone';
+GRANT READ FILES ON EXTERNAL LOCATION landing TO `data-eng`;</code></pre>
+<p>Square brackets in the docs syntax mean "optional": do not type them.</p>
+<h3>Rules for credentials and external locations</h3>
+<ul>
+<li>A storage credential can be marked <b>read-only</b>; write permissions in the IAM policy are then ignored.</li>
+<li>Validating a credential requires being its owner, a metastore admin, or holding <code>CREATE EXTERNAL LOCATION</code>.</li>
+<li>External locations <b>cannot overlap</b>: two locations cannot cover the same or nested paths.</li>
+<li>Credentials and external locations can be <b>bound</b> to specific workspaces, like catalogs.</li>
+<li>Keep the bucket in the <b>same region</b> as the metastore to avoid egress cost and latency, and avoid dots in S3 bucket names.</li>
+<li>An external location page has a <b>Browse</b> tab and a test that checks read, write, list and delete access.</li>
+</ul>
+<div class="call exam"><b class="h">Legacy access patterns</b><p>Mounting buckets to DBFS and hard-coding access keys are legacy. With Unity Catalog, cloud storage is reached through storage credentials and external locations (or volumes), and grants such as <code>READ FILES</code> control access.</p></div>
+
+<h2>Catalogs: types and creation in the UI</h2>
+<p>When you create a catalog in the UI, you first choose its type:</p>
+<div class="tbl"><table>
+<tr><th>Catalog type</th><th>Holds</th></tr>
+<tr><td>Standard</td><td>Your own schemas, tables, views, volumes, with managed storage</td></tr>
+<tr><td>Foreign</td><td>A mirror of an external database through a connection (Lakehouse Federation)</td></tr>
+<tr><td>Shared</td><td>Data received from a provider through Delta Sharing</td></tr>
+</table></div>
+<p>For a standard catalog you pick a managed storage location (an external location) or, where enabled, <b>default storage</b> managed by Databricks, which is reachable only from the workspace that created it. The wizard then sets workspace access (binding), permissions and tags.</p>
+
+<h2>Managed vs external tables: operations <span class="tag new">New exam</span></h2>
+<pre><code>-- create
+CREATE TABLE prod.sales.orders (id BIGINT, amount DECIMAL(10,2));                     -- managed
+CREATE TABLE prod.sales.orders_ext (id BIGINT, amount DECIMAL(10,2))
+  LOCATION 's3://acme-finance/raw/orders';                                         -- external
+
+-- inspect
+DESCRIBE TABLE EXTENDED prod.sales.orders_ext;     -- Type: EXTERNAL, Location: s3://...
+
+-- modify
+ALTER TABLE prod.sales.orders ADD COLUMNS (channel STRING);
+ALTER TABLE prod.sales.orders RENAME TO prod.sales.orders_v2;
+ALTER TABLE prod.sales.orders_v2 SET OWNER TO `data-eng`;
+
+-- delete and recover
+DROP TABLE prod.sales.orders_v2;   -- managed files are queued for removal after the recovery window
+UNDROP TABLE prod.sales.orders_v2; -- restore within the configured recovery window (7 days by default)
+DROP TABLE prod.sales.orders_ext;  -- external: metadata only, files stay
+
+-- convert external to managed (newer runtimes)
+ALTER TABLE prod.sales.orders_ext SET MANAGED;
+-- roll back that conversion (within 14 days)
+ALTER TABLE prod.sales.orders_ext UNSET MANAGED;</code></pre>
+<div class="call exam"><b class="h">Converting an external table to a managed table</b><p><code>SET MANAGED</code> moves the table's data into managed storage and keeps history. To undo it, use <code>ALTER TABLE ... UNSET MANAGED</code>, which points the table back to its original external location. It is available for <b>14 days</b> after conversion. <code>RESTORE TABLE ... VERSION AS OF</code> restores data versions, not the table type.</p></div>
+<p>Converting managed to external has no single command: create an external table from the data (for example <code>CREATE TABLE ... LOCATION ... AS SELECT</code> or <code>DEEP CLONE</code> to a location), then swap names.</p>
+
+<h2>Volumes</h2>
+<pre><code>CREATE VOLUME prod.raw.landing;                                         -- managed volume
+CREATE EXTERNAL VOLUME prod.raw.vendor LOCATION 's3://acme-finance/raw/vendor';
+-- path: /Volumes/prod/raw/landing/...
+GRANT READ VOLUME, WRITE VOLUME ON VOLUME prod.raw.landing TO `data-eng`;</code></pre>
+
+<h2>Identities</h2>
+<ul>
+<li><b>Users</b> (people), <b>groups</b> (sets of users and other groups), <b>service principals</b> (identities for automation such as CI/CD and production jobs).</li>
+<li>Manage them at the <b>account</b> level (often synced from an identity provider via SCIM) and assign them to workspaces.</li>
+<li>Best practice: grant privileges to <b>groups</b>, not individuals; run production jobs as service principals.</li>
+</ul>
+<h3>Service principal roles</h3>
+<ul>
+<li><b>Service Principal Manager:</b> manages the roles on a service principal (the creator and account admins have it).</li>
+<li><b>Service Principal User:</b> lets a user or group run jobs as the service principal (needed to set a job's <b>Run as</b> to it). Workspace admins assign service principals to workspaces.</li>
+<li>Service principals can be added to groups, granted Unity Catalog privileges, and given admin roles.</li>
+</ul>
+
+<h2>Admin roles</h2>
+<ul>
+<li><b>Account admin:</b> manages the account, metastores, identities.</li>
+<li><b>Metastore admin</b> (optional): manages privileges and ownership across the metastore.</li>
+<li><b>Workspace admin:</b> manages the workspace, its users, compute and settings.</li>
+<li><b>Object owner:</b> every securable has an owner (user, service principal or group) with all privileges on it and the right to grant them.</li>
+</ul>
+<p>Granting privileges and assigning ownership are two separate statements:</p>
+<pre><code>CREATE CATALOG finance;
+GRANT ALL PRIVILEGES ON CATALOG finance TO `finance-engineers`;
+ALTER CATALOG finance OWNER TO `finance-admins`;   -- ownership is separate from ALL PRIVILEGES</code></pre>
+
+<h2>Auditing and lineage</h2>
+<h3>Querying the audit log</h3>
+<pre><code>SELECT event_time, user_identity.email, service_name, action_name
+FROM system.access.audit
+ORDER BY event_time DESC
+LIMIT 100;</code></pre>
+<h3>Lineage details</h3>
+<ul>
+<li>Captured at runtime for queries in all supported languages (SQL, Python, Scala, R), down to column level.</li>
+<li>Visible in all workspaces attached to the same metastore.</li>
+<li>View it in Catalog Explorer (Lineage tab), query it in system tables, or fetch it with the REST API. Lineage data is retained for <b>1 year</b>.</li>
+</ul>
+
+<h2>Other Unity Catalog features</h2>
+<ul>
+<li><b>Delta Sharing:</b> share tables, views, volumes, models with other organizations (open protocol) or Databricks accounts, without copying data. Objects: share, recipient, provider.</li>
+<li><b>Lakehouse Federation:</b> a <b>connection</b> plus a <b>foreign catalog</b> lets you query MySQL, PostgreSQL, Snowflake and others in place, governed by Unity Catalog.</li>
+<li><b>System tables</b> in the <code>system</code> catalog: audit, billing, lineage, compute, jobs, query history.</li>
+<li><b>Tags</b> on catalogs, schemas, tables, columns; <b>governed tags</b> drive ABAC policies (<a href="./access-control">Access control</a>).</li>
+<li><b>Workspace-catalog binding:</b> limit a catalog to specific workspaces (e.g. prod catalog only in prod workspace).</li>
+</ul>
+
+<h2>Trace a table drop</h2>
+<p>An external producer owns the files in a governed cloud location. Your team drops an external table pointing there. What remains, and what would you need to query it again?</p>
+<details><summary>Check your reasoning</summary><p>The files remain in place. Re-register the table over the location or recover its catalog registration within the configured recovery period. Readers still need the relevant privileges.</p></details>
+
+<h2>Product reference</h2>
+<p><a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/">Unity Catalog in the Databricks documentation</a></p>

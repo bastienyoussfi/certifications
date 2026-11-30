@@ -1,0 +1,101 @@
+[
+  {
+    "task": "6.1",
+    "q": "A stakeholder asks for “fast responses” in an SLA. Which clarification makes this measurable?",
+    "o": [
+      "A longer description of the user interface",
+      "Population, percentile, start and end points, and time window",
+      "A promise to use the newest model"
+    ],
+    "a": 1,
+    "e": "These terms define what is counted and how compliance with the target can be observed."
+  },
+  {
+    "task": "6.1",
+    "q": "Ten percent of mandatory lookups exceed four seconds, but completion p95 is promised within two seconds. What follows?",
+    "o": [
+      "The synchronous design cannot support the promise for that workload",
+      "The promise holds as long as the median is below two seconds",
+      "The system can meet the promise by omitting failed runs from the report"
+    ],
+    "a": 0,
+    "e": "A necessary dependency alone exceeds the proposed bound for more than five percent of requests."
+  },
+  {
+    "task": "6.2",
+    "q": "An ADR records the chosen index and its benchmark but omits a customer’s isolation constraint. What should be added?",
+    "o": [
+      "How the choice satisfies isolation, evidence, residual risk, and a revisit trigger",
+      "Only the vendor’s popularity ranking",
+      "A statement that the decision is permanent"
+    ],
+    "a": 0,
+    "e": "A decision record must address binding stakeholder constraints and the uncertainty that remains."
+  },
+  {
+    "task": "6.2",
+    "q": "A sponsor wants a quality guarantee based on a 100-case pilot. What belongs in the decision record?",
+    "o": [
+      "Observed results, tested population, uncertainty, and rollout controls",
+      "A guarantee that every future request will pass",
+      "A claim that test volume alone proves production safety"
+    ],
+    "a": 0,
+    "e": "Measured evidence should support a bounded claim and a plan for behavior outside the sample."
+  },
+  {
+    "task": "6.3",
+    "q": "A receiving team has dashboards but no authority to change a failing dependency. What handoff detail is missing?",
+    "o": [
+      "The accountable owner, escalation route, and recovery permissions",
+      "More colors on the dashboard",
+      "The count of lines in the integration code"
+    ],
+    "a": 0,
+    "e": "Operational response requires somebody empowered to act."
+  },
+  {
+    "task": "6.3",
+    "q": "How can a handoff owner verify that a runbook is usable?",
+    "o": [
+      "Have the receiving team diagnose and recover a representative incident using it",
+      "Ask the original author to confirm that the document looks complete",
+      "Count the runbook’s headings"
+    ],
+    "a": 0,
+    "e": "A rehearsal tests the knowledge, access, and recovery steps the recipient actually needs."
+  },
+  {
+    "task": "6.1",
+    "q": "A customer measures notification delay from a supplier edit. Operations measures from file arrival, which may occur hours later. Their dashboards report different SLA compliance. What must the parties settle first?",
+    "o": [
+      "The formatting of timestamps in the dashboard",
+      "The model’s maximum response length",
+      "The start event, end event, population and dependency commitments behind the promised delay"
+    ],
+    "a": 2,
+    "e": "Different clocks measure different obligations. The service needs either an upstream delivery commitment or a promise measured from an agreed event."
+  },
+  {
+    "task": "6.2",
+    "q": "An ADR selects cached prices and cites a benchmark. The sponsor later asks when the decision expires if supplier updates slow down. Which addition makes the record actionable?",
+    "o": [
+      "A measured freshness trigger, an owner and the fallback when the threshold is crossed",
+      "A larger set of mean latency measurements from the same benchmark",
+      "A general statement that cache performance will be reviewed periodically"
+    ],
+    "a": 0,
+    "e": "The missing consequence is stale data. A threshold and response let the operating team revisit the design under a changed workload."
+  },
+  {
+    "task": "6.3",
+    "q": "A recovery drill succeeds only after the original author signs in with a personal account to rebuild the index. What is the most informative acceptance test before handoff?",
+    "o": [
+      "Ask the author to screen-record the same successful rebuild",
+      "Have receiving on-call staff restore and verify a known revision using their designated recovery role",
+      "Require two copies of the architecture diagram in different formats"
+    ],
+    "a": 1,
+    "e": "A rehearsal under the receiving team’s real access conditions identifies missing authority, documentation and verification steps."
+  }
+]

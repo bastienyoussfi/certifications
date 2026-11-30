@@ -1,0 +1,91 @@
+[
+  {
+    "q": "A STRING column raw holds JSON. How do you extract customer.name directly in SQL?",
+    "o": [
+      "raw.customer.name",
+      "raw:customer.name",
+      "raw['customer']['name']",
+      "json(raw).name"
+    ],
+    "a": 1,
+    "e": "The colon syntax queries JSON strings. Dot notation is for STRUCT columns."
+  },
+  {
+    "q": "Which function keeps only array elements with qty > 0 without exploding?",
+    "o": [
+      "TRANSFORM(items, i -> i.qty > 0)",
+      "FILTER(items, i -> i.qty > 0)",
+      "EXISTS(items, i -> i.qty > 0)",
+      "explode(items) WHERE qty > 0"
+    ],
+    "a": 1,
+    "e": "FILTER returns matching elements. TRANSFORM maps each element. EXISTS returns a boolean."
+  },
+  {
+    "q": "SELECT COUNT(email) returns 80 while COUNT(*) returns 100. Why?",
+    "o": [
+      "20 rows are duplicates",
+      "20 rows have a null email",
+      "COUNT(email) uses sampling",
+      "An error occurred"
+    ],
+    "a": 1,
+    "e": "COUNT(column) ignores nulls; COUNT(*) counts all rows."
+  },
+  {
+    "q": "Which keeps duplicate rows when combining two queries?",
+    "o": [
+      "UNION",
+      "UNION ALL",
+      "INTERSECT",
+      "EXCEPT"
+    ],
+    "a": 1,
+    "e": "UNION removes duplicates; UNION ALL keeps them."
+  },
+  {
+    "q": "How do you filter on the result of a window function in Databricks SQL without a subquery?",
+    "o": [
+      "HAVING",
+      "WHERE",
+      "QUALIFY",
+      "FILTER"
+    ],
+    "a": 2,
+    "e": "QUALIFY filters on window function results, for example QUALIFY row_number() OVER (...) = 1."
+  },
+  {
+    "q": "A SQL script should filter tasks to project 5 using a session variable named project_id. The tasks table also has a project_id column. Which approach selects only the intended project?",
+    "o": [
+      "SET project_id = 5; then compare project_id with itself",
+      "Declare and set the variable, then compare tasks.project_id with session.project_id",
+      "Wrap both occurrences of project_id in backticks",
+      "Read every row into a Python variable before filtering"
+    ],
+    "a": 1,
+    "e": "DECLARE VARIABLE and SET VAR create and assign the session value. Qualifying session.project_id resolves the name clash. Comparing the column with itself would match every non-null project ID."
+  },
+  {
+    "q": "Which command shows the cloud storage URL and storage credential behind a Unity Catalog external location?",
+    "o": [
+      "DESCRIBE DETAIL loc",
+      "DESCRIBE EXTERNAL LOCATION loc",
+      "SHOW TABLES IN loc",
+      "DESCRIBE HISTORY loc"
+    ],
+    "a": 1,
+    "e": "DESCRIBE EXTERNAL LOCATION returns the name, URL, credential name and owner. For a table's location use DESCRIBE DETAIL or DESCRIBE TABLE EXTENDED.",
+    "domain": "governance"
+  },
+  {
+    "q": "You need customers that have never placed an order, with only customer columns returned. Which join?",
+    "o": [
+      "LEFT JOIN",
+      "LEFT SEMI JOIN",
+      "LEFT ANTI JOIN",
+      "CROSS JOIN"
+    ],
+    "a": 2,
+    "e": "A left anti join returns left rows with no match on the right. A semi join returns left rows that do have a match."
+  }
+]

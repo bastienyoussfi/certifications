@@ -1,0 +1,101 @@
+[
+  {
+    "q": "A cleanup task must run after its upstream tasks finish, whether they succeed or fail. Which Run if condition?",
+    "o": [
+      "All succeeded",
+      "All done",
+      "At least one succeeded",
+      "None failed"
+    ],
+    "a": 1,
+    "e": "All done runs once all dependencies complete regardless of outcome."
+  },
+  {
+    "q": "A downstream job should start whenever another team's Unity Catalog table is updated. Which trigger?",
+    "o": [
+      "Table update trigger",
+      "Scheduled trigger",
+      "File arrival trigger",
+      "Continuous trigger"
+    ],
+    "a": 0,
+    "e": "Table update triggers start a run when specified UC tables change."
+  },
+  {
+    "q": "How do you run the same ingestion notebook for each country in a list of 20?",
+    "o": [
+      "20 separate jobs",
+      "A For each task over the list, with concurrency",
+      "An If/else task",
+      "A continuous trigger"
+    ],
+    "a": 1,
+    "e": "For each runs a nested task per item, optionally in parallel."
+  },
+  {
+    "q": "A job failed at task 4 of 6. How do you rerun only the failed and skipped tasks?",
+    "o": [
+      "Run now",
+      "Repair run",
+      "Delete and recreate the job",
+      "Increase retries"
+    ],
+    "a": 1,
+    "e": "Repair run reruns failed and dependent tasks, reusing successful results."
+  },
+  {
+    "q": "How does a task pass a computed value to a downstream If/else condition?",
+    "o": [
+      "dbutils.notebook.exit",
+      "dbutils.jobs.taskValues.set, referenced as {{tasks.<key>.values.<name>}}",
+      "spark.conf.set",
+      "A global temp view"
+    ],
+    "a": 1,
+    "e": "Task values pass small values between tasks in the same run."
+  },
+  {
+    "q": "A workspace has the Multiple Triggers beta enabled. A job has a file arrival trigger and a scheduled trigger. What happens when only the scheduled condition fires?",
+    "o": [
+      "The job waits until a file also arrives",
+      "The schedule can start a run independently",
+      "The job disables its file arrival trigger",
+      "Databricks silently switches the job to continuous mode"
+    ],
+    "a": 1,
+    "e": "Either active trigger can start a run. Triggers can be paused independently, and continuous mode cannot be combined with other triggers."
+  },
+  {
+    "q": "You want a job to notify a Microsoft Teams channel on failure, but Teams is not offered in the job's notification settings. What is missing?",
+    "o": [
+      "A Teams notebook task",
+      "A notification destination created by a workspace admin",
+      "A Premium cluster policy",
+      "A webhook in the notebook code"
+    ],
+    "a": 1,
+    "e": "Non-email channels (Slack, Teams, PagerDuty, webhooks) use system notification destinations that an admin configures first."
+  },
+  {
+    "q": "You need a job to run every day at 2:30 a.m. Which schedule expression does Databricks Jobs accept?",
+    "o": [
+      "30 2 * * *",
+      "0 30 2 * * ?",
+      "2 30 * * *",
+      "@daily 02:30"
+    ],
+    "a": 1,
+    "e": "Databricks Jobs use Quartz cron: seconds first, and ? for day-of-month or day-of-week. 30 2 * * * is Unix cron."
+  },
+  {
+    "q": "A task has a 30-minute timeout and 2 retries. How is the timeout applied?",
+    "o": [
+      "To the total of all attempts",
+      "Only to the first attempt",
+      "To each attempt separately",
+      "Timeouts disable retries"
+    ],
+    "a": 2,
+    "e": "When both are set, the timeout applies to each retry attempt."
+  }
+]

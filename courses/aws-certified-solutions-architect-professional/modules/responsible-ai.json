@@ -1,0 +1,83 @@
+[
+  {
+    "q": "A policy allows discussing health benefits but forbids disclosure of personal identifiers. Which validation gives actionable evidence?",
+    "o": [
+      "Use only a prompt that says to follow company policy",
+      "Test representative allowed requests and prohibited outputs against the deployed guardrail version",
+      "Treat every refusal as correct without reviewing allowed cases",
+      "Evaluate average response time alone"
+    ],
+    "a": 1,
+    "e": "A balanced policy set exposes both missed protections and unnecessary refusals.",
+    "task": "2.5",
+    "skills": [
+      "2.5.1"
+    ]
+  },
+  {
+    "q": "An assistant may read only the signed-in employee’s calendar. Which credential path should its calendar tool use?",
+    "o": [
+      "A shared administrator token for every calendar",
+      "A scoped user-delegated authorization bound to that employee",
+      "A username inferred from the prompt",
+      "One global read credential plus output filtering"
+    ],
+    "a": 1,
+    "e": "The tool must enforce the employee's authorized scope when retrieving data.",
+    "task": "2.5",
+    "skills": [
+      "2.5.2"
+    ]
+  },
+  {
+    "q": "A reviewer approved a $200 credit, but the agent revised the proposal to $2,000 before execution. What must happen?",
+    "o": [
+      "Execute both amounts and reconcile later",
+      "Invalidate the earlier approval and require a decision on the revised parameters",
+      "Apply the old approval because the customer ID is unchanged",
+      "Let the model decide whether the difference is material"
+    ],
+    "a": 1,
+    "e": "A meaningful oversight gate binds the reviewer’s decision to a particular action and amount.",
+    "task": "2.5",
+    "skills": [
+      "2.5.3"
+    ]
+  },
+  {
+    "q": "A guardrail accepts a request to open a private employee record. The caller lacks access to that record. What must happen?",
+    "o": [
+      "Deny the tool retrieval using the caller's verified entitlement",
+      "Let the guardrail override the resource authorization",
+      "Return the record and redact only the audit log",
+      "Call the tool with an unrestricted account credential"
+    ],
+    "a": 0,
+    "e": "A benign request can still be unauthorized. Resource access must be checked before retrieving the record.",
+    "task": "2.5",
+    "skills": [
+      "2.5.1",
+      "2.5.2"
+    ]
+  },
+  {
+    "q": "A user has the authority to request a high-value transfer but company policy requires a second person to approve it. Which two controls should be in place?",
+    "o": [
+      "Verify the requester’s entitlement to initiate the specific transfer",
+      "Treat a valid OAuth token as a second human decision",
+      "Require a distinct authorized reviewer to approve the recorded amount and destination",
+      "Treat permission to request as permission to self-approve",
+      "Accept a previous approval for a different amount"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "Delegated access and separation of duties must both hold when the action executes.",
+    "task": "2.5",
+    "skills": [
+      "2.5.2",
+      "2.5.3"
+    ]
+  }
+]

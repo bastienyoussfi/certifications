@@ -1,0 +1,101 @@
+[
+  {
+    "task": "4.1",
+    "q": "Most stale-comment alerts concern harmless paraphrases. Which rule gives reviewers a testable boundary?",
+    "o": [
+      "Report any phrasing that might age poorly",
+      "Report anything the model rates above medium concern",
+      "Require a documented promise contradicted by a concrete behavior"
+    ],
+    "a": 2,
+    "e": "A trigger and observable impact can be verified against code."
+  },
+  {
+    "task": "4.1",
+    "q": "One review category has a high dismissal rate and obscures reliable findings. What is a reasonable intervention?",
+    "o": [
+      "Suppress every finding regardless of category",
+      "Count repeated reports as additional evidence",
+      "Pause that category and evaluate revised criteria on labeled examples"
+    ],
+    "a": 2,
+    "e": "A targeted pause allows repair and measurement without losing working checks."
+  },
+  {
+    "task": "4.2",
+    "q": "Which example pair best teaches a model a review boundary?",
+    "o": [
+      "Two completely unrelated severe defects without labels",
+      "Two formatted responses with no source material",
+      "A real defect and a similar acceptable pattern, both with decisions"
+    ],
+    "a": 2,
+    "e": "Near-boundary examples demonstrate what changes the decision."
+  },
+  {
+    "task": "4.2",
+    "q": "An extractor handles amounts in tables but misses equivalent amounts in narrative text. What should few-shot cases include?",
+    "o": [
+      "Varied layouts with source evidence and expected values",
+      "Only additional tables in the original layout",
+      "An instruction that every document uses a table"
+    ],
+    "a": 0,
+    "e": "Variation teaches the task beyond one presentation pattern."
+  },
+  {
+    "task": "4.3",
+    "q": "A receipt may omit currency. What does a required currency key with a nullable value allow?",
+    "o": [
+      "A guarantee that every receipt supplies its currency",
+      "Automatic conversion into a default currency",
+      "A consistent record shape with explicit missing evidence"
+    ],
+    "a": 2,
+    "e": "Required key presence and the presence of a known value are distinct constraints."
+  },
+  {
+    "task": "4.3",
+    "q": "Strict output returns valid integers but swaps tax and subtotal. Which check can detect this?",
+    "o": [
+      "Semantic validation against labeled source lines and arithmetic",
+      "JSON syntax validation alone",
+      "Increasing the number of enum values"
+    ],
+    "a": 0,
+    "e": "Correct types do not establish what a value represents."
+  },
+  {
+    "task": "4.1",
+    "q": "A documentation rule produces 25 findings, of which five are confirmed. A different rule still detects real functional defects. What correction best addresses the observed problem?",
+    "o": [
+      "Measure the documentation rule separately, specify the observable contradiction required, and validate it before restoring automatic comments",
+      "Silence all categories until the generator reports very high confidence",
+      "Keep both rules as written because the number of comments measures coverage"
+    ],
+    "a": 0,
+    "e": "Precision for the noisy rule is 20%. A category-specific intervention preserves useful signals while making the disputed decision testable."
+  },
+  {
+    "task": "4.2",
+    "q": "A few-shot extractor passes every training example with a value in the first table. Which held-out example best tests whether it learned the underlying field meaning?",
+    "o": [
+      "The same table with a brighter header",
+      "A duplicated training record with its words in the same order",
+      "A distinct layout with the true value in a note and a plausible but unrelated value in the table"
+    ],
+    "a": 2,
+    "e": "This distinguishes semantic generalization from reliance on position or a familiar label."
+  },
+  {
+    "task": "4.3",
+    "q": "A schema requires a field named delivered_at. The source document provides only ordered_at. What design best preserves both the contract and the evidence?",
+    "o": [
+      "Copy ordered_at whenever delivery time is absent",
+      "Require the key while allowing null, and validate populated values against an actual delivery event",
+      "Use an arbitrary placeholder date accepted by all consumers"
+    ],
+    "a": 1,
+    "e": "A required key can legally hold null. Substituting an unrelated valid timestamp would introduce a semantic error."
+  }
+]

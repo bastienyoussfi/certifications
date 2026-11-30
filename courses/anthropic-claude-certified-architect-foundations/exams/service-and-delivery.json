@@ -1,0 +1,857 @@
+[
+  {
+    "task": "1.1",
+    "q": "The support agent says it will fetch a renewal, and the response includes a lookup request. The application sends its text to the customer and closes the ticket. What transition was skipped?",
+    "o": [
+      "Set the case state to resolved when text is nonempty",
+      "Ask the user to repeat the original question",
+      "Dispatch the authorized request and continue with its result",
+      "Run synthesis directly on the promise to fetch"
+    ],
+    "a": 2,
+    "e": "A promise and an outstanding tool request do not complete a turn of the workflow.",
+    "domain": "orchestration",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "1.1",
+    "q": "Payment details and membership status were requested together. Their responses finish in reverse order. What must the next API turn contain?",
+    "o": [
+      "Results referencing their original tool-use IDs",
+      "Results associated by the order they arrived",
+      "Both outputs joined as one unlabelled assistant paragraph",
+      "Only the slower result because it arrived last"
+    ],
+    "a": 0,
+    "e": "The call IDs, rather than arrival time, establish which observation satisfies each request.",
+    "domain": "orchestration",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "1.1",
+    "q": "The service reaches its time budget following repeated successful lookups, with no final decision. Which case state is accurate?",
+    "o": [
+      "Incomplete, with a checkpoint and a recovery route",
+      "Resolved because the final lookup succeeded",
+      "Rejected because all repeated calls indicate an invalid claim",
+      "Closed because the maximum time is a normal completion signal"
+    ],
+    "a": 0,
+    "e": "A resource limit is an operational stop. It establishes nothing about the member’s claim.",
+    "domain": "orchestration",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "1.2",
+    "q": "A member reports a missing invoice and a renewal on a closed account. What should a coordinating agent do first?",
+    "o": [
+      "Represent both issues, share verified identity, and assign distinct checks",
+      "Complete the easiest issue and close the whole case",
+      "Send every worker every tool and ask for a joint conclusion",
+      "Require the member to start a separate chat for each concern"
+    ],
+    "a": 0,
+    "e": "Explicit issue coverage permits parallel investigation and one reconciled response.",
+    "domain": "orchestration",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "1.2",
+    "q": "A support summary covers the renewal but supplies no evidence for the invoice. What is the cheapest sound next step?",
+    "o": [
+      "Send a targeted invoice task and revisit the summary",
+      "Repeat every lookup for both issues",
+      "Increase the summary token limit without collecting evidence",
+      "Close the invoice concern as unsupported"
+    ],
+    "a": 0,
+    "e": "The coordinator can fill the identified evidence gap without repeating completed work.",
+    "domain": "orchestration",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "1.3",
+    "q": "The account specialist runs in isolation. Which two inputs will let it investigate the right renewal?",
+    "o": [
+      "The disputed renewal date and charge reference",
+      "The display name of the previous worker",
+      "A statement that the earlier chat contains the details",
+      "The verified account reference"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "Explicit identifiers and time scope bind the lookup to the verified case.",
+    "domain": "orchestration",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "1.3",
+    "q": "Billing and receipt workers have independent read-only investigations. How can the coordinator avoid an unnecessary turn of latency?",
+    "o": [
+      "Issue the two delegated calls together with separate briefs",
+      "Wait for the receipt narrative before defining billing’s independent brief",
+      "Give each worker write access to accelerate reads",
+      "Have the first worker infer the second worker’s answer"
+    ],
+    "a": 0,
+    "e": "Independent worker invocations can run together when each has its required context.",
+    "domain": "orchestration",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "1.4",
+    "q": "The customer was verified on account A. A tool proposes applying an adjustment to account B. Which check belongs at execution time?",
+    "o": [
+      "Run the verification after crediting B",
+      "Bind the adjusted charge to the verified account in trusted state",
+      "Check only that B is a valid account identifier",
+      "Ask the agent whether the mismatch looks intentional"
+    ],
+    "a": 1,
+    "e": "Authorization is scoped to a particular account and action.",
+    "domain": "orchestration",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "1.4",
+    "q": "A customer sees a timeout after a credit request. The ledger might already contain the adjustment. What should a retry check first?",
+    "o": [
+      "Tell the member a credit is certain without reading the ledger",
+      "Reconcile the operation key and existing ledger state",
+      "Create a new key and repeat the write immediately",
+      "Treat any timeout as proof the write never committed"
+    ],
+    "a": 1,
+    "e": "A lost response can follow a committed write. Reconciliation protects the member from a duplicate.",
+    "domain": "orchestration",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "1.4",
+    "q": "Which handoff most helps an operator decide a disputed renewal?",
+    "o": [
+      "The requested amount alone",
+      "Case and charge IDs, verified facts, open exception, and attempted actions",
+      "The bot’s last response and a general mood score",
+      "A complete tool log without issue identifiers or a next decision"
+    ],
+    "a": 1,
+    "e": "The operator needs actionable state and evidence for the unresolved decision.",
+    "domain": "orchestration",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "1.5",
+    "q": "A provider represents cancellation as numeric status 7 while another returns CANCELLED. Where should a stable mapping be applied?",
+    "o": [
+      "Only when a customer disputes the final answer",
+      "In a prompt asking Claude to guess future status codes",
+      "In the pre-call argument validator before a response exists",
+      "When adapting the returned tool data, before the model consumes it"
+    ],
+    "a": 3,
+    "e": "The response boundary can normalize provider-specific values while preserving their raw source.",
+    "domain": "orchestration",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "1.5",
+    "q": "The billing adapter returns an amount in minor units. A proposed EUR 205 credit exceeds this operator’s EUR 200 approval limit. Which two controls ensure the policy is enforced and the case can continue?",
+    "o": [
+      "Check the canonical currency and amount against the operator’s grant before ledger dispatch",
+      "Mark the proposed credit complete when the assistant acknowledges the limit",
+      "Persist a pending approval with the verified account and amount when dispatch is denied",
+      "Issue the credit first and ask a post-call hook to direct oversized transactions to an operator"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "The pre-call decision prevents the external effect. A durable pending record carries the unresolved decision to the authorized reviewer.",
+    "domain": "orchestration",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "2.1",
+    "q": "The agent uses search_invoices to answer questions about pending card authorizations. Which contract change would improve selection?",
+    "o": [
+      "Explain the settled-record boundary and which tool covers pending authorizations",
+      "Add “financial data” to every description",
+      "Combine both sources behind an untyped query string",
+      "Choose the first result from either source"
+    ],
+    "a": 0,
+    "e": "Distinct evidence and boundaries tell the caller which source can answer the request.",
+    "domain": "tools",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "2.1",
+    "q": "A generic billing tool accepts a free-form action and sometimes executes a write during a lookup. What improves the interface?",
+    "o": [
+      "Return smaller payloads after each write",
+      "Hide the action name from the trace",
+      "Separate read and adjustment operations with typed arguments and permissions",
+      "Give the generic tool a shorter name"
+    ],
+    "a": 2,
+    "e": "An operation boundary makes intent distinguishable and allows independent authorization.",
+    "domain": "tools",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "2.2",
+    "q": "The renewal service rejects a request because a claim period expired. What error should it return?",
+    "o": [
+      "An empty successful adjustment record",
+      "A generic error with no category",
+      "A non-retryable business outcome with the reason and available next route",
+      "A retryable transport exception"
+    ],
+    "a": 2,
+    "e": "The policy decision survives an identical retry, so the caller needs the reason and an appropriate response.",
+    "domain": "tools",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "2.2",
+    "q": "A read replica is temporarily unavailable, but the main ledger returned valid data. What should the billing worker preserve?",
+    "o": [
+      "Main-ledger results, failed read details, and bounded retry history",
+      "Only a blanket “no charges found” message",
+      "Only the timeout stack trace",
+      "A reconstructed replica result inferred from the main ledger"
+    ],
+    "a": 0,
+    "e": "Partial evidence and a clear error category support a targeted recovery decision.",
+    "domain": "tools",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "5.1",
+    "q": "A 20-turn conversation repeatedly loses the exact promised renewal date. How should the host carry it forward?",
+    "o": [
+      "Summarize date and amount into one “resolved” flag",
+      "Drop old messages as soon as a reply mentions a date",
+      "Keep a verified, structured commitment field separate from prose summaries",
+      "Ask the model to infer the date from the latest tone"
+    ],
+    "a": 2,
+    "e": "A transactional fact requires a stable value, source, and update rule.",
+    "domain": "reliability",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "5.1",
+    "q": "The billing tools flood context with verbose merchant metadata. Which pair preserves usable evidence?",
+    "o": [
+      "Retain references to the original records",
+      "Discard source identifiers after projection",
+      "Append duplicate complete records after each customer reply",
+      "Project decision-relevant fields into the active context"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "Projection limits active context and references preserve auditability.",
+    "domain": "reliability",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "5.2",
+    "q": "A member asks for a human although the renewal question is easy to automate. What should the agent do next?",
+    "o": [
+      "Use a mood classifier to decide whether the request counts",
+      "Hand off promptly with the relevant case facts",
+      "Run all troubleshooting before offering transfer",
+      "Explain that transfers require a difficult question"
+    ],
+    "a": 1,
+    "e": "The expressed preference establishes the routing decision.",
+    "domain": "reliability",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "5.2",
+    "q": "A support policy addresses ordinary renewals but omits gift subscriptions. The requested exception would change a charge. What should happen?",
+    "o": [
+      "Apply the ordinary rule to save time",
+      "Invent a gift-subscription exception",
+      "Choose based on the assistant’s confidence alone",
+      "Escalate the unresolved policy decision with the evidence"
+    ],
+    "a": 3,
+    "e": "A policy gap needs an authorized decision before a financial action.",
+    "domain": "reliability",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "5.3",
+    "q": "The card service timed out after a fallback query. Which report lets the coordinator recover?",
+    "o": [
+      "A successful result with an empty list",
+      "A bare “unavailable” label for the entire case",
+      "An assertion that the card was never charged",
+      "Failure type, affected query, retries, partial data, and a remaining alternative"
+    ],
+    "a": 3,
+    "e": "Explicit failure scope supports another route without overstating the evidence.",
+    "domain": "reliability",
+    "scenario": "Subscription support desk"
+  },
+  {
+    "task": "1.6",
+    "q": "The reporting migration touches an unknown set of legacy adapters. Which plan best fits early discovery?",
+    "o": [
+      "Trace a representative report, then prioritize adapters discovered on its path",
+      "Rewrite all adapters in alphabetical order",
+      "Choose the target design from the repository name",
+      "Freeze the task list before opening any files"
+    ],
+    "a": 0,
+    "e": "An uncertain dependency graph calls for evidence-driven decomposition.",
+    "domain": "orchestration",
+    "scenario": "Migrating a reporting service"
+  },
+  {
+    "task": "1.7",
+    "q": "Two engineers compare a compatibility layer with a one-time migration. Both want the original analysis and independent reasoning. Which operation fits?",
+    "o": [
+      "Run both plans sequentially and call the second one independent",
+      "Fork from the original investigation checkpoint",
+      "Resume the same session simultaneously and interleave both plans",
+      "Discard source observations before starting either approach"
+    ],
+    "a": 1,
+    "e": "Forks share a baseline without inheriting subsequent conclusions.",
+    "domain": "orchestration",
+    "scenario": "Migrating a reporting service"
+  },
+  {
+    "task": "1.7",
+    "q": "A named migration session is resumed after one adapter changed. Most prior evidence remains current. How should it continue?",
+    "o": [
+      "Identify the changed adapter and revalidate affected observations",
+      "Assume all historical reads still match the checkout",
+      "Discard every result and reread the entire company repository",
+      "Trust the session’s latest prediction about the adapter"
+    ],
+    "a": 0,
+    "e": "Targeted revalidation preserves useful work while correcting a known stale input.",
+    "domain": "orchestration",
+    "scenario": "Migrating a reporting service"
+  },
+  {
+    "task": "2.1",
+    "q": "The migration assistant searches the local repository even when asked for archived design decisions. The archive connector’s description says only “search”. What change directly addresses this?",
+    "o": [
+      "Remove local repository access from all migration work",
+      "Increase the archive timeout",
+      "Make both tools return only file paths",
+      "Describe the archive’s unique coverage, accepted filters, and what a hit returns"
+    ],
+    "a": 3,
+    "e": "The assistant needs a selection signal before it can use the archive’s distinct capabilities.",
+    "domain": "tools",
+    "scenario": "Migrating a reporting service"
+  },
+  {
+    "task": "2.3",
+    "q": "The migration documentation worker needs read access to approved release notes. Which tool grant best matches that need?",
+    "o": [
+      "A reference reader that validates approved release-note IDs",
+      "A shell and unrestricted publishing account",
+      "All tools used by the deployment coordinator",
+      "A broad URL fetcher plus a naming convention"
+    ],
+    "a": 0,
+    "e": "A constrained reader implements the specific capability the role requires.",
+    "domain": "tools",
+    "scenario": "Migrating a reporting service"
+  },
+  {
+    "task": "2.4",
+    "q": "A reporting team commits an archive connector definition. It works on a maintainer’s machine, but a new developer can list the tool and cannot read an assigned note. What is the best diagnostic plan?",
+    "o": [
+      "Move the maintainer’s working credential into the project definition so everyone can reproduce it",
+      "Use the ability to list tools as evidence that note-level access is configured",
+      "Remove the connector and use local Grep for all historical design decisions",
+      "Check project scope, environment-variable expansion and the new developer’s grant on the note, then test an allowed read"
+    ],
+    "a": 3,
+    "e": "Sharing the definition supplies connection metadata. Credential resolution and authorization must also succeed for a particular resource.",
+    "domain": "tools",
+    "scenario": "Migrating a reporting service"
+  },
+  {
+    "task": "2.4",
+    "q": "The archive has hundreds of design notes. Which change helps the migration assistant discover their scope before issuing searches?",
+    "o": [
+      "Return every document body on every connection",
+      "Force a local grep before any archive query",
+      "Expose a browsable index as an MCP resource",
+      "Increase the minimum number of search calls"
+    ],
+    "a": 2,
+    "e": "A catalog lets the agent locate relevant material without filling context with exploratory output.",
+    "domain": "tools",
+    "scenario": "Migrating a reporting service"
+  },
+  {
+    "task": "2.5",
+    "q": "The migration renames an adapter exported through two barrel files. What should the engineer trace?",
+    "o": [
+      "Only test names listed in the final commit",
+      "The original symbol, aliases at each export, and their import sites",
+      "Only filenames containing the original adapter name",
+      "Only newly added files"
+    ],
+    "a": 1,
+    "e": "Re-exports can change how downstream callers refer to the same implementation.",
+    "domain": "tools",
+    "scenario": "Migrating a reporting service"
+  },
+  {
+    "task": "2.5",
+    "q": "Several identical lines occur in a configuration file, only one under the target service. How should the edit be scoped?",
+    "o": [
+      "Read the section and include a unique surrounding anchor",
+      "Replace every identical line and discard the diff",
+      "Overwrite the file with just the target section",
+      "Use a path glob as a substitute for a unique text match"
+    ],
+    "a": 0,
+    "e": "The enclosing section identifies the intended occurrence and preserves other services.",
+    "domain": "tools",
+    "scenario": "Migrating a reporting service"
+  },
+  {
+    "task": "3.1",
+    "q": "A contractor cannot reproduce the migration conventions the lead sees. Which evidence should be collected before changing prompts?",
+    "o": [
+      "The preferred editor font on each machine",
+      "The number of messages in the lead’s session alone",
+      "The instruction files loaded in each session and their scopes",
+      "The total number of files in each checkout alone"
+    ],
+    "a": 2,
+    "e": "Scope and effective configuration can reveal a convention that exists only for the lead.",
+    "domain": "workflows",
+    "scenario": "Migrating a reporting service"
+  },
+  {
+    "task": "3.1",
+    "q": "Several packages need the same release checklist, but only two need a data migration appendix. Which layout avoids drift?",
+    "o": [
+      "Duplicate both checklists in every user’s home directory",
+      "Paste the appendix into every individual prompt",
+      "Put only the checklist titles into project memory",
+      "Import the common checklist and use package-specific imports for the appendix"
+    ],
+    "a": 3,
+    "e": "Shared sources plus scoped imports preserve one authoritative version and relevant context.",
+    "domain": "workflows",
+    "scenario": "Migrating a reporting service"
+  },
+  {
+    "task": "3.2",
+    "q": "A team wants /migration-audit available immediately after checkout. Which location should be committed?",
+    "o": [
+      "A comment on the last merged change",
+      "A project skill or project command directory",
+      "Each contributor’s personal command directory",
+      "A one-time analysis session in a build log"
+    ],
+    "a": 1,
+    "e": "Project-scoped procedures can be versioned and distributed by checkout.",
+    "domain": "workflows",
+    "scenario": "Migrating a reporting service"
+  },
+  {
+    "task": "3.2",
+    "q": "A shared skill expects a package name, and callers regularly omit it. What can improve discoverability at invocation?",
+    "o": [
+      "Require the skill to scan every package on every call",
+      "Put a package token inside the tool allowlist",
+      "Replace the skill with a global always-loaded instruction",
+      "Add an argument-hint showing the expected package parameter"
+    ],
+    "a": 3,
+    "e": "The hint communicates the calling convention. The procedure can validate the supplied value.",
+    "domain": "workflows",
+    "scenario": "Migrating a reporting service"
+  },
+  {
+    "task": "3.3",
+    "q": "A ledger migration convention appears in API controller edits after a scoped rule was added. Maintainers find the same convention in root CLAUDE.md. What change and test isolate the cause?",
+    "o": [
+      "Keep the convention in the migration-path rule, remove its unconditional duplicate and compare one migration with one controller in fresh contexts",
+      "Leave both copies in place and ask the model to favor whichever file is longer",
+      "Move the rule into the maintainer’s home instructions and test only on a migration",
+      "Broaden the path glob to include controllers so both copies agree"
+    ],
+    "a": 0,
+    "e": "The unconditional instruction reaches both paths. A matching and a nonmatching case distinguish intended activation from leakage.",
+    "domain": "workflows",
+    "scenario": "Migrating a reporting service"
+  },
+  {
+    "task": "3.3",
+    "q": "Both browser and server packages colocate their test files. Which two choices make a single cross-package rule useful?",
+    "o": [
+      "Use a path that matches only the server package",
+      "Keep it in one engineer’s shell profile",
+      "Match the common test file pattern",
+      "Commit the scoped rule in the repository"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "The pattern reaches dispersed tests and version control distributes the rule.",
+    "domain": "workflows",
+    "scenario": "Migrating a reporting service"
+  },
+  {
+    "task": "3.4",
+    "q": "Changing the reporting period could require schema changes or a compatibility shim. What should the team obtain before implementation?",
+    "o": [
+      "A migration applied before examining legacy consumers",
+      "A second implementation of the current schema",
+      "A dependency map and tradeoff analysis for the viable approaches",
+      "A patch for whichever file has the fewest lines"
+    ],
+    "a": 2,
+    "e": "Architecture and compatibility decisions should precede a consequential change.",
+    "domain": "workflows",
+    "scenario": "Migrating a reporting service"
+  },
+  {
+    "task": "3.4",
+    "q": "An investigation produces thousands of search hits. The main session needs only affected interfaces and source locations. Which pattern helps?",
+    "o": [
+      "Skip discovery and guess from the file names",
+      "Give every explorer permission to rewrite the interface",
+      "Delegate bounded read-only exploration and return a focused summary",
+      "Append every raw search result to every implementation prompt"
+    ],
+    "a": 2,
+    "e": "A focused explorer preserves context for later implementation decisions.",
+    "domain": "workflows",
+    "scenario": "Migrating a reporting service"
+  },
+  {
+    "task": "3.5",
+    "q": "A test says the migration should handle old records “as usual”. What would make the requirement executable?",
+    "o": [
+      "A count of how many comments describe the old behavior",
+      "Representative old rows paired with exact expected output and boundary cases",
+      "More wording about general quality",
+      "An assertion that the output is nonempty for all rows"
+    ],
+    "a": 1,
+    "e": "Concrete fixtures and expected values make regressions observable.",
+    "domain": "workflows",
+    "scenario": "Migrating a reporting service"
+  },
+  {
+    "task": "3.5",
+    "q": "The business owner has not specified how backfilled reports affect billing periods. Which interaction would surface the decision?",
+    "o": [
+      "Implement a default and present it as the owner’s preference",
+      "Ask only whether the owner likes the UI design",
+      "Pick the easiest rule to unit test",
+      "Ask targeted questions about backfill dates, cutoff rules, and downstream consumers"
+    ],
+    "a": 3,
+    "e": "An interview can uncover missing business rules before implementation hardens assumptions.",
+    "domain": "workflows",
+    "scenario": "Migrating a reporting service"
+  },
+  {
+    "task": "5.4",
+    "q": "A migration review restarts after an outage with several independent traces complete. Which two facts should the checkpoint manifest establish?",
+    "o": [
+      "Which trace summary is longest",
+      "Which trace outputs are complete and where they live",
+      "Which source revision each trace examined",
+      "Which reviewer used the most tokens"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "Completion and source identity determine what can be safely reused.",
+    "domain": "reliability",
+    "scenario": "Migrating a reporting service"
+  },
+  {
+    "task": "1.6",
+    "q": "A review pipeline detects isolated file defects but misses format changes between services. What stage should follow local reviews?",
+    "o": [
+      "A rerun with file order reversed and no shared context",
+      "An integration pass that traces data over modified boundaries",
+      "A second independent spelling pass per file",
+      "A vote over the number of comments produced by each reviewer"
+    ],
+    "a": 1,
+    "e": "Producer and consumer contracts must be examined together.",
+    "domain": "orchestration",
+    "scenario": "Pull-request review"
+  },
+  {
+    "task": "3.6",
+    "q": "A review job works in an engineer’s terminal but waits for input in CI. Which change is appropriate?",
+    "o": [
+      "Invoke Claude Code in print mode with the review prompt provided",
+      "Keep a permanently open interactive terminal on the runner",
+      "Increase the review timeout without changing invocation",
+      "Switch all reviews to personal session resumption"
+    ],
+    "a": 0,
+    "e": "Non-interactive invocation lets a job finish and return its output to the pipeline.",
+    "domain": "workflows",
+    "scenario": "Pull-request review"
+  },
+  {
+    "task": "3.6",
+    "q": "The review step posts duplicate test suggestions. What should it receive before the next run?",
+    "o": [
+      "Only a numerical target for test count",
+      "Only the project’s release notes",
+      "Generated suggestions stripped of test locations",
+      "Existing tests, fixture conventions, and earlier review findings"
+    ],
+    "a": 3,
+    "e": "Existing coverage and review state allow the system to target genuinely missing cases.",
+    "domain": "workflows",
+    "scenario": "Pull-request review"
+  },
+  {
+    "task": "4.1",
+    "q": "Reviewers dismiss “possible data loss” warnings that describe unreachable branches. Which criterion would improve precision?",
+    "o": [
+      "Require a reachable input, the state-changing path, and observable loss",
+      "Accept any mention of deletion as critical",
+      "Suppress all review categories indefinitely",
+      "Report more warnings so maintainers can vote"
+    ],
+    "a": 0,
+    "e": "A reproducible trigger and consequence separate a finding from a speculative label.",
+    "domain": "extraction",
+    "scenario": "Pull-request review"
+  },
+  {
+    "task": "4.1",
+    "q": "On 40 reviewed pull requests, “severe” is applied both to lost records on a reachable input and to an unusual but compliant naming style. Reviewers dismiss the latter. Which intervention can be evaluated against that evidence?",
+    "o": [
+      "Raise the confidence cutoff for all categories without relabeling the examples",
+      "Require more detailed prose for every severe finding",
+      "Define severity using observable impact, give examples on both sides of the boundary, and replay independent labeled requests",
+      "Report both categories less often by randomly sampling half the comments"
+    ],
+    "a": 2,
+    "e": "The rubric needs a reproducible decision boundary. Check that the revised rule removes style noise while retaining demonstrated record loss.",
+    "domain": "extraction",
+    "scenario": "Pull-request review"
+  },
+  {
+    "task": "4.2",
+    "q": "The reviewer flags an accepted retry idiom whenever it sees a loop. Which examples would best teach the distinction?",
+    "o": [
+      "An accepted bounded retry and a similar loop with an observable defect",
+      "Five unrelated syntax errors",
+      "Only examples that contain the word “retry” without labels",
+      "A list of team members who approved the code"
+    ],
+    "a": 0,
+    "e": "Paired cases teach which property changes the judgment.",
+    "domain": "extraction",
+    "scenario": "Pull-request review"
+  },
+  {
+    "task": "4.6",
+    "q": "A code generator reviews its own patch and repeats its original mistaken justification. What input should an independent reviewer receive?",
+    "o": [
+      "The final approval decision with instructions to agree",
+      "Only the changed filenames",
+      "The patch, relevant context, and acceptance criteria in a clean session",
+      "The author’s entire reasoning as the review rubric"
+    ],
+    "a": 2,
+    "e": "Independent review needs sufficient evidence while retaining room to challenge assumptions.",
+    "domain": "extraction",
+    "scenario": "Pull-request review"
+  },
+  {
+    "task": "4.6",
+    "q": "A review spans several packages and finds contradictions between local findings. What should resolve them?",
+    "o": [
+      "Publish the majority opinion without checking sources",
+      "Require every package to produce the same number of findings",
+      "Trace cross-package contracts in a dedicated integration pass",
+      "Remove every finding mentioned only once"
+    ],
+    "a": 2,
+    "e": "A cross-boundary trace can test whether locally valid assumptions agree.",
+    "domain": "extraction",
+    "scenario": "Pull-request review"
+  },
+  {
+    "task": "2.3",
+    "q": "Every receipt needs a header extracted before a second classifier can be safely chosen. With tools for both phases visible, what controls the first call?",
+    "o": [
+      "Let auto tool choice run and assume order from tool list position",
+      "Use any and rely on schema length to favor the header",
+      "Set a high token limit and accept plain text",
+      "Force the named header tool for the first turn"
+    ],
+    "a": 3,
+    "e": "A named choice establishes the required first operation. Later turns can expose or select subsequent work.",
+    "domain": "tools",
+    "scenario": "Travel receipt processing"
+  },
+  {
+    "task": "4.2",
+    "q": "The receipt extractor reads tax only when the label is in a table. What sample should be added?",
+    "o": [
+      "An instruction to assume tax is always the last number",
+      "A labeled receipt with tax in a footnote and its evidence location",
+      "Another near-identical table from the training subset",
+      "A receipt without tax paired with a guessed amount"
+    ],
+    "a": 1,
+    "e": "An example in the missing layout teaches extraction across formats.",
+    "domain": "extraction",
+    "scenario": "Travel receipt processing"
+  },
+  {
+    "task": "4.3",
+    "q": "An expense category is clearly present but outside the predefined list. Which schema handles that case well?",
+    "o": [
+      "An other category plus a detail field for the source label",
+      "Force the closest existing category",
+      "Use an empty string without explanation",
+      "Drop the receipt from the pipeline"
+    ],
+    "a": 0,
+    "e": "An extensible category preserves the observed value without inventing a classification.",
+    "domain": "extraction",
+    "scenario": "Travel receipt processing"
+  },
+  {
+    "task": "4.3",
+    "q": "Two extracted receipts satisfy the JSON schema; one credits the merchant instead of the payer. What is still needed?",
+    "o": [
+      "Cross-check role assignments against the document evidence",
+      "A second JSON parser with a stricter whitespace preference",
+      "An unconditional acceptance rule for valid syntax",
+      "A larger maximum output length"
+    ],
+    "a": 0,
+    "e": "Schema compliance constrains representation, while business roles must match the source.",
+    "domain": "extraction",
+    "scenario": "Travel receipt processing"
+  },
+  {
+    "task": "4.4",
+    "q": "The same receipt repeatedly fails because its item amounts exclude the printed service fee. What feedback should be supplied?",
+    "o": [
+      "Only “invalid” plus a fresh random seed",
+      "An instruction to overwrite the printed total",
+      "A higher confidence threshold before checking arithmetic",
+      "The source, previous record, and the specific fee and total mismatch"
+    ],
+    "a": 3,
+    "e": "Concrete validation feedback enables correction while preserving source facts.",
+    "domain": "extraction",
+    "scenario": "Travel receipt processing"
+  },
+  {
+    "task": "4.4",
+    "q": "The document clearly prints two contradictory totals. How should a reconciliation record represent them?",
+    "o": [
+      "Keep both stated values, their locations, and a conflict flag",
+      "Choose whichever is closer to historical averages",
+      "Average them and present the result as printed",
+      "Discard the smaller value before review"
+    ],
+    "a": 0,
+    "e": "Contradictory source evidence must stay distinguishable from a corrected extraction.",
+    "domain": "extraction",
+    "scenario": "Travel receipt processing"
+  },
+  {
+    "task": "4.5",
+    "q": "A travel batch returns 480 successes, two context-length errors, one expired record and one still absent from the downloaded result file. The manifest contains 484 IDs. What is the next step?",
+    "o": [
+      "Resubmit all four unresolved inputs unchanged because none produced a usable amount",
+      "Complete and reconcile the results stream by ID, retain successes, resize the oversized inputs and route expired or unresolved work according to its deadline",
+      "Associate the four entries with the last four submissions by position and request one combined rerun",
+      "Treat the absent item as another context-length error and split it immediately"
+    ],
+    "a": 1,
+    "e": "The known outcomes total 483. Establish the remaining ID’s actual status before retry. Different failure conditions need different recovery decisions.",
+    "domain": "extraction",
+    "scenario": "Travel receipt processing"
+  },
+  {
+    "task": "4.5",
+    "q": "Receipt intake promises delivery in 30 hours. A batch can take 24 hours and downstream work needs two hours. What is the largest collection interval before adding extra contingency?",
+    "o": [
+      "Six hours",
+      "Twenty-four hours",
+      "Twenty-eight hours",
+      "Four hours"
+    ],
+    "a": 3,
+    "e": "The queueing allowance is 30 minus 24 minus 2. Longer collection consumes the downstream budget.",
+    "domain": "extraction",
+    "scenario": "Travel receipt processing"
+  },
+  {
+    "task": "5.5",
+    "q": "A travel service auto-accepts 4,000 domestic and 80 foreign receipts with high confidence. Auditing the first 100 accepted records each morning rarely includes foreign currency. Which redesign measures the risk of automation?",
+    "o": [
+      "Review only records that generate a later reimbursement complaint",
+      "Inspect every low-confidence foreign receipt and use its error rate for accepted receipts",
+      "Randomly sample accepted records within currency and format strata, label key fields, and weight strata by traffic for the overall estimate",
+      "Use the mean self-reported confidence for the foreign records because their population is small"
+    ],
+    "a": 2,
+    "e": "The accepted population is the one at risk. Stratification gives rare cases representation, while production weights recover an overall estimate.",
+    "domain": "reliability",
+    "scenario": "Travel receipt processing"
+  },
+  {
+    "task": "5.6",
+    "q": "A receipt summary groups original and converted amounts under “total”. What must travel with each number?",
+    "o": [
+      "Only its position in the summary",
+      "Only the final converted aggregate",
+      "Only a merchant name",
+      "Currency, applicable date, source location, and whether conversion was applied"
+    ],
+    "a": 3,
+    "e": "Units, transformation history, and evidence make monetary claims comparable.",
+    "domain": "reliability",
+    "scenario": "Travel receipt processing"
+  },
+  {
+    "task": "5.6",
+    "q": "A reviewer finds different values on the merchant copy and the expense form. What should the report do while reconciliation is open?",
+    "o": [
+      "Attribute both values and identify the unresolved difference",
+      "Select the form automatically because it was uploaded later",
+      "Replace both with a rounded average",
+      "Describe the sources as agreeing because both are numeric"
+    ],
+    "a": 0,
+    "e": "Explicit conflict and attribution preserve the information required for a later decision.",
+    "domain": "reliability",
+    "scenario": "Travel receipt processing"
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "task": "3.1",
+    "q": "A workload issues 8,000 reads/s of 8 KiB each. What approximate read throughput is required before overhead?",
+    "o": [
+      "8 MiB/s",
+      "62.5 MiB/s",
+      "1,000 MiB/s",
+      "500 MiB/s"
+    ],
+    "a": 1,
+    "e": "8,000 times 8 KiB is 64,000 KiB/s. Divide by 1,024 to obtain 62.5 MiB/s. Check IOPS separately."
+  },
+  {
+    "task": "3.1",
+    "q": "Windows applications require a shared SMB drive and Active Directory integration. Which service should be evaluated first?",
+    "o": [
+      "An S3 bucket URL used as an SMB share",
+      "FSx for Windows File Server",
+      "A Linux instance store per host",
+      "EBS gp3 independently attached to each host"
+    ],
+    "a": 1,
+    "e": "FSx for Windows File Server supplies a managed Windows file interface with AD integration."
+  },
+  {
+    "task": "3.1",
+    "q": "An EBS volume meets its configured IOPS target in isolation. On a smaller EC2 host, throughput stalls. Which two limits should be checked?",
+    "o": [
+      "The number of AWS accounts in the OU",
+      "The hosted zone's DNS record quota",
+      "The bucket's lifecycle schedule",
+      "The EBS volume's configured throughput and IOPS",
+      "EC2 instance EBS bandwidth and IOPS limits"
+    ],
+    "a": [
+      3,
+      4
+    ],
+    "e": "Both ends of the EBS path constrain effective performance. Check request size and queue depth during the same test."
+  },
+  {
+    "task": "3.1",
+    "q": "A copier transfers at 100 MiB/s but a new shared filesystem receives simultaneous readers as well. Which benchmark predicts steady performance best?",
+    "o": [
+      "One sequential write to an otherwise idle filesystem",
+      "Only the largest file in the dataset read from a warm cache",
+      "The sum of theoretical network interface peak rates",
+      "Concurrent representative reads, writes and metadata operations after any burst period"
+    ],
+    "a": 3,
+    "e": "Test steady aggregate demand, access mix and client concurrency. An idle or burst-only benchmark can hide the limiting resource."
+  },
+  {
+    "task": "3.1",
+    "q": "An EC2 instance in AZ A fails. Its application needs the contents of a normal EBS volume after recovery in AZ B. Which recovery method is valid?",
+    "o": [
+      "Move the instance's subnet while retaining its existing block attachment",
+      "Create a volume in AZ B from a usable snapshot and attach it to a compatible instance there",
+      "Use EBS Multi-Attach to cross the AZ boundary",
+      "Attach the existing AZ A volume directly to an instance in AZ B"
+    ],
+    "a": 1,
+    "e": "EBS volumes are zonal. A regional snapshot supports creating a replacement volume in a different AZ. Recovery time and point depend on snapshot and restore design."
+  }
+]

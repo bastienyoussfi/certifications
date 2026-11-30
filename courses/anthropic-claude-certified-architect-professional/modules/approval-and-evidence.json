@@ -1,0 +1,112 @@
+[
+  {
+    "task": "5.4",
+    "q": "A reviewer approved an order for ten units. The draft changes to one hundred before execution. What should happen?",
+    "o": [
+      "Execute because an approval record exists",
+      "Execute if the assistant explains the difference",
+      "Invalidate the old approval and obtain approval for the revised payload"
+    ],
+    "a": 2,
+    "e": "Approval must cover the exact proposed side effect."
+  },
+  {
+    "task": "5.4",
+    "q": "A long-running case awaits a human decision. Which state allows safe resumption after a restart?",
+    "o": [
+      "Durable pending status bound to the case, approver scope, and draft revision",
+      "An in-memory boolean that resets when the process restarts",
+      "A statement in the assistant’s narrative that approval is likely"
+    ],
+    "a": 0,
+    "e": "Persistent approval state prevents accidental progression or misapplication after recovery."
+  },
+  {
+    "task": "5.5",
+    "q": "A client requires specified records to stay in one region. Which evidence has to be considered beyond the inference endpoint?",
+    "o": [
+      "Storage, logs, backups, tools, and runtime state for those records",
+      "Only the company’s registered office",
+      "Only the frontend’s language setting"
+    ],
+    "a": 0,
+    "e": "Data can leave a boundary through supporting components even if inference occurs locally."
+  },
+  {
+    "task": "5.5",
+    "q": "A team claims the entire service has zero retention because a model endpoint is configured that way. What should be verified?",
+    "o": [
+      "Whether the company also supports an offline model",
+      "Feature eligibility and retention in application traces, tools, and session storage",
+      "Whether the response contains personal names"
+    ],
+    "a": 1,
+    "e": "Retention is a property of each relevant flow and store across the service."
+  },
+  {
+    "task": "5.6",
+    "q": "Human reviewers assign equal marks, but an automated grader penalizes one dialect for style. What should be addressed first?",
+    "o": [
+      "The grader’s rubric and calibration",
+      "The production model’s size alone",
+      "The ordering of database rows"
+    ],
+    "a": 0,
+    "e": "The evidence points to bias in measurement, so the evaluation must be corrected and rechecked."
+  },
+  {
+    "task": "5.6",
+    "q": "Errors cluster in a scarcely represented document format. Which next step tests a data coverage explanation?",
+    "o": [
+      "Collect labeled examples of that format and evaluate separately on held-out records",
+      "Remove the format from all reported metrics",
+      "Change the confidence threshold without measuring correctness"
+    ],
+    "a": 0,
+    "e": "Targeted labels and segmented evaluation reveal whether coverage is the source."
+  },
+  {
+    "task": "5.4",
+    "q": "A supervisor approved sending a report to an internal team. While the job waits, an operator changes the recipient to an external partner. The report bytes stay identical. What should happen?",
+    "o": [
+      "Invalidate the approval and require a decision for the changed audience",
+      "Reuse the approval because the content digest did not change",
+      "Reuse the approval if the external address accepts the same file format"
+    ],
+    "a": 0,
+    "e": "Audience is material to the effect. Bind approval to the recipient as well as the content and action."
+  },
+  {
+    "task": "5.5",
+    "q": "A service deletes raw prompts from its primary database after 48 hours as promised. An operator can restore the same raw data from a two-week diagnostics snapshot. Which evidence closes the identified gap?",
+    "o": [
+      "A successful deletion of one more row in the primary database",
+      "A screenshot showing that the application masks the prompt",
+      "Verified retention and restoration behavior for the snapshot under the stated obligation"
+    ],
+    "a": 2,
+    "e": "The recovery copy is an independent data store. Evidence for the primary database cannot establish what a restore can recover."
+  },
+  {
+    "task": "5.6",
+    "q": "Experts and the automated grader agree on labels, but both record more failures on low-resolution forms. Those forms are common in one customer group and almost absent in the development set. Which experiment best tests the suspected cause?",
+    "o": [
+      "Randomize answer order for the automated grader",
+      "Add representative labeled low-resolution forms to development and compare on an untouched stratified set",
+      "Replace group labels in the monitoring report with anonymous numbers"
+    ],
+    "a": 1,
+    "e": "The input format is underrepresented. An independent slice can show whether addressing that coverage gap improves outcomes."
+  },
+  {
+    "task": "5.4",
+    "q": "A calm user requests human review of a consequential dispute. The assistant estimates high confidence and can still call the commit tool. What should the workflow do?",
+    "o": [
+      "Persist a handoff and gate the consequential action pending the authorized review",
+      "Use sentiment to decide whether the request is urgent enough for any handoff",
+      "Commit automatically and send a transcript to the human queue afterward"
+    ],
+    "a": 0,
+    "e": "A user-requested checkpoint and the action’s stakes determine the transition. Tone and confidence do not authorize the commit."
+  }
+]

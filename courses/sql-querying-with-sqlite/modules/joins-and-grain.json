@@ -1,0 +1,32 @@
+[
+  {
+    "q": "A team with no open ticket must still appear in a report. Where should the open-state condition go?",
+    "o": [
+      "In the LEFT JOIN’s ON clause",
+      "In a WHERE clause requiring a matching open ticket",
+      "In an INNER JOIN that admits only matches"
+    ],
+    "a": 0,
+    "e": "The join limits matching tickets before adding a null-extended row for the team."
+  },
+  {
+    "q": "An owner has three matching tickets. How many joined rows represent that owner before grouping?",
+    "o": [
+      "Zero",
+      "Three",
+      "One"
+    ],
+    "a": 1,
+    "e": "A one-to-many join emits one pair per matching ticket."
+  },
+  {
+    "q": "Two people have the same display name. Which join condition best preserves their identities?",
+    "o": [
+      "Match the first letter of each name",
+      "Match the ticket’s owner ID to the owner’s unique ID",
+      "Match their display names"
+    ],
+    "a": 1,
+    "e": "A stable unique key prevents unrelated people from being merged."
+  }
+]

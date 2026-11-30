@@ -1,0 +1,112 @@
+[
+  {
+    "task": "7.1",
+    "q": "A workflow succeeds only on its author’s laptop. What should be distributed for repeatable team use?",
+    "o": [
+      "A reviewed versioned plugin with its required procedures, hooks, and configuration",
+      "The author’s home directory including credentials",
+      "A link to one successful interactive session"
+    ],
+    "a": 0,
+    "e": "A distributable package makes dependencies and behavior reproducible without transferring private state."
+  },
+  {
+    "task": "7.1",
+    "q": "Which setting belongs under central governance for unattended teams?",
+    "o": [
+      "Each engineer’s personal keyboard shortcuts",
+      "The list of trusted package sources and hard permission boundaries",
+      "Every team’s preferred wording for documentation"
+    ],
+    "a": 1,
+    "e": "Central policy should enforce organization-wide trust requirements while local conventions remain adaptable."
+  },
+  {
+    "task": "7.2",
+    "q": "An unattended analysis job must never wait for approval and should fail closed on unexpected operations. Which setup fits?",
+    "o": [
+      "Interactive execution that waits indefinitely on a human",
+      "Disabling all permission checks to avoid blocking",
+      "Headless execution with narrowly permitted tools and a deny-on-prompt mode"
+    ],
+    "a": 2,
+    "e": "Explicit grants plus a non-interactive denial path keep the job bounded."
+  },
+  {
+    "task": "7.2",
+    "q": "An SDK subagent reports an error while CI exits successfully. What should the integration preserve?",
+    "o": [
+      "Subagent status and a failed or incomplete check with diagnostic evidence",
+      "Only the parent process exit code",
+      "A generated description stating that the review ran"
+    ],
+    "a": 0,
+    "e": "CI needs a reliable contract linking child outcomes to the final check."
+  },
+  {
+    "task": "7.3",
+    "q": "An assistant produces a patch and a second assistant approves it. Who should own the merge decision for a protected branch?",
+    "o": [
+      "The generator because it created the most text",
+      "The model grader because two models agreed",
+      "An authorized human reviewer accountable for the actual revision"
+    ],
+    "a": 2,
+    "e": "Automated review contributes evidence while ownership and authorization remain with the engineering team."
+  },
+  {
+    "task": "7.3",
+    "q": "A reviewed AI-generated patch changes after approval. What control preserves responsibility?",
+    "o": [
+      "Require review of the new revision and rerun applicable tests",
+      "Carry the approval to all later commits automatically",
+      "Treat an unchanged pull-request title as sufficient assurance"
+    ],
+    "a": 0,
+    "e": "Approval applies to the artifact that was examined."
+  },
+  {
+    "task": "7.1",
+    "q": "A pilot distributes a review plugin with a team-specific formatting rule and a token embedded for its ticket connector. What should change before a wider rollout?",
+    "o": [
+      "Distribute the same archive and have each team overwrite the token after installation",
+      "Move both the token and formatting rule into the shared Skill text",
+      "Remove and rotate the embedded credential, supply scoped credentials at runtime, and let repositories configure their formatting rule"
+    ],
+    "a": 2,
+    "e": "A distributed credential needs remediation. Shared procedures can remain versioned while secret provisioning and local conventions follow their own scopes."
+  },
+  {
+    "task": "7.2",
+    "q": "A read-only CI reviewer exits successfully after checking four of five required paths. Access was denied on the fifth, which contains the change under review. What should its publisher do?",
+    "o": [
+      "Mark the review incomplete and surface the missing path through the required status check",
+      "Publish a clean review because the process returned success",
+      "Temporarily give the reviewer merge authority so it can rerun itself"
+    ],
+    "a": 0,
+    "e": "A successful process exit cannot establish coverage. The publishing contract must carry completion state and the required paths."
+  },
+  {
+    "task": "7.3",
+    "q": "A generated billing patch has owner approval. A later commit edits the calculation. The new tests derive their expected values by calling the same calculation under review. Which two gaps must be closed?",
+    "o": [
+      "Use a second generator and add more cases computed by the same calculation",
+      "Obtain review of the changed revision and use independently established expected amounts",
+      "Pin the original approval date and rerun the snapshot suite"
+    ],
+    "a": 1,
+    "e": "Approval applied to earlier code, and the test oracle shares the possible defect. Both review evidence and an independent expectation are required."
+  },
+  {
+    "task": "7.2",
+    "q": "CI permits one test command in an unattended worker. Which evidence demonstrates the effect of its sandbox independently of that permission rule?",
+    "o": [
+      "A trace showing that the command started without prompting",
+      "A fixture showing successful permitted work and denied file or network access by the running test process",
+      "A screenshot of the same command working on the developer’s laptop"
+    ],
+    "a": 1,
+    "e": "Command admission and resource isolation are different controls. Exercise the effective environment after the permitted process starts."
+  }
+]

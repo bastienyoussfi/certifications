@@ -1,0 +1,32 @@
+[
+  {
+    "q": "A query uses LIMIT 2 without ORDER BY. What guarantee does SQLite give about which two qualifying rows appear?",
+    "o": [
+      "They always have the smallest primary keys",
+      "The choice is unspecified",
+      "They are always the first two inserted"
+    ],
+    "a": 1,
+    "e": "A limit bounds the number of rows. Ordering defines which qualifying rows come first."
+  },
+  {
+    "q": "Which predicate finds a ticket whose estimate has not been supplied?",
+    "o": [
+      "estimate = 0",
+      "estimate IS NULL",
+      "estimate = NULL"
+    ],
+    "a": 1,
+    "e": "Equality with NULL evaluates to unknown. A missing estimate is distinct from a zero estimate."
+  },
+  {
+    "q": "Two tickets share the same opening date. What makes selecting the newest one repeatable?",
+    "o": [
+      "Add DISTINCT to the date alone",
+      "Select every column and omit the secondary sort",
+      "Order by date descending and then by a unique ticket ID"
+    ],
+    "a": 2,
+    "e": "A unique secondary key gives equal dates a defined order."
+  }
+]

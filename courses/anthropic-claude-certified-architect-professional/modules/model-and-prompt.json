@@ -1,0 +1,101 @@
+[
+  {
+    "task": "2.1",
+    "q": "Candidate X meets quality but exceeds the cost cap. Candidate Y misses quality. Candidate Z meets quality, latency, and cost. Which tier should enter the pilot?",
+    "o": [
+      "Y, provided it responds quickly",
+      "Z",
+      "X, because it meets quality"
+    ],
+    "a": 1,
+    "e": "Only Z satisfies all three stated constraints."
+  },
+  {
+    "task": "2.1",
+    "q": "What should be benchmarked before approving a cheap-first routing policy?",
+    "o": [
+      "Only the price of the cheapest tier",
+      "Only the strongest tier’s accuracy on easy cases",
+      "End-to-end latency, quality, and cost including misroutes and escalation"
+    ],
+    "a": 2,
+    "e": "Routing changes the workload each tier receives and can add another full model turn."
+  },
+  {
+    "task": "2.2",
+    "q": "A drafting prompt says “handle exceptions appropriately”. Agents invent incompatible exceptions. What revision directly addresses the ambiguity?",
+    "o": [
+      "Define supported exceptions, evidence requirements, and the handoff for unknown cases",
+      "Require shorter answers",
+      "Set a single tone of voice for all replies"
+    ],
+    "a": 0,
+    "e": "The missing policy boundary affects decisions independently of length and tone."
+  },
+  {
+    "task": "2.2",
+    "q": "A prompt requires identical prose for every customer reply, including cases with different remedies. Which constraint should replace that wording rule?",
+    "o": [
+      "Required facts and actions with room for case-specific phrasing",
+      "A stricter exact-match check on every sentence",
+      "A larger maximum response length with no required facts"
+    ],
+    "a": 0,
+    "e": "Constrain behavior and outputs that matter to the task while allowing legitimate variation."
+  },
+  {
+    "task": "2.3",
+    "q": "A classifier fails mainly where two valid labels meet. What targeted change is most informative?",
+    "o": [
+      "Increase the output budget for all labels",
+      "Add a strict schema containing the same two labels",
+      "Add contrasting labeled examples at the decision boundary"
+    ],
+    "a": 2,
+    "e": "A schema can enforce legal labels but cannot teach how to choose between them."
+  },
+  {
+    "task": "2.3",
+    "q": "A correct extraction is often rejected because the application cannot parse its shape. What should be tested first?",
+    "o": [
+      "More examples of ambiguous field meaning",
+      "Schema-constrained structured output",
+      "Higher reasoning effort on every record"
+    ],
+    "a": 1,
+    "e": "The observed failure concerns representation and can be addressed directly with an output contract."
+  },
+  {
+    "task": "2.1",
+    "q": "A model router meets the cost ceiling and gets 970 of 1,000 cases right. On the 80 urgent cases it gets 66 right. The contract requires 95% overall and 90% on urgent cases. What is the release decision?",
+    "o": [
+      "Release because 97% exceeds both contractual percentages",
+      "Hold because urgent accuracy is 82.5% and needs at least six more correct urgent cases",
+      "Hold because the overall score cannot be measured on a mixture of cases"
+    ],
+    "a": 1,
+    "e": "Overall accuracy passes. Seventy-two of 80 urgent cases must be correct to meet the separate 90% floor."
+  },
+  {
+    "task": "2.2",
+    "q": "A parser accepts a response citing paragraph P7, which exists but discusses a different product. Which test most directly exposes the prompt’s missing evidence rule?",
+    "o": [
+      "Require the citation to match the pattern P followed by digits",
+      "Require every reply to have at least two sentences",
+      "Compare the claim with the cited paragraph for the requested product and require review on mismatch"
+    ],
+    "a": 2,
+    "e": "Syntactic validation and existence both pass. The missing contract concerns whether the cited source supports the specific claim."
+  },
+  {
+    "task": "2.3",
+    "q": "A classifier emits valid enum values but confuses a customer withdrawing a request with the company rejecting it. Source messages contain the deciding fact. Which first experiment isolates the ambiguity at low cost?",
+    "o": [
+      "Require a longer JSON response with confidence scores",
+      "Add contrasting labeled examples differing in who initiated the cancellation, then test unseen examples",
+      "Increase retrieval depth and number of documents for every request"
+    ],
+    "a": 1,
+    "e": "The witness fact is present and outputs parse. Contrasting cases can identify whether the decision rule was underspecified."
+  }
+]

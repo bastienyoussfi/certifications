@@ -1,0 +1,197 @@
+[
+  {
+    "q": "A refund worker crashes after the bank accepts a refund. Which change makes a repeated delivery safe?",
+    "o": [
+      "Increase visibility until every worker finishes",
+      "Reuse the persisted refund ID with the bank and reconcile the original result",
+      "Rely solely on FIFO send deduplication",
+      "Create a different refund ID on each receive"
+    ],
+    "a": 1,
+    "e": "The duplicated effect is at the bank. A stable identity there survives an ambiguous acknowledgement.",
+    "task": "1.1",
+    "skills": [
+      "1.1.1"
+    ]
+  },
+  {
+    "q": "Cart totals disappear during a routine scale-in. What design preserves acknowledged changes?",
+    "o": [
+      "Use longer load-balancer stickiness",
+      "Warm replacement instances from an AMI containing old carts",
+      "Increase the graceful termination delay indefinitely",
+      "Persist changes in a shared durable store before confirming them"
+    ],
+    "a": 3,
+    "e": "Routing affinity cannot recover the latest state after its owner leaves.",
+    "task": "1.1",
+    "skills": [
+      "1.1.2"
+    ]
+  },
+  {
+    "q": "A new parser misclassified three weeks of readings. The stream retains two days. Which design supports a complete rebuild?",
+    "o": [
+      "Retain raw versioned input in S3 and rebuild curated partitions by input identity",
+      "Increase Athena concurrency after discovering the issue",
+      "Replay the expired records from the two-day stream",
+      "Keep only the latest aggregate in a Lambda environment"
+    ],
+    "a": 0,
+    "e": "Recovering historical input requires an independent retention horizon and repeatable transformations.",
+    "task": "1.1",
+    "skills": [
+      "1.1.3"
+    ]
+  },
+  {
+    "q": "A permit can await an inspector for three days after reserving a slot. What should hold the wait?",
+    "o": [
+      "A Lambda invocation sleeping until approval",
+      "A durable workflow with a callback, expiry and slot-release branch",
+      "A browser request kept open by the applicant",
+      "A container timer kept solely in process memory"
+    ],
+    "a": 1,
+    "e": "A persisted wait survives compute replacement and records how to release an expired reservation.",
+    "task": "1.1",
+    "skills": [
+      "1.1.4"
+    ]
+  },
+  {
+    "q": "Orders in one Region must reach another account’s bus. Local rule matches increase but remote deliveries fail. What should be inspected?",
+    "o": [
+      "Only the subscribing Lambda memory size",
+      "Only the source application’s read permission on S3",
+      "The mobile client’s DNS cache",
+      "The forwarding target role and destination event bus policy"
+    ],
+    "a": 3,
+    "e": "A matching rule establishes selection. The bus-to-bus write is a separate authorized operation.",
+    "task": "1.1",
+    "skills": [
+      "1.1.5"
+    ]
+  },
+  {
+    "q": "A platform must run an existing Kubernetes operator unchanged, with managed control-plane operation. What is compatible?",
+    "o": [
+      "EKS with an appropriate compute option for the operator",
+      "A Batch job queue as a Kubernetes API endpoint",
+      "An ECS task definition imported as a Kubernetes controller",
+      "A Lambda event source mapping for the operator manifest"
+    ],
+    "a": 0,
+    "e": "The operator relies on the Kubernetes API and reconciliation model.",
+    "task": "1.1",
+    "skills": [
+      "1.1.6"
+    ]
+  },
+  {
+    "q": "Teams in separate VPCs need application-level access policies and metrics for selected internal services. Which design fits?",
+    "o": [
+      "Public DNS records for each private container IP",
+      "An internet-facing ALB per caller with no identity policy",
+      "Transit routing alone with unrestricted application access",
+      "VPC Lattice service network with explicit service access policies"
+    ],
+    "a": 3,
+    "e": "A service network exposes services with application-layer controls and telemetry across boundaries.",
+    "task": "1.1",
+    "skills": [
+      "1.1.7"
+    ]
+  },
+  {
+    "q": "A rollback works on old hosts but replacement tasks cannot pull last week's image. What should change?",
+    "o": [
+      "Increase the ECS health check grace period only",
+      "Protect deployed rollback digests from premature expiration and test pulling them",
+      "Use the latest tag for every environment",
+      "Keep only locally cached images on the busiest node"
+    ],
+    "a": 1,
+    "e": "A new task must retrieve the exact previously approved image from a registry.",
+    "task": "1.1",
+    "skills": [
+      "1.1.8"
+    ]
+  },
+  {
+    "q": "A Kubernetes autoscaler requests 90 pods but 40 stay Pending for lack of node capacity. Which change targets the bottleneck?",
+    "o": [
+      "Decrease the queue visibility timeout",
+      "Enable and size compatible node capacity scaling alongside pod scaling",
+      "Double the Horizontal Pod Autoscaler maximum alone",
+      "Increase only the HTTP ingress idle timeout"
+    ],
+    "a": 1,
+    "e": "A desired replica count does not supply the resources needed to schedule replicas.",
+    "task": "1.1",
+    "skills": [
+      "1.1.9"
+    ]
+  },
+  {
+    "q": "One EKS service uses UDP and fixed allowlisted entry addresses. Which front door should the team evaluate?",
+    "o": [
+      "A CloudFront HTTP cache behavior for the UDP port",
+      "An ALB configured with a path rule for each datagram",
+      "An API Gateway REST stage with a UDP integration",
+      "An NLB with appropriately configured addresses and UDP targets"
+    ],
+    "a": 3,
+    "e": "The transport and address requirements determine the ingress choice.",
+    "task": "1.1",
+    "skills": [
+      "1.1.10"
+    ]
+  },
+  {
+    "q": "A site only needs to normalize a public URL on every viewer request before the cache lookup. What is a suitable low-overhead choice?",
+    "o": [
+      "A CloudFront Function on viewer request",
+      "A Lambda@Edge origin-response trigger only",
+      "An ALB rule behind the origin that rewrites cache hits",
+      "A regional nightly Glue rewrite job"
+    ],
+    "a": 0,
+    "e": "A viewer-request function can adjust the incoming request even when the edge serves a hit.",
+    "task": "1.1",
+    "skills": [
+      "1.1.11"
+    ]
+  },
+  {
+    "q": "A user reconnects after missing notifications and receives a new connection ID. Which design restores a correct view?",
+    "o": [
+      "Keep sending solely to the old connection ID",
+      "Rely on a Lambda container to remember all subscribers",
+      "Assume WebSocket reconnect replays every past event",
+      "Reauthorize the subscription and replay from a durable cursor or snapshot"
+    ],
+    "a": 3,
+    "e": "A live connection is not a durable event history. Resume requires identity and recoverable state.",
+    "task": "1.1",
+    "skills": [
+      "1.1.12"
+    ]
+  },
+  {
+    "q": "Two tenants both have invoice 42. Their authenticated API responses share one cache. Which change prevents one tenant’s cached response being served to the other?",
+    "o": [
+      "Trust a caller-supplied tenant header without validation",
+      "Use a longer TTL for invoice 42",
+      "Enforce authorized tenant scope in both retrieval and cache keys",
+      "Encrypt the cache volume under one key and keep the existing lookup key"
+    ],
+    "a": 2,
+    "e": "At-rest encryption does not change who receives a cached value. The authorization and reuse boundaries must agree.",
+    "task": "1.1",
+    "skills": [
+      "1.1.13"
+    ]
+  }
+]

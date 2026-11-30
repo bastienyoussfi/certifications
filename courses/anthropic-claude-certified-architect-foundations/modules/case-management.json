@@ -1,0 +1,101 @@
+[
+  {
+    "task": "5.1",
+    "q": "A summary changes “credit of EUR 18.40 by Monday” to “a small credit soon”. What should persist separately?",
+    "o": [
+      "Only the assistant’s final reassurance",
+      "Exact amount, currency, deadline, and evidence",
+      "Only a sentiment score for the interaction"
+    ],
+    "a": 1,
+    "e": "A structured case record protects commitments from lossy summarization."
+  },
+  {
+    "task": "5.1",
+    "q": "A tool returns 80 fields for every lookup but six govern the decision. How should context be managed?",
+    "o": [
+      "Delete all earlier tool-call results indiscriminately",
+      "Project the relevant fields into context and keep a source reference",
+      "Append all fields repeatedly to the beginning of every prompt"
+    ],
+    "a": 1,
+    "e": "A compact projection conserves space while preserving a route back to evidence."
+  },
+  {
+    "task": "5.2",
+    "q": "A member explicitly requests a person before troubleshooting begins. What should the agent do?",
+    "o": [
+      "Attempt all automated fixes first",
+      "Require a high frustration score",
+      "Initiate the handoff and pass available context"
+    ],
+    "a": 2,
+    "e": "The customer has expressed a clear routing preference."
+  },
+  {
+    "task": "5.2",
+    "q": "Two account matches have a similar name. What should happen before accessing a private charge?",
+    "o": [
+      "Select the most recently active account",
+      "Choose whichever match appears first",
+      "Request an approved disambiguating identifier"
+    ],
+    "a": 2,
+    "e": "Neither ordering nor activity establishes that the account belongs to this customer."
+  },
+  {
+    "task": "5.3",
+    "q": "A worker obtained two sources and timed out on a third after a retry. What should it report?",
+    "o": [
+      "A global failure that discards the two sources",
+      "Both sources, the failed query and attempts, and the remaining gap",
+      "An empty successful result for all three"
+    ],
+    "a": 1,
+    "e": "The coordinator can use partial evidence while deciding how to resolve the missing part."
+  },
+  {
+    "task": "5.3",
+    "q": "Which outcome supports the claim “the completed search found no matching record”?",
+    "o": [
+      "A successful search with an empty result",
+      "A deadline exceeded while waiting for page one",
+      "An access refusal with no records returned"
+    ],
+    "a": 0,
+    "e": "Only a completed search establishes the result within its stated scope."
+  },
+  {
+    "task": "5.1",
+    "q": "Two disputed orders have different deadlines. After compaction the assistant says both are due “next week.” What should the host reintroduce?",
+    "o": [
+      "A longer unstructured summary of the entire conversation",
+      "A verified case-facts record per order, with exact deadline, status and source alongside the relevant history",
+      "The most recent deadline copied onto both order records"
+    ],
+    "a": 1,
+    "e": "Separate keyed facts preserve exact commitments across compaction and avoid assigning the right date to the wrong case."
+  },
+  {
+    "task": "5.2",
+    "q": "A customer is calm, asks explicitly for a person, and has a simple issue the assistant could resolve. What should happen next?",
+    "o": [
+      "Investigate first because resolving a simple issue saves operator time",
+      "Ask the user to repeat the request after an automated attempt",
+      "Initiate the handoff now and pass along verified context for the human"
+    ],
+    "a": 2,
+    "e": "An explicit request changes the ownership of the next interaction. Tone and complexity are poor substitutes for that stated preference."
+  },
+  {
+    "task": "5.3",
+    "q": "A specialist retains five verified pages and exhausts retries on page six. What allows a new coordinator to continue without overstating coverage?",
+    "o": [
+      "A partial outcome with the query, verified pages, cursor, failure type and previous attempts",
+      "A success flag for five pages with no record of the sixth",
+      "A generic failure flag that discards all pages"
+    ],
+    "a": 0,
+    "e": "Explicit partial state preserves useful evidence and identifies what remains unresolved."
+  }
+]

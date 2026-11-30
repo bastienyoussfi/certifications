@@ -1,0 +1,57 @@
+[
+  {
+    "q": "Which of these is semi-structured data?",
+    "o": [
+      "A Parquet table with a fixed schema",
+      "A JSON file of nested API responses",
+      "A folder of JPEG images",
+      "A PostgreSQL table"
+    ],
+    "a": 1,
+    "e": "JSON is self-describing and can be nested, which makes it semi-structured. Images are unstructured; Parquet and SQL tables are structured."
+  },
+  {
+    "q": "What does a lakehouse add on top of a data lake?",
+    "o": [
+      "A proprietary storage format that replaces object storage",
+      "Only a BI tool",
+      "A transactional table layer (such as Delta Lake) giving ACID, schema enforcement and performance",
+      "A requirement to copy data into a warehouse"
+    ],
+    "a": 2,
+    "e": "A lakehouse keeps data in open formats on cheap object storage and adds a transaction log layer for reliability and warehouse-style performance."
+  },
+  {
+    "q": "Which workload is OLAP?",
+    "o": [
+      "Recording each customer checkout as it happens",
+      "Updating a single user's password",
+      "Scanning three years of sales to compute revenue per region",
+      "Inserting a single row into an orders table"
+    ],
+    "a": 2,
+    "e": "OLAP means analytical processing: large scans and aggregations over history. The others are OLTP-style small transactions."
+  },
+  {
+    "q": "Why are columnar formats like Parquet fast for analytics?",
+    "o": [
+      "They store each row in its own file",
+      "Queries read only needed columns, and similar values compress well",
+      "They keep data in memory permanently",
+      "They do not need a schema"
+    ],
+    "a": 1,
+    "e": "Column pruning and better compression reduce I/O for analytical queries."
+  },
+  {
+    "q": "Which data type should you use for exact monetary amounts?",
+    "o": [
+      "DOUBLE",
+      "FLOAT",
+      "DECIMAL(p,s)",
+      "STRING"
+    ],
+    "a": 2,
+    "e": "DECIMAL is exact. DOUBLE and FLOAT are binary floating-point and can introduce rounding errors."
+  }
+]

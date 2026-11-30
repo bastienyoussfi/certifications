@@ -1,0 +1,92 @@
+[
+  {
+    "q": "Business teams request sandbox accounts weekly. Which design applies a standard audit and access baseline at creation?",
+    "o": [
+      "Share the management account among all teams",
+      "Supply only a common display name for the accounts",
+      "Provision into a governed OU through Account Factory with inherited controls",
+      "Create standalone accounts and wait for a quarterly manual review"
+    ],
+    "a": 2,
+    "e": "Account vending plus OU controls makes the baseline repeatable as the organization grows.",
+    "task": "2.3",
+    "skills": [
+      "2.3.1"
+    ]
+  },
+  {
+    "q": "A central trail identifies who called Bedrock, but approved reviewers also require supported invocation content. Which collection must be evaluated?",
+    "o": [
+      "Enabling more VPC Flow Logs fields",
+      "Retaining only the model endpoint’s CPU metrics",
+      "Extending CloudTrail event history alone",
+      "Bedrock model invocation logging with restricted destinations and retention"
+    ],
+    "a": 3,
+    "e": "Control-plane attribution and service-specific request/response content serve different evidence needs.",
+    "task": "2.3",
+    "skills": [
+      "2.3.2"
+    ]
+  },
+  {
+    "q": "A networking account owns a transit gateway. An application account must attach its VPC without taking over the gateway. What mechanism fits?",
+    "o": [
+      "Grant every developer the networking account root identity",
+      "Copy the transit gateway ID into a public DNS record",
+      "Share the supported gateway with AWS RAM and govern attachment routing",
+      "Move the gateway into the application account"
+    ],
+    "a": 2,
+    "e": "RAM exposes supported resources to authorized participants while keeping management authority with the owner.",
+    "task": "2.3",
+    "skills": [
+      "2.3.3"
+    ]
+  },
+  {
+    "q": "A guardrail must constrain access by outside principals to supported resources owned by member accounts. What Organizations control addresses the resource side?",
+    "o": [
+      "A tag policy that grants read access",
+      "A resource control policy evaluated with the underlying resource and identity policies",
+      "An identity policy in the management account alone",
+      "An SCP attached only to an external account you do not own"
+    ],
+    "a": 1,
+    "e": "RCPs set a resource-side permissions ceiling for supported resources within their scope.",
+    "task": "2.3",
+    "skills": [
+      "2.3.4"
+    ]
+  },
+  {
+    "q": "Auditors want a timeline of which buckets violated a configuration rule and when they returned to compliance. Which evidence is most useful?",
+    "o": [
+      "Config history and rule evaluations aggregated from the relevant accounts",
+      "Only a monthly spend alert for S3",
+      "An approved architecture diagram without evaluations",
+      "A single screenshot of the current organization policy"
+    ],
+    "a": 0,
+    "e": "Configuration history and evaluations show observed state and transitions over time.",
+    "task": "2.3",
+    "skills": [
+      "2.3.5"
+    ]
+  },
+  {
+    "q": "Inspector reports a vulnerable library in a container image used by several services. What should close the finding?",
+    "o": [
+      "Suppress every finding for that repository",
+      "Patch only the build host and keep deploying the old digest",
+      "Rotate the image tag without changing its content",
+      "Rebuild the image with the corrected dependency, roll out its digest and verify affected deployments"
+    ],
+    "a": 3,
+    "e": "The artifact and the running workloads must both move to a corrected version.",
+    "task": "2.3",
+    "skills": [
+      "2.3.6"
+    ]
+  }
+]

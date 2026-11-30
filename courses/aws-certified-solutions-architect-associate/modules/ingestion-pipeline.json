@@ -1,0 +1,66 @@
+[
+  {
+    "task": "3.5",
+    "q": "Two independent applications must reread the same device events from yesterday and keep their own progress. Which ingestion service fits?",
+    "o": [
+      "Kinesis Data Streams with appropriate retention",
+      "An ALB access policy",
+      "A daily CSV email",
+      "One standard queue with both applications deleting shared messages"
+    ],
+    "a": 0,
+    "e": "A retained stream supports independent readers and replay from positions within its retention window."
+  },
+  {
+    "task": "3.5",
+    "q": "A daily Athena query reads a few columns and a single date from years of text files. Which two changes reduce unnecessary scanning?",
+    "o": [
+      "Remove the date filter from queries",
+      "Keep all fields as one opaque text column",
+      "Convert suitable data into a columnar format such as Parquet",
+      "Store every row in a separate tiny file",
+      "Partition by a commonly filtered date and use the partition predicate"
+    ],
+    "a": [
+      2,
+      4
+    ],
+    "e": "Column pruning and partition pruning avoid reading irrelevant fields and dates. Appropriate file sizes reduce overhead."
+  },
+  {
+    "task": "3.5",
+    "q": "A publisher must send files by SFTP and cannot install new software. Analysts need the delivered data in S3. Which front door fits?",
+    "o": [
+      "A Kinesis partition key",
+      "An EBS snapshot import",
+      "AWS Transfer Family",
+      "A private Athena workgroup"
+    ],
+    "a": 2,
+    "e": "Transfer Family supplies the protocol endpoint and can deliver into a controlled S3 location."
+  },
+  {
+    "task": "3.5",
+    "q": "A stream in provisioned mode is evenly partitioned but records arrive faster than aggregate write capacity. Which information is needed to plan shard capacity?",
+    "o": [
+      "Only the monthly size of the archived S3 dataset",
+      "Only the number of consumer applications",
+      "Both peak payload bytes/s and records/s plus partition distribution",
+      "The name of the Glue database and dashboard refresh frequency"
+    ],
+    "a": 2,
+    "e": "Throughput constraints include bytes and records over time, with concentration by key. Validate both peak dimensions and monitor throttles and lag."
+  },
+  {
+    "task": "3.5",
+    "q": "A loader sees a new column in one day's incoming CSV. The dashboard must stay reliable during schema change. Which action best protects it?",
+    "o": [
+      "Treat a successful crawler run as proof that every row is valid",
+      "Retain raw data, validate the new schema and publish a compatible curated version after reconciliation",
+      "Replace all historical schemas immediately with the newest inferred type",
+      "Drop rows that fail parsing without counting them"
+    ],
+    "a": 1,
+    "e": "A raw boundary and validated curated output support replay. Count rejects, quarantine exceptions and validate compatibility before publishing."
+  }
+]

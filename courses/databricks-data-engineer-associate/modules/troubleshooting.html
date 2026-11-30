@@ -1,0 +1,67 @@
+<h2>Reading the Spark UI</h2>
+<p>Open it from a cluster (Spark UI tab), from a job task run, or from a notebook cell's "Spark Jobs" link. For SQL warehouses and serverless, use the <b>query profile</b>, which shows the same information as an operator graph.</p>
+<div class="tbl"><table>
+<tr><th>Tab</th><th>Shows</th></tr>
+<tr><td>Jobs</td><td>One entry per action; duration; stages</td></tr>
+<tr><td>Stages</td><td>Per stage: duration, input, output, <b>shuffle read/write</b>, <b>spill (memory/disk)</b>, and the <b>task summary metrics</b> (Min, 25th percentile, Median, 75th percentile, Max) for duration, GC time, shuffle read size, spill</td></tr>
+<tr><td>SQL / DataFrame</td><td>The physical plan as a graph with rows and time per operator, join strategy (BroadcastHashJoin vs SortMergeJoin), AQE changes</td></tr>
+<tr><td>Executors</td><td>Memory use, GC time, failed tasks per executor; driver and executor logs</td></tr>
+<tr><td>Storage</td><td>Cached DataFrames</td></tr>
+<tr><td>Structured Streaming</td><td>Input rate, processing rate, batch duration</td></tr>
+</table></div>
+
+<h2>The three classic bottlenecks</h2>
+<h3>Data skew</h3>
+<p><b>Symptom:</b> in a stage, most tasks finish fast but one or a few take far longer. Task summary shows <b>Max</b> duration or shuffle read far above the <b>Median</b> (e.g. median 400 MB, max 5 GB). Cause: one key value (a "hot key", or null) holds most rows.</p>
+<p><b>Fixes:</b></p>
+<ul>
+<li><b>AQE skew join handling</b> (<code>spark.sql.adaptive.skewJoin.enabled</code>, on by default) splits skewed partitions, but <b>only for joins</b> (sort-merge and shuffle-hash), not for <code>groupBy</code> aggregations.</li>
+<li><b>Salting:</b> add a random suffix to the key so one hot key spreads over N tasks, aggregate on (key, salt), then aggregate again on the key.</li>
+<li>Broadcast the small side of a join, filter out or handle null keys separately, use skew hints.</li>
+<li>Adding executors does <b>not</b> help: the one huge task still runs alone. Lowering shuffle partitions makes partitions bigger and makes it worse.</li>
+</ul>
+<pre><code>salted = df.withColumn("salt", (F.rand() * 16).cast("int"))
+partial = salted.groupBy("customer_id", "salt").agg(F.sum("amount").alias("s"))
+result  = partial.groupBy("customer_id").agg(F.sum("s").alias("amount"))</code></pre>
+<h3>Shuffle</h3>
+<p><b>Symptom:</b> large shuffle read/write in stage metrics; stage boundaries at joins and aggregations; long network time. <b>Fixes:</b> filter and select columns early, broadcast small tables, avoid unnecessary <code>distinct</code>/<code>orderBy</code>/<code>repartition</code>, tune <code>spark.sql.shuffle.partitions</code> (or rely on AQE coalescing), cluster tables on join keys.</p>
+<h3>Disk spill</h3>
+<p><b>Symptom:</b> "Spill (Memory)" and "Spill (Disk)" non-zero in stage metrics; slow tasks. Spark ran out of execution memory and wrote intermediate data to disk. <b>Fixes:</b> more partitions so each is smaller (raise shuffle partitions), memory-optimized or larger nodes, fix skew, reduce data before wide operations.</p>
+<h3>Small files</h3>
+<p>Many tiny files slow reads (file listing and opening overhead). <b>Fixes:</b> <code>OPTIMIZE</code>, auto compaction and optimized writes, predictive optimization, avoid over-partitioning.</p>
+
+<h2>Liquid clustering</h2>
+<ul>
+<li>Declared with <code>CLUSTER BY (cols)</code> at create time or with <code>ALTER TABLE ... CLUSTER BY</code>. Up to 4 clustering keys.</li>
+<li>Replaces Hive-style partitioning and Z-order. Cannot be combined with <code>PARTITIONED BY</code> or <code>ZORDER</code>.</li>
+<li>Keys can be <b>changed at any time</b> without rewriting existing data; new layout applies to newly clustered data.</li>
+<li><b>Incremental:</b> <code>OPTIMIZE</code> only clusters data that needs it. <code>OPTIMIZE FULL</code> reclusters all records.</li>
+<li>Good for: high-cardinality filter columns, skewed distributions, fast-growing tables, changing access patterns, concurrent writes (row-level concurrency).</li>
+<li><b>Automatic liquid clustering:</b> <code>CLUSTER BY AUTO</code> on Unity Catalog managed tables; Databricks chooses and adapts keys based on query history. Requires predictive optimization.</li>
+</ul>
+
+<h2>Predictive optimization</h2>
+<ul>
+<li>Automatically runs <b><code>OPTIMIZE</code></b>, <b><code>VACUUM</code></b> and <b><code>ANALYZE</code></b> (statistics) on <b>Unity Catalog managed tables</b> when Databricks predicts it is worthwhile.</li>
+<li>Runs on serverless compute; no scheduling or tuning by you. Enabled by default for newer accounts; can be enabled or disabled at account, catalog or schema level (<code>ALTER CATALOG c ENABLE PREDICTIVE OPTIMIZATION</code>).</li>
+<li>Does not apply to external tables. History is in <code>system.storage.predictive_optimization_operations_history</code>.</li>
+</ul>
+
+<h2>Common failures and fixes</h2>
+<div class="tbl"><table>
+<tr><th>Problem</th><th>Typical causes</th><th>Fixes</th></tr>
+<tr><td><b>Cluster fails to start</b></td><td>Cloud quota or capacity (instance type unavailable in region), spot capacity, a failing <b>init script</b>, networking (VPC, firewall, subnet IPs exhausted), policy or permission restrictions, incompatible library install</td><td>Read the cluster <b>event log</b> and termination reason; check init script logs; choose another instance type or zone; raise cloud quotas; fix network; use pools; try serverless</td></tr>
+<tr><td><b>Library conflicts</b></td><td>A library version incompatible with the runtime's built-in version, or two libraries needing different versions of a dependency; cluster libraries and notebook <code>%pip</code> clashing</td><td>Pin versions; use notebook-scoped <code>%pip</code> and <code>dbutils.library.restartPython()</code>; pick a runtime that already includes the library; use serverless <b>environments</b> with explicit dependencies; check "Libraries" tab status</td></tr>
+<tr><td><b>Driver out of memory</b></td><td><code>collect()</code> or <code>toPandas()</code> on large data, very large broadcast, too many small tasks, heavy driver-side Python</td><td>Avoid collecting; write results to tables; lower broadcast threshold; larger driver</td></tr>
+<tr><td><b>Executor out of memory</b></td><td>Skewed or very large partitions, big joins, wide rows, too few partitions</td><td>More shuffle partitions, fix skew, memory-optimized workers, avoid UDFs that hold large objects</td></tr>
+<tr><td>Job slower than usual</td><td>Data volume growth, skew from a new source, small files, a changed plan</td><td>Compare with run history baseline; Spark UI stage metrics; OPTIMIZE; clustering</td></tr>
+</table></div>
+<p>A frequent case of the first row is <b>QuotaExceeded on cluster start</b> (for example "current usage 0, additional required 4" cores for a VM family): the cloud subscription has no vCPU quota for that instance family in that region. Fix by requesting a quota increase from the cloud provider, picking another instance type or region, or retrying later if it is a capacity issue.</p>
+<div class="call exam"><b class="h">Exam pattern</b><p>Questions describe metrics and ask for the diagnosis or fix. Map: one slow task with huge max shuffle read = <b>skew</b> (salt it). Non-zero disk spill = <b>memory pressure</b> (more partitions or memory). Large shuffle bytes = <b>shuffle</b> (broadcast, filter early). Driver OOM after <code>collect()</code> = do not collect.</p></div>
+
+<h2>Read the stage distribution</h2>
+<p>In one stage, 95 tasks finish within 12 seconds and one runs for four minutes. Compare per-task shuffle reads before changing cluster size. What pattern would indicate skew?</p>
+<details><summary>Check your reasoning</summary><p>A much larger shuffle read on the slow task points to an uneven partition. Inspect the key distribution and operator before choosing to rebalance, salt, or broadcast.</p></details>
+
+<h2>Product reference</h2>
+<p><a href="https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/">Diagnose performance issues in the Spark UI in the Databricks documentation</a></p>

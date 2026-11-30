@@ -1,0 +1,101 @@
+[
+  {
+    "task": "4.4",
+    "q": "A validation rule catches an incorrect sum. Which retry input best guides correction?",
+    "o": [
+      "The same request without any feedback",
+      "A preferred answer with no evidence",
+      "The source, previous output, and precise arithmetic discrepancy"
+    ],
+    "a": 2,
+    "e": "The model can revisit the specific conflicting lines with the original evidence available."
+  },
+  {
+    "task": "4.4",
+    "q": "A shipment document refers to a missing appendix for its weight. What is the best recovery?",
+    "o": [
+      "Repeat the same extraction until a weight appears",
+      "Use the median of previous shipments without labeling it",
+      "Mark the value missing and request the appendix or review"
+    ],
+    "a": 2,
+    "e": "The missing source limits what a retry can establish."
+  },
+  {
+    "task": "4.5",
+    "q": "A batch returns entries in an unexpected sequence. How should results be reconciled?",
+    "o": [
+      "Join on each request’s custom_id",
+      "Zip input and result arrays by position",
+      "Sort by output text and assume it matches submission order"
+    ],
+    "a": 0,
+    "e": "Stable identifiers preserve request identity independently of completion order."
+  },
+  {
+    "task": "4.5",
+    "q": "Which workload is a good fit for independent asynchronous batch requests?",
+    "o": [
+      "A live operator waiting on an approval decision",
+      "A single request that must execute a client tool mid-turn",
+      "A weekly archive classification run with time for reconciliation"
+    ],
+    "a": 2,
+    "e": "The weekly workload tolerates queueing and can reconcile individual outcomes."
+  },
+  {
+    "task": "4.6",
+    "q": "A generator’s second look keeps overlooking the same assumption. How can review independence improve?",
+    "o": [
+      "Ask the generator to restate its original answer at greater length",
+      "Start the reviewer with the artifact and criteria in a fresh context",
+      "Give the reviewer the generator’s entire justification first"
+    ],
+    "a": 1,
+    "e": "An independent context reduces anchoring on the reasoning that produced the artifact."
+  },
+  {
+    "task": "4.6",
+    "q": "Two individually valid schema edits conflict at their interface. What review input exposes the problem?",
+    "o": [
+      "Only each file’s formatting report",
+      "A majority vote among identical per-file runs",
+      "Both interface definitions and the producer-to-consumer flow"
+    ],
+    "a": 2,
+    "e": "Checking shared contracts requires evidence from both sides."
+  },
+  {
+    "task": "4.4",
+    "q": "A validator catches an extracted discount of 90 on a form printing 9.00. A required approval code is on a separate missing page. Which retry can use the available evidence?",
+    "o": [
+      "Retry both fields until every required value is filled",
+      "Drop the validator and accept both values because their types match",
+      "Retry the discount with the source and specific discrepancy, then obtain the missing page or route its approval code for review"
+    ],
+    "a": 2,
+    "e": "The printed discount can be checked and corrected. No amount of repetition establishes a code unavailable in the inputs."
+  },
+  {
+    "task": "4.5",
+    "q": "Records can wait 36 hours. Reserve 24 hours for one batch processing window, five hours for downstream checks and three hours of contingency. What is the maximum planned collection interval?",
+    "o": [
+      "Eight hours",
+      "Four hours",
+      "Seven hours"
+    ],
+    "a": 1,
+    "e": "36 minus 24 minus 5 minus 3 leaves four hours. This budgets one processing window and still needs a path for expired items."
+  },
+  {
+    "task": "4.6",
+    "q": "Two independent local reviews approve a producer and consumer. Both rely on fixtures populated by the producer. Which check can still reveal a shared unit error?",
+    "o": [
+      "An integration pass using an independently specified real input and required consumer output",
+      "A third local review with the same generated fixtures and author rationale",
+      "Publishing the average of both reviewers’ confidence scores"
+    ],
+    "a": 0,
+    "e": "A shared erroneous fixture can make isolated implementations agree. Validate the cross-file behavior against an independent contract."
+  }
+]

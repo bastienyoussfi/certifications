@@ -1,0 +1,66 @@
+[
+  {
+    "task": "3.3",
+    "q": "A checkout must display a newly created order immediately after commit. The read replica can lag. Which route should serve confirmation?",
+    "o": [
+      "A randomly selected asynchronous replica",
+      "The writer or another path with the required read consistency",
+      "An expired cache entry from before checkout",
+      "A replica selected solely by lowest CPU"
+    ],
+    "a": 1,
+    "e": "Reading from the writer avoids an asynchronous replication gap for the just-committed transaction."
+  },
+  {
+    "task": "3.3",
+    "q": "A DynamoDB table is throttling on one highly active tenant key while other partitions are idle. Which design change attacks the cause?",
+    "o": [
+      "Distribute writes through a suitable sharded key and adapt the read pattern",
+      "Add identical secondary indexes until throttling stops",
+      "Set a larger DNS TTL for the table",
+      "Move reads to S3 and leave the hot writes unchanged"
+    ],
+    "a": 0,
+    "e": "A concentrated partition key can limit throughput despite unused aggregate capacity. Sharding changes how that load distributes."
+  },
+  {
+    "task": "3.3",
+    "q": "Which two decisions make an application cache safe to operate for product prices that may change?",
+    "o": [
+      "Persist the only authoritative price in an evictable cache",
+      "Serve cached values indefinitely after an update",
+      "Design a database fallback for misses or cache loss",
+      "Ignore concurrent cold misses",
+      "Choose a freshness limit and invalidation strategy"
+    ],
+    "a": [
+      2,
+      4
+    ],
+    "e": "The cache needs explicit consistency behavior and an origin path for misses. Consider protecting the origin during cold starts."
+  },
+  {
+    "task": "3.3",
+    "q": "A newly added reader endpoint still shows uneven connection distribution. A client opens one long-lived connection and runs every query on it. What explains the observation?",
+    "o": [
+      "A reader endpoint routes all writes through every reader simultaneously",
+      "A reader endpoint balances new connections; one existing connection remains on its selected instance",
+      "DNS TTL changes immediately move a live SQL connection",
+      "Aurora migrates each SQL statement across readers regardless of connection"
+    ],
+    "a": 1,
+    "e": "Inspect pool creation and connection distribution. An endpoint cannot redistribute every statement in a single established connection."
+  },
+  {
+    "task": "3.3",
+    "q": "An analytical query slows after data grows tenfold, but active sessions and free memory look normal. What evidence should guide the next purchase?",
+    "o": [
+      "The daily count of IAM logins",
+      "The query plan, indexes, scanned rows and I/O wait under representative load",
+      "The number of Route 53 health checks alone",
+      "A list price comparison before reproducing the query"
+    ],
+    "a": 1,
+    "e": "A full scan or poor access path can dominate cost and time. Establish whether indexing, rewriting, a read model or more I/O addresses the bottleneck."
+  }
+]

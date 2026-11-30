@@ -1,0 +1,42 @@
+<h2>Work from a fresh team checkout</h2>
+<p>A new contributor follows the team’s coding workflow but produces fixtures in a different format. An established contributor gets the expected format on the same revision. Compare the instructions each session actually loaded.</p>
+<h3 id="task-3-1">3.1 · Put conventions at the scope that owns them</h3>
+<p>Put shared defaults in a committed root <code>CLAUDE.md</code> or <code>.claude/CLAUDE.md</code>. Personal preferences belong in <code>~/.claude/CLAUDE.md</code>. A nested directory can carry conventions specific to that subtree. Put a shared fixture contract in version control and import it where needed with <code>@docs/fixtures.md</code>. Split lengthy instructions into focused files under <code>.claude/rules/</code>. Inspect the active inputs with <code>/memory</code> and reproduce the problem from the contributor’s directory.</p>
+<section class="worked-case">
+<h4>Explain why a fresh checkout uses the wrong fixture</h4>
+<p>Two engineers run the same task against the same commit. One produces timestamps with offsets, the other produces local times. The only copy of the expected fixture convention is in the first engineer’s home directory. The monorepo also has a special legacy package with its own format. Lay out the instructions and choose a verification step.</p>
+<details><summary>Compare the loaded instructions</summary><p>Put the common fixture convention under version control. A root project instruction can point to the canonical document with an import. Use a nested instruction for the exception owned by the legacy package. Split unrelated topics into focused rule files so future readers can locate the owner of a convention. Leave individual writing preferences in user scope.</p><p>Open a clean session from the relevant working directory, inspect the active memory with <code>/memory</code>, and exercise one ordinary fixture and one legacy fixture. Have a teammate reproduce the result without the original user file. A correctly formatted answer on the first engineer’s machine alone cannot identify which instruction produced it.</p></details>
+<p class="case-source">Official reference · <a href="https://code.claude.com/docs/en/memory">Claude Code instructions and rules</a></p>
+</section>
+<h3 id="task-3-2">3.2 · Package a repeatable workflow</h3>
+<p>Use a skill for a procedure invoked when needed. Store a shared skill at <code>.claude/skills/check-fixture/SKILL.md</code>. Project slash commands can also live in <code>.claude/commands/</code>. Use a distinct name under the corresponding personal directory for an individual variant. A convention required in every change belongs in project instructions so it is available even when nobody invokes the skill.</p>
+<pre><code>---
+name: check-fixture
+description: Inspect a fixture against the repository contract.
+argument-hint: "[fixture path]"
+context: fork
+allowed-tools: Read, Glob, Grep
+---
+Read the named fixture. Return the failing field and expected format.</code></pre>
+<p>A fork keeps verbose exploration out of the parent conversation. The argument hint tells the caller what to supply. Limit pre-approved tools to the operations the procedure needs and enforce hard restrictions through permissions. A hint does not validate a path or establish permission to write.</p>
+<section class="worked-case">
+<h4>Package a diagnostic that has a noisy intermediate trace</h4>
+<p>A team wants <code>/fixture-audit orders</code> to read fixtures and return only failures. One engineer wants a verbose personal variant. A missing package argument should be discoverable at invocation. Where do the procedure, hint, and two variants belong?</p>
+<details><summary>Design the shared invocation</summary><p>Commit the shared procedure under <code>.claude/skills/fixture-audit/SKILL.md</code>. Its argument hint can show the expected package, and the instructions should validate the supplied value or request it. Use a forked context for verbose discovery and return a compact failure record with path, field and observed value. Pre-approve only the reads required by the procedure and enforce hard denials separately in the host.</p><p>Use a distinct name under personal skills for the verbose variant. An established project slash command can also live under the project commands directory. Test from a fresh clone, including the missing-argument path. Keep universal fixture requirements in project instructions so they also apply when the diagnostic is never invoked.</p></details>
+<p class="case-source">Official reference · <a href="https://code.claude.com/docs/en/skills">Claude Code skills</a></p>
+</section>
+<h3 id="task-3-3">3.3 · Load a rule where its files live</h3>
+<p>For tests distributed across several packages, put a rule in <code>.claude/rules/tests.md</code> with the frontmatter below. A directory-specific memory file suits a single subtree. A path pattern reaches matching files in multiple subtrees while keeping unrelated work free of the rule.</p>
+<pre><code>---
+paths:
+  - "**/*.spec.ts"
+---
+Use the repository clock fixture for time-sensitive assertions.</code></pre>
+<p>Try it on a matching test and a neighboring implementation file. If both pick up the convention, check for an unconditional copy in root memory and confirm the glob and filename.</p>
+<section class="worked-case">
+<h4>Predict which files activate a rule</h4>
+<p>A team stores clock-sensitive tests at <code>packages/ui/clock.test.tsx</code> and <code>apps/demo/clock.test.tsx</code>. A production component is <code>packages/ui/clock.tsx</code>. The rule currently lives in the UI package’s nested instructions. Predict the desired behavior for all three paths and specify a change.</p>
+<details><summary>Evaluate the path matrix</summary><p>The first two paths should receive the fake-clock convention. The production file should retain the ordinary component conventions. Put a scoped rule under <code>.claude/rules/</code> whose YAML <code>paths</code> contains <code>**/*.test.tsx</code>. A new matching test in another package then gets the same guidance without copying the rule.</p><p>Test once per path in a clean context. If the neighboring production file still receives the clock instruction, look for a duplicate unconditional copy in project memory. If the demo test misses it, inspect both the glob and the file extension. Rule activation follows the matching path, while the test runner’s naming configuration is a separate concern.</p></details>
+<p class="case-source">Official reference · <a href="https://code.claude.com/docs/en/memory">Claude Code instructions and rules</a></p>
+</section>
+<p>Further reading · <a href="https://code.claude.com/docs/en/memory">Claude Code instructions and rules</a> · <a href="https://code.claude.com/docs/en/skills">Claude Code skills</a></p>

@@ -1,0 +1,97 @@
+<h2>The left sidebar</h2>
+<div class="shotrow">
+<figure class="shot"><a href="/screenshots/sidebar.png" target="_blank" rel="noopener"><img src="/screenshots/sidebar.png" alt="Databricks workspace left sidebar" loading="lazy" width="190" height="794"></a><figcaption><b>In the UI.</b> The sidebar as of November 2026: core navigation at the top (Workspace, Recents, Catalog, Jobs &amp; Pipelines, Compute, Marketplace), then the <b>Analytics</b>, <b>Lakehouse</b> (SQL Editor, Queries, Query History, SQL Warehouses), <b>Data Engineering</b> (Runs, Data Ingestion) and <b>AI/ML</b> groups.</figcaption></figure>
+<figure class="shot"><a href="/screenshots/new-menu.png" target="_blank" rel="noopener"><img src="/screenshots/new-menu.png" alt="The New menu of the Databricks workspace" loading="lazy" width="395" height="569"></a><figcaption><b>In the UI.</b> The <b>New</b> button is the shortcut to create anything: notebook, query, dashboard, job, ETL pipeline, alert, or to add and upload data.</figcaption></figure>
+</div>
+<div class="tbl"><table>
+<tr><th>Item</th><th>What it holds</th></tr>
+<tr><td>Workspace</td><td>Folders, notebooks, files, Git folders. Personal folder under <code>/Users/&lt;you&gt;</code>; shared area under <code>/Workspace/Shared</code>.</td></tr>
+<tr><td>Catalog (Catalog Explorer)</td><td>Browse catalogs, schemas, tables, views, volumes, functions, models. See schema, sample data, history, lineage, permissions.</td></tr>
+<tr><td>Jobs &amp; Pipelines</td><td>Lakeflow Jobs and Lakeflow Declarative Pipelines, plus ingestion</td></tr>
+<tr><td>Compute</td><td>All-purpose clusters, job compute, SQL warehouses, pools, policies</td></tr>
+<tr><td>SQL Editor, Queries, Dashboards, Genie, Alerts</td><td>Databricks SQL tools for analysts</td></tr>
+<tr><td>Data ingestion / Marketplace / Partner Connect</td><td>Upload files, Lakeflow Connect connectors, partner integrations</td></tr>
+<tr><td>Experiments, Models, Serving</td><td>Machine learning (out of scope)</td></tr>
+</table></div>
+
+<h2>Notebooks</h2>
+<p>A notebook is a list of cells with a <b>default language</b> (Python, SQL, Scala, R). Attach it to compute to run it. Notebooks autosave and keep a revision history. Databricks notebooks are Jupyter-like but are their own format; they import and export <code>.ipynb</code>. They can be exported as source files (<code>.py</code>, <code>.sql</code>), <code>.ipynb</code>, HTML, or <code>.dbc</code> archives.</p>
+<h3>Working in the notebook UI</h3>
+<figure class="shot"><a href="/screenshots/notebook.png" target="_blank" rel="noopener"><img src="/screenshots/notebook.png" alt="A Databricks notebook running a SQL cell on serverless compute" loading="lazy" width="1220" height="608"></a><figcaption><b>In the UI.</b> A notebook whose default language is Python (top left) attached to <b>Serverless</b> compute. The cell starts with <code>%sql</code>, so its language badge switched to SQL. The result grid notes that the output is stored as <code>_sqldf</code> for later Python and SQL cells. <b>Run all</b>, the compute selector, <b>Schedule</b> and <b>Share</b> sit in the top right.</figcaption></figure>
+<ul>
+<li><b>Shift+Enter</b> runs the cell and moves to the next one (creating a new cell at the end). <b>Interrupt</b> stops a running cell.</li>
+<li>The <b>Schedule</b> button in a notebook creates a job that runs that notebook.</li>
+<li>You can also develop locally with the Databricks extension for VS Code (Databricks Connect) and run code on remote compute.</li>
+<li>Result limits: <code>display()</code> renders the first 10,000 rows; the SQL editor applies a 1,000-row limit by default. Add your own <code>LIMIT</code> when exploring big tables.</li>
+</ul>
+<h3>Magic commands</h3>
+<div class="tbl"><table>
+<tr><th>Command</th><th>Effect</th></tr>
+<tr><td><code>%python</code>, <code>%sql</code>, <code>%scala</code>, <code>%r</code></td><td>Run this cell in another language</td></tr>
+<tr><td><code>%md</code></td><td>Markdown documentation cell</td></tr>
+<tr><td><code>%run ./other_notebook</code></td><td>Runs another notebook <b>inline</b>, in the same session: its functions and variables become available. Used to share setup code.</td></tr>
+<tr><td><code>%pip install pkg</code></td><td>Notebook-scoped Python library. Put it at the top; it restarts the Python process.</td></tr>
+<tr><td><code>%sh</code></td><td>Shell command on the <b>driver</b> only</td></tr>
+<tr><td><code>%fs ls /Volumes/...</code></td><td>Shorthand for <code>dbutils.fs</code></td></tr>
+</table></div>
+<p>Typing a magic command such as <code>%sql</code> on the first line switches the cell's language selector.</p>
+<p>Languages share data through tables and temporary views, not variables. A Python variable is not visible in a <code>%sql</code> cell, but a temp view created with <code>df.createOrReplaceTempView("v")</code> is.</p>
+
+<h3>%fs, %sh and %run gotchas</h3>
+<ul>
+<li><code>%fs</code> takes space-separated arguments, no parentheses and no quotes: <code>%fs mkdirs /Volumes/main/default/my_volume/new_folder</code>. Writing <code>%fs mkdirs("x")</code> fails.</li>
+<li>Relative <code>%fs</code> paths resolve against <code>dbfs:/</code>, not your notebook folder, and writing to the DBFS root may be blocked. Use full <code>/Volumes/...</code> paths.</li>
+<li><code>%sh</code> works on the driver's local filesystem; <code>%sh pwd</code> shows the notebook's folder (for example <code>/Workspace/Users/you</code>). A folder made with <code>%fs</code> does not appear there.</li>
+<li><code>%run</code> takes a relative (<code>./child</code>, <code>../lib/setup</code>) or absolute workspace path, no extension, no quotes, and must be the only command in its cell.</li>
+</ul>
+
+<h3>dbutils</h3>
+<pre><code>dbutils.fs.ls("/Volumes/main/raw/landing")       # list files
+dbutils.fs.cp(src, dst, recurse=True)              # copy
+dbutils.fs.rm(path, recurse=True)                  # delete
+dbutils.secrets.get(scope="kv", key="api-token")   # read a secret
+dbutils.widgets.text("run_date", "2026-01-01")     # create a parameter widget
+dbutils.widgets.get("run_date")                    # read it
+dbutils.notebook.run("./child", 600, {"p": "1"})   # run as a separate job, returns exit value
+dbutils.notebook.exit("done")                      # return a value to the caller
+dbutils.jobs.taskValues.set("rows", 1200)          # pass values between job tasks
+dbutils.library.restartPython()                    # restart Python after installs
+display(df)                                        # rich table and chart output</code></pre>
+<p>More <code>dbutils.fs</code> commands:</p>
+<pre><code>dbutils.fs.mkdirs("/Volumes/main/raw/landing/2026")   # note the plural
+dbutils.fs.mv(src, dst)                               # move or rename
+dbutils.fs.head(path, 1024)                           # first bytes of a file
+dbutils.fs.put(path, "text", overwrite=True)          # write a small file
+dbutils.fs.mount(...) / unmount(...)                  # legacy, use volumes instead
+dbutils.fs.help()                                     # list all commands</code></pre>
+<div class="call exam"><b class="h"><code>%run</code> vs <code>dbutils.notebook.run</code></b><p><code>%run</code> includes the other notebook in the current context, so you get its variables, and it cannot take dynamic parameters easily. <code>dbutils.notebook.run</code> launches the notebook as a separate ephemeral run with its own context, passes parameters as widgets, has a timeout, and returns only the string passed to <code>dbutils.notebook.exit</code>.</p></div>
+
+<h3>Widgets and parameters</h3>
+<p>Widgets (<code>text</code>, <code>dropdown</code>, <code>combobox</code>, <code>multiselect</code>) parameterize notebooks. When a notebook runs as a job task, task parameters fill the widgets with the same names. In SQL, reference parameters with <code>:param_name</code> (named parameter markers).</p>
+
+<h2>Finding data and files with SQL</h2>
+<h3>information_schema</h3>
+<p>Every Unity Catalog catalog has an <code>information_schema</code> schema with views describing its objects (<code>tables</code>, <code>columns</code>, <code>schemata</code>, <code>table_privileges</code>, tags and more), for example <code>SELECT * FROM main.information_schema.tables WHERE table_schema = 'sales'</code>.</p>
+<h3>Listing files in SQL</h3>
+<pre><code>LIST 's3://acme-landing/orders/';             -- needs READ FILES on the external location covering the path
+LIST '/Volumes/main/raw/landing/';            -- needs READ VOLUME on the volume</code></pre>
+<p><code>LIST</code> takes a path URL, not the name of an external location. A path without a scheme is resolved against DBFS, which gives errors such as "Public DBFS root is disabled" in Unity Catalog workspaces.</p>
+
+<h2>Other workspace features</h2>
+<figure class="shot"><a href="/screenshots/catalog-explorer.png" target="_blank" rel="noopener"><img src="/screenshots/catalog-explorer.png" alt="Catalog Explorer showing the samples.nyctaxi.trips table" loading="lazy" width="1402" height="678"></a><figcaption><b>In the UI.</b> Catalog Explorer on <code>samples.nyctaxi.trips</code>. The tree on the left reads catalog (<code>samples</code>), schema (<code>nyctaxi</code>), table (<code>trips</code>). The table page has the tabs Overview, Sample Data, Details, Permissions, History, Lineage, Insights and Quality, and the right panel shows the owner, the type (<b>Managed</b>) and the data source (<b>Delta</b>).</figcaption></figure>
+<ul>
+<li><b>Databricks Assistant:</b> AI helper for writing, explaining and fixing code. In the SQL editor and notebooks, generate or edit DDL from a prompt, and use <b>Diagnose error</b> (or <code>/fix</code>) to explain and fix a failing cell. The video stresses the exam expects you to know the Assistant can debug errors.</li>
+<li><b>Saved queries:</b> naming a SQL editor tab saves it as a query you can reopen or move to a folder.</li>
+<li><b>Files in the workspace:</b> you can store <code>.py</code> modules next to notebooks and <code>import</code> them.</li>
+<li><b>Catalog Explorer table page:</b> Overview (columns, comments, tags), Sample data, Details, Permissions, History (Delta versions), Lineage, Insights.</li>
+<li><b>Add data UI:</b> upload a CSV, JSON or Parquet file to create a table or to a volume. The <b>Add data</b> page can also create a table from files in cloud storage: pick an external location, select files, preview, and create the table.</li>
+<li><b>Visualizations:</b> from <code>display()</code> output or SQL results, build charts; add them to an AI/BI dashboard.</li>
+<li><b>Admin settings:</b> workspace admins manage users, groups, feature previews and workspace settings.</li>
+</ul>
+
+<h2>Inspect the sample data</h2>
+<p>Open samples.nyctaxi.trips in Catalog Explorer. Inspect its schema, then run SELECT COUNT(*) FROM samples.nyctaxi.trips in a notebook attached to supported compute.</p>
+<details><summary>Check your reasoning</summary><p>The namespace identifies the catalog samples, the schema nyctaxi, and the table trips. COUNT(*) returns one row with the number of trips.</p></details>
+
+<h2>Product reference</h2>
+<p><a href="https://docs.databricks.com/aws/en/notebooks/">Databricks notebooks in the Databricks documentation</a></p>

@@ -1,0 +1,77 @@
+[
+  {
+    "q": "A seasonal fleet needs 1,200 vCPUs in the surviving Region; the approved quota is 800. What must happen before the event?",
+    "o": [
+      "Set the Auto Scaling maximum to 1,200 and assume launch succeeds",
+      "Obtain and validate quota and usable capacity against the failover demand",
+      "Create two launch templates to bypass the account limit",
+      "Reduce DNS TTLs to increase the quota"
+    ],
+    "a": 1,
+    "e": "Configuration intent cannot exceed the authorized regional resource ceiling.",
+    "task": "5.4",
+    "skills": [
+      "5.4.1"
+    ]
+  },
+  {
+    "q": "A dependency is persistently overloaded and hundreds of workers retry immediately. Which policy reduces amplification while preserving controlled recovery?",
+    "o": [
+      "Increase every caller timeout without limiting concurrency",
+      "Bound retries with jitter and open a circuit breaker when sustained failures exceed a threshold",
+      "Synchronize every retry at the top of each second",
+      "Retry immediately without a ceiling"
+    ],
+    "a": 1,
+    "e": "Bounded attempts reduce added load and a breaker prevents a persistently failing path from consuming the fleet.",
+    "task": "5.4",
+    "skills": [
+      "5.4.2"
+    ]
+  },
+  {
+    "q": "A daily rush begins at 09:00 and warm-up takes ten minutes. Which combination best protects the first users and adapts to variance?",
+    "o": [
+      "Disable reactive scaling for the remainder of the day",
+      "Pre-scale before 09:00 and keep a validated per-target scaling policy",
+      "Wait for sustained errors at 09:00 before starting the first target",
+      "Scale from lifetime request count alone"
+    ],
+    "a": 1,
+    "e": "Scheduled capacity covers the known lead time, while a load-related signal handles deviations.",
+    "task": "5.4",
+    "skills": [
+      "5.4.3"
+    ]
+  },
+  {
+    "q": "Every task reports an unhealthy readiness endpoint because one shared database is unavailable. What should the automation avoid?",
+    "o": [
+      "Keeping independent visibility into user errors",
+      "Using a bounded recovery policy",
+      "Replacing the entire fleet repeatedly for a common downstream failure",
+      "Recording failed health checks"
+    ],
+    "a": 2,
+    "e": "Replacements share the same dependency. Distinguish replacement-worthy local failure from upstream degradation.",
+    "task": "5.4",
+    "skills": [
+      "5.4.4"
+    ]
+  },
+  {
+    "q": "A patch runbook is retried after an operator loses the response midway through a 100-node rollout. Which property makes resumption safe?",
+    "o": [
+      "Treat a lost console response as proof nothing changed",
+      "Always restart all 100 nodes immediately",
+      "Persist per-target state and verify the desired version before reapplying each step",
+      "Erase the previous execution history"
+    ],
+    "a": 2,
+    "e": "A recoverable operation distinguishes completed, failed and pending targets and preserves auditability.",
+    "task": "5.4",
+    "skills": [
+      "5.4.5"
+    ]
+  }
+]

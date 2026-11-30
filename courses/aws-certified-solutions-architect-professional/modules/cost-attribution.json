@@ -1,0 +1,77 @@
+[
+  {
+    "q": "Teams tag new instances with product codes, but finance cannot group usage as expected. What should be checked?",
+    "o": [
+      "Tag activation in Billing, exact key/value consistency and whether the billed resource carries the tag",
+      "Only the case of the instance hostname",
+      "Whether the tag value is a public IPv4 address",
+      "Whether the finance team is a member of the instance role"
+    ],
+    "a": 0,
+    "e": "Tags must be eligible, applied and activated for billing use. Check reporting timing and historical availability.",
+    "task": "3.3",
+    "skills": [
+      "3.3.1"
+    ]
+  },
+  {
+    "q": "A team report using amortized commitment costs disagrees with this month’s upfront invoice. What is the right reconciliation?",
+    "o": [
+      "Treat the absolute difference as untagged EC2",
+      "Align reporting period and cost basis and isolate upfront fees, credits and shared charges",
+      "Compare only list-price instance hours",
+      "Delete all rows with a reservation ID"
+    ],
+    "a": 1,
+    "e": "An amortized view spreads a commitment over time. The invoice and chargeback may intentionally use different accounting bases.",
+    "task": "3.3",
+    "skills": [
+      "3.3.2"
+    ]
+  },
+  {
+    "q": "An organization tag policy defines valid CostCenter values, but untagged resources still appear. What provides a fuller control?",
+    "o": [
+      "Require request tags on supported creates and detect missing tags elsewhere",
+      "Assume the tag policy makes all missing tags impossible across all services",
+      "Disallow resource deletion and leave creation unchanged",
+      "Add a budget alarm and call it preventive tagging"
+    ],
+    "a": 0,
+    "e": "Enforcement depends on service and action support. Prevent at creation where possible and detect the remainder.",
+    "task": "3.3",
+    "skills": [
+      "3.3.3"
+    ]
+  },
+  {
+    "q": "A shared model broker serves several teams at differing input/output token rates. Which allocator is defensible?",
+    "o": [
+      "Charge the broker account permanently with no usage trail",
+      "Split the bill by number of IAM accounts regardless of usage",
+      "Weight attributable usage by model and token class, then reconcile residual shared costs",
+      "Treat every output token as having the same cost as every input token"
+    ],
+    "a": 2,
+    "e": "A usage driver should reflect what produces the expense. Document the treatment of fixed or unmapped costs.",
+    "task": "3.3",
+    "skills": [
+      "3.3.4"
+    ]
+  },
+  {
+    "q": "Spend doubled overnight but stays below the monthly budget ceiling. Which monitor addresses this event?",
+    "o": [
+      "Cost Anomaly Detection on the relevant cost segment",
+      "A budget notification only at 100% of the monthly ceiling",
+      "An annual invoice reconciliation alone",
+      "A service quota on an unrelated account"
+    ],
+    "a": 0,
+    "e": "An anomaly detector can surface a deviation even while cumulative spend remains below the budget threshold.",
+    "task": "3.3",
+    "skills": [
+      "3.3.5"
+    ]
+  }
+]

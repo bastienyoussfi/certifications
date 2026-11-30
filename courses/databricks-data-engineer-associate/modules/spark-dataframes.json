@@ -1,0 +1,92 @@
+[
+  {
+    "q": "Which of these is an action that triggers Spark execution?",
+    "o": [
+      "filter",
+      "withColumn",
+      "count",
+      "select"
+    ],
+    "a": 2,
+    "e": "Transformations are lazy. Actions such as count, collect, show, display and write trigger a job."
+  },
+  {
+    "q": "df1 and df2 have the same columns but in a different order. How do you combine them correctly?",
+    "o": [
+      "df1.union(df2)",
+      "df1.unionByName(df2)",
+      "df1.join(df2)",
+      "df1.crossJoin(df2)"
+    ],
+    "a": 1,
+    "e": "union matches columns by position; unionByName matches by name. Both keep duplicates."
+  },
+  {
+    "q": "You join a 2 TB orders table with a 5 MB country lookup. How do you avoid shuffling the large table?",
+    "o": [
+      "Increase spark.sql.shuffle.partitions",
+      "Use a broadcast join (F.broadcast(countries))",
+      "Use crossJoin",
+      "Call repartition(1)"
+    ],
+    "a": 1,
+    "e": "Broadcasting copies the small table to every executor. Spark does this automatically below autoBroadcastJoinThreshold (10 MB default)."
+  },
+  {
+    "q": "Which function gives a fast, approximate number of distinct customers on a huge table?",
+    "o": [
+      "countDistinct",
+      "approx_count_distinct",
+      "count",
+      "collect_set"
+    ],
+    "a": 1,
+    "e": "approx_count_distinct uses HyperLogLog++ with a small error, much faster than an exact distinct count."
+  },
+  {
+    "q": "What does explode(items) do to a row whose items array is empty?",
+    "o": [
+      "Produces one row with null",
+      "Removes the row from the output",
+      "Raises an error",
+      "Keeps the array unchanged"
+    ],
+    "a": 1,
+    "e": "explode drops rows with null or empty arrays. explode_outer keeps them with a null value."
+  },
+  {
+    "q": "What is the default value of spark.sql.shuffle.partitions, and what does it affect?",
+    "o": [
+      "8; RDD operations",
+      "200; partitions after DataFrame/SQL shuffles such as joins and groupBy",
+      "10 MB; broadcast joins",
+      "Number of cores; reading files"
+    ],
+    "a": 1,
+    "e": "200 shuffle partitions by default. spark.default.parallelism affects RDDs; autoBroadcastJoinThreshold (10 MB) affects broadcast.",
+    "domain": "troubleshooting"
+  },
+  {
+    "q": "You want to keep only the latest row per order_id based on updated_at. Which approach is correct?",
+    "o": [
+      "dropDuplicates([\"order_id\"])",
+      "row_number() over a window partitioned by order_id ordered by updated_at desc, then keep rn = 1",
+      "distinct()",
+      "groupBy(\"order_id\").count()"
+    ],
+    "a": 1,
+    "e": "dropDuplicates keeps an arbitrary row. A window with row_number gives deterministic latest-row selection."
+  },
+  {
+    "q": "Files under an external table were replaced outside Spark and a cached query now returns stale data. Which statement invalidates the cache so it is refilled on next access?",
+    "o": [
+      "CLEAR CACHE ALL",
+      "REFRESH TABLE t",
+      "OPTIMIZE t",
+      "VACUUM t"
+    ],
+    "a": 1,
+    "e": "REFRESH TABLE invalidates cached data and metadata for the table. The cache is repopulated lazily the next time the table is queried.",
+    "domain": "troubleshooting"
+  }
+]

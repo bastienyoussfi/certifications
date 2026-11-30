@@ -1,0 +1,31 @@
+import { copyFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { loadCatalog, root } from '../app/catalog.js';
+import { ribbon } from '../app/ribbon.js';
+
+const catalog = loadCatalog();
+const output = join(root, 'build/cloudflare');
+const assets = join(output, 'public');
+rmSync(assets, { recursive: true, force: true });
+mkdirSync(join(assets, 'assets'), { recursive: true });
+mkdirSync(join(assets, 'screenshots'), { recursive: true });
+
+// Wrangler bundles this into the server module. Only the public subdirectory is served.
+writeFileSync(join(output, 'catalog.json'), JSON.stringify([...catalog]));
+for (const name of ['app.css', 'mark.svg', 'study.js']) {
+  copyFileSync(join(root, 'public', name), join(assets, 'assets', name));
+}
+writeFileSync(join(assets, 'assets/ribbon.svg'), ribbon);
+copyFileSync(join(root, 'cloudflare/_headers'), join(assets, '_headers'));
+
+const images = new Set();
+for (const course of catalog.values()) {
+  for (const lesson of course.modules) {
+    for (const [, name] of lesson.body.matchAll(/["']\/screenshots\/([\w-]+\.(?:png|webp))["']/g)) {
+      images.add(name);
+    }
+  }
+}
+for (const name of images) {
+  copyFileSync(join(root, 'screenshots', name), join(assets, 'screenshots', name));
+}

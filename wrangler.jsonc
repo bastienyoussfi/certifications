@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "strata",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": {
+    "command": "node cloudflare/build.js",
+    "watch_dir": ["courses", "public", "screenshots", "app", "cloudflare"]
+  },
+  "assets": {
+    "directory": "./build/cloudflare/public",
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "STRATA", "class_name": "StrataStorage" }]
+  },
+  "exports": {
+    "StrataStorage": { "type": "durable-object", "storage": "sqlite" }
+  }
+}

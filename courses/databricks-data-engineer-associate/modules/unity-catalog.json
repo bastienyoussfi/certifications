@@ -1,0 +1,79 @@
+[
+  {
+    "q": "What is the Unity Catalog object hierarchy for data?",
+    "o": [
+      "Workspace > schema > table",
+      "Metastore > catalog > schema > table/view/volume/function",
+      "Catalog > metastore > table",
+      "Account > cluster > table"
+    ],
+    "a": 1,
+    "e": "Three-level namespace catalog.schema.object under a metastore."
+  },
+  {
+    "q": "You DROP an external table. What happens to the files at its LOCATION?",
+    "o": [
+      "They are deleted immediately",
+      "They are deleted after 7 days",
+      "They remain; only metadata is removed",
+      "They move to managed storage"
+    ],
+    "a": 2,
+    "e": "External tables' data is not managed by Unity Catalog, so files remain."
+  },
+  {
+    "q": "What does an external location combine?",
+    "o": [
+      "A catalog and a schema",
+      "A cloud storage path and a storage credential",
+      "A user and a group",
+      "A cluster and a policy"
+    ],
+    "a": 1,
+    "e": "External locations govern access to a storage path using a storage credential."
+  },
+  {
+    "q": "Which identity should run production jobs and CI/CD deployments?",
+    "o": [
+      "A personal user account",
+      "A service principal",
+      "The workspace admin",
+      "An anonymous token"
+    ],
+    "a": 1,
+    "e": "Service principals are non-human identities for automation."
+  },
+  {
+    "q": "Creating a second external location on s3://acme/raw/sales fails. An external location on s3://acme/raw already exists. Why?",
+    "o": [
+      "External locations cannot overlap",
+      "Only one storage credential is allowed per bucket",
+      "The metastore is in another region",
+      "READ FILES was not granted"
+    ],
+    "a": 0,
+    "e": "Unity Catalog does not allow external locations with the same or nested paths."
+  },
+  {
+    "q": "What does a Unity Catalog storage credential represent on AWS?",
+    "o": [
+      "An S3 access key pair stored in a secret scope",
+      "An IAM role that Unity Catalog assumes to access storage",
+      "A DBFS mount point",
+      "A personal access token"
+    ],
+    "a": 1,
+    "e": "A storage credential wraps a cloud identity, on AWS an IAM role with a trust policy (with an external ID) that Databricks assumes. External locations pair it with a path."
+  },
+  {
+    "q": "A user must set a job's Run as to a service principal. Which role must they have on that service principal?",
+    "o": [
+      "Workspace admin",
+      "Service Principal User",
+      "Metastore admin",
+      "Can Manage on the job only"
+    ],
+    "a": 1,
+    "e": "The Service Principal User role allows running jobs as that service principal."
+  }
+]

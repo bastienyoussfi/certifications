@@ -1,0 +1,77 @@
+[
+  {
+    "q": "A new partner overlaps your address range and needs only your private TCP pricing service. Which option avoids full network integration?",
+    "o": [
+      "Publish an endpoint service through PrivateLink",
+      "Create VPC peering for the overlapping address spaces",
+      "Expose every internal subnet over a shared VPN",
+      "Propagate both identical CIDRs to every transit route table"
+    ],
+    "a": 0,
+    "e": "Service-level private connectivity avoids requiring general routing between the overlapping networks.",
+    "task": "1.4",
+    "skills": [
+      "1.4.1"
+    ]
+  },
+  {
+    "q": "A cluster uses 70% of available pod addresses at steady state and blue/green deployment doubles replicas. What should change before rollout?",
+    "o": [
+      "Add an internet gateway to increase private address capacity",
+      "Budget peak ENI/address demand per AZ and allocate sufficient nonoverlapping space",
+      "Reduce the DNS TTL of every pod",
+      "Raise the pod maximum while retaining the same exhausted subnets"
+    ],
+    "a": 1,
+    "e": "Replacement and old replicas coexist. Total spare addresses elsewhere may be unusable in the affected AZ.",
+    "task": "1.4",
+    "skills": [
+      "1.4.2"
+    ]
+  },
+  {
+    "q": "New connections traverse a stateful inspection fleet outbound, but replies take a direct transit route. What should the architect fix first?",
+    "o": [
+      "The WAF rate limit on the public site",
+      "The application’s TLS lifetime",
+      "Return routing and appliance-path symmetry",
+      "The TTL on unrelated public records"
+    ],
+    "a": 2,
+    "e": "Stateful inspection relies on seeing both directions of a flow. Changing application controls cannot repair asymmetric routing.",
+    "task": "1.4",
+    "skills": [
+      "1.4.3"
+    ]
+  },
+  {
+    "q": "A vendor still accepts only IPv4. A pilot subnet has IPv6-only clients. Which pair provides a translation path for DNS-based access?",
+    "o": [
+      "AAAA-only publishing plus an egress-only internet gateway",
+      "An internet gateway advertising the IPv4 vendor as native IPv6",
+      "An IPv4 private hosted zone with no translation",
+      "DNS64 synthesis with NAT64 routing through a supporting NAT gateway"
+    ],
+    "a": 3,
+    "e": "DNS64 provides a synthesized IPv6 destination and NAT64 translates the connection to IPv4.",
+    "task": "1.4",
+    "skills": [
+      "1.4.4"
+    ]
+  },
+  {
+    "q": "Customers allowlist two stable public IPs and send UDP to a multi-Region service. Which service should front healthy regional endpoints?",
+    "o": [
+      "Route 53 latency records promising fixed anycast ingress IPs",
+      "An ALB with an HTTP path for each UDP port",
+      "AWS Global Accelerator",
+      "CloudFront as a general UDP proxy"
+    ],
+    "a": 2,
+    "e": "Global Accelerator supports stable addresses and transport-level routing, while DNS answers may be cached.",
+    "task": "1.4",
+    "skills": [
+      "1.4.5"
+    ]
+  }
+]

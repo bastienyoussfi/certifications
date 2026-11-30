@@ -1,0 +1,92 @@
+[
+  {
+    "q": "A measured backup restore needs 95 minutes, while the business requires 35-minute recovery. What should be compared next?",
+    "o": [
+      "More frequent backups alone",
+      "A cheaper backup tier with unchanged restore time",
+      "A longer DNS TTL on the recovery endpoint",
+      "A functional standby or other design demonstrated to fit the end-to-end 35 minutes"
+    ],
+    "a": 3,
+    "e": "Backup frequency can improve RPO. It does not shorten the measured build-and-restore path enough by itself.",
+    "task": "4.2",
+    "skills": [
+      "4.2.1"
+    ]
+  },
+  {
+    "q": "A replication dashboard looks healthy overnight but lag grows 20 minutes during imports. Which metric pair is essential?",
+    "o": [
+      "Only the size of the launch template",
+      "Primary CPU utilization and instance price only",
+      "Peak source change rate versus effective replication throughput and observed lag",
+      "Total backup count and age of the runbook"
+    ],
+    "a": 2,
+    "e": "Replication must keep up while data changes. A weekday average masks the RPO failure.",
+    "task": "4.2",
+    "skills": [
+      "4.2.2"
+    ]
+  },
+  {
+    "q": "A DR plan relies on one engineer to manually recreate key policies from memory. Which change improves recoverability?",
+    "o": [
+      "Rely on a diagram with resource names alone",
+      "Send the engineer's personal credential to all responders",
+      "Version and rehearse the dependency and permissions steps with the actual recovery role",
+      "Assume replication grants permission to decrypt"
+    ],
+    "a": 2,
+    "e": "Runbooks must be executable by the designated recovery operators under incident conditions.",
+    "task": "4.2",
+    "skills": [
+      "4.2.3"
+    ]
+  },
+  {
+    "q": "After an outage, both original and recovery endpoints can accept stock decrements. Which step has priority before shifting write traffic?",
+    "o": [
+      "Restart clients without reconciling ownership",
+      "Replicate only dashboard logs",
+      "Establish one authoritative write path or an explicitly safe multi-writer protocol",
+      "Lower DNS TTL and let both accept conflicting updates"
+    ],
+    "a": 2,
+    "e": "Preventing divergent authoritative writes is a correctness condition independent of traffic routing.",
+    "task": "4.2",
+    "skills": [
+      "4.2.4"
+    ]
+  },
+  {
+    "q": "A database becomes available in eight minutes, but the first successful checkout occurs at minute 27. Which value describes checkout recovery?",
+    "o": [
+      "27 minutes from the incident to a verified user result",
+      "The sum of every redundant task, even if parallel",
+      "8 minutes to the database endpoint",
+      "The configured DNS TTL alone"
+    ],
+    "a": 0,
+    "e": "The service objective concerns the customer outcome across dependencies.",
+    "task": "4.2",
+    "skills": [
+      "4.2.5"
+    ]
+  },
+  {
+    "q": "The standby EKS cluster starts pods only when nodes have cached old images. Which dependency is missing from the DR test?",
+    "o": [
+      "Pulling approved image digests from a registry reachable and authorized during primary loss",
+      "A longer application request timeout",
+      "A new namespace label in both clusters",
+      "A larger pod disruption budget in the primary only"
+    ],
+    "a": 0,
+    "e": "A clean standby node exposes an image distribution or permission dependency hidden by caches.",
+    "task": "4.2",
+    "skills": [
+      "4.2.6"
+    ]
+  }
+]

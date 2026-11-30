@@ -1,0 +1,69 @@
+<h2>The model</h2>
+<p>Write a query as if over a static table. Spark runs it repeatedly in <b>micro-batches</b> over new input only. Progress (which input has been processed) is stored in a <b>checkpoint</b> directory, which makes the stream fault tolerant: after a failure or restart it resumes where it stopped.</p>
+<pre><code>(spark.readStream.table("main.bronze.events")           # Delta table as a streaming source
+   .filter("event_type IS NOT NULL")
+   .writeStream
+   .option("checkpointLocation", "/Volumes/main/chk/silver_events")
+   .outputMode("append")
+   .trigger(availableNow=True)
+   .toTable("main.silver.events"))</code></pre>
+
+<h2>Sources and sinks</h2>
+<ul>
+<li><b>Sources:</b> Delta tables, Auto Loader (<code>cloudFiles</code>), Kafka, Kinesis, Event Hubs (Kafka API), Pub/Sub, rate (testing).</li>
+<li><b>Sinks:</b> Delta tables (<code>toTable</code>), Kafka, <code>foreachBatch</code> (run any batch code, e.g. a MERGE, per micro-batch), memory/console (testing).</li>
+<li>A Delta table used as a streaming source must be <b>append-only</b>. Updates or deletes in the source break the stream unless you set <code>skipChangeCommits</code> (or read its change data feed).</li>
+</ul>
+
+<h2>Output modes</h2>
+<div class="tbl"><table>
+<tr><th>Mode</th><th>Writes</th><th>Use with</th></tr>
+<tr><td><b>append</b> (default)</td><td>Only new rows</td><td>Non-aggregated streams; aggregations with a watermark</td></tr>
+<tr><td><b>complete</b></td><td>The whole result table every trigger</td><td>Aggregations (rewrites everything)</td></tr>
+<tr><td><b>update</b></td><td>Only rows changed since last trigger</td><td>Aggregations into sinks that support upserts (e.g. via foreachBatch)</td></tr>
+</table></div>
+
+<h2>Triggers</h2>
+<p>The trigger decides when a micro-batch runs, and whether the stream stops or keeps running.</p>
+<div class="tbl"><table>
+<tr><th>Trigger</th><th>Behavior</th></tr>
+<tr><td>Default (none)</td><td>Next micro-batch starts as soon as the previous finishes (about every 500 ms when idle)</td></tr>
+<tr><td><code>processingTime="1 minute"</code></td><td>Micro-batch at fixed intervals; continuous running</td></tr>
+<tr><td><code>availableNow=True</code></td><td>Process <b>all available data</b> in one or more batches, then <b>stop</b>. Incremental batch. Ideal on a schedule with job compute.</td></tr>
+<tr><td><code>once=True</code></td><td>Deprecated: single batch of all data. Use <code>availableNow</code>.</td></tr>
+<tr><td><code>continuous="1 second"</code></td><td>Apache Spark continuous processing, unsupported on Databricks. See the Databricks trigger reference for supported intervals.</td></tr>
+</table></div>
+<h3>Triggered vs continuous</h3>
+<p>These triggers give two ways to run a pipeline:</p>
+<div class="tbl"><table>
+<tr><th></th><th>Triggered</th><th>Continuous</th></tr>
+<tr><td>Execution</td><td>Processes available data, then stops; runs on a schedule</td><td>Keeps running and processes data as it arrives</td></tr>
+<tr><td>Latency</td><td>Higher, depends on the schedule</td><td>Low, near real time</td></tr>
+<tr><td>Cost</td><td>Lower: compute starts and stops</td><td>Higher: compute always on</td></tr>
+<tr><td>Typical use</td><td>Batch loads, periodic reports</td><td>Real-time dashboards, alerts</td></tr>
+<tr><td>Streaming trigger</td><td><code>availableNow=True</code> (or a schedule)</td><td>Default or <code>processingTime</code> micro-batches</td></tr>
+</table></div>
+<p>A continuous pipeline still uses micro-batches. The Lakeflow continuous scheduling setting controls when the work runs. See the <a href="https://docs.databricks.com/aws/en/structured-streaming/triggers">Structured Streaming trigger reference</a> for the supported query settings.</p>
+
+<h2>Exactly-once and checkpoints</h2>
+<ul>
+<li>Exactly-once end-to-end requires a replayable source, a checkpoint, and an idempotent sink such as the Delta streaming sink. In <code>foreachBatch</code>, a batch can be retried. Make the sink write idempotent using the batch ID or a deterministic keyed merge.</li>
+<li>Each stream must have its <b>own</b> checkpoint location. Deleting the checkpoint makes the stream start over from the beginning.</li>
+<li>Changing a query's logic significantly may need a new checkpoint.</li>
+</ul>
+
+<h2>Watermarks and stateful operations</h2>
+<pre><code>(events.withWatermark("event_time", "10 minutes")
+   .groupBy(F.window("event_time", "5 minutes"), "device_id")
+   .count())</code></pre>
+<p>Aggregations, joins and <code>dropDuplicates</code> on streams keep <b>state</b>. A <b>watermark</b> tells Spark how late data can arrive, so old state can be dropped and append mode can emit finished windows. Data inside the delay bound is guaranteed to be considered. Records beyond that delay can be dropped once the relevant state has been evicted.</p>
+
+<h2>Monitoring a stream</h2>
+<p><code>query.status</code>, <code>query.lastProgress</code> (rows per second, batch duration), <code>query.stop()</code>, <code>query.awaitTermination()</code>. In a notebook, <code>display()</code> on a streaming DataFrame shows a live dashboard. The Spark UI has a Structured Streaming tab.</p>
+
+<h2>Trace recovery</h2>
+<p>A Delta streaming sink has committed a batch. The process stops before the next trigger. Explain what must survive the restart, and why a foreachBatch call to an external API needs an additional safeguard.</p>
+<details><summary>Check your reasoning</summary><p>Retain the checkpoint and target. The native Delta streaming sink can recognize committed writes. An external API call can be retried, so send an idempotency key or record processed batch IDs.</p></details>
+
+<h2>Product reference</h2>
+<p><a href="https://docs.databricks.com/aws/en/structured-streaming/concepts">Structured Streaming concepts in the Databricks documentation</a></p>

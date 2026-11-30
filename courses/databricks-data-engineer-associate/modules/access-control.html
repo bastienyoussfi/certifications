@@ -1,0 +1,101 @@
+<h2>Three access control systems</h2>
+<p>Access is controlled at three levels, each with its own system. Most of this module is about the third one, Unity Catalog privileges on data.</p>
+<div class="tbl"><table>
+<tr><th>Level</th><th>Objects</th><th>System</th></tr>
+<tr><td>Account</td><td>Users, groups, service principals, workspaces</td><td>Account roles (account admin, service principal manager/user...), apply across all workspaces</td></tr>
+<tr><td>Workspace</td><td>Notebooks, folders, clusters, jobs, SQL warehouses, dashboards</td><td>Workspace object ACLs (Can View, Can Run, Can Edit, Can Manage...)</td></tr>
+<tr><td>Data</td><td>Catalogs, schemas, tables, views, volumes, functions, models</td><td>Unity Catalog privileges (GRANT / REVOKE)</td></tr>
+</table></div>
+
+<h2>Privilege model</h2>
+<ul>
+<li>Privileges are granted on a <b>securable</b> (catalog, schema, table, volume, function, external location...) to a <b>principal</b> (user, group, service principal).</li>
+<li>Privileges <b>inherit downward</b>: <code>SELECT</code> granted on a catalog applies to all current and future tables in all its schemas.</li>
+<li>To use an object you also need access to its parents: <b><code>USE CATALOG</code></b> on the catalog and <b><code>USE SCHEMA</code></b> on the schema.</li>
+<li>Owners and metastore admins can grant. Users with <b><code>MANAGE</code></b> on an object can grant on it too.</li>
+</ul>
+<div class="call exam"><b class="h">Minimum privileges to read a table</b><p><code>USE CATALOG</code> on the catalog + <code>USE SCHEMA</code> on the schema + <code>SELECT</code> on the table (or on the schema/catalog). Missing <code>USE CATALOG</code> is the classic reason a user with <code>SELECT</code> still gets "permission denied".</p></div>
+
+<h2>Common privileges</h2>
+<div class="tbl"><table>
+<tr><th>Privilege</th><th>Allows</th></tr>
+<tr><td><code>USE CATALOG</code>, <code>USE SCHEMA</code></td><td>Traverse into the catalog/schema (no data access by itself)</td></tr>
+<tr><td><code>BROWSE</code></td><td>See object metadata in Catalog Explorer and search without data access</td></tr>
+<tr><td><code>SELECT</code></td><td>Read a table or view</td></tr>
+<tr><td><code>MODIFY</code></td><td>Insert, update, delete, merge data in a table</td></tr>
+<tr><td><code>CREATE SCHEMA</code>, <code>CREATE TABLE</code>, <code>CREATE VOLUME</code>, <code>CREATE FUNCTION</code>, <code>CREATE MATERIALIZED VIEW</code></td><td>Create child objects</td></tr>
+<tr><td><code>READ VOLUME</code>, <code>WRITE VOLUME</code></td><td>Read or write files in a volume</td></tr>
+<tr><td><code>EXECUTE</code></td><td>Call a function or use a model</td></tr>
+<tr><td><code>REFRESH</code></td><td>Refresh a materialized view or streaming table</td></tr>
+<tr><td><code>MANAGE</code></td><td>Manage privileges and ownership on the object without owning it</td></tr>
+<tr><td><code>ALL PRIVILEGES</code></td><td>All applicable privileges (except <code>MANAGE</code>-type admin rights)</td></tr>
+<tr><td><code>READ FILES</code>, <code>WRITE FILES</code>, <code>CREATE EXTERNAL TABLE</code></td><td>On external locations</td></tr>
+</table></div>
+<div class="call exam"><b class="h">No INSERT, UPDATE or DELETE privilege</b><p>Some slides list INSERT, UPDATE and DELETE as Unity Catalog privileges. They are not: one <code>MODIFY</code> privilege covers insert, update, delete and merge.</p></div>
+
+<h2>GRANT, REVOKE, SHOW GRANTS</h2>
+<pre><code>GRANT USE CATALOG ON CATALOG prod TO `analysts`;
+GRANT USE SCHEMA, SELECT ON SCHEMA prod.sales TO `analysts`;
+GRANT MODIFY ON TABLE prod.sales.orders TO `etl-sp`;          -- service principal (by application ID or name)
+GRANT CREATE TABLE ON SCHEMA prod.sales TO `data-eng`;
+REVOKE SELECT ON SCHEMA prod.sales FROM `analysts`;
+SHOW GRANTS ON TABLE prod.sales.orders;
+SHOW GRANTS `analysts` ON SCHEMA prod.sales;
+ALTER TABLE prod.sales.orders SET OWNER TO `data-eng`;</code></pre>
+<p>Principals with special characters (hyphens, <code>@</code>) are quoted in backticks. In the UI: Catalog Explorer, select the object, Permissions tab, Grant.</p>
+
+<h2>What about DENY?</h2>
+<div class="call warn"><b class="h">Read this carefully</b><p>The exam guide lists <code>GRANT</code>, <code>REVOKE</code> and <code>DENY</code>. In <b>Unity Catalog</b>, the documented model is grant-only: there is no <code>DENY</code> statement, and access is removed by <code>REVOKE</code> or by not granting it. <code>DENY</code> exists in the <b>legacy Hive metastore table access control</b> (the <code>hive_metastore</code> catalog), where an explicit deny overrides grants. Fine-grained restriction in Unity Catalog uses row filters, column masks and ABAC policies. The official sample question offers "set a DENY permission on the column" as a <b>wrong</b> answer for masking. I could not confirm whether Databricks has added a Unity Catalog <code>DENY</code> since; check the current <a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/" target="_blank" rel="noopener">Manage privileges documentation</a> before your exam.</p></div>
+
+<h2>Row filters and column masks</h2>
+<p>Both are SQL UDFs attached to a table. They run on every query, for every user, so one table serves everyone with different visibility. Membership checks use <b><code>is_account_group_member('group')</code></b> (account-level groups). <code>current_user()</code> returns the user's email.</p>
+<pre><code>-- Row filter: admins see all rows, others only US rows
+CREATE FUNCTION prod.sec.us_only(region STRING)
+RETURN IF(is_account_group_member('admins'), TRUE, region = 'US');
+ALTER TABLE prod.sales.orders SET ROW FILTER prod.sec.us_only ON (region);
+ALTER TABLE prod.sales.orders DROP ROW FILTER;
+
+-- Column mask: only finance_team sees full card numbers
+CREATE FUNCTION prod.sec.mask_card(card STRING)
+RETURN CASE WHEN is_account_group_member('finance_team') THEN card
+            ELSE concat('****-****-****-', right(card, 4)) END;
+ALTER TABLE prod.sales.payments ALTER COLUMN credit_card_number SET MASK prod.sec.mask_card;
+ALTER TABLE prod.sales.payments ALTER COLUMN credit_card_number DROP MASK;</code></pre>
+<p>Older alternative: <b>dynamic views</b>, a view with <code>CASE WHEN is_account_group_member(...)</code> logic, granting users access to the view only.</p>
+
+<h2>ABAC policies <span class="tag new">New exam</span></h2>
+<p><b>Attribute-based access control</b> scales row filters and column masks. Instead of attaching a function to each table, you:</p>
+<ol>
+<li>Tag data with <b>governed tags</b> (e.g. column tag <code>pii = ssn</code>, table tag <code>sensitivity = high</code>). Governed tags have controlled allowed values and who may assign them.</li>
+<li>Write a <b>policy</b> once at the catalog, schema or table level that says: for these principals (except these), on tables/columns matching these tag conditions, apply this row filter or column mask function.</li>
+<li>Every current and future table matching the tags is protected automatically, inherited down the hierarchy.</li>
+</ol>
+<pre><code>-- illustrative syntax; check the docs for the exact form
+CREATE POLICY mask_ssn
+ON CATALOG prod
+COLUMN MASK prod.sec.mask_ssn
+TO `account users` EXCEPT `hr_admins`
+FOR TABLES
+MATCH COLUMNS has_tag_value('pii', 'ssn') AS ssn_col
+ON COLUMN ssn_col;</code></pre>
+<div class="tbl"><table>
+<tr><th></th><th>Table-level row filter / column mask</th><th>ABAC policy</th></tr>
+<tr><td>Applied to</td><td>One table/column at a time</td><td>All matching objects under a catalog/schema, by tags</td></tr>
+<tr><td>New tables</td><td>Must be protected manually</td><td>Protected automatically once tagged</td></tr>
+<tr><td>Best for</td><td>A few specific tables</td><td>Central, scalable governance of sensitive data</td></tr>
+</table></div>
+
+<h2>Other access controls</h2>
+<p>These are the non-data controls from the workspace level of the first table:</p>
+<ul>
+<li><b>Workspace object ACLs:</b> notebooks and folders (Can Read, Can Run, Can Edit, Can Manage), clusters, jobs, pipelines, SQL warehouses (Can Use, Can Manage), dashboards.</li>
+<li><b>Secret scope ACLs:</b> READ, WRITE, MANAGE.</li>
+<li><b>Entitlements:</b> workspace access, Databricks SQL access, cluster creation.</li>
+</ul>
+
+<h2>Trace an access request</h2>
+<p>A new group has SELECT on a table in a production schema. Its members still cannot read it. List the additional namespace privileges to check.</p>
+<details><summary>Check your reasoning</summary><p>Check USE CATALOG on the containing catalog and USE SCHEMA on the containing schema. Grant the missing privileges to the group and verify the underlying table grant.</p></details>
+
+<h2>Product reference</h2>
+<p><a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/">Access control in Unity Catalog in the Databricks documentation</a></p>

@@ -1,0 +1,66 @@
+[
+  {
+    "task": "3.4",
+    "q": "A public HTTP API must route /orders and /returns to different target groups. Which load balancer understands these paths?",
+    "o": [
+      "Gateway Load Balancer",
+      "Application Load Balancer",
+      "Network Load Balancer alone",
+      "A Route 53 private hosted zone alone"
+    ],
+    "a": 1,
+    "e": "ALB can inspect HTTP paths and route to different target groups using listener rules."
+  },
+  {
+    "task": "3.4",
+    "q": "Which two design choices reduce shared risk in a critical hybrid connection?",
+    "o": [
+      "Use physically diverse connection locations or carriers where justified",
+      "Measure only the primary path's peak throughput",
+      "Assume a private virtual interface always encrypts traffic",
+      "Test route failover and bandwidth on the backup path",
+      "Put both circuits on the same untested last mile by design"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "Diverse paths address physical failures, and testing proves that routing and spare capacity work under loss."
+  },
+  {
+    "task": "3.4",
+    "q": "A vendor must expose only one private service to a customer with overlapping VPC CIDRs. Which connectivity option fits?",
+    "o": [
+      "AWS PrivateLink",
+      "A NAT gateway as an authorization boundary to every service",
+      "VPC peering with overlapping CIDRs",
+      "One shared internet gateway for both VPCs"
+    ],
+    "a": 0,
+    "e": "PrivateLink presents an endpoint to the designated service without requiring full address-space routing between the parties."
+  },
+  {
+    "task": "3.4",
+    "q": "A VPC peers with VPC B, and B peers with C. A cannot reach C despite routes that name B as an intermediate hop. What design addresses the routed requirement?",
+    "o": [
+      "Increase the TCP timeout on the originating host only",
+      "Create direct appropriate connectivity or attach the VPCs to a transit hub",
+      "Add an additional security group without changing topology",
+      "Rely on existing VPC peering to relay transit traffic after DNS TTL expires"
+    ],
+    "a": 1,
+    "e": "VPC peering is nontransitive. Route tables and security rules still need to match the chosen supported connectivity."
+  },
+  {
+    "task": "3.4",
+    "q": "A primary hybrid path carries 700 Mbit/s. During failover the contracted backup carries 200 Mbit/s. Critical traffic needs 180 Mbit/s and optional replication needs 400 Mbit/s. What is feasible?",
+    "o": [
+      "Use a shorter DNS TTL to create 380 Mbit/s of extra bandwidth",
+      "Reserve headroom for critical traffic and throttle or defer optional replication during the outage",
+      "Count the failed primary's capacity toward the outage budget",
+      "Promise both flows their full steady-state rates over the backup"
+    ],
+    "a": 1,
+    "e": "The total is 580 Mbit/s, which exceeds backup capacity. Priority, reduced service or more backup capacity is needed."
+  }
+]

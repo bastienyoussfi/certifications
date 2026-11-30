@@ -1,0 +1,82 @@
+[
+  {
+    "q": "A small CDK change unexpectedly replaces a production database in the synthesized change set. What is the meaningful release gate?",
+    "o": [
+      "Assume CDK never replaces stateful resources",
+      "Disable all subsequent drift checks",
+      "Review the replacement, data retention and migration before executing the change set",
+      "Approve solely because the source language compiled"
+    ],
+    "a": 2,
+    "e": "Generated infrastructure still follows the provider’s update semantics. A compiled program can describe a destructive replacement.",
+    "task": "5.1",
+    "skills": [
+      "5.1.1"
+    ]
+  },
+  {
+    "q": "A compliant stack can be edited manually after release. Which pairing covers both prevention and later drift?",
+    "o": [
+      "A CI template linter alone",
+      "A pre-provisioning policy check plus ongoing state evaluation and controlled reconciliation",
+      "Drift detection only when a developer remembers to run it",
+      "An architecture diagram stored alongside the template"
+    ],
+    "a": 1,
+    "e": "Validation of proposed state and observation of actual state occur at different times.",
+    "task": "5.1",
+    "skills": [
+      "5.1.2"
+    ]
+  },
+  {
+    "q": "A stack parameter is marked NoEcho but its value is copied into a public build artifact. What should replace this design?",
+    "o": [
+      "Package only a secret reference and retrieve the value at runtime with a scoped role",
+      "Keep NoEcho and publish the value as a stack output",
+      "Use a less descriptive parameter name",
+      "Base64 encode the value in the artifact"
+    ],
+    "a": 0,
+    "e": "Presentation masking does not protect copied plaintext. Remove the secret from the distributable artifact.",
+    "task": "5.1",
+    "skills": [
+      "5.1.3"
+    ]
+  },
+  {
+    "q": "A baseline update must reach 120 accounts. One Region has different quotas. How should the rollout limit a bad update?",
+    "o": [
+      "Use a separate unreviewed template in every account",
+      "Deploy everywhere simultaneously with unlimited failures",
+      "Assume a successful management-account stack covers all instances",
+      "Pilot selected targets, set failure tolerance and concurrency, then expand after validation"
+    ],
+    "a": 3,
+    "e": "Staged StackSet operations constrain the scope and expose regional failures before broad rollout.",
+    "task": "5.1",
+    "skills": [
+      "5.1.4"
+    ]
+  },
+  {
+    "q": "A CDK project synthesizes a template containing a plaintext database password because a build step resolved it. Which two changes protect source and synthesized assets?",
+    "o": [
+      "Scope secret retrieval to the approved deployment or runtime identity",
+      "Synthesize a secret reference so the template carries no plaintext value",
+      "Remove the password only from the original source after synthesis",
+      "Apply a tag describing it as confidential while leaving the value embedded",
+      "Commit the generated template to a private repo as a complete fix"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "The generated artifact is also distributable code. Protect the entire build and deployment chain.",
+    "task": "5.1",
+    "skills": [
+      "5.1.1",
+      "5.1.3"
+    ]
+  }
+]

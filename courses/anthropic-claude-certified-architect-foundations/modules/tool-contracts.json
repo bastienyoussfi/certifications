@@ -1,0 +1,72 @@
+[
+  {
+    "task": "2.1",
+    "q": "What is the most useful addition to two similarly named shipment lookup tools?",
+    "o": [
+      "Distinct input contracts, authority of each source, and representative use cases",
+      "A longer shared description copied onto both tools",
+      "More synonyms for “shipment” in both names"
+    ],
+    "a": 0,
+    "e": "Selection improves when the description tells the model which evidence each tool can supply."
+  },
+  {
+    "task": "2.1",
+    "q": "Descriptions distinguish live orders from archive documents, yet all “order” requests still hit the live service. What should be inspected next?",
+    "o": [
+      "A system instruction that routes on that keyword",
+      "The response temperature before inspecting any traces",
+      "The shape of the archive’s pagination cursor alone"
+    ],
+    "a": 0,
+    "e": "A high-level routing instruction can defeat the distinctions in otherwise clear descriptions."
+  },
+  {
+    "task": "2.2",
+    "q": "The archive accepts a query and returns zero matches. What status is appropriate?",
+    "o": [
+      "Successful search with an empty collection",
+      "Permission error with an automatic retry",
+      "Transient failure requiring escalation"
+    ],
+    "a": 0,
+    "e": "Zero matched records is a valid result for a completed query."
+  },
+  {
+    "task": "2.2",
+    "q": "An MCP tool rejects an invalid date. Which two pieces of feedback support correction?",
+    "o": [
+      "The invalid field and accepted date format",
+      "A recommendation to repeat identical input indefinitely",
+      "A fabricated nearest date",
+      "A tool error indication"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "The caller can distinguish failure from an empty result and repair the argument."
+  },
+  {
+    "task": "2.1",
+    "q": "A tool description correctly says to use the archive for signed policies, yet every mention of “policy” is routed to a local search. Tool schemas validate. Which experiment best isolates the cause?",
+    "o": [
+      "Rename both tools to shorter names and increase model effort in the same run",
+      "Give the local tool a larger response limit before retesting the archive",
+      "Hold the tools fixed, remove the blanket keyword route in the system prompt, and replay labeled requests"
+    ],
+    "a": 2,
+    "e": "A conflicting routing instruction can dominate clear descriptions. A single controlled change tests that explanation."
+  },
+  {
+    "task": "2.2",
+    "q": "A successful archive query has zero matches. Another query fails with an invalid date. How should the adapter represent these outcomes?",
+    "o": [
+      "Mark both as empty successes because neither produced documents",
+      "Return a successful empty result for the first and a structured validation error requesting a corrected date for the second",
+      "Mark both as transient and retry each unchanged query once"
+    ],
+    "a": 1,
+    "e": "Only the first result establishes that a valid search ran and matched nothing. The second needs new input."
+  }
+]

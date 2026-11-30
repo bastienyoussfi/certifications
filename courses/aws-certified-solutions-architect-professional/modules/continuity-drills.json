@@ -1,0 +1,77 @@
+[
+  {
+    "q": "A new account joins the production OU and its database never appears in restore drills. What should be verified?",
+    "o": [
+      "Only the name of the destination vault",
+      "Only that a backup policy document exists in management",
+      "Effective backup policy, resource selection, completed jobs and destination restore authority",
+      "Only the source account’s monthly bill"
+    ],
+    "a": 2,
+    "e": "Policy attachment is an intention. Resource inclusion, successful copies and restore permissions determine protection.",
+    "task": "4.3",
+    "skills": [
+      "4.3.1"
+    ]
+  },
+  {
+    "q": "During failover, health checks turn green but writes still fail. What should define measured recovery time?",
+    "o": [
+      "The timestamp of the runbook command",
+      "The time a replacement VM enters running state",
+      "The first healthy DNS result",
+      "The first sustained validated end-to-end write after the incident"
+    ],
+    "a": 3,
+    "e": "The measurement should match the business service promised to users.",
+    "task": "4.3",
+    "skills": [
+      "4.3.2"
+    ]
+  },
+  {
+    "q": "A three-AZ service needs 900 requests/s immediately after losing any AZ. A target handles 100/s and launching is too slow. What equal count per AZ is sufficient?",
+    "o": [
+      "4 targets per AZ",
+      "5 targets per AZ",
+      "2 targets per AZ",
+      "3 targets per AZ"
+    ],
+    "a": 1,
+    "e": "Two remaining AZs must carry 900/s. Five targets per AZ leave ten survivors with 1,000/s capacity.",
+    "task": "4.3",
+    "skills": [
+      "4.3.3"
+    ]
+  },
+  {
+    "q": "Administrators can erase production and same-account backups using one role. What change directly reduces that common failure?",
+    "o": [
+      "Add another writable replica managed by the same role",
+      "Copy to independently governed locked recovery storage with recoverable key access",
+      "Store a second copy using the same unrestricted administrator",
+      "Increase snapshot frequency without changing deletion authority"
+    ],
+    "a": 1,
+    "e": "Independent permissions and retained immutable points reduce the chance of losing every clean copy together.",
+    "task": "4.3",
+    "skills": [
+      "4.3.4"
+    ]
+  },
+  {
+    "q": "A team wants to validate that one worker-pool outage stays within the checkout error budget. What safeguard belongs in the experiment?",
+    "o": [
+      "Measure only the number of injected failures",
+      "Target all production resources with a broad wildcard",
+      "Limit targets to the approved pool and stop on a customer-error alarm",
+      "Disable recovery actions for every unrelated service"
+    ],
+    "a": 2,
+    "e": "A bounded scope and an independent stop signal keep the test aligned to the hypothesis and authorized limits.",
+    "task": "4.3",
+    "skills": [
+      "4.3.5"
+    ]
+  }
+]

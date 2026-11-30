@@ -1,0 +1,93 @@
+<h2>Core idea</h2>
+<p>In a normal job you write imperative steps ("read, transform, write, in this order"). In a declarative pipeline you define <b>datasets</b>, and the pipeline builds a DAG from their references, runs them in the right order, manages checkpoints, and records lineage and quality metrics.</p>
+<div class="tbl"><table>
+<tr><th>Dataset</th><th>Use</th></tr>
+<tr><td><b>Streaming table</b></td><td>Incremental, append-style processing (ingestion with Auto Loader or Kafka, bronze and silver)</td></tr>
+<tr><td><b>Materialized view</b></td><td>Results of a query, refreshed (incrementally where possible); joins and aggregates (silver and gold)</td></tr>
+<tr><td><b>Temporary view</b></td><td>Intermediate step inside the pipeline, not published</td></tr>
+<tr><td><b>Sink</b></td><td>Write a stream to Kafka, Event Hubs or an external Delta table</td></tr>
+</table></div>
+
+<h2>SQL syntax</h2>
+<pre><code>CREATE OR REFRESH STREAMING TABLE orders_bronze
+COMMENT "Raw orders"
+AS SELECT *, _metadata.file_path AS source_file
+FROM STREAM read_files('/Volumes/main/raw/landing/orders/', format =&gt; 'json');
+
+CREATE OR REFRESH STREAMING TABLE orders_silver (
+  CONSTRAINT valid_id     EXPECT (order_id IS NOT NULL) ON VIOLATION DROP ROW,
+  CONSTRAINT valid_amount EXPECT (amount &gt;= 0)          ON VIOLATION FAIL UPDATE,
+  CONSTRAINT has_country  EXPECT (country IS NOT NULL)
+)
+AS SELECT order_id, CAST(amount AS DECIMAL(10,2)) AS amount, country
+FROM STREAM(orders_bronze);
+
+CREATE OR REFRESH MATERIALIZED VIEW revenue_by_country
+AS SELECT country, SUM(amount) AS revenue FROM orders_silver GROUP BY country;</code></pre>
+<p>Use <code>STREAM(table)</code> (or <code>STREAM table</code>) to read a dataset incrementally. Reading without <code>STREAM</code> is a batch read.</p>
+<div class="call warn"><b class="h">Legacy syntax in the video</b><p>The video slides use Delta Live Tables syntax: <code>CREATE OR REFRESH LIVE TABLE</code>, the <code>LIVE.</code> prefix for upstream tables, and <code>APPLY CHANGES INTO</code>. Current syntax is <code>CREATE OR REFRESH STREAMING TABLE</code> or <code>MATERIALIZED VIEW</code>, plain table names, and <code>AUTO CDC</code>. <code>STREAM(...)</code> still means "read this source incrementally".</p></div>
+
+<h2>Python syntax</h2>
+<pre><code>from pyspark import pipelines as dp        # older code: import dlt, @dlt.table
+from pyspark.sql import functions as F
+
+@dp.table(comment="Raw orders")
+def orders_bronze():
+    return (spark.readStream.format("cloudFiles")
+            .option("cloudFiles.format", "json")
+            .load("/Volumes/main/raw/landing/orders/"))
+
+@dp.table
+@dp.expect_or_drop("valid_id", "order_id IS NOT NULL")
+@dp.expect_or_fail("valid_amount", "amount &gt;= 0")
+@dp.expect("has_country", "country IS NOT NULL")
+def orders_silver():
+    return spark.readStream.table("orders_bronze").withColumn("amount", F.col("amount").cast("decimal(10,2)"))
+
+@dp.materialized_view
+def revenue_by_country():
+    return spark.read.table("orders_silver").groupBy("country").agg(F.sum("amount").alias("revenue"))</code></pre>
+<p>A function returning <code>spark.readStream...</code> under <code>@dp.table</code> makes a streaming table; returning a batch DataFrame makes a materialized view.</p>
+
+<h2>Expectations (data quality)</h2>
+<div class="tbl"><table>
+<tr><th>Action</th><th>SQL</th><th>Python</th><th>Effect on bad rows</th></tr>
+<tr><td><b>Warn</b> (default)</td><td><code>EXPECT (cond)</code></td><td><code>@dp.expect</code></td><td>Kept in the target; violation counted in metrics</td></tr>
+<tr><td><b>Drop</b></td><td><code>... ON VIOLATION DROP ROW</code></td><td><code>@dp.expect_or_drop</code></td><td>Removed from the target; counted</td></tr>
+<tr><td><b>Fail</b></td><td><code>... ON VIOLATION FAIL UPDATE</code></td><td><code>@dp.expect_or_fail</code></td><td>The update fails; the transaction rolls back; manual fix needed</td></tr>
+</table></div>
+<p><code>@dp.expect_all</code>, <code>expect_all_or_drop</code>, <code>expect_all_or_fail</code> take a dictionary of several rules. To <b>quarantine</b> bad rows instead of losing them, write a second table with the inverted condition. Quality metrics appear in the pipeline UI and the <b>event log</b>.</p>
+
+<h2>CDC with AUTO CDC</h2>
+<pre><code>CREATE OR REFRESH STREAMING TABLE customers;
+
+CREATE FLOW customers_cdc AS AUTO CDC INTO customers
+FROM STREAM(customers_changes)
+KEYS (customer_id)
+APPLY AS DELETE WHEN op = 'DELETE'
+SEQUENCE BY change_ts
+COLUMNS * EXCEPT (op, change_ts)
+STORED AS SCD TYPE 2;          -- or SCD TYPE 1 (default)</code></pre>
+<p>Python: <code>dp.create_auto_cdc_flow(target=..., source=..., keys=[...], sequence_by=..., stored_as_scd_type=2)</code>. Older name: <code>APPLY CHANGES INTO</code> / <code>dlt.apply_changes</code>. <code>SEQUENCE BY</code> handles out-of-order events. SCD Type 2 adds <code>__START_AT</code> and <code>__END_AT</code> columns.</p>
+
+<h2>Pipeline settings and modes</h2>
+<ul>
+<li><b>Source code:</b> one or more notebooks or files (SQL and Python can be mixed across files). In the pipeline settings these source notebooks or files are listed as the pipeline's <b>libraries</b> (source code). The <b>Lakeflow Pipelines Editor</b> is the multi-file IDE for pipelines.</li>
+<li><b>Target:</b> default catalog and schema for published datasets, that is, the catalog and schema for outputs.</li>
+<li><b>Compute:</b> <b>serverless</b> (recommended) or classic with enhanced autoscaling.</li>
+<li><b>Triggered</b> mode: process available data, then stop (schedule it). <b>Continuous</b> mode: keep running for low latency, higher cost.</li>
+<li><b>Development</b> mode: reuses the cluster between updates and does not retry, for fast iteration. <b>Production</b> mode: restarts the cluster on recoverable errors and retries.</li>
+<li><b>Full refresh</b>: clears and recomputes all tables from scratch (streaming tables reprocess all source data). Avoid on sources that no longer hold history.</li>
+<li><b>Editions</b> (classic): Core, Pro (CDC), Advanced (expectations).</li>
+</ul>
+
+<h2>Monitoring pipelines</h2>
+<p>The pipeline UI shows the DAG, each dataset's status, rows written, and expectation pass/fail counts. Everything is also in the <b>event log</b>, queryable with <code>SELECT * FROM event_log(TABLE(main.silver.orders_silver))</code> or <code>event_log('&lt;pipeline-id&gt;')</code>: flow progress, data quality, lineage, cluster events, errors.</p>
+<p>When an update fails, the pipeline UI shows which dataset (table) and flow failed, the error message with the failing line of source code, and the stage, so you do not trace notebook dependencies by hand. The same errors are in the event log.</p>
+
+<h2>Protect a downstream aggregate</h2>
+<p>A silver table accepts rows with nonnegative amounts. You want valid rows to continue flowing and a count of rejected records. Which expectation behavior fits?</p>
+<details><summary>Check your reasoning</summary><p>Use ON VIOLATION DROP ROW. The pipeline emits valid records and records expectation metrics for the rows that failed.</p></details>
+
+<h2>Product reference</h2>
+<p><a href="https://docs.databricks.com/aws/en/ldp/">Spark Declarative Pipelines on Lakeflow in the Databricks documentation</a></p>

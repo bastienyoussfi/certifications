@@ -1,0 +1,101 @@
+[
+  {
+    "q": "Which option tells Auto Loader where to store and track the inferred schema?",
+    "o": [
+      "checkpointLocation",
+      "cloudFiles.schemaLocation",
+      "cloudFiles.format",
+      "mergeSchema"
+    ],
+    "a": 1,
+    "e": "schemaLocation stores the inferred schema and its evolution. checkpointLocation stores stream progress."
+  },
+  {
+    "q": "With schemaEvolutionMode = addNewColumns, a new column appears in incoming JSON. What happens?",
+    "o": [
+      "It is silently dropped",
+      "The stream fails, the schema is updated, and a restart picks up the new column",
+      "It is stored in _rescued_data and the stream continues",
+      "The table is recreated"
+    ],
+    "a": 1,
+    "e": "addNewColumns (default without a schema) fails the stream once and evolves the schema. Run under a job with retries."
+  },
+  {
+    "q": "Which mode never evolves the schema and puts unexpected fields in _rescued_data?",
+    "o": [
+      "addNewColumns",
+      "rescue",
+      "failOnNewColumns",
+      "none"
+    ],
+    "a": 1,
+    "e": "rescue keeps the schema fixed and captures new or mismatched data in _rescued_data."
+  },
+  {
+    "q": "A SQL-only team loads a few thousand CSV files per day from cloud storage and wants reruns to skip files already loaded. What fits?",
+    "o": [
+      "COPY INTO",
+      "INSERT INTO ... SELECT from files",
+      "Lakehouse Federation",
+      "CREATE VIEW"
+    ],
+    "a": 0,
+    "e": "COPY INTO is a SQL command that is idempotent and suits thousands of files."
+  },
+  {
+    "q": "Which Auto Loader file detection mode avoids listing very large directories by using cloud event queues?",
+    "o": [
+      "Directory listing",
+      "File notification",
+      "Trigger once",
+      "Complete mode"
+    ],
+    "a": 1,
+    "e": "File notification mode uses cloud notifications (or UC managed file events) instead of listing."
+  },
+  {
+    "q": "You must ingest Salesforce objects and SQL Server tables incrementally with minimal code and maintenance into Unity Catalog. What should you use?",
+    "o": [
+      "Custom JDBC notebooks",
+      "COPY INTO",
+      "Lakeflow Connect managed connectors",
+      "Delta Sharing"
+    ],
+    "a": 2,
+    "e": "Managed connectors handle auth, incremental reads, CDC and schema changes, landing data in UC streaming tables."
+  },
+  {
+    "q": "What extra component do Lakeflow Connect database connectors (e.g. SQL Server) need, compared with SaaS connectors?",
+    "o": [
+      "An ingestion gateway that reads the change log and stages changes",
+      "A SQL warehouse",
+      "A Delta Sharing recipient",
+      "An init script"
+    ],
+    "a": 0,
+    "e": "Database connectors use an ingestion gateway on classic compute to capture changes, then a serverless ingestion pipeline applies them."
+  },
+  {
+    "q": "An Auto Loader stream with cloudFiles.format = json produces only STRING columns. Which change makes Auto Loader infer numeric and boolean types?",
+    "o": [
+      "Set cloudFiles.schemaLocation",
+      "Set cloudFiles.inferColumnTypes to true",
+      "Switch to directory listing mode",
+      "Set mergeSchema on the writer"
+    ],
+    "a": 1,
+    "e": "JSON and CSV columns are inferred as strings unless inferColumnTypes is true (or a schema or schemaHints are given). schemaLocation only stores the inferred schema."
+  },
+  {
+    "q": "The source location has no notification service configured. Which file discovery method can Auto Loader use with storage read/list access alone?",
+    "o": [
+      "File notification using a newly created SNS subscription",
+      "Classic notifications backed by a new SQS queue",
+      "Directory listing of the source path",
+      "Reading the sink table history to discover file names"
+    ],
+    "a": 2,
+    "e": "Directory listing enumerates objects through storage APIs. Notification modes need event delivery or managed file events. Sink table history cannot discover files that have never been ingested."
+  }
+]

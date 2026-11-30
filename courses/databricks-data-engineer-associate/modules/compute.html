@@ -1,0 +1,122 @@
+<h2>How a Spark cluster is built</h2>
+<p>A cluster has one <b>driver</b> node (runs your notebook code, plans work, collects results) and zero or more <b>worker</b> nodes, each running an <b>executor</b> that processes tasks in parallel. A <b>single-node</b> cluster has a driver and no workers; Spark runs locally on the driver.</p>
+
+<h2>The compute types</h2>
+<figure class="shot"><a href="/screenshots/compute-tabs.png" target="_blank" rel="noopener"><img src="/screenshots/compute-tabs.png" alt="Tabs of the Compute page" loading="lazy" width="1326" height="345"></a><figcaption><b>In the UI.</b> The Compute page has one tab per compute family: <b>Serverless</b>, <b>All-purpose compute</b>, <b>Job compute</b>, <b>SQL warehouses</b>, <b>Pools</b> and <b>Policies</b> (plus AI Search, Apps and Lakebase, which are outside this exam).</figcaption></figure>
+<div class="tbl"><table>
+<tr><th>Compute</th><th>Use it for</th><th>Key traits</th></tr>
+<tr><td><b>All-purpose (interactive) cluster</b></td><td>Interactive development in notebooks, shared by several users</td><td>Created manually, can be restarted, stays up until auto-termination. Highest DBU rate. Do not use for production jobs.</td></tr>
+<tr><td><b>Job cluster</b></td><td>Scheduled production jobs</td><td>Created by Lakeflow Jobs when a run starts and terminated when it ends. Cannot be restarted. Lower DBU rate. Isolates each run.</td></tr>
+<tr><td><b>SQL warehouse</b></td><td>SQL queries, BI tools, dashboards, analysts</td><td>Types: <b>Serverless</b>, <b>Pro</b>, <b>Classic</b>. Photon always on. Sized in T-shirt sizes (2X-Small to 4X-Large). Scales by adding clusters for concurrency.</td></tr>
+<tr><td><b>Serverless compute</b> for notebooks, jobs and pipelines</td><td>Most new workloads</td><td>No cluster configuration, starts in seconds, autoscaling managed by Databricks, billed only while running. You cannot set most Spark configs or install init scripts.</td></tr>
+<tr><td><b>Instance pools</b></td><td>Faster startup of classic clusters</td><td>Keep idle, ready VMs. Databricks charges no DBUs for idle pool instances, but the cloud provider still bills the VMs.</td></tr>
+</table></div>
+<div class="call exam"><b class="h">Exam pattern</b>
+<ul>
+<li>Many analysts running ad hoc SQL, fast startup, concurrency, controlled cost: <b>serverless SQL warehouse with autoscaling</b>.</li>
+<li>Nightly scheduled ETL notebook: <b>job compute</b> (or serverless jobs), not an all-purpose cluster.</li>
+<li>Team exploring data in notebooks together: <b>all-purpose cluster</b> or serverless notebook compute.</li>
+<li>Small single-user experimentation, ML on one machine: <b>single node</b>.</li>
+</ul></div>
+<div class="call exam"><b class="h">Exam pattern: which tool runs on which compute</b><p>The <b>SQL editor</b>, dashboards and alerts run on <b>SQL warehouses</b>, not on all-purpose clusters. Notebooks attach to all-purpose clusters, serverless compute or SQL warehouses (SQL cells only). <b>Databricks Connect</b> lets an IDE such as VS Code run Spark code on a Databricks cluster or serverless compute.</p></div>
+
+<h2>SQL warehouse types</h2>
+<figure class="shot"><a href="/screenshots/sql-warehouse-create.png" target="_blank" rel="noopener"><img src="/screenshots/sql-warehouse-create.png" alt="New SQL warehouse dialog" loading="lazy" width="836" height="460"></a><figcaption><b>In the UI.</b> The <b>New SQL warehouse</b> dialog holds the whole decision: <b>Cluster size</b> (T-shirt size with its DBU/h), <b>Auto stop</b> after N idle minutes, <b>Scaling</b> (min and max clusters, for concurrency) and <b>Type</b> (Serverless, Pro or Classic).</figcaption></figure>
+<div class="tbl"><table>
+<tr><th>Type</th><th>Startup</th><th>Features</th></tr>
+<tr><td>Serverless</td><td>Seconds</td><td>Photon, Predictive I/O, Intelligent Workload Management, fastest autoscaling. Recommended.</td></tr>
+<tr><td>Pro</td><td>Minutes</td><td>Photon, Predictive I/O, runs in your account</td></tr>
+<tr><td>Classic</td><td>Minutes</td><td>Photon only, entry level</td></tr>
+</table></div>
+<p>A warehouse has a <b>size</b> (power per cluster, affects single-query speed) and <b>min/max clusters</b> (scaling for many concurrent queries). Queries queue when all clusters are busy.</p>
+<p>The default SQL warehouse in a new workspace is the <b>Serverless Starter Warehouse</b>; its edit page shows its DBU/h for the chosen size.</p>
+
+<h2>Serverless limits worth knowing</h2>
+<p>Serverless compute for notebooks and jobs removes cluster configuration, and that comes with limits:</p>
+<ul>
+<li><b>Languages:</b> serverless notebooks and jobs are built for Python and SQL. R is not supported, and Scala support arrived late (check the current docs). If a cell fails with "not supported by serverless compute", run it on a classic cluster.</li>
+<li><b>Environment panel:</b> serverless notebooks pick an <b>environment version</b> and list dependencies in the Environment side panel instead of cluster libraries.</li>
+<li><b>Serverless jobs performance:</b> standard mode accepts a few minutes of startup latency for lower cost; performance-optimized mode starts quickly. A simple job taking several minutes on serverless is usually startup time, not your code.</li>
+</ul>
+
+<h2>Configuration options on classic clusters</h2>
+<figure class="shot"><a href="/screenshots/compute-create.png" target="_blank" rel="noopener"><img src="/screenshots/compute-create.png" alt="Create new compute form" loading="lazy" width="1402" height="681"></a><figcaption><b>In the UI.</b> The <b>Create new compute</b> form for a classic all-purpose cluster: policy (Unrestricted here), Databricks runtime (18 LTS), the <b>Photon acceleration</b> checkbox, worker type, min and max workers with <b>Enable autoscaling</b>, the <b>Single node</b> checkbox, <b>Terminate after</b> N minutes of inactivity, and tags. The Summary panel on the right gives the estimated price in <b>DBU/h</b>, a number of units and not dollars.</figcaption></figure>
+<figure class="shot"><a href="/screenshots/compute-access-mode.png" target="_blank" rel="noopener"><img src="/screenshots/compute-access-mode.png" alt="Advanced section of the compute form showing access mode" loading="lazy" width="830" height="280"></a><figcaption><b>In the UI.</b> The <b>Advanced</b> section of the same form: <b>Access mode</b> (Auto or Manual, here Standard, formerly Shared), then Instances, Spark (configs), Logging (log delivery) and <b>Init scripts</b>.</figcaption></figure>
+<ul>
+<li><b>Access mode:</b> <b>Standard</b> (formerly Shared): many users, user isolation, Unity Catalog enforced, Python and SQL (Scala supported on recent runtimes). <b>Dedicated</b> (formerly Single user): assigned to one user or one group, supports all languages and features like RDD APIs and ML runtimes. <b>No isolation shared</b> is legacy and has no Unity Catalog support.</li>
+<li><b>Databricks Runtime (DBR):</b> the image of Spark plus libraries. Prefer an <b>LTS</b> (long-term support) version for production. Pin the same Databricks Runtime version across clusters and jobs for <b>reproducibility</b>. Special runtimes exist for ML: the <b>ML runtime</b> adds ML libraries (the Genomics runtime in older material is retired). Photon is a checkbox.</li>
+<li><b>Autoscaling:</b> min and max workers. Spark adds workers when tasks back up and removes idle ones.</li>
+<li><b>Auto termination:</b> stop an all-purpose cluster after N idle minutes. Saves the most money for interactive clusters.</li>
+<li><b>Instance types:</b> general purpose, memory optimized (large joins, caching), compute optimized, storage optimized (disk caching), GPU (deep learning).</li>
+<li><b>Spot instances</b> for workers: much cheaper, can be reclaimed by the cloud. Keep the driver on-demand.</li>
+<li><b>Cluster policies:</b> admin-defined rules limiting what users can configure (max size, allowed types, required tags). Used for cost control and governance.</li>
+<li><b>Init scripts:</b> shell scripts run on each node at startup (install system packages). A failing init script makes the cluster fail to start.</li>
+<li><b>Libraries:</b> install PyPI, Maven or wheel libraries on the cluster, or notebook-scoped with <code>%pip install</code>.</li>
+<li><b>Advanced options</b> include cluster <b>log delivery</b> path and init scripts. The JSON view shows the API definition, for example <code>"data_security_mode": "DATA_SECURITY_MODE_AUTO"</code>, <code>"kind": "CLASSIC_PREVIEW"</code>, and Photon enabled.</li>
+</ul>
+
+<h3>Default compute policies</h3>
+<p>The buttons "Create with Personal Compute" and similar simply pre-select a <b>compute policy</b> (cluster policy). Policies work like IAM policies for compute: they restrict node types, Databricks Runtime versions, number of workers, access mode, pools and tags. Default policy families:</p>
+<div class="tbl"><table>
+<tr><th>Policy</th><th>What it gives</th></tr>
+<tr><td>Unrestricted</td><td>Every option available (admins, or users with the unrestricted cluster creation entitlement)</td></tr>
+<tr><td>Personal Compute</td><td>Single node (0 workers), one user, minimal configuration. For small to medium data and libraries like pandas and scikit-learn</td></tr>
+<tr><td>Power User Compute</td><td>Single user, multi-node with autoscaling, for heavier individual work</td></tr>
+<tr><td>Shared Compute</td><td>Multi-node, several users of a workspace, standard (shared) access mode</td></tr>
+<tr><td>Legacy Shared Compute</td><td>Older shared mode without Unity Catalog, kept for compatibility</td></tr>
+</table></div>
+
+<h3>Photon in more detail</h3>
+<ul>
+<li>Enabled by default on compute running Databricks Runtime 9.1 LTS and above, and always on for SQL warehouses and serverless notebooks, jobs and pipelines. On classic clusters it is the <b>Photon acceleration</b> checkbox (Compute, Create compute).</li>
+<li>Speeds up scans, joins (it uses hash joins in place of sort-merge joins), aggregations, and Delta and Parquet writes. Benefits Spark SQL and DataFrame code, with no code change.</li>
+<li>It has some unsupported operations, which simply fall back to the standard Spark engine.</li>
+<li>Photon is on by default in new compute forms but raises the DBU rate on classic compute and does not speed up every workload (for example Python UDF-heavy or RDD code).</li>
+</ul>
+
+<h3>Instance pools in more detail</h3>
+<ul>
+<li>A pool is a set of idle, ready-to-use cloud instances. Clusters attached to the pool take nodes from it, so cluster start and autoscaling are faster.</li>
+<li>If the pool has no idle instance, it expands by requesting a new instance from the cloud provider. When a cluster releases an instance, it returns to the pool for another cluster to use.</li>
+<li>Only clusters attached to a pool can use its idle instances.</li>
+<li>Idle instances cost cloud VM fees but no DBUs.</li>
+<li>If the workload supports serverless compute, Databricks recommends serverless instead of pools.</li>
+</ul>
+
+<h2>The cluster pages in the UI</h2>
+<ul>
+<li>Visibility: the Compute list shows only clusters you have permission on; filter by "Created by me", all, running or terminated.</li>
+<li>Cluster tabs: <b>Configuration</b>, <b>Libraries</b> (install from Workspace, Volumes, PyPI, Maven and more, then restart if needed), <b>Event log</b> (created, running, terminated due to inactivity, resized), <b>Spark UI</b>, <b>Driver logs</b>, <b>Metrics</b> (CPU, memory).</li>
+<li>Permissions on a cluster: <b>Can Attach To</b>, <b>Can Restart</b>, <b>Can Manage</b>.</li>
+</ul>
+
+<h2>Cluster lifecycle: restart vs terminate vs delete</h2>
+<div class="tbl"><table>
+<tr><th>Action</th><th>Effect</th><th>Use it when</th></tr>
+<tr><td>Restart</td><td>Reboots driver and workers, clears variables and cache, keeps configuration, reinstalls cluster libraries</td><td>Broken library state or runtime errors, after changing libraries or Spark config</td></tr>
+<tr><td>Terminate</td><td>Stops all VMs, ends all sessions and running commands, stops DBU and VM billing, keeps configuration</td><td>Work is finished or the cluster is idle (auto termination does this for you)</td></tr>
+<tr><td>Delete</td><td>Removes the cluster and its configuration permanently</td><td>You will not use it again</td></tr>
+</table></div>
+<ul>
+<li>Restarting a cluster clears all variables and cached data, and detaches notebooks' state.</li>
+<li>Terminated clusters keep their configuration and can be started again. All-purpose cluster configurations are kept for 30 days after termination unless pinned.</li>
+<li>A running but idle classic cluster still bills DBUs and VM time. A terminated cluster does not bill compute.</li>
+</ul>
+
+<h2>Cost model</h2>
+<p>You pay in <b>DBUs</b> (Databricks Units), a normalized unit of processing per hour. The DBU rate depends on compute type: jobs compute is cheaper than all-purpose; SQL and serverless have their own rates. For classic compute you <b>also</b> pay your cloud provider for VMs. For serverless, the DBU price includes the infrastructure. Track spend with the <code>system.billing.usage</code> system table, and attribute it with <b>tags</b> on clusters, jobs and warehouses.</p>
+<h3>Cost details in the UI</h3>
+<ul>
+<li>The create compute form shows an estimated <b>DBU/hour</b> (for example 0.75 DBU/h for an Azure DS3_v2 node, 1 DBU/h for an AWS i3.xlarge). That is a number of units, not dollars. Cost = DBUs x price per DBU (depends on compute type, tier and cloud) + the cloud VM price on classic compute.</li>
+<li><b>DSU</b> (Databricks Storage Unit) is the billing unit for Databricks-managed storage, the storage counterpart of the DBU.</li>
+<li>Databricks publishes a pricing calculator on its pricing page.</li>
+<li>Account console &gt; <b>Usage</b>: the <b>usage dashboard</b> (an AI/BI dashboard on system billing tables, imported into a workspace) replaces the legacy <b>Consumption</b> page.</li>
+<li><b>Budgets</b> (account console): name, workspace scope, optional tags, amount in USD, email recipients (comma separated). An email is sent when spend reaches the amount. Budgets alert only; they do not stop compute.</li>
+</ul>
+
+<h2>Split two workloads</h2>
+<p>A team runs a nightly Python ETL job and serves independent dashboard queries every morning. Choose compute for each and specify when you would release it.</p>
+<details><summary>Check your reasoning</summary><p>Run the notebook on job or serverless job compute. Use a SQL warehouse for the dashboards and configure auto-stop for idle periods.</p></details>
+
+<h2>Product reference</h2>
+<p><a href="https://docs.databricks.com/aws/en/compute/">Compute options in the Databricks documentation</a></p>

@@ -1,0 +1,99 @@
+<h2>The three-level namespace</h2>
+<figure class="shot"><a href="/screenshots/catalog-explorer.png" target="_blank" rel="noopener"><img src="/screenshots/catalog-explorer.png" alt="Catalog Explorer showing the samples.nyctaxi.trips table" loading="lazy" width="1402" height="678"></a><figcaption><b>In the UI.</b> Catalog Explorer on <code>samples.nyctaxi.trips</code>. The tree on the left reads catalog (<code>samples</code>), schema (<code>nyctaxi</code>), table (<code>trips</code>). The table page has the tabs Overview, Sample Data, Details, Permissions, History, Lineage, Insights and Quality, and the right panel shows the owner, the type (<b>Managed</b>) and the data source (<b>Delta</b>).</figcaption></figure>
+<p>Every Unity Catalog object is addressed as <code>catalog.schema.object</code>, for example <code>main.sales.orders</code>. <code>USE CATALOG main; USE SCHEMA sales;</code> sets defaults. Schema and database are synonyms (<code>CREATE SCHEMA</code> = <code>CREATE DATABASE</code>). The legacy per-workspace metastore appears as the catalog <code>hive_metastore</code>.</p>
+<p>Each Unity Catalog-enabled workspace has a <b>default catalog</b> (set by an admin). Unqualified names resolve to it unless you run <code>USE CATALOG</code>.</p>
+<p>If a statement fails with "the operation attempted to use Hive metastore, which is disabled", no current catalog is set and the workspace has legacy Hive metastore access turned off. Run <code>USE CATALOG main;</code> or fully qualify names.</p>
+
+<h2>Managed vs external tables (summary)</h2>
+<div class="tbl"><table>
+<tr><th></th><th>Managed</th><th>External</th></tr>
+<tr><td>Data location</td><td>Unity Catalog's managed storage for the metastore, catalog or schema</td><td>A path you give with <code>LOCATION</code>, inside a registered external location</td></tr>
+<tr><td><code>DROP TABLE</code></td><td>Removes the table from the active catalog. Data files are deleted after the configured recovery period (7 days by default). During that period, use <code>UNDROP TABLE</code>.</td><td>Deletes metadata only; files remain</td></tr>
+<tr><td>Formats</td><td>Delta (or Iceberg)</td><td>Delta, Parquet, CSV, JSON, Avro, ORC, text</td></tr>
+<tr><td>Optimization</td><td>Predictive optimization, automatic features</td><td>You manage maintenance</td></tr>
+<tr><td>Recommended</td><td>Yes, the default</td><td>When other tools must read the same path or data must stay in a given location</td></tr>
+</table></div>
+<pre><code>CREATE TABLE main.sales.orders (id BIGINT, amount DECIMAL(10,2));            -- managed
+CREATE TABLE main.sales.orders_ext (id BIGINT, amount DECIMAL(10,2))
+  LOCATION 's3://acme-data/sales/orders';                                  -- external</code></pre>
+<p>"Unmanaged table" is the older Hive term for an <b>external</b> table. In Unity Catalog a table's storage is either managed or external.</p>
+<p>Conversions between them are covered in <a href="./unity-catalog">Unity Catalog</a>.</p>
+<h3>Tables over files</h3>
+<p>An external table can sit directly on files in another format:</p>
+<pre><code>CREATE TABLE main.raw.orders_csv (id INT, amount DOUBLE)
+USING CSV
+OPTIONS (header 'true', delimiter ',')
+LOCATION 's3://acme-data/raw/orders/';      -- external, non-Delta: no ACID, no time travel</code></pre>
+
+<h2>Foreign tables and catalog types</h2>
+<p>Besides <b>standard</b> catalogs, Unity Catalog has <b>foreign</b> catalogs (Lakehouse Federation) and <b>shared</b> catalogs (Delta Sharing, <a href="./unity-catalog">Unity Catalog</a>). A foreign catalog (Lakehouse Federation) mirrors a database in an external system such as PostgreSQL or Snowflake. Its tables are <b>foreign tables</b>: read-only from Databricks.</p>
+<div class="tbl"><table>
+<tr><th></th><th>Managed</th><th>External</th><th>Foreign</th></tr>
+<tr><td>Data lives in</td><td>UC managed storage</td><td>Your cloud path</td><td>The external system</td></tr>
+<tr><td>Read/write from Databricks</td><td>Read and write</td><td>Read and write</td><td>Read only</td></tr>
+<tr><td>Automatic optimization</td><td>Yes (predictive optimization)</td><td>No, you manage it</td><td>No</td></tr>
+</table></div>
+
+<h2>Comments and generated columns</h2>
+<pre><code>CREATE TABLE main.sales.tx (
+  id BIGINT COMMENT 'Transaction id',
+  amount DECIMAL(10,2) COMMENT 'Amount in EUR'
+) COMMENT 'Financial transactions by id';
+ALTER TABLE main.sales.tx ALTER COLUMN amount COMMENT 'Amount in EUR, tax included';</code></pre>
+<p>Comments appear in Catalog Explorer and help discovery and governance.</p>
+<div class="call exam"><b class="h">Generated columns gotcha</b><p>Delta generated columns (<code>GENERATED ALWAYS AS (expr)</code>) are always computed on write and stored. There is no VIRTUAL or STORED keyword in Databricks, and the expression must be deterministic, so <code>current_date()</code> cannot be used (an "age" column cannot be generated).</p></div>
+
+<h2>Views</h2>
+<div class="tbl"><table>
+<tr><th>Object</th><th>Stores data?</th><th>Lifetime and scope</th></tr>
+<tr><td><b>View</b> <code>CREATE VIEW</code></td><td>No. Saved query, recomputed at each read.</td><td>Permanent object in a schema, governed by Unity Catalog</td></tr>
+<tr><td><b>Temporary view</b> <code>CREATE TEMP VIEW</code>, <code>df.createOrReplaceTempView</code></td><td>No</td><td>Current Spark session only (one notebook). Not registered in the catalog.</td></tr>
+<tr><td><b>Global temporary view</b> <code>CREATE GLOBAL TEMP VIEW</code></td><td>No</td><td>All notebooks on the same cluster, until the cluster restarts. Read via <code>global_temp.view_name</code>. Not supported on serverless.</td></tr>
+<tr><td><b>Materialized view</b> <code>CREATE MATERIALIZED VIEW</code></td><td>Yes, precomputed results</td><td>Permanent. Refreshed on a schedule or by a pipeline, incrementally when possible. Runs on serverless.</td></tr>
+<tr><td><b>Streaming table</b> <code>CREATE STREAMING TABLE</code></td><td>Yes</td><td>Permanent Delta table fed by a stream; processes each input row once. Ideal for append-only ingestion.</td></tr>
+</table></div>
+<pre><code>CREATE OR REPLACE VIEW main.gold.v_revenue AS
+SELECT country, SUM(amount) AS revenue FROM main.silver.orders GROUP BY country;
+
+CREATE MATERIALIZED VIEW main.gold.mv_daily_revenue
+  SCHEDULE EVERY 1 HOUR
+AS SELECT order_date, SUM(amount) AS revenue FROM main.silver.orders GROUP BY order_date;
+REFRESH MATERIALIZED VIEW main.gold.mv_daily_revenue;
+
+CREATE OR REFRESH STREAMING TABLE main.bronze.raw_events
+  SCHEDULE EVERY 15 MINUTES
+AS SELECT * FROM STREAM read_files('/Volumes/main/raw/events/', format =&gt; 'json');</code></pre>
+<h3>Metric views</h3>
+<p>A <b>metric view</b> defines reusable business metrics (measures and dimensions, for example revenue by region) once, centrally, in Unity Catalog, so every dashboard, Genie space and query uses the same definition.</p>
+
+<h2>Choosing a gold-layer object <span class="tag new">New exam</span></h2>
+<div class="tbl"><table>
+<tr><th>Need</th><th>Choose</th></tr>
+<tr><td>Always-current logic, cheap to compute, or a security layer over a table</td><td><b>View</b></td></tr>
+<tr><td>Expensive aggregation or join read often by dashboards; fresh within a refresh interval</td><td><b>Materialized view</b></td></tr>
+<tr><td>Continuous append of new events with low latency, each record processed once</td><td><b>Streaming table</b></td></tr>
+<tr><td>Full control of writes (MERGE, custom jobs), or results produced by a job</td><td><b>Table</b></td></tr>
+</table></div>
+<div class="call exam"><b class="h">Key distinctions</b><ul>
+<li>A view stores nothing, so it always shows current data but costs compute at each query.</li>
+<li>A materialized view stores results and can be stale until refreshed. Updates and deletes in the source are reflected at refresh (it recomputes, incrementally when possible).</li>
+<li>A streaming table assumes append-only sources. Updates or deletes in the source do not flow through automatically.</li></ul></div>
+
+<h2>Useful inspection commands</h2>
+<pre><code>SHOW CATALOGS; SHOW SCHEMAS IN main; SHOW TABLES IN main.sales; SHOW VIEWS IN main.gold;
+DESCRIBE TABLE EXTENDED main.sales.orders;    -- includes Type: MANAGED / EXTERNAL
+SHOW CREATE TABLE main.sales.orders;
+COMMENT ON TABLE main.sales.orders IS 'One row per order';
+ALTER TABLE main.sales.orders SET TAGS ('domain' = 'sales');</code></pre>
+<p>The same commands at schema level, with pattern matching:</p>
+<pre><code>DESCRIBE SCHEMA EXTENDED main.todos;      -- schema metadata (owner, location, properties); does NOT list tables
+SHOW TABLES IN main.todos;                -- list tables
+SHOW TABLE EXTENDED IN main.todos LIKE 'comp*';   -- details for every table matching a pattern
+SHOW CREATE TABLE main.todos.completions; -- reveals identity, defaults and constraints</code></pre>
+
+<h2>Choose a dashboard object</h2>
+<p>A dashboard aggregates 18 months of orders and can be an hour behind. Several teams refresh the same report throughout the day. Which object would avoid rerunning the aggregation on every read?</p>
+<details><summary>Check your reasoning</summary><p>Use a materialized view and schedule a refresh compatible with the freshness target. Reads then use the stored result.</p></details>
+
+<h2>Product reference</h2>
+<p><a href="https://docs.databricks.com/aws/en/tables/">Databricks tables in the Databricks documentation</a></p>

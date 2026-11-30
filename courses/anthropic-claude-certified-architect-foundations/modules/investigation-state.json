@@ -1,0 +1,68 @@
+[
+  {
+    "task": "1.6",
+    "q": "A shipment bug may originate in the importer or the renderer. What determines the next investigation step?",
+    "o": [
+      "The alphabetical order of files in the repository",
+      "A fixed requirement to rewrite both components",
+      "Which boundary first shows a wrong timestamp in a traced example"
+    ],
+    "a": 2,
+    "e": "Intermediate evidence helps select the next test for an open-ended fault."
+  },
+  {
+    "task": "1.6",
+    "q": "A per-file review passes but the export uses seconds where the reader expects milliseconds. Which review pass is missing?",
+    "o": [
+      "A second pass over comment spelling",
+      "A confidence average across the individual reviews",
+      "A cross-component contract check"
+    ],
+    "a": 2,
+    "e": "The incompatible assumption exists at the interface between two otherwise coherent files."
+  },
+  {
+    "task": "1.7",
+    "q": "Two teams want to explore independent fixes using the same verified investigation. Which action preserves a common starting point?",
+    "o": [
+      "Append both plans to the same evolving conversation",
+      "Discard the original investigation and re-enter it from memory",
+      "Fork the session at the verified checkpoint"
+    ],
+    "a": 2,
+    "e": "Forking retains the checkpoint while separating subsequent reasoning."
+  },
+  {
+    "task": "1.7",
+    "q": "A resumed session refers to files removed in a wholesale rewrite. Which restart input is most reliable?",
+    "o": [
+      "All historical tool output labeled as current",
+      "The last assistant answer without its sources",
+      "A fresh summary of verified facts, current revision, and open questions"
+    ],
+    "a": 2,
+    "e": "A fresh baseline lets the investigation re-establish file evidence against the new revision."
+  },
+  {
+    "task": "1.6",
+    "q": "A review must inspect every changed adapter, but an intermittent failure has an unknown origin. What design fits both tasks?",
+    "o": [
+      "Use the same exhaustive fixed adapter sequence for each incident",
+      "Let each local reviewer certify the cross-adapter interface it assumes other files implement",
+      "Use repeatable local and integration passes for the review, and branch the incident investigation from observed failures"
+    ],
+    "a": 2,
+    "e": "The review has known phases and cross-file obligations. Discovery in the incident determines which dependency deserves the next task."
+  },
+  {
+    "task": "1.7",
+    "q": "A named session recorded revision R5. Only one imported configuration changed in R6. How can the next session use prior work reliably?",
+    "o": [
+      "Resume the named session, identify the changed configuration and recheck findings that depended on it",
+      "Fork the old conversation and trust all earlier tool results because its history is immutable",
+      "Re-read every file from scratch without identifying the dependency that changed"
+    ],
+    "a": 0,
+    "e": "Targeted invalidation preserves still-valid findings while checking the part the new configuration could affect."
+  }
+]

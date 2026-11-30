@@ -1,0 +1,77 @@
+[
+  {
+    "q": "A global site repeatedly fetches the same large public object from the origin after simultaneous edge misses. Which feature merits measurement?",
+    "o": [
+      "A separate origin copy for every GET without caching",
+      "A unique random cache key per viewer",
+      "CloudFront Origin Shield and a stable cache key",
+      "Shorter TTLs on immutable downloads"
+    ],
+    "a": 2,
+    "e": "A shared shielding layer can collapse origin fetches. Its own request cost must be compared with avoided origin work.",
+    "task": "3.2",
+    "skills": [
+      "3.2.1"
+    ]
+  },
+  {
+    "q": "A same-Region S3 export from private workers dominates NAT processing charges. Which change isolates that cost without removing vendor internet access?",
+    "o": [
+      "Move the workers into another Region",
+      "Buy a second NAT gateway for identical export traffic",
+      "Remove their default route to the public vendor",
+      "Associate an S3 gateway endpoint with the workers’ route tables"
+    ],
+    "a": 3,
+    "e": "The S3-specific route can divert eligible bytes while other destinations retain NAT egress.",
+    "task": "3.2",
+    "skills": [
+      "3.2.2"
+    ]
+  },
+  {
+    "q": "Only signed invoices need a live regional copy. Temporary render files outnumber invoices ten to one. What should be priced first?",
+    "o": [
+      "Replicate every temporary object to all Regions by default",
+      "Disable invoice replication and assume raw storage durability provides regional recovery",
+      "Filter replication to the eligible invoice objects and verify the recovery inventory",
+      "Keep all replicas indefinitely regardless of retention"
+    ],
+    "a": 2,
+    "e": "A scoped rule retains the required recovery set without multiplying irrelevant writes and storage.",
+    "task": "3.2",
+    "skills": [
+      "3.2.3"
+    ]
+  },
+  {
+    "q": "Two teams need one private API, with substantial endpoint hours but few monthly GB. What should the estimate include?",
+    "o": [
+      "AZ endpoint hours, processed bytes and only the transit/NAT costs actually avoided",
+      "All shared NAT hourly charges even if NAT remains in use",
+      "Only the interface endpoint’s per-GB charge",
+      "A presumption that all private connectivity is free"
+    ],
+    "a": 0,
+    "e": "Incremental fixed charges can dominate low-volume designs, and shared costs may remain.",
+    "task": "3.2",
+    "skills": [
+      "3.2.4"
+    ]
+  },
+  {
+    "q": "A retriever sends large documents between two application Regions before calling a model. How should the team evaluate savings from an inference profile?",
+    "o": [
+      "Price the application data hops separately and benchmark eligible inference paths within residency constraints",
+      "Choose the cheapest Region even when the contract excludes processing there",
+      "Multiply only output-token prices by document size",
+      "Assume the profile eliminates existing inter-Region S3/application transfers"
+    ],
+    "a": 0,
+    "e": "Routing model requests does not erase earlier data movements in the application's own path.",
+    "task": "3.2",
+    "skills": [
+      "3.2.5"
+    ]
+  }
+]

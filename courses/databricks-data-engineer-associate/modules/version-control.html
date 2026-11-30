@@ -1,0 +1,156 @@
+<h2>Git vocabulary you should know</h2>
+<p>Git is a <b>distributed version control system</b>: every clone holds the full history, so you can commit locally and exchange commits with a remote.</p>
+<div class="tbl"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Repository</td><td>The container for a codebase and its full history</td></tr>
+<tr><td>Commit</td><td>A recorded set of changes (one or many files) with a message</td></tr>
+<tr><td>Branch</td><td>An independent line of development for isolated changes. The default branch is usually <code>main</code> (formerly <code>master</code>)</td></tr>
+<tr><td>Remote</td><td>A named reference to a copy of the repo hosted elsewhere (GitHub, GitLab, Azure DevOps) used to exchange commits</td></tr>
+<tr><td>Clone</td><td>Create a full local copy of a remote repo, including history</td></tr>
+<tr><td>Checkout</td><td>Switch to another branch or commit</td></tr>
+<tr><td>Stage (add)</td><td>Select which changes go into the next commit. In a Databricks Git folder you tick the changed files in the Git dialog</td></tr>
+<tr><td>Fetch</td><td>Download remote commits without changing your branch</td></tr>
+<tr><td>Pull</td><td>Fetch and merge remote changes into your current branch</td></tr>
+<tr><td>Push</td><td>Upload your local commits to the remote</td></tr>
+<tr><td>Merge</td><td>Combine the histories of two branches</td></tr>
+<tr><td>Reset</td><td>Discard or undo local changes</td></tr>
+</table></div>
+
+<h2>Git folders (formerly Repos)</h2>
+<p>A <b>Git folder</b> is a workspace folder linked to a remote Git repository: GitHub, GitLab, Azure DevOps, Bitbucket, AWS CodeCommit and others. You authenticate with a personal access token or a Databricks GitHub App, set under User settings, Linked accounts.</p>
+<h3>Setting up a Git folder in practice</h3>
+<figure class="shot"><a href="/screenshots/git-folder-create.png" target="_blank" rel="noopener"><img src="/screenshots/git-folder-create.png" alt="Create Git folder dialog" loading="lazy" width="836" height="338"></a><figcaption><b>In the UI.</b> Workspace, Create, <b>Git folder</b>: paste the repository URL, pick the Git provider, name the folder. <b>Sparse checkout mode</b> clones only part of a large repository.</figcaption></figure>
+<ul>
+<li>Create one from <b>Workspace, Create, Git folder</b> (or New, Git folder). Git folders can live anywhere in the workspace; there is no longer a separate top-level Repos area to look in.</li>
+<li>Paste the repository's <b>HTTPS</b> URL. Private repositories need authentication: link GitHub through the Databricks GitHub App or a personal access token.</li>
+<li><b>Sparse checkout</b> clones only selected subdirectories of a large repository.</li>
+<li>Error "GitHub account does not have access" for an organization repository: the Databricks GitHub App must be installed on that organization or repository by someone with admin rights on it.</li>
+<li>Git is attached at the folder level. To version an existing notebook, move it into the Git folder, then commit and push from the Git dialog.</li>
+<li>"Save now" in a notebook creates a <b>revision</b> in its version history, not a Git commit.</li>
+</ul>
+<h3>What you can do in the UI</h3>
+<ul>
+<li><b>Clone</b> a remote repo into a Git folder.</li>
+<li><b>Create a branch</b> and <b>switch</b> branches from the Git dialog (branch name button at the top of a notebook or folder).</li>
+<li>See changed files, write a message, <b>commit and push</b> in one step.</li>
+<li><b>Pull</b> remote changes. Resolve <b>merge conflicts</b> in the UI.</li>
+<li><b>Merge</b> and <b>rebase</b> branches; <b>reset</b> to discard local changes.</li>
+<li><b>Create a pull request:</b> the Git dialog links to the Git provider, where the PR is opened, reviewed and merged. Code review happens in the provider, not Databricks.</li>
+</ul>
+<div class="call exam"><b class="h">Exam focus</b><p>The development workflow: create a feature branch in a Git folder, edit notebooks, commit and push, open a PR in the Git provider, merge to main, then CI/CD deploys. Notebooks are stored in Git as source files (<code>.py</code> with <code># Databricks notebook source</code> header, or <code>.ipynb</code>), so diffs are readable.</p></div>
+<p>Typical layout: each developer has their own Git folder under their user folder for development. Production code is deployed by automation, not edited by hand in production.</p>
+
+<h2>Git folders vs notebook revision history</h2>
+<p>The video reports at least one exam question comparing Databricks Repos (now Git folders) with "native notebook versioning". In Databricks this means the revision history every notebook keeps automatically.</p>
+<div class="tbl"><table>
+<tr><th></th><th>Git folders</th><th>Notebook revision history</th></tr>
+<tr><td>Scope</td><td>Whole project (notebooks, .py files, configs) in a remote Git repo</td><td>One notebook at a time</td></tr>
+<tr><td>Branching</td><td>Create, switch, merge, rebase branches</td><td>None, a single linear list of saved versions</td></tr>
+<tr><td>Collaboration</td><td>Commit, push, pull; pull requests and review in the Git provider</td><td>Restore an earlier version, add comments to a version</td></tr>
+<tr><td>CI/CD</td><td>Integrates with CI/CD tools (GitHub Actions, Azure DevOps) and bundles</td><td>No CI/CD integration</td></tr>
+<tr><td>Storage</td><td>Remote Git provider, versioned outside the workspace</td><td>Inside the workspace only</td></tr>
+</table></div>
+<div class="call exam"><b class="h">Exam framing</b><p>Choose Git folders whenever a question mentions branches, pull requests, code review, CI/CD or deploying the same code to several environments. Features such as fork, star, watch and issues belong to the Git provider (for example GitHub), not to Databricks. Authenticate with a scoped personal access token or the Databricks GitHub App, and revoke tokens you no longer need.</p></div>
+
+<h2>Declarative Automation Bundles <span class="tag new">New exam</span></h2>
+<p><b>Declarative Automation Bundles</b> (formerly Databricks Asset Bundles, DABs) define your project as code: source files plus YAML describing resources such as jobs, pipelines, dashboards, schemas and volumes. The same bundle deploys to <b>dev</b>, <b>test</b> and <b>prod</b> with environment-specific settings. This is Databricks' recommended CI/CD approach.</p>
+<h3>Anatomy of <code>databricks.yml</code></h3>
+<pre><code>bundle:
+  name: sales_etl
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Target catalog
+    default: dev_catalog
+  db_password:
+    description: Database password, supplied at deploy time
+
+resources:
+  jobs:
+    daily_sales:
+      name: daily_sales
+      tasks:
+        - task_key: ingest
+          notebook_task:
+            notebook_path: ./src/ingest.py
+            base_parameters:
+              catalog: ${var.catalog}
+        - task_key: transform
+          depends_on:
+            - task_key: ingest
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.sales_pipeline.id}
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dev-workspace.cloud.databricks.com
+  prod:
+    mode: production
+    workspace:
+      host: https://prod-workspace.cloud.databricks.com
+    variables:
+      catalog: prod_catalog
+    run_as:
+      service_principal_name: 6f1c...-sp</code></pre>
+<h3>Key concepts</h3>
+<ul>
+<li><b>Targets:</b> named environments (dev, test, prod). Settings under a target <b>override</b> the top-level settings for that target only.</li>
+<li><b>Variables:</b> declared in <code>variables</code>, used as <code>${var.name}</code>. Values can come from (highest priority first): the <code>--var="name=value"</code> CLI option, an environment variable <code>BUNDLE_VAR_name</code>, a target's <code>variables</code> override, the variable's <code>default</code>. Lookups such as <code>lookup: cluster_policy: "Prod policy"</code> resolve an object name to its ID.</li>
+<li><b>Substitutions:</b> <code>${bundle.target}</code>, <code>${workspace.current_user.userName}</code>, <code>${resources.jobs.x.id}</code>.</li>
+<li><b><code>mode: development</code></b>: prefixes resource names with <code>[dev &lt;user&gt;]</code>, pauses schedules and triggers, deploys to the user's own folder so developers do not collide.</li>
+<li><b><code>mode: production</code></b>: checks production settings, including development flags on pipelines and a target Git branch when configured. Databricks recommends a service principal as the production run identity.</li>
+<li><b>Templates:</b> <code>databricks bundle init</code> starts from a template (default Python, default SQL, pipelines, custom).</li>
+</ul>
+<div class="call exam"><b class="h">Secrets in bundles</b><p>Do not hardcode a password in <code>databricks.yml</code> or the notebook. Keep runtime credentials in a secret scope and read them through <code>dbutils.secrets.get</code>. A CI environment can set deployment-time variables with <code>BUNDLE_VAR_&lt;variable_name&gt;</code>. Interpolating a password into an ordinary job parameter would still expose it in the deployed configuration.</p></div>
+
+<h2>The Databricks CLI</h2>
+<pre><code>databricks auth login --host https://my-workspace.cloud.databricks.com   # OAuth login, saves a profile
+databricks bundle init                  # create a bundle from a template
+databricks bundle validate -t dev       # check YAML and resolve variables
+databricks bundle deploy -t dev         # upload files and create/update resources
+databricks bundle run -t dev daily_sales   # run a job or pipeline defined in the bundle
+databricks bundle summary -t prod       # show deployed resources and links
+databricks bundle destroy -t dev        # delete deployed resources and files
+databricks bundle deployment bind ...   # link an existing workspace resource to the bundle
+databricks bundle generate job --existing-job-id 123   # create bundle YAML from an existing job</code></pre>
+<p>Other CLI groups manage workspace assets directly: <code>databricks jobs</code>, <code>databricks clusters</code>, <code>databricks secrets create-scope</code> / <code>put-secret</code>, <code>databricks fs</code>, <code>databricks workspace</code>, <code>databricks repos</code>. Profiles live in <code>~/.databrickscfg</code>. In CI, authenticate as a <b>service principal</b> (OAuth machine-to-machine) using environment variables such as <code>DATABRICKS_HOST</code>, <code>DATABRICKS_CLIENT_ID</code>, <code>DATABRICKS_CLIENT_SECRET</code>.</p>
+
+<h2>Developing locally: VS Code extension and Databricks Connect</h2>
+<p><b>Databricks Connect</b> is a client library for the Databricks Runtime. You write Spark code in your IDE (VS Code, PyCharm, IntelliJ, RStudio Desktop, notebook servers, custom apps) in Python, R or Scala, and it runs on Databricks compute (a cluster or serverless). It is built on open source <b>Spark Connect</b>: a decoupled client-server architecture where the client sends DataFrame operations as unresolved logical plans to a remote Spark cluster.</p>
+<p>The <b>Databricks extension for Visual Studio Code</b> bundles Databricks Connect, authentication, bundle projects and remote runs.</p>
+<h3>What the video lab does</h3>
+<ol>
+<li>Install the <b>Databricks</b> extension from the VS Code Extensions view.</li>
+<li>Create a configuration: <b>host</b> = your workspace URL (copy it from the browser, remove the trailing slash), then choose <b>OAuth (user-to-machine)</b> or <b>Personal access token</b>, and name the profile (for example <code>dev</code>). Profiles are saved in <code>~/.databrickscfg</code>.</li>
+<li>In the video, OAuth failed twice in VS Code even though the browser said "authenticated". The fix was to generate a <b>personal access token</b> (User settings, Developer, Access tokens) and use that. Never share tokens, and revoke them when finished.</li>
+<li>Create a project: the extension runs the bundle init flow. Template <code>default-python</code>, project name with letters, numbers and underscores only, include the stub notebook and Python package, use serverless compute. If it nests a folder inside your folder, move it up one level.</li>
+<li>Select the target (<code>dev</code>) and the compute (serverless in the video).</li>
+<li>Open <code>src/&lt;project&gt;/main.py</code> and click <b>Run on Databricks</b>. The run shows up under the job runs, and the output (5 rows of the NYC taxi sample read with <code>spark.read.table</code>) comes back to VS Code. It took about 1 min 23 s on serverless.</li>
+<li>Notebooks in the project can also be run on Databricks as a workflow; each cell's output is visible in the run.</li>
+</ol>
+<pre><code>from databricks.connect import DatabricksSession
+spark = DatabricksSession.builder.serverless().getOrCreate()   # or .profile("dev")
+spark.read.table("samples.nyctaxi.trips").show(5)</code></pre>
+
+<h2>A CI/CD flow</h2>
+<ol>
+<li>Developer works on a feature branch in a Git folder and deploys with <code>bundle deploy -t dev</code> to test.</li>
+<li>They push and open a pull request.</li>
+<li>CI (for example GitHub Actions) runs <code>bundle validate</code> and unit tests, and deploys to the <b>test</b> target for integration tests.</li>
+<li>After merge to main, CD runs <code>bundle deploy -t prod</code> as a service principal.</li>
+</ol>
+<p>The same code is promoted unchanged; only target settings and variables differ.</p>
+<div class="call warn"><b class="h">Distractors to reject</b><p>Using notebook revision history as versioning, models in Unity Catalog to represent ETL jobs, or wheels in volumes alone are not the answer when a question asks for a modular way to deploy, version and orchestrate pipelines with CI/CD. The answer is bundles, versioned in Git.</p></div>
+
+<h2>Review a target change</h2>
+<p>A pull request points a production job at dev_catalog. Where should you fix the difference so the same transformation code can still run in development?</p>
+<details><summary>Check your reasoning</summary><p>Use a bundle variable for the catalog and override it in the production target. Validate the target configuration before deployment.</p></details>
+
+<h2>Product reference</h2>
+<p><a href="https://docs.databricks.com/aws/en/dev-tools/bundles/">Declarative Automation Bundles in the Databricks documentation</a></p>
