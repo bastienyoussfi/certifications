@@ -1,0 +1,106 @@
+# Strata
+
+Strata is a server-rendered study app. The course library includes AWS Certified Solutions Architect – Professional (SAP-C03), AWS Certified Solutions Architect – Associate (SAA-C03), Databricks Certified Data Engineer Associate, Claude Certified Architect – Foundations (Anthropic CCAR-F), Claude Certified Architect – Professional (Anthropic CCAR-P), and a hands-on SQL querying workshop from Strata. Search by title or topic and combine provider, course type, and level filters. The same filters are available in the mock exam directory.
+
+The AWS Professional course follows the [SAP-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html). Its [study map](courses/aws-certified-solutions-architect-professional/modules/exam-field-guide.html) identifies the lesson, quiz items and scored questions on each mock for all 21 tasks and 115 numbered skills. It includes 21 worked lessons, 124 quiz questions including orientation, five additional design reviews and two local Python labs. Each independent 180-minute mock contains 65 scored and 10 unscored questions. All 56 chapters of [freeCodeCamp’s 70-hour SAP-C02 recording](https://www.youtube.com/watch?v=hyEw7dQ9-JE) have timestamped study notes based on its complete English auto-captions. Current AWS documentation supplements the recording for SAP-C03.
+
+The AWS Associate course follows SAA-C03 guide v1.1. Its [study map](courses/aws-certified-solutions-architect-associate/modules/exam-field-guide.html) links every one of the 14 tasks to a worked case, five lesson quiz questions and the scored questions on each independent mock. Both 130-minute papers contain 50 scored questions and 15 unscored practice items. The course includes two local Python labs and a chapter review based on all 54,274 English captions from freeCodeCamp’s 50-hour course.
+
+The Claude Foundations course follows the November 2026 v1.1 exam guide. Its opening module maps all 30 tasks to worked cases, module quiz items and both mock papers. It includes a chapter-by-chapter review of freeCodeCamp’s full Architect Foundations transcript, six scenario exercises, and links to the lessons. The agent-loop and batch-processing lessons contain runnable Python replays. Each of the two independent, 120-minute practice papers has 60 questions and covers every task. The Professional course follows the guide effective December 7, 2026. Its study map links all 39 objectives to worked cases, module quiz items, and both independent 70-item, 120-minute papers. The lessons include original decision exercises and two runnable Python replays. Timestamped passages from freeCodeCamp’s Architect Foundations and RAG and MCP Fundamentals videos are linked where they inform a case. The December Professional blueprint determines exam coverage. Each paper grades 60 questions and includes 10 unscored items for practice. The Databricks course has 21 modules and two 45-question papers. The SQLite workshop has four runnable lessons with quizzes.
+
+## Run locally
+
+Use Node.js 24 or later. The app uses Node’s HTTP, crypto, and SQLite libraries. Playwright runs the browser tests. Wrangler runs the Cloudflare version locally and publishes it.
+
+```sh
+npm start
+```
+
+Open [the local app](http://127.0.0.1:3000). Use `npm run dev` for server-code changes and `npm test` for the automated learner journeys. Restart the server after editing a course package.
+
+## Host on Cloudflare
+
+Strata runs as a Worker named `strata`. Its `StrataStorage` Durable Object owns one SQLite database for accounts, sessions, completions, and attempts. The Worker builds the validated course catalog into its server bundle. Cloudflare serves the styles, client script, artwork, and lesson screenshots as static assets.
+
+### Test the Cloudflare build locally
+
+Use Node.js 24 or later. Run these commands in the project directory.
+
+```sh
+npm ci
+npm run test:cloudflare
+npm run dev:cloudflare
+```
+
+Open [the local Worker](http://127.0.0.1:8787). Wrangler keeps development records under `.wrangler/state/` between runs. The integration test uses a separate temporary database and exercises HTTPS cookies, account registration and login, quiz scoring, exam autosave, and recovery after a runtime restart.
+
+### Deploy
+
+Publish from the same directory.
+
+```sh
+npx wrangler login
+npm run deploy:cloudflare
+```
+
+Approve the browser login for the Cloudflare account that will own Strata. On first deployment, follow any prompt to register your account’s `workers.dev` subdomain. Wrangler provisions the SQLite-backed Durable Object from `wrangler.jsonc` and prints the public URL in the form `https://strata.<your-subdomain>.workers.dev`. The Worker uses the incoming HTTPS origin for secure cookies, form validation, and canonical links. [Cloudflare Durable Objects deployment guide](https://developers.cloudflare.com/durable-objects/get-started/)
+
+The first deployment starts with an empty learner database. Existing Node and Wrangler development records stay on this computer. For updates, rerun `npm run deploy:cloudflare` in the same Cloudflare account. Keep the Worker name, Durable Object class, and instance name stable so the new version uses the same learner records. To check a release bundle locally, run `npm run deploy:cloudflare -- --dry-run`.
+
+## Accounts and storage
+
+A visitor can read, complete lessons, and take assessments as a guest. Registering keeps that work. Signing in merges work from the current guest session into the existing account. The dashboard lists module completion, active assessments, scores, and history. Results show a per-objective breakdown and the reasoning behind each answer.
+
+The standalone Node server stores accounts, hashed passwords, sessions, completions, and assessment attempts in `data/strata.sqlite`. A session lasts 30 days. Registered accounts retain their records after sign-out or session expiry. Anonymous records are cleaned up after their guest session expires. Each attempt stores the question set and option order it started with, so later editorial changes preserve historical scores. Exam deadlines and grades are enforced on the server.
+
+| Setting | Purpose |
+| --- | --- |
+| `HOST`, `PORT` | Defaults to `127.0.0.1` and `3000`. |
+| `DATABASE_PATH` | Sets the SQLite file location. Mount a persistent writable volume when hosting. |
+| `PUBLIC_ORIGIN` | Set to the public HTTPS origin behind the reverse proxy. Used for canonical URLs, the sitemap, form-origin validation, and secure cookies. |
+| `TRUSTED_PROXY_IP` | Optional exact IP of the immediate reverse proxy. When set, have that proxy overwrite `X-Real-IP` with the client address for sign-in rate limiting. |
+
+For self-hosting the Node version, run one service with a persistent SQLite volume and an HTTPS reverse proxy for a shared installation. Use a SQLite-aware backup process or stop the service before copying the database. Account sign-in currently uses an email address and password. Email delivery, address verification, and password recovery are outside this pilot.
+
+## Add a course
+
+Each directory directly under `courses/` is a course package. Use the [Databricks manifest](courses/databricks-data-engineer-associate/course.json) as a populated example.
+
+```text
+courses/<course-id>/
+  course.json
+  modules/<module-id>.html
+  modules/<module-id>.json
+  exams/<exam-id>.json
+```
+
+1. Define the certification title, provider, course type (`type`, for example `Certification prep` or `Skills course`), level, version, review date (`YYYY-MM-DD`), objective names, and source links in `course.json`. For a certification, start with the provider’s exam objectives and link the original guide and practice materials. Older manifests default to `Certification prep`. Filter options come directly from the installed packages. A skills course can omit mocks.
+2. List the modules in reading order. Each module has `id`, `title`, `group`, `domain`, and `description`. An optional `videoUrl` can point to the relevant timestamp. Write the lesson as a trusted editorial HTML fragment beginning beneath its title and introduction. Shared layouts supply the heading, navigation, completion control, and quiz entry. Existing screenshots live under `screenshots/` and are served at `/screenshots/<filename>.png`.
+3. Give each module a JSON question bank. For each mock, add an entry with `id`, `title`, `description`, and `minutes`, plus its own held-out question bank. Each question has a stem `q`, choices `o`, a zero-based correct answer `a`, and an explanation `e`. An exam question must specify `domain`. Module questions inherit their module’s domain by default. For a multiple-response item, use an array of distinct correct option indices for `a`. Learners select the indicated number and receive credit for an exact match. An optional `scenario` names the case heading. An exam item with `unscored: true` is included in timing, navigation, and answer review and excluded from the score and domain breakdown. The AWS and Claude packages also record exam task IDs on questions and use matching anchors in lessons so coverage can be verified.
+4. Run `npm test` and restart. Course discovery generates the catalogue entry, lesson pages, assessments, progress views, canonical links, structured data, and sitemap. With one course the home page opens that course. With multiple courses it opens the library.
+
+```json
+{
+  "q": "Which layer preserves incoming records for replay?",
+  "o": ["Bronze", "Silver", "Gold"],
+  "a": 0,
+  "e": "Bronze retains the incoming records. Silver cleans them and gold serves business aggregates.",
+  "domain": "ingestion"
+}
+```
+
+Keep published course and module IDs stable. They anchor links and learner records. The loader checks IDs, references, answer indices, option uniqueness, repeated stems, and required files at startup. The original standalone guide and transcript remain available as editorial inputs. The running app reads its curriculum from the course packages.
+
+## Verification
+
+The test suite uses temporary SQLite databases and isolated sessions to exercise the HTTP handlers. It covers course discovery, public indexing, lesson completion, sign-up, sign-in from another session, guest progress transfer, persistence after a restart, scoring, timeouts, and access to private attempts. It also loads a second course from a temporary content package.
+
+Run the browser regressions in Chromium with the commands below. Each test starts Strata on a free local port with an in-memory database. The suite checks first-tap exam navigation, 320px layouts in both themes, desktop question placement, and button contrast during theme changes.
+
+```sh
+npm ci
+npx playwright install chromium
+npm run test:browser
+```
+
+# certifications
