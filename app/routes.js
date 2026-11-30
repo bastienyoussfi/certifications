@@ -3,7 +3,7 @@ import { coursePath, modulePath, entriesFor } from './course-paths.js';
 import { encodePassword, passwordMatches, Problem } from './learning-store.js';
 import { coursePage, lessonPage, library } from './courses.js';
 import { accountPage, assessmentPage, dashboard } from './learner.js';
-import { attemptPath, button, esc, layout } from './ui.js';
+import { attemptPath, brand, button, esc, layout } from './ui.js';
 
 const assetTypes = {
   '.css': 'text/css',
@@ -100,12 +100,28 @@ export async function handleRequest(req, { store, catalog, publicOrigin, canonic
         catalog.size === 1 ? coursePath([...catalog.values()][0]) : '/courses',
         302,
       );
+    if (!post && ['/robots.txt', '/sitemap.xml', '/llms.txt'].includes(path))
+      headers.set('Cache-Control', 'public, max-age=300');
     if (!post && path === '/robots.txt')
       return send(
         200,
         `User-agent: *\nAllow: /\nDisallow: /account\nDisallow: /attempts\nDisallow: /progress\nSitemap: ${ctx.origin}/sitemap.xml\n`,
         'text/plain; charset=utf-8',
       );
+    if (!post && path === '/llms.txt') {
+      const lines = [
+        '# ' + brand, '',
+        '> Free independent study guides, lessons, quizzes and mock exams. Consult the certification provider for current exam requirements.', '',
+        '## Study guides', '',
+      ];
+      for (const course of catalog.values()) {
+        const base = ctx.origin + coursePath(course);
+        lines.push(`- [${course.title}](${base}) — ${course.version}. ${course.description} [Sources](${base}/resources).`);
+      }
+      lines.push('', '## Directories', '', `- [Course library](${ctx.origin}/courses)`,
+        `- [Mock exams](${ctx.origin}/exams)`, `- [All public study pages](${ctx.origin}/sitemap.xml)`, '');
+      return send(200, lines.join('\n'), 'text/plain; charset=utf-8');
+    }
     if (!post && path === '/sitemap.xml') {
       const pages = ['/courses', '/exams'];
       for (const c of catalog.values())

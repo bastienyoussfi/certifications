@@ -82,6 +82,8 @@ export function coursePage(ctx, course, progress, tab) {
   const url = coursePath(course);
   const state = courseState(progress, course);
   const official = course.sources.find(source => source.official);
+  const breadcrumbs = tab === 'curriculum' ? [['Course library', '/courses'], [course.shortTitle]]
+    : [...courseCrumbs(course), [tab === 'exams' ? 'Mock exams' : 'Resources']];
   const tabs = [
     ['curriculum', 'Curriculum', 'book'],
     ...(course.exams.length ? [['exams', 'Mock exams', 'flag']] : []),
@@ -113,6 +115,7 @@ export function coursePage(ctx, course, progress, tab) {
   return layout(ctx, {
     title,
     description: descriptions[tab],
+    breadcrumbs,
     publicPage: true,
     active: 'library',
     schema:
@@ -123,7 +126,7 @@ export function coursePage(ctx, course, progress, tab) {
             name: course.title,
             description: course.description,
             url: ctx.origin + url,
-            provider: { '@type': 'Organization', name: brand },
+            provider: { '@type': 'Organization', '@id': ctx.origin + '/#publisher', name: brand },
             educationalLevel: course.level,
             isAccessibleForFree: true,
             dateModified: course.reviewed,
@@ -154,7 +157,7 @@ export function coursePage(ctx, course, progress, tab) {
                     timeRequired: 'PT' + exam.minutes + 'M',
                   })),
           },
-    content: `<section class="hero"><img class="hero-art" src="/assets/ribbon.svg" alt="" width="570" height="403"><div class="hero-inner">${crumbs([['Course library', '/courses'], [course.provider]])}
+    content: `<section class="hero"><img class="hero-art" src="/assets/ribbon.svg" alt="" width="570" height="403"><div class="hero-inner">${crumbs(breadcrumbs)}
     <div class="course-kicker">${courseMark(course)}${esc(course.provider)} · ${esc(course.type)} <span class="guide-edition">${esc(course.version)}</span></div>
     <h1>${esc(course.shortTitle)}</h1><p class="hero-copy">${esc(course.description)}</p>
     <div class="actions">${button(state.next ? (state.done.size ? 'Continue learning' : 'Start learning') : 'Review course', modulePath(course, state.next ?? course.modules[0]), 'primary', 'arrow')}${course.exams.length ? button('View mock exams', url + '/exams#study', 'secondary', 'flag') : ''}</div>
@@ -172,9 +175,12 @@ export function lessonPage(ctx, course, mod, progress) {
   const next = course.modules[mod.index + 1];
   const previous = course.modules[mod.index - 1];
   const url = modulePath(course, mod);
+  const breadcrumbs = [...courseCrumbs(course), [mod.title]];
+  const official = course.sources.find(source => source.official);
   return layout(ctx, {
     title: mod.title + ' · ' + course.shortTitle,
     description: mod.description,
+    breadcrumbs,
     publicPage: true,
     active: 'library',
     schema: {
@@ -187,15 +193,17 @@ export function lessonPage(ctx, course, mod, progress) {
       teaches: course.domains[mod.domain],
       isAccessibleForFree: true,
       inLanguage: 'en',
-      citation: [...new Set([course.sources[0].url, mod.videoUrl].filter(Boolean))],
+      citation: [...new Set([course.sources[0].url, official?.url, mod.videoUrl].filter(Boolean))],
     },
-    content: `<div class="inner">${crumbs([...courseCrumbs(course), [mod.title]])}
+    content: `<div class="inner">${crumbs(breadcrumbs)}
     <div class="lesson-grid"><article class="reader">${eyebrow('Module ' + number(mod.index + 1) + ' / ' + number(course.modules.length) + ' · ' + mod.group, 'book')}<h1>${esc(mod.title)}</h1><p class="lead">${esc(mod.description)}</p>
     <div class="lesson-links"><a href="#practice">${icon('quiz', 15)} Module quiz</a>${mod.videoUrl ? `<a href="${esc(mod.videoUrl)}">${icon('play', 14)} Watch this chapter</a>` : ''}</div>
     <div class="prose">${mod.body}</div><section class="practice-box" id="practice">${eyebrow('Knowledge check', 'quiz')}<h2>${esc(mod.title)} quiz</h2><p>Answer ${mod.questions.length} questions. Check each answer for an explanation.</p>
     <div class="actions completion">${startControl(ctx, course, 'quiz', mod, state.attempts)}${complete ? `<strong>${icon('check', 18)} Module completed</strong>` : form(url + '/complete', ctx, submitButton('Mark module complete', 'outline', 'check'))}</div></section>
     <nav class="reader-pagination">${previous ? button('Previous module', modulePath(course, previous), 'quiet') : ''}${button(next ? 'Next module' : course.exams.length ? 'Go to mock exams' : 'Return to course', next ? modulePath(course, next) : coursePath(course) + (course.exams.length ? '/exams#study' : ''), 'outline', 'arrow')}</nav></article>
     <aside class="lesson-side"><nav class="contents" aria-label="Course outline"><h2 class="outline-heading">Course outline</h2><button class="outline-toggle" type="button" aria-controls="course-outline" aria-expanded="false">Course outline ${icon('down', 16)}</button><ol id="course-outline">${course.modules.map((m) => `<li><a href="${modulePath(course, m)}" ${m.id === mod.id ? 'aria-current="page"' : ''}><span>${state.done.has(m.id) ? icon('check', 14) : number(m.index + 1)}</span>${esc(m.title)}</a></li>`).join('')}</ol></nav>
+    <p class="section-intro">${esc(course.version)}. Course sources checked <time datetime="${esc(course.reviewed)}">${day(course.reviewed)}</time>.</p>
+    ${official ? `<a class="text-link" href="${esc(official.url)}">${icon('external', 15)} ${course.exams.length ? 'Official exam guide' : 'Official documentation'}</a>` : ''}
     <a class="text-link" href="${coursePath(course)}/resources#study">${icon('link', 15)} Course sources</a></aside></div></div>`,
   });
 }

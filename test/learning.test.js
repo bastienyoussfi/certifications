@@ -93,6 +93,15 @@ test('course discovery, server-rendered lessons, sources, image routes and searc
   assert.ok(map.includes(origin + lesson));
   assert.ok(!map.includes('/attempts'));
   assert.ok((await visit('/robots.txt')).body.includes(origin + '/sitemap.xml'));
+  const directory = await visit('/llms.txt');
+  assert.equal(directory.status, 200);
+  assert.equal(directory.headers['set-cookie'], undefined);
+  for (const c of catalog.values()) assert.ok(directory.body.includes(origin + coursePath(c) + '/resources'));
+  const allSchemas = (html) => [...html.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/gs)].map(match => JSON.parse(match[1]));
+  const site = allSchemas((await visit('/courses')).body).find(item => item['@type'] === 'WebSite');
+  assert.equal(site.url, origin + '/');
+  const trail = allSchemas((await visit(lesson)).body).find(item => item['@type'] === 'BreadcrumbList');
+  assert.deepEqual(trail.itemListElement.map(item => item.item), [origin + '/courses', origin + overview, origin + lesson]);
   const structured = (html) => JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1]);
   for (const path of ['/courses', '/exams']) {
     const visible = [...catalog.values()].filter(c => path === '/courses' || c.exams.length);
