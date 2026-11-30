@@ -43,7 +43,7 @@ npx wrangler login
 npm run deploy:cloudflare
 ```
 
-Approve the browser login for the Cloudflare account that will own Let’s Get Certified. On first deployment, follow any prompt to register your account’s `workers.dev` subdomain. Wrangler provisions the SQLite-backed Durable Object from `wrangler.jsonc` and prints the public URL in the form `https://strata.<your-subdomain>.workers.dev`. The Worker uses the incoming HTTPS origin for secure cookies, form validation, and canonical links. [Cloudflare Durable Objects deployment guide](https://developers.cloudflare.com/durable-objects/get-started/)
+Deploy from the Cloudflare account that owns the domain. Wrangler connects the app to [letsgetcertified.com](https://letsgetcertified.com) and its `www` alias. The alias redirects to the apex domain. The original Workers address continues to serve existing study sessions and points search engines to the new domain. Both addresses use the same learner database.
 
 The first deployment starts with an empty learner database. Existing Node and Wrangler development records stay on this computer. For updates, rerun `npm run deploy:cloudflare` in the same Cloudflare account. Keep the Worker name, Durable Object class, and instance name stable so the new version uses the same learner records. To check a release bundle locally, run `npm run deploy:cloudflare -- --dry-run`.
 

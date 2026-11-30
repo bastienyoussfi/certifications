@@ -17,6 +17,7 @@ const password = 'locally tested passphrase';
 const start = () => unstable_dev('cloudflare/worker.js', {
   config: 'wrangler.jsonc',
   local: true,
+  inferOriginFromRoutes: false,
   localProtocol: 'https',
   port: 0,
   persistTo: directory,

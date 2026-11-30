@@ -4,6 +4,7 @@ import { createLearningStore, schema } from '../app/learning-store.js';
 import { handleRequest } from '../app/routes.js';
 
 const catalog = new Map(courses);
+const primaryDomain = 'letsgetcertified.com';
 
 export class StrataStorage extends DurableObject {
   constructor(ctx, env) {
@@ -19,10 +20,12 @@ export class StrataStorage extends DurableObject {
   }
 
   fetch(request) {
+    const url = new URL(request.url);
     return handleRequest(request, {
       store: this.store,
       catalog,
-      publicOrigin: new URL(request.url).origin,
+      publicOrigin: url.origin,
+      canonicalOrigin: url.hostname === 'strata.bastienyoussfi.workers.dev' ? 'https://' + primaryDomain : undefined,
       address: request.headers.get('CF-Connecting-IP') ?? 'unknown',
     });
   }
@@ -31,6 +34,11 @@ export class StrataStorage extends DurableObject {
 export default {
   fetch(request, env) {
     const url = new URL(request.url);
+    if (url.hostname === 'www.' + primaryDomain) {
+      url.hostname = primaryDomain;
+      url.protocol = 'https:';
+      return Response.redirect(url, 308);
+    }
     if (url.protocol === 'http:' && !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) {
       url.protocol = 'https:';
       return Response.redirect(url, 308);

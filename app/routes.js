@@ -40,7 +40,7 @@ async function readForm(req) {
   return new URLSearchParams(Buffer.concat(chunks).toString('utf8'));
 }
 
-export async function handleRequest(req, { store, catalog, publicOrigin, address, readAsset }) {
+export async function handleRequest(req, { store, catalog, publicOrigin, canonicalOrigin, address, readAsset }) {
   const headers = new Headers();
   const secure = publicOrigin?.startsWith('https://');
   const cookieName = secure ? '__Host-strata' : 'strata';
@@ -51,7 +51,7 @@ export async function handleRequest(req, { store, catalog, publicOrigin, address
     );
   const preference = readCookie(req, 'strata-theme');
   const theme = ['light', 'dark'].includes(preference) ? preference : 'system';
-  const ctx = { session: null, path: '/', origin: publicOrigin ?? '', theme };
+  const ctx = { session: null, path: '/', origin: canonicalOrigin ?? publicOrigin ?? '', theme };
   const send = (status, content, type = 'text/html; charset=utf-8') => {
     headers.set('Content-Type', type);
     const body = req.method === 'HEAD' || status === 204 ? null : content;
@@ -79,7 +79,8 @@ export async function handleRequest(req, { store, catalog, publicOrigin, address
       check(/^(?:[a-z0-9.-]+|\[[a-f0-9:]+\])(?::\d{1,5})?$/i.test(host ?? ''), 'Invalid host.');
       ctx.origin = 'http://' + host;
     }
-    const url = new URL(req.url, ctx.origin);
+    const requestOrigin = publicOrigin ?? ctx.origin;
+    const url = new URL(req.url, requestOrigin);
     const path = (ctx.path = url.pathname);
     const post = req.method === 'POST';
     if (!post && /^\/courses(?:\/[a-z0-9-]+)*\/$/.test(path)) {
@@ -134,7 +135,7 @@ export async function handleRequest(req, { store, catalog, publicOrigin, address
     if (post) {
       fields = await readForm(req);
       const origin = req.headers.get('origin');
-      if ((origin && origin !== ctx.origin) || fields.get('csrf') !== ctx.session.csrf)
+      if ((origin && origin !== requestOrigin) || fields.get('csrf') !== ctx.session.csrf)
         throw new Problem(403, 'Please reload the form and try again.');
     }
     const match = path.match(/^\/account\/(login|register)$/);

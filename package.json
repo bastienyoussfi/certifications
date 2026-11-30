@@ -11,7 +11,7 @@
     "dev": "node --watch server.js",
     "test": "node --test --test-isolation=none",
     "test:browser": "playwright test",
-    "dev:cloudflare": "wrangler dev --local --ip 127.0.0.1 --port 8787",
+    "dev:cloudflare": "wrangler dev --local --no-infer-origin-from-routes --ip 127.0.0.1 --port 8787",
     "deploy:cloudflare": "wrangler deploy",
     "test:cloudflare": "node cloudflare/verify.js"
   },
