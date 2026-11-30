@@ -35,6 +35,13 @@ export default {
       url.protocol = 'https:';
       return Response.redirect(url, 308);
     }
+    // IndexNow verifies site ownership by fetching this exact text file at the host root.
+    if (env.INDEXNOW_KEY && url.pathname === '/' + env.INDEXNOW_KEY + '.txt'
+        && (request.method === 'GET' || request.method === 'HEAD')) {
+      return new Response(request.method === 'HEAD' ? null : env.INDEXNOW_KEY, {
+        headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' },
+      });
+    }
     // Keep this name stable across deployments. All accounts share this SQLite database.
     return env.STRATA.getByName('strata').fetch(request);
   },

@@ -100,9 +100,16 @@ export function coursePage(ctx, course, progress, tab) {
     tab === 'curriculum'
       ? course.title + ' study guide'
       : course.shortTitle + ' ' + (tab === 'exams' ? 'mock exams' : 'resources');
+  const descriptions = {
+    curriculum: course.description,
+    exams: course.exams.length
+      ? `Practice for ${course.title} with ${course.exams.length} timed mock exams. Review explanations and results by objective.`
+      : `Practice ${course.title} with a quiz in each module.`,
+    resources: `Find the sources for the ${course.title} study guide, including ${course.sources[0].title}. References reviewed ${day(course.reviewed)}.`,
+  };
   return layout(ctx, {
     title,
-    description: course.description,
+    description: descriptions[tab],
     publicPage: true,
     active: 'library',
     schema:
@@ -174,7 +181,9 @@ export function lessonPage(ctx, course, mod, progress) {
       url: ctx.origin + url,
       isPartOf: { '@type': 'Course', name: course.title, url: ctx.origin + coursePath(course) },
       teaches: course.domains[mod.domain],
-      citation: mod.videoUrl ?? course.sources[0]?.url,
+      isAccessibleForFree: true,
+      inLanguage: 'en',
+      citation: [...new Set([course.sources[0].url, mod.videoUrl].filter(Boolean))],
     },
     content: `<div class="inner">${crumbs([...courseCrumbs(course), [mod.title]])}
     <div class="lesson-grid"><article class="reader">${eyebrow('Module ' + number(mod.index + 1) + ' / ' + number(course.modules.length) + ' · ' + mod.group, 'book')}<h1>${esc(mod.title)}</h1><p class="lead">${esc(mod.description)}</p>
@@ -212,12 +221,32 @@ export function library(ctx, catalog, progress, exams, params) {
       `<option value="${esc(option)}"${value === option ? ' selected' : ''}>${esc(option)}</option>`).join('')}</select></label>`;
   });
   const filtered = query || facets.some(([key]) => params.get(key));
+  const providers = new Intl.ListFormat('en').format(
+    [...new Set(courses.filter(course => course.type === 'Certification prep').map(course => course.provider))].sort(),
+  );
+  const subject = providers ? ` for ${providers} certifications` : '';
   return layout(ctx, {
-    title,
-    description: exams ? 'Find timed certification practice exams with objective-level results.'
-      : 'Browse courses by provider, course type, level and topic.',
+    title: exams ? 'Free certification practice exams' : 'Free certification study guides and courses',
+    description: exams ? `Take timed mock exams${subject}. Review explanations and scores by exam objective.`
+      : `Study with free lessons, quizzes and worked examples${subject}. Browse by provider, level or topic.`,
     publicPage: true,
     active: exams ? 'exams' : 'library',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: title,
+      url: ctx.origin + ctx.path,
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: matching.length,
+        itemListElement: matching.map((course, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: course.title,
+          url: ctx.origin + coursePath(course) + (exams ? '/exams' : ''),
+        })),
+      },
+    },
     content: `<div class="inner directory"><div class="page-intro"><h1>${title}</h1></div>
     <form class="catalog-filters" role="search" aria-label="Filter courses" method="get" action="${ctx.path}">
       <label><span>Search courses</span><input type="search" name="q" value="${esc(query)}" placeholder="Title or topic"></label>

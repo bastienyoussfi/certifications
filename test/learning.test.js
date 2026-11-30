@@ -93,11 +93,23 @@ test('course discovery, server-rendered lessons, sources, image routes and searc
   assert.ok(map.includes(origin + lesson));
   assert.ok(!map.includes('/attempts'));
   assert.ok((await visit('/robots.txt')).body.includes(origin + '/sitemap.xml'));
+  const structured = (html) => JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1]);
+  for (const path of ['/courses', '/exams']) {
+    const visible = [...catalog.values()].filter(c => path === '/courses' || c.exams.length);
+    const { mainEntity } = structured((await visit(path)).body);
+    assert.equal(mainEntity.numberOfItems, visible.length);
+    assert.deepEqual(mainEntity.itemListElement.map(item => item.url),
+      visible.map(c => origin + coursePath(c) + (path === '/exams' ? '/exams' : '')));
+  }
+  const filteredList = structured((await visit('/courses?provider=AWS')).body).mainEntity;
+  assert.deepEqual(filteredList.itemListElement.map(item => item.name),
+    [...catalog.values()].filter(c => c.provider === 'AWS').map(c => c.title));
   for (const c of catalog.values()) {
     for (const m of c.modules) {
       const page = await visit(modulePath(c, m));
       assert.equal(page.status, 200);
       assert.ok(page.body.includes('LearningResource'));
+      assert.ok(structured(page.body).citation.includes(c.sources[0].url));
       assert.ok(page.body.includes(m.body));
       assert.ok(!page.body.includes(m.questions[0].e));
       for (const [, src] of m.body.matchAll(/<img[^>]+src="([^"]+)"/g))
