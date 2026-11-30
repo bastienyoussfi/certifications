@@ -1,7 +1,7 @@
 import { loadingBootstrap } from './loading.js';
 import { coursePath } from './course-paths.js';
 
-export const brand = 'Strata';
+export const brand = 'Let’s Get Certified';
 export const esc = (value) =>
   String(value ?? '').replace(
     /[&<>"']/g,
@@ -33,7 +33,7 @@ const shapes = {
 export const icon = (id, size = 18) =>
   `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${shapes[id]}</svg>`;
 export const brandmark = () =>
-  `<a class="brand" href="/" aria-label="Strata home"><img src="/assets/mark.svg" width="32" height="32" alt="">Strata</a>`;
+  `<a class="brand" href="/" aria-label="${brand} home"><img src="/assets/mark.svg" width="32" height="32" alt="">${brand}</a>`;
 export const hidden = (name, value) =>
   `<input type="hidden" name="${esc(name)}" value="${esc(value)}">`;
 export const form = (action, ctx, content, cls = '') =>
@@ -87,11 +87,11 @@ export function layout(
   <title>${esc(title)} · ${brand}</title><meta name="description" content="${esc(description)}">
   ${publicPage ? `<link rel="canonical" href="${esc(canonical)}"><meta property="og:type" content="website"><meta property="og:site_name" content="${brand}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(canonical)}">` : '<meta name="robots" content="noindex,nofollow">'}
   ${schema ? `<script type="application/ld+json">${jsonLd(schema)}</script>` : ''}
-  <script>${loadingBootstrap}</script><link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/app.css?v=7"><script src="/assets/study.js?v=6" defer></script></head>
+  <script>${loadingBootstrap}</script><link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/app.css?v=8"><script src="/assets/study.js?v=6" defer></script></head>
   <body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-inner">${brandmark()}
   <nav aria-label="Main navigation">${nav(active)}</nav>
   <div class="account-nav">${appearance}${ctx.session?.email ? button('My account', '/account', 'quiet', 'person') : `<a class="signin" href="${authPath('login', next)}">Sign in</a>${button('Create account', authPath('register', next), 'primary')}`}</div></div></header>
-  <main id="main" class="frame">${content}</main><footer class="site-foot"><div>${brandmark()}<span>Independent certification study.</span></div><nav aria-label="Footer">${nav()}</nav></footer></body></html>`;
+  <main id="main" class="frame">${content}</main><footer class="site-foot"><div>${brandmark()}<p>We are an independent study platform. We are not affiliated with or endorsed by any certification provider. We do not guarantee a passing score, certification, or any other result. Always check the provider’s official resources for current requirements.</p></div><nav aria-label="Footer">${nav()}</nav></footer></body></html>`;
 }
 export function courseState(progress, course) {
   const completedIds = new Set(

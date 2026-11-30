@@ -1,9 +1,24 @@
 import { expect } from '@playwright/test';
 import { test } from './fixtures.js';
+import { loadCatalog } from '../app/catalog.js';
 import paper from '../courses/anthropic-claude-certified-architect-foundations/exams/service-and-delivery.json' with { type: 'json' };
 import quiz from '../courses/anthropic-claude-certified-architect-foundations/modules/research-coordinator.json' with { type: 'json' };
 
 const architect = '/courses/anthropic-claude-certified-architect-foundations';
+
+test('every course pairs its logo with an official resource and the independent-study notice', async ({ page }) => {
+  await page.goto('/courses');
+  await expect(page.getByRole('link', { name: 'Let’s Get Certified home' }).first()).toBeVisible();
+  const courses = loadCatalog();
+  await expect(page.locator('.directory-item .course-logo')).toHaveCount(courses.size);
+  for (const course of courses.values()) {
+    await page.goto('/courses/' + course.id);
+    await expect(page.locator('.course-kicker .logo-' + course.logo)).toBeVisible();
+    await expect(page.locator('.official-reference a')).toHaveAttribute('href', course.sources.find(s => s.official).url);
+    await expect(page.locator('footer')).toContainText('not affiliated with or endorsed');
+    await expect(page.locator('footer')).toContainText('do not guarantee a passing score');
+  }
+});
 
 test('native filters compose, survive reload, support Back and clear without JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 320, height: 740 } });

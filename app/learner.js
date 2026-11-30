@@ -1,9 +1,11 @@
+import { courseLabel } from './course-logos.js';
 import { coursePath, modulePath, entriesFor } from './course-paths.js';
 import { startControl } from './courses.js';
 import { scoring, correctAnswer } from './learning-store.js';
 import {
   attemptPath,
   authPath,
+  brand,
   button,
   courseCrumbs,
   courseState,
@@ -46,7 +48,7 @@ export function accountPage(ctx, mode, next, error = '', email = '') {
     content: `<div class="account-page"><section class="form-card">${eyebrow('Learning workspace', 'layers')}<h1>${title}</h1><p>${register ? 'Keep your lessons, quiz results, and timed exams together across devices.' : 'Sign in to pick up your course where you left off.'}</p>
     ${error ? `<p class="error" role="alert">${esc(error)}</p>` : ''}
     ${form('/account/' + mode, ctx, hidden('next', next) + control, 'auth-form')}
-    <p class="form-alt">${register ? 'Already have an account?' : 'New to Strata?'} <a href="${authPath(other, next)}">${register ? 'Sign in' : 'Create an account'}</a></p></section></div>`,
+    <p class="form-alt">${register ? 'Already have an account?' : `New to ${brand}?`} <a href="${authPath(other, next)}">${register ? 'Sign in' : 'Create an account'}</a></p></section></div>`,
   });
 }
 
@@ -75,7 +77,7 @@ export function dashboard(ctx, catalog, progress) {
           : state.next
             ? modulePath(c, state.next)
             : coursePath(c) + (c.exams.length ? '/exams#study' : '');
-        return `<section class="directory-item">${eyebrow(c.provider, 'layers')}<h2>${esc(c.shortTitle)}</h2><p>${count} of ${c.modules.length} modules completed · ${percent(count, c.modules.length)}%</p><progress max="${c.modules.length}" value="${count}" aria-label="Course completion"></progress>
+        return `<section class="directory-item">${courseLabel(c)}<h2>${esc(c.shortTitle)}</h2><p>${count} of ${c.modules.length} modules completed · ${percent(count, c.modules.length)}%</p><progress max="${c.modules.length}" value="${count}" aria-label="Course completion"></progress>
       <div class="actions">${button(outstanding ? 'Resume ' + outstanding.kind : state.next ? 'Study ' + state.next.title : c.exams.length ? 'Practice for the exam' : 'Review course', nextUrl, 'primary', 'arrow')}${button('Course overview', coursePath(c), 'outline')}</div></section>`;
       })
       .join('')}

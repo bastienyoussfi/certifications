@@ -1,4 +1,4 @@
-# Strata project rules
+# Let’s Get Certified project rules
 
 ## Loading states
 

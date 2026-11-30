@@ -8,6 +8,6 @@ const server = createApp({
   trustedProxy: process.env.TRUSTED_PROXY_IP,
 });
 server.listen(port, host, () =>
-  console.log('Strata is listening at http://' + host + ':' + server.address().port),
+  console.log('Let’s Get Certified is listening at http://' + host + ':' + server.address().port),
 );
 for (const signal of ['SIGTERM', 'SIGINT']) process.once(signal, () => server.close());

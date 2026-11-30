@@ -1,8 +1,10 @@
+import { courseLabel, courseMark } from './course-logos.js';
 import { coursePath, modulePath, startPath } from './course-paths.js';
 import {
   activityRows,
   attemptPath,
   authPath,
+  brand,
   button,
   courseCrumbs,
   courseState,
@@ -79,6 +81,7 @@ function sourceList(course) {
 export function coursePage(ctx, course, progress, tab) {
   const url = coursePath(course);
   const state = courseState(progress, course);
+  const official = course.sources.find(source => source.official);
   const tabs = [
     ['curriculum', 'Curriculum', 'book'],
     ...(course.exams.length ? [['exams', 'Mock exams', 'flag']] : []),
@@ -120,7 +123,7 @@ export function coursePage(ctx, course, progress, tab) {
             name: course.title,
             description: course.description,
             url: ctx.origin + url,
-            provider: { '@type': 'Organization', name: 'Strata' },
+            provider: { '@type': 'Organization', name: brand },
             educationalLevel: course.level,
             isAccessibleForFree: true,
             dateModified: course.reviewed,
@@ -152,9 +155,10 @@ export function coursePage(ctx, course, progress, tab) {
                   })),
           },
     content: `<section class="hero"><img class="hero-art" src="/assets/ribbon.svg" alt="" width="570" height="403"><div class="hero-inner">${crumbs([['Course library', '/courses'], [course.provider]])}
-    <div class="course-kicker"><span class="provider-mark">${icon('layers', 18)}</span>${esc(course.provider)} · ${esc(course.type)} <span class="guide-edition">${esc(course.version)}</span></div>
+    <div class="course-kicker">${courseMark(course)}${esc(course.provider)} · ${esc(course.type)} <span class="guide-edition">${esc(course.version)}</span></div>
     <h1>${esc(course.shortTitle)}</h1><p class="hero-copy">${esc(course.description)}</p>
     <div class="actions">${button(state.next ? (state.done.size ? 'Continue learning' : 'Start learning') : 'Review course', modulePath(course, state.next ?? course.modules[0]), 'primary', 'arrow')}${course.exams.length ? button('View mock exams', url + '/exams#study', 'secondary', 'flag') : ''}</div>
+    ${official ? `<p class="official-reference"><a href="${esc(official.url)}">${course.exams.length ? 'Official exam guide' : 'Official documentation'} ${icon('external', 14)}</a></p>` : ''}
     </div></section>
     <div class="metrics">${stats.map(([glyph, value, label]) => `<div class="metric"><span class="metric-icon">${icon(glyph, 19)}</span><div><strong>${value}</strong><span>${label}</span></div></div>`).join('')}</div>
     <nav class="course-tabs" aria-label="Course sections" id="study">${tabs.map(([id, name, glyph]) => `<a ${tab === id ? 'aria-current="page"' : ''} href="${url}${id === 'curriculum' ? '' : '/' + id}#study">${icon(glyph, 16)}${name}</a>`).join('')}</nav>
@@ -205,6 +209,7 @@ const facets = [
 export function library(ctx, catalog, progress, exams, params) {
   const title = exams ? 'Mock exams' : 'Course library';
   const courses = [...catalog.values()].filter(course => !exams || course.exams.length);
+  if (params.get('provider') === 'Strata') params.set('provider', brand);
   const query = (params.get('q') ?? '').trim();
   const words = query.toLowerCase().split(/\s+/);
   const matching = courses.filter(course => {
@@ -253,6 +258,6 @@ export function library(ctx, catalog, progress, exams, params) {
       ${selects.join('')}${submitButton('Apply filters', 'primary')}
     </form>
     <div class="filter-summary"><p>${matching.length} ${matching.length === 1 ? 'course' : 'courses'}</p>${filtered ? `<a href="${ctx.path}">Clear filters</a>` : ''}</div>
-    ${matching.length ? matching.map(course => `<section class="directory-item">${eyebrow([course.provider, course.type, course.level].join(' · '), 'layers')}<h2><a href="${coursePath(course)}">${esc(course.shortTitle)}</a></h2><p>${esc(course.description)}</p>${exams ? mockList(ctx, course, courseState(progress, course).attempts) : `<div class="inline-meta">${icon('book', 16)} ${course.modules.length} modules${course.exams.length ? ` <span>·</span> ${course.exams.length} mock exams` : ''}</div><div class="actions">${button('Explore course', coursePath(course), 'primary', 'arrow')}</div>`}</section>`).join('') : '<p>No courses match these filters. Try another keyword or clear the filters.</p>'}</div>`,
+    ${matching.length ? matching.map(course => `<section class="directory-item">${courseLabel(course, [course.type, course.level])}<h2><a href="${coursePath(course)}">${esc(course.shortTitle)}</a></h2><p>${esc(course.description)}</p>${exams ? mockList(ctx, course, courseState(progress, course).attempts) : `<div class="inline-meta">${icon('book', 16)} ${course.modules.length} modules${course.exams.length ? ` <span>·</span> ${course.exams.length} mock exams` : ''}</div><div class="actions">${button('Explore course', coursePath(course), 'primary', 'arrow')}</div>`}</section>`).join('') : '<p>No courses match these filters. Try another keyword or clear the filters.</p>'}</div>`,
   });
 }

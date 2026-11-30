@@ -270,15 +270,28 @@ svg {
   font-weight: 640;
   text-transform: uppercase;
 }
-.provider-mark {
-  width: 27px;
-  height: 27px;
-  display: grid;
-  place-items: center;
-  border-radius: 5px;
-  color: light-dark(#ab4433, #ffaf96);
-  background: var(--warm-bg);
-  border: 1px solid light-dark(#f4d7d0, #71534e);
+.course-logo {
+  flex: none;
+  padding: 5px;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  background: var(--canvas);
+  color: var(--ink);
+}
+.logo-databricks {
+  color: light-dark(#c73d28, #ff8d76);
+}
+.logo-sqlite {
+  color: light-dark(#126494, #8cc8f6);
+}
+.official-reference {
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
+.official-reference a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 .guide-edition {
   border-left: 1px solid var(--field);
@@ -664,13 +677,19 @@ progress::-moz-progress-bar {
   justify-content: space-between;
   gap: 24px;
 }
-.site-foot > div,
+.site-foot > div {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  max-width: 66ch;
+}
 .site-foot nav {
   display: flex;
   gap: 20px;
   align-items: center;
+  flex-wrap: wrap;
 }
-.site-foot span {
+.site-foot p {
   font-size: 0.8rem;
   color: var(--muted);
 }
@@ -1321,14 +1340,7 @@ progress::-moz-progress-bar {
     font-size: 0.65rem;
   }
 }
-@media (max-width: 760px) {
-  :root {
-    --inset: 20px;
-  }
-  .frame,
-  .head-inner {
-    border-inline: 0;
-  }
+@media (max-width: 940px) {
   .head-inner {
     height: auto;
     display: grid;
@@ -1358,6 +1370,15 @@ progress::-moz-progress-bar {
   .brand img {
     width: 27px;
     height: 27px;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --inset: 20px;
+  }
+  .frame,
+  .head-inner {
+    border-inline: 0;
   }
   .hero-inner {
     padding-top: 16px;
@@ -1479,16 +1500,14 @@ progress::-moz-progress-bar {
     padding: 10px 15px;
   }
 }
-@media (max-width: 420px) {
-  :root {
-    --inset: 16px;
-  }
+@media (max-width: 490px) {
   .account-nav {
     gap: 4px;
   }
   .head-inner {
     display: flex;
     flex-wrap: wrap;
+    row-gap: 5px;
   }
   .head-inner nav {
     order: 1;
@@ -1496,6 +1515,11 @@ progress::-moz-progress-bar {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 4px 8px;
+  }
+}
+@media (max-width: 420px) {
+  :root {
+    --inset: 16px;
   }
   .exam-card .small-icon {
     display: none;
