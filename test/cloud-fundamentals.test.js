@@ -5,6 +5,28 @@ import { loadCatalog } from '../app/catalog.js';
 const catalog = loadCatalog();
 const courses = [
   {
+    id: 'aws-certified-ai-practitioner',
+    groups: [3, 3, 4, 2, 2],
+    skillsPerGroup: [5, 6, 6, 6, 4, 4, 6, 5, 3, 5, 7, 4, 5, 3],
+    scoredByDomain: [10, 12, 14, 7, 7],
+    unscored: 15,
+    minutes: 90,
+    video: 'WZeZZ8_W-M4',
+    segments: 16,
+    duration: '14:58:48',
+  },
+  {
+    id: 'microsoft-azure-data-fundamentals',
+    groups: [4, 2, 2, 3],
+    skillsPerGroup: [3, 3, 2, 3, 4, 2, 3, 2, 3, 2, 3],
+    scoredByDomain: [13, 10, 9, 13],
+    unscored: 0,
+    minutes: 45,
+    video: 'P3qmqUZJ7l0',
+    segments: 22,
+    duration: '4:47:36',
+  },
+  {
     id: 'aws-certified-cloud-practitioner',
     groups: [4, 4, 8, 3],
     scoredByDomain: [12, 15, 17, 6],

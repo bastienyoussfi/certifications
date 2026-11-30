@@ -1,0 +1,86 @@
+[
+  {
+    "q": "A user-facing app needs low-latency document lookups in multiple regions. Which Cosmos DB use case fits?",
+    "o": [
+      "A departmental file share",
+      "A nightly-only relational warehouse",
+      "A desktop report authoring tool",
+      "A globally distributed operational document store"
+    ],
+    "a": 3,
+    "e": "Global distribution and operational NoSQL access can support interactive workloads. Evaluate consistency, distribution of load and throughput requirements.",
+    "domain": "nonrelational",
+    "task": "3.2",
+    "skills": [
+      "3.2.1"
+    ]
+  },
+  {
+    "q": "A graph client must traverse edges and filter on edge properties. Which Cosmos DB API should be evaluated?",
+    "o": [
+      "Azure Cosmos DB for Table",
+      "A relational SQL Server engine",
+      "Azure Cosmos DB for NoSQL",
+      "Azure Cosmos DB for Apache Gremlin"
+    ],
+    "a": 3,
+    "e": "Choose an API according to the required client and data model. Gremlin supports graph traversal, Table supports keyed entities and the NoSQL API handles JSON items.",
+    "domain": "nonrelational",
+    "task": "3.2",
+    "skills": [
+      "3.2.2"
+    ]
+  },
+  {
+    "q": "One tenant creates most of the writes to a Cosmos DB container. Which experiment can expose a hot-key risk?",
+    "o": [
+      "Test how writes and point reads distribute across logical keys",
+      "Put all writes under one fixed partition key",
+      "Select an API only from its display name",
+      "Add regions without measuring per-key traffic"
+    ],
+    "a": 0,
+    "e": "A broadly provisioned database can still have concentrated demand. Analyze real access patterns and key cardinality before finalizing the design.",
+    "domain": "nonrelational",
+    "task": "3.2",
+    "skills": [
+      "3.2.1"
+    ]
+  },
+  {
+    "q": "A migration advertises compatibility for an existing NoSQL client. What should the engineer test against the target service?",
+    "o": [
+      "Select any API and switch transparently without testing",
+      "Assume a SQL-like syntax implies full relational foreign keys",
+      "Choose a graph API solely because the data has IDs",
+      "Verify client protocol, supported operations and data model"
+    ],
+    "a": 3,
+    "e": "API compatibility is about the specific operations and semantics the application uses. Similar query syntax alone is insufficient.",
+    "domain": "nonrelational",
+    "task": "3.2",
+    "skills": [
+      "3.2.2"
+    ]
+  },
+  {
+    "q": "Which two should a team test when evaluating a global Cosmos DB design?",
+    "o": [
+      "Whether adding regions removes every hot partition automatically",
+      "Whether an arbitrary country key always has enough cardinality",
+      "The consistency behavior required by its readers",
+      "Whether partition keys distribute the expected traffic",
+      "Whether all APIs support every relational constraint"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Consistency requirements and load distribution are separate design decisions. Test both on realistic access patterns.",
+    "domain": "nonrelational",
+    "task": "3.2",
+    "skills": [
+      "3.2.1"
+    ]
+  }
+]

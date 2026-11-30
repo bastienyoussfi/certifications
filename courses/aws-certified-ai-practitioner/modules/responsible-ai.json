@@ -1,0 +1,85 @@
+[
+  {
+    "q": "A voice model works well in a lab but poorly for a small group of callers. Which practice combines inclusivity and data representativeness?",
+    "o": [
+      "Choose the model with the highest average score alone",
+      "Train and test on repeated copies of one population",
+      "Audit performance on representative populations and operating conditions",
+      "Remove subgroup labels from every evaluation report"
+    ],
+    "a": 2,
+    "e": "Class balance cannot establish population or environmental coverage. Use appropriate, lawfully obtained evaluation slices and investigate meaningful disparities.",
+    "domain": "responsible",
+    "task": "4.1",
+    "skills": [
+      "4.1.1",
+      "4.1.5"
+    ]
+  },
+  {
+    "q": "A content control is blocking benign requests in one language. How should a team evaluate both the control and bias risk?",
+    "o": [
+      "Remove feedback from affected users to reduce variance",
+      "Test guardrail false blocks and misses, then audit outcomes by slice",
+      "Treat enabling a content filter as proof of fairness",
+      "Treat high model confidence as proof of truthfulness"
+    ],
+    "a": 1,
+    "e": "A guardrail must be evaluated for both types of error. Human audits and subgroup measurements can expose problems an overall rate conceals.",
+    "domain": "responsible",
+    "task": "4.1",
+    "skills": [
+      "4.1.2",
+      "4.1.7"
+    ]
+  },
+  {
+    "q": "Two models meet the task needs but differ in license terms and compute use. Which selection decision supports responsible deployment?",
+    "o": [
+      "Verify permitted use and compare resource consumption among models meeting quality needs",
+      "Assume open weights confer all data rights",
+      "Use the smallest model regardless of accuracy or license",
+      "Choose the largest model to avoid intellectual property review"
+    ],
+    "a": 0,
+    "e": "Compare resource use for acceptable outcomes and verify the rights that apply to the intended use. Capacity or public availability alone does not settle either question.",
+    "domain": "responsible",
+    "task": "4.1",
+    "skills": [
+      "4.1.3",
+      "4.1.4"
+    ]
+  },
+  {
+    "q": "Training errors are tiny, while performance collapses on new samples from the same intended population. Which failure is consistent with the pattern?",
+    "o": [
+      "High bias or underfitting",
+      "High variance or overfitting",
+      "A proven causal effect",
+      "Guaranteed subgroup parity"
+    ],
+    "a": 1,
+    "e": "Underfitting can harm both training and evaluation quality. Overfitting or variance can give excellent training results and unstable generalization.",
+    "domain": "responsible",
+    "task": "4.1",
+    "skills": [
+      "4.1.6"
+    ]
+  },
+  {
+    "q": "A subgroup has unusually low measured accuracy and the ground-truth labels came from one annotator. What is a useful diagnostic?",
+    "o": [
+      "Count training epochs as a trust metric",
+      "Review label quality with independent human auditors",
+      "Treat labels as unquestionably correct",
+      "Remove all difficult cases before evaluation"
+    ],
+    "a": 1,
+    "e": "A label audit distinguishes genuine model errors from inconsistent ground truth. Review a representative sample and record disagreement.",
+    "domain": "responsible",
+    "task": "4.1",
+    "skills": [
+      "4.1.7"
+    ]
+  }
+]

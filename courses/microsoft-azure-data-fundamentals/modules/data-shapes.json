@@ -1,0 +1,84 @@
+[
+  {
+    "q": "Every sales row has a typed product ID, quantity and unit price. How would an analyst classify its business fields?",
+    "o": [
+      "A keyless group of unrelated objects",
+      "Semi-structured documents",
+      "Structured tabular records",
+      "Unstructured media"
+    ],
+    "a": 2,
+    "e": "Consistent fields with expected types make the business records structured. Storage on a filesystem does not change that property.",
+    "domain": "concepts",
+    "task": "1.1",
+    "skills": [
+      "1.1.1"
+    ]
+  },
+  {
+    "q": "An intake form contains named fields, optional properties and arrays of witnesses. Which representation preserves the variation?",
+    "o": [
+      "A precomputed aggregate measure",
+      "A semi-structured JSON document",
+      "A fixed-width relational row with no optional fields",
+      "An unstructured audio clip"
+    ],
+    "a": 1,
+    "e": "Semi-structured records can carry their own field names and nesting. Consuming applications still need rules for types, optional properties and meaning.",
+    "domain": "concepts",
+    "task": "1.1",
+    "skills": [
+      "1.1.2"
+    ]
+  },
+  {
+    "q": "A system stores photos alongside typed metadata. Which part needs image interpretation to identify physical damage?",
+    "o": [
+      "The image pixels",
+      "The upload timestamp",
+      "The photographer ID",
+      "The integer image width in a catalog"
+    ],
+    "a": 0,
+    "e": "Typed metadata supports counts and filters. The visual content holds information about the depicted object.",
+    "domain": "concepts",
+    "task": "1.1",
+    "skills": [
+      "1.1.3"
+    ]
+  },
+  {
+    "q": "A claim contains verified payments, a variable questionnaire and an audio statement. Which design preserves the three data shapes?",
+    "o": [
+      "Relational rows for amounts, documents for varying fields and objects for audio",
+      "Store only transcript summaries and discard authoritative amounts",
+      "Convert every source immediately to the same fixed-width row",
+      "Audio files for every field and filename parsing for all totals"
+    ],
+    "a": 0,
+    "e": "Assign structure according to the information being represented. Keep identifiers to link the sources and avoid destroying original evidence prematurely.",
+    "domain": "concepts",
+    "task": "1.1",
+    "skills": [
+      "1.1.1",
+      "1.1.2",
+      "1.1.3"
+    ]
+  },
+  {
+    "q": "A JSON record omits the discount field. A second record contains a numeric zero. What should the ingestion contract define?",
+    "o": [
+      "That JSON guarantees every field is present",
+      "Whether absence and zero have different business meanings",
+      "That all missing fields are positive numbers",
+      "That every record must be turned into an image"
+    ],
+    "a": 1,
+    "e": "Optional fields require explicit interpretation. Conflating absent and zero can silently change averages and validation outcomes.",
+    "domain": "concepts",
+    "task": "1.1",
+    "skills": [
+      "1.1.2"
+    ]
+  }
+]

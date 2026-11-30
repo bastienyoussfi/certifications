@@ -1,0 +1,25 @@
+<h2 id="task-4-1">The noisy counter</h2>
+<p>A transcription service meets its overall target. A small audit finds poor results for customers talking at a busy counter. What should the release team do before expanding?</p>
+<h3 id="skill-4-1-1">Responsible system properties</h3>
+<p>Fairness, inclusivity, robustness, safety and veracity answer different questions. A model can be accurate on average and unreliable for recordings from a noisy environment. Define the people affected, the harms and the evidence required before release.</p>
+<h3 id="skill-4-1-2">Testing safeguards</h3>
+<p>Bedrock Guardrails can apply supported content and sensitive-information controls. Test both unwanted outputs that pass and acceptable outputs that are blocked. A content filter alone cannot establish equal performance across groups or factual correctness.</p>
+<h3 id="skill-4-1-3">Proportionate model choices</h3>
+<p>Compare suitable models against a minimum quality and safety threshold. A smaller model can require fewer resources for a narrow task, but retries or poor quality can reverse that advantage. Measure resources and cost per successful task.</p>
+<h3 id="skill-4-1-4">Rights and downstream harm</h3>
+<p>Check provenance, permitted use, intellectual property constraints and how a mistaken output could affect an end user. Escalate unresolved rights questions to the data or legal owner. Retain the evidence of the decision.</p>
+<h3 id="skill-4-1-5">Representative data</h3>
+<p>Include realistic languages, devices, conditions and underrepresented cases. Document sampling and label sources. A dataset balanced by class count can still omit a critical subgroup or duplicate the same source many times.</p>
+<h3 id="skill-4-1-6">Bias and variance</h3>
+<p>High bias can underfit both training and evaluation data. High variance can fit training noise and perform poorly on new examples. Statistical bias-variance and unfair outcomes across groups are related evaluation topics but answer different questions.</p>
+<h3 id="skill-4-1-7">Human audits and slices</h3>
+<p>Measure performance by relevant slices with adequate sample sizes. Audit labels and collect feedback from affected users. Monitor changes after deployment and route concerning drift or disparity to an owner with authority to pause the feature.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Measure error rates separately for quiet and noisy environments, inspect label quality and collect representative audio with appropriate consent. Compare alternatives on the same sample and define a fallback for uncertain results.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>A larger model reduces overall error but worsens the affected slice. Which decision is still unresolved?</p><details><summary>Check your answer</summary><p>Check whether the subgroup performance is acceptable, whether the change is supported by enough observations and whether the fallback works. A better overall average cannot resolve those questions.</p></details></section>
+<h3>Revisit the recording</h3>
+<p>The SageMaker demonstrations connect features, training and serving. Save the feature definition and model version along with the endpoint configuration. <a href="https://www.youtube.com/watch?v=WZeZZ8_W-M4&amp;t=29326s">SageMaker · 8:08:46</a>.</p>
+<h4>Test an input and output control</h4>
+<p>The Guardrails walkthrough distinguishes filtering a request from checking a response. Design a small labeled test set containing both disallowed requests and legitimate requests with similar vocabulary. Review false blocks as well as unsafe content that passes through. Break the results out by the groups the application serves. <a href="https://www.youtube.com/watch?v=WZeZZ8_W-M4&amp;t=24250s">Watch at 6:44:10</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html#ai-practitioner-01-task4.1">AWS exam objectives</a> · <a href="https://aws.amazon.com/ai/responsible-ai/">AWS documentation for this case</a>.</p>
+<p><a href="/courses/databricks-data-engineer-associate/modules/data-integrity">Data integrity · Data Engineer Associate</a> · <a href="./exam-field-guide#objective-map">Return to the study map</a>.</p>

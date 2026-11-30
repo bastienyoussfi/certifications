@@ -1,0 +1,82 @@
+[
+  {
+    "q": "A retailer ingests the complete previous day’s sales every night and produces one closed result. Which processing pattern fits?",
+    "o": [
+      "A static reference-data lookup",
+      "A manual database restore",
+      "Continuous streaming processing",
+      "Bounded batch processing"
+    ],
+    "a": 3,
+    "e": "A batch processes a bounded input. Streaming handles continuing events and needs rules for time, state and late arrivals.",
+    "domain": "analytics",
+    "task": "4.2",
+    "skills": [
+      "4.2.1"
+    ]
+  },
+  {
+    "q": "A team needs to accept a high-volume event stream before a separate processor consumes it. Which Azure service supplies ingestion?",
+    "o": [
+      "Azure Files",
+      "Azure Event Hubs",
+      "Azure Stream Analytics",
+      "Power BI Desktop"
+    ],
+    "a": 1,
+    "e": "Event Hubs provides event ingestion. Stream Analytics can consume streams and compute results. Separating capture and computation makes their roles clear.",
+    "domain": "analytics",
+    "task": "4.2",
+    "skills": [
+      "4.2.2"
+    ]
+  },
+  {
+    "q": "A device records an event at noon but uploads it at 12:10. What policy preserves historical minute-of-occurrence totals?",
+    "o": [
+      "Use a filename sort as the only event-time contract",
+      "Assign all events to the time the month-end report runs",
+      "Discard every buffered event by default",
+      "Use event time and define a policy for late arrivals"
+    ],
+    "a": 3,
+    "e": "Event time describes occurrence. Arrival time describes receipt. A late-data policy determines whether to revise a prior result, wait or retain a separate correction.",
+    "domain": "analytics",
+    "task": "4.2",
+    "skills": [
+      "4.2.1"
+    ]
+  },
+  {
+    "q": "An organization wants Fabric eventstreams and a real-time analytical environment integrated with its Fabric platform. Which workload fits?",
+    "o": [
+      "A Power BI theme",
+      "Fabric Real-Time Intelligence",
+      "Azure SQL Managed Instance maintenance",
+      "Azure Files backup"
+    ],
+    "a": 1,
+    "e": "Fabric Real-Time Intelligence covers event-driven analytical workloads. Define the ingestion source, processing and serving pieces according to the actual question.",
+    "domain": "analytics",
+    "task": "4.2",
+    "skills": [
+      "4.2.2"
+    ]
+  },
+  {
+    "q": "A truck sends the same event twice after reconnecting. Which additional information most directly supports deduplication?",
+    "o": [
+      "Only the current window’s total count",
+      "The end date of the monthly report",
+      "A new random ID assigned at every retry",
+      "A stable event identifier"
+    ],
+    "a": 3,
+    "e": "A stable identity makes repeated delivery recognizable. Two arrival timestamps can represent the same original observation.",
+    "domain": "analytics",
+    "task": "4.2",
+    "skills": [
+      "4.2.1"
+    ]
+  }
+]

@@ -1,0 +1,31 @@
+<h2 id="task-1-3">An impressive validation result</h2>
+<p>A team predicts overdue shipments using a table containing the final compensation amount. Its validation score is excellent but falls on live orders. What would you inspect before tuning?</p>
+<h3 id="skill-1-3-1">Pipeline stages</h3>
+<p>Collect data, prepare features, train on one partition, validate choices and evaluate on a held-out test. Fit preprocessing only on training data. A field created after the decision can leak the answer even when partitions contain different records.</p>
+<h3 id="skill-1-3-2">Model sources</h3>
+<p>A pretrained model starts with existing learned parameters. Review its provenance, license and limitations before reuse. Training from scratch offers control over initial training but requires suitable data, compute and ongoing operations. Open weights do not guarantee open training data.</p>
+<h3 id="skill-1-3-3">Operating the serving layer</h3>
+<p>A managed API delegates much serving work to a provider. Self-hosting gives the team more control over model artifacts, hardware and deployment. The owner still needs authentication, observability, capacity plans, cost estimates and an incident response path in either case.</p>
+<h3 id="skill-1-3-4">AWS tooling by stage</h3>
+<p>Use SageMaker AI to prepare, train and serve custom models, or invoke supported foundation models through Bedrock. Kiro assists software development. Amazon Quick supports business-facing insights and workflows. Select the tool for the stage and required deliverable.</p>
+<h3 id="skill-1-3-5">Repeatable operations</h3>
+<p>Version datasets, code, configuration and model artifacts together. Track experiments and deployment approvals. Monitor input drift and actual outcome quality separately. Set criteria for investigation, retraining and rollback, then test that a known-good version can be restored.</p>
+<h3 id="skill-1-3-6">Technical and business metrics</h3>
+<p>Precision asks how many flagged cases were correct. Recall asks how many real cases were caught. F1 combines precision and recall. Accuracy can hide failure on a rare class. Include review effort, cost per resolved case, feedback and business outcome alongside the model metric.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Trace each feature to the timestamp when it becomes available. Compensation is set after the shipment decision and can leak the answer. Rebuild features as of prediction time, partition by time where appropriate, and compare the corrected pipeline against a simple baseline.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>Of 20 alerts, 15 were correct and 10 additional late shipments went unflagged. What do the two rates say?</p><details><summary>Check your answer</summary><p>Precision is 15/20 or 75%. Recall is 15/25 or 60%. Decide whether the five unnecessary reviews or the ten missed shipments cost more before moving the alert threshold.</p></details></section>
+<h3 id="local-lab">Measure a review queue</h3>
+<p>These invented, held-out records contain model scores and confirmed outcomes. Predict how lowering the review threshold changes missed incidents and staff workload. Run this locally with Python 3 or trace the example on paper.</p>
+<pre><code>observations = [(0.92, True), (0.81, False), (0.74, True),
+                (0.62, True), (0.55, False), (0.30, False)]
+for threshold in (0.80, 0.60):
+    alerts = [actual for score, actual in observations if score &gt;= threshold]
+    caught = sum(alerts)
+    actual_positives = sum(actual for _, actual in observations)
+    print(threshold, len(alerts), caught / len(alerts), caught / actual_positives)</code></pre>
+<details><summary>Check your result</summary><p>At 0.80 the queue has two alerts, precision is 1/2 and recall is 1/3. At 0.60 it has four alerts, precision is 3/4 and recall is 3/3. Inspect which new records crossed the threshold. On this tiny sample they were both true positives. A lower threshold does not guarantee better precision on new data.</p></details>
+<h3>Revisit the recording</h3>
+<p>The SageMaker demonstrations connect features, training and serving. Save the feature definition and model version along with the endpoint configuration. <a href="https://www.youtube.com/watch?v=WZeZZ8_W-M4&amp;t=29326s">SageMaker · 8:08:46</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html#ai-practitioner-01-task1.3">AWS exam objectives</a> · <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-mlconcepts.html">AWS documentation for this case</a>.</p>
+<p><a href="/courses/databricks-data-engineer-associate/modules/declarative-pipelines">Lakeflow Declarative Pipelines · Data Engineer Associate</a> · <a href="./exam-field-guide#objective-map">Return to the study map</a>.</p>

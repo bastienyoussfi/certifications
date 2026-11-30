@@ -1,0 +1,18 @@
+<h2 id="task-3-1">Scanning documents at a branch</h2>
+<p>Scanners save to a mounted SMB path. A portal later reads the processed PDFs by object identifier. A status service looks up tiny records by branch and job ID. Choose an interface for each step.</p>
+<h3 id="skill-3-1-1">Blob Storage</h3>
+<p>Containers hold named objects. Clients use a blob endpoint or supported tools to read and write content such as photos, backups or analytical files. Data Lake Storage capabilities add a hierarchical namespace for appropriate analytical workloads. Choose tiers based on access, retrieval and retention needs.</p>
+<h3 id="skill-3-1-2">Azure Files</h3>
+<p>Azure Files offers managed file shares that clients can mount over supported protocols such as SMB or NFS, subject to configuration. It fits an application expecting a shared directory path. Plan identity, mount support and network reachability alongside the file share.</p>
+<h3 id="skill-3-1-3">Table Storage</h3>
+<p>Entities are addressed by partition key and row key and may have different non-key properties. Design keys around frequent queries and the distribution of writes. A point lookup and an unrestricted filter on a non-key property can have very different costs.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Use a file share where the scanner requires SMB, blobs for the processed documents, and consider Table Storage with branch and job keys for point lookups. Confirm whether a busy branch can create a hot partition. Preserve a shared job identifier to trace the pipeline.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>The portal must list all failed jobs across every branch immediately. Does the original key automatically serve that query well?</p><details><summary>Check your answer</summary><p>No. A cross-partition lookup by a non-key status can require scanning. Consider a separate lookup structure or a store indexed for that access pattern.</p></details></section>
+<h3>Revisit the recording</h3>
+<p>The storage account survey compares blobs, shares and keyed records. Name the protocol a client needs before choosing the service. <a href="https://www.youtube.com/watch?v=P3qmqUZJ7l0&amp;t=6265s">Account Storage · 1:44:25</a>.</p>
+<p>The storage lab creates a container and a file share. Compare an object name with a share path even when both hold the same document. <a href="https://www.youtube.com/watch?v=P3qmqUZJ7l0&amp;t=13657s">Create Blob and File storage · 3:47:37</a>.</p>
+<h4>Choose storage from the client&#x27;s request</h4>
+<p>The storage-account lab creates facilities for both blobs and files. Write the request each client must make: a website retrieves an object by name, while a branch scanner opens a file on a mounted share. Identical PDF contents do not make those access contracts interchangeable. <a href="https://www.youtube.com/watch?v=P3qmqUZJ7l0&amp;t=13657s">Watch at 3:47:37</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900#describe-the-capabilities-of-azure-storage">Microsoft exam objectives</a> · <a href="https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction">Microsoft documentation for this case</a>.</p>
+<p><a href="/courses/microsoft-azure-fundamentals/modules/storage-and-migration">Choose storage and move a dataset · Microsoft Certified: Azure Fundamentals</a> · <a href="./exam-field-guide#objective-map">Return to the study map</a>.</p>

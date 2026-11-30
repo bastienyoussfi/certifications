@@ -1,0 +1,15 @@
+<h2 id="task-1-2">Telemetry and invoices</h2>
+<p>A startup receives nested sensor messages and must keep the original payload. Finance needs consistent invoice updates. Analysts scan a year of readings but query only three measures. Sketch a landing and serving design.</p>
+<h3 id="skill-1-2-1">Data-file formats</h3>
+<p>CSV is simple for flat exchange but usually needs an agreed delimiter, quoting rules and schema. JSON suits nested records. Parquet is a typed columnar format that can reduce analytical reads when queries project a subset of columns. Images and audio retain their own binary formats.</p>
+<h3 id="skill-1-2-2">Files and database systems</h3>
+<p>A database manages addressing, queries and often concurrency, indexes and recovery. A folder of files alone does not enforce foreign keys or coordinate an order transaction. A file-based data lake can still support sophisticated queries when a processing engine supplies them.</p>
+<h3 id="skill-1-2-3">Selecting an Azure store</h3>
+<p>Start with operations and guarantees. Consider Azure SQL for joined transactional records, Blob Storage for objects by key, Azure Files for shared filesystem access, and Cosmos DB for supported operational NoSQL patterns. Storage format and choice of compute engine are separate decisions.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Preserve source messages in object storage. Convert validated readings into partitioned columnar files for large scans. Use a relational service for invoices if the constraints and transactions fit. Maintain stable identifiers across all three representations.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>A data scientist wants to read a month of one measure. What evidence shows whether the new file layout helped?</p><details><summary>Check your answer</summary><p>Compare bytes read and elapsed time on equivalent filters and columns. A smaller file count alone cannot show whether the query avoided unrelated data.</p></details></section>
+<h3>Revisit the recording</h3>
+<p>The storage account survey compares blobs, shares and keyed records. Name the protocol a client needs before choosing the service. <a href="https://www.youtube.com/watch?v=P3qmqUZJ7l0&amp;t=6265s">Account Storage · 1:44:25</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900#identify-options-for-data-storage">Microsoft exam objectives</a> · <a href="https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models">Microsoft documentation for this case</a>.</p>
+<p><a href="/courses/databricks-data-engineer-associate/modules/file-formats">File handling and formats · Data Engineer Associate</a> · <a href="./exam-field-guide#objective-map">Return to the study map</a>.</p>

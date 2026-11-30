@@ -1,0 +1,83 @@
+[
+  {
+    "q": "Several correct summaries can use different wording. Which evaluation pairs a score with a review that can catch an unsupported claim?",
+    "o": [
+      "Use BERTScore for contextual similarity and a blind human rubric for factual support",
+      "Use the cost per output token as the only measure of summary accuracy",
+      "Use model latency as a factuality score and ask reviewers to count words",
+      "Average input length and storage size and call the result recall"
+    ],
+    "a": 0,
+    "e": "Similarity to a reference is one signal. A reviewer can check that each substantive claim is supported by its source, even when the phrasing differs.",
+    "domain": "applications",
+    "task": "3.4",
+    "skills": [
+      "3.4.1",
+      "3.4.2"
+    ]
+  },
+  {
+    "q": "A claim assistant aims to help staff resolve more cases with the same quality. Which business measure best matches that goal?",
+    "o": [
+      "Raw number of generated drafts",
+      "Token budget per system prompt",
+      "Training-set size",
+      "Correctly completed tasks per staff hour"
+    ],
+    "a": 3,
+    "e": "Count completed correct work against human time. Output volume alone can rise even when productivity falls.",
+    "domain": "applications",
+    "task": "3.4",
+    "skills": [
+      "3.4.3"
+    ]
+  },
+  {
+    "q": "A RAG system gives an unsupported answer. Which diagnostic separates an index problem from a generation problem?",
+    "o": [
+      "Count the number of sources stored without inspecting retrieval",
+      "Infer retrieval quality from the model’s tone",
+      "Measure only average word count",
+      "Measure retrieval of required passages separately from answer grounding"
+    ],
+    "a": 3,
+    "e": "Check the evidence returned for each query, then evaluate the answer against that evidence. An end-to-end average hides the failing stage.",
+    "domain": "applications",
+    "task": "3.4",
+    "skills": [
+      "3.4.4"
+    ]
+  },
+  {
+    "q": "An assistant must resolve cases at acceptable cost without frustrating users. Which group of measures reflects the full objective?",
+    "o": [
+      "Completion rate, satisfaction and cost per successful interaction",
+      "Only model file size",
+      "Only the number of unique prompts",
+      "Only mean response length"
+    ],
+    "a": 0,
+    "e": "An application can be fast or cheap per invocation while producing poor outcomes. Combine completion, user experience and end-to-end cost.",
+    "domain": "applications",
+    "task": "3.4",
+    "skills": [
+      "3.4.5"
+    ]
+  },
+  {
+    "q": "A booking agent retrieves the right itinerary but repeatedly edits the wrong date. What should its evaluation isolate?",
+    "o": [
+      "Input file compression ratio",
+      "Number of paragraphs in the response",
+      "Tool selection and argument correctness",
+      "The model’s maximum context length"
+    ],
+    "a": 2,
+    "e": "Agent evaluation should check the chosen operation, arguments, authorization and observed outcome independently of verbal fluency.",
+    "domain": "applications",
+    "task": "3.4",
+    "skills": [
+      "3.4.4"
+    ]
+  }
+]

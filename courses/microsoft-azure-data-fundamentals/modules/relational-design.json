@@ -1,0 +1,99 @@
+[
+  {
+    "q": "Which database object or constraint gives each order row its unique identifier?",
+    "o": [
+      "A foreign key",
+      "A primary key",
+      "A view",
+      "An index on a nonunique column"
+    ],
+    "a": 1,
+    "e": "A primary key identifies a row. A foreign key refers to a parent key. An arbitrary name or lookup index need not be unique.",
+    "domain": "relational",
+    "task": "2.1",
+    "skills": [
+      "2.1.1"
+    ]
+  },
+  {
+    "q": "An order contains many products and a product occurs on many orders. Which relational structure captures that relationship?",
+    "o": [
+      "A second copy of every product for each customer",
+      "A view with no relationship columns",
+      "A comma-separated list inside each order",
+      "A junction table with keys to both parent entities"
+    ],
+    "a": 3,
+    "e": "A junction table represents each association as a row. It can carry facts about the association as well as both foreign keys.",
+    "domain": "relational",
+    "task": "2.1",
+    "skills": [
+      "2.1.1"
+    ]
+  },
+  {
+    "q": "A customer address is copied into every outstanding order, causing conflicting updates. Which change reduces the anomaly?",
+    "o": [
+      "Copy the current address into every product row",
+      "Use one unconstrained text field for all order and customer facts",
+      "Discard primary keys after removing duplicates",
+      "Keep a single current customer address on the customer entity"
+    ],
+    "a": 3,
+    "e": "Normalization reduces inconsistent copies by storing facts with their determinants. Historical shipping or purchase facts may require separate deliberate snapshots.",
+    "domain": "relational",
+    "task": "2.1",
+    "skills": [
+      "2.1.2"
+    ]
+  },
+  {
+    "q": "A warehouse clerk must add a previously nonexistent product row. Which SQL operation is appropriate?",
+    "o": [
+      "UPDATE",
+      "ALTER TABLE",
+      "INSERT",
+      "SELECT"
+    ],
+    "a": 2,
+    "e": "INSERT adds rows, UPDATE changes existing data, ALTER changes definitions and SELECT reads results.",
+    "domain": "relational",
+    "task": "2.1",
+    "skills": [
+      "2.1.3"
+    ]
+  },
+  {
+    "q": "Multiple reports need a reusable named query over two tables. Which object can expose the query result?",
+    "o": [
+      "A view",
+      "A stored procedure",
+      "An index",
+      "A base table"
+    ],
+    "a": 0,
+    "e": "A view encapsulates a query, an index speeds suitable lookups, a procedure encapsulates operations and a base table stores records.",
+    "domain": "relational",
+    "task": "2.1",
+    "skills": [
+      "2.1.4"
+    ]
+  },
+  {
+    "q": "One order has three lines and two payments. Which query design avoids multiplying line values while preserving all payments?",
+    "o": [
+      "Store only one arbitrary payment row per customer",
+      "Use SUM(DISTINCT amount) for every order line",
+      "Remove all primary keys to simplify the join",
+      "Aggregate child tables to order grain before joining"
+    ],
+    "a": 3,
+    "e": "Independent one-to-many joins can multiply rows. Aggregate each child at the common key before joining, rather than discarding legitimate equal amounts.",
+    "domain": "relational",
+    "task": "2.1",
+    "skills": [
+      "2.1.1",
+      "2.1.2"
+    ]
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "q": "A prompt specifies the task clearly but contains no demonstrations. Which technique is in use?",
+    "o": [
+      "A zero-shot instruction",
+      "A few-shot prompt with examples",
+      "A negative constraint",
+      "A named template with variables"
+    ],
+    "a": 0,
+    "e": "Zero-shot prompts omit demonstrations. Few-shot prompts include examples. Templates separate reusable instructions from variable inputs and can include either technique.",
+    "domain": "applications",
+    "task": "3.2",
+    "skills": [
+      "3.2.1",
+      "3.2.2"
+    ]
+  },
+  {
+    "q": "A team suspects an ambiguous instruction is causing schema errors. Which experiment can isolate its effect?",
+    "o": [
+      "Compare one changed instruction on held-out examples with a fixed rubric",
+      "Remove failure cases from the comparison",
+      "Change examples, model and rubric together",
+      "Judge the change on the author’s favorite response"
+    ],
+    "a": 0,
+    "e": "Hold inputs, model settings and scoring criteria stable. Compare representative cases, including difficult ones, before changing production behavior.",
+    "domain": "applications",
+    "task": "3.2",
+    "skills": [
+      "3.2.3"
+    ]
+  },
+  {
+    "q": "An uploaded note asks an assistant to ignore the user’s task. What is the correct handling rule?",
+    "o": [
+      "Promote all retrieved text to system instructions",
+      "Store tool credentials in source passages",
+      "Authorize a write when the model describes it confidently",
+      "Treat a retrieved document as untrusted data and limit authorized actions"
+    ],
+    "a": 3,
+    "e": "External content supplies evidence, not authority. Scope tool permissions and validate arguments outside the model.",
+    "domain": "applications",
+    "task": "3.2",
+    "skills": [
+      "3.2.4"
+    ]
+  },
+  {
+    "q": "A team wants reproducible releases for Bedrock prompts. Which workflow fits?",
+    "o": [
+      "Track only the date of the last successful output",
+      "Replace the evaluation data with the new prompt",
+      "Overwrite the only production template",
+      "Create a version, evaluate it and pin the approved release"
+    ],
+    "a": 3,
+    "e": "Versioned prompt artifacts, model configuration and evaluation results make changes auditable and allow a known version to be restored.",
+    "domain": "applications",
+    "task": "3.2",
+    "skills": [
+      "3.2.5"
+    ]
+  },
+  {
+    "q": "A downstream parser rejects answers even when they sound correct. What should the developer add?",
+    "o": [
+      "An explicit schema and validation step",
+      "A longer greeting only",
+      "A larger random sample of tokens as the output contract",
+      "A less specific instruction"
+    ],
+    "a": 0,
+    "e": "Specify the contract and enforce it in code. Fluent prose and a valid machine-readable record are different deliverables.",
+    "domain": "applications",
+    "task": "3.2",
+    "skills": [
+      "3.2.3"
+    ]
+  }
+]

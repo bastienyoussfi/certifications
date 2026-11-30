@@ -1,0 +1,20 @@
+<h2 id="task-1-1">Late arrivals</h2>
+<p>A dispatcher has historical trips with actual arrival times and a mobile app that needs a fresh ETA immediately. A second team only needs a list of unusual routes every morning. Should both teams use the same training data and serving pattern?</p>
+<h3 id="skill-1-1-1">Training, models and inference</h3>
+<p>A training algorithm adjusts a model using examples. Inference uses the fitted model on an input it has not seen. Deep learning is a family of ML methods using layered neural networks. Computer vision interprets images and NLP works with language. Check who assigned the labels and whose errors a good aggregate score could hide.</p>
+<h3 id="skill-1-1-2">Prediction, generation and action</h3>
+<p>A predictor can estimate a delivery date. A generative model can draft an explanation. An agent can choose an available tool to check a shipment and use the result to plan a next step. A workflow with fixed steps can call a model without giving it control of the sequence.</p>
+<h3 id="skill-1-1-3">Choosing a serving pattern</h3>
+<p>Real-time inference fits a caller waiting for an answer. Batch inference scores a set on a schedule. Asynchronous inference accepts a job and returns a result later. Serverless describes who provisions serving capacity and can overlap with a latency pattern. Check startup time, request size, concurrency and latency requirements.</p>
+<h3 id="skill-1-1-4">Recognizing data and labels</h3>
+<p>A sensor series contains ordered readings over time. A table can associate each delivery with a duration. A photograph or free-form review carries information without fixed business fields. A label is the target supplied for learning. A column of IDs alone does not provide a meaningful target.</p>
+<h3 id="skill-1-1-5">Learning from outcomes</h3>
+<p>Known outcomes support supervised learning. With only features, clustering can uncover groups whose business meaning still needs validation. Reinforcement learning uses feedback about sequences of actions to learn a policy. Its reward must reflect what a good outcome means over time.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>For ETAs, train a supervised regressor on outcomes that would actually be known at arrival and serve predictions within the app’s latency budget. For route discovery, batch clustering may be sufficient. Independently validate whether its clusters reflect meaningful routes.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>The dispatcher adds a bot that changes a booking. Which new decision belongs outside the predictor?</p><details><summary>Check your answer</summary><p>Check identity, permitted actions and required confirmation before committing a change. Predicting an ETA does not authorize a booking change.</p></details></section>
+<h3>Revisit the recording</h3>
+<p>The fundamentals section moves from algorithms and neural activation to regression and learning signals. Pick a measurable target before choosing a model family. <a href="https://www.youtube.com/watch?v=WZeZZ8_W-M4&amp;t=1068s">AI and ML Fundamentals · 0:17:48</a>.</p>
+<p>The data discussion distinguishes corpora, labels and structured features. Trace which fields would actually exist when a prediction is made. <a href="https://www.youtube.com/watch?v=WZeZZ8_W-M4&amp;t=4607s">Data · 1:16:47</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html#ai-practitioner-01-task1.1">AWS exam objectives</a> · <a href="https://aws.amazon.com/what-is/machine-learning/">AWS documentation for this case</a>.</p>
+<p><a href="/courses/aws-certified-cloud-practitioner/modules/analytics-and-ai">Choose a query engine, analytics pipeline or AI service · AWS Certified Cloud Practitioner</a> · <a href="./exam-field-guide#objective-map">Return to the study map</a>.</p>

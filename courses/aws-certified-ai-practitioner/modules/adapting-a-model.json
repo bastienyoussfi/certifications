@@ -1,0 +1,87 @@
+[
+  {
+    "q": "An existing FM should absorb domain vocabulary from a large permitted corpus with no paired answers. Which adaptation is most directly aligned?",
+    "o": [
+      "Distillation into a smaller student using a teacher",
+      "Continued pretraining on permitted domain text",
+      "Inference-time retrieval of current passages",
+      "Supervised instruction tuning on approved prompt-response pairs"
+    ],
+    "a": 1,
+    "e": "The available data and target change determine the method. Continued pretraining uses unsupervised text, instruction tuning uses desired completions and distillation transfers teacher behavior.",
+    "domain": "applications",
+    "task": "3.3",
+    "skills": [
+      "3.3.1",
+      "3.3.2"
+    ]
+  },
+  {
+    "q": "Which two controls protect permitted use and reduce leakage from near-identical training and test examples?",
+    "o": [
+      "Sample hard and underrepresented cases",
+      "Duplicate each approved response in the evaluation set",
+      "Automatically trust every scraped label",
+      "Keep related examples in the same data partition",
+      "Review rights and remove sensitive fields"
+    ],
+    "a": [
+      3,
+      4
+    ],
+    "e": "Use records only within their approved purpose. Independent splits and representative slices are both necessary for an honest evaluation.",
+    "domain": "applications",
+    "task": "3.3",
+    "skills": [
+      "3.3.3"
+    ]
+  },
+  {
+    "q": "Reviewers compare two possible answers and select the more helpful one. What training evidence have they collected?",
+    "o": [
+      "Unlabeled corpus text",
+      "Inference latency logs",
+      "A vector index",
+      "Preference rankings"
+    ],
+    "a": 3,
+    "e": "Pairwise preferences capture a human comparison. Unlabeled domain text instead supports continued pretraining and introduces no preference signal by itself.",
+    "domain": "applications",
+    "task": "3.3",
+    "skills": [
+      "3.3.2"
+    ]
+  },
+  {
+    "q": "An engineer adds an updated handbook to a search index and keeps the model weights fixed. Which intervention occurred?",
+    "o": [
+      "Pretraining from scratch",
+      "Teacher-student distillation",
+      "Supervised fine-tuning",
+      "A retrieval update"
+    ],
+    "a": 3,
+    "e": "Updating retrievable material changes request-time context. It does not update model parameters.",
+    "domain": "applications",
+    "task": "3.3",
+    "skills": [
+      "3.3.1"
+    ]
+  },
+  {
+    "q": "Two language variants of a ticket appear in training and testing. What should the curator do before reporting generalization?",
+    "o": [
+      "Keep related variants in one split and rerun evaluation",
+      "Count each translation as an independent customer",
+      "Evaluate only on the training records",
+      "Raise temperature on the validation examples"
+    ],
+    "a": 0,
+    "e": "Keep related material together so a near-duplicate cannot leak the answer across partitions.",
+    "domain": "applications",
+    "task": "3.3",
+    "skills": [
+      "3.3.3"
+    ]
+  }
+]

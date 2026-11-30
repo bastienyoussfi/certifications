@@ -1,0 +1,18 @@
+<h2 id="task-1-4">What happened to revenue?</h2>
+<p>The overnight pipeline retried, a dashboard shows twice the expected revenue, and someone asks whether the database can be restored. Assign initial owners without assuming the cause.</p>
+<h3 id="skill-1-4-1">Database administration</h3>
+<p>A DBA configures access, monitors workload health, maintains recovery procedures and troubleshoots the database. Managed services change who maintains particular layers. Test restore capability and permissions against the business requirement.</p>
+<h3 id="skill-1-4-2">Data engineering</h3>
+<p>A data engineer builds reliable ingestion and transformation pipelines. Responsibilities include schema changes, data quality, incremental loading and recovery from failure. A successful job needs evidence that correct records reached the target once as intended.</p>
+<h3 id="skill-1-4-3">Data analysis</h3>
+<p>A data analyst translates a business question into measures, models and visualizations. They validate metric definitions with stakeholders and explain unexpected results. They may use SQL and Power BI without owning the source backup process.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>The engineer checks duplicate ingestion and retry behavior. The analyst validates the sales measure and report filters. The DBA verifies backup and recovery options and source health. Compare source keys and totals at each layer before deciding to restore anything.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>The rows are correct, but the report labels tax-inclusive sales as net revenue. Who leads the fix?</p><details><summary>Check your answer</summary><p>The analyst works with finance on the definition and corrects the semantic measure. Reloading correct records would only reproduce the discrepancy.</p></details></section>
+<h3>Revisit the recording</h3>
+<p>The database security walkthrough covers authentication, network controls and administrative tools. Distinguish the owner of access and recovery from the author of the report. <a href="https://www.youtube.com/watch?v=P3qmqUZJ7l0&amp;t=8521s">Database Security · 2:22:01</a>.</p>
+<p>The closing cleanup inspects resource groups and lingering components, including disks. Verification after deletion belongs in the operating procedure for a lab. <a href="https://www.youtube.com/watch?v=P3qmqUZJ7l0&amp;t=17087s">Cleanup · 4:44:47</a>.</p>
+<h4>Assign ownership after a data lab</h4>
+<p>At the end of the recording the instructor checks resource groups and leftover components. For a shared project, separate the operating check from the analytical one. The database administrator verifies the restore plan and retired database resources, the engineer checks scheduled jobs, and the analyst checks what the published report now reads. <a href="https://www.youtube.com/watch?v=P3qmqUZJ7l0&amp;t=17087s">Watch at 4:44:47</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900#identify-roles-and-responsibilities-for-data-workloads">Microsoft exam objectives</a> · <a href="https://learn.microsoft.com/en-us/training/modules/explore-roles-responsibilities-world-of-data/">Microsoft documentation for this case</a>.</p>
+<p><a href="/courses/databricks-data-engineer-associate/modules/lakeflow-jobs">Lakeflow Jobs and monitoring · Data Engineer Associate</a> · <a href="./exam-field-guide#objective-map">Return to the study map</a>.</p>

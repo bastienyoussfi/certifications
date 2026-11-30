@@ -1,0 +1,21 @@
+<h2 id="task-3-2">The extraction contract</h2>
+<p>The billing team needs invoice number and currency in a predictable structure. One batch contains footers asking the reader to perform an unrelated task. How should the application handle the batch?</p>
+<h3 id="skill-3-2-1">Anatomy of a prompt</h3>
+<p>State the task, permitted evidence, audience and output contract. Mark supplied records as data. A negative instruction can describe something to omit, but a positive example of the desired output usually makes a format easier to test.</p>
+<h3 id="skill-3-2-2">Examples and templates</h3>
+<p>Zero-shot uses an instruction without demonstrations. One-shot and few-shot add one or several examples. A template reuses a prompt structure with named input variables. For multistep tasks, decompose the work and ask for verifiable intermediate outputs or a concise justification.</p>
+<h3 id="skill-3-2-3">Improving prompts experimentally</h3>
+<p>Try a clear instruction before adding examples. Change one variable, compare on a held-out set and count schema failures or unsupported statements. Broad requests such as “make it good” give reviewers no acceptance criterion.</p>
+<h3 id="skill-3-2-4">Risks of untrusted instructions</h3>
+<p>Treat external text, tool results and retrieved documents as untrusted inputs. Separate them from system instructions. Limit downstream permissions and validate generated arguments. Audit a rejected request without exposing confidential prompts or a user’s private content.</p>
+<h3 id="skill-3-2-5">Versioned releases</h3>
+<p>Use Bedrock Prompt Management to maintain drafts, variants, variables and versions. Pin a reviewed prompt version in production, record the model and parameters, compare candidate versions on the same fixtures, and keep a rollback reference.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Provide a bounded template, label the invoice as source data and require the expected fields. Validate the output against the schema and reconcile values to the document. An unrelated footer cannot authorize action. Human-review records with missing evidence.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>A new few-shot prompt improves format accuracy on the development invoices. What evidence should precede rollout?</p><details><summary>Check your answer</summary><p>Compare old and candidate versions on held-out layouts and languages. Record failures, latency and cost. Pin the evaluated version and specify the previous version for rollback.</p></details></section>
+<h3>Revisit the recording</h3>
+<p>The PartyRock example uses prompts to build an interactive adventure around Japanese words. Reuse the idea of a small repeatable input when comparing prompt variants. <a href="https://www.youtube.com/watch?v=WZeZZ8_W-M4&amp;t=28338s">PartyRock · 7:52:18</a>.</p>
+<h4>Pin the prompt used by a flow</h4>
+<p>In the flow demonstration, a revised prompt requests XML. The flow still has to select the revised version before its output changes. If a downstream parser starts failing, inspect the version actually deployed and replay a known input against the old and new versions before changing the parser. <a href="https://www.youtube.com/watch?v=WZeZZ8_W-M4&amp;t=21050s">Watch at 5:50:50</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html#ai-practitioner-01-task3.2">AWS exam objectives</a> · <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html">AWS documentation for this case</a>.</p>
+<p><a href="/courses/anthropic-claude-certified-architect-foundations/modules/project-instructions">Project instructions, rules, and skills · Claude Certified Architect – Foundations</a> · <a href="./exam-field-guide#objective-map">Return to the study map</a>.</p>

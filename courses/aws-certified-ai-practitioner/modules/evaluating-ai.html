@@ -1,0 +1,30 @@
+<h2 id="task-3-4">The right document, the wrong answer</h2>
+<p>A legal information assistant fails on ten held-out questions. In eight cases the necessary passage reached the prompt, but the answer contradicted it. What part of the system would you investigate first?</p>
+<h3 id="skill-3-4-1">Evaluations with a reference</h3>
+<p>Build held-out cases with a rubric and known constraints. Blind human reviewers to the model where possible and check agreement. Bedrock evaluations can help run comparisons. A general benchmark informs selection, but may poorly represent your customers’ cases.</p>
+<h3 id="skill-3-4-2">Choosing a metric</h3>
+<p>ROUGE measures forms of reference overlap used in summarization. BLEU scores n-gram precision with a length penalty, often for translation. BERTScore compares contextual token representations. A model judge applies a rubric at scale. Check agreement with humans and treat factual grounding as its own test.</p>
+<h3 id="skill-3-4-3">Measuring task success</h3>
+<p>Specify what successful assistance looks like, such as a complete invoice explanation accepted without correction. Instrument the task from start to finish. Good text similarity can coexist with poor completion or extra manual work.</p>
+<h3 id="skill-3-4-4">Finding component failures</h3>
+<p>For RAG, measure whether required passages appear among the retrieved results, then measure whether the answer is supported. For agents, score tool selection, argument validity, execution success and final outcome. A component score can direct a fix that an aggregate rating hides.</p>
+<h3 id="skill-3-4-5">Business alignment</h3>
+<p>Track completion rate, time to resolution, cost per successful interaction and user satisfaction together. Segment results by use case and account for escalations. Compare with a baseline using the same traffic mix.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Audit grounding and response generation on those eight cases. Inspect ranking for the other two. Score support against the cited passages and use independent reviewers for ambiguous cases. A better embedding model need not fix a generator ignoring correct evidence.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>A faster model lowers cost per call but causes more repeat requests. Which unit should procurement compare?</p><details><summary>Check your answer</summary><p>Use total cost per successfully completed case, including retries, tools and review. Assess satisfaction and safety constraints alongside the unit cost.</p></details></section>
+<h3 id="local-lab">Isolate a retrieval failure</h3>
+<p>Each row contains the required source ID, the IDs that reached the prompt, and the result of a human check on the generated answer. Count evidence availability separately from final answer support. Run this locally with Python 3 or trace the example on paper.</p>
+<pre><code>cases = [(&#x27;policy-a&#x27;, [&#x27;policy-a&#x27;, &#x27;policy-b&#x27;], True),
+         (&#x27;policy-b&#x27;, [&#x27;policy-c&#x27;], False),
+         (&#x27;policy-c&#x27;, [&#x27;policy-c&#x27;], False),
+         (&#x27;policy-d&#x27;, [&#x27;policy-d&#x27;], True)]
+hits = sum(required in found for required, found, _ in cases)
+supported_hits = sum(required in found and ok for required, found, ok in cases)
+print(&#x27;retrieval hits&#x27;, hits, &#x27;of&#x27;, len(cases))
+print(&#x27;supported answers on hits&#x27;, supported_hits, &#x27;of&#x27;, hits)</code></pre>
+<details><summary>Check your result</summary><p>The required source reached the model in three of four cases. Two of those three answers were supported. Investigate retrieval for policy-b and generation or grounding for policy-c. Combining them into one failure count could send both investigations to the wrong team.</p></details>
+<h3>Revisit the recording</h3>
+<p>The evaluation chapter compares correct results, false predictions and retrieval relevance. Decide which denominator matches the cost of a missed case. <a href="https://www.youtube.com/watch?v=WZeZZ8_W-M4&amp;t=34904s">Evaluations · 9:41:44</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html#ai-practitioner-01-task3.4">AWS exam objectives</a> · <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html">AWS documentation for this case</a>.</p>
+<p><a href="/courses/anthropic-claude-certified-architect-foundations/modules/agent-loop">From tool request to verified action · Claude Certified Architect – Foundations</a> · <a href="./exam-field-guide#objective-map">Return to the study map</a>.</p>

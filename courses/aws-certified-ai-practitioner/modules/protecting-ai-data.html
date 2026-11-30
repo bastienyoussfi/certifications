@@ -1,0 +1,22 @@
+<h2 id="task-5-1">A private handbook</h2>
+<p>Two departments share one search application. One searches for a policy it cannot read and the system returns a convincing citation. Where should the team investigate?</p>
+<h3 id="skill-5-1-1">Security controls by layer</h3>
+<p>Use least-privilege IAM roles, encryption and supported private endpoints for service access. Macie can identify sensitive material in S3. AgentCore Identity and policies can help govern eligible agent interactions. A Bedrock Guardrail can filter content, while authorization must still govern each resource action.</p>
+<h3 id="skill-5-1-2">Provenance and citations</h3>
+<p>Keep source identifiers, versions and transformation histories when ingesting records. A catalog makes assets discoverable and a model card records intended use. A generated citation is useful only when the cited passage exists, is authorized and supports the claim.</p>
+<h3 id="skill-5-1-3">Secure engineering</h3>
+<p>Allowlist approved inputs, validate integrity, classify records and reduce personal information to what the task requires. Restrict access to staging, indexes and evaluation datasets. Test deletion and retention across derivative stores as well as the original source.</p>
+<h3 id="skill-5-1-4">Untrusted input and output</h3>
+<p>A document can contain text that looks like an instruction. Keep external text separate from policy, validate tool calls, protect logs and monitor suspicious access. Test benign controls with synthetic documents and verify that outputs sent to other systems meet their contracts.</p>
+<h3 id="skill-5-1-5">Grounding and abstention</h3>
+<p>Check each material claim against approved evidence, evaluate coverage and abstain or escalate where support is missing. RAG can supply evidence but cannot prove truth by itself. Calibrate confidence estimates against held-out outcomes before using a threshold.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Check the authenticated principal, source permissions, index metadata filters and the passages actually sent to the model. Enforce access on the retrieval path and validate that the returned citation supports the answer. Mask sensitive content when reviewing traces.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>The source was revoked yesterday but the passage is still retrieved. What else has to change?</p><details><summary>Check your answer</summary><p>Propagate the permission change or deletion to derived chunks, indexes and caches. Test using the affected role and log the decision without copying unnecessary document text.</p></details></section>
+<h3>Revisit the recording</h3>
+<p>The security section discusses what can go wrong when instructions and external content mix. Keep secrets outside prompts, restrict tool permissions and validate downstream actions. <a href="https://www.youtube.com/watch?v=WZeZZ8_W-M4&amp;t=47970s">GenAI Security · 13:19:30</a>.</p>
+<p>The Glue walkthrough connects a crawler, catalog and source data. Track the source identifier before letting a derived record feed a training or retrieval dataset. <a href="https://www.youtube.com/watch?v=WZeZZ8_W-M4&amp;t=49875s">AWS Glue · 13:51:15</a>.</p>
+<h4>Trace data through document analysis</h4>
+<p>The Textract demonstration sends a form for analysis. Track both the source document and the extracted fields through the application. Redacting the original form after extraction leaves a privacy problem if sensitive fields survive in searchable output or logs. Apply purpose and access controls to both. <a href="https://www.youtube.com/watch?v=WZeZZ8_W-M4&amp;t=46980s">Watch at 13:03:00</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html#ai-practitioner-01-task5.1">AWS exam objectives</a> · <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/security.html">AWS documentation for this case</a>.</p>
+<p><a href="/courses/aws-certified-cloud-practitioner/modules/identity">Grant the right identity temporary access · AWS Certified Cloud Practitioner</a> · <a href="./exam-field-guide#objective-map">Return to the study map</a>.</p>

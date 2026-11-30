@@ -1,0 +1,85 @@
+[
+  {
+    "q": "A team wants a reproducible pipeline that estimates performance on future transactions. How should it first prevent time leakage?",
+    "o": [
+      "Partition by time and fit transformations on the training partition",
+      "Monitor outcomes and roll back a degrading version",
+      "Train on features created after each outcome",
+      "Version datasets, preprocessing and model releases together"
+    ],
+    "a": 0,
+    "e": "Clean partitions protect evaluation. Versioned artifacts support reproduction. Monitoring and rollback manage the system when real outcomes diverge from validation.",
+    "domain": "ml",
+    "task": "1.3",
+    "skills": [
+      "1.3.1",
+      "1.3.5"
+    ]
+  },
+  {
+    "q": "A prototype can use an existing supported FM and the team wants an API without operating inference hosts. Which source and deployment model fit?",
+    "o": [
+      "Use a business dashboard as the inference host",
+      "Train a new model from permitted data in SageMaker AI and manage its serving configuration",
+      "Deploy an approved pretrained artifact on a SageMaker AI endpoint with a custom container",
+      "Use a supported pretrained model through a managed Bedrock API"
+    ],
+    "a": 3,
+    "e": "Model provenance and serving ownership are separate decisions. Bedrock provides managed access to supported FMs, while SageMaker AI can support training and configurable hosting.",
+    "domain": "ml",
+    "task": "1.3",
+    "skills": [
+      "1.3.2",
+      "1.3.3",
+      "1.3.4"
+    ]
+  },
+  {
+    "q": "Reviewers ask what fraction of flagged cases were actually positive. Which measure should they compute?",
+    "o": [
+      "Recall",
+      "Cost per correctly resolved case",
+      "Training duration",
+      "Precision"
+    ],
+    "a": 3,
+    "e": "Recall conditions on actual positives and precision on predicted positives. Resolution cost accounts for expenses that model accuracy alone omits.",
+    "domain": "ml",
+    "task": "1.3",
+    "skills": [
+      "1.3.6"
+    ]
+  },
+  {
+    "q": "The incoming population now looks different from the training population but outcomes are delayed. What has been detected?",
+    "o": [
+      "Input drift",
+      "Higher precision",
+      "Successful rollback",
+      "Evidence of causation"
+    ],
+    "a": 0,
+    "e": "Input drift is a distribution change. Confirmed outcomes are needed for precision. A rollback is verified by restoring and checking a known version.",
+    "domain": "ml",
+    "task": "1.3",
+    "skills": [
+      "1.3.5"
+    ]
+  },
+  {
+    "q": "A model raises 40 alerts. Thirty are correct, and there were 50 true incidents. What are its precision and recall?",
+    "o": [
+      "75% precision and 60% recall",
+      "80% precision and 50% recall",
+      "60% precision and 75% recall",
+      "40% precision and 30% recall"
+    ],
+    "a": 0,
+    "e": "Precision is 30/40. Recall is 30/50. The denominators answer two different operational questions.",
+    "domain": "ml",
+    "task": "1.3",
+    "skills": [
+      "1.3.6"
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+<h2 id="task-1-1">The insurance claim</h2>
+<p>A claim includes a table of amounts, a JSON intake form with optional witness details and photographs. What would be lost if the team forced everything into a single flat table at ingestion?</p>
+<h3 id="skill-1-1-1">Structured records</h3>
+<p>A sales line has predictable fields such as order ID, quantity and unit price. Types and constraints can reject malformed input. A table of filenames and sizes is structured metadata even when the file contents are free-form.</p>
+<h3 id="skill-1-1-2">Semi-structured documents</h3>
+<p>JSON or XML can include field names, nested objects and repeated arrays while allowing records to have different fields. A missing discount and a zero discount may mean different things. Define a contract for required fields and a strategy for schema evolution.</p>
+<h3 id="skill-1-1-3">Unstructured content</h3>
+<p>Audio, images and narrative text carry meaning without fixed business fields for every fact. They still have file formats. Extracting a transcript or tags can produce structured derivatives while leaving the source unstructured for the analytical question.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>The amounts fit typed columns. Preserve nested intake data and distinguish absent from unknown values. Keep the original photos with identifiers and metadata. Flatten or extract features for a defined analytical question with a trace back to the original.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>A report lists one image URL per claim. Which part can now be aggregated directly?</p><details><summary>Check your answer</summary><p>Count or group the structured rows using their metadata. Determining what damage the photograph shows still requires interpretation of the image.</p></details></section>
+<h3>Revisit the recording</h3>
+<p>The first teaching block compares data types, schemas, keys, normalization, files and analytical workloads. Separate the structure of a catalog record from the contents of the object it describes. <a href="https://www.youtube.com/watch?v=P3qmqUZJ7l0&amp;t=612s">Data Concepts · 0:10:12</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900#describe-ways-to-represent-data">Microsoft exam objectives</a> · <a href="https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/">Microsoft documentation for this case</a>.</p>
+<p><a href="/courses/databricks-data-engineer-associate/modules/data-basics">Data basics · Data Engineer Associate</a> · <a href="./exam-field-guide#objective-map">Return to the study map</a>.</p>

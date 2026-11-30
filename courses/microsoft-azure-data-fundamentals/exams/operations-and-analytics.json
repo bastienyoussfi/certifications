@@ -1,0 +1,745 @@
+[
+  {
+    "q": "A small team owns one new SQL application database. It needs managed backups and patching, and has no SQL Server instance-level or guest-OS dependency. Which starting point has the narrowest management scope?",
+    "o": [
+      "A cluster of file servers",
+      "Azure Database for MySQL flexible server",
+      "Azure SQL Database",
+      "SQL Server on a self-managed Azure VM"
+    ],
+    "a": 2,
+    "e": "Azure SQL Database supplies database-scoped SQL capabilities under a managed service. A VM adds guest management, while MySQL is a different engine.",
+    "domain": "relational",
+    "task": "2.2",
+    "skills": [
+      "2.2.1"
+    ]
+  },
+  {
+    "q": "A developer proposes moving invoices from a database to loose files. Which two guarantees must the replacement explicitly implement if the business relies on them?",
+    "o": [
+      "Automatic generation of a monthly chart",
+      "A timestamped export of invoice status each month",
+      "Enforcement that each line refers to a valid header",
+      "Preservation of a screenshot of the old UI",
+      "Atomic updates spanning invoice header and lines"
+    ],
+    "a": [
+      2,
+      4
+    ],
+    "e": "Transactions and referential integrity are database capabilities that independent file writes do not inherently reproduce.",
+    "domain": "concepts",
+    "task": "1.2",
+    "skills": [
+      "1.2.2"
+    ]
+  },
+  {
+    "q": "A team runs collaborative Spark notebooks in Azure Databricks. Another team wants several Fabric workloads to discover the same logical lake. Which Fabric component supplies that lake?",
+    "o": [
+      "Azure SQL Managed Instance Agent",
+      "An Azure Files mapped drive",
+      "Power BI page filters",
+      "OneLake"
+    ],
+    "a": 3,
+    "e": "OneLake is Fabric's logical data lake across supported workloads. Spark notebooks provide compute and authoring, while a lake stores the data.",
+    "domain": "analytics",
+    "task": "4.1",
+    "skills": [
+      "4.1.3"
+    ]
+  },
+  {
+    "q": "A user loses connectivity after a seat is reserved but before its payment record is saved. The business requires both records or neither in the same database. Which property enforces this rule?",
+    "o": [
+      "Atomicity of the transaction",
+      "An index on the payment timestamp",
+      "A daily snapshot of seat counts",
+      "A published Power BI dashboard"
+    ],
+    "a": 0,
+    "e": "Atomicity makes the operations commit or roll back together. An index improves lookup and a snapshot offers a later recovery point.",
+    "domain": "concepts",
+    "task": "1.3",
+    "skills": [
+      "1.3.1"
+    ]
+  },
+  {
+    "q": "A team wants one service for high-volume event intake and another for rolling totals over a stream. Which two components are natural candidates?",
+    "o": [
+      "Power BI Desktop as the durable intake endpoint",
+      "Azure Stream Analytics for the windowed computation",
+      "Azure SQL Managed Instance maintenance for event buffering",
+      "Azure Event Hubs for event ingestion",
+      "Azure Files for continuous window evaluation"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "Ingestion and stream processing are separate responsibilities. An operation that receives events does not automatically compute the business window.",
+    "domain": "analytics",
+    "task": "4.2",
+    "skills": [
+      "4.2.2"
+    ]
+  },
+  {
+    "q": "A normalized order has a product key and the unit price paid. Next week the catalog price rises. What protects the historical order total?",
+    "o": [
+      "Store only last week’s total and discard the line facts",
+      "Keep the purchase-time price on the order line and the current list price with the product",
+      "Always recalculate old orders using the newest catalog price",
+      "Duplicate the full product catalog for every customer"
+    ],
+    "a": 1,
+    "e": "The paid price and the current list price are different facts with different determinants. Normalization does not require discarding transaction-specific history.",
+    "domain": "relational",
+    "task": "2.1",
+    "skills": [
+      "2.1.2"
+    ]
+  },
+  {
+    "q": "A quarterly exercise must establish whether backups actually meet the recovery target. Which deliverable belongs to the database administrator?",
+    "o": [
+      "A list of external providers for next year's marketing data",
+      "A transformed customer segment for the campaign dashboard",
+      "A timed restore followed by integrity checks",
+      "A new sales measure and report theme"
+    ],
+    "a": 2,
+    "e": "Restoration testing demonstrates recoverability. A successful scheduled backup alone does not demonstrate that users can resume work in time.",
+    "domain": "concepts",
+    "task": "1.4",
+    "skills": [
+      "1.4.1"
+    ]
+  },
+  {
+    "q": "A new API serves images by key while branch users still need traditional file operations. Which storage pairing supports both clients?",
+    "o": [
+      "An SMB-only interface for the portal and an entity key for the desktop mount",
+      "Object retrieval for the portal and an SMB share for the desktop program",
+      "A table entity for each byte of a PDF",
+      "One relational view as a substitute for both filesystem and object access"
+    ],
+    "a": 1,
+    "e": "The data may be the same binary type but protocol requirements differ. Blobs and Azure Files solve separate access problems.",
+    "domain": "nonrelational",
+    "task": "3.1",
+    "skills": [
+      "3.1.1",
+      "3.1.2"
+    ]
+  },
+  {
+    "q": "A Table contains (North, 7), (South, 7) and (North, 9) as partition and row keys. Which lookup identifies one entity directly?",
+    "o": [
+      "All partitions scanned by creation date",
+      "PartitionKey North and RowKey 7",
+      "RowKey 7 with no partition specified",
+      "Every entity with a small numeric RowKey"
+    ],
+    "a": 1,
+    "e": "The combination identifies the entity. RowKey can occur in more than one partition.",
+    "domain": "nonrelational",
+    "task": "3.1",
+    "skills": [
+      "3.1.3"
+    ]
+  },
+  {
+    "q": "SQL analysts need dimensional tables and engineers need Spark access to open-format files in the same Fabric project. Which design distinction should guide the choice of store?",
+    "o": [
+      "Use only managed instance jobs because OneLake cannot serve analytical workloads",
+      "Use a report page as the authoritative raw-file storage service",
+      "Choose Event Hubs because every historical table is a stream",
+      "Compare a Fabric Warehouse for relational warehousing with a Lakehouse for files, tables and Spark"
+    ],
+    "a": 3,
+    "e": "Both are Fabric analytical stores. Choose based on the write path, table model, SQL needs and file-based engineering work.",
+    "domain": "analytics",
+    "task": "4.1",
+    "skills": [
+      "4.1.2",
+      "4.1.3"
+    ]
+  },
+  {
+    "q": "A source application executes PostgreSQL-specific functions. Which evidence would most directly support choosing Azure Database for PostgreSQL flexible server?",
+    "o": [
+      "It stores a few values as JSON",
+      "Its table names are valid file paths",
+      "Its required version and functions pass representative compatibility tests",
+      "Its queries resemble a report written in T-SQL"
+    ],
+    "a": 2,
+    "e": "Managed PostgreSQL preserves the engine family. Test the specific features, extensions and operations the application actually uses.",
+    "domain": "relational",
+    "task": "2.2",
+    "skills": [
+      "2.2.2"
+    ]
+  },
+  {
+    "q": "A device submits a picture by HTTPS and later looks it up by object name. Which alternative imposes the fewest extra storage semantics?",
+    "o": [
+      "A blob in a container",
+      "A Table entity with one row per pixel",
+      "A managed relational instance with one table per image",
+      "A file share requiring the device to mount a drive"
+    ],
+    "a": 0,
+    "e": "Blob Storage exposes an object interface for binary content. A mounted share or relational schema would add requirements the device does not have.",
+    "domain": "concepts",
+    "task": "1.2",
+    "skills": [
+      "1.2.3"
+    ]
+  },
+  {
+    "q": "The report owner traces duplicate revenue to repeated source event IDs written after a failed job. Which handoff gives the engineer actionable evidence?",
+    "o": [
+      "Only the rendered chart with no source identifiers",
+      "Only the current backup retention policy",
+      "A request to rename all measures before examining the load",
+      "The replay interval, duplicated source keys and target counts before and after the retry"
+    ],
+    "a": 3,
+    "e": "Keys, checkpoints and counts locate a pipeline replay issue. A corrected report label cannot repair duplicated target records.",
+    "domain": "concepts",
+    "task": "1.4",
+    "skills": [
+      "1.4.2"
+    ]
+  },
+  {
+    "q": "A customer deletes an account that still has invoices. A database rejects the delete under its chosen policy. Which relationship makes the rejection possible?",
+    "o": [
+      "A computed column containing the invoice month",
+      "An index on the customer's display name",
+      "An alphabetic sort on invoices",
+      "An invoice foreign key referencing the customer key"
+    ],
+    "a": 3,
+    "e": "A foreign key can enforce referential integrity so an invoice cannot be left referencing a missing customer. An index alone cannot enforce that cross-table relationship.",
+    "domain": "relational",
+    "task": "2.1",
+    "skills": [
+      "2.1.1"
+    ]
+  },
+  {
+    "q": "A team wants to give one analyst read access to a table while keeping its rows and columns unchanged. Which SQL operation serves that purpose on Azure SQL?",
+    "o": [
+      "DELETE",
+      "ALTER TABLE ADD",
+      "UPDATE",
+      "GRANT SELECT"
+    ],
+    "a": 3,
+    "e": "GRANT changes permissions. ALTER changes a schema object, while UPDATE and DELETE modify rows.",
+    "domain": "relational",
+    "task": "2.1",
+    "skills": [
+      "2.1.3"
+    ]
+  },
+  {
+    "q": "A globally distributed catalog must read a product item using its ID and partition key. Which prototype best evaluates whether Cosmos DB suits this workload?",
+    "o": [
+      "Benchmark an empty database with no product queries",
+      "Test only the file upload bandwidth at headquarters",
+      "Measure one full scan of an unrelated relational reporting table",
+      "Run representative item reads in the intended regions under the required consistency settings"
+    ],
+    "a": 3,
+    "e": "Test the actual access path, regions, latency and consistency requirements. Cosmos DB is commonly used for partitioned operational workloads.",
+    "domain": "nonrelational",
+    "task": "3.2",
+    "skills": [
+      "3.2.1"
+    ]
+  },
+  {
+    "q": "Each invoice line has an amount. The required total must respond when a report reader selects a month. Why use a DAX measure for that total?",
+    "o": [
+      "It changes the selected month's original invoice amounts",
+      "It disables relationships between the fact and date tables",
+      "It is evaluated in the current filter context",
+      "It writes a new fixed total into every source invoice"
+    ],
+    "a": 2,
+    "e": "A measure computes a result for the current context. A calculated column has a stored value at its row grain.",
+    "domain": "analytics",
+    "task": "4.3",
+    "skills": [
+      "4.3.2"
+    ]
+  },
+  {
+    "q": "The team wants lake files with managed table semantics and access from both SQL and Spark. Which design should it evaluate?",
+    "o": [
+      "A data lake",
+      "A lakehouse",
+      "A data warehouse",
+      "An operational file share only"
+    ],
+    "a": 1,
+    "e": "The choice depends on consumers and management semantics. A lake retains diverse files, a warehouse serves modeled analytics and a lakehouse adds table capabilities over lake storage.",
+    "domain": "analytics",
+    "task": "4.1",
+    "skills": [
+      "4.1.2"
+    ]
+  },
+  {
+    "q": "A laboratory receives tabular results with an integer sample ID, a decimal concentration and a timestamp. Which validation depends on that structure?",
+    "o": [
+      "Identify a speaker from a voice recording",
+      "Detect a change in the patient's tone",
+      "Reject a concentration that cannot be parsed as a decimal",
+      "Interpret the scene in an attached photograph"
+    ],
+    "a": 2,
+    "e": "A declared type lets an importer reject invalid field values before analysis. The operating system or filename does not determine the contents of the fields.",
+    "domain": "concepts",
+    "task": "1.1",
+    "skills": [
+      "1.1.1"
+    ]
+  },
+  {
+    "q": "A source sent invoice 41 twice and invoice 42 once. The amounts for both distinct invoices happen to be equal. Which replay rule preserves the right total?",
+    "o": [
+      "Deduplicate only by calendar day",
+      "Drop duplicates by amount so both invoices collapse to one",
+      "Deduplicate by the stable source invoice key and retain both distinct invoices",
+      "Keep all three delivery records as separate invoices"
+    ],
+    "a": 2,
+    "e": "A source key identifies a fact. Amount or date can coincide across valid invoices and are unsafe deduplication identities.",
+    "domain": "analytics",
+    "task": "4.1",
+    "skills": [
+      "4.1.1"
+    ]
+  },
+  {
+    "q": "An organization is prohibited from sending raw employee identifiers to the warehouse. At which point should a traditional ETL job remove them?",
+    "o": [
+      "Only when a user opens the report's filter pane",
+      "During transformation before loading the target",
+      "After exporting the warehouse to public storage",
+      "After the first unrestricted report runs"
+    ],
+    "a": 1,
+    "e": "Extract, transform, load puts cleansing before the target write. Requirements for the source and temporary processing locations still apply.",
+    "domain": "analytics",
+    "task": "4.1",
+    "skills": [
+      "4.1.1"
+    ]
+  },
+  {
+    "q": "A utility calculates bills once each month but must notify an operator within seconds of a dangerous reading. Which pairing fits the freshness requirements?",
+    "o": [
+      "A static dashboard screenshot for both operations",
+      "Batch billing and stream processing for alerts",
+      "Streaming-only billing and monthly alerts",
+      "Monthly batch jobs for both operations"
+    ],
+    "a": 1,
+    "e": "Billing can process a bounded period. Alerting must process new events as they arrive.",
+    "domain": "analytics",
+    "task": "4.2",
+    "skills": [
+      "4.2.1"
+    ]
+  },
+  {
+    "q": "A team wants PaaS but its application currently installs a server extension. What should be established before choosing a service?",
+    "o": [
+      "Treat a same-size development database as proof all server dependencies work",
+      "Validate feature and operational compatibility on the proposed target",
+      "Move based solely on a shared SQL keyword",
+      "Choose a VM automatically for every SQL Server database"
+    ],
+    "a": 1,
+    "e": "Inventory and test actual features, management privileges, performance and dependencies. Similar engines may expose different supported operating boundaries.",
+    "domain": "relational",
+    "task": "2.2",
+    "skills": [
+      "2.2.1"
+    ]
+  },
+  {
+    "q": "Checkout latency spikes while an overnight report scans every receipt. The report can run on yesterday's data. Which change best satisfies both consumers?",
+    "o": [
+      "Copy completed sales to an analytical store and query that copy",
+      "Replace the checkout transaction with a monthly summary",
+      "Hold checkout transactions open until the report finishes",
+      "Run the same scan for every checkout request"
+    ],
+    "a": 0,
+    "e": "The reporting freshness requirement permits a separate analytical copy. Checkout can then keep its short transactions and current records.",
+    "domain": "concepts",
+    "task": "1.3",
+    "skills": [
+      "1.3.1",
+      "1.3.2"
+    ]
+  },
+  {
+    "q": "One order has three lines and two payments. A join on order ID alone produces six rows. Which observation explains the result and preserves the normalized design?",
+    "o": [
+      "Move all payments into six new customer rows",
+      "Each child matches every sibling in the other set; summarize each set before combining totals",
+      "Adding DISTINCT to the amounts always preserves legitimate duplicates",
+      "The primary key of the order must be repeated six times in the parent"
+    ],
+    "a": 1,
+    "e": "The order has two independent one-to-many relationships. Aggregate at order grain before joining when the report wants one pair of totals per order.",
+    "domain": "relational",
+    "task": "2.1",
+    "skills": [
+      "2.1.1",
+      "2.1.2"
+    ]
+  },
+  {
+    "q": "A reading occurred at 09:58 and arrived at 10:03. The dashboard groups by ten-minute event-time windows. Which statement is correct?",
+    "o": [
+      "Its arrival time proves the sensor clock was wrong",
+      "It belongs in the 09:50–10:00 window, subject to the late-event policy",
+      "It cannot be processed by a streaming pipeline",
+      "It always belongs in the 10:00–10:10 event-time window"
+    ],
+    "a": 1,
+    "e": "The occurrence timestamp sets the event-time window. The policy determines whether the delayed reading can revise that historical result.",
+    "domain": "analytics",
+    "task": "4.2",
+    "skills": [
+      "4.2.1"
+    ]
+  },
+  {
+    "q": "Sales chooses country as the partition key. Ninety percent of requests target one country despite a large number of documents. Which finding explains a bottleneck?",
+    "o": [
+      "More geographic regions always spread writes for one logical key evenly",
+      "Many documents do not guarantee that requests distribute across different partition-key values",
+      "The client must switch to a graph API to read documents",
+      "A high document count means a partition key is no longer needed"
+    ],
+    "a": 1,
+    "e": "Partition by an access pattern with suitable cardinality and distribution. The number of records alone cannot demonstrate balanced request load.",
+    "domain": "nonrelational",
+    "task": "3.2",
+    "skills": [
+      "3.2.1"
+    ]
+  },
+  {
+    "q": "A service owner wants to migrate a MySQL application to a managed offering. Which two pre-migration checks target engine compatibility?",
+    "o": [
+      "Whether its required server version is available",
+      "Whether its plugins and SQL behavior are supported",
+      "Whether every unrelated PostgreSQL extension is available",
+      "Whether the source and target product names contain the same SQL acronym",
+      "Whether a graph API is enabled for all Azure tenants"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Verify the engine and capabilities the workload actually uses, then test representative queries and operational behavior.",
+    "domain": "relational",
+    "task": "2.2",
+    "skills": [
+      "2.2.2"
+    ]
+  },
+  {
+    "q": "An existing client uses Table semantics around partition and row keys. Which Cosmos DB API targets that model?",
+    "o": [
+      "Azure Cosmos DB for NoSQL",
+      "Azure Cosmos DB for Apache Gremlin",
+      "Azure Cosmos DB for Table",
+      "A relational SQL Server engine"
+    ],
+    "a": 2,
+    "e": "Choose an API according to the required client and data model. Gremlin supports graph traversal, Table supports keyed entities and the NoSQL API handles JSON items.",
+    "domain": "nonrelational",
+    "task": "3.2",
+    "skills": [
+      "3.2.2"
+    ]
+  },
+  {
+    "q": "A search engine can already filter calls by length and date. To find calls where an engine rattles, what must it process?",
+    "o": [
+      "The acoustic signal in the recording",
+      "Only the call duration field",
+      "The upload date converted to UTC",
+      "An index on the caller's account number"
+    ],
+    "a": 0,
+    "e": "The sound itself contains the rattle. Adding an index to structured metadata cannot recover a pattern present only in the audio.",
+    "domain": "concepts",
+    "task": "1.1",
+    "skills": [
+      "1.1.3"
+    ]
+  },
+  {
+    "q": "A consultant can work on multiple projects, with a different hourly rate on each. Where does that rate belong?",
+    "o": [
+      "In the primary key of the project table alone",
+      "On the consultant row as the rate for every project",
+      "On the assignment row identified by consultant and project",
+      "In a comma-separated list on the consultant's profile"
+    ],
+    "a": 2,
+    "e": "The rate describes a particular relationship. An assignment table can identify each consultant–project pair and store attributes of that pair.",
+    "domain": "relational",
+    "task": "2.1",
+    "skills": [
+      "2.1.1"
+    ]
+  },
+  {
+    "q": "Several reports need the same filtered projection of current orders. Which database object can present that query as a named table-like source?",
+    "o": [
+      "A user account",
+      "A foreign key",
+      "A view",
+      "A transaction log backup"
+    ],
+    "a": 2,
+    "e": "A view encapsulates a query that consumers can select from. Permissions can be managed on the view as appropriate.",
+    "domain": "relational",
+    "task": "2.1",
+    "skills": [
+      "2.1.4"
+    ]
+  },
+  {
+    "q": "An executive needs to understand why net revenue fell while invoice count rose. Which task should the data analyst own?",
+    "o": [
+      "Rotate the database encryption keys",
+      "Write a connector for a previously unsupported ingestion protocol",
+      "Provision redundancy for the database instance",
+      "Agree the revenue definition and build a visual that explains the change"
+    ],
+    "a": 3,
+    "e": "The analyst translates the business question into a measure and interpretation. Database operation and building ingestion infrastructure are different responsibilities.",
+    "domain": "concepts",
+    "task": "1.4",
+    "skills": [
+      "1.4.3"
+    ]
+  },
+  {
+    "q": "A slicer selects multiple product lines. Which monthly trend measure still represents overall margin on the selected sales?",
+    "o": [
+      "Calculate total profit divided by total sales and plot it by month",
+      "Join a fact table to itself before every visual",
+      "Average every transaction’s margin percentage equally regardless of revenue",
+      "Plot raw row counts and label them margin percentage"
+    ],
+    "a": 0,
+    "e": "Aggregate numerator and denominator at the selected grain and divide, then plot the resulting rate over time. An average of percentages can overweight small transactions.",
+    "domain": "analytics",
+    "task": "4.3",
+    "skills": [
+      "4.3.2",
+      "4.3.3"
+    ]
+  },
+  {
+    "q": "A team created a report file in Power BI Desktop. How can colleagues use an authenticated shared version in the browser?",
+    "o": [
+      "Commit the report's screenshot to a database table",
+      "Create an additional page without publishing the report",
+      "Save the report only to the author's local desktop",
+      "Publish it to the Power BI service and grant the appropriate access"
+    ],
+    "a": 3,
+    "e": "The service hosts workspaces and shared content. An authoring file on one device alone does not grant browser access.",
+    "domain": "analytics",
+    "task": "4.3",
+    "skills": [
+      "4.3.1"
+    ]
+  },
+  {
+    "q": "A customer needs an inexpensive tier for archived binary objects and accepts an hours-long retrieval delay. Which consideration matters when placing eligible block blobs in Archive?",
+    "o": [
+      "Map an SMB drive for immediate reads from the archive tier",
+      "Use an SQL stored procedure to change blob tier",
+      "Plan for rehydration before the archived contents can be read",
+      "Create a Table partition per video frame"
+    ],
+    "a": 2,
+    "e": "Archived blobs are offline. Plan for retrieval time, cost and retention when selecting the tier.",
+    "domain": "nonrelational",
+    "task": "3.1",
+    "skills": [
+      "3.1.1"
+    ]
+  },
+  {
+    "q": "An analyst must read three fields from a ten-year archive with hundreds of fields per row. Which physical file characteristic could save reads?",
+    "o": [
+      "Every record has a different property order",
+      "All timestamps are converted to display strings",
+      "Values of a given column are stored together",
+      "The entire archive is a single JPEG"
+    ],
+    "a": 2,
+    "e": "Columnar formats such as Parquet allow an engine to read the fields projected by the query. A row-based file generally requires examining a wider representation.",
+    "domain": "concepts",
+    "task": "1.2",
+    "skills": [
+      "1.2.1"
+    ]
+  },
+  {
+    "q": "A tenant-scoped service issues thousands of point reads. Its new key design would force the application to scan every region for each tenant. What should the designer examine first?",
+    "o": [
+      "Whether every lookup can be changed to a full scan for consistency",
+      "Whether the entity property names are short enough to sort alphabetically",
+      "Whether every row can be assigned a random key without changing the client",
+      "Whether partition and row keys can match common lookups while distributing load"
+    ],
+    "a": 3,
+    "e": "Efficient Table Storage access starts from the actual query paths. Also check for hot partitions under expected traffic.",
+    "domain": "nonrelational",
+    "task": "3.1",
+    "skills": [
+      "3.1.3"
+    ]
+  },
+  {
+    "q": "A supplier encodes repeatable line items and optional contact details inside each named record. Which representation most naturally fits?",
+    "o": [
+      "A fixed-width relational row with no optional fields",
+      "A semi-structured JSON document",
+      "An unstructured audio clip",
+      "A precomputed aggregate measure"
+    ],
+    "a": 1,
+    "e": "Semi-structured records can carry their own field names and nesting. Consuming applications still need rules for types, optional properties and meaning.",
+    "domain": "concepts",
+    "task": "1.1",
+    "skills": [
+      "1.1.2"
+    ]
+  },
+  {
+    "q": "Which requirement would make Azure Files a closer fit than a basic Blob container?",
+    "o": [
+      "A warehouse must run joins across fact tables",
+      "Two supported clients must open and update files through an SMB share",
+      "A static website needs public object URLs",
+      "A device must retrieve a Table entity by two keys"
+    ],
+    "a": 1,
+    "e": "A compatible mounted file share supplies filesystem operations to existing clients. Blob containers expose objects through a different interface.",
+    "domain": "nonrelational",
+    "task": "3.1",
+    "skills": [
+      "3.1.2"
+    ]
+  },
+  {
+    "q": "An analyst must query recent event data in a Fabric Eventhouse using a query language designed for telemetry. Which pairing fits?",
+    "o": [
+      "Fabric Real-Time Intelligence and Kusto Query Language",
+      "A Power BI theme and a T-SQL login",
+      "Azure Files and a Gremlin traversal",
+      "Azure Table Storage and DAX measures"
+    ],
+    "a": 0,
+    "e": "Eventhouse is part of Fabric Real-Time Intelligence and supports querying event data with KQL.",
+    "domain": "analytics",
+    "task": "4.2",
+    "skills": [
+      "4.2.2"
+    ]
+  },
+  {
+    "q": "A route planner already issues Gremlin traversals over vertices and edges. What should its team verify when evaluating a Cosmos DB API?",
+    "o": [
+      "That a JSON filename makes the MongoDB wire protocol mandatory",
+      "That a Table partition automatically creates graph edges",
+      "That the graph API supports the required traversal patterns and client behavior",
+      "That any SQL-like SELECT can replace every traversal unchanged"
+    ],
+    "a": 2,
+    "e": "API selection concerns the data model, query behavior and client compatibility. Test supported Gremlin operations with real traversals.",
+    "domain": "nonrelational",
+    "task": "3.2",
+    "skills": [
+      "3.2.2"
+    ]
+  },
+  {
+    "q": "Which query is most likely to benefit from a columnar analytical store over a transactional lookup path?",
+    "o": [
+      "Insert one parcel scan using its tracking ID",
+      "Update the address on one shipment",
+      "Cancel a single order within a transaction",
+      "Calculate the median delivery time by region for three years of shipments"
+    ],
+    "a": 3,
+    "e": "The aggregate reads a few attributes across a large history. The other actions target individual operational records.",
+    "domain": "concepts",
+    "task": "1.3",
+    "skills": [
+      "1.3.2"
+    ]
+  },
+  {
+    "q": "An incident has an audio recording, a JSON envelope with optional contacts and a typed claim-amount table. Which two observations are accurate?",
+    "o": [
+      "The audio can remain unstructured even if its catalog row is typed",
+      "Adding an ID to the audio automatically extracts the spoken facts",
+      "A missing JSON property and an explicit zero always mean the same thing",
+      "The claim-amount table is unstructured because money can change",
+      "The JSON can be semi-structured and preserve optional contact fields"
+    ],
+    "a": [
+      0,
+      4
+    ],
+    "e": "Metadata and content are different layers. Named fields and permitted shape variation fit semi-structured data, while fixed typed monetary records are structured.",
+    "domain": "concepts",
+    "task": "1.1",
+    "skills": [
+      "1.1.1",
+      "1.1.2",
+      "1.1.3"
+    ]
+  },
+  {
+    "q": "An auditor needs exact invoice numbers and amounts for reconciliation. Which visual is the most direct choice?",
+    "o": [
+      "Table of exact records",
+      "Scatter chart",
+      "Bar chart",
+      "Line chart"
+    ],
+    "a": 0,
+    "e": "A line chart emphasizes an ordered trend. Bars compare categories, scatter charts compare numeric variables and a table supports precise lookup.",
+    "domain": "analytics",
+    "task": "4.3",
+    "skills": [
+      "4.3.3"
+    ]
+  }
+]

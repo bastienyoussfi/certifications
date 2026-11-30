@@ -1,0 +1,84 @@
+[
+  {
+    "q": "An application must read a long input and return an entire structured report. Which model and generation check reduces silent truncation risk?",
+    "o": [
+      "Select a supported multimodal model and benchmark it on the actual inputs",
+      "Select a model supporting the required context and test output-length limits",
+      "Assume the maximum advertised context is a minimum response length",
+      "Use a lower temperature and validate the output on representative prompts"
+    ],
+    "a": 1,
+    "e": "Model selection sets limits on acceptable inputs and context. Sampling and output limits affect behavior within those limits. No sampling adjustment adds an unsupported modality.",
+    "domain": "applications",
+    "task": "3.1",
+    "skills": [
+      "3.1.1",
+      "3.1.2"
+    ]
+  },
+  {
+    "q": "A policy assistant must retrieve semantically similar paragraphs and cite authorized originals. What design fits?",
+    "o": [
+      "Ask the model to invent plausible references",
+      "Use a cache of final answers shared across tenants",
+      "Fine-tune a classifier on document IDs alone",
+      "Use a permission-filtered vector index and retrieve source passages"
+    ],
+    "a": 3,
+    "e": "A vector store finds relevant passages. Filter using the caller’s permissions, return source identifiers and feed the passages to generation. Indexing vectors alone does not provide an answer.",
+    "domain": "applications",
+    "task": "3.1",
+    "skills": [
+      "3.1.3",
+      "3.1.4"
+    ]
+  },
+  {
+    "q": "Policies change daily while the desired response format stays fixed. What normally has the lowest maintenance cost for factual updates?",
+    "o": [
+      "Distill into a smaller student",
+      "Fine-tune with approved behavior examples",
+      "Update the retrieval index",
+      "Pretrain a new model from scratch"
+    ],
+    "a": 2,
+    "e": "RAG changes accessible knowledge. Fine-tuning targets learned behavior. Distillation targets a smaller student. Each needs its own evaluation and cost case.",
+    "domain": "applications",
+    "task": "3.1",
+    "skills": [
+      "3.1.5"
+    ]
+  },
+  {
+    "q": "A refund agent may propose an amount but must not issue it until an authorized person agrees. Which execution design fits?",
+    "o": [
+      "A read-only lookup tool",
+      "Unrestricted autonomous access to customer accounts",
+      "A fixed retrieval query with no action capability",
+      "A write tool gated by verified approval"
+    ],
+    "a": 3,
+    "e": "Separate lookup from side effects. An agent’s proposed action is input to an authorization decision, not an authorization credential.",
+    "domain": "applications",
+    "task": "3.1",
+    "skills": [
+      "3.1.6"
+    ]
+  },
+  {
+    "q": "Valid JSON is repeatedly cut off at exactly the configured output limit. What should the team test first?",
+    "o": [
+      "Lower the similarity search threshold",
+      "Grant the tool a new IAM role",
+      "Change the training dataset split",
+      "Increase the permitted output length within the model’s bounds"
+    ],
+    "a": 3,
+    "e": "An output-token ceiling can terminate a response. Check the finish reason and output limit before attributing consistent truncation to retrieval or permissions.",
+    "domain": "applications",
+    "task": "3.1",
+    "skills": [
+      "3.1.2"
+    ]
+  }
+]

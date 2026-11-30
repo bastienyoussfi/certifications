@@ -1,0 +1,17 @@
+<h2 id="task-3-3">Different tone, same facts</h2>
+<p>A documentation model retrieves the right policy but consistently writes in the wrong format. The team has approved examples of the exact output it needs. What experiment should it try?</p>
+<h3 id="skill-3-3-1">Pretraining, adaptation and distillation</h3>
+<p>Pretraining learns broad representations from a large corpus. Continued pretraining exposes an existing model to more domain text. Supervised fine-tuning learns from examples of desired responses. Distillation transfers behavior from a stronger teacher into a smaller student.</p>
+<h3 id="skill-3-3-2">Instruction tuning and feedback</h3>
+<p>Instruction tuning uses paired prompts and acceptable completions, for example approved support summaries. Preference feedback ranks alternative responses and can inform alignment approaches such as RLHF. Choose the supported method based on what kind of labels you actually possess.</p>
+<h3 id="skill-3-3-3">Preparing trustworthy data</h3>
+<p>Verify consent and use rights, remove unnecessary identifiers and duplicates, check label consistency and represent difficult slices. Split by customer, document family or time where near-duplicates would leak across partitions. Keep an untouched evaluation set.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>First benchmark a clear prompt with examples. If the behavior still falls short, evaluate supervised instruction tuning on approved pairs. Keep factual policy retrieval separate so future updates can be refreshed without another training cycle.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>A random split scores highly, but the same ticket thread appears on both sides. How should validation change?</p><details><summary>Check your answer</summary><p>Group related examples before splitting, remove near-duplicates and evaluate with new ticket families. A memorized completion says little about generalizing to another customer.</p></details></section>
+<h3>Revisit the recording</h3>
+<p>The primer compares attention, language models and adaptation. A token budget, a vector search and model training each change a different part of a request. <a href="https://www.youtube.com/watch?v=WZeZZ8_W-M4&amp;t=5508s">Gen AI Primer · 1:31:48</a>.</p>
+<h4>Prepare a training example</h4>
+<p>The fine-tuning walkthrough uses a JSON Lines dataset for a summarization task. One example should join the user input to the approved response and follow the selected model&#x27;s required training format. Validate both the file structure and the quality of the target summary. Keep near-duplicate documents together when separating training and evaluation records. <a href="https://www.youtube.com/watch?v=WZeZZ8_W-M4&amp;t=21850s">Watch at 6:04:10</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html#ai-practitioner-01-task3.3">AWS exam objectives</a> · <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">AWS documentation for this case</a>.</p>
+<p><a href="/courses/aws-certified-cloud-practitioner/modules/analytics-and-ai">Choose a query engine, analytics pipeline or AI service · AWS Certified Cloud Practitioner</a> · <a href="./exam-field-guide#objective-map">Return to the study map</a>.</p>

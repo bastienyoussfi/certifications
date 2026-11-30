@@ -1,0 +1,1088 @@
+[
+  {
+    "q": "A team has expert-approved instructions and completions and wants a reusable change to response behavior. Which training method fits?",
+    "o": [
+      "Supervised instruction tuning on approved prompt-response pairs",
+      "Inference-time retrieval of current passages",
+      "Continued pretraining on permitted domain text",
+      "Distillation into a smaller student using a teacher"
+    ],
+    "a": 0,
+    "e": "The available data and target change determine the method. Continued pretraining uses unsupervised text, instruction tuning uses desired completions and distillation transfers teacher behavior.",
+    "domain": "applications",
+    "task": "3.3",
+    "skills": [
+      "3.3.1",
+      "3.3.2"
+    ]
+  },
+  {
+    "q": "A summarization benchmark has reference summaries and asks specifically how much textual content overlaps. Which metric fits that evaluation?",
+    "o": [
+      "A calibrated model judge with human spot checks",
+      "A blind human rubric on held-out examples",
+      "BERTScore contextual similarity",
+      "ROUGE reference-overlap scoring"
+    ],
+    "a": 3,
+    "e": "Match the evaluator to the property. Text overlap and semantic similarity measure different notions of agreement. A model judge needs calibration against independent human judgments.",
+    "domain": "applications",
+    "task": "3.4",
+    "skills": [
+      "3.4.1",
+      "3.4.2"
+    ]
+  },
+  {
+    "q": "Guardrails are enabled but the owner needs evidence that unsafe outputs are caught without systematically rejecting legitimate users. What should be measured?",
+    "o": [
+      "Remove feedback from affected users to reduce variance",
+      "Test guardrail false blocks and misses, then audit outcomes by slice",
+      "Treat high model confidence as proof of truthfulness",
+      "Treat enabling a content filter as proof of fairness"
+    ],
+    "a": 1,
+    "e": "A guardrail must be evaluated for both types of error. Human audits and subgroup measurements can expose problems an overall rate conceals.",
+    "domain": "responsible",
+    "task": "4.1",
+    "skills": [
+      "4.1.2",
+      "4.1.7"
+    ]
+  },
+  {
+    "q": "A developer wants an SDK to compose a tool-using agent. Which product fills that role?",
+    "o": [
+      "SageMaker JumpStart",
+      "Amazon Bedrock",
+      "Strands Agents",
+      "Amazon Bedrock AgentCore"
+    ],
+    "a": 2,
+    "e": "Bedrock offers managed model capabilities. JumpStart supplies discoverable models and examples, Strands is an agent SDK and AgentCore addresses agent operations.",
+    "domain": "generative",
+    "task": "2.3",
+    "skills": [
+      "2.3.1"
+    ]
+  },
+  {
+    "q": "A team wants a business-oriented environment for analysis and insights instead of a model container. Which option fits?",
+    "o": [
+      "Amazon SageMaker JumpStart",
+      "Kiro",
+      "Amazon Polly",
+      "Amazon Quick"
+    ],
+    "a": 3,
+    "e": "Kiro supports development. Quick supports business workflows and insights. JumpStart focuses on model discovery and deployment in SageMaker AI.",
+    "domain": "generative",
+    "task": "2.3",
+    "skills": [
+      "2.3.1"
+    ],
+    "unscored": true
+  },
+  {
+    "q": "Operators already have Spanish text and need its English equivalent. Which managed capability fits?",
+    "o": [
+      "Amazon Lex",
+      "Amazon Polly",
+      "Amazon SageMaker AI",
+      "Amazon Translate"
+    ],
+    "a": 3,
+    "e": "Lex models conversational intents and slots. Translate changes languages. SageMaker AI supports a custom ML lifecycle.",
+    "domain": "ml",
+    "task": "1.2",
+    "skills": [
+      "1.2.5"
+    ],
+    "unscored": true
+  },
+  {
+    "q": "Two prompt variants disagree on unusual tickets. How should the owner retain the evaluated configuration with a rollback path?",
+    "o": [
+      "Create a version, evaluate it and pin the approved release",
+      "Overwrite the only production template",
+      "Replace the evaluation data with the new prompt",
+      "Track only the date of the last successful output"
+    ],
+    "a": 0,
+    "e": "Versioned prompt artifacts, model configuration and evaluation results make changes auditable and allow a known version to be restored.",
+    "domain": "applications",
+    "task": "3.2",
+    "skills": [
+      "3.2.5"
+    ]
+  },
+  {
+    "q": "A team adopts managed inference for a regulated workflow. Which evidence should its architecture review request?",
+    "o": [
+      "Assume a managed model grants permission to use every dataset",
+      "Copy the production corpus to all regions by default",
+      "Verify approved Region, identity policies and supported private network path",
+      "Treat provider certification as final application approval"
+    ],
+    "a": 2,
+    "e": "Region eligibility, identity controls and the actual network path are concrete evidence. Provider-operated infrastructure does not settle customer data use.",
+    "domain": "generative",
+    "task": "2.3",
+    "skills": [
+      "2.3.3"
+    ]
+  },
+  {
+    "q": "A developer adds several sample inputs with valid outputs to clarify an instruction. Which technique is being tried?",
+    "o": [
+      "A named template with variables",
+      "A few-shot prompt with examples",
+      "A zero-shot instruction",
+      "A negative constraint"
+    ],
+    "a": 1,
+    "e": "Zero-shot prompts omit demonstrations. Few-shot prompts include examples. Templates separate reusable instructions from variable inputs and can include either technique.",
+    "domain": "applications",
+    "task": "3.2",
+    "skills": [
+      "3.2.1",
+      "3.2.2"
+    ]
+  },
+  {
+    "q": "A team has untagged customer messages and wants to discover recurring groups without predetermined categories. Which setup fits the data?",
+    "o": [
+      "Supervised learning on labeled examples",
+      "A deterministic lookup table",
+      "Unsupervised learning on unlabeled observations",
+      "Reinforcement learning from sequential rewards"
+    ],
+    "a": 2,
+    "e": "Known targets support supervision. Clustering discovers patterns without targets. Reinforcement learning uses action-dependent rewards to improve a policy.",
+    "domain": "ml",
+    "task": "1.1",
+    "skills": [
+      "1.1.4",
+      "1.1.5"
+    ]
+  },
+  {
+    "q": "A system inspects delivery state and chooses whether to query a carrier or propose a replacement. Which capability distinguishes this system from a predictor?",
+    "o": [
+      "A trained classifier assigning a label",
+      "A generative model drafting new text",
+      "A fixed arithmetic rule",
+      "An agent selecting and invoking authorized tools"
+    ],
+    "a": 3,
+    "e": "Classifiers select labels, generators produce content and agents can use observations to choose actions. Training parameters is distinct from using a fitted model.",
+    "domain": "ml",
+    "task": "1.1",
+    "skills": [
+      "1.1.1",
+      "1.1.2"
+    ]
+  },
+  {
+    "q": "A service claims to provide user-centered explanations. Which feature allows someone to act on an inaccurate input?",
+    "o": [
+      "Offer a correction path and human reassessment",
+      "Display a technical score without context",
+      "Ask the model to defend every outcome unconditionally",
+      "Make the recommendation permanent after first display"
+    ],
+    "a": 0,
+    "e": "A user-centered system supports understanding, feedback and correction by an accountable reviewer. An unexplained confidence number cannot supply recourse.",
+    "domain": "responsible",
+    "task": "4.2",
+    "skills": [
+      "4.2.4"
+    ]
+  },
+  {
+    "q": "A proposed model needs more energy and has ambiguous commercial usage rights. What should the owner resolve before choosing it?",
+    "o": [
+      "Assume open weights confer all data rights",
+      "Choose the largest model to avoid intellectual property review",
+      "Use the smallest model regardless of accuracy or license",
+      "Verify permitted use and compare resource consumption among models meeting quality needs"
+    ],
+    "a": 3,
+    "e": "Compare resource use for acceptable outcomes and verify the rights that apply to the intended use. Capacity or public availability alone does not settle either question.",
+    "domain": "responsible",
+    "task": "4.1",
+    "skills": [
+      "4.1.3",
+      "4.1.4"
+    ]
+  },
+  {
+    "q": "For a supported service, a team wants a private endpoint connection that avoids a public network path. Which capability fits?",
+    "o": [
+      "AWS Key Management Service",
+      "Amazon Macie",
+      "An IAM role",
+      "AWS PrivateLink"
+    ],
+    "a": 3,
+    "e": "Macie, PrivateLink, IAM and KMS address discovery, networking, access and key management respectively. Select by control objective.",
+    "domain": "governance",
+    "task": "5.1",
+    "skills": [
+      "5.1.1"
+    ],
+    "unscored": true
+  },
+  {
+    "q": "The owner must choose between an inexpensive chatbot with frequent escalations and a more capable one. Which measures belong on the decision scorecard?",
+    "o": [
+      "Only mean response length",
+      "Completion rate, satisfaction and cost per successful interaction",
+      "Only model file size",
+      "Only the number of unique prompts"
+    ],
+    "a": 1,
+    "e": "An application can be fast or cheap per invocation while producing poor outcomes. Combine completion, user experience and end-to-end cost.",
+    "domain": "applications",
+    "task": "3.4",
+    "skills": [
+      "3.4.5"
+    ]
+  },
+  {
+    "q": "An assistant invents a plausible order number when no order record was retrieved. What failure occurred?",
+    "o": [
+      "Higher context capacity",
+      "Lower unit price",
+      "Hallucination",
+      "Successful retrieval verification"
+    ],
+    "a": 2,
+    "e": "A coherent but unsupported assertion is a hallucination. Check claims against source evidence or abstain when evidence is unavailable.",
+    "domain": "generative",
+    "task": "2.2",
+    "skills": [
+      "2.2.2"
+    ],
+    "unscored": true
+  },
+  {
+    "q": "Management asks whether a drafting model improved productivity after accounting for manual corrections. What should it compare against the baseline?",
+    "o": [
+      "Correctly completed tasks per staff hour",
+      "Token budget per system prompt",
+      "Raw number of generated drafts",
+      "Training-set size"
+    ],
+    "a": 0,
+    "e": "Count completed correct work against human time. Output volume alone can rise even when productivity falls.",
+    "domain": "applications",
+    "task": "3.4",
+    "skills": [
+      "3.4.3"
+    ]
+  },
+  {
+    "q": "Which service assesses supported workloads for software vulnerabilities that could affect the AI application environment?",
+    "o": [
+      "AWS CloudTrail",
+      "AWS Artifact",
+      "Amazon Inspector",
+      "AWS Trusted Advisor"
+    ],
+    "a": 2,
+    "e": "Recommendations, vulnerability findings, provider reports and recorded API activity are different types of governance evidence.",
+    "domain": "governance",
+    "task": "5.2",
+    "skills": [
+      "5.2.1"
+    ],
+    "unscored": true
+  },
+  {
+    "q": "Policy owners learn that one team keeps a separate evaluation corpus in another region. What is the first relevant governance task?",
+    "o": [
+      "Measure only inference speed",
+      "Increase output length limits",
+      "Adjust generation temperature",
+      "Document where evaluation samples are copied"
+    ],
+    "a": 3,
+    "e": "An inventory of copies and owners is necessary to apply data policy to downstream systems.",
+    "domain": "governance",
+    "task": "5.2",
+    "skills": [
+      "5.2.2"
+    ],
+    "unscored": true
+  },
+  {
+    "q": "A governance reviewer requests the evaluation history and operating boundaries for a specific model version. What document should be provided?",
+    "o": [
+      "A pricing estimate",
+      "An unreviewed output sample",
+      "A model card",
+      "A network route table"
+    ],
+    "a": 2,
+    "e": "A maintained model card provides versioned context, intended use and evaluation evidence rather than the result of one inference.",
+    "domain": "responsible",
+    "task": "4.2",
+    "skills": [
+      "4.2.2"
+    ],
+    "unscored": true
+  },
+  {
+    "q": "A warehouse must compute a contractual fee and also decide which damaged packages need scarce inspections. Which distinction should guide its design?",
+    "o": [
+      "Train a generator on past invoices to set contractual rates without the contract",
+      "Inspect only packages for which the model claims complete certainty",
+      "Use an unvalidated model to calculate the contractual fee and inspect packages randomly",
+      "Use an exact rule for the fee and test a risk-ranking model for inspection priority"
+    ],
+    "a": 3,
+    "e": "Fixed rules can be implemented exactly. A predictive ranking can add value when the decision is uncertain and review capacity is limited.",
+    "domain": "ml",
+    "task": "1.2",
+    "skills": [
+      "1.2.1",
+      "1.2.2"
+    ]
+  },
+  {
+    "q": "Only half the confirmed defects were flagged even though most alerts were correct. Which metric directly measures the missed coverage?",
+    "o": [
+      "Cost per correctly resolved case",
+      "Precision",
+      "Recall",
+      "Training duration"
+    ],
+    "a": 2,
+    "e": "Recall conditions on actual positives and precision on predicted positives. Resolution cost accounts for expenses that model accuracy alone omits.",
+    "domain": "ml",
+    "task": "1.3",
+    "skills": [
+      "1.3.6"
+    ]
+  },
+  {
+    "q": "An image generator iteratively refines a noisy starting signal into a picture. Which mechanism is illustrated?",
+    "o": [
+      "A token",
+      "A diffusion process",
+      "A multimodal model",
+      "An embedding"
+    ],
+    "a": 1,
+    "e": "Embeddings represent meaning numerically. Tokens are sequence units. Diffusion models can synthesize images and multimodal models accept or produce more than one type of content.",
+    "domain": "generative",
+    "task": "2.1",
+    "skills": [
+      "2.1.1"
+    ]
+  },
+  {
+    "q": "An interpretable model already meets the required error and latency targets for structured inputs. An FM improves one benchmark but is harder to audit. What question must be answered before switching?",
+    "o": [
+      "Can the existing evaluation be replaced with a public leaderboard?",
+      "Does the FM have more parameters than the existing model?",
+      "Does the improvement on representative cases justify cost and satisfy the explanation requirement?",
+      "Can the FM generate a longer justification for every case?"
+    ],
+    "a": 2,
+    "e": "Explanation quality and cost are operating constraints. An unrelated benchmark or a plausible narrative cannot establish suitability.",
+    "domain": "ml",
+    "task": "1.2",
+    "skills": [
+      "1.2.6"
+    ]
+  },
+  {
+    "q": "At a sample flat provisioned cost of 300 units a day, on-demand would cost 100 on a quiet day and 400 on a busy day. There are four quiet days for each busy day. Which comparison is correct before considering other constraints?",
+    "o": [
+      "Both average 300 once the busy day is counted",
+      "On-demand averages 250 because both types of day occur equally often",
+      "On-demand averages 160 per day versus 300 provisioned",
+      "Provisioned averages 60 because it is needed only on the busy day"
+    ],
+    "a": 2,
+    "e": "One five-day cycle costs 800 on demand or 1,500 provisioned. Include eligible capacity, peak latency and the actual terms in a real comparison.",
+    "domain": "generative",
+    "task": "2.3",
+    "skills": [
+      "2.3.4"
+    ]
+  },
+  {
+    "q": "A team stores chunk embeddings in OpenSearch and wants current company facts at inference. Which operation turns those vectors into grounded context?",
+    "o": [
+      "Use a permission-filtered vector index and retrieve source passages",
+      "Use a cache of final answers shared across tenants",
+      "Fine-tune a classifier on document IDs alone",
+      "Ask the model to invent plausible references"
+    ],
+    "a": 0,
+    "e": "A vector store finds relevant passages. Filter using the caller’s permissions, return source identifiers and feed the passages to generation. Indexing vectors alone does not provide an answer.",
+    "domain": "applications",
+    "task": "3.1",
+    "skills": [
+      "3.1.3",
+      "3.1.4"
+    ]
+  },
+  {
+    "q": "A product owner needs a pilot before funding a custom serving team. Which benefit of managed FM access is relevant?",
+    "o": [
+      "Guaranteed lowest lifetime cost for every workload",
+      "Elimination of the need to evaluate outputs",
+      "Faster experimentation with a managed model API",
+      "Automatic approval of all submitted data"
+    ],
+    "a": 2,
+    "e": "A managed service can shorten setup and experimentation. Data permissions, evaluation and production economics still require owner decisions.",
+    "domain": "generative",
+    "task": "2.3",
+    "skills": [
+      "2.3.2"
+    ]
+  },
+  {
+    "q": "An explanation model scores well for readability but reveals confidential fields. Which disclosure policy should replace it?",
+    "o": [
+      "Suppress every explanation to maximize safety",
+      "Publish all raw inputs and security policies",
+      "Provide the least sensitive explanation that remains faithful and useful",
+      "Treat explanation length as a safety score"
+    ],
+    "a": 2,
+    "e": "Validate fidelity with reviewers and check what can be disclosed to that audience. Transparency requires useful explanations within privacy and safety boundaries.",
+    "domain": "responsible",
+    "task": "4.2",
+    "skills": [
+      "4.2.3"
+    ]
+  },
+  {
+    "q": "An agent names the right customer but invokes an unrelated operation. Which intermediate measure exposes this failure?",
+    "o": [
+      "Input file compression ratio",
+      "The model’s maximum context length",
+      "Tool selection and argument correctness",
+      "Number of paragraphs in the response"
+    ],
+    "a": 2,
+    "e": "Agent evaluation should check the chosen operation, arguments, authorization and observed outcome independently of verbal fluency.",
+    "domain": "applications",
+    "task": "3.4",
+    "skills": [
+      "3.4.4"
+    ],
+    "unscored": true
+  },
+  {
+    "q": "An assistant extracts fields from a supplier document. Which pair of controls protects its connected purchasing workflow?",
+    "o": [
+      "Treat the document as evidence from an external party",
+      "Allow any instruction appearing after the invoice header",
+      "Store a permanent approval in the prompt template",
+      "Validate proposed tool arguments against the caller’s authorized operation",
+      "Execute a purchase whenever valid JSON is returned"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "Valid structure and authoritative instructions are different conditions. Preserve the trust boundary and enforce the actual operation outside the text generator.",
+    "domain": "applications",
+    "task": "3.2",
+    "skills": [
+      "3.2.4"
+    ]
+  },
+  {
+    "q": "A persistent domain-specific response format is required, prompts were insufficient and the team owns representative input-output pairs. Which adaptation should it test?",
+    "o": [
+      "Fine-tune with approved behavior examples",
+      "Update the retrieval index",
+      "Pretrain a new model from scratch",
+      "Distill into a smaller student"
+    ],
+    "a": 0,
+    "e": "RAG changes accessible knowledge. Fine-tuning targets learned behavior. Distillation targets a smaller student. Each needs its own evaluation and cost case.",
+    "domain": "applications",
+    "task": "3.1",
+    "skills": [
+      "3.1.5"
+    ]
+  },
+  {
+    "q": "A RAG benchmark has 20 questions. The right passage is retrieved for 15. Of those, 12 answers are supported. Which diagnosis follows?",
+    "o": [
+      "Five failures happened before generation and three more occurred despite relevant evidence",
+      "Retrieval succeeded for only 12 and generation failed for five",
+      "The generator achieved perfect grounding because 15 documents were retrieved",
+      "All eight failures prove the embedding model is inadequate"
+    ],
+    "a": 0,
+    "e": "Five required passages were absent. Of the 15 cases with the evidence, three still produced unsupported answers. Test the stages separately.",
+    "domain": "applications",
+    "task": "3.4",
+    "skills": [
+      "3.4.4"
+    ]
+  },
+  {
+    "q": "Before releasing an adapted FM, reviewers score it on unseen tasks against acceptance criteria. Which stage are they performing?",
+    "o": [
+      "Pretraining",
+      "Held-out evaluation",
+      "Fine-tuning",
+      "Operations monitoring"
+    ],
+    "a": 1,
+    "e": "The FM lifecycle separates broad learning, task-specific adaptation, release evaluation and observations from real use.",
+    "domain": "generative",
+    "task": "2.1",
+    "skills": [
+      "2.1.3"
+    ]
+  },
+  {
+    "q": "An individual job takes several minutes. Its caller receives a job ID and later retrieves the result. Which pattern meets the contract?",
+    "o": [
+      "Batch inference",
+      "Synchronous real-time inference",
+      "Asynchronous queued inference",
+      "Model training"
+    ],
+    "a": 2,
+    "e": "Batch scoring groups records. A real-time caller waits for its result, while an asynchronous caller can leave after receiving acknowledgment.",
+    "domain": "ml",
+    "task": "1.1",
+    "skills": [
+      "1.1.3"
+    ]
+  },
+  {
+    "q": "A vetted open-weight model must run with a custom runtime. Which source and AWS serving design fits?",
+    "o": [
+      "Deploy an approved pretrained artifact on a SageMaker AI endpoint with a custom container",
+      "Train a new model from permitted data in SageMaker AI and manage its serving configuration",
+      "Use a supported pretrained model through a managed Bedrock API",
+      "Use a business dashboard as the inference host"
+    ],
+    "a": 0,
+    "e": "Model provenance and serving ownership are separate decisions. Bedrock provides managed access to supported FMs, while SageMaker AI can support training and configurable hosting.",
+    "domain": "ml",
+    "task": "1.3",
+    "skills": [
+      "1.3.2",
+      "1.3.3",
+      "1.3.4"
+    ]
+  },
+  {
+    "q": "The application expects one currency code and one number. Which change makes output correctness testable?",
+    "o": [
+      "An explicit schema and validation step",
+      "A larger random sample of tokens as the output contract",
+      "A longer greeting only",
+      "A less specific instruction"
+    ],
+    "a": 0,
+    "e": "Specify the contract and enforce it in code. Fluent prose and a valid machine-readable record are different deliverables.",
+    "domain": "applications",
+    "task": "3.2",
+    "skills": [
+      "3.2.3"
+    ],
+    "unscored": true
+  },
+  {
+    "q": "A dataset has equal positive and negative classes but omits an entire language used in production. What should the fairness review require?",
+    "o": [
+      "Train and test on repeated copies of one population",
+      "Choose the model with the highest average score alone",
+      "Remove subgroup labels from every evaluation report",
+      "Audit performance on representative populations and operating conditions"
+    ],
+    "a": 3,
+    "e": "Class balance cannot establish population or environmental coverage. Use appropriate, lawfully obtained evaluation slices and investigate meaningful disparities.",
+    "domain": "responsible",
+    "task": "4.1",
+    "skills": [
+      "4.1.1",
+      "4.1.5"
+    ]
+  },
+  {
+    "q": "A team already has ticket text and wants a managed service to extract entities and detect sentiment. What fits?",
+    "o": [
+      "Amazon Translate",
+      "Amazon Transcribe",
+      "Amazon Polly",
+      "Amazon Comprehend"
+    ],
+    "a": 3,
+    "e": "Transcribe handles speech to text, Polly text to speech, Comprehend text analysis and Translate language conversion.",
+    "domain": "ml",
+    "task": "1.2",
+    "skills": [
+      "1.2.4",
+      "1.2.5"
+    ]
+  },
+  {
+    "q": "A customer requests the provider’s assurance report for an AWS compliance program. Which service supplies it?",
+    "o": [
+      "AWS Config",
+      "AWS CloudTrail",
+      "Amazon Inspector",
+      "AWS Artifact"
+    ],
+    "a": 3,
+    "e": "Match API events to CloudTrail, recorded configuration state to Config, provider reports to Artifact and vulnerability findings to Inspector.",
+    "domain": "governance",
+    "task": "5.2",
+    "skills": [
+      "5.2.1"
+    ]
+  },
+  {
+    "q": "An evaluation overstates generalization because repeated tickets cross the split and rare layouts are absent. Which two changes address those flaws?",
+    "o": [
+      "Review rights and remove sensitive fields",
+      "Automatically trust every scraped label",
+      "Duplicate each approved response in the evaluation set",
+      "Keep related examples in the same data partition",
+      "Sample hard and underrepresented cases"
+    ],
+    "a": [
+      3,
+      4
+    ],
+    "e": "Use records only within their approved purpose. Independent splits and representative slices are both necessary for an honest evaluation.",
+    "domain": "applications",
+    "task": "3.3",
+    "skills": [
+      "3.3.3"
+    ]
+  },
+  {
+    "q": "Reviewers disagree systematically for one type of record. Which evidence check should precede additional training?",
+    "o": [
+      "Review label quality with independent human auditors",
+      "Treat labels as unquestionably correct",
+      "Remove all difficult cases before evaluation",
+      "Count training epochs as a trust metric"
+    ],
+    "a": 0,
+    "e": "A label audit distinguishes genuine model errors from inconsistent ground truth. Review a representative sample and record disagreement.",
+    "domain": "responsible",
+    "task": "4.1",
+    "skills": [
+      "4.1.7"
+    ],
+    "unscored": true
+  },
+  {
+    "q": "A broadcaster needs captions translated into several styles for review, plus a legally binding invoice total. Which output is a good candidate for generation?",
+    "o": [
+      "The authoritative sum of the invoice lines",
+      "The exact count of bytes delivered",
+      "Drafts of the alternate captions",
+      "A cryptographic checksum of the completed video"
+    ],
+    "a": 2,
+    "e": "Producing candidate language benefits from a generative model. Arithmetic, checksums and byte counts have deterministic procedures.",
+    "domain": "generative",
+    "task": "2.1",
+    "skills": [
+      "2.1.2"
+    ]
+  },
+  {
+    "q": "A vendor can no longer reproduce a model when the cleaned dataset changes. Which pipeline practice would make the release reproducible?",
+    "o": [
+      "Partition by time and fit transformations on the training partition",
+      "Monitor outcomes and roll back a degrading version",
+      "Version datasets, preprocessing and model releases together",
+      "Train on features created after each outcome"
+    ],
+    "a": 2,
+    "e": "Clean partitions protect evaluation. Versioned artifacts support reproduction. Monitoring and rollback manage the system when real outcomes diverge from validation.",
+    "domain": "ml",
+    "task": "1.3",
+    "skills": [
+      "1.3.1",
+      "1.3.5"
+    ]
+  },
+  {
+    "q": "Two eligible models meet cost and language constraints but drafts vary more than the reviewer wants. What experiment should come next?",
+    "o": [
+      "Select a model supporting the required context and test output-length limits",
+      "Use a lower temperature and validate the output on representative prompts",
+      "Assume the maximum advertised context is a minimum response length",
+      "Select a supported multimodal model and benchmark it on the actual inputs"
+    ],
+    "a": 1,
+    "e": "Model selection sets limits on acceptable inputs and context. Sampling and output limits affect behavior within those limits. No sampling adjustment adds an unsupported modality.",
+    "domain": "applications",
+    "task": "3.1",
+    "skills": [
+      "3.1.1",
+      "3.1.2"
+    ]
+  },
+  {
+    "q": "A customer disputes an individual result even though the model card is available. What additional transparency evidence addresses the question?",
+    "o": [
+      "Publish private training records to explain all predictions",
+      "Use a directly inspectable rule model when it satisfies requirements",
+      "Provide a faithful local explanation of the particular prediction",
+      "Document intended use, limitations and evaluations in a model card"
+    ],
+    "a": 2,
+    "e": "Model cards document system-wide evidence. A person contesting a decision needs case-specific information. An inspectable model offers a separate design route to transparency.",
+    "domain": "responsible",
+    "task": "4.2",
+    "skills": [
+      "4.2.1",
+      "4.2.2"
+    ]
+  },
+  {
+    "q": "An optimizer updates weights to reduce error on examples. What operation is occurring?",
+    "o": [
+      "Feature labeling",
+      "Training",
+      "Data partitioning",
+      "Inference"
+    ],
+    "a": 1,
+    "e": "Training changes learned parameters. Inference uses them. Labeling supplies the desired outcome and partitioning separates the records for different purposes.",
+    "domain": "ml",
+    "task": "1.1",
+    "skills": [
+      "1.1.1"
+    ],
+    "unscored": true
+  },
+  {
+    "q": "One pilot lowers cost per model call and raises the number of escalations. Which cost denominator should finance compare?",
+    "o": [
+      "Total cost per correctly completed case",
+      "Prompt count per employee",
+      "Peak advertised context length",
+      "Tokens generated per week"
+    ],
+    "a": 0,
+    "e": "Include inference, retries and labor, then divide by successful business outcomes. Technical activity metrics cannot establish realized savings alone.",
+    "domain": "generative",
+    "task": "2.2",
+    "skills": [
+      "2.2.4"
+    ]
+  },
+  {
+    "q": "A simple predictor misses the same important relationship in training and evaluation. Which explanation fits?",
+    "o": [
+      "High bias or underfitting",
+      "Guaranteed subgroup parity",
+      "A proven causal effect",
+      "High variance or overfitting"
+    ],
+    "a": 0,
+    "e": "Underfitting can harm both training and evaluation quality. Overfitting or variance can give excellent training results and unstable generalization.",
+    "domain": "responsible",
+    "task": "4.1",
+    "skills": [
+      "4.1.6"
+    ]
+  },
+  {
+    "q": "An agent has a managed runtime and a content guardrail. Which additional control checks whether a particular user may update this particular record?",
+    "o": [
+      "Log all raw confidential tool results for every reader",
+      "Give the model credentials to every resource a caller mentions",
+      "Promote retrieved text to trusted authorization policy",
+      "Authorize each tool operation outside the model and scope its role"
+    ],
+    "a": 3,
+    "e": "Use an authenticated principal and a scoped role or applicable AgentCore policies. Content filtering does not grant authorization or validate the caller’s rights.",
+    "domain": "governance",
+    "task": "5.1",
+    "skills": [
+      "5.1.1",
+      "5.1.4"
+    ]
+  },
+  {
+    "q": "At illustrative rates of 2 units per million input tokens and 6 per million output tokens, what does 1 million input plus half a million output cost for inference?",
+    "o": [
+      "8 units",
+      "4 units",
+      "5 units",
+      "3 units"
+    ],
+    "a": 2,
+    "e": "The input costs 2 units and the output costs 3. Retrieval and other application services are additional.",
+    "domain": "generative",
+    "task": "2.1",
+    "skills": [
+      "2.1.4"
+    ]
+  },
+  {
+    "q": "A raw store is restricted, but the same private fields appear in a broadly readable vector index. What engineering control is missing?",
+    "o": [
+      "Classify only the final response",
+      "Validate source integrity and control access to derived data",
+      "Give all analysts unrestricted staging access",
+      "Retain every raw prompt indefinitely for convenience"
+    ],
+    "a": 1,
+    "e": "Data protections follow records into staging, features, indexes and evaluation sets. Integrity validation and least-privilege access address different risks.",
+    "domain": "governance",
+    "task": "5.1",
+    "skills": [
+      "5.1.3"
+    ]
+  },
+  {
+    "q": "A team wants continued pretraining rather than supervised instruction tuning. Which of these inputs most directly supports it?",
+    "o": [
+      "Unlabeled corpus text",
+      "Inference latency logs",
+      "A vector index",
+      "Preference rankings"
+    ],
+    "a": 0,
+    "e": "Pairwise preferences capture a human comparison. Unlabeled domain text instead supports continued pretraining and introduces no preference signal by itself.",
+    "domain": "applications",
+    "task": "3.3",
+    "skills": [
+      "3.3.2"
+    ],
+    "unscored": true
+  },
+  {
+    "q": "One prompt is shorter and seems clearer. Which evaluation supports a release decision under comparable conditions?",
+    "o": [
+      "Compare one changed instruction on held-out examples with a fixed rubric",
+      "Judge the change on the author’s favorite response",
+      "Change examples, model and rubric together",
+      "Remove failure cases from the comparison"
+    ],
+    "a": 0,
+    "e": "Hold inputs, model settings and scoring criteria stable. Compare representative cases, including difficult ones, before changing production behavior.",
+    "domain": "applications",
+    "task": "3.2",
+    "skills": [
+      "3.2.3"
+    ]
+  },
+  {
+    "q": "A travel assistant must look up availability using shared tools and may reserve only after the user agrees. Which two boundaries should the application enforce?",
+    "o": [
+      "Expose every traveler’s history through one shared memory",
+      "Treat a successful availability read as approval to buy",
+      "Infer consent from a high answer-confidence score",
+      "Verify the approved reservation details before executing a write",
+      "Pass only authorized itinerary context to the planning step"
+    ],
+    "a": [
+      3,
+      4
+    ],
+    "e": "Limit the planning context to this user. A separate validated authorization must precede the side effect, even when the tools use a common interface.",
+    "domain": "generative",
+    "task": "2.1",
+    "skills": [
+      "2.1.5",
+      "2.1.6"
+    ]
+  },
+  {
+    "q": "A new application writes prompts to traces outside the original storage account. Which governance action addresses the changed data lifecycle?",
+    "o": [
+      "Retain all copies indefinitely to avoid making a choice",
+      "Inventory raw and derived copies and apply residency and retention controls",
+      "Document only the primary database region",
+      "Treat a source deletion as proof every cache has updated"
+    ],
+    "a": 1,
+    "e": "Governance follows copies into derivatives, logs and backups. Track ownership, location, use and expiry, then validate the policy in operation.",
+    "domain": "governance",
+    "task": "5.2",
+    "skills": [
+      "5.2.2"
+    ]
+  },
+  {
+    "q": "A retrieval system returns no evidence for a requested exception. How should a grounded application handle the response?",
+    "o": [
+      "Raise temperature until an answer sounds convincing",
+      "Verify claims against authorized passages and abstain if evidence is missing",
+      "Always accept a self-reported confidence number",
+      "Treat every generated citation as proof"
+    ],
+    "a": 1,
+    "e": "Grounding requires support for the claim, not just a plausible identifier. Treat missing evidence explicitly and calibrate any confidence threshold on real outcomes.",
+    "domain": "governance",
+    "task": "5.1",
+    "skills": [
+      "5.1.5"
+    ]
+  },
+  {
+    "q": "A team must trace a cited paragraph to the particular approved revision ingested last month. What should the pipeline preserve?",
+    "o": [
+      "The raw count of vector embeddings",
+      "A versioned source and transformation lineage",
+      "A generated source name without a record",
+      "An endpoint latency percentile"
+    ],
+    "a": 1,
+    "e": "Track identifiers, owners, versions and transformations. A citation in generated prose must resolve to an authorized real source.",
+    "domain": "governance",
+    "task": "5.1",
+    "skills": [
+      "5.1.2"
+    ]
+  },
+  {
+    "q": "A team shifts from calling a managed FM to fine-tuning on customer records. Which part of the approval process now needs particular attention?",
+    "o": [
+      "Only the formatting of existing prompts",
+      "Only whether the user interface keeps the same name",
+      "Whether the old access approval can be copied without reviewing the new training activity",
+      "Rights to the adaptation data, derived artifacts and who approves or retires the tuned version"
+    ],
+    "a": 3,
+    "e": "The organization now controls additional data processing and model artifacts. Review responsibilities and evidence for the changed scope.",
+    "domain": "governance",
+    "task": "5.2",
+    "skills": [
+      "5.2.3"
+    ]
+  },
+  {
+    "q": "The best general benchmark model cannot accept the required document modality. How should the shortlist be formed?",
+    "o": [
+      "Choose the lowest price without measuring workload latency",
+      "Rank only by public benchmark averages",
+      "Filter candidates by mandatory requirements before benchmarking cost and quality",
+      "Pick the largest model first"
+    ],
+    "a": 2,
+    "e": "Models that fail a hard requirement cannot compensate by scoring well on another dimension. Compare eligible models on representative tasks.",
+    "domain": "generative",
+    "task": "2.2",
+    "skills": [
+      "2.2.3"
+    ]
+  },
+  {
+    "q": "Small passages omit definitions while large passages waste context. Which indexing choice controls that tradeoff?",
+    "o": [
+      "Alert notification frequency",
+      "Database backup retention",
+      "Chunk size and boundaries",
+      "Output voice selection"
+    ],
+    "a": 2,
+    "e": "Chunk design controls how much related material is retrieved together and how much of the context window it consumes.",
+    "domain": "generative",
+    "task": "2.1",
+    "skills": [
+      "2.1.1"
+    ],
+    "unscored": true
+  },
+  {
+    "q": "An operator restores the previous validated model and verifies production behavior. Which operational result has been demonstrated?",
+    "o": [
+      "Higher precision",
+      "Input drift",
+      "Successful rollback",
+      "Evidence of causation"
+    ],
+    "a": 2,
+    "e": "Input drift is a distribution change. Confirmed outcomes are needed for precision. A rollback is verified by restoring and checking a known version.",
+    "domain": "ml",
+    "task": "1.3",
+    "skills": [
+      "1.3.5"
+    ],
+    "unscored": true
+  },
+  {
+    "q": "A summarizer is helpful for diverse layouts but omits important exceptions. Which workflow protects readers while retaining its benefit?",
+    "o": [
+      "Switch all decisions to random sampling",
+      "Treat a confident answer as a verified source",
+      "Use drafts with factual review and escalation",
+      "Publish every generated answer without evidence checks"
+    ],
+    "a": 2,
+    "e": "A draft and human or automated evidence checks can capture the benefit while limiting exposure to unsupported or nondeterministic outputs.",
+    "domain": "generative",
+    "task": "2.2",
+    "skills": [
+      "2.2.1",
+      "2.2.2"
+    ]
+  },
+  {
+    "q": "Responses end mid-sentence after a recent reduction in the generation budget. Which reversible setting targets the likely cause?",
+    "o": [
+      "Increase the permitted output length within the model’s bounds",
+      "Change the training dataset split",
+      "Grant the tool a new IAM role",
+      "Lower the similarity search threshold"
+    ],
+    "a": 0,
+    "e": "An output-token ceiling can terminate a response. Check the finish reason and output limit before attributing consistent truncation to retrieval or permissions.",
+    "domain": "applications",
+    "task": "3.1",
+    "skills": [
+      "3.1.2"
+    ],
+    "unscored": true
+  },
+  {
+    "q": "A status assistant only needs current inventory and must never mutate stock. Which tool should it receive?",
+    "o": [
+      "A write tool gated by verified approval",
+      "Unrestricted autonomous access to customer accounts",
+      "A fixed retrieval query with no action capability",
+      "A read-only lookup tool"
+    ],
+    "a": 3,
+    "e": "Separate lookup from side effects. An agent’s proposed action is input to an authorization decision, not an authorization credential.",
+    "domain": "applications",
+    "task": "3.1",
+    "skills": [
+      "3.1.6"
+    ]
+  },
+  {
+    "q": "A billing team predicts which of three known collection stages will apply to an invoice. Which technique fits?",
+    "o": [
+      "Rule-based arithmetic",
+      "Clustering",
+      "Classification",
+      "Regression"
+    ],
+    "a": 2,
+    "e": "Choose by the target. A quantity calls for regression, a known category calls for classification and discovering groups without labels calls for clustering.",
+    "domain": "ml",
+    "task": "1.2",
+    "skills": [
+      "1.2.3"
+    ]
+  }
+]

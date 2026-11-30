@@ -1,0 +1,26 @@
+<h2 id="task-4-2">A refrigerated truck loses signal</h2>
+<p>A sensor buffers readings and uploads them after connectivity returns. A dashboard counts threshold crossings per minute. Which timestamp should determine the minute of a historical crossing?</p>
+<h3 id="skill-4-2-1">Batch and streaming</h3>
+<p>A batch has a bounded set of records to process. A stream continues as new events arrive. Event time is when an observation happened and arrival time is when the platform received it. Choose a window, late-data policy and duplicate-handling strategy that match the business question.</p>
+<h3 id="skill-4-2-2">Real-time services</h3>
+<p>Azure Event Hubs can ingest events. Azure Stream Analytics can apply streaming queries and windows. Fabric Real-Time Intelligence supports eventstreams and analytical querying in a real-time environment. Separate the intake service, computation and destination required for the result.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Use the sensor event time for the historical bucket. Decide how late a reading can update a previous result and label provisional totals. For an immediate operational alarm also track arrival time so staff understand when the system could have acted.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>The same buffered reading arrives twice. What else does an event-time window need?</p><details><summary>Check your answer</summary><p>Use a stable event identifier or another supported deduplication policy within an appropriate retention boundary. Assigning both copies to the correct minute does not remove the duplicate.</p></details></section>
+<h3 id="local-lab">Replay a delayed reading</h3>
+<p>A gateway records event minute, arrival minute and event ID. The last row is a repeated delivery. Trace the number of unique events by occurrence minute. Run this locally with Python 3 or trace the example on paper.</p>
+<pre><code>from collections import Counter
+
+deliveries = [(8, 8, &#x27;a&#x27;), (8, 12, &#x27;b&#x27;), (9, 9, &#x27;c&#x27;), (8, 13, &#x27;b&#x27;)]
+seen = set()
+by_event_minute = Counter()
+for event_minute, arrival_minute, event_id in deliveries:
+    if event_id not in seen:
+        seen.add(event_id)
+        by_event_minute[event_minute] += 1
+print(sorted(by_event_minute.items()))</code></pre>
+<details><summary>Check your result</summary><p>Minute 8 contains two events and minute 9 contains one. The second delivery of b does not create another occurrence. A production design must decide how long to hold deduplication state and whether a late event may revise a published window.</p></details>
+<h3>Revisit the recording</h3>
+<p>The Hadoop, Kafka and HDInsight survey illustrates distributed processing and event streams. Receiving events and calculating a rolling result are separate jobs. <a href="https://www.youtube.com/watch?v=P3qmqUZJ7l0&amp;t=10109s">Hadoop Systems · 2:48:29</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900#describe-considerations-for-real-time-data-analytics">Microsoft exam objectives</a> · <a href="https://learn.microsoft.com/en-us/fabric/real-time-intelligence/overview">Microsoft documentation for this case</a>.</p>
+<p><a href="/courses/databricks-data-engineer-associate/modules/structured-streaming">Structured Streaming · Data Engineer Associate</a> · <a href="./exam-field-guide#objective-map">Return to the study map</a>.</p>

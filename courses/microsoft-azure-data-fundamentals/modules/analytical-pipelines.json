@@ -1,0 +1,83 @@
+[
+  {
+    "q": "A pipeline cleans records before loading the target warehouse. What processing order is this?",
+    "o": [
+      "Report rendering",
+      "ELT",
+      "ETL",
+      "Online transaction processing"
+    ],
+    "a": 2,
+    "e": "In ETL, transformation precedes loading into the target. In ELT, transformation follows loading. Neither ordering by itself guarantees correct retries.",
+    "domain": "analytics",
+    "task": "4.1",
+    "skills": [
+      "4.1.1"
+    ]
+  },
+  {
+    "q": "An organization wants inexpensive retention of files in many shapes before deciding how all of them will be analyzed. Which analytical storage pattern fits?",
+    "o": [
+      "A lakehouse",
+      "An operational file share only",
+      "A data warehouse",
+      "A data lake"
+    ],
+    "a": 3,
+    "e": "The choice depends on consumers and management semantics. A lake retains diverse files, a warehouse serves modeled analytics and a lakehouse adds table capabilities over lake storage.",
+    "domain": "analytics",
+    "task": "4.1",
+    "skills": [
+      "4.1.2"
+    ]
+  },
+  {
+    "q": "An organization wants OneLake and an integrated environment combining engineering, warehousing, real-time analytics and Power BI. Which offering aligns?",
+    "o": [
+      "Azure Files",
+      "Azure Databricks",
+      "Azure SQL Database as an OLTP-only design",
+      "Microsoft Fabric"
+    ],
+    "a": 3,
+    "e": "Fabric integrates its analytics workloads around OneLake. Azure Databricks is a distinct option for collaborative engineering and lakehouse processing, including Spark.",
+    "domain": "analytics",
+    "task": "4.1",
+    "skills": [
+      "4.1.3"
+    ]
+  },
+  {
+    "q": "A retry duplicates a half-loaded day of records. What ingestion design makes the retry safe?",
+    "o": [
+      "Stage and reconcile a stable source key before committing the load",
+      "Advance the checkpoint before any records have been validated",
+      "Suppress failed jobs from logs",
+      "Append the whole interval again unconditionally"
+    ],
+    "a": 0,
+    "e": "Stable keys, staging, deduplication or idempotent replacement and an appropriate checkpoint make partial failures recoverable.",
+    "domain": "analytics",
+    "task": "4.1",
+    "skills": [
+      "4.1.1"
+    ]
+  },
+  {
+    "q": "The team wants managed analytical tables over lake data inside Microsoft’s integrated Fabric environment. Which option fits the store and platform?",
+    "o": [
+      "Use a mounted SMB share as the sole analytical query engine",
+      "Evaluate a Fabric lakehouse over OneLake",
+      "Replace an analytical table with a Power BI dashboard tile",
+      "Use a single Cosmos DB item as a historical warehouse"
+    ],
+    "a": 1,
+    "e": "Fabric includes a lakehouse workload and OneLake. A storage endpoint or report visual alone does not provide analytical table management.",
+    "domain": "analytics",
+    "task": "4.1",
+    "skills": [
+      "4.1.2",
+      "4.1.3"
+    ]
+  }
+]

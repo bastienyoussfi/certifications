@@ -1,0 +1,84 @@
+[
+  {
+    "q": "A writer asks a model for a fresh product description in a particular style. Which capability produces the deliverable?",
+    "o": [
+      "An agent selecting and invoking authorized tools",
+      "A fixed arithmetic rule",
+      "A generative model drafting new text",
+      "A trained classifier assigning a label"
+    ],
+    "a": 2,
+    "e": "Classifiers select labels, generators produce content and agents can use observations to choose actions. Training parameters is distinct from using a fitted model.",
+    "domain": "ml",
+    "task": "1.1",
+    "skills": [
+      "1.1.1",
+      "1.1.2"
+    ]
+  },
+  {
+    "q": "A retailer produces tomorrow’s scores for all catalog items overnight. Which serving pattern fits?",
+    "o": [
+      "Asynchronous queued inference",
+      "Model training",
+      "Synchronous real-time inference",
+      "Batch inference"
+    ],
+    "a": 3,
+    "e": "Batch scoring groups records. A real-time caller waits for its result, while an asynchronous caller can leave after receiving acknowledgment.",
+    "domain": "ml",
+    "task": "1.1",
+    "skills": [
+      "1.1.3"
+    ]
+  },
+  {
+    "q": "Sensor sequences have confirmed failure labels. Which learning setup can predict the label for a new sequence?",
+    "o": [
+      "Supervised learning on labeled examples",
+      "A deterministic lookup table",
+      "Unsupervised learning on unlabeled observations",
+      "Reinforcement learning from sequential rewards"
+    ],
+    "a": 0,
+    "e": "Known targets support supervision. Clustering discovers patterns without targets. Reinforcement learning uses action-dependent rewards to improve a policy.",
+    "domain": "ml",
+    "task": "1.1",
+    "skills": [
+      "1.1.4",
+      "1.1.5"
+    ]
+  },
+  {
+    "q": "A deployed model estimates the arrival time for a new trip without updating its parameters. Which stage is active?",
+    "o": [
+      "Feature labeling",
+      "Training",
+      "Inference",
+      "Data partitioning"
+    ],
+    "a": 2,
+    "e": "Training changes learned parameters. Inference uses them. Labeling supplies the desired outcome and partitioning separates the records for different purposes.",
+    "domain": "ml",
+    "task": "1.1",
+    "skills": [
+      "1.1.1"
+    ]
+  },
+  {
+    "q": "A request can tolerate a reply tomorrow, but all 5 million records must be scored before the planning run. What metric best evaluates a batch design?",
+    "o": [
+      "End-to-end throughput against the completion deadline",
+      "The number of application users currently signed in",
+      "Median time to the first token of one interactive request",
+      "The total number of model parameters alone"
+    ],
+    "a": 0,
+    "e": "Batch completion depends on processing the whole input, including transfer and write time, before the deadline.",
+    "domain": "ml",
+    "task": "1.1",
+    "skills": [
+      "1.1.3"
+    ]
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "q": "An analyst wants to connect data, shape a model and author report pages locally. Which tool should they use?",
+    "o": [
+      "Azure Event Hubs",
+      "Power BI Desktop",
+      "Azure Blob Storage",
+      "The Power BI service"
+    ],
+    "a": 1,
+    "e": "Desktop is used for model and report authoring. The service supports published workspaces, sharing and dashboards subject to permissions and licensing.",
+    "domain": "analytics",
+    "task": "4.3",
+    "skills": [
+      "4.3.1"
+    ]
+  },
+  {
+    "q": "The same definition of net sales must respond to date and region filters across reports. What should the semantic model supply?",
+    "o": [
+      "A hard-coded number pasted into every visual",
+      "A measure evaluated in the current filter context",
+      "A static aggregate computed before applying filters",
+      "A duplicate of the fact table for every region"
+    ],
+    "a": 1,
+    "e": "A semantic measure is evaluated against the current filters. Correct relationships and a consistent fact grain make that behavior reliable.",
+    "domain": "analytics",
+    "task": "4.3",
+    "skills": [
+      "4.3.2"
+    ]
+  },
+  {
+    "q": "Which visual best shows the trend in daily orders over a year?",
+    "o": [
+      "Scatter chart",
+      "Bar chart",
+      "Line chart",
+      "Table of exact records"
+    ],
+    "a": 2,
+    "e": "A line chart emphasizes an ordered trend. Bars compare categories, scatter charts compare numeric variables and a table supports precise lookup.",
+    "domain": "analytics",
+    "task": "4.3",
+    "skills": [
+      "4.3.3"
+    ]
+  },
+  {
+    "q": "Finance needs a monthly sales-weighted margin trend. Which model and visual design preserves its definition?",
+    "o": [
+      "Calculate total profit divided by total sales and plot it by month",
+      "Plot raw row counts and label them margin percentage",
+      "Join a fact table to itself before every visual",
+      "Average every transaction’s margin percentage equally regardless of revenue"
+    ],
+    "a": 0,
+    "e": "Aggregate numerator and denominator at the selected grain and divide, then plot the resulting rate over time. An average of percentages can overweight small transactions.",
+    "domain": "analytics",
+    "task": "4.3",
+    "skills": [
+      "4.3.2",
+      "4.3.3"
+    ]
+  },
+  {
+    "q": "A date slicer has no effect on a sales visual. Which model element should the analyst inspect first?",
+    "o": [
+      "The relationship and filter path between the date dimension and sales fact",
+      "The VM SKU of an unrelated database",
+      "The number of report tabs",
+      "The language selected for report labels"
+    ],
+    "a": 0,
+    "e": "Filters must reach the fact rows used by the measure. Check relationship keys, active paths and measure logic.",
+    "domain": "analytics",
+    "task": "4.3",
+    "skills": [
+      "4.3.2"
+    ]
+  }
+]

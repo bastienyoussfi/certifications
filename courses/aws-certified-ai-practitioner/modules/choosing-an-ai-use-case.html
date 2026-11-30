@@ -1,0 +1,25 @@
+<h2 id="task-1-2">Sort the service desk</h2>
+<p>A utility must calculate tariffs, transcribe customer messages and prioritize cases likely to miss a deadline. Propose a separate solution and a validation measure for each.</p>
+<h3 id="skill-1-2-1">Identifying valuable decisions</h3>
+<p>Start with the recipient of the prediction, the action they can take and what happens if the model is wrong. Ranking work for human review can deliver value without automating the entire process. Compare with today’s process, including its operating cost.</p>
+<h3 id="skill-1-2-2">Recognizing an exact rule</h3>
+<p>Use a deterministic calculation when the correct answer follows from known inputs and an explicit rule. A model trained to approximate a tariff can introduce errors where arithmetic is exact. Sparse examples, high review costs or infrequent demand can also make ML a poor investment.</p>
+<h3 id="skill-1-2-3">Choosing a target</h3>
+<p>Regression estimates a quantity, classification assigns a category and clustering groups similar observations without known target labels. The same dataset supports different tasks. A table of invoices can predict value, label late payment or group customers by behavior.</p>
+<h3 id="skill-1-2-4">Recognizing real applications</h3>
+<p>Images can reveal a visible defect, speech recognition can transcribe a call, and a recommender can rank items for a user. Forecasting must preserve time order. When a knowledge assistant needs trustworthy answers about changing policy, plan how it obtains current evidence.</p>
+<h3 id="skill-1-2-5">Matching managed services</h3>
+<p>Transcribe turns speech into text, Polly synthesizes speech, Translate translates between languages, Comprehend analyzes text and Lex handles conversational intents and slots. Use SageMaker AI when the team needs a custom ML lifecycle rather than an existing task-specific API.</p>
+<h3 id="skill-1-2-6">Traditional models and foundation models</h3>
+<p>A small supervised model can be cheaper, faster and easier to explain for a narrow tabular problem. A foundation model can adapt to many language or multimodal tasks with prompts. Compare approaches on representative cases and any hard requirements for interpretation, privacy and latency.</p>
+<section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>Encode the published tariff in a rules engine and test known examples. Use Transcribe for speech, checking transcription errors on representative callers. Train or evaluate a classifier for missed deadlines using resolved historical cases and measure its effect on staff workload.</p></details></section>
+<section class="worked-case"><h4>Change one constraint</h4><p>The firm also wants calls read back in another language. What two operations follow transcription?</p><details><summary>Check your answer</summary><p>Translate the text and synthesize the translated speech with Polly. Verify names, numbers and meaning through a representative review.</p></details></section>
+<h3>Revisit the recording</h3>
+<p>The managed ML walkthrough uses task-specific services and S3 inputs. State whether the desired output is text, speech, entities or a ranked result before picking an API. <a href="https://www.youtube.com/watch?v=WZeZZ8_W-M4&amp;t=37814s">AWS Managed ML · 10:30:14</a>.</p>
+<h4>Distinguish recommendation data from a catalog</h4>
+<p>The Personalize walkthrough prepares item data and interaction records. An item schema describes what an item is. Interactions show a user&#x27;s observed behavior toward it. A useful evaluation holds out later interactions, so the ranking is judged on behavior unavailable when the model produced its recommendations. <a href="https://www.youtube.com/watch?v=WZeZZ8_W-M4&amp;t=42130s">Watch at 11:42:10</a>.</p>
+<h4>Identify the direction of a speech task</h4>
+<p>The Polly demonstration starts from a text request and returns speech. An application that starts from a recorded call needs the reverse transformation before text analysis. Sketch the input and required output for transcription, translation and synthesis to select the right service at each step. <a href="https://www.youtube.com/watch?v=WZeZZ8_W-M4&amp;t=44910s">Watch at 12:28:30</a>.</p>
+<h3>Sources and further practice</h3>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html#ai-practitioner-01-task1.2">AWS exam objectives</a> · <a href="https://aws.amazon.com/ai/services/">AWS documentation for this case</a>.</p>
+<p><a href="/courses/aws-certified-cloud-practitioner/modules/analytics-and-ai">Choose a query engine, analytics pipeline or AI service · AWS Certified Cloud Practitioner</a> · <a href="./exam-field-guide#objective-map">Return to the study map</a>.</p>

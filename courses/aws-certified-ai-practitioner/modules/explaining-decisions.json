@@ -1,0 +1,83 @@
+[
+  {
+    "q": "A review board needs a system-level transparency artifact recording intended uses and evaluation evidence. Which choice fits?",
+    "o": [
+      "Publish private training records to explain all predictions",
+      "Document intended use, limitations and evaluations in a model card",
+      "Use a directly inspectable rule model when it satisfies requirements",
+      "Provide a faithful local explanation of the particular prediction"
+    ],
+    "a": 1,
+    "e": "Model cards document system-wide evidence. A person contesting a decision needs case-specific information. An inspectable model offers a separate design route to transparency.",
+    "domain": "responsible",
+    "task": "4.2",
+    "skills": [
+      "4.2.1",
+      "4.2.2"
+    ]
+  },
+  {
+    "q": "A reviewer needs reasons for a recommendation, but the complete trace includes another customer’s data. What release design balances transparency and safety?",
+    "o": [
+      "Treat explanation length as a safety score",
+      "Provide the least sensitive explanation that remains faithful and useful",
+      "Suppress every explanation to maximize safety",
+      "Publish all raw inputs and security policies"
+    ],
+    "a": 1,
+    "e": "Validate fidelity with reviewers and check what can be disclosed to that audience. Transparency requires useful explanations within privacy and safety boundaries.",
+    "domain": "responsible",
+    "task": "4.2",
+    "skills": [
+      "4.2.3"
+    ]
+  },
+  {
+    "q": "A user says a material input is wrong. Which design gives that user meaningful recourse?",
+    "o": [
+      "Ask the model to defend every outcome unconditionally",
+      "Display a technical score without context",
+      "Make the recommendation permanent after first display",
+      "Offer a correction path and human reassessment"
+    ],
+    "a": 3,
+    "e": "A user-centered system supports understanding, feedback and correction by an accountable reviewer. An unexplained confidence number cannot supply recourse.",
+    "domain": "responsible",
+    "task": "4.2",
+    "skills": [
+      "4.2.4"
+    ]
+  },
+  {
+    "q": "Which artifact records the intended uses and limitations accepted by the model owner?",
+    "o": [
+      "An unreviewed output sample",
+      "A network route table",
+      "A pricing estimate",
+      "A model card"
+    ],
+    "a": 3,
+    "e": "A maintained model card provides versioned context, intended use and evaluation evidence rather than the result of one inference.",
+    "domain": "responsible",
+    "task": "4.2",
+    "skills": [
+      "4.2.2"
+    ]
+  },
+  {
+    "q": "An explanation names a feature associated with a decision. Which conclusion needs additional evidence?",
+    "o": [
+      "The reviewed decision had a recorded context",
+      "That feature was influential according to the explanation method",
+      "The explanation could be checked against the model and inputs",
+      "Changing that feature would cause the real-world outcome to change"
+    ],
+    "a": 3,
+    "e": "A local attribution can describe model behavior without demonstrating a real-world causal relationship.",
+    "domain": "responsible",
+    "task": "4.2",
+    "skills": [
+      "4.2.1"
+    ]
+  }
+]

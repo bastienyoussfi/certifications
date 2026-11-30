@@ -1,0 +1,82 @@
+[
+  {
+    "q": "A new app needs a managed database and uses database-scoped SQL Server features only. Which is the simplest SQL-family starting point?",
+    "o": [
+      "Azure SQL Database",
+      "Azure SQL Managed Instance",
+      "SQL Server on Azure Virtual Machines",
+      "Azure Database for PostgreSQL"
+    ],
+    "a": 0,
+    "e": "Database and Managed Instance offer PaaS with different compatibility boundaries. A VM supplies guest control and more operating responsibility.",
+    "domain": "relational",
+    "task": "2.2",
+    "skills": [
+      "2.2.1"
+    ]
+  },
+  {
+    "q": "A team needs PostgreSQL client compatibility and a supported PostgreSQL extension on a managed service. Which product fits?",
+    "o": [
+      "Azure Database for PostgreSQL",
+      "Azure SQL Database",
+      "Azure Database for MySQL",
+      "SQL Server on Azure Virtual Machines"
+    ],
+    "a": 0,
+    "e": "Choose the managed service for the required engine and verify version and extension support. A SQL interface does not guarantee dialect compatibility.",
+    "domain": "relational",
+    "task": "2.2",
+    "skills": [
+      "2.2.2"
+    ]
+  },
+  {
+    "q": "A vendor claims Managed Instance is compatible with every part of a SQL Server estate. Which review step is still warranted?",
+    "o": [
+      "Choose a VM automatically for every SQL Server database",
+      "Validate feature and operational compatibility on the proposed target",
+      "Treat a same-size development database as proof all server dependencies work",
+      "Move based solely on a shared SQL keyword"
+    ],
+    "a": 1,
+    "e": "Inventory and test actual features, management privileges, performance and dependencies. Similar engines may expose different supported operating boundaries.",
+    "domain": "relational",
+    "task": "2.2",
+    "skills": [
+      "2.2.1"
+    ]
+  },
+  {
+    "q": "A PostgreSQL application uses a specialist extension. What check should precede migration to a managed offering?",
+    "o": [
+      "Replace every join with an object lookup",
+      "Assume all open-source databases have identical clients",
+      "Check only the subscription name",
+      "Check required engine versions and extensions"
+    ],
+    "a": 3,
+    "e": "Managed services can constrain versions, privileges or extensions. Check those requirements on the actual service and deployment option.",
+    "domain": "relational",
+    "task": "2.2",
+    "skills": [
+      "2.2.2"
+    ]
+  },
+  {
+    "q": "A system moves from SQL Server on an Azure VM to a compatible managed database. Which duty remains with the application owner?",
+    "o": [
+      "Replace the database host’s physical disks",
+      "Choose the datacenter rack location",
+      "Apply every operating-system patch on the managed host",
+      "Define application access and verify that the workload’s recovery needs are met"
+    ],
+    "a": 3,
+    "e": "Managed services change infrastructure duties, while the customer still owns data access and workload-level recovery verification.",
+    "domain": "relational",
+    "task": "2.2",
+    "skills": [
+      "2.2.1"
+    ]
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "q": "A partner accepts a simple flat delimited exchange with an agreed schema. Which format suits a small export?",
+    "o": [
+      "JPEG",
+      "CSV",
+      "Parquet",
+      "JSON"
+    ],
+    "a": 1,
+    "e": "CSV fits flat exchange, JSON fits nested records and Parquet fits typed analytical columns. The consumer’s operation drives the choice.",
+    "domain": "concepts",
+    "task": "1.2",
+    "skills": [
+      "1.2.1"
+    ]
+  },
+  {
+    "q": "Two related writes must succeed together while other users are updating order rows. Which datastore capability matters?",
+    "o": [
+      "A report screenshot",
+      "A folder of independent CSV exports",
+      "A compressed image archive",
+      "A database transaction and constraints"
+    ],
+    "a": 3,
+    "e": "A database engine can coordinate transactions and enforce supported constraints. Copying files alone does not provide those guarantees.",
+    "domain": "concepts",
+    "task": "1.2",
+    "skills": [
+      "1.2.2"
+    ]
+  },
+  {
+    "q": "A media library stores large originals and clients retrieve each by object name. Which store is the most direct fit?",
+    "o": [
+      "Azure Blob Storage",
+      "Azure SQL Database",
+      "Azure Cosmos DB for NoSQL",
+      "Azure Files"
+    ],
+    "a": 0,
+    "e": "SQL handles relational guarantees. Blobs provide object access. Files supplies shared filesystem semantics and Cosmos DB serves supported NoSQL models.",
+    "domain": "concepts",
+    "task": "1.2",
+    "skills": [
+      "1.2.3"
+    ]
+  },
+  {
+    "q": "Which two decisions matter when exchanging flat CSV files between teams?",
+    "o": [
+      "Use a primary key as a substitute for encoding rules",
+      "Assume a CSV header enforces database constraints",
+      "Assume embedded commas are always unambiguous",
+      "Agree on column meaning and types",
+      "Agree on quoting and delimiter handling"
+    ],
+    "a": [
+      3,
+      4
+    ],
+    "e": "CSV parsing and semantic types both need contracts. The file format alone does not enforce relational constraints.",
+    "domain": "concepts",
+    "task": "1.2",
+    "skills": [
+      "1.2.1"
+    ]
+  },
+  {
+    "q": "A data lake contains files but users want to execute analytical SQL over them. What is additionally required?",
+    "o": [
+      "A query engine with access to the files and their schema",
+      "A dashboard thumbnail",
+      "An extra file extension on every object",
+      "A separate VM for every column"
+    ],
+    "a": 0,
+    "e": "Object storage holds the bytes. A suitable engine interprets the files and executes the query.",
+    "domain": "concepts",
+    "task": "1.2",
+    "skills": [
+      "1.2.2"
+    ]
+  }
+]

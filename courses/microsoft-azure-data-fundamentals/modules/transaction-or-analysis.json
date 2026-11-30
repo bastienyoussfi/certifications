@@ -1,0 +1,83 @@
+[
+  {
+    "q": "A debit is recorded but the paired credit fails. What design prevents the partial outcome?",
+    "o": [
+      "Commit both account changes within one transaction",
+      "Use a long-term average to replace the current balance",
+      "Copy both balances into a BI dashboard",
+      "Aggregate changes after midnight before validating a purchase"
+    ],
+    "a": 0,
+    "e": "Atomicity makes the work unit all-or-nothing. Analytical refreshes and reports do not enforce write consistency.",
+    "domain": "concepts",
+    "task": "1.3",
+    "skills": [
+      "1.3.1"
+    ]
+  },
+  {
+    "q": "Which workload best describes a quarterly comparison of margins grouped by region and product family?",
+    "o": [
+      "A transactional stock decrement",
+      "A short keyed operational update",
+      "An analytical scan over historical facts",
+      "A customer-facing point lookup"
+    ],
+    "a": 2,
+    "e": "Analytical queries aggregate large historical sets. OLTP prioritizes current, short, concurrent operations.",
+    "domain": "concepts",
+    "task": "1.3",
+    "skills": [
+      "1.3.2"
+    ]
+  },
+  {
+    "q": "Historical dashboards impede checkout and can tolerate a refresh delay. Which design respects the two workload types?",
+    "o": [
+      "Replace the source of truth with a dashboard cache",
+      "Run every historical scan in each checkout transaction",
+      "Keep checkout on OLTP and refresh a separate analytical copy",
+      "Serve payments from a monthly aggregate"
+    ],
+    "a": 2,
+    "e": "Define the freshness requirement explicitly and move suitable scans off the operational path. Preserve the authoritative update semantics.",
+    "domain": "concepts",
+    "task": "1.3",
+    "skills": [
+      "1.3.1",
+      "1.3.2"
+    ]
+  },
+  {
+    "q": "An application reserves the last seat. Which requirement best describes an operational concurrency concern?",
+    "o": [
+      "Two successful buyers must not receive the same seat",
+      "A warehouse query must scan five years of reservations",
+      "A historical chart must have month labels",
+      "A monthly report must be exportable"
+    ],
+    "a": 0,
+    "e": "The booking system must coordinate concurrent updates to preserve the seat invariant.",
+    "domain": "concepts",
+    "task": "1.3",
+    "skills": [
+      "1.3.1"
+    ]
+  },
+  {
+    "q": "A warehouse refreshed at 02:00 shows fewer orders than the live system at noon. What should an analyst reconcile first?",
+    "o": [
+      "Whether both stores have equal row counts at all times",
+      "The two systems’ data cutoffs and adjustments",
+      "Whether the system uses the same server name",
+      "Whether the report uses a table visual or a chart"
+    ],
+    "a": 1,
+    "e": "Different freshness boundaries can explain a discrepancy. Compare consistent business cutoffs before concluding data was lost.",
+    "domain": "concepts",
+    "task": "1.3",
+    "skills": [
+      "1.3.2"
+    ]
+  }
+]

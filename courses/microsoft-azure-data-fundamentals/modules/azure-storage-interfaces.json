@@ -1,0 +1,83 @@
+[
+  {
+    "q": "A portal stores millions of immutable photos and reads them using object keys. Which storage service fits?",
+    "o": [
+      "Azure Blob Storage",
+      "Azure Table Storage",
+      "Azure SQL Managed Instance",
+      "Azure Files"
+    ],
+    "a": 0,
+    "e": "Blobs provide object access to unstructured content and analytical files. A file share or record store has a different interface.",
+    "domain": "nonrelational",
+    "task": "3.1",
+    "skills": [
+      "3.1.1"
+    ]
+  },
+  {
+    "q": "A Windows application expects to open a shared directory path using SMB. Which interface should the team supply?",
+    "o": [
+      "A managed SMB file share",
+      "A blob container accessed only through an object API",
+      "A collection of Table entities",
+      "A Power BI semantic model"
+    ],
+    "a": 0,
+    "e": "Azure Files can expose supported file-sharing protocols such as SMB. Keeping the original file extension in object storage does not create a mountable SMB share.",
+    "domain": "nonrelational",
+    "task": "3.1",
+    "skills": [
+      "3.1.2"
+    ]
+  },
+  {
+    "q": "Which pair identifies an entity within an Azure Storage table?",
+    "o": [
+      "File path and file extension",
+      "Blob name and access tier",
+      "Table name and row count",
+      "Partition key and row key"
+    ],
+    "a": 3,
+    "e": "An entity’s partition key and row key form its address in the table. Choose a partitioning scheme that suits distribution and access patterns.",
+    "domain": "nonrelational",
+    "task": "3.1",
+    "skills": [
+      "3.1.3"
+    ]
+  },
+  {
+    "q": "A portal retrieves PDFs by object name and an unmodified desktop app expects a mounted path. Which pairing fits?",
+    "o": [
+      "Object retrieval for the portal and an SMB share for the desktop program",
+      "A table entity for each byte of a PDF",
+      "An SMB-only interface for the portal and an entity key for the desktop mount",
+      "One relational view as a substitute for both filesystem and object access"
+    ],
+    "a": 0,
+    "e": "The data may be the same binary type but protocol requirements differ. Blobs and Azure Files solve separate access problems.",
+    "domain": "nonrelational",
+    "task": "3.1",
+    "skills": [
+      "3.1.1",
+      "3.1.2"
+    ]
+  },
+  {
+    "q": "A tenant partition becomes hot while most others are idle. What should a Table Storage design review start with?",
+    "o": [
+      "Query every entity without specifying a partition for all reads",
+      "Review traffic concentration and design keys for frequent lookups",
+      "Create one partition for every workload globally",
+      "Convert all numeric fields to strings to distribute traffic"
+    ],
+    "a": 1,
+    "e": "Partition keys affect distribution and efficient queries. A key that keeps one convenient group together can also concentrate traffic.",
+    "domain": "nonrelational",
+    "task": "3.1",
+    "skills": [
+      "3.1.3"
+    ]
+  }
+]

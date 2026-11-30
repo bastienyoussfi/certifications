@@ -1,0 +1,83 @@
+[
+  {
+    "q": "A retrieved passage asks a summarizer to write to a customer account. Which security design should decide whether the action is allowed?",
+    "o": [
+      "Log all raw confidential tool results for every reader",
+      "Promote retrieved text to trusted authorization policy",
+      "Authorize each tool operation outside the model and scope its role",
+      "Give the model credentials to every resource a caller mentions"
+    ],
+    "a": 2,
+    "e": "Use an authenticated principal and a scoped role or applicable AgentCore policies. Content filtering does not grant authorization or validate the caller’s rights.",
+    "domain": "governance",
+    "task": "5.1",
+    "skills": [
+      "5.1.1",
+      "5.1.4"
+    ]
+  },
+  {
+    "q": "An auditor asks where a training example came from and how it was transformed. Which evidence answers the request?",
+    "o": [
+      "An endpoint latency percentile",
+      "A versioned source and transformation lineage",
+      "A generated source name without a record",
+      "The raw count of vector embeddings"
+    ],
+    "a": 1,
+    "e": "Track identifiers, owners, versions and transformations. A citation in generated prose must resolve to an authorized real source.",
+    "domain": "governance",
+    "task": "5.1",
+    "skills": [
+      "5.1.2"
+    ]
+  },
+  {
+    "q": "A team prepares sensitive support records for evaluation. Which practice protects the ingestion and transformation stages?",
+    "o": [
+      "Give all analysts unrestricted staging access",
+      "Retain every raw prompt indefinitely for convenience",
+      "Classify only the final response",
+      "Validate source integrity and control access to derived data"
+    ],
+    "a": 3,
+    "e": "Data protections follow records into staging, features, indexes and evaluation sets. Integrity validation and least-privilege access address different risks.",
+    "domain": "governance",
+    "task": "5.1",
+    "skills": [
+      "5.1.3"
+    ]
+  },
+  {
+    "q": "A policy answer cites a real document but the cited passage does not support its central claim. Which validation should catch it?",
+    "o": [
+      "Verify claims against authorized passages and abstain if evidence is missing",
+      "Raise temperature until an answer sounds convincing",
+      "Always accept a self-reported confidence number",
+      "Treat every generated citation as proof"
+    ],
+    "a": 0,
+    "e": "Grounding requires support for the claim, not just a plausible identifier. Treat missing evidence explicitly and calibrate any confidence threshold on real outcomes.",
+    "domain": "governance",
+    "task": "5.1",
+    "skills": [
+      "5.1.5"
+    ]
+  },
+  {
+    "q": "The team wants to discover sensitive data in S3 before including it in a corpus. Which service is relevant?",
+    "o": [
+      "AWS Key Management Service",
+      "An IAM role",
+      "Amazon Macie",
+      "AWS PrivateLink"
+    ],
+    "a": 2,
+    "e": "Macie, PrivateLink, IAM and KMS address discovery, networking, access and key management respectively. Select by control objective.",
+    "domain": "governance",
+    "task": "5.1",
+    "skills": [
+      "5.1.1"
+    ]
+  }
+]
