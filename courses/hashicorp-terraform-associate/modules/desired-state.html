@@ -1,0 +1,13 @@
+<h2 id="task-1-1">Describe a change before making it</h2>
+<p>In a declarative configuration, name the objects and describe their desired properties. Terraform reads existing objects through providers, connects them to configuration through state and proposes operations to reconcile the differences. A plan depends on its inputs and the objects observed at planning time. Save the reviewed plan if release policy calls for applying that exact proposal.</p>
+<p>Version control gives a team a history of intended changes. Reviewers can see the same configuration, inspect a proposed deletion and ask why it is necessary. A provider translates resource types into operations for a particular service. The workflow can be shared across clouds or on premises, while resource types, capabilities and credentials remain specific to each API.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>Production has six replicas while the repository specifies four. Which number should the team change?</p>
+<details><summary>Check your reasoning</summary><p>First learn whether the increase was an approved emergency change. If six is now desired, update configuration and review a new plan. If four remains correct, review the impact of reconciliation before applying.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A teammate committed configuration for one cloud and expects to deploy the same resource blocks against another cloud by changing a credential. What assumption should be checked?</p>
+<details><summary>Check your reasoning</summary><p>The shared workflow works across providers. Each provider has its own resource types and arguments. Model the intended service with the target provider and review the plan for the new environment.</p></details></section>
+<p>HashiCorp objective references: 1a–1c.</p>
+<p><a href="https://developer.hashicorp.com/terraform/intro">How Terraform works</a> · <a href="https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004#exam-content-list">Official Terraform 004 objectives for this domain</a></p>
+<p><a href="https://www.youtube.com/watch?v=ZFLWA1kQ3ls">Introduction to Terraform with HashiCorp co-founder Armon Dadgar</a></p>
+<p>Related lesson in Azure Administrator Associate. <a href="/courses/microsoft-azure-administrator-associate/modules/declarative-deployments">Read and preview a Bicep deployment</a>.</p>

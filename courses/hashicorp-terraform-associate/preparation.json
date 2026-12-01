@@ -1,0 +1,133 @@
+{
+  "label": "Terraform 004",
+  "published": "2026-12-01",
+  "summary": "Plan your Terraform Associate 004 preparation around configuration, provider versions, state and module refactoring. Practice locally before your timed review.",
+  "introduction": "Start with a change you can describe in one sentence. Identify its resource address, inspect a saved plan and predict the outcome before applying it in a temporary local directory.",
+  "startingPoint": "Open the objective map and try the first worked case. Write down what evidence would change your decision before opening the solution.",
+  "schedule": "Study one domain per session and complete its lesson quizzes. Take Change review in a single 60-minute sitting. Review missed topics before starting Workspace handover.",
+  "resources": "Use the official skills outline for scope and the provider’s exam page for scheduling and assessment details. The resources tab links the supporting material.",
+  "review": "After the first paper, label each miss by the evidence needed to answer it: configuration, state, a plan or workspace permissions. Revisit that lesson and try the second paper without the map.",
+  "practiceIntro": "Try three Terraform Associate cases about saved plans, state identity and HCP workspaces. Check the worked reasoning and then change one assumption.",
+  "steps": [
+    {
+      "module": "plan-and-apply",
+      "title": "Separate validation from planning",
+      "body": "Run the local input exercise. Keep the error for a rejected input and the action chosen for a valid one."
+    },
+    {
+      "module": "module-refactors",
+      "title": "Move a resource into a module",
+      "body": "Compare both saved plans in the refactoring lab. Write down the old and new addresses and verify that the resource ID survives the apply."
+    },
+    {
+      "module": "hcp-workspaces",
+      "title": "Trace a shared run",
+      "body": "Identify which workspace owns state, who can approve the run and which inputs should be shared with another environment."
+    }
+  ],
+  "cases": [
+    {
+      "module": "plan-and-apply",
+      "topic": "Saved plan",
+      "question": "The approved artifact was produced before a different run completed an apply. What should the release owner do?",
+      "options": [
+        "Compare a fresh plan and obtain review",
+        "Apply a different workspace’s saved plan",
+        "Treat validation as equivalent to review"
+      ],
+      "answer": 0,
+      "reason": "The state changed after the proposal was reviewed. A new plan shows the current operations.",
+      "variant": "If the state is still current, verify that the exact approved plan is used.",
+      "lessonSection": {
+        "id": "case-2",
+        "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "module-refactors",
+      "topic": "Resource identity",
+      "question": "An unchanged object is moving to a child module. Which evidence should the reviewer request?",
+      "options": [
+        "A success message from fmt",
+        "A plan recognizing the address move with no remote replacement",
+        "A list of installed provider binaries"
+      ],
+      "answer": 1,
+      "reason": "An address move should connect the new configuration to the existing state object.",
+      "variant": "If a provider argument also changed, evaluate that separate action.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "hcp-workspaces",
+      "topic": "Workspace permissions",
+      "question": "A production plan is ready but an operator cannot approve the apply. What should the owner inspect?",
+      "options": [
+        "Provider version constraints",
+        "Output sensitivity",
+        "Workspace permissions and blocking run policies"
+      ],
+      "answer": 2,
+      "reason": "Apply authorization and policy checks govern progression after planning.",
+      "variant": "A speculative pull request plan cannot be promoted by approving it.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-01",
+    "reviewed": "2026-12-01",
+    "title": "Terraform 004 exam format, objectives and practice timing",
+    "summary": "HashiCorp lists one hour and Terraform 1.12 for the 004 exam. Each independent practice paper here contains 50 scored items in 60 minutes. We chose the item count and topic distribution.",
+    "scope": "Terraform 1.12 objective list. Independent practice papers.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How much time does Terraform 004 allow?",
+        "answer": "HashiCorp lists one hour and Terraform 1.12 for the 004 exam. Each independent practice paper here contains 50 scored items in 60 minutes. We chose the item count and topic distribution.",
+        "sourceLabel": "Official exam information",
+        "url": "https://developer.hashicorp.com/certifications/terraform-associate"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the eight Terraform practice topics distributed?",
+        "answer": "The eight published objective groups run from infrastructure as code to HCP Terraform. In that order, our papers allocate 4, 6, 7, 9, 6, 7, 5 and 6 scored items. These counts describe the practice design.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004"
+      }
+    ],
+    "heading": "Rehearse the decisions on the outline",
+    "intro": "Start with a change you can describe in one sentence. Identify its resource address, inspect a saved plan and predict the outcome before applying it in a temporary local directory.",
+    "steps": [
+      {
+        "module": "plan-and-apply",
+        "heading": "Separate validation from planning",
+        "body": "Run the local input exercise. Keep the error for a rejected input and the action chosen for a valid one."
+      },
+      {
+        "module": "module-refactors",
+        "heading": "Move a resource into a module",
+        "body": "Compare both saved plans in the refactoring lab. Write down the old and new addresses and verify that the resource ID survives the apply."
+      },
+      {
+        "module": "hcp-workspaces",
+        "heading": "Trace a shared run",
+        "body": "Identify which workspace owns state, who can approve the run and which inputs should be shared with another environment."
+      }
+    ],
+    "worked": {
+      "title": "Read the proposed actions",
+      "prompt": "The plan has a create and a delete after a module refactor. The operator expected no remote changes. What should be compared?",
+      "answer": "Check the old state address, new module address and moved declaration. Then inspect the plan again and compare resource identity before applying."
+    }
+  }
+}

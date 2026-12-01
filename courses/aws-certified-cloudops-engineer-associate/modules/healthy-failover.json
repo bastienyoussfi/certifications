@@ -1,0 +1,41 @@
+[
+  {
+    "q": "The application listener works directly but its target is marked unhealthy after a path change. What should be compared?",
+    "o": [
+      "Use a supported Multi-AZ database deployment",
+      "Inspect target health and probe configuration",
+      "Verify application reconnection to the database endpoint",
+      "Distribute healthy capacity across zones"
+    ],
+    "a": 1,
+    "e": "Check the configured health path, listener and expected response.",
+    "domain": "reliability",
+    "task": "2.2"
+  },
+  {
+    "q": "Every healthy app instance runs in one zone. What placement improvement can reduce exposure to a zone failure?",
+    "o": [
+      "Inspect target health and probe configuration",
+      "Verify application reconnection to the database endpoint",
+      "Distribute healthy capacity across zones",
+      "Trace dependencies shared by both zones"
+    ],
+    "a": 2,
+    "e": "Distribute usable capacity and verify health across independent zones.",
+    "domain": "reliability",
+    "task": "2.2"
+  },
+  {
+    "q": "The managed database is healthy after failover but long-lived clients still fail. What should be verified?",
+    "o": [
+      "Trace dependencies shared by both zones",
+      "Verify application reconnection to the database endpoint",
+      "Test DNS failover and client caching",
+      "Inspect target health and probe configuration"
+    ],
+    "a": 1,
+    "e": "Clients must reconnect to the current endpoint and handle stale connections.",
+    "domain": "reliability",
+    "task": "2.2"
+  }
+]

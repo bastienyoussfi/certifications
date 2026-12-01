@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A rule never matches events that appear on its bus. What should the operator compare?",
+    "o": [
+      "Inspect target invocation failures and permissions",
+      "Set concurrency and error limits",
+      "Check current state before repeating an action",
+      "Compare the event with the rule pattern"
+    ],
+    "a": 3,
+    "e": "Use the delivered event’s fields and nesting to evaluate the pattern.",
+    "domain": "monitoring",
+    "task": "1.2"
+  },
+  {
+    "q": "A repair command returns success. What establishes whether users recovered?",
+    "o": [
+      "Verify the original service health signal",
+      "Inspect target invocation failures and permissions",
+      "Run a scoped Systems Manager Automation document",
+      "Set concurrency and error limits"
+    ],
+    "a": 0,
+    "e": "Repeat the user-facing check and evaluate the original symptom.",
+    "domain": "monitoring",
+    "task": "1.2"
+  },
+  {
+    "q": "A runbook could receive the same trigger twice. How can its change step be safe to repeat?",
+    "o": [
+      "Compare the event with the rule pattern",
+      "Verify the original service health signal",
+      "Check current state before repeating an action",
+      "Run a scoped Systems Manager Automation document"
+    ],
+    "a": 2,
+    "e": "Read the resource state and skip or reconcile work that is already complete.",
+    "domain": "monitoring",
+    "task": "1.2"
+  }
+]

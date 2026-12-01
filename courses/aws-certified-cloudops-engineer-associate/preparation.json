@@ -1,0 +1,133 @@
+{
+  "label": "SOA-C03",
+  "published": "2026-12-01",
+  "summary": "Prepare for SOA-C03 with an operations study plan covering alarms, availability, automation, security and network diagnosis. Review two timed papers by task.",
+  "introduction": "Begin with an application that passed deployment checks and now misses its availability target. Compare failure rates, identify the affected layer and define the observation that would confirm recovery.",
+  "startingPoint": "Open the objective map and try the first worked case. Write down what evidence would change your decision before opening the solution.",
+  "schedule": "Study one domain per session and complete its lesson quizzes. Take Operations watch in a single 130-minute sitting. Review missed topics before starting Service recovery.",
+  "resources": "Use the official skills outline for scope and the provider’s exam page for scheduling and assessment details. The resources tab links the supporting material.",
+  "review": "For each missed decision, record the affected resource, the first useful signal and the evidence of recovery. Repeat the relevant drill before taking the second paper.",
+  "practiceIntro": "Practice three CloudOps decisions about service availability, restore points and network evidence. Explain each choice before checking the worked answer.",
+  "steps": [
+    {
+      "module": "alarm-evidence",
+      "title": "Measure the affected traffic",
+      "body": "Run the local health exercise. Compare each zone’s rate and sample size before drawing a conclusion from the overall average."
+    },
+    {
+      "module": "restore-objectives",
+      "title": "Test the recovery promise",
+      "body": "Select a point that predates a bad change. Calculate data loss and time to usable service from the supplied timeline."
+    },
+    {
+      "module": "network-diagnostics",
+      "title": "Follow an affected request",
+      "body": "Capture timing, DNS result, route, filter decision and backend response. State which evidence confirms the fix."
+    }
+  ],
+  "cases": [
+    {
+      "module": "alarm-evidence",
+      "topic": "Availability evidence",
+      "question": "A small availability zone shows many errors but the regional dashboard stays green. What should the operator compare?",
+      "options": [
+        "The number of dashboards",
+        "Per-zone failures and requests for the same interval",
+        "The number of accounts in the organization"
+      ],
+      "answer": 1,
+      "reason": "Regional aggregation can hide a small unhealthy cohort. Compare rates with their denominators.",
+      "variant": "If traffic in the zone is tiny, extend the observation window before attributing a trend.",
+      "lessonSection": {
+        "id": "case-2",
+        "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "restore-objectives",
+      "topic": "Recovery point",
+      "question": "A regional replica contains the same unwanted records as the primary. Which recovery source is relevant?",
+      "options": [
+        "A tested point before the incorrect writes",
+        "A copy of the current primary",
+        "An untested future backup schedule"
+      ],
+      "answer": 0,
+      "reason": "Replication can carry logical errors. Validate the last good point before returning it to users.",
+      "variant": "If the point is too old for the RPO, document the gap and change future protection.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "network-diagnostics",
+      "topic": "Traffic evidence",
+      "question": "A client receives an HTTP 503 after reaching a load balancer. What should be inspected first?",
+      "options": [
+        "The account billing alert",
+        "Only the client route table",
+        "The balancer access record and target health"
+      ],
+      "answer": 2,
+      "reason": "An HTTP response gives application-layer evidence. Identify the source of the response and inspect the target group.",
+      "variant": "If there is no connection at all, trace DNS, routes and filters first.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-01",
+    "reviewed": "2026-12-01",
+    "title": "SOA-C03 exam format, objectives and practice timing",
+    "summary": "AWS allows 130 minutes for SOA-C03. Each practice exam has 65 questions, including 50 scored and 15 unscored items, matching the AWS format. Practice results use raw scores. AWS reports a scaled result.",
+    "scope": "Exam guide v1.2. Independent practice papers.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How much time does SOA-C03 allow?",
+        "answer": "AWS allows 130 minutes for SOA-C03. Each practice exam has 65 questions, including 50 scored and 15 unscored items, matching the AWS format. Practice results use raw scores. AWS reports a scaled result.",
+        "sourceLabel": "Official exam information",
+        "url": "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the SOA-C03 domains weighted?",
+        "answer": "Monitoring, reliability and deployment each account for 22% of scored content. Security accounts for 16% and networking for 18%. Our scored item counts follow those weights exactly: 11, 11, 11, 8 and 9.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
+      }
+    ],
+    "heading": "Rehearse the decisions on the outline",
+    "intro": "Begin with an application that passed deployment checks and now misses its availability target. Compare failure rates, identify the affected layer and define the observation that would confirm recovery.",
+    "steps": [
+      {
+        "module": "alarm-evidence",
+        "heading": "Measure the affected traffic",
+        "body": "Run the local health exercise. Compare each zone’s rate and sample size before drawing a conclusion from the overall average."
+      },
+      {
+        "module": "restore-objectives",
+        "heading": "Test the recovery promise",
+        "body": "Select a point that predates a bad change. Calculate data loss and time to usable service from the supplied timeline."
+      },
+      {
+        "module": "network-diagnostics",
+        "heading": "Follow an affected request",
+        "body": "Capture timing, DNS result, route, filter decision and backend response. State which evidence confirms the fix."
+      }
+    ],
+    "worked": {
+      "title": "Time the full recovery",
+      "prompt": "The restore completes 40 minutes after an incident. Users regain service 25 minutes later. Which time matters for a one-hour RTO?",
+      "answer": "Usable service returned after 65 minutes. Record the five-minute miss and identify where validation or cutover can be shortened."
+    }
+  }
+}

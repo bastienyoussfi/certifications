@@ -1,0 +1,874 @@
+[
+  {
+    "q": "A backup dashboard lists a plan but auditors ask whether all selected databases actually have a recent usable point. What evidence should be reconciled?",
+    "o": [
+      "Evaluate a warm standby deployment",
+      "Check backup selections and completed recovery points",
+      "Test restore role and key access",
+      "Measure through application validation and cutover"
+    ],
+    "a": 1,
+    "e": "Compare selections with protected resources and successful recovery points.",
+    "domain": "reliability",
+    "task": "2.3"
+  },
+  {
+    "q": "A workload needs a supported AWS API through private elastic network interfaces with normal service-name resolution. Which mechanism fits?",
+    "o": [
+      "Use an S3 gateway endpoint and associate the route table",
+      "Use an interface VPC endpoint with the appropriate private DNS",
+      "Check the NAT subnet’s route to the internet gateway",
+      "Check both directions of the custom network ACL"
+    ],
+    "a": 1,
+    "e": "An interface endpoint plus the correct DNS configuration supplies that private path.",
+    "domain": "network",
+    "task": "5.1",
+    "unscored": true
+  },
+  {
+    "q": "A rapid scale-out overloads a shared connection pool. What should govern the next capacity change?",
+    "o": [
+      "Evaluate DynamoDB capacity mode and key distribution",
+      "Route suitable read traffic to replicas",
+      "Check downstream saturation before adding workers",
+      "Cache repeated reads within the freshness target"
+    ],
+    "a": 2,
+    "e": "Measure downstream saturation and sustainable throughput before increasing concurrency.",
+    "domain": "reliability",
+    "task": "2.1"
+  },
+  {
+    "q": "A rule filters one event detail type but the emitting service now supplies a different value. What needs reviewing?",
+    "o": [
+      "Run a scoped Systems Manager Automation document",
+      "Set concurrency and error limits",
+      "Inspect target invocation failures and permissions",
+      "Compare the event with the rule pattern"
+    ],
+    "a": 3,
+    "e": "Compare the real payload with the rule’s expected fields and values.",
+    "domain": "monitoring",
+    "task": "1.2"
+  },
+  {
+    "q": "An incident corrupted production and a standby. Which two activities recover historical data and establish whether the RTO was met?",
+    "o": [
+      "Recover the prior S3 object version",
+      "Measure through application validation and cutover",
+      "Check backup selections and completed recovery points",
+      "Test restore role and key access",
+      "Restore a clean point in time"
+    ],
+    "a": [
+      1,
+      4
+    ],
+    "e": "Restore a known clean point, then time validation and return of usable service.",
+    "domain": "reliability",
+    "task": "2.3"
+  },
+  {
+    "q": "A reviewer wants to locate a blocking modeled route or filter between supported VPC resources without emitting traffic. What should they use?",
+    "o": [
+      "Inspect VPC Flow Logs for the affected endpoints and interval",
+      "Trace the DNS answer from the affected resolver",
+      "Compare load balancer access logs and target health",
+      "Analyze the configured path with Reachability Analyzer"
+    ],
+    "a": 3,
+    "e": "Reachability Analyzer can identify configuration components that block a modeled path.",
+    "domain": "network",
+    "task": "5.3"
+  },
+  {
+    "q": "A retry reaches an instance already returned to the desired state. What should the runbook do before making another change?",
+    "o": [
+      "Verify the original service health signal",
+      "Set concurrency and error limits",
+      "Check current state before repeating an action",
+      "Inspect target invocation failures and permissions"
+    ],
+    "a": 2,
+    "e": "Inspect current state and avoid repeating a completed effect.",
+    "domain": "monitoring",
+    "task": "1.2"
+  },
+  {
+    "q": "The origin returns new content, but only requests through an edge distribution show old content. What comparison isolates the relevant layer?",
+    "o": [
+      "Inspect VPC Flow Logs for the affected endpoints and interval",
+      "Verify the operation from the originally affected source",
+      "Compare the edge response with the origin and cached key",
+      "Analyze the configured path with Reachability Analyzer"
+    ],
+    "a": 2,
+    "e": "Compare the origin and viewer responses and the cache key and TTL used for that request.",
+    "domain": "network",
+    "task": "5.3"
+  },
+  {
+    "q": "Only original uploads should start image jobs, but writes to the thumbnail directory currently start work too. What should change?",
+    "o": [
+      "Run an immediate Systems Manager Run Command",
+      "Filter input events and separate the output prefix",
+      "Limit concurrency and verify per-target results",
+      "Orchestrate the steps in an Automation runbook"
+    ],
+    "a": 1,
+    "e": "Filter the originating event by input prefix and keep generated output outside it.",
+    "domain": "automation",
+    "task": "3.2"
+  },
+  {
+    "q": "Two zones were expected to be independent yet a single dependency failure affected both. What design review is needed?",
+    "o": [
+      "Inspect target health and probe configuration",
+      "Trace dependencies shared by both zones",
+      "Verify application reconnection to the database endpoint",
+      "Distribute healthy capacity across zones"
+    ],
+    "a": 1,
+    "e": "Identify shared prerequisites and failure domains across the zones.",
+    "domain": "reliability",
+    "task": "2.2"
+  },
+  {
+    "q": "Two target groups have equal error counts and very different request volumes. Which comparison conveys user impact?",
+    "o": [
+      "Check the CloudWatch agent and its publishing role",
+      "Verify the SNS action and subscription",
+      "Review CloudTrail management events",
+      "Compare per-zone request and failure counts"
+    ],
+    "a": 3,
+    "e": "Compute a separate error rate using each group’s own denominator.",
+    "domain": "monitoring",
+    "task": "1.1",
+    "unscored": true
+  },
+  {
+    "q": "A healthy process receives no load-balanced requests because its probe uses the wrong port. Which evidence identifies the issue?",
+    "o": [
+      "Use a supported Multi-AZ database deployment",
+      "Inspect target health and probe configuration",
+      "Trace dependencies shared by both zones",
+      "Verify application reconnection to the database endpoint"
+    ],
+    "a": 1,
+    "e": "The target health reason and probe settings expose this mismatch.",
+    "domain": "reliability",
+    "task": "2.2"
+  },
+  {
+    "q": "After an update, a dashboard displays six dependent resources in rollback. What will identify the resource that first rejected the change?",
+    "o": [
+      "Read the earliest failing stack event",
+      "Share the supported resource through AWS RAM",
+      "Inspect the CloudFormation change set",
+      "Pin the image digest or regional AMI ID"
+    ],
+    "a": 0,
+    "e": "Stack events expose the resource-level failure that preceded the rollback.",
+    "domain": "automation",
+    "task": "3.1"
+  },
+  {
+    "q": "An application can reach other resources in the database subnet but new connections to the database port are blocked by its attached filter. Which control should be inspected?",
+    "o": [
+      "Use an S3 gateway endpoint and associate the route table",
+      "Check both directions of the custom network ACL",
+      "Check the NAT subnet’s route to the internet gateway",
+      "Inspect the incoming rule on the destination security group"
+    ],
+    "a": 3,
+    "e": "The database security group needs an inbound rule for the application source and intended port.",
+    "domain": "network",
+    "task": "5.1"
+  },
+  {
+    "q": "A cross-account role cannot be assumed after an account migration. Its permissions after assumption look correct. What should the operator review?",
+    "o": [
+      "Review AWS Config history and rule evaluations",
+      "Review both the role trust and caller permissions",
+      "Check the role’s permissions boundary",
+      "Inspect the effective organization SCP"
+    ],
+    "a": 1,
+    "e": "Successful assumption depends on the target trust and the caller’s authorization before the session exists.",
+    "domain": "security",
+    "task": "4.1"
+  },
+  {
+    "q": "The database service changed its active host during a supported failover. What should an application recovery test include?",
+    "o": [
+      "Verify application reconnection to the database endpoint",
+      "Distribute healthy capacity across zones",
+      "Trace dependencies shared by both zones",
+      "Use a supported Multi-AZ database deployment"
+    ],
+    "a": 0,
+    "e": "Confirm clients reconnect using the endpoint and complete a real transaction.",
+    "domain": "reliability",
+    "task": "2.2"
+  },
+  {
+    "q": "The disaster recovery account has copies of backups but has never performed a restore. What operational dependency should a drill validate?",
+    "o": [
+      "Check backup selections and completed recovery points",
+      "Evaluate a warm standby deployment",
+      "Recover the prior S3 object version",
+      "Test restore role and key access"
+    ],
+    "a": 3,
+    "e": "Confirm the actual restore principal and decryption access in the destination account.",
+    "domain": "reliability",
+    "task": "2.3"
+  },
+  {
+    "q": "Operations logs contain a stable field marking rejected checkout requests. What can publish their count to CloudWatch?",
+    "o": [
+      "Verify the SNS action and subscription",
+      "Use a metric filter on structured log events",
+      "Check the CloudWatch agent and its publishing role",
+      "Review CloudTrail management events"
+    ],
+    "a": 1,
+    "e": "Create a filter matching that event and send its count to a metric.",
+    "domain": "monitoring",
+    "task": "1.1"
+  },
+  {
+    "q": "An event matched but a user-facing incident persists. Which two checks cover the missing stages after rule matching?",
+    "o": [
+      "Inspect target invocation failures and permissions",
+      "Check current state before repeating an action",
+      "Verify the original service health signal",
+      "Compare the event with the rule pattern",
+      "Set concurrency and error limits"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "Confirm delivery to the intended target and then verify the service’s original health signal.",
+    "domain": "monitoring",
+    "task": "1.2"
+  },
+  {
+    "q": "Instances must resolve the internal office suffix over a connected private network. Which DNS component sends matching queries outward?",
+    "o": [
+      "Use a versioned asset path or invalidate the cached path",
+      "Configure a Resolver outbound endpoint and forwarding rule",
+      "Use Global Accelerator for static anycast IPs",
+      "Use Route 53 failover routing with appropriate health checks"
+    ],
+    "a": 1,
+    "e": "An outbound endpoint with an associated rule forwards that namespace to the office resolver.",
+    "domain": "network",
+    "task": "5.2"
+  },
+  {
+    "q": "The fleet has an approved security patch policy and a defined overnight maintenance period. How should recurring patching be scheduled?",
+    "o": [
+      "Run an immediate Systems Manager Run Command",
+      "Orchestrate the steps in an Automation runbook",
+      "Use a Patch Manager baseline and a maintenance window",
+      "Limit concurrency and verify per-target results"
+    ],
+    "a": 2,
+    "e": "Patch Manager uses baselines for patch selection and can run through a maintenance window.",
+    "domain": "automation",
+    "task": "3.2"
+  },
+  {
+    "q": "A rotated secret passes a direct connection test, but one worker fails until restarted. What should its owner verify?",
+    "o": [
+      "Review the affected resource in the Inspector finding",
+      "Verify the application reloads the current secret",
+      "Verify the S3 object and KMS key permissions",
+      "Triage the GuardDuty finding and supporting events"
+    ],
+    "a": 1,
+    "e": "Inspect the secret refresh path and ensure new connections use the current secret.",
+    "domain": "security",
+    "task": "4.2"
+  },
+  {
+    "q": "A custom ACL allows outbound HTTPS but omits inbound return ports. Where should an operator correct the path?",
+    "o": [
+      "Check both directions of the custom network ACL",
+      "Check the NAT subnet’s route to the internet gateway",
+      "Use an S3 gateway endpoint and associate the route table",
+      "Inspect the incoming rule on the destination security group"
+    ],
+    "a": 0,
+    "e": "Stateless ACL rules must allow matching traffic in both directions.",
+    "domain": "network",
+    "task": "5.1"
+  },
+  {
+    "q": "A browser reports an expired certificate on a healthy load-balanced service. Where is the relevant control?",
+    "o": [
+      "Aggregate and track findings in Security Hub",
+      "Store and rotate the credential using Secrets Manager",
+      "Inspect the TLS listener and its ACM certificate",
+      "Triage the GuardDuty finding and supporting events"
+    ],
+    "a": 2,
+    "e": "Inspect the certificate attached to the HTTPS listener and its renewal status.",
+    "domain": "security",
+    "task": "4.2"
+  },
+  {
+    "q": "An operator wants DNS answers to switch from a primary record to a secondary record on health-check failure. What should they use?",
+    "o": [
+      "Use Route 53 failover routing with appropriate health checks",
+      "Configure a Resolver inbound endpoint",
+      "Inspect CloudFront cache keys and TTLs",
+      "Configure a Resolver outbound endpoint and forwarding rule"
+    ],
+    "a": 0,
+    "e": "Route 53 failover routing supports the primary and secondary relationship.",
+    "domain": "network",
+    "task": "5.2"
+  },
+  {
+    "q": "A service hostname resolves differently on a failing host and a healthy host before either connects. What should be traced?",
+    "o": [
+      "Inspect VPC Flow Logs for the affected endpoints and interval",
+      "Analyze the configured path with Reachability Analyzer",
+      "Compare load balancer access logs and target health",
+      "Trace the DNS answer from the affected resolver"
+    ],
+    "a": 3,
+    "e": "Resolve through the affected client’s resolver and compare zone and forwarding behavior.",
+    "domain": "network",
+    "task": "5.3"
+  },
+  {
+    "q": "A workload should alert after three breaching periods out of five. Where is that behavior defined?",
+    "o": [
+      "Use a cross-account and cross-Region dashboard",
+      "Inspect alarm periods and missing-data behavior",
+      "Compare per-zone request and failure counts",
+      "Review CloudTrail management events"
+    ],
+    "a": 1,
+    "e": "The alarm’s evaluation periods and datapoints-to-alarm settings control it.",
+    "domain": "monitoring",
+    "task": "1.1"
+  },
+  {
+    "q": "Several project accounts need to use a shared managed prefix list that a network account maintains. What should the owner configure?",
+    "o": [
+      "Pin the image digest or regional AMI ID",
+      "Check regional quotas and subnet capacity",
+      "Share the supported resource through AWS RAM",
+      "Use a StackSet with account and Region targets"
+    ],
+    "a": 2,
+    "e": "AWS RAM can share a supported managed prefix list while retaining central ownership.",
+    "domain": "automation",
+    "task": "3.1",
+    "unscored": true
+  },
+  {
+    "q": "A repeatable failover procedure invokes several AWS APIs and pauses for human authorization. What should own this workflow?",
+    "o": [
+      "Orchestrate the steps in an Automation runbook",
+      "Check managed-node registration and endpoint access",
+      "Filter input events and separate the output prefix",
+      "Run an immediate Systems Manager Run Command"
+    ],
+    "a": 0,
+    "e": "Automation supports multi-step runbooks with explicit approval and service actions.",
+    "domain": "automation",
+    "task": "3.2"
+  },
+  {
+    "q": "One server has the right tags but no command invocation. It has never registered with the management service. What should be examined?",
+    "o": [
+      "Orchestrate the steps in an Automation runbook",
+      "Run an immediate Systems Manager Run Command",
+      "Use a Patch Manager baseline and a maintenance window",
+      "Check managed-node registration and endpoint access"
+    ],
+    "a": 3,
+    "e": "Check that the node can register with proper IAM and network access before troubleshooting the command itself.",
+    "domain": "automation",
+    "task": "3.2"
+  },
+  {
+    "q": "Disk-space readings disappeared after an agent configuration rollout, while volume I/O metrics continue. Where should diagnosis begin?",
+    "o": [
+      "Use a cross-account and cross-Region dashboard",
+      "Compare per-zone request and failure counts",
+      "Check the CloudWatch agent and its publishing role",
+      "Use a metric filter on structured log events"
+    ],
+    "a": 2,
+    "e": "Guest filesystem utilization follows the agent path and differs from EBS service metrics.",
+    "domain": "monitoring",
+    "task": "1.1"
+  },
+  {
+    "q": "An alarm action targets an SNS topic but one new recipient never received any alert. Which connection should the owner check?",
+    "o": [
+      "Use a cross-account and cross-Region dashboard",
+      "Use a metric filter on structured log events",
+      "Compare per-zone request and failure counts",
+      "Verify the SNS action and subscription"
+    ],
+    "a": 3,
+    "e": "Confirm the endpoint subscribed successfully and is eligible for delivery.",
+    "domain": "monitoring",
+    "task": "1.1"
+  },
+  {
+    "q": "A governance team wants to roll out a mandatory configuration with limited parallelism across 40 accounts. Which tool should it choose?",
+    "o": [
+      "Use a StackSet with account and Region targets",
+      "Inspect the CloudFormation change set",
+      "Pin the image digest or regional AMI ID",
+      "Synthesize the CDK stack to a template"
+    ],
+    "a": 0,
+    "e": "StackSets provide multi-account targeting and concurrency and failure-tolerance controls.",
+    "domain": "automation",
+    "task": "3.1"
+  },
+  {
+    "q": "A rollout tool reports overall success although a tagged host returned an error. What should be added for the next rollout?",
+    "o": [
+      "Check managed-node registration and endpoint access",
+      "Use a Patch Manager baseline and a maintenance window",
+      "Limit concurrency and verify per-target results",
+      "Run an immediate Systems Manager Run Command"
+    ],
+    "a": 2,
+    "e": "Check each target result and constrain concurrency to control the impact of partial failures.",
+    "domain": "automation",
+    "task": "3.2",
+    "unscored": true
+  },
+  {
+    "q": "A patched compute image has been published, but Inspector still reports a vulnerable running instance. What should be verified?",
+    "o": [
+      "Verify the application reloads the current secret",
+      "Review the affected resource in the Inspector finding",
+      "Store and rotate the credential using Secrets Manager",
+      "Verify the S3 object and KMS key permissions"
+    ],
+    "a": 1,
+    "e": "Check the instance identified by the finding and its installed package or image, then verify the updated assessment.",
+    "domain": "security",
+    "task": "4.2"
+  },
+  {
+    "q": "A proposed EFS lifecycle rule would tier records that are read daily. What evidence should guide the decision?",
+    "o": [
+      "Select shared storage by protocol and throughput",
+      "Evaluate connection pooling or RDS Proxy",
+      "Review tiering against retrieval requirements",
+      "Measure memory and CPU against completed work"
+    ],
+    "a": 2,
+    "e": "Evaluate the actual access pattern and resulting retrieval costs and performance.",
+    "domain": "monitoring",
+    "task": "1.3"
+  },
+  {
+    "q": "Security operations needs to collect and track findings from several participating AWS security products. Which service is designed for this?",
+    "o": [
+      "Store and rotate the credential using Secrets Manager",
+      "Verify the S3 object and KMS key permissions",
+      "Verify the application reloads the current secret",
+      "Aggregate and track findings in Security Hub"
+    ],
+    "a": 3,
+    "e": "Security Hub centralizes supported findings and their workflow status.",
+    "domain": "security",
+    "task": "4.2"
+  },
+  {
+    "q": "The database receives thousands of new connections when an application fleet scales, but long-running query demand is stable. What option targets connection churn?",
+    "o": [
+      "Evaluate connection pooling or RDS Proxy",
+      "Compare volume limits with instance EBS bandwidth",
+      "Review tiering against retrieval requirements",
+      "Measure memory and CPU against completed work"
+    ],
+    "a": 0,
+    "e": "Evaluate a compatible pool or RDS Proxy and validate the effect.",
+    "domain": "monitoring",
+    "task": "1.3",
+    "unscored": true
+  },
+  {
+    "q": "A change preview confirms replacement of persistent storage. The operator has only checked whether the new resource will start. What still needs review?",
+    "o": [
+      "Read the earliest failing stack event",
+      "Use a StackSet with account and Region targets",
+      "Review the volume retention and restore plan",
+      "Share the supported resource through AWS RAM"
+    ],
+    "a": 2,
+    "e": "Starting the replacement does not establish that the service can recover its existing data.",
+    "domain": "automation",
+    "task": "3.1",
+    "unscored": true
+  },
+  {
+    "q": "The group has desired capacity above its healthy count after an increase. What should the operator inspect before raising the target again?",
+    "o": [
+      "Evaluate DynamoDB capacity mode and key distribution",
+      "Route suitable read traffic to replicas",
+      "Inspect scaling activity, limits and warmup",
+      "Use backlog per active worker"
+    ],
+    "a": 2,
+    "e": "Scaling activities, health checks, quota or launch failures and warmup reveal why capacity is missing.",
+    "domain": "reliability",
+    "task": "2.1",
+    "unscored": true
+  },
+  {
+    "q": "A regional failover test changes DNS correctly but users recover at different times. What should be examined?",
+    "o": [
+      "Inspect target health and probe configuration",
+      "Use a supported Multi-AZ database deployment",
+      "Test DNS failover and client caching",
+      "Verify application reconnection to the database endpoint"
+    ],
+    "a": 2,
+    "e": "Compare TTL, resolver behavior and application caching on affected clients.",
+    "domain": "reliability",
+    "task": "2.2"
+  },
+  {
+    "q": "A static path analysis is now clear after a route change. Which test would show that the users’ actual workflow recovered?",
+    "o": [
+      "Compare the edge response with the origin and cached key",
+      "Analyze the configured path with Reachability Analyzer",
+      "Verify the operation from the originally affected source",
+      "Inspect VPC Flow Logs for the affected endpoints and interval"
+    ],
+    "a": 2,
+    "e": "Validate the original operation from the affected source, including the application response.",
+    "domain": "network",
+    "task": "5.3",
+    "unscored": true
+  },
+  {
+    "q": "An operator wants an existing, versioned set of approved remediation steps to run with a narrowly scoped role. What should be invoked?",
+    "o": [
+      "Set concurrency and error limits",
+      "Verify the original service health signal",
+      "Compare the event with the rule pattern",
+      "Run a scoped Systems Manager Automation document"
+    ],
+    "a": 3,
+    "e": "A Systems Manager Automation document can execute a controlled series of actions.",
+    "domain": "monitoring",
+    "task": "1.2",
+    "unscored": true
+  },
+  {
+    "q": "An identity policy was broadened, but the role’s documented maximum permissions still excludes the API. Where is that ceiling defined for this role?",
+    "o": [
+      "Inspect the effective organization SCP",
+      "Check the role’s permissions boundary",
+      "Look up the change event in CloudTrail",
+      "Review both the role trust and caller permissions"
+    ],
+    "a": 1,
+    "e": "A permissions boundary attached to the role constrains identity-based grants.",
+    "domain": "security",
+    "task": "4.1",
+    "unscored": true
+  },
+  {
+    "q": "A regional TCP service requires stable client-facing IP addresses and route optimization to healthy regional endpoints. Which service meets those needs?",
+    "o": [
+      "Use Global Accelerator for static anycast IPs",
+      "Configure a Resolver inbound endpoint",
+      "Inspect CloudFront cache keys and TTLs",
+      "Use a versioned asset path or invalidate the cached path"
+    ],
+    "a": 0,
+    "e": "Global Accelerator supplies static anycast addresses with health-aware routing.",
+    "domain": "network",
+    "task": "5.2",
+    "unscored": true
+  },
+  {
+    "q": "An operator needs the current hostname from a registered cohort just once before retiring it. Which mechanism fits?",
+    "o": [
+      "Create a recurring State Manager association",
+      "Use a Patch Manager baseline and a maintenance window",
+      "Orchestrate the steps in an Automation runbook",
+      "Run an immediate Systems Manager Run Command"
+    ],
+    "a": 3,
+    "e": "A one-time Run Command can retrieve that evidence without scheduling a recurring task.",
+    "domain": "automation",
+    "task": "3.2",
+    "unscored": true
+  },
+  {
+    "q": "A user needs the content of a document before its last S3 overwrite. Which existing protection can directly supply it?",
+    "o": [
+      "Measure through application validation and cutover",
+      "Evaluate a warm standby deployment",
+      "Check backup selections and completed recovery points",
+      "Recover the prior S3 object version"
+    ],
+    "a": 3,
+    "e": "Use a retained older version when bucket versioning protected the object.",
+    "domain": "reliability",
+    "task": "2.3",
+    "unscored": true
+  },
+  {
+    "q": "An audit asks which supported storage resource policies grant an external principal access. What will highlight these relationships?",
+    "o": [
+      "Check the role’s permissions boundary",
+      "Review AWS Config history and rule evaluations",
+      "Use federation with temporary role credentials",
+      "Use IAM Access Analyzer external access findings"
+    ],
+    "a": 3,
+    "e": "Access Analyzer identifies policy-based external access relative to a configured zone of trust.",
+    "domain": "security",
+    "task": "4.1"
+  },
+  {
+    "q": "Every otherwise authorized administrator in a member account receives a deny imposed at the organizational unit. What policy should be checked?",
+    "o": [
+      "Review AWS Config history and rule evaluations",
+      "Use federation with temporary role credentials",
+      "Use IAM Access Analyzer external access findings",
+      "Inspect the effective organization SCP"
+    ],
+    "a": 3,
+    "e": "Inherited SCPs apply to member accounts and can restrict otherwise available permissions.",
+    "domain": "security",
+    "task": "4.1"
+  },
+  {
+    "q": "Different language variants share a URL and appear mixed across viewers. Which CloudFront setting deserves review?",
+    "o": [
+      "Use Route 53 failover routing with appropriate health checks",
+      "Inspect CloudFront cache keys and TTLs",
+      "Use Global Accelerator for static anycast IPs",
+      "Use a versioned asset path or invalidate the cached path"
+    ],
+    "a": 1,
+    "e": "The cache policy must distinguish the request input controlling language and set an appropriate TTL.",
+    "domain": "network",
+    "task": "5.2"
+  },
+  {
+    "q": "A team wants its managed database to recover automatically from a failure of its primary zone. What option addresses this goal?",
+    "o": [
+      "Verify application reconnection to the database endpoint",
+      "Test DNS failover and client caching",
+      "Trace dependencies shared by both zones",
+      "Use a supported Multi-AZ database deployment"
+    ],
+    "a": 3,
+    "e": "Evaluate Multi-AZ support and failover behavior for the selected database engine.",
+    "domain": "reliability",
+    "task": "2.2",
+    "unscored": true
+  },
+  {
+    "q": "Launches fail only when a large surge starts, with address allocation errors in the affected subnet. What should the incident owner check?",
+    "o": [
+      "Read the earliest failing stack event",
+      "Check regional quotas and subnet capacity",
+      "Use a StackSet with account and Region targets",
+      "Share the supported resource through AWS RAM"
+    ],
+    "a": 1,
+    "e": "Subnet address supply constrains launches even when account-level capacity is adequate.",
+    "domain": "automation",
+    "task": "3.1"
+  },
+  {
+    "q": "Two instances created from the same launch process received different application image builds under one tag. How can the next rollout be reproducible?",
+    "o": [
+      "Inspect the CloudFormation change set",
+      "Use a StackSet with account and Region targets",
+      "Pin the image digest or regional AMI ID",
+      "Share the supported resource through AWS RAM"
+    ],
+    "a": 2,
+    "e": "Referencing immutable identifiers prevents a mutable label resolving to different images.",
+    "domain": "automation",
+    "task": "3.1"
+  },
+  {
+    "q": "Repeated stale-tolerant reads dominate a relational service. Which two options can reduce reads against the primary?",
+    "o": [
+      "Route suitable read traffic to replicas",
+      "Cache repeated reads within the freshness target",
+      "Use backlog per active worker",
+      "Evaluate DynamoDB capacity mode and key distribution",
+      "Check downstream saturation before adding workers"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Cache eligible repeated reads and route suitable read queries to replicas.",
+    "domain": "reliability",
+    "task": "2.1"
+  },
+  {
+    "q": "DB sessions pile up during an otherwise normal application CPU interval. What measurement narrows the cause?",
+    "o": [
+      "Measure memory and CPU against completed work",
+      "Analyze database load and wait events",
+      "Evaluate connection pooling or RDS Proxy",
+      "Review tiering against retrieval requirements"
+    ],
+    "a": 1,
+    "e": "Wait categories and query load distinguish CPU use from locks and I/O.",
+    "domain": "monitoring",
+    "task": "1.3"
+  },
+  {
+    "q": "Two usable backups exist from one and four hours before an interruption. How should the operator assess the loss window?",
+    "o": [
+      "Evaluate a warm standby deployment",
+      "Restore a clean point in time",
+      "Compare the last good point with the RPO",
+      "Check backup selections and completed recovery points"
+    ],
+    "a": 2,
+    "e": "Compare the chosen last good point to the disruption and the business RPO.",
+    "domain": "reliability",
+    "task": "2.3"
+  },
+  {
+    "q": "A team wants monthly evidence that a specific configuration document runs on all matching hosts. Which choice supplies recurring execution?",
+    "o": [
+      "Create a recurring State Manager association",
+      "Orchestrate the steps in an Automation runbook",
+      "Run an immediate Systems Manager Run Command",
+      "Check managed-node registration and endpoint access"
+    ],
+    "a": 0,
+    "e": "A scheduled association records executions against the selected targets.",
+    "domain": "automation",
+    "task": "3.2"
+  },
+  {
+    "q": "A new template parameter may trigger replacement of a live network interface. How can a reviewer see the anticipated action?",
+    "o": [
+      "Pin the image digest or regional AMI ID",
+      "Use a StackSet with account and Region targets",
+      "Check regional quotas and subnet capacity",
+      "Inspect the CloudFormation change set"
+    ],
+    "a": 3,
+    "e": "Create and inspect a change set against the deployed stack.",
+    "domain": "automation",
+    "task": "3.1"
+  },
+  {
+    "q": "A database password currently lives in deployment parameters. Operations wants controlled retrieval and a tested rotation process. What should it use?",
+    "o": [
+      "Store and rotate the credential using Secrets Manager",
+      "Triage the GuardDuty finding and supporting events",
+      "Review the affected resource in the Inspector finding",
+      "Inspect the TLS listener and its ACM certificate"
+    ],
+    "a": 0,
+    "e": "Secrets Manager provides versioned secret storage and rotation with workload access controls.",
+    "domain": "security",
+    "task": "4.2",
+    "unscored": true
+  },
+  {
+    "q": "S3 transfers from private subnets in the same Region are incurring avoidable NAT processing charges. Which option directly changes that service path?",
+    "o": [
+      "Check both directions of the custom network ACL",
+      "Apply the longest matching destination prefix",
+      "Use an S3 gateway endpoint and associate the route table",
+      "Inspect the incoming rule on the destination security group"
+    ],
+    "a": 2,
+    "e": "An S3 gateway endpoint inserts an S3 prefix-list route in associated route tables.",
+    "domain": "network",
+    "task": "5.1"
+  },
+  {
+    "q": "A compliance lead needs evidence of how a tracked security group configuration changed during the quarter. What should they consult?",
+    "o": [
+      "Review AWS Config history and rule evaluations",
+      "Inspect the effective organization SCP",
+      "Check the role’s permissions boundary",
+      "Use IAM Access Analyzer external access findings"
+    ],
+    "a": 0,
+    "e": "Config retains recorded configuration history and compliance evaluation results.",
+    "domain": "security",
+    "task": "4.1"
+  },
+  {
+    "q": "A worker fleet doubles while the overall backlog remains steady. What metric better reflects pressure on an individual worker?",
+    "o": [
+      "Inspect scaling activity, limits and warmup",
+      "Evaluate DynamoDB capacity mode and key distribution",
+      "Use backlog per active worker",
+      "Route suitable read traffic to replicas"
+    ],
+    "a": 2,
+    "e": "Divide outstanding work by usable processing capacity.",
+    "domain": "reliability",
+    "task": "2.1"
+  },
+  {
+    "q": "Two instance families produce different response times for the same dataset. What comparison would support a sizing decision?",
+    "o": [
+      "Measure memory and CPU against completed work",
+      "Evaluate connection pooling or RDS Proxy",
+      "Compare volume limits with instance EBS bandwidth",
+      "Review tiering against retrieval requirements"
+    ],
+    "a": 0,
+    "e": "Benchmark comparable useful work, resource pressure and latency on each family.",
+    "domain": "monitoring",
+    "task": "1.3"
+  },
+  {
+    "q": "Two CDK constructs changed. A reviewer wants to compare the resulting CloudFormation resources with the previous build. Which action comes first?",
+    "o": [
+      "Use a StackSet with account and Region targets",
+      "Share the supported resource through AWS RAM",
+      "Read the earliest failing stack event",
+      "Synthesize the CDK stack to a template"
+    ],
+    "a": 3,
+    "e": "Synthesize the current stack, then compare the resolved templates.",
+    "domain": "automation",
+    "task": "3.1"
+  },
+  {
+    "q": "Many Linux instances need concurrent file access with shared namespace semantics. What should be evaluated before using an object store?",
+    "o": [
+      "Select shared storage by protocol and throughput",
+      "Analyze database load and wait events",
+      "Measure memory and CPU against completed work",
+      "Use multipart upload for large objects"
+    ],
+    "a": 0,
+    "e": "Check filesystem semantics, protocol and throughput requirements.",
+    "domain": "monitoring",
+    "task": "1.3"
+  }
+]

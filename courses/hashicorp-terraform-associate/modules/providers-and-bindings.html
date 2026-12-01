@@ -1,0 +1,12 @@
+<h2 id="task-2-1">Connect providers, versions and state</h2>
+<p>A provider requirement identifies the provider source and an acceptable version range. A provider configuration supplies settings such as the target region. An alias gives an additional configuration of the same provider a distinct name. A resource selects an alias explicitly when it should use the alternate configuration. Modules declare their own provider requirements and can receive configurations from a caller.</p>
+<p>Initialization resolves compatible provider versions and installs the plugins. Commit the dependency lock file so routine initialization can reproduce the selected versions and verify checksums. State binds resource addresses to provider-managed objects. The lock file does not record those object identities or pin remote module releases. Treat state and pipeline credentials as sensitive operational data.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>Two developers use the same provider version constraint but a new checkout selects a different compatible release. What should the team inspect?</p>
+<details><summary>Check your reasoning</summary><p>Check whether the dependency lock file was committed and honored. A constraint allows a range. The lock file records the selected release and expected checksums.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A workload and its replica belong in different regions using the same provider binary. Do they need separate provider sources?</p>
+<details><summary>Check your reasoning</summary><p>Configure two instances of that provider, using an alias for the alternate region. Associate the replica resource or child module with the appropriate configuration.</p></details></section>
+<p>HashiCorp objective references: 2a–2d.</p>
+<p><a href="https://developer.hashicorp.com/terraform/language/providers/requirements">Provider requirements and version constraints</a> · <a href="https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004#exam-content-list">Official Terraform 004 objectives for this domain</a></p>
+<p>Related lesson in AWS Certified Developer – Associate. <a href="/courses/aws-certified-developer-associate/modules/release-artifacts">Package a reproducible release</a>.</p>

@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A volume is provisioned above the EC2 instance’s aggregate EBS capacity. Which limit comparison matters?",
+    "o": [
+      "Analyze database load and wait events",
+      "Compare volume limits with instance EBS bandwidth",
+      "Evaluate connection pooling or RDS Proxy",
+      "Use multipart upload for large objects"
+    ],
+    "a": 1,
+    "e": "An instance-level ceiling can bound I/O across attached volumes.",
+    "domain": "monitoring",
+    "task": "1.3"
+  },
+  {
+    "q": "Database latency rises although average CPU is modest. What can reveal which resource sessions are waiting on?",
+    "o": [
+      "Use multipart upload for large objects",
+      "Review tiering against retrieval requirements",
+      "Analyze database load and wait events",
+      "Measure memory and CPU against completed work"
+    ],
+    "a": 2,
+    "e": "Database load and waits provide a breakdown of the time spent.",
+    "domain": "monitoring",
+    "task": "1.3"
+  },
+  {
+    "q": "A cost proposal moves frequently reopened data to a slower storage tier. What assumption should be tested?",
+    "o": [
+      "Review tiering against retrieval requirements",
+      "Analyze database load and wait events",
+      "Measure memory and CPU against completed work",
+      "Select shared storage by protocol and throughput"
+    ],
+    "a": 0,
+    "e": "Verify real access frequency, retrieval latency and costs before applying the tier transition.",
+    "domain": "monitoring",
+    "task": "1.3"
+  }
+]

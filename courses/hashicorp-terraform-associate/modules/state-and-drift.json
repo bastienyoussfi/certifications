@@ -1,0 +1,41 @@
+[
+  {
+    "q": "The operator wants to see only changes between remote observations and recorded state. What plan mode fits?",
+    "o": [
+      "Review a refresh-only plan",
+      "Inspect a versioned state backup",
+      "Check whether a lock owner is still active",
+      "Update the configuration to reflect approved intent"
+    ],
+    "a": 0,
+    "e": "Refresh-only isolates the proposed state and output updates.",
+    "domain": "state",
+    "task": "6.1"
+  },
+  {
+    "q": "Two CI workers must coordinate writes to a shared state snapshot. What storage capability is needed?",
+    "o": [
+      "Update the configuration to reflect approved intent",
+      "Use a shared backend with supported locking",
+      "Check whether a lock owner is still active",
+      "Migrate the existing state to the configured backend"
+    ],
+    "a": 1,
+    "e": "Choose a backend with supported locking and configure the required access.",
+    "domain": "state",
+    "task": "6.1"
+  },
+  {
+    "q": "A lock appears during a deployment. What should the operator establish before intervening?",
+    "o": [
+      "Review a normal reconciliation plan",
+      "Check whether a lock owner is still active",
+      "Migrate the existing state to the configured backend",
+      "Inspect a versioned state backup"
+    ],
+    "a": 1,
+    "e": "Determine whether a legitimate run still owns it.",
+    "domain": "state",
+    "task": "6.1"
+  }
+]

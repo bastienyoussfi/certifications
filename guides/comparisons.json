@@ -251,5 +251,51 @@
       }
     ],
     "published": "2026-12-01"
+  },
+  {
+    "slug": "terraform-004-vs-az-104",
+    "title": "Terraform Associate (004) vs AZ-104 — which should you study first?",
+    "description": "Choose between Terraform Associate (004) and Azure Administrator Associate by following an Azure deployment from a Terraform address change to service verification.",
+    "overlap": "Both courses cover repeatable infrastructure changes. Terraform Associate follows configuration, state, modules and plan review across providers. AZ-104 follows the identity, storage, compute, networking and monitoring of Azure resources.",
+    "scenario": "An Azure resource is moving into a Terraform module. The Terraform operator checks that the new address refers to the same object and reviews the plan for replacement. The Azure administrator verifies the workload’s effective permissions, network path and health after the change.",
+    "nextStep": "If you review Terraform plans, start with the module refactor lab. If you own the deployed Azure environment, start with the declarative deployment lesson and identify how to confirm the workload is healthy.",
+    "paths": [
+      {
+        "course": "hashicorp-terraform-associate",
+        "module": "module-refactors",
+        "title": "Preserve the resource identity",
+        "body": "Use a local Terraform resource to compare plans before and after declaring the address move."
+      },
+      {
+        "course": "microsoft-azure-administrator-associate",
+        "module": "declarative-deployments",
+        "title": "Review an Azure deployment",
+        "body": "Read a proposed Azure deployment and choose the evidence needed to approve the change."
+      }
+    ],
+    "published": "2026-12-01"
+  },
+  {
+    "slug": "soa-c03-vs-dva-c03",
+    "title": "SOA-C03 vs DVA-C03 — AWS operations or development?",
+    "description": "Choose between AWS CloudOps Engineer and AWS Developer Associate by investigating an application error from both the operations and application perspectives.",
+    "overlap": "Both credentials cover deployment, observability and troubleshooting. CloudOps follows service health, capacity, recovery and network paths. Developer Associate follows application code, event contracts, permissions and releases.",
+    "scenario": "After a release, one zone has a high error rate. The operator compares failed and total requests per zone and checks target health. The developer correlates one failing request with its trace and release version to identify the application change responsible.",
+    "nextStep": "Start with SOA-C03 if you own the service alert and recovery decision. Start with DVA-C03 if you own the application change and need to explain the failed request.",
+    "paths": [
+      {
+        "course": "aws-certified-cloudops-engineer-associate",
+        "module": "alarm-evidence",
+        "title": "Find the affected zone",
+        "body": "Run the local availability exercise and explain how regional totals can hide a smaller unhealthy zone."
+      },
+      {
+        "course": "aws-certified-developer-associate",
+        "module": "failure-evidence",
+        "title": "Trace the failing request",
+        "body": "Relate an application failure to the evidence from one request and its dependencies."
+      }
+    ],
+    "published": "2026-12-01"
   }
 ]

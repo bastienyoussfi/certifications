@@ -1,0 +1,12 @@
+<h2 id="task-8-1">Separate HCP Terraform projects, workspaces and runs</h2>
+<p>An HCP Terraform workspace holds a particular configuration context, state, variables and run history. Projects group related workspaces and can support delegated team access. Separate environments that need independent state, approval or credentials. CLI workspaces in a local backend are a different feature. Specify the organization and intended HCP Terraform workspace when connecting a CLI workflow.</p>
+<p>A VCS-connected workspace can produce a speculative plan for a pull request and a normal run after a qualifying merge. Use variable sets for genuinely shared values, and scope sensitive values to their consumers. Dynamic provider credentials can reduce reliance on long-lived cloud keys. Apply permissions, policy checks and run history to govern changes. Choose an execution mode and agent connectivity that can reach the authorized target.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>A production team needs its own state and run approvals but shares naming settings with staging. How could HCP Terraform represent that?</p>
+<details><summary>Check your reasoning</summary><p>Use separate workspaces for the independent environments. Scope a variable set to the relevant workspaces and grant production apply rights to the appropriate team.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A speculative plan succeeded in a pull request. Has the production infrastructure changed?</p>
+<details><summary>Check your reasoning</summary><p>A speculative plan previews the effect and cannot itself be applied. Inspect the normal run tied to the merged revision and its policy and approval state before declaring a deployment complete.</p></details></section>
+<p>HashiCorp objective references: 8a–8d.</p>
+<p><a href="https://developer.hashicorp.com/terraform/cloud-docs/workspaces">HCP Terraform workspaces</a> · <a href="https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004#exam-content-list">Official Terraform 004 objectives for this domain</a></p>
+<p>Related lesson in GitHub Administration. <a href="/courses/github-administration/modules/identity-and-access">Trace a person&#x27;s effective access</a>.</p>

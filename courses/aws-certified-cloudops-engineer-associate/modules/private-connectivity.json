@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A private subnet should reach same-Region S3 over an AWS gateway endpoint. What should the operator configure?",
+    "o": [
+      "Check both directions of the custom network ACL",
+      "Inspect the incoming rule on the destination security group",
+      "Use an S3 gateway endpoint and associate the route table",
+      "Use an interface VPC endpoint with the appropriate private DNS"
+    ],
+    "a": 2,
+    "e": "The S3 gateway endpoint route must be associated with the workload subnet’s route table.",
+    "domain": "network",
+    "task": "5.1"
+  },
+  {
+    "q": "A private subnet has a default route and a more specific route for the destination CIDR. What determines which path is selected?",
+    "o": [
+      "Use an S3 gateway endpoint and associate the route table",
+      "Apply the longest matching destination prefix",
+      "Check the NAT subnet’s route to the internet gateway",
+      "Inspect the incoming rule on the destination security group"
+    ],
+    "a": 1,
+    "e": "VPC routing favors the longest matching destination prefix.",
+    "domain": "network",
+    "task": "5.1"
+  },
+  {
+    "q": "Requests reach a host but replies on ephemeral ports are dropped by a custom subnet filter. What should be inspected?",
+    "o": [
+      "Use an S3 gateway endpoint and associate the route table",
+      "Use an interface VPC endpoint with the appropriate private DNS",
+      "Check both directions of the custom network ACL",
+      "Inspect the incoming rule on the destination security group"
+    ],
+    "a": 2,
+    "e": "Network ACLs evaluate inbound and outbound traffic independently.",
+    "domain": "network",
+    "task": "5.1"
+  }
+]

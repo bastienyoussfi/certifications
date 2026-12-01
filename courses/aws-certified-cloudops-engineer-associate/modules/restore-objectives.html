@@ -1,0 +1,27 @@
+<h2 id="task-2-3">Prove a recovery point and a recovery time</h2>
+<p>Recovery point objective (RPO) is the tolerable loss of data measured in time. Recovery time objective (RTO) is the acceptable interruption until service is usable. Schedule and retain backups accordingly, then test restoration with permissions, encryption keys, networking and application validation. AWS Backup can coordinate supported resources through plans, selections and vaults. Check actual successful recovery points for every intended resource.</p>
+<p>Point-in-time recovery for a supported database can restore to a selected time within retention. Versioning can recover earlier S3 object versions. Replication can copy unwanted changes. Choose backup-and-restore, pilot light, warm standby or active/active according to recovery speed, data consistency, cost and operating complexity. A restore job completion is one checkpoint in a full recovery drill.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>A data error was copied to a regional replica before anyone noticed. How can the owner recover a clean business state?</p>
+<details><summary>Check your reasoning</summary><p>Select a tested backup or eligible point-in-time restore before the bad write. Restore in isolation, verify the expected data and then perform a controlled cutover.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A backup job succeeded but the restore role cannot use the encryption key. What has the test proved?</p>
+<details><summary>Check your reasoning</summary><p>The existence of a recovery point alone is insufficient. Verify vault access, key authorization and the full restore path with the role and destination expected in a real incident.</p></details></section>
+<h2 id="local-lab">Choose and validate a recovery point</h2>
+<p>Run with Python 3. Times are minutes after midnight UTC. Corruption began at minute 610 and service was interrupted at minute 620. Choose the most recent validated clean point and measure recovery against that interruption.</p>
+<pre><code>points = [(595, True), (605, True), (612, False)]
+corruption, outage, usable = 610, 620, 665
+point = max(t for t, verified in points if verified and t &lt; corruption)
+data_loss = outage - point
+downtime = usable - outage
+print(f&quot;Recovery point: {point}&quot;)
+print(f&quot;Data loss window: {data_loss} minutes&quot;)
+print(f&quot;Time to usable service: {downtime} minutes&quot;)
+print(&quot;Targets met:&quot;, data_loss &lt;= 20 and downtime &lt;= 40)</code></pre>
+<details><summary>Check your output</summary><pre>Recovery point: 605
+Data loss window: 15 minutes
+Time to usable service: 45 minutes
+Targets met: False</pre><p>The clean point meets the 20-minute data-loss objective. The 40-minute recovery-time target is missed by five minutes. An earlier restore job completion is insufficient if validation and cutover are unfinished.</p></details>
+<p><a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html">AWS Backup restore testing</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-domain2.html#sysops-administrator-associate-03-domain2-task3">Official SOA-C03 objectives for this domain</a></p>
+<p><a href="https://www.youtube.com/watch?v=YFcoAZQvcHM">AWS re:Invent 2024 — What’s new with AWS Backup (STG203)</a></p>
+<p>Related lesson in Azure Administrator Associate. <a href="/courses/microsoft-azure-administrator-associate/modules/recovery-drills">Prove a backup restore and a regional failover</a>.</p>

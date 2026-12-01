@@ -1,0 +1,11 @@
+<h2 id="task-3-2">Choose and verify fleet automation</h2>
+<p>Systems Manager needs managed-node registration, appropriate permissions, a working agent and connectivity to the required service endpoints. Describe the targets before sending a command. Run Command executes an immediate operation. A State Manager association keeps a configuration in the desired state on a schedule. Automation runbooks can coordinate several API or node steps, including approval and validation.</p>
+<p>Patch Manager applies the chosen patch baseline. Maintenance Windows constrain when disruptive work runs. Limit concurrency and set an error threshold so one bad change cannot reach the entire fleet. Inspect per-target outcomes and application health afterward. For event-triggered jobs, match the event source and object prefix carefully and make repeat delivery safe.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>A one-time command patched seven of ten intended instances. Three never appear in the command output. Is the rollout complete?</p>
+<details><summary>Check your reasoning</summary><p>Compare the target tags and managed-node inventory. Confirm registration, IAM permissions and endpoint connectivity for the omitted hosts before counting them as patched.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>An S3-triggered resizing function writes thumbnails into the source bucket. Processing continues after uploads stop. How should the operator change the trigger?</p>
+<details><summary>Check your reasoning</summary><p>Restrict the trigger to the input prefix and write output elsewhere. Check duplicate delivery handling and verify that output keys produce no new work.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html">Systems Manager Automation runbooks</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-domain3.html#sysops-administrator-associate-03-domain3-task2">Official SOA-C03 objectives for this domain</a></p>
+<p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/workflow-reuse">Choose a starter, reusable workflow or composite action</a>.</p>

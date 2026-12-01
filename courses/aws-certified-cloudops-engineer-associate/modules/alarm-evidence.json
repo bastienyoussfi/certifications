@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A running EC2 instance has standard CPU observations but no expected guest memory series. What should the operator verify?",
+    "o": [
+      "Check the CloudWatch agent and its publishing role",
+      "Inspect alarm periods and missing-data behavior",
+      "Review CloudTrail management events",
+      "Use a cross-account and cross-Region dashboard"
+    ],
+    "a": 0,
+    "e": "Guest memory generally needs an agent, its configuration and permission to publish.",
+    "domain": "monitoring",
+    "task": "1.1"
+  },
+  {
+    "q": "A documented log event should contribute to a numerical alarm signal. What can turn each match into metric data?",
+    "o": [
+      "Use a cross-account and cross-Region dashboard",
+      "Check the CloudWatch agent and its publishing role",
+      "Verify the SNS action and subscription",
+      "Use a metric filter on structured log events"
+    ],
+    "a": 3,
+    "e": "A metric filter publishes a metric based on matching log events.",
+    "domain": "monitoring",
+    "task": "1.1"
+  },
+  {
+    "q": "The alarm changes to ALARM but the intended mailbox receives nothing. What is the next delivery check?",
+    "o": [
+      "Review CloudTrail management events",
+      "Use a metric filter on structured log events",
+      "Verify the SNS action and subscription",
+      "Check the CloudWatch agent and its publishing role"
+    ],
+    "a": 2,
+    "e": "Verify the configured action and the subscriber’s confirmation and delivery path.",
+    "domain": "monitoring",
+    "task": "1.1"
+  }
+]

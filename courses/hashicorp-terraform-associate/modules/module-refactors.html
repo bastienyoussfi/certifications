@@ -1,0 +1,57 @@
+<h2 id="task-5-1">Move a resource behind a module interface</h2>
+<p>A directory of Terraform configuration is a module. The root calls children with module blocks. A child receives declared input variables and exposes selected outputs. It cannot reach into its caller’s local values. Compose small modules by passing one module’s output as another module’s input. Avoid hidden assumptions about provider credentials or the environment.</p>
+<p>For registry modules, specify a version constraint and review upgrades. A Git source can select a revision with a ref. The dependency lock file locks provider selections. It does not choose module versions. When a managed resource moves into a child, its address changes even if the physical object is unchanged. Record the address transition with a moved block and inspect the resulting plan.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>A rename into a child causes a plan to remove the old object and create a new one with the same settings. What explains the proposed replacement?</p>
+<details><summary>Check your reasoning</summary><p>The old state address and new configuration address differ. Record the supported move, then check whether the plan recognizes the existing object and whether any real attribute changes remain.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A network module produces several subnets. An application module needs only one subnet ID. How should the root connect them?</p>
+<details><summary>Check your reasoning</summary><p>Expose the required ID through a network module output. Pass that value into a declared application module input. Internal resource names can then change without forcing consumers to depend on them.</p></details></section>
+<h2 id="local-lab">Move a local resource without replacing it</h2>
+<p>Run the block in Bash with Terraform 1.12 and Python 3. It uses a fresh temporary directory and the built-in provider. Inspect the two plans before applying the one that contains the move.</p>
+<pre><code>(
+set -eu
+cd &quot;$(mktemp -d)&quot;
+cat &gt; main.tf &lt;&lt;&#x27;HCL&#x27;
+resource &quot;terraform_data&quot; &quot;receipt&quot; {
+  input = &quot;alpha&quot;
+}
+output &quot;tracked_id&quot; {
+  value = terraform_data.receipt.id
+}
+HCL
+terraform init -input=false &gt;/dev/null
+terraform apply -auto-approve -input=false &gt;/dev/null
+original=$(terraform output -raw tracked_id)
+mkdir child
+mv main.tf child/main.tf
+cat &gt; main.tf &lt;&lt;&#x27;HCL&#x27;
+module &quot;service&quot; {
+  source = &quot;./child&quot;
+}
+output &quot;tracked_id&quot; {
+  value = module.service.tracked_id
+}
+HCL
+terraform init -input=false &gt;/dev/null
+terraform plan -input=false -out=unmapped &gt;/dev/null
+cat &gt;&gt; main.tf &lt;&lt;&#x27;HCL&#x27;
+moved {
+  from = terraform_data.receipt
+  to   = module.service.terraform_data.receipt
+}
+HCL
+terraform plan -input=false -out=mapped &gt;/dev/null
+for plan in unmapped mapped; do
+  terraform show -json &quot;$plan&quot; | python3 -c &#x27;import json,sys; changes=json.load(sys.stdin)[&quot;resource_changes&quot;]; print(&quot;, &quot;.join(sorted(&quot;+&quot;.join(x[&quot;change&quot;][&quot;actions&quot;]) for x in changes)))&#x27;
+done
+terraform apply -input=false mapped &gt;/dev/null
+test &quot;$original&quot; = &quot;$(terraform output -raw tracked_id)&quot;
+echo &#x27;Original ID preserved&#x27;
+)</code></pre>
+<details><summary>Check your output</summary><pre>create, delete
+no-op
+Original ID preserved</pre><p>The first plan treats the addresses as distinct. The moved block binds the new address to the original object. Applying the mapped plan updates its address without a replacement.</p></details>
+<p>HashiCorp objective references: 5a–5d.</p>
+<p><a href="https://developer.hashicorp.com/terraform/language/modules/develop/refactoring">Move resource and module addresses</a> · <a href="https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004#exam-content-list">Official Terraform 004 objectives for this domain</a></p>
+<p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/workflow-reuse">Choose a starter, reusable workflow or composite action</a>.</p>

@@ -1,0 +1,11 @@
+<h2 id="task-2-2">Keep traffic on healthy capacity</h2>
+<p>Distribute independent service capacity across availability zones and verify that critical dependencies survive the same failure. A load balancer’s target health check must reach a valid listener and receive the expected response. A process can be running but ineligible for new traffic because its readiness check fails. Confirm the selected target group, enabled zones and capacity in each zone.</p>
+<p>Route 53 failover routing can direct DNS responses according to health, but cached records can remain until TTL expires. A Multi-AZ database deployment provides a supported high-availability failover mechanism. It serves a different purpose from backups or read scaling. Rehearse application reconnection, hostname use and business validation after failover.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>All application targets in zone B were marked unhealthy immediately after the health endpoint changed. Is the zone necessarily unavailable?</p>
+<details><summary>Check your reasoning</summary><p>Compare probe path, port and success matcher with the actual listener. Verify network access from the load balancer. A bad probe can make otherwise functional targets disappear from rotation.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A database failover completes and the application continues to use a cached IP. Why does the service stay unavailable?</p>
+<details><summary>Check your reasoning</summary><p>Confirm the application uses the supported database endpoint, re-resolves it and reconnects. Failover of the managed database does not guarantee every client recovers automatically.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html">ALB target group health checks</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-domain2.html#sysops-administrator-associate-03-domain2-task2">Official SOA-C03 objectives for this domain</a></p>
+<p>Related lesson in AWS Certified Solutions Architect – Associate. <a href="/courses/aws-certified-solutions-architect-associate/modules/recovery-design">Test failure domains and recovery objectives</a>.</p>

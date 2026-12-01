@@ -1,0 +1,676 @@
+[
+  {
+    "q": "The team wants CI to check canonical HCL formatting independently of infrastructure credentials. Which operation fits?",
+    "o": [
+      "Run terraform fmt",
+      "Preview a destroy plan for the intended workspace",
+      "Generate a fresh plan for review",
+      "Run terraform init"
+    ],
+    "a": 0,
+    "e": "Use fmt in check mode to verify formatting.",
+    "domain": "workflow",
+    "task": "3.1"
+  },
+  {
+    "q": "An administrator is asked to adopt a set of existing objects. Which two checks help prevent duplicate management?",
+    "o": [
+      "Enable scoped diagnostic logging",
+      "Compare the post-import plan with the real settings",
+      "Confirm which state already owns the object",
+      "Declare a destination resource and import binding",
+      "List managed resource addresses"
+    ],
+    "a": [
+      2,
+      4
+    ],
+    "e": "Inventory current addresses and establish the authoritative workspace for each object.",
+    "domain": "maintenance",
+    "task": "7.1"
+  },
+  {
+    "q": "Terraform CLI should queue work in the existing production HCP workspace. What association must be set accurately?",
+    "o": [
+      "Organize workspaces into projects",
+      "Inspect policy and apply permissions",
+      "Select the intended cloud workspace in the CLI",
+      "Create separate HCP Terraform workspaces"
+    ],
+    "a": 2,
+    "e": "Select the correct organization and workspace in the cloud configuration.",
+    "domain": "hcp",
+    "task": "8.1"
+  },
+  {
+    "q": "A compute module needs the network module’s subnet but should remain usable with other network sources. What composition pattern fits?",
+    "o": [
+      "Run terraform init after changing the module source",
+      "Set the registry module version constraint",
+      "Pass the producer output into the consumer input",
+      "Expose a child output"
+    ],
+    "a": 2,
+    "e": "Pass the subnet through a caller-supplied input.",
+    "domain": "modules",
+    "task": "5.1"
+  },
+  {
+    "q": "Support requests detailed evidence from a failing provider operation. How can it be collected with bounded exposure?",
+    "o": [
+      "Compare the post-import plan with the real settings",
+      "Confirm which state already owns the object",
+      "Enable scoped diagnostic logging",
+      "Declare a destination resource and import binding"
+    ],
+    "a": 2,
+    "e": "Scope debug logging to the affected run, restrict the file and review it before sharing.",
+    "domain": "maintenance",
+    "task": "7.1"
+  },
+  {
+    "q": "A child cannot find a variable defined only in its parent. How should the child establish its part of the interface?",
+    "o": [
+      "Pin the Git module source to an immutable commit",
+      "Set the registry module version constraint",
+      "Record the address change with a moved block",
+      "Declare a child input variable"
+    ],
+    "a": 3,
+    "e": "Declare its own input, then let the parent supply the value.",
+    "domain": "modules",
+    "task": "5.1"
+  },
+  {
+    "q": "A terminal display masks a secret but an auditor requires absence from persisted Terraform artifacts. Which supported configuration directly addresses persistence?",
+    "o": [
+      "Use a provider-supported write-only argument with an ephemeral value",
+      "Reference the resource attribute",
+      "Use a for expression",
+      "Use a data source"
+    ],
+    "a": 0,
+    "e": "Use an ephemeral input in an allowed write-only flow.",
+    "domain": "configuration",
+    "task": "4.1"
+  },
+  {
+    "q": "Two resources use distinct regional settings for one provider. What lets both configurations live in one root module?",
+    "o": [
+      "Initialize with an intentional provider upgrade",
+      "Inspect the state binding",
+      "Define an aliased provider configuration",
+      "Select the intended provider alias on the resource"
+    ],
+    "a": 2,
+    "e": "An alias distinguishes the alternate provider configuration.",
+    "domain": "providers",
+    "task": "2.1"
+  },
+  {
+    "q": "The same infrastructure must remain managed while the organization changes state storage systems. What transfer is required?",
+    "o": [
+      "Review a normal reconciliation plan",
+      "Inspect a versioned state backup",
+      "Use a shared backend with supported locking",
+      "Migrate the existing state to the configured backend"
+    ],
+    "a": 3,
+    "e": "Migrate the existing bindings to the intended backend and verify the target.",
+    "domain": "state",
+    "task": "6.1"
+  },
+  {
+    "q": "A teardown job appears to target a shared state. What preview would help verify the intended scope before proceeding?",
+    "o": [
+      "Run terraform init",
+      "Generate a fresh plan for review",
+      "Run terraform fmt",
+      "Preview a destroy plan for the intended workspace"
+    ],
+    "a": 3,
+    "e": "Inspect the destroy plan and confirm the selected workspace and backend.",
+    "domain": "workflow",
+    "task": "3.1"
+  },
+  {
+    "q": "Two pipelines share state and one reports a lock conflict. Which measures both coordinate writers and support diagnosis?",
+    "o": [
+      "Check whether a lock owner is still active",
+      "Use a shared backend with supported locking",
+      "Migrate the existing state to the configured backend",
+      "Update the configuration to reflect approved intent",
+      "Inspect a versioned state backup"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Use a shared locking backend and investigate the identified owner before intervening.",
+    "domain": "state",
+    "task": "6.1"
+  },
+  {
+    "q": "A reviewer sees a pull request plan but cannot use it to update production. Which kind of result was it?",
+    "o": [
+      "Use a scoped variable set",
+      "Create separate HCP Terraform workspaces",
+      "Review a speculative VCS plan",
+      "Inspect policy and apply permissions"
+    ],
+    "a": 2,
+    "e": "A speculative plan is for review and cannot be applied.",
+    "domain": "hcp",
+    "task": "8.1"
+  },
+  {
+    "q": "Startup depends on an external role assignment declared in this stack, but the service consumes no output from it. What can document the ordering?",
+    "o": [
+      "Use create_before_destroy",
+      "Use a data source",
+      "Reference the resource attribute",
+      "Declare an explicit depends_on"
+    ],
+    "a": 3,
+    "e": "Use an explicit dependency for the otherwise invisible prerequisite.",
+    "domain": "configuration",
+    "task": "4.1"
+  },
+  {
+    "q": "A refactor changes a state address but the object and provider type stay compatible. What should be reviewed before accepting a create-and-delete plan?",
+    "o": [
+      "Run terraform init after changing the module source",
+      "Pin the Git module source to an immutable commit",
+      "Pass the producer output into the consumer input",
+      "Record the address change with a moved block"
+    ],
+    "a": 3,
+    "e": "Declare the move and verify the resulting action list.",
+    "domain": "modules",
+    "task": "5.1"
+  },
+  {
+    "q": "A service can accept both old and replacement capacity for a short window. What option changes the default replacement sequence?",
+    "o": [
+      "Reference the resource attribute",
+      "Validate a typed input variable",
+      "Use a data source",
+      "Use create_before_destroy"
+    ],
+    "a": 3,
+    "e": "Create-before-destroy creates the new resource first when provider constraints permit.",
+    "domain": "configuration",
+    "task": "4.1"
+  },
+  {
+    "q": "Two environments should release independently without sharing state locks or snapshots. What structure supports this?",
+    "o": [
+      "Create separate HCP Terraform workspaces",
+      "Organize workspaces into projects",
+      "Select the intended cloud workspace in the CLI",
+      "Use an agent with private network reachability"
+    ],
+    "a": 0,
+    "e": "Separate workspaces maintain independent state and runs.",
+    "domain": "hcp",
+    "task": "8.1"
+  },
+  {
+    "q": "Only a small set of workspaces should inherit a shared configuration variable. How should the platform team distribute it?",
+    "o": [
+      "Use a scoped variable set",
+      "Organize workspaces into projects",
+      "Configure dynamic provider credentials",
+      "Create separate HCP Terraform workspaces"
+    ],
+    "a": 0,
+    "e": "Attach a variable set at an appropriate limited scope.",
+    "domain": "hcp",
+    "task": "8.1"
+  },
+  {
+    "q": "An operator thinks the dependency lock file will identify the production database managed by an address. What should they inspect instead?",
+    "o": [
+      "Initialize with an intentional provider upgrade",
+      "Define an aliased provider configuration",
+      "Inspect the state binding",
+      "Pass the provider configuration to the child module"
+    ],
+    "a": 2,
+    "e": "Remote object identity belongs to state. Provider package selections belong to the lock file.",
+    "domain": "providers",
+    "task": "2.1"
+  },
+  {
+    "q": "A warning-only check currently flags an unsupported combination. Policy requires deployment to stop when that resource requirement fails. What belongs on the resource?",
+    "o": [
+      "Use a provider-supported write-only argument with an ephemeral value",
+      "Declare an explicit depends_on",
+      "Use a blocking precondition",
+      "Define a module output"
+    ],
+    "a": 2,
+    "e": "A precondition enforces a blocking assumption for the operation.",
+    "domain": "configuration",
+    "task": "4.1"
+  },
+  {
+    "q": "A business unit needs an administrative boundary and controls over who may apply production changes. Which two considerations fit?",
+    "o": [
+      "Inspect policy and apply permissions",
+      "Create separate HCP Terraform workspaces",
+      "Configure dynamic provider credentials",
+      "Use a scoped variable set",
+      "Organize workspaces into projects"
+    ],
+    "a": [
+      0,
+      4
+    ],
+    "e": "Projects organize workspaces and permissions or policy checks govern apply decisions.",
+    "domain": "hcp",
+    "task": "8.1"
+  },
+  {
+    "q": "A module must reject malformed caller input and hand a generated endpoint to another resource in the same module. Which two features fit?",
+    "o": [
+      "Define a module output",
+      "Use a for expression",
+      "Use a data source",
+      "Validate a typed input variable",
+      "Reference the resource attribute"
+    ],
+    "a": [
+      3,
+      4
+    ],
+    "e": "Variable validation checks the input contract and an attribute reference connects the endpoint.",
+    "domain": "configuration",
+    "task": "4.1"
+  },
+  {
+    "q": "A team suspects a state update lost an address and needs historical evidence before acting. What should be read?",
+    "o": [
+      "Inspect a versioned state backup",
+      "Review a normal reconciliation plan",
+      "Use a shared backend with supported locking",
+      "Migrate the existing state to the configured backend"
+    ],
+    "a": 0,
+    "e": "Inspect a protected earlier backend version or backup without overwriting current state.",
+    "domain": "state",
+    "task": "6.1"
+  },
+  {
+    "q": "A newly adopted object has a provider default different from its live setting. What check reveals an unintended change?",
+    "o": [
+      "List managed resource addresses",
+      "Enable scoped diagnostic logging",
+      "Compare the post-import plan with the real settings",
+      "Confirm which state already owns the object"
+    ],
+    "a": 2,
+    "e": "Review the normal plan against the actual settings before applying it.",
+    "domain": "maintenance",
+    "task": "7.1"
+  },
+  {
+    "q": "A stack needs the current account identity but does not manage accounts. Which block should it use when the provider exposes this lookup?",
+    "o": [
+      "Use create_before_destroy",
+      "Use a data source",
+      "Use a blocking precondition",
+      "Declare an explicit depends_on"
+    ],
+    "a": 1,
+    "e": "A data source obtains information without declaring ownership.",
+    "domain": "configuration",
+    "task": "4.1"
+  },
+  {
+    "q": "A manual change was retained intentionally after a service incident. Which update prevents future reconciliation back to the old declared value?",
+    "o": [
+      "Update the configuration to reflect approved intent",
+      "Review a refresh-only plan",
+      "Check whether a lock owner is still active",
+      "Use a shared backend with supported locking"
+    ],
+    "a": 0,
+    "e": "Change the declared configuration to capture the accepted decision.",
+    "domain": "state",
+    "task": "6.1"
+  },
+  {
+    "q": "A pipeline already saved and approved a plan for a locked release window. What executes those specific operations?",
+    "o": [
+      "Run terraform fmt",
+      "Run terraform init",
+      "Apply the approved saved plan",
+      "Protect the saved plan as sensitive data"
+    ],
+    "a": 2,
+    "e": "Apply the saved plan, subject to state still being current.",
+    "domain": "workflow",
+    "task": "3.1"
+  },
+  {
+    "q": "A module source changes from a local path to a registry release. Which command refreshes the working directory dependencies?",
+    "o": [
+      "Run terraform fmt",
+      "Preview a destroy plan for the intended workspace",
+      "Protect the saved plan as sensitive data",
+      "Run terraform init"
+    ],
+    "a": 3,
+    "e": "Initialization retrieves the newly configured module source.",
+    "domain": "workflow",
+    "task": "3.1"
+  },
+  {
+    "q": "A fresh working directory must resolve the intended third-party provider from a registry. What belongs in required_providers?",
+    "o": [
+      "Declare a provider source and version constraint",
+      "Select the intended provider alias on the resource",
+      "Define an aliased provider configuration",
+      "Inspect the state binding"
+    ],
+    "a": 0,
+    "e": "Declare the complete source and an appropriate constraint.",
+    "domain": "providers",
+    "task": "2.1"
+  },
+  {
+    "q": "A runbook lists 20 commands to create a service. How should its Terraform replacement express what must persist?",
+    "o": [
+      "Select resource types from the target provider",
+      "Apply the reviewed saved plan",
+      "Version the configuration and review it in a pull request",
+      "Describe the desired end state"
+    ],
+    "a": 3,
+    "e": "Declare the required resources, attributes and relationships.",
+    "domain": "iac",
+    "task": "1.1"
+  },
+  {
+    "q": "A configuration is syntactically valid HCL but has an invalid argument for an installed provider resource. What checks the schema before a target plan?",
+    "o": [
+      "Run terraform fmt",
+      "Preview a destroy plan for the intended workspace",
+      "Run terraform validate",
+      "Protect the saved plan as sensitive data"
+    ],
+    "a": 2,
+    "e": "Terraform validate can check the provider schema in an initialized directory.",
+    "domain": "workflow",
+    "task": "3.1"
+  },
+  {
+    "q": "A reusable module must work with a provider configuration chosen by the deploying environment. What should be passed through its module call?",
+    "o": [
+      "Declare a provider source and version constraint",
+      "Pass the provider configuration to the child module",
+      "Commit the dependency lock file",
+      "Define an aliased provider configuration"
+    ],
+    "a": 1,
+    "e": "The caller can explicitly pass its provider configuration into the module.",
+    "domain": "providers",
+    "task": "2.1"
+  },
+  {
+    "q": "A generated resource ID is needed as another resource’s argument. Which approach preserves the value relationship in the graph?",
+    "o": [
+      "Validate a typed input variable",
+      "Reference the resource attribute",
+      "Use a provider-supported write-only argument with an ephemeral value",
+      "Use a for expression"
+    ],
+    "a": 1,
+    "e": "Read the upstream attribute directly in the downstream configuration.",
+    "domain": "configuration",
+    "task": "4.1"
+  },
+  {
+    "q": "Two runners should use the reviewed provider build and create a resource using an existing alternate-region configuration. Which two choices matter?",
+    "o": [
+      "Inspect the state binding",
+      "Commit the dependency lock file",
+      "Initialize with an intentional provider upgrade",
+      "Declare a provider source and version constraint",
+      "Select the intended provider alias on the resource"
+    ],
+    "a": [
+      1,
+      4
+    ],
+    "e": "The lock file controls package selection. The resource’s provider reference selects its target configuration.",
+    "domain": "providers",
+    "task": "2.1"
+  },
+  {
+    "q": "Two projects accidentally consume different releases of a public registry module. What can express each project’s approved release selection?",
+    "o": [
+      "Declare a child input variable",
+      "Pass the producer output into the consumer input",
+      "Expose a child output",
+      "Set the registry module version constraint"
+    ],
+    "a": 3,
+    "e": "Set the module version constraint in each call.",
+    "domain": "modules",
+    "task": "5.1"
+  },
+  {
+    "q": "A module should filter an input list down to active services and transform their names. What language feature expresses the transformation?",
+    "o": [
+      "Use a blocking precondition",
+      "Use a for expression",
+      "Define a module output",
+      "Use a provider-supported write-only argument with an ephemeral value"
+    ],
+    "a": 1,
+    "e": "A for expression can include both an output expression and a filter.",
+    "domain": "configuration",
+    "task": "4.1"
+  },
+  {
+    "q": "A code reviewer sees a single changed field and needs to know whether the object updates in place. What evidence should they request?",
+    "o": [
+      "Protect the saved plan as sensitive data",
+      "Preview a destroy plan for the intended workspace",
+      "Generate and review a plan",
+      "Apply the approved saved plan"
+    ],
+    "a": 2,
+    "e": "A plan indicates in-place update or replacement for that field and provider.",
+    "domain": "workflow",
+    "task": "3.1"
+  },
+  {
+    "q": "An autosizing decision was made manually during an incident. What should happen before the next routine apply?",
+    "o": [
+      "Describe the desired end state",
+      "Reconcile an intentional operational change with configuration",
+      "Select resource types from the target provider",
+      "Version the configuration and review it in a pull request"
+    ],
+    "a": 1,
+    "e": "Agree on the intended setting and reconcile it with configuration before applying any proposed reversal.",
+    "domain": "iac",
+    "task": "1.1"
+  },
+  {
+    "q": "A reviewer asks what would change only in the stored snapshot after an out-of-band edit. What can preview it?",
+    "o": [
+      "Update the configuration to reflect approved intent",
+      "Check whether a lock owner is still active",
+      "Review a refresh-only plan",
+      "Use a shared backend with supported locking"
+    ],
+    "a": 2,
+    "e": "Refresh-only planning compares observed attributes with previously recorded values.",
+    "domain": "state",
+    "task": "6.1"
+  },
+  {
+    "q": "An environment should see one stable endpoint name even if the child module changes its internal resource address. What interface fits?",
+    "o": [
+      "Reference the resource attribute",
+      "Define a module output",
+      "Use a blocking precondition",
+      "Use a for expression"
+    ],
+    "a": 1,
+    "e": "A module output provides a stable boundary for the caller.",
+    "domain": "configuration",
+    "task": "4.1"
+  },
+  {
+    "q": "A checkout knows the child module URL but does not have the module code installed. What retrieves it?",
+    "o": [
+      "Pass the producer output into the consumer input",
+      "Run terraform init after changing the module source",
+      "Record the address change with a moved block",
+      "Expose a child output"
+    ],
+    "a": 1,
+    "e": "Terraform init installs the configured modules.",
+    "domain": "modules",
+    "task": "5.1"
+  },
+  {
+    "q": "An object was manually altered and the approved configuration remains authoritative. How should the operator preview the corrective operations?",
+    "o": [
+      "Inspect a versioned state backup",
+      "Review a normal reconciliation plan",
+      "Use a shared backend with supported locking",
+      "Update the configuration to reflect approved intent"
+    ],
+    "a": 1,
+    "e": "Review a normal plan against the intended workspace.",
+    "domain": "state",
+    "task": "6.1"
+  },
+  {
+    "q": "The security team wants to retire a static cloud access key embedded in workspace settings. Which run identity feature should it evaluate?",
+    "o": [
+      "Configure dynamic provider credentials",
+      "Use a scoped variable set",
+      "Use an agent with private network reachability",
+      "Create separate HCP Terraform workspaces"
+    ],
+    "a": 0,
+    "e": "Dynamic provider credentials can supply short-lived access.",
+    "domain": "hcp",
+    "task": "8.1"
+  },
+  {
+    "q": "A team has reviewed the configuration diff but wants to see whether a renamed object will be replaced. What should it inspect?",
+    "o": [
+      "Apply the reviewed saved plan",
+      "Describe the desired end state",
+      "Review an execution plan",
+      "Select resource types from the target provider"
+    ],
+    "a": 2,
+    "e": "The operation appears in the plan after Terraform compares configuration and state.",
+    "domain": "iac",
+    "task": "1.1"
+  },
+  {
+    "q": "A reviewer knows the address of a storage resource and needs its recorded identifier. What inspection fits?",
+    "o": [
+      "List managed resource addresses",
+      "Declare a destination resource and import binding",
+      "Inspect one address with state show",
+      "Enable scoped diagnostic logging"
+    ],
+    "a": 2,
+    "e": "State show displays the individual binding.",
+    "domain": "maintenance",
+    "task": "7.1"
+  },
+  {
+    "q": "A lock message names an active automation job. What should the on-call engineer verify before any lock-clearing procedure?",
+    "o": [
+      "Check whether a lock owner is still active",
+      "Review a refresh-only plan",
+      "Migrate the existing state to the configured backend",
+      "Use a shared backend with supported locking"
+    ],
+    "a": 0,
+    "e": "Confirm ownership and whether the job is still working.",
+    "domain": "state",
+    "task": "6.1"
+  },
+  {
+    "q": "A policy requires an approval artifact and inputs include restricted connection details. Which two practices fit?",
+    "o": [
+      "Run terraform init",
+      "Generate and review a plan",
+      "Generate a fresh plan for review",
+      "Protect the saved plan as sensitive data",
+      "Run terraform fmt"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "Generate and review a plan for the right environment and restrict access to the saved artifact.",
+    "domain": "workflow",
+    "task": "3.1"
+  },
+  {
+    "q": "Two operators keep different copies of the desired settings. How can they establish one reviewable history of intent?",
+    "o": [
+      "Review an execution plan",
+      "Select resource types from the target provider",
+      "Version the configuration and review it in a pull request",
+      "Reconcile an intentional operational change with configuration"
+    ],
+    "a": 2,
+    "e": "Keep the authoritative configuration in version control and review changes there.",
+    "domain": "iac",
+    "task": "1.1"
+  },
+  {
+    "q": "An audit must reproduce the source of a Git module even if a branch or mutable tag changes. What reference supplies that identity?",
+    "o": [
+      "Run terraform init after changing the module source",
+      "Pin the Git module source to an immutable commit",
+      "Declare a child input variable",
+      "Pass the producer output into the consumer input"
+    ],
+    "a": 1,
+    "e": "The Git commit pins the exact revision.",
+    "domain": "modules",
+    "task": "5.1"
+  },
+  {
+    "q": "A plan must show that an existing resource will be adopted at a known address. Which declarative change can represent this?",
+    "o": [
+      "Enable scoped diagnostic logging",
+      "Inspect one address with state show",
+      "List managed resource addresses",
+      "Declare a destination resource and import binding"
+    ],
+    "a": 3,
+    "e": "An import block and matching resource configuration express the adoption.",
+    "domain": "maintenance",
+    "task": "7.1"
+  },
+  {
+    "q": "A release engineer is updating a locked provider inside the allowed version range. What initialization behavior should be requested?",
+    "o": [
+      "Inspect the state binding",
+      "Pass the provider configuration to the child module",
+      "Initialize with an intentional provider upgrade",
+      "Define an aliased provider configuration"
+    ],
+    "a": 2,
+    "e": "Intentional upgrade allows reselection within the constraints.",
+    "domain": "providers",
+    "task": "2.1"
+  }
+]

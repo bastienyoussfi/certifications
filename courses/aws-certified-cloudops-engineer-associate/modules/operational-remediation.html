@@ -1,0 +1,11 @@
+<h2 id="task-1-2">Turn a signal into a controlled recovery action</h2>
+<p>Describe the condition and a bounded response. CloudWatch can report an alarm transition. EventBridge matches event fields and routes the event to configured targets. Inspect the event’s source, detail type and nested fields when a rule never matches. Matching is separate from target invocation. Examine failed-invocation metrics, target permissions, retries and any dead-letter destination.</p>
+<p>Systems Manager Automation runs documented steps using an approved role. Check input scope, concurrency and error limits. Make retries safe by verifying current resource state before changing it. An assistant’s diagnosis or summary can suggest a hypothesis. Confirm it against logs, metrics and a controlled change. Finish with a fresh workload signal and an independent check of user-facing behavior.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>An event is recorded on the bus but the approved runbook never starts. How should the operator separate the possible failures?</p>
+<details><summary>Check your reasoning</summary><p>Test the rule against an actual authorized event. If it matches, inspect target configuration, invocation errors and authorization. A matched rule does not establish a successful runbook execution.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>An automation reports success after replacing an unhealthy target. What would establish recovery?</p>
+<details><summary>Check your reasoning</summary><p>Verify target health, then retest the affected request and monitor the original error rate over a useful window. A successful replacement step only establishes that the command finished.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html">Systems Manager Automation</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-domain1.html#sysops-administrator-associate-03-domain1-task2">Official SOA-C03 objectives for this domain</a></p>
+<p>Related lesson in AWS Certified Developer – Associate. <a href="/courses/aws-certified-developer-associate/modules/failure-evidence">Locate the first failing boundary</a>.</p>

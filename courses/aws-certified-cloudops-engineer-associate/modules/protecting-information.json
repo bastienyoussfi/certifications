@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Reading an SSE-KMS object fails after the application is authorized for s3:GetObject. What else can gate the read?",
+    "o": [
+      "Store and rotate the credential using Secrets Manager",
+      "Triage the GuardDuty finding and supporting events",
+      "Verify the S3 object and KMS key permissions",
+      "Verify the application reloads the current secret"
+    ],
+    "a": 2,
+    "e": "Decrypting that object also requires authorization to use its KMS key.",
+    "domain": "security",
+    "task": "4.2"
+  },
+  {
+    "q": "A client rejects the hostname during the TLS handshake with an Application Load Balancer. Where should the operator look?",
+    "o": [
+      "Aggregate and track findings in Security Hub",
+      "Verify the S3 object and KMS key permissions",
+      "Store and rotate the credential using Secrets Manager",
+      "Inspect the TLS listener and its ACM certificate"
+    ],
+    "a": 3,
+    "e": "Check the listener certificate and whether its names cover the host the client used.",
+    "domain": "security",
+    "task": "4.2"
+  },
+  {
+    "q": "A recently rotated password is valid but long-lived application processes still fail to reconnect. What should be verified?",
+    "o": [
+      "Review the affected resource in the Inspector finding",
+      "Verify the S3 object and KMS key permissions",
+      "Triage the GuardDuty finding and supporting events",
+      "Verify the application reloads the current secret"
+    ],
+    "a": 3,
+    "e": "The application may cache the previous secret and need to reload the current version.",
+    "domain": "security",
+    "task": "4.2"
+  }
+]

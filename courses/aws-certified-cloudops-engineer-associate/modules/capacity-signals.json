@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A queue’s total length is high in both a small and a large fleet. Which signal normalizes outstanding work?",
+    "o": [
+      "Inspect scaling activity, limits and warmup",
+      "Use backlog per active worker",
+      "Cache repeated reads within the freshness target",
+      "Evaluate DynamoDB capacity mode and key distribution"
+    ],
+    "a": 1,
+    "e": "Backlog per active worker relates demand to the capacity available.",
+    "domain": "reliability",
+    "task": "2.1"
+  },
+  {
+    "q": "A scaling policy requests more instances but the group stays at its maximum. What should the operator inspect?",
+    "o": [
+      "Inspect scaling activity, limits and warmup",
+      "Cache repeated reads within the freshness target",
+      "Check downstream saturation before adding workers",
+      "Route suitable read traffic to replicas"
+    ],
+    "a": 0,
+    "e": "Activity history and the configured capacity limits explain what was attempted.",
+    "domain": "reliability",
+    "task": "2.1"
+  },
+  {
+    "q": "More web instances produce more database waits with little extra throughput. What should be investigated?",
+    "o": [
+      "Use backlog per active worker",
+      "Route suitable read traffic to replicas",
+      "Check downstream saturation before adding workers",
+      "Inspect scaling activity, limits and warmup"
+    ],
+    "a": 2,
+    "e": "A downstream constraint can prevent useful gains from scaling the upstream fleet.",
+    "domain": "reliability",
+    "task": "2.1"
+  }
+]

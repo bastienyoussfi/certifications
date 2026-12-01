@@ -1,0 +1,11 @@
+<h2 id="task-1-3">Find the resource that limits useful work</h2>
+<p>Choose a unit of useful work, such as completed reports per minute at a given latency. Compare the instance’s CPU, memory, network and aggregate EBS limits with the volume’s IOPS, throughput, queue and latency. Small random reads and large sequential transfers often saturate different limits. A more capable volume cannot exceed the instance’s own bandwidth ceiling.</p>
+<p>For RDS, inspect database load and wait events before sizing. A connection surge can call for pooling, while an expensive query needs query evidence. For shared filesystems, evaluate protocol, concurrency and throughput needs against EFS or FSx options. For object transfers, use multipart uploads when suitable and benchmark network paths. Apply lifecycle policies only after verifying retrieval-time requirements.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>An operator doubles EBS IOPS and sees no throughput improvement. What comparison can explain it?</p>
+<details><summary>Check your reasoning</summary><p>Compare observed request size and workload queueing against volume throughput and the instance’s aggregate EBS bandwidth. The untouched ceiling can still dominate performance.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>Many short-lived workers open fresh database connections simultaneously. More DB CPU has little effect. What evidence would justify a different change?</p>
+<details><summary>Check your reasoning</summary><p>Compare connection churn and waits with database CPU and query time. Evaluate a compatible RDS Proxy or application pool and measure accepted work and latency under representative load.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-performance.html">Amazon EBS performance</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-domain1.html#sysops-administrator-associate-03-domain1-task3">Official SOA-C03 objectives for this domain</a></p>
+<p>Related lesson in AWS Certified Solutions Architect – Associate. <a href="/courses/aws-certified-solutions-architect-associate/modules/database-performance">Choose a database from its busiest queries</a>.</p>

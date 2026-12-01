@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What tells Terraform that an existing resource now has a different configuration address after a refactor?",
+    "o": [
+      "Declare a child input variable",
+      "Pass the producer output into the consumer input",
+      "Set the registry module version constraint",
+      "Record the address change with a moved block"
+    ],
+    "a": 3,
+    "e": "A moved block records the relationship between old and new addresses.",
+    "domain": "modules",
+    "task": "5.1"
+  },
+  {
+    "q": "A caller needs a computed URL from a child module. What visible interface should the child define?",
+    "o": [
+      "Expose a child output",
+      "Run terraform init after changing the module source",
+      "Pin the Git module source to an immutable commit",
+      "Declare a child input variable"
+    ],
+    "a": 0,
+    "e": "An output makes the value available to its parent.",
+    "domain": "modules",
+    "task": "5.1"
+  },
+  {
+    "q": "Which setting on a registry module call controls acceptable published module releases?",
+    "o": [
+      "Pass the producer output into the consumer input",
+      "Run terraform init after changing the module source",
+      "Declare a child input variable",
+      "Set the registry module version constraint"
+    ],
+    "a": 3,
+    "e": "The module version constraint controls registry release selection.",
+    "domain": "modules",
+    "task": "5.1"
+  }
+]

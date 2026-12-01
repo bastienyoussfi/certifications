@@ -1,0 +1,41 @@
+[
+  {
+    "q": "On-premises DNS must resolve records from a VPC private hosted zone. Which endpoint receives the forwarded requests?",
+    "o": [
+      "Inspect CloudFront cache keys and TTLs",
+      "Configure a Resolver inbound endpoint",
+      "Use a versioned asset path or invalidate the cached path",
+      "Configure a Resolver outbound endpoint and forwarding rule"
+    ],
+    "a": 1,
+    "e": "An inbound endpoint gives the on-premises resolver a route into VPC DNS resolution.",
+    "domain": "network",
+    "task": "5.2"
+  },
+  {
+    "q": "A VPC must send lookups for a corporate suffix to an on-premises resolver. What should be configured?",
+    "o": [
+      "Use Route 53 failover routing with appropriate health checks",
+      "Use a versioned asset path or invalidate the cached path",
+      "Configure a Resolver inbound endpoint",
+      "Configure a Resolver outbound endpoint and forwarding rule"
+    ],
+    "a": 3,
+    "e": "A forwarding rule associated with the VPC directs matching queries through an outbound endpoint.",
+    "domain": "network",
+    "task": "5.2"
+  },
+  {
+    "q": "Two responses vary by a request header but viewers receive the same cached variant. What should the owner inspect?",
+    "o": [
+      "Configure a Resolver inbound endpoint",
+      "Inspect CloudFront cache keys and TTLs",
+      "Configure a Resolver outbound endpoint and forwarding rule",
+      "Use Route 53 failover routing with appropriate health checks"
+    ],
+    "a": 1,
+    "e": "The cache key must account for the header that determines the representation.",
+    "domain": "network",
+    "task": "5.2"
+  }
+]

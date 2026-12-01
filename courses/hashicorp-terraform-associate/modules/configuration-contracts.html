@@ -1,0 +1,24 @@
+<h2 id="task-4-1">Write dependencies and validate inputs</h2>
+<p>A resource block manages an object while a data source reads information that exists elsewhere. Reference an attribute to express both the value you need and the dependency. Use depends_on for a genuine prerequisite that cannot be inferred. Use create_before_destroy only when the old and new objects can coexist, including any naming or quota constraints.</p>
+<p>An input variable describes the caller’s interface. Use types and validation for acceptable values, locals for derived expressions and outputs for values callers should consume. A precondition can block an unsuitable operation. A check block reports a failing assertion as a warning. Sensitive marking hides ordinary display, while ephemeral values and provider-supported write-only arguments address persistence. Verify that every point consuming an ephemeral value supports it. Keep state and saved plans access-controlled.</p>
+<p>Use a list when order matters, a set for unique elements without positional meaning, and a map for values indexed by a stable string key. For example, a module can accept a map of service objects and produce normalized names for just the enabled services.</p>
+<pre><code>variable "services" {
+  type = map(object({ name = string, enabled = bool }))
+}
+
+locals {
+  enabled_names = {
+    for key, service in var.services : key =&gt; lower(service.name)
+    if service.enabled
+  }
+}</code></pre>
+<p>With a single enabled entry whose key is <code>api</code> and name is <code>Payments</code>, <code>local.enabled_names["api"]</code> evaluates to <code>"payments"</code>. A secret manager such as Vault can issue a short-lived credential. Verify how the value flows through Terraform and the provider as well. Fetching a secret from Vault alone does not prevent an ordinary resource argument from persisting it in state.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>An application receives its database endpoint through a resource reference. Should the configuration also include a blanket depends_on for the whole database module?</p>
+<details><summary>Check your reasoning</summary><p>The endpoint reference already expresses a dependency. A broad explicit dependency can make plans less precise. Add one only for an actual prerequisite that the expression cannot describe.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>The output is marked sensitive, so a teammate proposes sharing state with every developer. Is the value safely absent?</p>
+<details><summary>Check your reasoning</summary><p>Sensitive marking redacts normal display and can still leave the underlying value in state. Control state access and use supported ephemeral or write-only flows for data that must be omitted.</p></details></section>
+<p>HashiCorp objective references: 4a–4h.</p>
+<p><a href="https://developer.hashicorp.com/terraform/language/manage-sensitive-data">Terraform sensitive and ephemeral data</a> · <a href="https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004#exam-content-list">Official Terraform 004 objectives for this domain</a></p>
+<p>Related lesson in Azure Administrator Associate. <a href="/courses/microsoft-azure-administrator-associate/modules/declarative-deployments">Read and preview a Bicep deployment</a>.</p>

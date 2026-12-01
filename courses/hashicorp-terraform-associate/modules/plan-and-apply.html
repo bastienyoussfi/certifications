@@ -1,0 +1,41 @@
+<h2 id="task-3-1">Read the plan and promote the reviewed change</h2>
+<p>Initialize the directory after adding dependencies or changing module sources. Format HCL consistently with fmt. Validate after initialization to catch structural or type errors that Terraform can prove without a target run. A valid configuration can still request an unavailable service size or a change that the caller lacks permission to make.</p>
+<p>Plan with the target workspace, input values and credentials. Inspect create, update, replace and destroy markers. Save a plan with the output option when the approved change must be carried forward. Protect saved plans because they can contain sensitive values. A stale plan after a separate state change needs a new review. To retire an isolated stack, preview the destroy plan and verify the workspace and every affected object.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>Validation succeeded but the production plan replaces a storage resource. Should the operator proceed on the strength of the validation result?</p>
+<details><summary>Check your reasoning</summary><p>No. Validation checks configuration structure. The plan describes the proposed operations for this target. Explain the replacement, verify data protection and resolve any unintended change before approval.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A second run modified state after a saved plan was approved. Why should the release owner create another plan?</p>
+<details><summary>Check your reasoning</summary><p>The reviewed proposal was based on an earlier state snapshot. Refresh the evidence in the correct workspace and review the new operations.</p></details></section>
+<h2 id="local-lab">Reject an invalid input and inspect a saved plan</h2>
+<p>Run this block in Bash with Terraform 1.12 and Python 3. It creates a new temporary directory and uses the built-in terraform_data resource. Predict the result of supplying zero replicas.</p>
+<pre><code>(
+set -eu
+cd &quot;$(mktemp -d)&quot;
+cat &gt; main.tf &lt;&lt;&#x27;HCL&#x27;
+variable &quot;replicas&quot; {
+  type = number
+  validation {
+    condition     = var.replicas &gt;= 1 &amp;&amp; var.replicas == floor(var.replicas)
+    error_message = &quot;Supply a positive whole number.&quot;
+  }
+}
+resource &quot;terraform_data&quot; &quot;capacity&quot; {
+  input = var.replicas
+}
+HCL
+terraform init -input=false &gt;/dev/null
+terraform validate &gt;/dev/null
+if terraform plan -input=false -var=&#x27;replicas=0&#x27; &gt;rejected.log 2&gt;&amp;1; then
+  exit 1
+fi
+grep -q &#x27;Supply a positive whole number&#x27; rejected.log
+echo &#x27;Input 0 rejected&#x27;
+terraform plan -input=false -var=&#x27;replicas=3&#x27; -out=approved &gt;/dev/null
+terraform show -json approved | python3 -c &#x27;import json,sys; c=json.load(sys.stdin)[&quot;resource_changes&quot;][0][&quot;change&quot;]; print(c[&quot;actions&quot;][0], c[&quot;after&quot;][&quot;input&quot;])&#x27;
+)</code></pre>
+<details><summary>Check your output</summary><pre>Input 0 rejected
+create 3</pre><p>Validation checks the structure. Planning with real inputs evaluates the supplied value and records the proposed create. No cloud account is used.</p></details>
+<p>HashiCorp objective references: 3a–3g.</p>
+<p><a href="https://developer.hashicorp.com/terraform/cli/run">Terraform CLI workflow</a> · <a href="https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004#exam-content-list">Official Terraform 004 objectives for this domain</a></p>
+<p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/release-trust">Verify authority and provenance before deployment</a>.</p>

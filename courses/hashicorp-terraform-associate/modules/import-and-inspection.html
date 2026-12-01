@@ -1,0 +1,12 @@
+<h2 id="task-7-1">Adopt an existing object and inspect its state</h2>
+<p>To adopt an existing object, determine its provider-specific import identity, select a unique resource address and supply the matching configuration. An import block can make the adoption reviewable in a plan. Reconcile non-default settings before applying any proposed mutation. One remote object should have one owning address. Document any handoff between teams or states.</p>
+<p>Use state list to discover addresses and state show to examine a specific binding. A human-readable state inspection differs from exporting a machine-readable plan or state. Treat all outputs as sensitive. Enable detailed CLI logging only for a bounded diagnostic run, write it to a restricted location and remove private information before sharing a small relevant excerpt.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>An imported database appears in state, but the next plan would change its storage settings. What should the operator check?</p>
+<details><summary>Check your reasoning</summary><p>Compare the actual object to the resource arguments and provider defaults. Import establishes identity. The configuration still determines which attributes Terraform proposes to manage.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>An operator wants existing infrastructure to continue running as another team assumes ownership. What is the distinction between removing a binding and destroying the object?</p>
+<details><summary>Check your reasoning</summary><p>A deliberate handoff can remove Terraform’s binding without deleting the actual object. Coordinate both states, change configuration and verify the plans so that neither stack recreates or deletes it unexpectedly.</p></details></section>
+<p>HashiCorp objective references: 7a–7c.</p>
+<p><a href="https://developer.hashicorp.com/terraform/language/import">Import existing infrastructure</a> · <a href="https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004#exam-content-list">Official Terraform 004 objectives for this domain</a></p>
+<p>Related lesson in Azure Administrator Associate. <a href="/courses/microsoft-azure-administrator-associate/modules/governance-controls">Apply policy, locks and cost controls</a>.</p>

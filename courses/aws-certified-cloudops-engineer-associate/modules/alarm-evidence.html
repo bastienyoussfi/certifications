@@ -1,0 +1,22 @@
+<h2 id="task-1-1">Measure availability where customers experience it</h2>
+<p>Begin with a numerator, denominator and time window. The same count of errors can mean a small problem in a busy region or near-total failure in a small zone. Compare dimensions such as target group, operation and deployment cohort. CloudWatch dashboards can show multiple Regions and accounts when the appropriate sharing and observation permissions are in place.</p>
+<p>CloudWatch collects many service metrics automatically. Install and authorize the CloudWatch agent for guest memory, application logs or other host details. A metric filter turns matching log events into a numerical signal. An alarm evaluates its statistic over periods and can notify an SNS topic when it changes state. Check missing-data behavior, action configuration and subscription confirmation before relying on delivery.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>A workload’s host CPU metric is present, but its guest memory chart has no observations. What would distinguish a collection issue from healthy memory?</p>
+<details><summary>Check your reasoning</summary><p>Inspect the agent configuration, running status, instance role, destination Region and resulting metric dimensions. Absence of samples is a telemetry gap until verified.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A dashboard shows 99.6% availability while one zone’s users cannot check out. Which comparison should the operator make?</p>
+<details><summary>Check your reasoning</summary><p>Compare successful and failed requests with total requests per zone and interval. The local lab shows exactly how traffic from a healthy zone can conceal a smaller failure.</p></details></section>
+<h2 id="local-lab">Find the unhealthy availability zone</h2>
+<p>Run with Python 3. The fixture records request and failure counts for two zones over the same interval. Predict whether the aggregate clears a 99% availability target.</p>
+<pre><code>zones = {&quot;zone-a&quot;: (9900, 10), &quot;zone-b&quot;: (100, 25)}
+for name, (requests, failures) in zones.items():
+    print(f&quot;{name}: {100 * (1 - failures / requests):.2f}%&quot;)
+total = sum(row[0] for row in zones.values())
+failed = sum(row[1] for row in zones.values())
+print(f&quot;regional: {100 * (1 - failed / total):.2f}%&quot;)</code></pre>
+<details><summary>Check your output</summary><pre>zone-a: 99.90%
+zone-b: 75.00%
+regional: 99.65%</pre><p>Zone B misses the target even though the region clears it. Trace target health in that zone. Compare both availability and request counts after remediation.</p></details>
+<p><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html">CloudWatch alarm evaluation</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-domain1.html#sysops-administrator-associate-03-domain1-task1">Official SOA-C03 objectives for this domain</a></p>
+<p>Related lesson in AWS Certified Developer – Associate. <a href="/courses/aws-certified-developer-associate/modules/observable-services">Instrument the service boundary</a>.</p>

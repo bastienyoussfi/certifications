@@ -1,0 +1,11 @@
+<h2 id="task-2-1">Scale on demand that the fleet can serve</h2>
+<p>A target-tracking policy attempts to keep a suitable utilization metric near its target. For a queue worker, backlog per active instance can be more informative than total queue length. Include startup time and monitor oldest-message age to see whether customers are waiting too long. Maximum capacity, service quotas or slow instance warmup can prevent a scaling policy from meeting demand.</p>
+<p>Scaling web workers can shift pressure to a constrained database. Evaluate read replicas for suitable read traffic, on-demand or provisioned scaling for DynamoDB, and application caches for repeated reads where freshness permits. Track cache hit rate and staleness as well as throughput. Match a scaling test to real traffic and inspect activity history when a scaling action is requested but instances never arrive.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>A queue has 1,000 jobs and ten equally capable workers. A second fleet has 1,000 jobs and two workers. Why might one backlog target be inappropriate?</p>
+<details><summary>Check your reasoning</summary><p>Normalize the queue by active processing capacity. The fleets have 100 and 500 pending jobs per worker. Compare processing duration and age before choosing a sustainable target.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>Autoscaling launches instances but customer latency gets worse. Which shared resource might now be saturated?</p>
+<details><summary>Check your reasoning</summary><p>Inspect connection counts and database load, quotas, cache hit rate and downstream latency. Adding workers can raise contention when the bottleneck is elsewhere.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html">Target tracking for EC2 Auto Scaling</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-domain2.html#sysops-administrator-associate-03-domain2-task1">Official SOA-C03 objectives for this domain</a></p>
+<p>Related lesson in AWS Certified Developer – Associate. <a href="/courses/aws-certified-developer-associate/modules/tune-capacity">Tune the constrained resource</a>.</p>

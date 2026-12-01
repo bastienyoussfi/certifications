@@ -2,6 +2,8 @@ import { expect } from '@playwright/test';
 import { test } from './fixtures.js';
 
 for (const [course, exam] of [
+  ['hashicorp-terraform-associate', 'Terraform 004'],
+  ['aws-certified-cloudops-engineer-associate', 'SOA-C03'],
   ['aws-certified-developer-associate', 'DVA-C03'],
   ['microsoft-azure-administrator-associate', 'AZ-104'],
   ['github-foundations', 'GH-900'], ['github-actions', 'GH-200'],
@@ -13,7 +15,7 @@ for (const [course, exam] of [
     try {
       const page = await context.newPage();
       const courseUrl = baseURL + '/courses/' + course;
-      const imageUrl = baseURL + '/assets/' + exam.toLowerCase() + '-social.jpg';
+      const imageUrl = baseURL + '/assets/' + exam.toLowerCase().replaceAll(' ', '-') + '-social.jpg';
       expect((await page.goto(courseUrl)).status()).toBe(200);
       const meta = selector => page.locator('head meta[' + selector + ']');
       await expect(meta('property="og:url"')).toHaveAttribute('content', courseUrl);
