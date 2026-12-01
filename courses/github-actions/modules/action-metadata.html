@@ -1,0 +1,22 @@
+<h2 id="task-3-2">A computed value never leaves the action</h2>
+<section class="worked-case" id="case-1"><p>The inner scan step writes count=4 to GITHUB_OUTPUT, but callers see an empty result. Which named links should the maintainer trace?</p><details><summary>Work through the decision</summary><p>Check the inner step ID, the declared composite output&#x27;s value expression, the caller&#x27;s action-step ID and the final output key. Test with a fixed fixture whose expected count is four. Writing the number to the job summary would only fix what the human can see.</p></details></section>
+<h3 id="skill-3-2-1">Describe the action contract</h3>
+<p>An action.yml or action.yaml in the referenced directory declares its name, description, inputs, outputs and runs implementation. JavaScript metadata points to its entry file. Composite steps that use run must specify an appropriate shell. Document defaults and validate required values in the implementation.</p>
+<h3 id="skill-3-2-2">Expose action results</h3>
+<p>Workflow commands and environment files communicate with the runner. Write a step&#x27;s simple outputs to GITHUB_OUTPUT. Expose a composite output through its metadata by referencing the identified inner step. For a JavaScript action, the Actions toolkit can set outputs and signal failure.</p>
+<p>In a composite action, the public result maps to the output of an identified step. The caller reads steps.&lt;caller-step-id&gt;.outputs.count. This fragment returns a fixed fixture value of four.</p><pre><code>name: Count fixture
+description: Return a known count for an interface test
+outputs:
+  count:
+    description: Number of rows
+    value: ${{ steps.measure.outputs.count }}
+runs:
+  using: composite
+  steps:
+    - id: measure
+      shell: bash
+      run: echo &quot;count=4&quot; &gt;&gt; &quot;$GITHUB_OUTPUT&quot;</code></pre>
+<h2 id="case-2">A warning passes the build</h2>
+<section class="worked-case"><p>A JavaScript validator catches an error, prints a warning and returns normally. The deployment remains eligible. How should the author make a failed validation actionable?</p><details><summary>Check your reasoning</summary><p>Signal a nonzero outcome or use the toolkit failure method. Include a short safe diagnostic, then verify the caller does not mask failure through continue-on-error. Test a valid fixture and one intentionally invalid fixture before release.</p></details></section>
+<p><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax">GitHub documentation</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200">GH-200 skills outline</a></p>
+<p>Continue in GitHub Foundations. <a href="/courses/github-foundations/modules/repository-maintenance">Set up a repository others can maintain</a>.</p>

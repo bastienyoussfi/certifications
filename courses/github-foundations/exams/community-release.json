@@ -1,0 +1,998 @@
+[
+  {
+    "q": "A reviewer wants to focus their inbox on direct review requests. Which filter concept matters?",
+    "o": [
+      "Number of issue labels",
+      "Repository creation date",
+      "Notification reason"
+    ],
+    "a": 2,
+    "e": "Direct review requests have a specific notification reason. Filtering on it surfaces them among other updates.",
+    "domain": "collaboration",
+    "task": "3.1",
+    "skills": [
+      "3.1.3"
+    ]
+  },
+  {
+    "q": "An organization cannot enable a Copilot capability even with available seats. Which higher-level control should it inspect?",
+    "o": [
+      "Enterprise policy for that capability",
+      "The description of the default branch",
+      "The latest release note"
+    ],
+    "a": 0,
+    "e": "An enforced enterprise policy can constrain the organization even if the user has a seat.",
+    "domain": "administration",
+    "task": "6.1",
+    "skills": [
+      "6.1.3"
+    ]
+  },
+  {
+    "q": "Changes under /billing should request review from the finance maintainers. Which file expresses that mapping?",
+    "o": [
+      "README",
+      "CODEOWNERS",
+      "SECURITY.md"
+    ],
+    "a": 1,
+    "e": "CODEOWNERS associates file patterns with individual or team reviewers. Rules on the target branch can require their approval.",
+    "domain": "repositories",
+    "task": "2.1",
+    "skills": [
+      "2.1.1"
+    ]
+  },
+  {
+    "q": "A reviewer can comment but cannot change organization policy. Which two questions explain the permission boundary?",
+    "o": [
+      "Which repository role do they hold?",
+      "How many notifications did they dismiss?",
+      "Do they have an organization-level administrative role?",
+      "How many commits have they authored?"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "Repository roles include read, triage, write, maintain and admin. Triage is useful for organizing issues without granting code push access. Reserve administration for people responsible for sensitive settings. Organization membership and repository role are different scopes.",
+    "domain": "administration",
+    "task": "6.1",
+    "skills": [
+      "6.1.2"
+    ]
+  },
+  {
+    "q": "A support team receives the same repository access through direct and team grants. Which two facts matter during offboarding?",
+    "o": [
+      "Removing team membership removes that membership path",
+      "A separate direct grant can still persist",
+      "Removing a project card revokes direct access",
+      "Closing an issue invalidates repository permissions"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "An organization team groups members who need common access. Grant the team an appropriate repository role and review membership when people move teams. Keep organization owner privileges limited to organization-wide administration.",
+    "domain": "administration",
+    "task": "6.1",
+    "skills": [
+      "6.1.5"
+    ]
+  },
+  {
+    "q": "A README rewrite coincides with twenty new stars. Which conclusion is justified by stars alone?",
+    "o": [
+      "Twenty production deployments succeeded",
+      "Twenty unique developers built the project",
+      "More accounts starred the repository"
+    ],
+    "a": 2,
+    "e": "Stars measure an explicit interest or bookmarking action. They do not measure builds, installs or deployments.",
+    "domain": "repositories",
+    "task": "2.1",
+    "skills": [
+      "2.1.4"
+    ]
+  },
+  {
+    "q": "A business separates identity, shared assets and billing across several departments. Which two associations are appropriate?",
+    "o": [
+      "An organization can own department repositories",
+      "A personal account represents a contributor",
+      "A project view replaces each contributor's identity",
+      "A branch owns billing for all organizations"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "A personal account represents a person. An organization owns shared repositories and teams even as employees change. An enterprise can coordinate policy and billing for multiple organizations. GitHub Enterprise Cloud and GitHub Enterprise Server have different hosting responsibilities.",
+    "domain": "git-basics",
+    "task": "1.2",
+    "skills": [
+      "1.2.1"
+    ]
+  },
+  {
+    "q": "An item moves to Done on a board. A table view shows the same Status field. What should the table show?",
+    "o": [
+      "A second unrelated Done item",
+      "An unchanged field until a commit is pushed",
+      "Done for that same item"
+    ],
+    "a": 2,
+    "e": "The views are projections of the same item. A shared Status field therefore changes in both.",
+    "domain": "projects",
+    "task": "5.1",
+    "skills": [
+      "5.1.1"
+    ]
+  },
+  {
+    "q": "An app requests access to all repositories to manage issues for one pilot. What should the installer evaluate?",
+    "o": [
+      "Whether setting a repository to private automatically narrows the app grant",
+      "Whether a wiki has been initialized",
+      "Whether selected repositories and narrower permissions suffice"
+    ],
+    "a": 2,
+    "e": "The pilot needs one repository. Limit the installation and its permissions to what that operation actually needs.",
+    "domain": "community",
+    "task": "7.1",
+    "skills": [
+      "7.1.4"
+    ]
+  },
+  {
+    "q": "A project needs newcomers to set up tests and disclose sensitive issues through the right channel. Which files fit?",
+    "o": [
+      "SECURITY for confidential reporting instructions",
+      "CODEOWNERS as a private disclosure inbox",
+      "LICENSE as the sole test runner manual",
+      "CONTRIBUTING for contributor setup"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "README explains how to start. LICENSE states reuse terms. CONTRIBUTING explains how to propose changes. SECURITY.md routes sensitive reports and CODEOWNERS maps paths to reviewers. A reviewer mapping acquires enforcement only when the repository also requires the appropriate review.",
+    "domain": "repositories",
+    "task": "2.1",
+    "skills": [
+      "2.1.1"
+    ]
+  },
+  {
+    "q": "A team enables enterprise-wide discovery but receives no contributions. Which change gives another team a usable entry point?",
+    "o": [
+      "Publish setup instructions and a review path",
+      "Disable issues and pull requests",
+      "Require enterprise owner access for patches"
+    ],
+    "a": 0,
+    "e": "A new contributor needs instructions and a maintainer who can review the patch. Discovery alone supplies neither.",
+    "domain": "community",
+    "task": "7.1",
+    "skills": [
+      "7.1.5"
+    ]
+  },
+  {
+    "q": "Support tickets arrive without reproduction steps. Which repository feature collects required fields on submission?",
+    "o": [
+      "A pull request milestone",
+      "An issue form",
+      "A discussion reaction"
+    ],
+    "a": 1,
+    "e": "An issue form can require specific inputs, such as a fixture or version, before submission.",
+    "domain": "collaboration",
+    "task": "3.1",
+    "skills": [
+      "3.1.2"
+    ]
+  },
+  {
+    "q": "An engineer moves from payments to docs. Which review will catch retained group privileges?",
+    "o": [
+      "Review team memberships and direct grants",
+      "Count their public followers",
+      "Inspect only the default branch pointer"
+    ],
+    "a": 0,
+    "e": "Both membership and independent direct grants can confer access. Removing only one path can leave the other active.",
+    "domain": "administration",
+    "task": "6.1",
+    "skills": [
+      "6.1.5"
+    ]
+  },
+  {
+    "q": "A maintainer delegates a well-scoped issue and wants a proposed PR for human review. Which capability fits?",
+    "o": [
+      "A saved reply",
+      "A GitHub Pages build alone",
+      "Copilot coding agent"
+    ],
+    "a": 2,
+    "e": "The coding agent can work on a delegated issue and propose a PR, giving a maintainer a concrete diff to inspect.",
+    "domain": "development",
+    "task": "4.1",
+    "skills": [
+      "4.1.2"
+    ]
+  },
+  {
+    "q": "A team wants meaningful Git history for a quarterly audit. Which two practices help?",
+    "o": [
+      "Put all fixes in uncommitted folders",
+      "Make commits that capture coherent changes",
+      "Explain the reason for a change in its message or linked review",
+      "Move release tags whenever new work arrives"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "A commit records a snapshot and its parent history. Inspect the change and its message to see why a line moved. A public correction can add a new commit reversing the old one, so colleagues who already use the branch can still follow its history.",
+    "domain": "git-basics",
+    "task": "1.1",
+    "skills": [
+      "1.1.1"
+    ]
+  },
+  {
+    "q": "A roadmap and a board show the same release item. Which two statements describe their relationship?",
+    "o": [
+      "They can present different views of the same item",
+      "Editing the shared status field changes its underlying value",
+      "Every layout needs a separate Git branch",
+      "Moving the item duplicates its repository issue"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "A GitHub Project tracks issues, pull requests and draft items. Views present the same records as a table for detailed fields, a board for status, or a roadmap for dates. Changing a field on an item changes that underlying item across views.",
+    "domain": "projects",
+    "task": "5.1",
+    "skills": [
+      "5.1.1"
+    ]
+  },
+  {
+    "q": "A developer creates a commit offline using a full clone. Which two things still need connectivity to the hosted service?",
+    "o": [
+      "Creating another local branch",
+      "Posting a GitHub PR review",
+      "Pushing that commit to GitHub",
+      "Showing the local commit subject"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "Git keeps history and creates commits on your machine. GitHub hosts repositories and coordinates work such as reviews, issues and checks. A saved local commit survives a network outage. Pushing later makes it available on a remote branch.",
+    "domain": "git-basics",
+    "task": "1.1",
+    "skills": [
+      "1.1.2"
+    ]
+  },
+  {
+    "q": "A branch receives review feedback that changes its API. Which two actions keep the existing review trace intact?",
+    "o": [
+      "Commit the fix on its head branch",
+      "Discuss the update on the existing PR",
+      "Create an unrelated repository for the fix",
+      "Merge directly to main before the check runs"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Branch from the current default branch, commit the change, open a pull request and use reviews and checks before merging. Push review fixes to the same head branch to update the open request. Remove the merged branch when the team no longer needs it.",
+    "domain": "git-basics",
+    "task": "1.2",
+    "skills": [
+      "1.2.2"
+    ]
+  },
+  {
+    "q": "Three organizations need one layer for shared policy. Which account boundary fits?",
+    "o": [
+      "A project board spanning issues",
+      "An enterprise account",
+      "A team inside one repository"
+    ],
+    "a": 1,
+    "e": "Enterprise-level settings provide policy coordination across member organizations. A team operates at a narrower boundary.",
+    "domain": "git-basics",
+    "task": "1.2",
+    "skills": [
+      "1.2.1"
+    ]
+  },
+  {
+    "q": "An organization wants failing CI to prevent merging. Which two pieces are needed?",
+    "o": [
+      "A workflow producing the test check",
+      "A GitHub Mobile notification preference",
+      "A status badge as the only enforcement",
+      "A rule requiring the check on the destination branch"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "An Actions workflow declares an event, jobs and steps. For pull requests, a test job can report a check on the change. To make the result a merge condition, configure a repository rule that requires the check.",
+    "domain": "development",
+    "task": "4.1",
+    "skills": [
+      "4.1.1"
+    ]
+  },
+  {
+    "q": "The browser editor opened from a repository has no terminal for npm test. Where should the reviewer move?",
+    "o": [
+      "A codespace or local checkout",
+      "The Sponsors dashboard",
+      "A Markdown preview tab"
+    ],
+    "a": 0,
+    "e": "Testing needs a runtime. A local checkout or a codespace can execute npm test.",
+    "domain": "development",
+    "task": "4.1",
+    "skills": [
+      "4.1.5"
+    ]
+  },
+  {
+    "q": "A maintainer describes a failing test and an acceptance checklist. Which two Markdown constructs suit the contents?",
+    "o": [
+      "A release tag for each checkbox",
+      "A repository topic for each output line",
+      "A fenced block for the log",
+      "Task-list checkboxes for acceptance"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Use fenced code for literal output, task lists for work that can be checked off, and a link to a specific file revision when the evidence should stay stable. Markdown renders descriptions in issues and pull requests so readers can distinguish a quotation from a requested edit.",
+    "domain": "git-basics",
+    "task": "1.2",
+    "skills": [
+      "1.2.3"
+    ]
+  },
+  {
+    "q": "A writer shifts from a text-only edit to previewing a running application. Which two observations guide the switch?",
+    "o": [
+      "A codespace supplies a terminal and runtime",
+      "A Pages preview grants arbitrary shell access",
+      "github.dev supports lightweight file editing",
+      "A gist provides a running production backend"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "github.dev supports lightweight browser edits and commits without provisioning a remote development machine. Codespaces supplies a runtime for test commands, package installation and debugging. Choose the simplest environment that can execute the required task.",
+    "domain": "development",
+    "task": "4.1",
+    "skills": [
+      "4.1.5"
+    ]
+  },
+  {
+    "q": "Three branches name the same Git commit. Which two statements follow?",
+    "o": [
+      "Their tips identify the same snapshot",
+      "All three branches must later merge together",
+      "Their names become interchangeable access permissions",
+      "A later commit on one branch can move its tip independently"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "The repository holds objects. A commit has an identity tied to its contents and metadata. A branch is a movable name for a line of commits. Creating a branch at main initially gives two names to the same commit.",
+    "domain": "git-basics",
+    "task": "1.1",
+    "skills": [
+      "1.1.3"
+    ]
+  },
+  {
+    "q": "A private repo requires two independent approvals on main. What setting addresses that condition?",
+    "o": [
+      "A branch rule requiring approving reviews",
+      "Changing visibility to public",
+      "A milestone with two assignees"
+    ],
+    "a": 0,
+    "e": "The approval count is a merge condition on a protected target. Visibility decides who can see the code.",
+    "domain": "administration",
+    "task": "6.1",
+    "skills": [
+      "6.1.4"
+    ]
+  },
+  {
+    "q": "IT is planning a Copilot rollout for a department. Which two controls should be verified before promising access?",
+    "o": [
+      "Seat assignment",
+      "Whether employees have installed a code editor, regardless of entitlement",
+      "Effective feature and model policy",
+      "The number of public repositories each employee follows"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "Individual plans serve a person. Business and Enterprise let organizations assign seats and govern feature policies. Enterprise adds capabilities according to the current plan comparison. Check plan and product settings before promising a feature to every developer.",
+    "domain": "development",
+    "task": "4.1",
+    "skills": [
+      "4.1.3"
+    ]
+  },
+  {
+    "q": "A new teammate prefers graphical local commits and takes triage shifts by phone. Which two tools match that pair?",
+    "o": [
+      "Mobile for notification triage",
+      "Desktop for the local Git workflow",
+      "A gist as the phone notification inbox",
+      "Pages as the local commit client"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Desktop offers a visual local diff, staging, commits and branch operations. Mobile works well for triage, notifications and quick review from a phone. An environment that can execute the project is needed for reproducing build failures.",
+    "domain": "git-basics",
+    "task": "1.2",
+    "skills": [
+      "1.2.4"
+    ]
+  },
+  {
+    "q": "Which sign-in option uses a site-bound public-key credential?",
+    "o": [
+      "A Markdown token in a README",
+      "A repository label",
+      "A passkey"
+    ],
+    "a": 2,
+    "e": "A passkey uses a public-key credential bound to the legitimate site rather than a reusable shared password.",
+    "domain": "administration",
+    "task": "6.1",
+    "skills": [
+      "6.1.1"
+    ]
+  },
+  {
+    "q": "A maintainer with write access wants a short-lived workspace for a patch inside the existing repository. What should they create?",
+    "o": [
+      "A template-generated project",
+      "A topic branch",
+      "A new enterprise"
+    ],
+    "a": 1,
+    "e": "A short-lived topic branch keeps the patch in the existing repository and can be reviewed and merged independently.",
+    "domain": "repositories",
+    "task": "2.1",
+    "skills": [
+      "2.1.2"
+    ]
+  },
+  {
+    "q": "A teammate says she committed a patch but the hosted branch is unchanged. What should she check first?",
+    "o": [
+      "Whether a milestone is open",
+      "Whether a local commit automatically updated the remote's default branch",
+      "Whether she pushed the branch to the intended remote"
+    ],
+    "a": 2,
+    "e": "A commit advances a local branch. Verify the destination remote and push before expecting another user to see it there.",
+    "domain": "git-basics",
+    "task": "1.1",
+    "skills": [
+      "1.1.2"
+    ]
+  },
+  {
+    "q": "Support wants fewer general alerts while still seeing important requests. Which two options help?",
+    "o": [
+      "Customize the repository watch setting",
+      "Delete the notification service account",
+      "Filter inbox notifications by reason",
+      "Mute every mention while expecting immediate mention alerts"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "Watching a whole repository, subscribing to one thread and receiving a direct mention represent different reasons for notification. In a noisy repository, customize watching and subscribe to the issues that require your involvement. Use inbox filters to find requests for your review.",
+    "domain": "collaboration",
+    "task": "3.1",
+    "skills": [
+      "3.1.3"
+    ]
+  },
+  {
+    "q": "A release ticket must identify an exact reviewed revision even when work continues. What should it record?",
+    "o": [
+      "The feature branch name alone",
+      "The commit SHA",
+      "The newest issue number"
+    ],
+    "a": 1,
+    "e": "A branch can advance while a ticket stays open. Using the full SHA keeps the reference specific.",
+    "domain": "git-basics",
+    "task": "1.1",
+    "skills": [
+      "1.1.3"
+    ]
+  },
+  {
+    "q": "The company manages employee GitHub identities centrally. Which two checks help diagnose a lost Copilot feature?",
+    "o": [
+      "Whether enterprise policy permits the feature",
+      "Whether the managed identity still has a seat",
+      "Whether a public issue mentions the employee",
+      "Whether a release tag changed"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "With Enterprise Managed Users, the enterprise identity provider provisions managed accounts. Organization and enterprise administrators can govern Copilot use through policies. Before changing an organization setting, check whether a higher-level policy already dictates it.",
+    "domain": "administration",
+    "task": "6.1",
+    "skills": [
+      "6.1.3"
+    ]
+  },
+  {
+    "q": "A team prepares to archive a replaced SDK. Which two actions help existing users?",
+    "o": [
+      "Assume archiving redirects package imports automatically",
+      "Point readers to the supported successor",
+      "Explain how outstanding work is being handled",
+      "Erase all issue history before announcing the change"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "Keep setup steps reproducible, triage stale work with context, and document who owns review and release decisions. Before archiving a retired repository, announce its successor and resolve outstanding work. Archiving makes the repository read-only.",
+    "domain": "repositories",
+    "task": "2.1",
+    "skills": [
+      "2.1.5"
+    ]
+  },
+  {
+    "q": "A team wants editable, linked reference pages beside its repository. What fits?",
+    "o": [
+      "A repository wiki",
+      "A branch protection rule",
+      "A release checksum"
+    ],
+    "a": 0,
+    "e": "A repository wiki provides a linked collection of editable reference pages associated with the project.",
+    "domain": "collaboration",
+    "task": "3.1",
+    "skills": [
+      "3.1.4"
+    ]
+  },
+  {
+    "q": "A backlog item has a priority label but nobody is responsible. Which field should triage set?",
+    "o": [
+      "Assignee",
+      "Release asset",
+      "Discussion category"
+    ],
+    "a": 0,
+    "e": "Assigning a person makes ownership explicit even if the labels and priority were already correct.",
+    "domain": "projects",
+    "task": "5.1",
+    "skills": [
+      "5.1.3"
+    ]
+  },
+  {
+    "q": "A freelancer needs personal suggestions without an employer administering the seat. Which plan category fits?",
+    "o": [
+      "A repository license",
+      "An individual plan",
+      "An enterprise account with managed users only"
+    ],
+    "a": 1,
+    "e": "An individual subscription is attached to a person. It does not require the freelancer to administer an enterprise account.",
+    "domain": "development",
+    "task": "4.1",
+    "skills": [
+      "4.1.3"
+    ]
+  },
+  {
+    "q": "Two maintainers remember different tax formulas. Which evidence settles what shipped at a tagged release?",
+    "o": [
+      "The current default branch README",
+      "The file in the commit targeted by the release tag",
+      "The last comment on the issue"
+    ],
+    "a": 1,
+    "e": "A tag resolves to the shipped commit. Reading the current branch can show work merged after that release.",
+    "domain": "git-basics",
+    "task": "1.1",
+    "skills": [
+      "1.1.1"
+    ]
+  },
+  {
+    "q": "A repository owner wants to keep an old project's history available while ending normal edits. Which action fits?",
+    "o": [
+      "Archive the repository after communicating the transition",
+      "Delete all branches and issues",
+      "Remove its license"
+    ],
+    "a": 0,
+    "e": "Archiving keeps the record visible under its permissions and makes it read-only. Deletion would remove that reference.",
+    "domain": "repositories",
+    "task": "2.1",
+    "skills": [
+      "2.1.5"
+    ]
+  },
+  {
+    "q": "Before committing a mix of edits, which two checks distinguish what will ship now from remaining local work?",
+    "o": [
+      "Inspect the staged diff",
+      "Inspect the unstaged diff",
+      "Count GitHub followers",
+      "Read the latest milestone date"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Editing, staging and committing are distinct steps. Inspect the working diff, stage only intended paths and check the staged diff before committing. A GitHub web edit on a new branch can go through the same review process as a local edit.",
+    "domain": "repositories",
+    "task": "2.1",
+    "skills": [
+      "2.1.3"
+    ]
+  },
+  {
+    "q": "Two teams want the same starter files with no ongoing upstream relationship. What should the platform team publish?",
+    "o": [
+      "A repository template",
+      "A permanent branch for every team",
+      "A shared release tag for every future product"
+    ],
+    "a": 0,
+    "e": "A template is appropriate for independent projects that share only their initial layout.",
+    "domain": "community",
+    "task": "7.1",
+    "skills": [
+      "7.1.6"
+    ]
+  },
+  {
+    "q": "A supplier asks why a compatibility workaround landed before version 2. Which two records help reconstruct the decision?",
+    "o": [
+      "The linked review discussion",
+      "Only today's file size",
+      "The commit that introduced it",
+      "The current contributor count"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "A commit records a snapshot and its parent history. Inspect the change and its message to see why a line moved. A public correction can add a new commit reversing the old one, so colleagues who already use the branch can still follow its history.",
+    "domain": "git-basics",
+    "task": "1.1",
+    "skills": [
+      "1.1.1"
+    ]
+  },
+  {
+    "q": "A reproducible error has clear acceptance criteria but nobody has written a fix. What tracks the work?",
+    "o": [
+      "An issue",
+      "A fork count",
+      "A release archive"
+    ],
+    "a": 0,
+    "e": "An issue can have an owner and acceptance criteria before any implementation exists.",
+    "domain": "collaboration",
+    "task": "3.1",
+    "skills": [
+      "3.1.1"
+    ]
+  },
+  {
+    "q": "Which step invites review of a proposed branch before its changes enter main?",
+    "o": [
+      "Delete the head branch",
+      "Create a release targeting the unreviewed patch",
+      "Open a pull request targeting main"
+    ],
+    "a": 2,
+    "e": "A pull request proposes a change to the chosen base and provides the location for comments and checks.",
+    "domain": "git-basics",
+    "task": "1.2",
+    "skills": [
+      "1.2.2"
+    ]
+  },
+  {
+    "q": "A codespace still lacks the tool just added to devcontainer.json. What should the learner try?",
+    "o": [
+      "Rename the pull request",
+      "Rebuild the container from the updated configuration",
+      "Clear the issue's assignee"
+    ],
+    "a": 1,
+    "e": "Rebuilding applies the updated container definition. Editing the configuration does not install a tool in a previously running container by itself.",
+    "domain": "development",
+    "task": "4.1",
+    "skills": [
+      "4.1.4"
+    ]
+  },
+  {
+    "q": "A PR shows changes from a developer branch that are supposed to enter the release branch. Which two directions are correct?",
+    "o": [
+      "Release is the base",
+      "The developer branch is the head",
+      "Release must be the head",
+      "Merge feedback should be committed to a disconnected tag"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Branch from the current default branch, commit the change, open a pull request and use reviews and checks before merging. Push review fixes to the same head branch to update the open request. Remove the merged branch when the team no longer needs it.",
+    "domain": "git-basics",
+    "task": "1.2",
+    "skills": [
+      "1.2.2"
+    ]
+  },
+  {
+    "q": "A team debates two APIs, then chooses one and needs implementation tracking. Which two steps fit?",
+    "o": [
+      "Use a dependency cache as the design record",
+      "Require a release before requirements exist",
+      "Create a scoped issue recording the chosen work",
+      "Discuss trade-offs in a discussion"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Use Discussions to explore an open question, an issue to own a defined task, and a pull request to review a proposed file change. Preserve links between them so the design decision, acceptance criteria and diff are all discoverable.",
+    "domain": "collaboration",
+    "task": "3.1",
+    "skills": [
+      "3.1.1"
+    ]
+  },
+  {
+    "q": "A business sponsors a maintainer. Which document still governs use of the published code?",
+    "o": [
+      "The list of sponsors",
+      "The number of open issues",
+      "The project's license"
+    ],
+    "a": 2,
+    "e": "The project license applies to downstream use. Becoming a sponsor does not rewrite it.",
+    "domain": "community",
+    "task": "7.1",
+    "skills": [
+      "7.1.1"
+    ]
+  },
+  {
+    "q": "A cross-repository board should mark an item Done after its issue closes. What should be configured?",
+    "o": [
+      "A project workflow",
+      "A required CODEOWNERS review",
+      "A new repository topic"
+    ],
+    "a": 0,
+    "e": "A project workflow can update an item's field when its underlying issue closes. Branch rules apply to code changes.",
+    "domain": "projects",
+    "task": "5.1",
+    "skills": [
+      "5.1.2"
+    ]
+  },
+  {
+    "q": "A branch was created and deleted without adding a commit. Which two facts hold for its original shared tip?",
+    "o": [
+      "Any other reference to that same commit still identifies it",
+      "Deleting the branch rewrote the original commit's SHA",
+      "The original tip's files were duplicated permanently",
+      "The tip's contents were unaffected by naming the branch"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "The repository holds objects. A commit has an identity tied to its contents and metadata. A branch is a movable name for a line of commits. Creating a branch at main initially gives two names to the same commit.",
+    "domain": "git-basics",
+    "task": "1.1",
+    "skills": [
+      "1.1.3"
+    ]
+  },
+  {
+    "q": "A maintainer sets up passkeys on a new account. Which two decisions reduce lockout and disclosure risk?",
+    "o": [
+      "Protect recovery codes from public access",
+      "Keep a separate recovery method",
+      "Share one personal login with the whole team",
+      "Commit recovery codes in a public repo"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "A second authentication factor protects an account when a password is compromised. Passkeys use public-key credentials tied to the legitimate site. Keep recovery methods accessible to the owner and handle recovery codes as sensitive credentials.",
+    "domain": "administration",
+    "task": "6.1",
+    "skills": [
+      "6.1.1"
+    ]
+  },
+  {
+    "q": "A reviewer needs three acceptance checks others can mark complete in a PR description. Which format fits?",
+    "o": [
+      "A Markdown task list",
+      "Three repository topics",
+      "One issue reaction per line"
+    ],
+    "a": 0,
+    "e": "Each Markdown task-list item has a separate checkbox in the PR description. Checking it records progress on that item.",
+    "domain": "git-basics",
+    "task": "1.2",
+    "skills": [
+      "1.2.3"
+    ]
+  },
+  {
+    "q": "Which local command shows the changes already selected for the next commit?",
+    "o": [
+      "git diff --staged",
+      "git branch --list",
+      "git remote -v"
+    ],
+    "a": 0,
+    "e": "The staged diff compares the index to the current commit. Branch and remote listings contain no file diffs.",
+    "domain": "repositories",
+    "task": "2.1",
+    "skills": [
+      "2.1.3"
+    ]
+  },
+  {
+    "q": "Two teams closed different numbers of items. What additional evidence improves interpretation?",
+    "o": [
+      "The total number of labels in each repository",
+      "Their default branch names",
+      "Comparable scope and complexity of work"
+    ],
+    "a": 2,
+    "e": "The unit of work may be larger or smaller on one team. Raw counts alone do not measure comparable output.",
+    "domain": "projects",
+    "task": "5.1",
+    "skills": [
+      "5.1.4"
+    ]
+  },
+  {
+    "q": "A reader wants to find a useful project again without receiving all its issue traffic. Which action fits?",
+    "o": [
+      "Star the repository",
+      "Watch all activity",
+      "Subscribe to every open issue"
+    ],
+    "a": 0,
+    "e": "A star saves a repository for later. Watching all activity would also change the reader's notification flow.",
+    "domain": "community",
+    "task": "7.1",
+    "skills": [
+      "7.1.3"
+    ]
+  },
+  {
+    "q": "A maintainer asks which artifacts show the problem and its proposed fix. Which two should be linked?",
+    "o": [
+      "Only a roadmap status with no linked diff",
+      "An issue with expected behavior",
+      "Only the project icon",
+      "A PR with the proposed file changes"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "Use Discussions to explore an open question, an issue to own a defined task, and a pull request to review a proposed file change. Preserve links between them so the design decision, acceptance criteria and diff are all discoverable.",
+    "domain": "collaboration",
+    "task": "3.1",
+    "skills": [
+      "3.1.1"
+    ]
+  },
+  {
+    "q": "An engineer needs to push reviewed code but does not manage repository settings. Which standard role is sufficient for ordinary pushes?",
+    "o": [
+      "Triage",
+      "Write",
+      "Read"
+    ],
+    "a": 1,
+    "e": "Write supports ordinary code pushes. Protected branch rules may still constrain where and how a change lands.",
+    "domain": "administration",
+    "task": "6.1",
+    "skills": [
+      "6.1.2"
+    ]
+  },
+  {
+    "q": "A maintainer on a phone wants to assign an incoming issue while commuting. Which tool fits?",
+    "o": [
+      "A fresh local bare clone",
+      "A release archive",
+      "GitHub Mobile"
+    ],
+    "a": 2,
+    "e": "The phone client can handle an issue and its assignee without creating a local clone.",
+    "domain": "git-basics",
+    "task": "1.2",
+    "skills": [
+      "1.2.4"
+    ]
+  },
+  {
+    "q": "The tests already report a red check but the merge button still works. Which setting should an owner inspect?",
+    "o": [
+      "The status badge settings on the source branch",
+      "The default issue assignee",
+      "Required status checks for the target branch"
+    ],
+    "a": 2,
+    "e": "A red check is evidence. A rule requiring that status on the destination branch is what constrains merging.",
+    "domain": "development",
+    "task": "4.1",
+    "skills": [
+      "4.1.1"
+    ]
+  },
+  {
+    "q": "Which artifact lets a newcomer see how an earlier change was reviewed and revised?",
+    "o": [
+      "The sponsor payment history",
+      "Only a binary release asset",
+      "The merged pull request discussion and diff"
+    ],
+    "a": 2,
+    "e": "The PR records the proposed change, comments, revisions and merge outcome. The binary alone omits that process.",
+    "domain": "community",
+    "task": "7.1",
+    "skills": [
+      "7.1.2"
+    ]
+  }
+]

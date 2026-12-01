@@ -1,0 +1,77 @@
+[
+  {
+    "q": "A helper is used only by one repository and changes with its tests. Where is the simplest place to keep it?",
+    "o": [
+      "A directory in that repository",
+      "A separate enterprise per helper",
+      "A mandatory public Marketplace listing"
+    ],
+    "a": 0,
+    "e": "Co-locating the action with its sole consumer lets them change together and removes the need to publish or share it more widely.",
+    "domain": "custom-actions",
+    "task": "3.3",
+    "skills": [
+      "3.3.1"
+    ]
+  },
+  {
+    "q": "A team wants users to discover its action through Marketplace. Which deliverable describes a caller's interface?",
+    "o": [
+      "The run history of a private consumer with no public interface description",
+      "The team's private sprint notes",
+      "Action metadata and usage documentation"
+    ],
+    "a": 2,
+    "e": "Metadata and usage examples identify required inputs, outputs, runtime and permissions so a prospective caller can evaluate the interface.",
+    "domain": "custom-actions",
+    "task": "3.3",
+    "skills": [
+      "3.3.2"
+    ]
+  },
+  {
+    "q": "A required input is renamed and consumers must edit their workflows. Which release signals the compatibility break?",
+    "o": [
+      "A moving undeclared main branch",
+      "Only a patch version with no notes",
+      "A new major version"
+    ],
+    "a": 2,
+    "e": "Renaming a required input breaks current callers. A major version and migration instructions communicate that compatibility change.",
+    "domain": "custom-actions",
+    "task": "3.3",
+    "skills": [
+      "3.3.3"
+    ]
+  },
+  {
+    "q": "A team uses an action living next to its workflow in the same repository. Which reference describes that kind of action?",
+    "o": [
+      "A remote status badge",
+      "An environment reviewer name",
+      "A relative repository path after checkout"
+    ],
+    "a": 2,
+    "e": "A project-local action can live in the consumer repository. Shared private actions need an access policy that lets intended repositories use them. A public action can be referenced without a Marketplace listing. Evaluate access to workflow logs when sharing internal implementation across teams.",
+    "domain": "custom-actions",
+    "task": "3.3",
+    "skills": [
+      "3.3.1"
+    ]
+  },
+  {
+    "q": "A compatible bug fix preserves all documented inputs and outputs. Which semantic version change normally describes it?",
+    "o": [
+      "Major only",
+      "Patch",
+      "Replacing the existing tag without a new version"
+    ],
+    "a": 1,
+    "e": "Preserve a published revision's meaning. Use semantic versioning to communicate compatible changes and breaking interfaces, publish release notes, and test upgrades against representative callers. A full-SHA pin gives a consumer an explicit review point even if a major tag moves.",
+    "domain": "custom-actions",
+    "task": "3.3",
+    "skills": [
+      "3.3.3"
+    ]
+  }
+]

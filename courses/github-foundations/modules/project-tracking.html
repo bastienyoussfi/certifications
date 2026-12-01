@@ -1,0 +1,27 @@
+<h2 id="task-5-1">Twelve items, one delivery date</h2>
+<section class="worked-case" id="case-1"><p>Two repositories contribute twelve issues to a fall release. Product wants a calendar view and engineers need a daily board. What facts should the two views share?</p><details><summary>Work through the decision</summary><p>Add the existing issues to one project and use shared date, owner and status fields. Create a roadmap for dates and a board grouped by status. A repository milestone can still group its own release work. Moving a project item changes its shared field.</p></details></section>
+<h3 id="skill-5-1-1">View the same project in different ways</h3>
+<p>A GitHub Project tracks issues, pull requests and draft items. Views present the same records as a table for detailed fields, a board for status, or a roadmap for dates. Changing a field on an item changes that underlying item across views.</p>
+<h3 id="skill-5-1-2">Organize a release queue</h3>
+<p>Use labels for classification, milestones for a repository delivery target and project fields for cross-repository tracking. Built-in project workflows can set a status when an item closes. Decide whether a change belongs to the underlying issue or to a project field.</p>
+<h3 id="skill-5-1-3">Route recurring requests</h3>
+<p>An assignee makes ownership visible. A saved reply inserts reusable text which the responder can adapt. Use both when asking a particular contributor for missing information, then record the next expected action on the issue.</p>
+<h3 id="skill-5-1-4">Read project charts in context</h3>
+<p>Project insights can group work by status, assignee or another field. A growing review queue warrants checking arrivals and reviewer capacity. Raw closed-item counts do not account for work size, changes in scope or quality.</p>
+<h2 id="case-2">The review queue grows</h2>
+<section class="worked-case"><p>A chart rises from four items in Review to nine. Over the same interval three reviews completed. If nothing was moved back or removed, how many items entered Review? What should the team investigate?</p><details><summary>Check your reasoning</summary><p>Four plus eight arrivals minus three completions leaves nine. Inspect those eight items, reviewer availability and work size. The chart identifies a queue but does not by itself establish an individual&#x27;s productivity.</p></details></section>
+<h2 id="local-lab">Reconcile a review queue</h2>
+<p>Use Python 3 to reconstruct a project field from a small event log. Predict the ending count and compare it with the number of items that entered review.</p>
+<pre><code>review = {&quot;A&quot;, &quot;B&quot;, &quot;C&quot;}
+events = [(&quot;in&quot;, &quot;D&quot;), (&quot;out&quot;, &quot;A&quot;), (&quot;in&quot;, &quot;E&quot;), (&quot;in&quot;, &quot;F&quot;)]
+for direction, item in events:
+    if direction == &quot;in&quot;:
+        review.add(item)
+    else:
+        review.remove(item)
+print(sorted(review))
+print(&quot;arrivals&quot;, sum(direction == &quot;in&quot; for direction, _ in events))</code></pre>
+<details class="lab-answer"><summary>Expected output and interpretation</summary><pre><code>[&#x27;B&#x27;, &#x27;C&#x27;, &#x27;D&#x27;, &#x27;E&#x27;, &#x27;F&#x27;]
+arrivals 3</code></pre><p>The queue increased by two even though three items arrived. Charting only the end count hides one completion.</p></details>
+<p><a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects">GitHub documentation</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-900">GH-900 skills outline</a></p>
+<p>Continue in GitHub Actions. <a href="/courses/github-actions/modules/workflow-efficiency">Reduce CI minutes without losing release evidence</a>.</p>

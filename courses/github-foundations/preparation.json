@@ -1,0 +1,141 @@
+{
+  "label": "GH-900",
+  "published": "2026-12-01",
+  "summary": "Prepare for GH-900 by following one contribution from local commit to project delivery. Practice repository ownership, review, access and community decisions on two timed papers.",
+  "introduction": "Use one small documentation change throughout this plan. Keep a note of who owns it, where its revision exists, who can see it and what allows it to merge. Each answer points to a different GitHub feature.",
+  "startingPoint": "Start in the Git history lesson. If you can already explain why a local commit is missing from a remote pull request, move directly to the repository and review exercises.",
+  "schedule": "Work through Git and GitHub Flow first. Give the next two sessions to repository maintenance and collaboration, then spend a session each on developer tools, project tracking, access and open source. Reserve a separate 100-minute sitting for each practice paper.",
+  "resources": "Use the timestamped recording review for demonstrations and the January 2026 skills outline for scope. Check current Copilot controls and booking details on the linked provider pages.",
+  "review": "For each miss, record whether you confused ownership, revision, visibility or permission. Recreate one missed decision with a local branch or project example before attempting the second paper.",
+  "practiceIntro": "Work through three contributor decisions. Choose an answer before opening its explanation, then change the stated constraint to see whether the answer still works.",
+  "steps": [
+    {
+      "id": "git-history",
+      "module": "git-history",
+      "title": "Reproduce two versions of one file",
+      "body": "Run the temporary Git lab and predict both outputs before you read them. Record the branch that moved. Explain how your coworker could inspect the same revision when the branch moves again."
+    },
+    {
+      "id": "collaboration-tools",
+      "module": "collaboration-tools",
+      "title": "Route work from report to review",
+      "body": "Write a support question, a bug report and a pull-request summary for a missing CSV header. Include the expected output, assign the follow-up and link the change to the original report."
+    },
+    {
+      "id": "access-and-governance",
+      "module": "access-and-governance",
+      "title": "Test access from a contributor’s seat",
+      "body": "Draw the access paths for a support team, a developer and a release maintainer. Record who can read the repository, who can label an issue and who can approve a protected change."
+    }
+  ],
+  "cases": [
+    {
+      "id": "shared-revision",
+      "topic": "A review that moved",
+      "module": "git-history",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      },
+      "question": "A reviewer saw an error on the preview branch on Friday. The branch advanced on Monday. Which detail from Friday would let another developer inspect the same tracked files?",
+      "options": [
+        "The branch name alone",
+        "The commit SHA from the reviewed build",
+        "The newest open issue number"
+      ],
+      "answer": 1,
+      "reason": "The commit identifies the reviewed revision even after the name moves. Check out or inspect that commit, reproduce the error, and compare it with Monday’s revision.",
+      "variant": "If the error also depends on an external service, record its relevant version or fixture alongside the code revision."
+    },
+    {
+      "id": "cross-team-release",
+      "topic": "Two repositories, one dashboard",
+      "module": "project-tracking",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      },
+      "question": "A library and its sample app have separate issue lists. Leadership wants a single roadmap and engineering wants a board that shows the same work. Which setup fits?",
+      "options": [
+        "A shared project containing the existing items with roadmap and board views",
+        "A release tag copied into both issue lists",
+        "Two screenshots of each team’s backlog"
+      ],
+      "answer": 0,
+      "reason": "Both layouts can present the same project fields and linked issues. Dates belong in shared date fields and the board can group the records by status.",
+      "variant": "If only one repository needs a delivery target and progress indicator, consider a milestone in that repository."
+    },
+    {
+      "id": "review-authority",
+      "topic": "A review request without enforcement",
+      "module": "access-and-governance",
+      "lessonSection": {
+        "id": "case-2",
+        "label": "Worked lesson case"
+      },
+      "question": "A change under /docs requests a reviewer automatically, but can still merge without their approval. Which condition is missing?",
+      "options": [
+        "The repository is missing a sponsorship profile",
+        "The author must open a second pull request",
+        "The target branch needs an applicable rule requiring code-owner review"
+      ],
+      "answer": 2,
+      "reason": "CODEOWNERS routes requests for matching paths. The target branch’s effective rule makes the required approval a merge condition. Check exemptions when testing.",
+      "variant": "Try the same change against another branch. A rule scoped only to main may produce a different outcome."
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-topics-and-scheduling",
+    "published": "2026-12-01",
+    "reviewed": "2026-12-01",
+    "title": "GH-900 exam format, topics and scheduling",
+    "summary": "GitHub Foundations allows 100 minutes. The largest domain covers Git and GitHub basics at 25–30%. Each independent practice paper here has 60 scored questions.",
+    "scope": "English January 2026 skills outline. Fees depend on the proctoring country or region.",
+    "leadSources": [
+      "testing-time",
+      "exam-topics"
+    ],
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is the GH-900 exam?",
+        "answer": "The provider lists 100 minutes for the assessment. Our practice papers use that limit. The question count shown here describes our own papers.",
+        "sourceLabel": "GitHub Foundations exam details",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/"
+      },
+      {
+        "id": "exam-topics",
+        "question": "Which topics carry the most weight?",
+        "answer": "Git and GitHub basics account for 25–30%. Repository work, collaboration, modern development and access each have their own domain. Projects and the GitHub community each carry 5–10%.",
+        "sourceLabel": "GH-900 skills outline",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-900"
+      },
+      {
+        "id": "price-and-renewal",
+        "question": "How do I find my fee and renewal requirement?",
+        "answer": "Select your proctoring country or region on the credential page for the applicable fee and scheduling options. The provider states that GitHub Foundations does not require renewal.",
+        "sourceLabel": "Credential and booking policy",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/"
+      }
+    ],
+    "heading": "Budget a practice sitting around review time",
+    "intro": "Suppose you reserve the final 20 minutes to revisit flagged items on a 60-question paper. Work out the first-pass pace and decide where to spend one extra minute.",
+    "steps": [
+      {
+        "heading": "Set a checkpoint",
+        "module": "git-history",
+        "body": "That leaves 80 minutes for 60 questions. Aim for 15 answered every 20 minutes in this practice format. Record the revision or permission clue that decided each difficult answer."
+      },
+      {
+        "heading": "Separate a knowledge gap from a reading error",
+        "module": "access-and-governance",
+        "body": "Mark whether each missed item asked about identity, repository visibility or a merge rule. Return to the corresponding lesson and answer the same problem from a second role."
+      }
+    ],
+    "worked": {
+      "title": "Recover from a slow first pass",
+      "prompt": "You have answered 24 questions after 40 minutes. To preserve 20 minutes for review, how quickly must you answer the remaining 36?",
+      "answer": "You have 40 first-pass minutes left for 36 questions, about 67 seconds each. Flag uncertain questions and return during review. If the checkpoint shows repeated confusion over branch direction, revisit the GitHub Flow lesson before paper two."
+    }
+  }
+}

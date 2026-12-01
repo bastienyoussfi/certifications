@@ -1,0 +1,77 @@
+[
+  {
+    "q": "The caller uses ./tools/check. Where should the action metadata live?",
+    "o": [
+      "Only in .github/ISSUE_TEMPLATE",
+      "In the tools/check directory",
+      "In the root of the runner's temp directory"
+    ],
+    "a": 1,
+    "e": "GitHub looks for action.yml or action.yaml in the referenced action directory, here tools/check.",
+    "domain": "custom-actions",
+    "task": "3.2",
+    "skills": [
+      "3.2.1"
+    ]
+  },
+  {
+    "q": "A composite action computes a digest in an inner step. How should it publish it to the caller?",
+    "o": [
+      "Print a label in the Marketplace description",
+      "Declare an output mapped to that step's output",
+      "Write it only to the action README"
+    ],
+    "a": 1,
+    "e": "The inner step writes the digest, and the composite action's declared output publishes that step value to the caller.",
+    "domain": "custom-actions",
+    "task": "3.2",
+    "skills": [
+      "3.2.2"
+    ]
+  },
+  {
+    "q": "A contributor adds a new callable parameter but documents it only in a wiki. What should express the machine-readable contract?",
+    "o": [
+      "The action metadata's inputs mapping",
+      "An archived job summary",
+      "An issue label with that name"
+    ],
+    "a": 0,
+    "e": "An action.yml or action.yaml in the referenced directory declares its name, description, inputs, outputs and runs implementation. JavaScript metadata points to its entry file. Composite steps that use run must specify an appropriate shell. Document defaults and validate required values in the implementation.",
+    "domain": "custom-actions",
+    "task": "3.2",
+    "skills": [
+      "3.2.1"
+    ]
+  },
+  {
+    "q": "Which entry describes how GitHub should start the implementation?",
+    "o": [
+      "The action's Marketplace category",
+      "The caller's project status",
+      "The runs section in action metadata"
+    ],
+    "a": 2,
+    "e": "An action.yml or action.yaml in the referenced directory declares its name, description, inputs, outputs and runs implementation. JavaScript metadata points to its entry file. Composite steps that use run must specify an appropriate shell. Document defaults and validate required values in the implementation.",
+    "domain": "custom-actions",
+    "task": "3.2",
+    "skills": [
+      "3.2.1"
+    ]
+  },
+  {
+    "q": "A caller expects a count output but the producer printed count=7 to normal stdout. What should the producing step use for the named value?",
+    "o": [
+      "The repository's default variable settings",
+      "The step output environment file",
+      "An arbitrary comment in the job name"
+    ],
+    "a": 1,
+    "e": "Workflow commands and environment files communicate with the runner. Write a step's simple outputs to GITHUB_OUTPUT. Expose a composite output through its metadata by referencing the identified inner step. For a JavaScript action, the Actions toolkit can set outputs and signal failure.",
+    "domain": "custom-actions",
+    "task": "3.2",
+    "skills": [
+      "3.2.2"
+    ]
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "q": "Twenty repositories should execute the same reviewed validation definition. What should they invoke?",
+    "o": [
+      "Twenty copied README examples",
+      "A release badge configured by each team",
+      "A centrally versioned reusable workflow"
+    ],
+    "a": 2,
+    "e": "A reusable workflow gives all callers a common versioned definition while allowing each team to review its pin.",
+    "domain": "troubleshooting",
+    "task": "2.3",
+    "skills": [
+      "2.3.1"
+    ]
+  },
+  {
+    "q": "A private team cannot see a starter its sibling team can see. Which boundary should the maintainer inspect?",
+    "o": [
+      "The age of the last release tag",
+      "The retention policy for the organization's build artifacts",
+      "Template repository visibility and access for the intended consumers"
+    ],
+    "a": 2,
+    "e": "A private starter can be offered only to consumers within its permitted visibility. A sibling team's access does not prove access for this one.",
+    "domain": "troubleshooting",
+    "task": "2.3",
+    "skills": [
+      "2.3.2"
+    ]
+  },
+  {
+    "q": "A monorepo's app lives under client/, but the starter runs tests at the root. Which change addresses the mismatch?",
+    "o": [
+      "Rename the organization",
+      "Adjust the command or working directory in the copied workflow",
+      "Change the project-board view"
+    ],
+    "a": 1,
+    "e": "The installed command must run in the directory containing the intended project or use its correct path.",
+    "domain": "troubleshooting",
+    "task": "2.3",
+    "skills": [
+      "2.3.3"
+    ]
+  },
+  {
+    "q": "A team wants reusable setup commands between two local steps on the same runner. What should it build?",
+    "o": [
+      "A composite action",
+      "A new workflow run triggered by cron",
+      "A reusable workflow called as a step"
+    ],
+    "a": 0,
+    "e": "A composite action runs a group of steps on the caller's existing job runner, so local steps can precede and follow it.",
+    "domain": "troubleshooting",
+    "task": "2.3",
+    "skills": [
+      "2.3.4"
+    ]
+  },
+  {
+    "q": "An external API is down for maintenance. What pauses the integration while preserving its YAML for later use?",
+    "o": [
+      "Delete the dependency lockfile",
+      "Delete its run logs",
+      "Disable the workflow"
+    ],
+    "a": 2,
+    "e": "Disabling keeps the workflow definition available for later re-enabling while pausing future triggers.",
+    "domain": "troubleshooting",
+    "task": "2.3",
+    "skills": [
+      "2.3.5"
+    ]
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "q": "Two builds ran on the same branch within a minute. What most reliably selects the intended record?",
+    "o": [
+      "The branch name alone",
+      "The workflow run ID and attempt",
+      "The current head commit of that branch alone"
+    ],
+    "a": 1,
+    "e": "A run ID identifies the execution. its attempt distinguishes a retry. The branch alone can describe many builds.",
+    "domain": "troubleshooting",
+    "task": "2.2",
+    "skills": [
+      "2.2.1"
+    ]
+  },
+  {
+    "q": "Two runs both have an artifact named dist. How do you get the reviewed binary?",
+    "o": [
+      "Use any passing run on the branch",
+      "Download whichever dist appears first in search",
+      "Download dist from the recorded run and verify its digest"
+    ],
+    "a": 2,
+    "e": "Associate the downloaded bytes with the reviewed run and digest. A later dist with the same name can be a different build.",
+    "domain": "troubleshooting",
+    "task": "2.2",
+    "skills": [
+      "2.2.2"
+    ]
+  },
+  {
+    "q": "A support ticket includes only the last log line showing exit code 1. What should be requested next?",
+    "o": [
+      "Run and job identifiers plus the relevant earlier error lines",
+      "The password for the author's personal account",
+      "A repository archive stripped of the workflow definition"
+    ],
+    "a": 0,
+    "e": "Identify the exact run ID, attempt and job in the Actions tab. Expand step logs or use authenticated API endpoints for the relevant repository and run. Logs contain execution messages, while artifacts are files a workflow explicitly uploads.",
+    "domain": "troubleshooting",
+    "task": "2.2",
+    "skills": [
+      "2.2.1"
+    ]
+  },
+  {
+    "q": "A report must remain available for an agreed review window. Which policy must the workflow owner verify?",
+    "o": [
+      "The job uses the longest runner label",
+      "Effective artifact retention permits that window",
+      "The status badge is publicly visible"
+    ],
+    "a": 1,
+    "e": "Retrieve artifacts from the run that produced them and verify names, revision and expiry. Downloading requires the appropriate repository access. Expired or deleted outputs may require rebuilding from controlled inputs. A newer artifact with the same name can contain different bytes.",
+    "domain": "troubleshooting",
+    "task": "2.2",
+    "skills": [
+      "2.2.2"
+    ]
+  },
+  {
+    "q": "A file remains on the runner after the final test step but is absent from the run page. What operation is missing?",
+    "o": [
+      "Uploading the file as an artifact",
+      "Granting the test script a longer timeout",
+      "Appending its name to an environment variable"
+    ],
+    "a": 0,
+    "e": "Retrieve artifacts from the run that produced them and verify names, revision and expiry. Downloading requires the appropriate repository access. Expired or deleted outputs may require rebuilding from controlled inputs. A newer artifact with the same name can contain different bytes.",
+    "domain": "troubleshooting",
+    "task": "2.2",
+    "skills": [
+      "2.2.2"
+    ]
+  }
+]

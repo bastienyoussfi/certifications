@@ -1,0 +1,77 @@
+[
+  {
+    "q": "A job requires a licensed tool confined to a company's network. Which runner is a candidate subject to security review?",
+    "o": [
+      "A controlled runner with approved tool and network access",
+      "Any public standard runner without network setup",
+      "The documentation site's Pages build"
+    ],
+    "a": 0,
+    "e": "The licensed tool needs an eligible runner that can legally access both its runtime and protected network endpoint.",
+    "domain": "enterprise",
+    "task": "4.2",
+    "skills": [
+      "4.2.1"
+    ]
+  },
+  {
+    "q": "An internal registry accepts only one known outbound network. What should the team design?",
+    "o": [
+      "A longer job timeout as the only change",
+      "A runner path with approved egress and matching allow-list entries",
+      "A workflow that grants packages: write on an unchanged network path"
+    ],
+    "a": 1,
+    "e": "The service needs a known authorized network path. A job name or timeout cannot produce approved egress.",
+    "domain": "enterprise",
+    "task": "4.2",
+    "skills": [
+      "4.2.2"
+    ]
+  },
+  {
+    "q": "A repository asks for a GPU runner and machines are idle elsewhere. What should an administrator compare?",
+    "o": [
+      "The number of workflow steps only",
+      "Artifact retention and cache version",
+      "Allowed runner groups, required labels and online state"
+    ],
+    "a": 2,
+    "e": "Both access to the group and matching labels matter, as do runner availability and online state.",
+    "domain": "enterprise",
+    "task": "4.2",
+    "skills": [
+      "4.2.3"
+    ]
+  },
+  {
+    "q": "A build silently switched compiler versions on ubuntu-latest. Where can you confirm the image and bundled versions?",
+    "o": [
+      "The repository's oldest tag",
+      "The description of the cache key alone",
+      "The setup-job log and linked image release notes"
+    ],
+    "a": 2,
+    "e": "The setup log identifies the actual hosted image, whose release documentation lists the installed toolchain.",
+    "domain": "enterprise",
+    "task": "4.2",
+    "skills": [
+      "4.2.4"
+    ]
+  },
+  {
+    "q": "The runner has the right labels but is offline. What does that imply for the waiting job?",
+    "o": [
+      "It still needs an online eligible runner",
+      "Label matches always override connection status",
+      "The queued job has necessarily finished its first step"
+    ],
+    "a": 0,
+    "e": "Runner groups limit which repositories or workflows may use a fleet. Labels express capabilities. A selected runner must be online and eligible for the group and all required labels. A queued job with idle machines may indicate a mismatch rather than insufficient total machines.",
+    "domain": "enterprise",
+    "task": "4.2",
+    "skills": [
+      "4.2.3"
+    ]
+  }
+]

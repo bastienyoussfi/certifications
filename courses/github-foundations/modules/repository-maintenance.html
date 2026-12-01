@@ -1,0 +1,19 @@
+<h2 id="task-2-1">Two rights to check</h2>
+<section class="worked-case" id="case-1"><p>A city uses an open library and wants to distribute a modified build. It also wants upstream review of documentation under /formats. Which project files answer those separate requests?</p><details><summary>Work through the decision</summary><p>Read LICENSE for the rights and obligations attached to redistribution. Read CONTRIBUTING for the process and CODEOWNERS for path-based reviewers. An automatic request for a review does not itself enforce approval before merge.</p></details></section>
+<h3 id="skill-2-1-1">Give contributors the right file</h3>
+<p>README explains how to start. LICENSE states reuse terms. CONTRIBUTING explains how to propose changes. SECURITY.md routes sensitive reports and CODEOWNERS maps paths to reviewers. A reviewer mapping acquires enforcement only when the repository also requires the appropriate review.</p>
+<h3 id="skill-2-1-2">Start an independent repository</h3>
+<p>A repository template supplies a starting file layout for a new project with independent history. A branch stays in the same repository and shares its ancestry. Choose a fork when the intended destination is an upstream contribution.</p>
+<h3 id="skill-2-1-3">Record file changes deliberately</h3>
+<p>Editing, staging and committing are distinct steps. Inspect the working diff, stage only intended paths and check the staged diff before committing. A GitHub web edit on a new branch can go through the same review process as a local edit.</p>
+<p>Before a commit, compare the two diffs below. The first shows edits the next commit would leave behind. The second shows the content it would record. A clean working-tree diff can coexist with a nonempty staged diff.</p><pre><code>git diff
+git diff --staged</code></pre>
+<h3 id="skill-2-1-4">Interpret repository signals</h3>
+<p>Use repository insights to inspect activity and the dependency graph to inspect recognized packages and manifests. Stars are bookmarks and a rough interest signal. Feature previews let an individual try available changes. Organization metrics dashboards help compare repository trends across a portfolio.</p>
+<p>Imagine 35 stars and five recognized dependencies before release. A week later there are 42 stars and six dependencies. Seven additional stars tell you nothing about how many people installed the package. Inspect the changed manifest and lockfile to explain the sixth dependency.</p>
+<h3 id="skill-2-1-5">Maintain a repository through turnover</h3>
+<p>Keep setup steps reproducible, triage stale work with context, and document who owns review and release decisions. Before archiving a retired repository, announce its successor and resolve outstanding work. Archiving makes the repository read-only.</p>
+<h2 id="case-2">A template without an update channel</h2>
+<section class="worked-case"><p>Twelve teams create services from a shared template. The platform team fixes the starter&#x27;s missing test command. One service still fails during onboarding. Why, and what would make the repair auditable?</p><details><summary>Check your reasoning</summary><p>Generation copied the files once. Compare the affected service&#x27;s setup file with the corrected template and propose the change in that service. Inventory existing services needing the fix. Future users who generate from the corrected template get the updated starting files.</p></details></section>
+<p><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/best-practices-for-repositories">GitHub documentation</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-900">GH-900 skills outline</a></p>
+<p>Continue in GitHub Actions. <a href="/courses/github-actions/modules/action-releases">Release actions without surprising consumers</a>.</p>

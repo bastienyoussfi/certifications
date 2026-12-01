@@ -1,0 +1,22 @@
+<h2 id="task-1-1">A release requested by operations</h2>
+<section class="worked-case" id="case-1"><p>A release operator must explicitly select test or production. An external monitoring ping must never start that release. What should the author declare and where does deployment authority belong?</p><details><summary>Work through the decision</summary><p>Use workflow_dispatch with a required choice input. Map its validated value into a callable workflow with a declared input. Bind the production deployment job to its protected environment, and grant only that job its required access. Keep monitoring on its own event and credential path.</p></details></section>
+<h3 id="skill-1-1-1">Trigger the intended run</h3>
+<p>Use schedule for recurring work on the default branch, workflow_dispatch for a person or API initiating an on-demand run, and repository_dispatch for custom external events. A pull_request workflow can filter base branches, paths and activity types. Several events can start separate runs.</p>
+<p>A schedule follows the default branch. For manual dispatch, the workflow definition must exist on the default branch to receive the event. In a pull request, the head contains the change and the base is the destination. Check which of these refs the event supplies before deciding which code to test.</p>
+<h3 id="skill-1-1-2">Match authority to the event</h3>
+<p>Keep read-only CI for contributor changes separate from jobs that publish approved releases. Restrict publish permissions to the publishing job and the intended event or environment. An event filter selects when work is eligible. Token permissions limit what that work may do.</p>
+<h3 id="skill-1-1-3">Validate typed inputs across calls</h3>
+<p>Declare choice, boolean or other supported manual inputs and check meaningful bounds before acting. The inputs context preserves typed booleans. A callable workflow declares its own input types and named secrets. Map values through the caller job&#x27;s with and secrets keys.</p>
+<p>Interface fragment for a workflow called by another job. The caller passes the boolean under with and maps the separately declared secret under secrets. Inspect the boolean with inputs.publish.</p><pre><code>on:
+  workflow_call:
+    inputs:
+      publish:
+        type: boolean
+        required: true
+    secrets:
+      registry_key:
+        required: true</code></pre>
+<h2 id="case-2">The check that disappeared</h2>
+<section class="worked-case"><p>A PR from docs-fix targets main. The workflow listens for pushes to docs-fix and pull requests into docs-fix. Why is there no matching PR run for main?</p><details><summary>Check your reasoning</summary><p>For pull_request the branches filter inspects the base, which is main. Adjust the intended PR filter and examine path filters as well. A push run on the head branch is a different event and need not have the same ref or permissions.</p></details></section>
+<p><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows">GitHub documentation</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200">GH-200 skills outline</a></p>
+<p>Continue in GitHub Foundations. <a href="/courses/github-foundations/modules/github-flow">Take a contribution from a local edit to review</a>.</p>

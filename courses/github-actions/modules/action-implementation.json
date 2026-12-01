@@ -1,0 +1,77 @@
+[
+  {
+    "q": "Which action type packages a Linux-only executable with its userspace dependencies?",
+    "o": [
+      "A branch rule without a test job producing a check",
+      "A composite action that declares no installation steps",
+      "A Docker container action"
+    ],
+    "a": 2,
+    "e": "A Docker action packages the executable and its Linux dependencies in an image for a compatible runner.",
+    "domain": "custom-actions",
+    "task": "3.1",
+    "skills": [
+      "3.1.1"
+    ]
+  },
+  {
+    "q": "A local action cannot be found in a fresh job although its directory exists in Git. Which step commonly needs to run first?",
+    "o": [
+      "Delete the run summary",
+      "Create a GitHub milestone",
+      "Check out the repository"
+    ],
+    "a": 2,
+    "e": "A relative action path resolves inside the job workspace. On a fresh runner the files must be checked out before use.",
+    "domain": "custom-actions",
+    "task": "3.1",
+    "skills": [
+      "3.1.2"
+    ]
+  },
+  {
+    "q": "Several shell steps should become one reusable unit in the same job. Which action type directly groups them?",
+    "o": [
+      "Composite",
+      "Docker service container",
+      "A workflow called at job level"
+    ],
+    "a": 0,
+    "e": "Composite actions orchestrate existing steps. JavaScript actions ship runnable code and its dependencies for their declared Node runtime. Docker actions package Linux tools in an image and require a compatible Linux runner. Check allowed distribution sources and pin reviewed revisions when production must be reproducible.",
+    "domain": "custom-actions",
+    "task": "3.1",
+    "skills": [
+      "3.1.1"
+    ]
+  },
+  {
+    "q": "A local action was checked out but the invocation names a sibling directory. What should a maintainer compare?",
+    "o": [
+      "Only the workflow's PR filter",
+      "The uses path relative to the workspace and the actual metadata location",
+      "Only which branch owns the latest release"
+    ],
+    "a": 1,
+    "e": "Inspect the first failing step, action metadata, path, runtime and exit status. Missing bundled dependencies can break a JavaScript action in a clean checkout. For a local action, check out the containing repository before referencing its relative path.",
+    "domain": "custom-actions",
+    "task": "3.1",
+    "skills": [
+      "3.1.2"
+    ]
+  },
+  {
+    "q": "A step logs a warning before a fatal missing-file error. Which evidence best explains the termination?",
+    "o": [
+      "The number of annotations in the summary",
+      "The length of the workflow name",
+      "The failing command and its nonzero outcome"
+    ],
+    "a": 2,
+    "e": "Inspect the first failing step, action metadata, path, runtime and exit status. Missing bundled dependencies can break a JavaScript action in a clean checkout. For a local action, check out the containing repository before referencing its relative path.",
+    "domain": "custom-actions",
+    "task": "3.1",
+    "skills": [
+      "3.1.2"
+    ]
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "q": "A calculation changed last week. What would let you see which edit introduced the change?",
+    "o": [
+      "Read the newest build log",
+      "Look at the repository creation date",
+      "Compare commits affecting the calculation"
+    ],
+    "a": 2,
+    "e": "A comparison of historical revisions shows the formula before and after the edit. The latest build only tests the current behavior.",
+    "domain": "git-basics",
+    "task": "1.1",
+    "skills": [
+      "1.1.1"
+    ]
+  },
+  {
+    "q": "A train loses Wi-Fi before a fix is finished. Which operation still works in a full local clone?",
+    "o": [
+      "Request a GitHub pull request review online",
+      "Commit a staged change",
+      "Push a new branch to GitHub"
+    ],
+    "a": 1,
+    "e": "Committing uses the local object database. Transferring those objects or requesting a hosted review needs a connection.",
+    "domain": "git-basics",
+    "task": "1.1",
+    "skills": [
+      "1.1.2"
+    ]
+  },
+  {
+    "q": "A new branch starts at main. What changes when you commit only on that branch?",
+    "o": [
+      "Main automatically advances",
+      "Its branch pointer advances",
+      "The previous commit changes identity"
+    ],
+    "a": 1,
+    "e": "Committing moves the checked-out branch. A second branch remains at its old tip even though both still share earlier commits.",
+    "domain": "git-basics",
+    "task": "1.1",
+    "skills": [
+      "1.1.3"
+    ]
+  },
+  {
+    "q": "A team needs to investigate last month's regression while preserving today's working files. Which local operation can inspect the earlier version without editing the worktree?",
+    "o": [
+      "git add on the current file",
+      "git push to the release remote",
+      "git show with a revision and file path"
+    ],
+    "a": 2,
+    "e": "A commit records a snapshot and its parent history. Inspect the change and its message to see why a line moved. A public correction can add a new commit reversing the old one, so colleagues who already use the branch can still follow its history.",
+    "domain": "git-basics",
+    "task": "1.1",
+    "skills": [
+      "1.1.1"
+    ]
+  },
+  {
+    "q": "Which pair can identify the same revision now and behave differently as work continues?",
+    "o": [
+      "A branch name and a commit SHA",
+      "Two distinct timestamps on the issue",
+      "A discussion answer and a project field"
+    ],
+    "a": 0,
+    "e": "The repository holds objects. A commit has an identity tied to its contents and metadata. A branch is a movable name for a line of commits. Creating a branch at main initially gives two names to the same commit.",
+    "domain": "git-basics",
+    "task": "1.1",
+    "skills": [
+      "1.1.3"
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+<h2 id="task-1-2">A proposal with a reproducible example</h2>
+<section class="worked-case" id="case-1"><p>A writer has a three-line output sample and wants early feedback before changing the guide. The shared documentation must survive the writer&#x27;s departure. Choose the owner, branch and review format.</p><details><summary>Work through the decision</summary><p>Use the team&#x27;s organization repository and start a topic branch. Open a draft PR targeting the documentation branch. Fence the sample so its whitespace survives review, then push revisions to the same head branch as comments arrive.</p></details></section>
+<h3 id="skill-1-2-1">Choose an ownership boundary</h3>
+<p>A personal account represents a person. An organization owns shared repositories and teams even as employees change. An enterprise can coordinate policy and billing for multiple organizations. GitHub Enterprise Cloud and GitHub Enterprise Server have different hosting responsibilities.</p>
+<h3 id="skill-1-2-2">Move a change through GitHub Flow</h3>
+<p>Branch from the current default branch, commit the change, open a pull request and use reviews and checks before merging. Push review fixes to the same head branch to update the open request. Remove the merged branch when the team no longer needs it.</p>
+<h3 id="skill-1-2-3">Write a review someone can act on</h3>
+<p>Use fenced code for literal output, task lists for work that can be checked off, and a link to a specific file revision when the evidence should stay stable. Markdown renders descriptions in issues and pull requests so readers can distinguish a quotation from a requested edit.</p>
+<p>In the pull request description below, the reproduction remains literal and the two checks can be marked independently. Attach the fixture or link to its reviewed commit when the file may change.</p><pre><code>Reproduce with:
+
+```text
+report --input receipts.csv
+```
+
+- [ ] Empty IDs are reported
+- [ ] Existing rows keep their ordering</code></pre>
+<h3 id="skill-1-2-4">Select a client for the job</h3>
+<p>Desktop offers a visual local diff, staging, commits and branch operations. Mobile works well for triage, notifications and quick review from a phone. An environment that can execute the project is needed for reproducing build failures.</p>
+<h2 id="case-2">An approaching release on a phone</h2>
+<section class="worked-case"><p>A reviewer sees a notification in transit. It concerns a change to rounding in the client. Which part can they do on Mobile, and what evidence should they obtain before approval?</p><details><summary>Check your reasoning</summary><p>Read the discussion and assign someone to verify the boundary cases from Mobile. In a configured local clone or codespace, run the tests at the PR head revision. Record the cases and result in the PR before approving.</p></details></section>
+<p><a href="https://docs.github.com/en/get-started/using-github/github-flow">GitHub documentation</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-900">GH-900 skills outline</a></p>
+<p>Continue in GitHub Actions. <a href="/courses/github-actions/modules/workflow-events">Select a workflow event and its permissions</a>.</p>

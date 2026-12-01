@@ -1,0 +1,29 @@
+<h2 id="task-1-3">A release with two consumers</h2>
+<section class="worked-case" id="case-1"><p>Build creates a 30 MB archive and a version string. Deploy needs both, while a reviewer needs a one-page test report. Which three delivery mechanisms should build use?</p><details><summary>Work through the decision</summary><p>Upload the archive as an artifact and verify its digest after download. Map the version from a step output to a job output. Append the human-readable report to the job summary. Keep build dependencies in a regenerable cache and match artifact retention to the review window.</p></details></section>
+<h3 id="skill-1-3-1">Keep evidence and accelerators separate</h3>
+<p>Use a cache to accelerate repeated dependency installation and an artifact to deliver a named output or report. Retention for artifacts and logs is bounded by repository or organization settings. The Actions REST API can enumerate and delete eligible artifacts or runs according to a retention policy.</p>
+<h3 id="skill-1-3-2">Choose a transfer mechanism</h3>
+<p>Write small named step outputs to GITHUB_OUTPUT, expose them as job outputs, then read them through needs. Map reusable workflow outputs when crossing the call boundary. For files such as bundles, upload an artifact and download it in the consuming job.</p>
+<p>In this job fragment, the shell writes a named value, the producer promotes it, and the dependent job reads that specific value. A file would need a separate artifact transfer.</p><pre><code>jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+    steps:
+      - id: meta
+        run: echo &quot;version=1.4&quot; &gt;&gt; &quot;$GITHUB_OUTPUT&quot;
+  report:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: echo &quot;$VERSION&quot;</code></pre>
+<h3 id="skill-1-3-3">Write a readable job summary</h3>
+<p>Append Markdown to GITHUB_STEP_SUMMARY in a step to show useful results on the run summary page. Include counts, statuses and links to artifacts. The summary is a presentation surface. Keep machine-readable data in an output or artifact.</p>
+<h3 id="skill-1-3-4">Expose status and gate deployment</h3>
+<p>A workflow badge displays status and can target a branch or event. It does not authorize deployment. A deployment job that names a protected environment must satisfy that environment&#x27;s rules before it receives access to its scoped secrets.</p>
+<h2 id="case-2">Packaging sees an empty version</h2>
+<section class="worked-case"><p>The producer writes VERSION=8 to GITHUB_ENV and prints 8 in the next step. A separate job sees no value. Where did the transfer stop?</p><details><summary>Check your reasoning</summary><p>GITHUB_ENV reached later steps of the same job. Write a named output to GITHUB_OUTPUT, expose it as a job output and declare the producer in the consumer&#x27;s needs. If the producer lives in a callable workflow, expose the workflow output as well.</p></details></section>
+<p><a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs">GitHub documentation</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200">GH-200 skills outline</a></p>
+<p>Continue in GitHub Foundations. <a href="/courses/github-foundations/modules/git-history">Trace a release through Git history</a>.</p>

@@ -1,0 +1,122 @@
+[
+  {
+    "q": "A production rollout must pause for approval before receiving credentials. Which configuration achieves this?",
+    "o": [
+      "An approval after the deployment has already completed",
+      "A deployment job tied to a protected environment",
+      "A manual checklist in an unprotected README"
+    ],
+    "a": 1,
+    "e": "Naming a protected deployment environment allows its rules to gate access to the environment's scoped credentials.",
+    "domain": "security-efficiency",
+    "task": "5.1",
+    "skills": [
+      "5.1.1"
+    ]
+  },
+  {
+    "q": "A release action requests repository write access for a read-only formatting check. What should the reviewer do?",
+    "o": [
+      "Accept because it appears in search",
+      "Give the entire workflow admin access",
+      "Inspect the requested rights and select or configure a narrower implementation"
+    ],
+    "a": 2,
+    "e": "A read-only check has no obvious reason to write to the repository. Inspect the implementation and avoid unrelated privileges.",
+    "domain": "security-efficiency",
+    "task": "5.1",
+    "skills": [
+      "5.1.2"
+    ]
+  },
+  {
+    "q": "A workflow inserts a contributor's title directly into shell source. Which change reduces the risk?",
+    "o": [
+      "Pass the title as data and safely quote its use",
+      "Increase the shell step timeout",
+      "Give the job write access to hide failures"
+    ],
+    "a": 0,
+    "e": "Passing user-controlled text as data avoids generating executable source from that text. Quote and validate it at the consuming boundary.",
+    "domain": "security-efficiency",
+    "task": "5.1",
+    "skills": [
+      "5.1.3"
+    ]
+  },
+  {
+    "q": "Only a final release job needs to write release assets. What token layout fits?",
+    "o": [
+      "Read-only defaults with contents: write on that job",
+      "contents: write in every repository by default",
+      "One personal owner token for every CI job"
+    ],
+    "a": 0,
+    "e": "Grant contents write only on the release job when it needs to publish release assets. Other jobs can retain read access.",
+    "domain": "security-efficiency",
+    "task": "5.1",
+    "skills": [
+      "5.1.4"
+    ]
+  },
+  {
+    "q": "A team wants cloud deploys with no long-lived cloud key stored in GitHub. What should it configure?",
+    "o": [
+      "A permanent access key stored in the repository wiki",
+      "OIDC federation with a tightly scoped cloud role",
+      "A personal token reused as a cloud password"
+    ],
+    "a": 1,
+    "e": "OIDC lets the approved workload exchange its identity for temporary cloud credentials under a cloud-side trust policy.",
+    "domain": "security-efficiency",
+    "task": "5.1",
+    "skills": [
+      "5.1.5"
+    ]
+  },
+  {
+    "q": "A caller wants upgrades to require an explicit code-review diff. Which reference supports that?",
+    "o": [
+      "The action's default branch",
+      "A reviewed full-length commit SHA",
+      "An unqualified latest tag"
+    ],
+    "a": 1,
+    "e": "Moving a branch or tag leaves a full SHA fixed, so adopting a new revision becomes a reviewable change.",
+    "domain": "security-efficiency",
+    "task": "5.1",
+    "skills": [
+      "5.1.6"
+    ]
+  },
+  {
+    "q": "An unreviewed organization starts publishing an action with a familiar name. Which control constrains who can supply runnable actions?",
+    "o": [
+      "The total number of comments on the listing",
+      "An owner or reference allow policy",
+      "A matching action display name"
+    ],
+    "a": 1,
+    "e": "An allow policy can restrict which owner and reference may supply executable actions. A similar display name grants no trust.",
+    "domain": "security-efficiency",
+    "task": "5.1",
+    "skills": [
+      "5.1.7"
+    ]
+  },
+  {
+    "q": "Two archives have the same filename. Which value distinguishes the bytes covered by the attestation?",
+    "o": [
+      "The upload date by itself",
+      "The display name of the job",
+      "The subject digest"
+    ],
+    "a": 2,
+    "e": "The subject digest binds the attestation to a particular sequence of bytes regardless of filename.",
+    "domain": "security-efficiency",
+    "task": "5.1",
+    "skills": [
+      "5.1.8"
+    ]
+  }
+]

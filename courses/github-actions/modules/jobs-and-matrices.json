@@ -1,0 +1,137 @@
+[
+  {
+    "q": "A lint report should upload only after lint fails but other steps should always run normally. Where should its condition live?",
+    "o": [
+      "On every job in the repository",
+      "On the entire workflow trigger",
+      "On the report upload step"
+    ],
+    "a": 2,
+    "e": "Conditioning just the upload step preserves normal execution of the other steps in the job.",
+    "domain": "workflows",
+    "task": "1.2",
+    "skills": [
+      "1.2.1"
+    ]
+  },
+  {
+    "q": "Packaging must wait for two platform builds. Where should their IDs be listed?",
+    "o": [
+      "In the packaging job's needs array",
+      "In the package step's name",
+      "In the cron schedule"
+    ],
+    "a": 0,
+    "e": "The package job must declare both build job IDs in needs to make them prerequisites.",
+    "domain": "workflows",
+    "task": "1.2",
+    "skills": [
+      "1.2.2"
+    ]
+  },
+  {
+    "q": "A shell export works in the producing step but is absent from the next step. What should the producer write to?",
+    "o": [
+      "GITHUB_STEP_SUMMARY",
+      "GITHUB_ENV",
+      "GITHUB_OUTPUT without reading a named step output"
+    ],
+    "a": 1,
+    "e": "The runner reads GITHUB_ENV after the step and exposes the recorded value to subsequent steps.",
+    "domain": "workflows",
+    "task": "1.2",
+    "skills": [
+      "1.2.3"
+    ]
+  },
+  {
+    "q": "A job runs directly on an Ubuntu runner with Postgres exposed on host port 5433. Which endpoint should its tests use?",
+    "o": [
+      "The repository URL on port 5433",
+      "postgres:5433 as a host alias by default",
+      "localhost:5433"
+    ],
+    "a": 2,
+    "e": "The host-side mapping is 5433 to the service's 5432, so the client on the host connects to localhost:5433.",
+    "domain": "workflows",
+    "task": "1.2",
+    "skills": [
+      "1.2.4"
+    ]
+  },
+  {
+    "q": "Two operating systems times three runtimes minus one excluded combination yields how many jobs?",
+    "o": [
+      "Five",
+      "Four",
+      "Six"
+    ],
+    "a": 0,
+    "e": "Two operating systems times three runtimes produces six variants. One excluded pair leaves five.",
+    "domain": "workflows",
+    "task": "1.2",
+    "skills": [
+      "1.2.5"
+    ]
+  },
+  {
+    "q": "Two jobs share precisely the same environment mapping in one workflow file. How can they reuse it?",
+    "o": [
+      "Reference the other job's filesystem",
+      "Put a second document in the run log",
+      "Anchor the first mapping and use an alias for the second"
+    ],
+    "a": 2,
+    "e": "An alias inserts the entire anchored mapping from the same YAML document. This matches the requirement for identical values.",
+    "domain": "workflows",
+    "task": "1.2",
+    "skills": [
+      "1.2.6"
+    ]
+  },
+  {
+    "q": "A job name should show the runtime version selected for this matrix child. Which context supplies it?",
+    "o": [
+      "runner",
+      "secrets",
+      "matrix"
+    ],
+    "a": 2,
+    "e": "The matrix context exposes the selected axis values on this child, so the name can identify the tested runtime.",
+    "domain": "workflows",
+    "task": "1.2",
+    "skills": [
+      "1.2.7"
+    ]
+  },
+  {
+    "q": "A job-level condition must decide whether to allocate a runner. Which values can it use?",
+    "o": [
+      "A file to be created by its final shell step",
+      "Contexts supported at that YAML key",
+      "A variable exported by a shell that has not run"
+    ],
+    "a": 1,
+    "e": "Before a runner is allocated, only the contexts allowed at that key are available. No shell process has created a local value yet.",
+    "domain": "workflows",
+    "task": "1.2",
+    "skills": [
+      "1.2.8"
+    ]
+  },
+  {
+    "q": "A workflow has a misspelled top-level key. What gives fast feedback before committing?",
+    "o": [
+      "Increasing the job timeout",
+      "Actions YAML schema validation",
+      "Keeping logs for longer"
+    ],
+    "a": 1,
+    "e": "Schema validation knows which keys are recognized at a given location and can flag a misspelling while editing.",
+    "domain": "workflows",
+    "task": "1.2",
+    "skills": [
+      "1.2.9"
+    ]
+  }
+]

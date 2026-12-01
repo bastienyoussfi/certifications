@@ -19,3 +19,12 @@ Collected December 1, 2026 using English, United States autocomplete on Google a
 The same exam often produced “cost”, “fee” and “price”. A single page answers those variants with provider figures, local booking guidance and an original exercise. Existing study plans and worked questions already serve preparation and practice-test searches. For SAP-C03, Bing also returned older SAP-C02 suggestions for the seed “SAP-C03 exam”, while Google suggested a direct comparison. The guide dates the transition and maps older material onto the new blueprint. SQLite is a skills workshop and has no certification exam to book.
 
 For follow-up, filter the search performance reports in Google Search Console and Bing Webmaster Tools to these nine exact URLs. Compare impressions, clicks and the actual queries for each URL after indexing. Keep the existing canonical when a new wording asks the same question.
+
+## GitHub certification additions
+
+On December 1, 2026 the following public English autocomplete results informed the two GitHub exam briefs. The briefs give the provider’s testing time and regional booking guidance, distinguish the practice paper length, and include a pacing exercise.
+
+| Published brief | Google prediction | Bing prediction |
+| --- | --- | --- |
+| [GH-900 format, topics and scheduling](https://letsgetcertified.com/guides/github-foundations/exam-format-topics-and-scheduling) | [gh 900 exam how many questions](https://suggestqueries.google.com/complete/search?q=GH-900+exam&client=firefox&hl=en&gl=us) | [gh-900 exam schedule](https://api.bing.com/qsonhs.aspx?type=cb&q=GH-900%20exam) |
+| [GH-200 topics, format and pacing](https://letsgetcertified.com/guides/github-actions/exam-topics-format-and-pacing) | [gh-200 exam topics](https://suggestqueries.google.com/complete/search?q=GH-200+exam&client=firefox&hl=en&gl=us) | [gh-200 exam cost](https://api.bing.com/qsonhs.aspx?type=cb&q=GH-200%20exam) |

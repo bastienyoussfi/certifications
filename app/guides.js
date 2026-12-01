@@ -47,7 +47,7 @@ function guideLinks(entries) {
 
 export function guidesDirectory(ctx, entries) {
   const breadcrumbs = [['Course library', '/courses'], [directoryTitle]];
-  const description = 'Compare certifications, check exam fees and formats, build a study plan and try original practice questions for AWS, Azure, Anthropic and Databricks.';
+  const description = 'Compare certifications, check exam fees and formats, build a study plan and try original practice questions for AWS, Azure, GitHub, Anthropic and Databricks.';
   const plans = entries.filter(entry => entry.kind === 'plan');
   const compare = entries.filter(entry => entry.kind === 'comparison');
   const providers = Map.groupBy(plans, entry => entry.courses[0].provider);

@@ -1,0 +1,34 @@
+<h2 id="task-5-1">A signed binary from the wrong builder</h2>
+<section class="worked-case" id="case-1"><p>A distribution archive verifies cryptographically, but its attestation names a different repository. Production expects the release workflow in the product repository. What should the deployment do?</p><details><summary>Work through the decision</summary><p>Check the archive digest and verify the identity of the source and build workflow against the release policy. Reject the promotion if identity differs. A valid signature can establish who made the statement while leaving the artifact outside the approved release path.</p></details></section>
+<h3 id="skill-5-1-1">Gate a deployment on its environment</h3>
+<p>A job declares the environment it intends to deploy to. Configure required reviewers, allowed branches or tags and other rules on that environment as supported by the plan. The environment&#x27;s secrets become available to the job after the protection rules pass.</p>
+<h3 id="skill-5-1-2">Evaluate an action as a dependency</h3>
+<p>Inspect the publisher, source at the chosen revision, dependency chain, required permissions and release history. A verified publisher label is one signal. Review what the action will receive and how closely its implementation matches the job&#x27;s need.</p>
+<h3 id="skill-5-1-3">Treat event text as input data</h3>
+<p>A pull request title or comment is user-controlled. Pass such data through a defined input or environment variable and quote it appropriately in the shell. Validate expected forms and give jobs only necessary rights. Avoid rendering an event field directly into an executable command.</p>
+<h3 id="skill-5-1-4">Limit the built-in token</h3>
+<p>GITHUB_TOKEN is issued for the job and scoped to the repository subject to effective permissions. Set minimal defaults and elevate only the job that needs more. A personal access token follows its owner&#x27;s grants and lifetime. Use a deliberately scoped alternative when the built-in token cannot meet a cross-repository need.</p>
+<h3 id="skill-5-1-5">Federate a workload identity</h3>
+<p>Configure cloud trust for the intended issuer, audience and subject, such as a particular repository and protected environment. A job with id-token: write can request an OIDC token and exchange it for temporary cloud credentials. Cloud-side policy determines the resulting role.</p>
+<h3 id="skill-5-1-6">Pin the dependency that actually runs</h3>
+<p>A full-length commit SHA fixes a repository action reference to a specific revision. Treat tags, including major versions, as movable unless a specific immutability guarantee covers them. Check publisher and commit provenance before updating the pin.</p>
+<h3 id="skill-5-1-7">Enforce action use policy</h3>
+<p>Restrict permitted action owners or references through organization and repository settings within enterprise limits. Use review rules for changes to workflow files and a documented path for exceptions. A reviewer requirement on deployment is separate from checking which dependency is allowed to execute.</p>
+<h3 id="skill-5-1-8">Verify what was built</h3>
+<p>An artifact attestation binds a digest to information about its build, such as its originating workflow and repository. Generate provenance for the output and verify the artifact against the expected identity before deployment. An attestation does not establish that the source code is free of defects.</p>
+<h2 id="case-2">A role that only production may assume</h2>
+<section class="worked-case"><p>An organization wants cloud deploys with no permanent key in CI. A fork PR can run tests, but only an approved release may assume the production role. Which controls must agree?</p><details><summary>Check your reasoning</summary><p>Keep PR validation read-only. Give the deployment job id-token: write, require the protected environment, and configure the cloud trust policy to match the expected issuer, audience and repository or environment subject. The cloud role grants only the release operation. Review and pin production actions separately.</p></details></section>
+<h2 id="local-lab">Check the bytes and the claimed builder</h2>
+<p>Use Python 3 to model the two decisions that follow signature verification. The local model uses an assumed verified identity and does not itself verify an attestation.</p>
+<pre><code>from hashlib import sha256
+approved = sha256(b&quot;release v1&quot;).digest()
+def accept(content, verified_builder):
+    return sha256(content).digest() == approved and verified_builder == &quot;org/release&quot;
+print(accept(b&quot;release v1&quot;, &quot;org/release&quot;))
+print(accept(b&quot;release v2&quot;, &quot;org/release&quot;))
+print(accept(b&quot;release v1&quot;, &quot;other/build&quot;))</code></pre>
+<details class="lab-answer"><summary>Expected output and interpretation</summary><pre><code>True
+False
+False</code></pre><p>A matching digest alone accepts the wrong producer. A matching builder alone accepts changed bytes. In production, verify the signed provenance before applying either policy check.</p></details>
+<p><a href="https://docs.github.com/en/actions/reference/security/secure-use">GitHub documentation</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200">GH-200 skills outline</a></p>
+<p>Continue in GitHub Foundations. <a href="/courses/github-foundations/modules/access-and-governance">Separate identity, read access and merge authority</a>.</p>

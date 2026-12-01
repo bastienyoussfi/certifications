@@ -1,0 +1,77 @@
+[
+  {
+    "q": "An old dependency tree is restored after the lockfile changes. Which cache input may be missing?",
+    "o": [
+      "The title of the most recent issue",
+      "A hash of the lockfile",
+      "The URL of the job summary"
+    ],
+    "a": 1,
+    "e": "Hashing the lockfile changes the key when dependency inputs change. Otherwise unrelated dependency states may share a cache.",
+    "domain": "security-efficiency",
+    "task": "5.2",
+    "skills": [
+      "5.2.1"
+    ]
+  },
+  {
+    "q": "A developer pushes five updates to one review branch rapidly. How can CI avoid finishing obsolete validations?",
+    "o": [
+      "Disable every future workflow on the repository",
+      "Use a branch-specific concurrency group with cancellation for superseded runs",
+      "Group every production release and branch into one cancellation set"
+    ],
+    "a": 1,
+    "e": "Group previews per branch and cancel superseded work only within the intended group. This avoids disrupting unrelated releases.",
+    "domain": "security-efficiency",
+    "task": "5.2",
+    "skills": [
+      "5.2.2"
+    ]
+  },
+  {
+    "q": "A team wants separate dependency caches for two runtime versions. Which field should express the distinction?",
+    "o": [
+      "The workflow badge branch parameter",
+      "The human-readable step name alone",
+      "The cache key"
+    ],
+    "a": 2,
+    "e": "Include the compatibility inputs such as OS, runtime and lockfile digest in a dependency cache key. Keep release evidence as artifacts with a retention period suited to review. Use the REST API to inventory storage before deleting by age or ID.",
+    "domain": "security-efficiency",
+    "task": "5.2",
+    "skills": [
+      "5.2.1"
+    ]
+  },
+  {
+    "q": "Which kind of workflow is least appropriate for cancellation solely because a new feature branch validation arrived?",
+    "o": [
+      "An obsolete preview for an earlier commit on that same branch",
+      "A superseded unneeded draft validation",
+      "An approved, independent production release"
+    ],
+    "a": 2,
+    "e": "Measure queue delay separately from execution duration. Use concurrency groups to cancel superseded validation runs when safe, cap large matrices during peak load, and cache expensive stable inputs. Protect mandatory release builds and evidence from aggressive cancellation.",
+    "domain": "security-efficiency",
+    "task": "5.2",
+    "skills": [
+      "5.2.2"
+    ]
+  },
+  {
+    "q": "A cache contains dependencies while an artifact contains the signed build. Which resource is necessary for reviewing the exact distributed bytes?",
+    "o": [
+      "The name of the runner",
+      "Any cache with a matching prefix",
+      "The identified signed artifact"
+    ],
+    "a": 2,
+    "e": "Include the compatibility inputs such as OS, runtime and lockfile digest in a dependency cache key. Keep release evidence as artifacts with a retention period suited to review. Use the REST API to inventory storage before deleting by age or ID.",
+    "domain": "security-efficiency",
+    "task": "5.2",
+    "skills": [
+      "5.2.1"
+    ]
+  }
+]

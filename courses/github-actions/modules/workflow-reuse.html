@@ -1,0 +1,16 @@
+<h2 id="task-2-3">Three types of reuse in one project</h2>
+<section class="worked-case" id="case-1"><p>Teams need an editable CI skeleton, identical setup steps around their own commands and a centrally versioned two-job release process. Which mechanism belongs at each boundary?</p><details><summary>Work through the decision</summary><p>Offer the skeleton as an organization starter. Package the setup as a composite action used in a step. Put the release process in a reusable workflow called by a job. Record each pin and assign an owner for reviewing upgrades.</p></details></section>
+<h3 id="skill-2-3-1">Call shared workflow logic</h3>
+<p>A reusable workflow declares workflow_call and can contain multiple jobs. A caller job uses the path to the workflow file, with an explicit reference for an external repository. The called workflow executes in the caller&#x27;s context under a permissions ceiling set by that call.</p>
+<h3 id="skill-2-3-2">Share nonpublic templates deliberately</h3>
+<p>An organization can distribute starter workflow templates through its .github repository in workflow-templates, with a matching properties file for discovery. The visibility of the template source and consumer&#x27;s access matter. Keep sensitive values out of the starter because the resulting workflow is copied.</p>
+<h3 id="skill-2-3-3">Adapt a starter to a project</h3>
+<p>The chooser copies a starter into .github/workflows. Match its events, working directory, runtime and test command to the consuming repository. Future edits to the starter do not automatically update copies already installed.</p>
+<h3 id="skill-2-3-4">Choose the reuse boundary</h3>
+<p>Starter templates copy a file once. Reusable workflows own whole jobs invoked as a job. Composite actions bundle steps and are invoked as a step in the caller&#x27;s job. Choose the boundary by asking who owns updates and where the runner and neighboring steps belong.</p>
+<h3 id="skill-2-3-5">Pause future runs without erasing the definition</h3>
+<p>Disable a workflow to stop future triggers temporarily while keeping its definition available to re-enable. Removing its YAML changes what the repository defines. Deleting a particular run removes that run&#x27;s evidence and does not disable future events.</p>
+<h2 id="case-2">Pausing a noisy job</h2>
+<section class="worked-case"><p>A vendor pauses its sandbox for one day. The test integration should resume automatically after maintainers restore it, and its definition and historical evidence should remain. What should they do?</p><details><summary>Check your reasoning</summary><p>Disable the affected workflow temporarily and record when to re-enable it. Check whether any branch requires its status before merging. Deleting a past run affects evidence and does nothing to prevent the next event.</p></details></section>
+<p><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations">GitHub documentation</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200">GH-200 skills outline</a></p>
+<p>Continue in GitHub Foundations. <a href="/courses/github-foundations/modules/repository-maintenance">Set up a repository others can maintain</a>.</p>

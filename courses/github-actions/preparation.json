@@ -1,0 +1,141 @@
+{
+  "label": "GH-200",
+  "published": "2026-12-01",
+  "summary": "Prepare for GH-200 by debugging a CI pipeline, packaging a reusable action and tracing a protected release. Work through every skill group and two timed papers.",
+  "introduction": "Use one pipeline as a case study. Start with a PR check, add a build matrix and a release job, then explain which runner, identity and artifact the release will use. Predict a concrete observation at each boundary.",
+  "startingPoint": "Read the workflow-events lesson, then sketch a run with two independent tests and a packaging job. If you already know the scheduling graph, begin with the outputs and artifacts exercise.",
+  "schedule": "Spend one session designing and troubleshooting the matrix, a second writing an action contract, and a third on enterprise access, runners and release trust. Take the first paper in a separate sitting. Recreate two missed failures before taking the second.",
+  "resources": "Use the full video review for events, runners and custom actions. Use the current outline and GitHub Docs for reusable workflows, anchors, action policies, short-lived cloud identity and attestations.",
+  "review": "Classify each missed item by event, job, runner, identity or output. Record one piece of evidence that would prove your diagnosis, such as a skipped job condition, missing output mapping or unexpected build identity.",
+  "practiceIntro": "These three original scenarios follow a build across boundaries. Trace the scheduler, the artifact and the permissions independently before opening the answers.",
+  "steps": [
+    {
+      "id": "jobs-and-matrices",
+      "module": "jobs-and-matrices",
+      "title": "Predict the matrix first",
+      "body": "Use the Python matrix lab to enumerate each pair. Change one exclusion and then the limit on parallel jobs. Write down which edit changes total work and which changes only how it is scheduled."
+    },
+    {
+      "id": "run-evidence",
+      "module": "run-evidence",
+      "title": "Recover a specific build",
+      "body": "Choose two runs with the same artifact name. Write a review receipt containing the commit, run, attempt and artifact identity. Decide how you would recover evidence if an upload step was skipped."
+    },
+    {
+      "id": "release-trust",
+      "module": "release-trust",
+      "title": "Draw the release trust chain",
+      "body": "Trace a protected environment, an approved workflow, an OIDC trust relationship and the digest of a package. Explain what each condition checks before production receives the artifact."
+    }
+  ],
+  "cases": [
+    {
+      "id": "runner-capacity",
+      "topic": "Scheduling a mixed fleet",
+      "module": "runner-fleets",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      },
+      "question": "Two release runners have x64 CPUs, and two research runners have GPUs. A release-only job requests both x64 and gpu. Which action addresses the queue without widening repository access?",
+      "options": [
+        "Raise its job timeout",
+        "Drop the release group restriction",
+        "Provide an approved runner in the release group with both required capabilities"
+      ],
+      "answer": 2,
+      "reason": "Runner group access and label matching both apply. Timing out later cannot make an ineligible runner eligible. Keep the release boundary and provision the actual capability.",
+      "variant": "If a compatible release runner is already present, check its online state and current jobs before adding capacity."
+    },
+    {
+      "id": "artifact-identity",
+      "topic": "Approve the same bytes",
+      "module": "run-evidence",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      },
+      "question": "Both run 81 and run 82 upload report.zip. An auditor approved run 81 before the branch moved. What should the deployment record?",
+      "options": [
+        "Only the name report.zip",
+        "The approved run, revision and verified artifact digest",
+        "Whichever file has the latest upload timestamp"
+      ],
+      "answer": 1,
+      "reason": "The run and revision locate the build and the digest binds the reviewed bytes. A repeated name and a mutable branch cannot establish that the release matches approval.",
+      "variant": "If provenance names another source repository, check the expected builder policy even if the file digest matches."
+    },
+    {
+      "id": "config-boundary",
+      "topic": "A reusable workflow loses its version",
+      "module": "outputs-and-artifacts",
+      "lessonSection": {
+        "id": "case-2",
+        "label": "Worked lesson case"
+      },
+      "question": "Inside a callable workflow, the producing job exposes its version. The calling workflow sees an empty result. Which link should be examined next?",
+      "options": [
+        "The called workflow’s workflow_call output mapping",
+        "The package cache expiry",
+        "The color of the README status badge"
+      ],
+      "answer": 0,
+      "reason": "An inner job output must cross the callable workflow interface before a caller can consume it. Trace the step output, job output, workflow output and consumer reference in sequence.",
+      "variant": "If the value is a binary archive, identify the uploaded artifact instead of passing the file as a string."
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-topics-format-and-pacing",
+    "published": "2026-12-01",
+    "reviewed": "2026-12-01",
+    "title": "GH-200 exam topics, format and pacing",
+    "summary": "GitHub Actions allows 100 minutes. Workflow authoring and enterprise management each carry 20–25%. Each independent practice paper here contains 68 scored questions.",
+    "scope": "English January 2026 skills outline. Fees depend on the proctoring country or region.",
+    "leadSources": [
+      "testing-time",
+      "exam-topics"
+    ],
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is the GH-200 assessment?",
+        "answer": "The official credential page gives 100 minutes. That is also the limit for each of our original 68-item papers. Treat the item count here as a practice design choice.",
+        "sourceLabel": "GitHub Actions exam details",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-actions/"
+      },
+      {
+        "id": "exam-topics",
+        "question": "What does the GH-200 outline cover?",
+        "answer": "Workflow authoring and enterprise management each account for 20–25%, troubleshooting and action authoring each for 15–20%, and secure, efficient automation for 10–15%.",
+        "sourceLabel": "GH-200 skills outline",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200"
+      },
+      {
+        "id": "exam-booking",
+        "question": "Where can I check the price and book?",
+        "answer": "Use the credential page to choose the proctoring country or region and schedule through its booking link. Try the provider’s exam sandbox to familiarize yourself with the assessment interface.",
+        "sourceLabel": "GitHub Actions scheduling",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-actions/"
+      }
+    ],
+    "heading": "Rehearse a release incident under time pressure",
+    "intro": "A release job queued for ten minutes, ran for two minutes and produced an archive with the expected name. Each observation answers a different exam question.",
+    "steps": [
+      {
+        "heading": "Explain the queue",
+        "module": "runner-fleets",
+        "body": "Check the required group, labels, online state and available capacity before tuning slow commands. A job that has no assigned runner has not begun executing its shell steps."
+      },
+      {
+        "heading": "Prove which build produced the archive",
+        "module": "release-trust",
+        "body": "Trace the approved source identity, revision and digest before authorizing deployment. A familiar filename does not establish provenance."
+      }
+    ],
+    "worked": {
+      "title": "Choose a checkpoint on a 68-question mock",
+      "prompt": "You reserve 15 minutes for reviewing flagged items. When should you reach question 34 if you want to maintain an even first pass?",
+      "answer": "You have 85 first-pass minutes. Half of 68 questions is 34, so the halfway checkpoint falls at 42 minutes 30 seconds. Distinguish questions that need a short calculation from ones awaiting a policy or permission decision."
+    }
+  }
+}

@@ -1,0 +1,1082 @@
+[
+  {
+    "q": "A central fix must reach callers when they deliberately update the pinned version, without editing a copied body. What should they reference?",
+    "o": [
+      "A versioned reusable component",
+      "A sample file pasted into an issue",
+      "A one-time copied starter with no reference"
+    ],
+    "a": 0,
+    "e": "Callers can adopt an explicit version of a shared component. A pasted starter body has no live reference to its original.",
+    "domain": "troubleshooting",
+    "task": "2.3",
+    "skills": [
+      "2.3.4"
+    ]
+  },
+  {
+    "q": "A downstream validation reads an empty named output from a composite action. Which two producer-side links matter?",
+    "o": [
+      "The output is named only in release notes",
+      "The inner step appends text only to its job summary",
+      "The inner step writes the key to GITHUB_OUTPUT",
+      "The action maps that identified step's output to its public output"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Workflow commands and environment files communicate with the runner. Write a step's simple outputs to GITHUB_OUTPUT. Expose a composite output through its metadata by referencing the identified inner step. For a JavaScript action, the Actions toolkit can set outputs and signal failure.",
+    "domain": "custom-actions",
+    "task": "3.2",
+    "skills": [
+      "3.2.2"
+    ]
+  },
+  {
+    "q": "A team wants install acceleration even if yesterday's cache expires. What property must the build retain?",
+    "o": [
+      "It requires the cache as the only source of packages",
+      "It treats an expired cache as a signed release",
+      "It can restore dependencies from authoritative inputs on a cache miss"
+    ],
+    "a": 2,
+    "e": "A cache is replaceable. A miss must lead to a correct dependency install from the authoritative manifest and lockfile.",
+    "domain": "workflows",
+    "task": "1.3",
+    "skills": [
+      "1.3.1"
+    ]
+  },
+  {
+    "q": "A copied internal template will become visible to repository collaborators. What belongs in it instead of a credential value?",
+    "o": [
+      "A base64 copy of the token",
+      "The plaintext API token",
+      "A reference to a separately provisioned secret"
+    ],
+    "a": 2,
+    "e": "Starter contents are copied. Reference the destination repository or environment's own secret so the credential is provisioned separately.",
+    "domain": "troubleshooting",
+    "task": "2.3",
+    "skills": [
+      "2.3.2"
+    ]
+  },
+  {
+    "q": "A reporter sees a screenshot in one run but another run exposes only logs. What should they check?",
+    "o": [
+      "Whether an artifact upload step ran in the second run",
+      "Whether every workflow has a screenshot by default",
+      "Whether the repo is followed by the reporter"
+    ],
+    "a": 0,
+    "e": "Artifacts appear only if the workflow actually uploads the files. A failed, skipped or empty upload can explain the absence.",
+    "domain": "troubleshooting",
+    "task": "2.2",
+    "skills": [
+      "2.2.1"
+    ]
+  },
+  {
+    "q": "A maintainer prepares a public action for external users. Which two details help readers judge whether to adopt it?",
+    "o": [
+      "Its required permissions and supported runtimes",
+      "The number of unrelated projects in the organization",
+      "A concrete usage example using its public interface",
+      "The maintainer's personal notification settings"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "For public Marketplace distribution, meet GitHub's listing requirements, supply suitable action metadata, documentation and a release, and follow the publish-to-Marketplace flow. A listing improves discoverability. Consumers still need to review the code and permissions.",
+    "domain": "custom-actions",
+    "task": "3.3",
+    "skills": [
+      "3.3.2"
+    ]
+  },
+  {
+    "q": "A consumer wants a documented upstream release but also an immutable revision reference. Which two records should it keep?",
+    "o": [
+      "The upstream release and change notes reviewed",
+      "The full commit SHA used in its workflow",
+      "Only a mutable main reference",
+      "Only a screenshot of Marketplace search"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Preserve a published revision's meaning. Use semantic versioning to communicate compatible changes and breaking interfaces, publish release notes, and test upgrades against representative callers. A full-SHA pin gives a consumer an explicit review point even if a major tag moves.",
+    "domain": "custom-actions",
+    "task": "3.3",
+    "skills": [
+      "3.3.3"
+    ]
+  },
+  {
+    "q": "An environment is approved, yet publishing fails for lack of package permission. What remains independently required?",
+    "o": [
+      "A credential scoped for the package operation",
+      "Another approval automatically granting every permission",
+      "A new workflow badge"
+    ],
+    "a": 0,
+    "e": "Environment approval authorizes proceeding through that gate. It does not add a package permission that the publishing credential lacks.",
+    "domain": "security-efficiency",
+    "task": "5.1",
+    "skills": [
+      "5.1.1"
+    ]
+  },
+  {
+    "q": "A maintainer wants callers to assess a new major version safely. What should accompany its release?",
+    "o": [
+      "A changed badge with no documentation",
+      "Migration notes and a tested example using the new interface",
+      "Removal of all previous source history"
+    ],
+    "a": 1,
+    "e": "A tested migration illustrates the new contract and gives consumers evidence for planning their upgrade.",
+    "domain": "custom-actions",
+    "task": "3.3",
+    "skills": [
+      "3.3.3"
+    ]
+  },
+  {
+    "q": "A custom VM image accelerates builds but a security patch is pending. What becomes the image owner's responsibility?",
+    "o": [
+      "Rebuild, validate and roll out the patched image",
+      "Ask consumers to extend artifact retention",
+      "Wait for GitHub-hosted image patches to propagate into the custom image automatically"
+    ],
+    "a": 0,
+    "e": "The owner must publish and validate an updated custom image and ensure the fleet actually uses it.",
+    "domain": "enterprise",
+    "task": "4.2",
+    "skills": [
+      "4.2.4"
+    ]
+  },
+  {
+    "q": "A release workflow correctly matches tag pushes but receives a permission error when publishing. What two independent facts should the owner check?",
+    "o": [
+      "The event matched and the publishing job has its required scope",
+      "The default branch has a milestone and the run has a name",
+      "The workflow and the release have identical display names"
+    ],
+    "a": 0,
+    "e": "Matching a tag makes the workflow eligible. The credential still needs the required authority to publish.",
+    "domain": "workflows",
+    "task": "1.1",
+    "skills": [
+      "1.1.2"
+    ]
+  },
+  {
+    "q": "A workflow needs access to a second private repository. What should a maintainer check before choosing a credential?",
+    "o": [
+      "The cross-repository scope and least privileges required",
+      "Only whether the first job passed tests",
+      "Whether both repositories use the same icon"
+    ],
+    "a": 0,
+    "e": "A built-in token is scoped to its repository. Examine the actual cross-repository operation before provisioning a narrowly scoped alternative.",
+    "domain": "security-efficiency",
+    "task": "5.1",
+    "skills": [
+      "5.1.4"
+    ]
+  },
+  {
+    "q": "What does id-token: write grant by itself?",
+    "o": [
+      "Permission to push code to every repository",
+      "Administrative rights on the cloud account",
+      "Permission to request an OIDC token"
+    ],
+    "a": 2,
+    "e": "The permission permits requesting an OIDC token. The cloud trust relationship and role supply any resulting cloud privileges.",
+    "domain": "security-efficiency",
+    "task": "5.1",
+    "skills": [
+      "5.1.5"
+    ]
+  },
+  {
+    "q": "A maintainer wants to inspect the branch name during debugging. What is the narrowest useful log entry?",
+    "o": [
+      "The specific nonsecret ref field",
+      "Every environment variable on the runner",
+      "A dump of the entire github context"
+    ],
+    "a": 0,
+    "e": "Logging the specific ref supplies the desired evidence without exposing unrelated context values or credentials.",
+    "domain": "workflows",
+    "task": "1.2",
+    "skills": [
+      "1.2.8"
+    ]
+  },
+  {
+    "q": "A contractor can see logs of a run that uses an internal reusable component. What should its publisher review?",
+    "o": [
+      "Whether cron runs at midnight",
+      "What information is exposed in shared run output",
+      "The public README word count"
+    ],
+    "a": 1,
+    "e": "Review output visible through the caller's run. Private component source does not automatically make data printed in logs private to its owner.",
+    "domain": "enterprise",
+    "task": "4.1",
+    "skills": [
+      "4.1.2"
+    ]
+  },
+  {
+    "q": "Changing runs-on labels did not change a service's firewall. Why?",
+    "o": [
+      "Scheduling eligibility and network authorization are separate",
+      "Runner labels automatically allocate public IPs",
+      "Every hosted runner shares one permanent IP"
+    ],
+    "a": 0,
+    "e": "Labels choose eligible machines. Firewall and allow-list rules govern whether those machines can reach the service.",
+    "domain": "enterprise",
+    "task": "4.2",
+    "skills": [
+      "4.2.2"
+    ]
+  },
+  {
+    "q": "Before tightening an organization allow list, what reduces unintended outages?",
+    "o": [
+      "Inventory action references including nested reusable dependencies",
+      "Delete all prior run logs",
+      "Pilot only workflows that have no external actions"
+    ],
+    "a": 0,
+    "e": "Inventory direct and nested references and exercise important workflows under the new restriction. Otherwise a shared dependency can break many callers.",
+    "domain": "enterprise",
+    "task": "4.1",
+    "skills": [
+      "4.1.3"
+    ]
+  },
+  {
+    "q": "A workflow appears in the run list but one job is gray and skipped. Which condition can explain the skipped job?",
+    "o": [
+      "The workflow file was necessarily absent",
+      "Its job-level if evaluated to false",
+      "The repository has no permissions settings"
+    ],
+    "a": 1,
+    "e": "A skipped job can belong to a real run whose condition evaluated to false. An absent workflow file would not explain that job record.",
+    "domain": "troubleshooting",
+    "task": "2.1",
+    "skills": [
+      "2.1.1"
+    ]
+  },
+  {
+    "q": "A manual input selects staging or production. What enforces this limited operator choice in the dispatch UI?",
+    "o": [
+      "A choice input with listed options",
+      "A timeout defined on the first step",
+      "An unrestricted description string"
+    ],
+    "a": 0,
+    "e": "A choice input constrains the displayed dispatch options. The deployment still needs its separate authorization policy.",
+    "domain": "workflows",
+    "task": "1.1",
+    "skills": [
+      "1.1.3"
+    ]
+  },
+  {
+    "q": "A job waits despite three idle runners. Which two criteria must its assigned runner meet?",
+    "o": [
+      "Match all requested labels",
+      "Have the most disk space in the enterprise regardless of group",
+      "Be the last runner registered",
+      "Be eligible under the selected runner group"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "Runner groups limit which repositories or workflows may use a fleet. Labels express capabilities. A selected runner must be online and eligible for the group and all required labels. A queued job with idle machines may indicate a mismatch rather than insufficient total machines.",
+    "domain": "enterprise",
+    "task": "4.2",
+    "skills": [
+      "4.2.3"
+    ]
+  },
+  {
+    "q": "One team needs a central two-job pipeline and another wants three reusable steps in its existing job. Which two boundaries fit?",
+    "o": [
+      "Reusable workflow for the multi-job pipeline",
+      "Composite action for reusable steps",
+      "Composite action for independent runner allocation per internal job",
+      "Starter copies for centrally applied changes without updates"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Starter templates copy a file once. Reusable workflows own whole jobs invoked as a job. Composite actions bundle steps and are invoked as a step in the caller's job. Choose the boundary by asking who owns updates and where the runner and neighboring steps belong.",
+    "domain": "troubleshooting",
+    "task": "2.3",
+    "skills": [
+      "2.3.4"
+    ]
+  },
+  {
+    "q": "A retired workflow should disappear from the repository's current definition through code review. Which change fits?",
+    "o": [
+      "Delete the most recent artifact",
+      "Remove its workflow file in a reviewed commit",
+      "Clear the project's Done items"
+    ],
+    "a": 1,
+    "e": "Removing the YAML through a reviewed change removes that workflow from the current revision while preserving Git history.",
+    "domain": "troubleshooting",
+    "task": "2.3",
+    "skills": [
+      "2.3.5"
+    ]
+  },
+  {
+    "q": "A called workflow computes a tag, but its caller sees no output. Which boundary might still be missing?",
+    "o": [
+      "The workflow_call output mapping from a job output",
+      "A cache version bump alone",
+      "A deployment environment on the caller to inherit the variable"
+    ],
+    "a": 0,
+    "e": "The callable interface must expose the called job's output. Publishing it only inside that job leaves the caller without the named result.",
+    "domain": "workflows",
+    "task": "1.3",
+    "skills": [
+      "1.3.2"
+    ]
+  },
+  {
+    "q": "A production job sees a different value than the repository-level secret with the same name. Which store should be inspected?",
+    "o": [
+      "The production environment's secret",
+      "The visible workflow badge",
+      "The issue form's default value"
+    ],
+    "a": 0,
+    "e": "Environment-level secrets can take precedence over a repository secret with the same name in jobs that target that environment.",
+    "domain": "enterprise",
+    "task": "4.3",
+    "skills": [
+      "4.3.1"
+    ]
+  },
+  {
+    "q": "A summary job was skipped after its prerequisite failed. What should its author review?",
+    "o": [
+      "Whether steps in the skipped job used continue-on-error",
+      "The job's status condition and upstream result",
+      "Whether max-parallel was set on a different matrix"
+    ],
+    "a": 1,
+    "e": "Upstream failure makes normal downstream execution ineligible. A diagnostics job needs an intentional status condition.",
+    "domain": "workflows",
+    "task": "1.2",
+    "skills": [
+      "1.2.2"
+    ]
+  },
+  {
+    "q": "A team updates the SHA to a suggested new release. What should they verify before merging?",
+    "o": [
+      "The commit belongs to the intended upstream release and its changes are acceptable",
+      "That the version tag has the expected spelling, without checking its target",
+      "That the suggested SHA exists in any fork of the project"
+    ],
+    "a": 0,
+    "e": "Check the relationship to the intended upstream release and review the diff before approving the new code.",
+    "domain": "security-efficiency",
+    "task": "5.1",
+    "skills": [
+      "5.1.6"
+    ]
+  },
+  {
+    "q": "An enterprise allows one vendor's actions but a consumer still cannot call a private internal workflow. Which two access decisions may be independent?",
+    "o": [
+      "Whether the caller's author personally has access, regardless of workflow access policy",
+      "Permission to use the action or workflow under the consumer policy",
+      "Whether an artifact uses the same basename",
+      "Permission granted by the private repository hosting the workflow"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "A consuming repository must be allowed to use a component, and a private provider must allow that consumer to access it. Enterprise policies can constrain what is available lower down. Check all applicable layers before widening any grant.",
+    "domain": "enterprise",
+    "task": "4.1",
+    "skills": [
+      "4.1.2"
+    ]
+  },
+  {
+    "q": "A composite run step fails validation because its execution shell is unspecified. Which field should its author add?",
+    "o": [
+      "A release tag on each output",
+      "shell on the run step",
+      "An organization-level billing contact"
+    ],
+    "a": 1,
+    "e": "A run step inside a composite action declares the shell it expects. Version labels do not fix a missing shell declaration.",
+    "domain": "custom-actions",
+    "task": "3.2",
+    "skills": [
+      "3.2.1"
+    ]
+  },
+  {
+    "q": "A bot must download artifacts from a private repository. What should its owner check before granting more privileges?",
+    "o": [
+      "Whether it has the needed repository and Actions read access",
+      "Whether the runner is the most expensive size",
+      "Whether it has contents write access but no Actions read permission"
+    ],
+    "a": 0,
+    "e": "Private artifacts require appropriate access to the repository and Actions data. Grant only the capability the bot needs.",
+    "domain": "troubleshooting",
+    "task": "2.2",
+    "skills": [
+      "2.2.2"
+    ]
+  },
+  {
+    "q": "A project needs its own editable CI definition as a starting point. Which mechanism best fits?",
+    "o": [
+      "An immutable central workflow with no caller customization",
+      "A starter workflow",
+      "A status badge"
+    ],
+    "a": 1,
+    "e": "The purpose of a starter is to give the consumer an editable initial definition they can maintain independently.",
+    "domain": "troubleshooting",
+    "task": "2.3",
+    "skills": [
+      "2.3.3"
+    ]
+  },
+  {
+    "q": "A vetted action updates its dependencies before a proposed pin update. What needs review?",
+    "o": [
+      "Only the new release's name",
+      "Changes between the reviewed commits including dependencies",
+      "The number of issue reactions"
+    ],
+    "a": 1,
+    "e": "A pin update selects a different revision. Review the code and dependencies that change even if the publisher is the same.",
+    "domain": "security-efficiency",
+    "task": "5.1",
+    "skills": [
+      "5.1.2"
+    ]
+  },
+  {
+    "q": "A reusable release job needs one input for the deployment target. Where should the owner define it?",
+    "o": [
+      "In a status badge query parameter",
+      "Only in a screenshot of the setup page",
+      "In the called workflow's workflow_call interface"
+    ],
+    "a": 2,
+    "e": "workflow_call defines the input contract of the centrally maintained workflow. The caller supplies the target through that interface.",
+    "domain": "enterprise",
+    "task": "4.1",
+    "skills": [
+      "4.1.1"
+    ]
+  },
+  {
+    "q": "Can an alias in deploy.yml resolve an anchor defined solely in test.yml?",
+    "o": [
+      "Yes, whenever they use the same default branch",
+      "Yes, if the workflows share a runner label",
+      "No, the names belong to one YAML document"
+    ],
+    "a": 2,
+    "e": "An anchor name exists only within the document containing its definition. Sharing a runner label gives no cross-file YAML scope.",
+    "domain": "workflows",
+    "task": "1.2",
+    "skills": [
+      "1.2.6"
+    ]
+  },
+  {
+    "q": "A commenter supplies a value that the job only needs to display. What execution privilege should that value receive?",
+    "o": [
+      "None, handle it as ordinary text",
+      "Permission to define the next shell command",
+      "The same authority as the publisher"
+    ],
+    "a": 0,
+    "e": "A value used for display needs no command or publishing authority. Keep it as data through the entire path.",
+    "domain": "security-efficiency",
+    "task": "5.1",
+    "skills": [
+      "5.1.3"
+    ]
+  },
+  {
+    "q": "A workflow file passes code review but the selected action is blocked at runtime. Which two checks are independent?",
+    "o": [
+      "Repository visibility and whether the PR uses squash merge",
+      "Cache age and trigger timestamp",
+      "Workflow change approval and the effective Actions usage policy"
+    ],
+    "a": 2,
+    "e": "Review governs changing the workflow file. The effective usage policy independently governs executing its selected dependencies.",
+    "domain": "security-efficiency",
+    "task": "5.1",
+    "skills": [
+      "5.1.7"
+    ]
+  },
+  {
+    "q": "What should occur before promoting a downloaded binary?",
+    "o": [
+      "Verify its provenance and digest against the release policy",
+      "Rewrite its hash in a spreadsheet to match",
+      "Remove the attestation after uploading"
+    ],
+    "a": 0,
+    "e": "Verification should bind the exact release bytes to an accepted source and build identity before promotion.",
+    "domain": "security-efficiency",
+    "task": "5.1",
+    "skills": [
+      "5.1.8"
+    ]
+  },
+  {
+    "q": "Who must patch the OS of a long-lived self-hosted runner?",
+    "o": [
+      "The maintainer of the checkout action",
+      "The contributor opening a pull request",
+      "Its operator"
+    ],
+    "a": 2,
+    "e": "The organization operating a self-hosted machine is responsible for host maintenance and patching.",
+    "domain": "enterprise",
+    "task": "4.2",
+    "skills": [
+      "4.2.1"
+    ]
+  },
+  {
+    "q": "An action's release tag may be updated by its publisher. What identifies the exact reviewed repository revision in a consumer?",
+    "o": [
+      "The full commit SHA",
+      "Only its Marketplace title",
+      "Only the publisher's handle"
+    ],
+    "a": 0,
+    "e": "A full SHA identifies the action code exactly. A branch, tag or Marketplace name alone can refer to changing content.",
+    "domain": "custom-actions",
+    "task": "3.1",
+    "skills": [
+      "3.1.1"
+    ]
+  },
+  {
+    "q": "A deploy job expects an environment variable written by a different job. Which boundary must the design cross explicitly?",
+    "o": [
+      "The repository description",
+      "The line break in the workflow name",
+      "The job boundary using a declared output or artifact"
+    ],
+    "a": 2,
+    "e": "Another job has its own environment. Publish a job output for a scalar or transfer a file as an artifact.",
+    "domain": "workflows",
+    "task": "1.2",
+    "skills": [
+      "1.2.3"
+    ]
+  },
+  {
+    "q": "A migration moves a runner fleet to another subnet. Which two settings might need coordinated updates?",
+    "o": [
+      "Routes from the fleet to its dependent services",
+      "Workflow input descriptions stored in the repository",
+      "Project status columns",
+      "Service-side allow lists for the approved egress range"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "Routing to a runner does not grant network access. Verify outbound connectivity to GitHub and authorized service endpoints. For a service behind an IP allow list, choose an approved networking configuration or runner with controlled egress. Avoid assuming that ordinary hosted addresses are fixed.",
+    "domain": "enterprise",
+    "task": "4.2",
+    "skills": [
+      "4.2.2"
+    ]
+  },
+  {
+    "q": "A rerun passed without any code change. Which conclusion is warranted?",
+    "o": [
+      "The code has now proven correct on every platform",
+      "The original failure could never recur",
+      "The failure may depend on transient state and deserves evidence"
+    ],
+    "a": 2,
+    "e": "A successful retry indicates that some relevant state may have changed. It does not erase the first attempt or establish its cause.",
+    "domain": "troubleshooting",
+    "task": "2.1",
+    "skills": [
+      "2.1.2"
+    ]
+  },
+  {
+    "q": "A private reusable workflow is approved for two internal repositories. Which two reviews limit accidental disclosure?",
+    "o": [
+      "Confirm only intended consumers can call it",
+      "Inspect the information exposed through run logs",
+      "Assume access to one approved consumer can never expose logs to its collaborators",
+      "Assume private source makes printed credentials invisible to callers"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "A consuming repository must be allowed to use a component, and a private provider must allow that consumer to access it. Enterprise policies can constrain what is available lower down. Check all applicable layers before widening any grant.",
+    "domain": "enterprise",
+    "task": "4.1",
+    "skills": [
+      "4.1.2"
+    ]
+  },
+  {
+    "q": "An action exits with a nonzero status and subsequent normal steps are skipped. Which evidence should be preserved?",
+    "o": [
+      "Only the workflow author's bio",
+      "The first error and exit status in that action's log",
+      "Only the timestamps of downstream skipped jobs"
+    ],
+    "a": 1,
+    "e": "The exit status and first failing command show where the original error occurred. Later skipped operations did not execute.",
+    "domain": "custom-actions",
+    "task": "3.1",
+    "skills": [
+      "3.1.2"
+    ]
+  },
+  {
+    "q": "An alias copies an environment mapping into another job. Where should a reviewer look to find all copied variables?",
+    "o": [
+      "At the most recent artifact",
+      "In the secrets audit log alone",
+      "At the node labeled by that anchor in the same document"
+    ],
+    "a": 2,
+    "e": "The anchor definition shows exactly which entries its alias inserts into the job.",
+    "domain": "troubleshooting",
+    "task": "2.1",
+    "skills": [
+      "2.1.3"
+    ]
+  },
+  {
+    "q": "An audit finds default workflow write access in many repositories. Which two steps support a least-privilege rollout?",
+    "o": [
+      "Remove every test capable of exposing a permission error",
+      "Set an appropriate organization baseline where permitted",
+      "Grant every contributor an admin token instead",
+      "Explicitly grant needed privileges only on jobs that require them"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "Organization Actions settings govern allowed actions, default GITHUB_TOKEN permissions and other workflow defaults within enterprise constraints. Document approved owners or specific references and exceptions. Test policy changes against representative builds to surface blocked dependencies.",
+    "domain": "enterprise",
+    "task": "4.1",
+    "skills": [
+      "4.1.3"
+    ]
+  },
+  {
+    "q": "A Marketplace listing looks relevant to a release workflow. Which review remains necessary?",
+    "o": [
+      "Inspect the specific action revision and access it needs",
+      "Assume the listing grants a security guarantee",
+      "Grant every repository permission to satisfy unknown needs"
+    ],
+    "a": 0,
+    "e": "A listing is a discovery mechanism. Inspect the chosen revision, dependency chain and permissions before giving it release credentials.",
+    "domain": "custom-actions",
+    "task": "3.3",
+    "skills": [
+      "3.3.2"
+    ]
+  },
+  {
+    "q": "An organization needs to reduce its Actions storage bill. What should it collect before deleting files?",
+    "o": [
+      "A count of runs without regard to retained bytes",
+      "Only the number of enabled workflows, irrespective of retained bytes",
+      "Cache and artifact usage, size, ages and retention requirements"
+    ],
+    "a": 2,
+    "e": "Measure actual retained storage and its review obligations. Raw workflow counts cannot tell you what can safely be removed.",
+    "domain": "security-efficiency",
+    "task": "5.2",
+    "skills": [
+      "5.2.1"
+    ]
+  },
+  {
+    "q": "A team considers removing slow operating-system tests to save minutes. What evidence supports a balanced decision?",
+    "o": [
+      "Failure history, supported platforms, queue time and per-variant cost",
+      "Only the resource cost of the fastest successful job",
+      "Only the duration of a passing run on a different OS"
+    ],
+    "a": 0,
+    "e": "Cost alone can hide a platform coverage regression. Compare failures, supported environments and execution cost before changing the test matrix.",
+    "domain": "security-efficiency",
+    "task": "5.2",
+    "skills": [
+      "5.2.2"
+    ]
+  },
+  {
+    "q": "When a shared workflow runs checkout without specifying a different repository, what does it normally check out?",
+    "o": [
+      "The caller repository",
+      "The catalog of Marketplace actions",
+      "The entire organization by default"
+    ],
+    "a": 0,
+    "e": "The checkout action normally uses the repository that triggered the calling workflow. Shared source ownership does not change the default workspace.",
+    "domain": "troubleshooting",
+    "task": "2.3",
+    "skills": [
+      "2.3.1"
+    ]
+  },
+  {
+    "q": "The first database connection fails but retrying seconds later works. Which service setting addresses readiness?",
+    "o": [
+      "A different PR title filter",
+      "A meaningful container health check",
+      "A longer artifact retention window"
+    ],
+    "a": 1,
+    "e": "A health check can wait for the database to accept queries before the test starts. Publishing a port alone does not establish readiness.",
+    "domain": "workflows",
+    "task": "1.2",
+    "skills": [
+      "1.2.4"
+    ]
+  },
+  {
+    "q": "One matrix variant failed due to a transient registry error. Which retry keeps the experiment narrow?",
+    "o": [
+      "Re-run the affected job and inspect its new attempt",
+      "Delete the workflow definition",
+      "Trigger an unrelated production release"
+    ],
+    "a": 0,
+    "e": "Retrying that particular job preserves the rest of the matrix evidence and focuses the experiment on the suspected transient problem.",
+    "domain": "troubleshooting",
+    "task": "2.1",
+    "skills": [
+      "2.1.4"
+    ]
+  },
+  {
+    "q": "A summary links to an expired artifact. Which two lifetimes should its publisher align?",
+    "o": [
+      "The matrix dimensions and repository size",
+      "The report's intended review period and artifact retention",
+      "The runner label and commit message length"
+    ],
+    "a": 1,
+    "e": "A useful summary must point to evidence retained for the expected review period. Expiry can leave the text intact and the linked file inaccessible.",
+    "domain": "workflows",
+    "task": "1.3",
+    "skills": [
+      "1.3.3"
+    ]
+  },
+  {
+    "q": "A caller reads steps.check.outputs.size but receives an empty value. Which pair should match?",
+    "o": [
+      "The branch description and the action author's name",
+      "The workflow's run number and its artifact ID",
+      "The producer's named output and the caller's step ID and output key"
+    ],
+    "a": 2,
+    "e": "The promised output key and the caller's step ID form the reference path. A mismatch or missing write leaves the result empty.",
+    "domain": "custom-actions",
+    "task": "3.2",
+    "skills": [
+      "3.2.2"
+    ]
+  },
+  {
+    "q": "An OS image migration changes a compiler and many variants break together. What should the maintainer compare?",
+    "o": [
+      "The runner image versions and installed tool inventories",
+      "The labels on the release issue",
+      "Only the workflow filenames"
+    ],
+    "a": 0,
+    "e": "The execution log identifies the actual image. Compare the tool inventory for that image with the last passing one.",
+    "domain": "workflows",
+    "task": "1.2",
+    "skills": [
+      "1.2.5"
+    ]
+  },
+  {
+    "q": "A team only needs a check on PRs into release branches. What should the pull_request branches filter match?",
+    "o": [
+      "The name of the first changed directory",
+      "The destination branch name",
+      "The contributor's head branch exclusively"
+    ],
+    "a": 1,
+    "e": "The branches filter on pull_request describes its base. A feature branch can qualify when it targets a release branch.",
+    "domain": "workflows",
+    "task": "1.1",
+    "skills": [
+      "1.1.1"
+    ]
+  },
+  {
+    "q": "A workflow passes the editor's schema check but cannot reach its service. Which evidence is needed next?",
+    "o": [
+      "Runtime logs and network or readiness evidence",
+      "A different file extension for the same valid YAML",
+      "A new Markdown heading"
+    ],
+    "a": 0,
+    "e": "A structurally valid definition can still face network, timing and permission failures. Inspect the first relevant runtime evidence.",
+    "domain": "workflows",
+    "task": "1.2",
+    "skills": [
+      "1.2.9"
+    ]
+  },
+  {
+    "q": "A generated file is needed by the immediately following step in the same job. Where can the second step find it?",
+    "o": [
+      "In the shared job workspace",
+      "Only on the next job's fresh runner",
+      "Only after uploading it to the Marketplace"
+    ],
+    "a": 0,
+    "e": "Steps in the same job share the working directory. Another hosted job generally receives a fresh environment.",
+    "domain": "workflows",
+    "task": "1.2",
+    "skills": [
+      "1.2.1"
+    ]
+  },
+  {
+    "q": "Executions became slow after a release burst. Which two measurements distinguish waiting from actual job work?",
+    "o": [
+      "Only the workflow's last badge state",
+      "Duration after the runner starts",
+      "Time queued before runner assignment",
+      "The count of files in the release notes"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "Hosted runners are provisioned and maintained by GitHub. Self-hosted runners give the operator control of tools and network placement and require patching, monitoring and capacity planning. Check registration, online status, busy time and queue age before adding machines.",
+    "domain": "enterprise",
+    "task": "4.2",
+    "skills": [
+      "4.2.1"
+    ]
+  },
+  {
+    "q": "A consumer sees an action metadata loading failure before its first command runs. Which two checks isolate a packaging issue?",
+    "o": [
+      "Examine only the last release's download count",
+      "Check the action path at the pinned revision",
+      "Increase the shell step timeout",
+      "Check that action.yml or action.yaml exists there"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "Inspect the first failing step, action metadata, path, runtime and exit status. Missing bundled dependencies can break a JavaScript action in a clean checkout. For a local action, check out the containing repository before referencing its relative path.",
+    "domain": "custom-actions",
+    "task": "3.1",
+    "skills": [
+      "3.1.2"
+    ]
+  },
+  {
+    "q": "A team wants repeatable deployment with a vendor action. Which two pieces of evidence distinguish a deliberate dependency choice?",
+    "o": [
+      "The exact revision that will execute",
+      "Only the fact that its mutable tag currently has the release's name",
+      "Review of its runtime implementation and dependencies",
+      "Only the number of badges on its listing"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "Composite actions orchestrate existing steps. JavaScript actions ship runnable code and its dependencies for their declared Node runtime. Docker actions package Linux tools in an image and require a compatible Linux runner. Check allowed distribution sources and pin reviewed revisions when production must be reproducible.",
+    "domain": "custom-actions",
+    "task": "3.1",
+    "skills": [
+      "3.1.1"
+    ]
+  },
+  {
+    "q": "Production and staging deploy with different keys. Which two controls support the intended separation?",
+    "o": [
+      "Put both values into the workflow name",
+      "Place production credentials in a shared nonsecret variable",
+      "Reference the appropriate protected environment from each deployment job",
+      "Use separate environment-scoped secrets"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Store sensitive values as secrets and ordinary settings as variables. Use organization scope for selected shared repositories, repository scope for one project, and environment scope for deployment-specific values subject to protection. A more specific secret can override a same-named broader one.",
+    "domain": "enterprise",
+    "task": "4.3",
+    "skills": [
+      "4.3.1"
+    ]
+  },
+  {
+    "q": "A runner has labels linux and x64. A job requests linux, x64 and gpu. Is this runner a match?",
+    "o": [
+      "Yes, any one label matches",
+      "Yes, if its idle time exceeds ten minutes",
+      "No, the gpu label is also required"
+    ],
+    "a": 2,
+    "e": "When several labels are requested, the runner must match them all. The absence of gpu makes this machine ineligible.",
+    "domain": "enterprise",
+    "task": "4.2",
+    "skills": [
+      "4.2.3"
+    ]
+  },
+  {
+    "q": "A shared dependency tag was moved. Which reference still names the previously reviewed action content?",
+    "o": [
+      "Its major version tag",
+      "Its default branch name",
+      "Its full commit SHA"
+    ],
+    "a": 2,
+    "e": "An exact commit reference still points to the reviewed revision when a tag or branch moves.",
+    "domain": "workflows",
+    "task": "1.2",
+    "skills": [
+      "1.2.7"
+    ]
+  },
+  {
+    "q": "A shared private action resolves in one repository but is unavailable in a sibling. Which settings matter?",
+    "o": [
+      "Only the action's display icon",
+      "The producer's access policy and consumer's usage policy",
+      "Only the consumer's release notes"
+    ],
+    "a": 1,
+    "e": "Private distribution requires both access granted by the source and permission to use the component at the destination.",
+    "domain": "custom-actions",
+    "task": "3.3",
+    "skills": [
+      "3.3.1"
+    ]
+  },
+  {
+    "q": "A staging run should never see the production signing secret. Where should the secret be scoped?",
+    "o": [
+      "To every CI job as a printed variable",
+      "To the protected production environment",
+      "In the badge URL"
+    ],
+    "a": 1,
+    "e": "A production environment secret is scoped to jobs using that environment and subject to its protections.",
+    "domain": "workflows",
+    "task": "1.3",
+    "skills": [
+      "1.3.4"
+    ]
+  },
+  {
+    "q": "An incident ticket links a run that has already been retried. Which two identifiers help locate the original failed evidence?",
+    "o": [
+      "The run ID",
+      "The SHA alone, without distinguishing retries",
+      "The attempt number",
+      "The name of an unrelated project field"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "Identify the exact run ID, attempt and job in the Actions tab. Expand step logs or use authenticated API endpoints for the relevant repository and run. Logs contain execution messages, while artifacts are files a workflow explicitly uploads.",
+    "domain": "troubleshooting",
+    "task": "2.2",
+    "skills": [
+      "2.2.1"
+    ]
+  },
+  {
+    "q": "An operator lists configured secrets to verify a rotation. Which evidence can the API provide without disclosing values?",
+    "o": [
+      "The plaintext secret history",
+      "Every consumer's decrypted copy",
+      "Metadata such as the secret name and update time"
+    ],
+    "a": 2,
+    "e": "Names and timestamps confirm configuration activity. The secret-reading APIs do not reveal the underlying plaintext.",
+    "domain": "enterprise",
+    "task": "4.3",
+    "skills": [
+      "4.3.2"
+    ]
+  },
+  {
+    "q": "A workflow must use an identical tool revision after hosted image upgrades. Which two changes support this?",
+    "o": [
+      "Verify the resolved version in build evidence",
+      "Infer tool version from job duration",
+      "Request the intended tool version explicitly",
+      "Treat latest as a permanent fixed image"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "The hosted image's release manifest and setup-job log identify installed tools. Install a supported specific version with a setup action or approved package manager when consistency matters. For difficult proprietary setups, evaluate a maintained custom image and verify its update procedure.",
+    "domain": "enterprise",
+    "task": "4.2",
+    "skills": [
+      "4.2.4"
+    ]
+  }
+]
