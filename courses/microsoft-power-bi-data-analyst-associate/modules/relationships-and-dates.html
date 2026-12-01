@@ -1,0 +1,36 @@
+<h2 id="task-2-1">Model ordered and shipped sales against a shared calendar</h2>
+<p>Sales has separate order and ship dates. A calendar slicer normally answers when the order was placed, but logistics wants to see when it shipped. Draw both relationships and test a sale whose dates fall in different months.</p>
+<p>The recording uses an inactive relationship for ship date and activates it inside the relevant measure.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Order A for 80 was booked on May 30 and shipped on June 2. A second order for 20 was booked and shipped June 3. What should June show?</p>
+<details><summary>Check your reasoning</summary><p>June booked sales are 20 and June shipped sales are 100. Use the same amount measure under each date path. Equal dates on every test order would hide an incorrect relationship.</p></details>
+<p><a href="https://www.youtube.com/watch?v=et7yc_LEooc&amp;t=2213s">PL-300 recording · 36:53</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>USERELATIONSHIP inside CALCULATE</dt><dd>A measure can activate an existing inactive relationship during its evaluation while the default date path serves ordinary measures.</dd>
+<dt>One-to-many, single direction</dt><dd>A dimension with unique keys normally filters many fact rows. Extra paths or bidirectional filtering need a specific reason.</dd>
+<dt>Dedicated date table</dt><dd>Use a complete, unique calendar covering the analysis period for consistent time filtering and date intelligence.</dd>
+<dt>Role-playing date dimensions</dt><dd>Separate date roles can support independent slicers for order and delivery periods at the same time.</dd>
+<dt>Numeric sort-by column</dt><dd>Sort a display label by its corresponding ordinal when the label’s lexical order is unsuitable.</dd>
+</dl>
+<h3 id="try-the-example">Check a transaction that crosses month end</h3>
+<p>Assume Calendar[Date] actively filters Orders[OrderDate] and also has an inactive relationship with Orders[ShipDate].</p>
+<pre><code>Booked amount = SUM(Orders[Amount])
+
+Shipped amount =
+    CALCULATE(
+        [Booked amount],
+        USERELATIONSHIP(Orders[ShipDate], &#x27;Calendar&#x27;[Date])
+    )</code></pre>
+<p>Put calendar month and both measures in a matrix. For the two transactions in the worked case, the May row should show a booking of 80, and June should show shipments of 100. Verify the one side of each relationship is unique.</p>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Work through these exercises in the order of the published guide. The checklist numbers are local references.</p>
+<ol>
+<li id="skill-2-1-1">Set display format, default summarization and sort column. Confirm a numeric account ID stays an identifier in a visual.</li>
+<li id="skill-2-1-2">Compare activating a second date relationship in a measure with using two date dimensions for independent slicers.</li>
+<li id="skill-2-1-3">Prove uniqueness on the one side and trace a single-direction filter before enabling any bidirectional path.</li>
+<li id="skill-2-1-4">Build a continuous calendar covering both order and shipping periods, then define its fiscal attributes.</li>
+<li id="skill-2-1-5">Choose a stored row-level category or a calculated table for materialized model data. Use a measure when the answer depends on current selections.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300#design-and-implement-a-data-model">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-analytics-engineer-associate/modules/model-grain-and-measures">Model shared ownership and reusable calculations</a></p>

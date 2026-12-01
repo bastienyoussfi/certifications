@@ -1,0 +1,658 @@
+[
+  {
+    "q": "A visual matrix lists January 8, February 5 and March 9 in that order. What should a simple running sum over the displayed months show on the March row?",
+    "o": [
+      "9",
+      "13",
+      "14",
+      "22"
+    ],
+    "a": 3,
+    "e": "The running sum accumulates 8 + 5 + 9. Verify the visual order, reset behavior and current filters.",
+    "task": "3.1",
+    "domain": "report"
+  },
+  {
+    "q": "Lee can see East and West. Sales are East 18, West 22 and South 35. Duplicate East membership is present. Which total should the secured sales measure show?",
+    "o": [
+      "18",
+      "40",
+      "58",
+      "75"
+    ],
+    "a": 1,
+    "e": "Permissions select the authorized set of stores. A duplicate entitlement should add no fact rows to the 18 + 22 total.",
+    "task": "4.2",
+    "domain": "manage"
+  },
+  {
+    "q": "One store makes 9 gross margin on 30 revenue. Another makes 21 on 170. What margin percentage should the grand total display?",
+    "o": [
+      "15%",
+      "20%",
+      "21.2%",
+      "30%"
+    ],
+    "a": 0,
+    "e": "The total margin is 30 on 200 revenue. The combined percentage is 15%; store percentages cannot be averaged with equal weights here.",
+    "task": "2.2",
+    "domain": "model"
+  },
+  {
+    "q": "A designer wants an initial sales page from a natural-language request and can review the result. Which capability fits?",
+    "o": [
+      "Visual calculation",
+      "Paginated report",
+      "Copilot page generation",
+      "Report theme"
+    ],
+    "a": 2,
+    "e": "In a supported environment, describe the analytical question, inspect the generated page and validate its fields and measures.",
+    "task": "3.1",
+    "domain": "report"
+  },
+  {
+    "q": "A lakehouse contains eligible Delta tables in Fabric. The analyst wants to query them through a supported semantic model without a scheduled full import. Which mode should be evaluated?",
+    "o": [
+      "Import from a local spreadsheet",
+      "Direct Lake",
+      "An appended Power Query copy",
+      "A monthly exported CSV"
+    ],
+    "a": 1,
+    "e": "Direct Lake is designed for eligible Fabric data in OneLake. Check storage support, identity and capacity before relying on its behavior.",
+    "task": "1.1",
+    "domain": "prepare"
+  },
+  {
+    "q": "A visual records 250 ms query time, 1,900 ms visual display and 50 ms other delay. If only the query were reduced to zero, what recorded duration would remain, assuming the categories add without overlap?",
+    "o": [
+      "250 ms",
+      "1,650 ms",
+      "1,950 ms",
+      "2,200 ms"
+    ],
+    "a": 2,
+    "e": "Display and other time still sum to 1,950 ms. A query-only change cannot recover the much larger display duration in this measurement.",
+    "task": "2.3",
+    "domain": "model"
+  },
+  {
+    "q": "One sale of 75 was ordered in March and shipped in April. A sale of 25 was ordered and shipped in April. What should the April shipped-total measure show?",
+    "o": [
+      "25",
+      "50",
+      "75",
+      "100"
+    ],
+    "a": 3,
+    "e": "Both shipments fall in April. The booked-total measure for April would only count 25.",
+    "task": "2.1",
+    "domain": "model"
+  },
+  {
+    "q": "Three products each have January, February and March columns. Exactly two cells are null. How many non-null product-month observations should the unpivot produce?",
+    "o": [
+      "3",
+      "6",
+      "7",
+      "9"
+    ],
+    "a": 2,
+    "e": "There are nine potential product-month cells. Seven have observed values. Verify that legitimate zeroes are retained.",
+    "task": "1.3",
+    "domain": "prepare"
+  },
+  {
+    "q": "Which workspace role gives a consumer read access while allowing model RLS to govern their view?",
+    "o": [
+      "Build permission on a semantic model",
+      "Sensitivity label",
+      "Dynamic row-level security",
+      "Workspace Viewer role"
+    ],
+    "a": 3,
+    "e": "A user who only consumes workspace content should have read-level access. Model RLS applies to viewers; elevated workspace editors have different access.",
+    "task": "4.2",
+    "domain": "manage"
+  },
+  {
+    "q": "A clerk must print all invoice lines across predictable pages. Which report type suits delivery?",
+    "o": [
+      "Paginated report",
+      "Visual calculation",
+      "Copilot page generation",
+      "Conditional formatting"
+    ],
+    "a": 0,
+    "e": "A precisely laid out multi-page listing is suited to printing and repeating headers across page breaks.",
+    "task": "3.1",
+    "domain": "report"
+  },
+  {
+    "q": "The daily import refresh finished before a source batch completed. The report layout is current, but yesterday’s last 40 rows are absent. What should the owner change first?",
+    "o": [
+      "The report theme",
+      "The app audience name",
+      "The refresh trigger or schedule relative to source completion",
+      "The sensitivity label"
+    ],
+    "a": 2,
+    "e": "The import captured a valid but incomplete point in time. Refresh after the upstream load and reconcile the batch count.",
+    "task": "4.1",
+    "domain": "manage"
+  },
+  {
+    "q": "Yesterday’s imported values appear even though new rows exist and the source is reachable. What routine job should update the model?",
+    "o": [
+      "Standard on-premises data gateway",
+      "Dashboard with pinned tiles",
+      "Scheduled semantic model refresh",
+      "Subscription"
+    ],
+    "a": 2,
+    "e": "Configure recurrence, a working source connection and the appropriate stored credentials for imported data.",
+    "task": "4.1",
+    "domain": "manage"
+  },
+  {
+    "q": "Every order line needs the product’s category from a separate lookup. Which operation fits?",
+    "o": [
+      "Group by the reporting grain",
+      "Reference the staging query",
+      "Append queries",
+      "Merge queries"
+    ],
+    "a": 3,
+    "e": "A merge uses matching keys to add information across tables. Check uniqueness on the lookup side.",
+    "task": "1.3",
+    "domain": "prepare"
+  },
+  {
+    "q": "An executive wants one landing surface of tiles from different workspace reports. Which artifact fits?",
+    "o": [
+      "Power BI app with audiences",
+      "Standard on-premises data gateway",
+      "Dashboard with pinned tiles",
+      "Subscription"
+    ],
+    "a": 2,
+    "e": "A service dashboard can bring selected visuals from several reports into a single monitoring surface.",
+    "task": "4.1",
+    "domain": "manage"
+  },
+  {
+    "q": "Daily inventory is 40, 35 and then missing on Sunday. Which logic should calculate closing stock for that week?",
+    "o": [
+      "Last nonblank balance",
+      "Calculation group",
+      "DIVIDE on aggregated measures",
+      "CALCULATE with a filter argument"
+    ],
+    "a": 0,
+    "e": "Use the most recent eligible snapshot within the period for a closing balance. Adding successive daily balances overstates stock.",
+    "task": "2.2",
+    "domain": "model"
+  },
+  {
+    "q": "A profile over 2,400 prices finds 12 parsing errors. What percentage should the quality report show before repair?",
+    "o": [
+      "0.05%",
+      "0.5%",
+      "5%",
+      "12%"
+    ],
+    "a": 1,
+    "e": "Twelve divided by 2,400 is 0.005, or 0.5%. Profiling only the preview could conceal every one of them.",
+    "task": "1.2",
+    "domain": "prepare"
+  },
+  {
+    "q": "A matrix should flag shortfalls at the point where actual falls below target. Which formatting mechanism fits?",
+    "o": [
+      "Conditional formatting",
+      "Report theme",
+      "Paginated report",
+      "Copilot page generation"
+    ],
+    "a": 0,
+    "e": "Apply colors, icons or rules based on values; add labels or other cues so color is not the only signal.",
+    "task": "3.1",
+    "domain": "report"
+  },
+  {
+    "q": "Inventory must use the current SQL source and policy prohibits storing imported rows. Which mode fits?",
+    "o": [
+      "DirectQuery",
+      "Live connection to a shared semantic model",
+      "Power Query parameter",
+      "Import"
+    ],
+    "a": 0,
+    "e": "A supported source executes queries when visuals request data. Test source latency, credentials and concurrency under expected load.",
+    "task": "1.1",
+    "domain": "prepare"
+  },
+  {
+    "q": "A conversion removes seven lines from a published invoice total. How should the owner retain the evidence?",
+    "o": [
+      "Normalize values before deduplication",
+      "Whole-dataset profiling",
+      "Keep error rows in a diagnostic query",
+      "Type conversion using locale"
+    ],
+    "a": 2,
+    "e": "Preserve rejected identifiers and source values so repairs and excluded totals can be audited.",
+    "task": "1.2",
+    "domain": "prepare"
+  },
+  {
+    "q": "Which calculation lets a shipping measure use the existing inactive ShipDate relationship?",
+    "o": [
+      "Dedicated date table",
+      "One-to-many, single direction",
+      "Role-playing date dimensions",
+      "USERELATIONSHIP inside CALCULATE"
+    ],
+    "a": 3,
+    "e": "A measure can activate an existing inactive relationship during its evaluation while the default date path serves ordinary measures.",
+    "task": "2.1",
+    "domain": "model"
+  },
+  {
+    "q": "Yesterday’s closed figures are sufficient and the source is offline during store hours. Which mode fits?",
+    "o": [
+      "Import",
+      "Live connection to a shared semantic model",
+      "Power Query parameter",
+      "DirectQuery"
+    ],
+    "a": 0,
+    "e": "Import stores a compressed snapshot in the semantic model. Changes in the source become visible after refresh.",
+    "task": "1.1",
+    "domain": "prepare"
+  },
+  {
+    "q": "The same two stores dominate a key-influencers result, and both are the only rural stores. Which conclusion is justified?",
+    "o": [
+      "Rural location caused every low rating",
+      "Delete those two stores from the dataset",
+      "Treat the association as a hypothesis and compare comparable stores",
+      "Raise all rural ratings by a constant"
+    ],
+    "a": 2,
+    "e": "The model reveals an association in this sample. Confounding and a small comparison group limit causal conclusions.",
+    "task": "3.3",
+    "domain": "report"
+  },
+  {
+    "q": "Two derived tables must inherit the same source-cleaning steps. Which approach shares that transformation definition?",
+    "o": [
+      "Group by the reporting grain",
+      "Merge queries",
+      "Reference the staging query",
+      "Unpivot other columns"
+    ],
+    "a": 2,
+    "e": "A reference starts from an existing query’s result and follows its upstream steps. It does not guarantee a single source read.",
+    "task": "1.3",
+    "domain": "prepare"
+  },
+  {
+    "q": "Which feature should flag a daily order count far outside the expected temporal pattern?",
+    "o": [
+      "Time-series anomaly detection",
+      "Key influencers visual",
+      "Bins for a continuous measure"
+    ],
+    "a": 0,
+    "e": "Identify an unusual observation relative to the expected time-series pattern and inspect it in context.",
+    "task": "3.3",
+    "domain": "report"
+  },
+  {
+    "q": "A measure should calculate sales under a specified order status without creating another table. Which construct fits?",
+    "o": [
+      "SUMX across the visible line rows",
+      "Calculation group",
+      "CALCULATE with a filter argument",
+      "Last nonblank balance"
+    ],
+    "a": 2,
+    "e": "Modify the filter context for evaluation of a measure, considering whether filters replace or intersect existing selections.",
+    "task": "2.2",
+    "domain": "model"
+  },
+  {
+    "q": "A page must filter orders placed in May and deliveries made in June independently. Which dimension design allows it?",
+    "o": [
+      "USERELATIONSHIP inside CALCULATE",
+      "Dedicated date table",
+      "Numeric sort-by column",
+      "Role-playing date dimensions"
+    ],
+    "a": 3,
+    "e": "Separate date roles can support independent slicers for order and delivery periods at the same time.",
+    "task": "2.1",
+    "domain": "model"
+  },
+  {
+    "q": "Visual display is quick, but the query takes six seconds. Which diagnostic should precede changing chart type?",
+    "o": [
+      "Aggregate before loading",
+      "Simplify the visual",
+      "Remove unused high-cardinality columns",
+      "Inspect the DAX query"
+    ],
+    "a": 3,
+    "e": "Capture the slow visual query and isolate expensive calculations or relationships using a comparable filter context.",
+    "task": "2.3",
+    "domain": "model"
+  },
+  {
+    "q": "A temporary staging result is only input to a dimension and a fact. How should the author avoid publishing another model table?",
+    "o": [
+      "Group by the reporting grain",
+      "Disable load on staging",
+      "Merge queries",
+      "Unpivot other columns"
+    ],
+    "a": 1,
+    "e": "Keep an intermediate query available to dependent queries without exposing an intermediate table in the semantic model.",
+    "task": "1.3",
+    "domain": "prepare"
+  },
+  {
+    "q": "Two order lines have different quantities and prices. Which calculation respects their pairing?",
+    "o": [
+      "Calculation group",
+      "DIVIDE on aggregated measures",
+      "Last nonblank balance",
+      "SUMX across the visible line rows"
+    ],
+    "a": 3,
+    "e": "Multiply quantity and price at line grain before adding amounts in the current filter context.",
+    "task": "2.2",
+    "domain": "model"
+  },
+  {
+    "q": "The first 1,000 order records look valid, but row 2,006 contains a text price. Which diagnostic expands the sample?",
+    "o": [
+      "Keep error rows in a diagnostic query",
+      "Normalize values before deduplication",
+      "Type conversion using locale",
+      "Whole-dataset profiling"
+    ],
+    "a": 3,
+    "e": "A profile over the entire input can reveal errors or rare values outside the preview sample.",
+    "task": "1.2",
+    "domain": "prepare"
+  },
+  {
+    "q": "An exported workbook should carry the appropriate confidentiality classification. Which feature applies?",
+    "o": [
+      "Build permission on a semantic model",
+      "Dynamic row-level security",
+      "Sensitivity label",
+      "Workspace Viewer role"
+    ],
+    "a": 2,
+    "e": "Apply the required classification to the item and inspect supported downstream exports; enforce actual access with permissions and security roles.",
+    "task": "4.2",
+    "domain": "manage"
+  },
+  {
+    "q": "A scheduled import must read SQL Server on a private office network. What connectivity component should the owner configure?",
+    "o": [
+      "Standard on-premises data gateway",
+      "Scheduled semantic model refresh",
+      "Subscription",
+      "Power BI app with audiences"
+    ],
+    "a": 0,
+    "e": "Use a configured shared gateway for supported private sources reachable inside the network; map the semantic model to its connection.",
+    "task": "4.1",
+    "domain": "manage"
+  },
+  {
+    "q": "Month names are alphabetized in a chart. Which model property can put them in calendar order?",
+    "o": [
+      "One-to-many, single direction",
+      "Dedicated date table",
+      "Numeric sort-by column",
+      "USERELATIONSHIP inside CALCULATE"
+    ],
+    "a": 2,
+    "e": "Sort a display label by its corresponding ordinal when the label’s lexical order is unsuitable.",
+    "task": "2.1",
+    "domain": "model"
+  },
+  {
+    "q": "A button switches between a chart and a table. After a reader picks April, it restores January. Which bookmark state should the author retain?",
+    "o": [
+      "Capture Data and clear Display",
+      "Keep Display and clear Data",
+      "Remove the date dimension",
+      "Remove navigation from the page"
+    ],
+    "a": 1,
+    "e": "Display can control visibility while leaving Data disabled preserves the current slicer state.",
+    "task": "3.2",
+    "domain": "report"
+  },
+  {
+    "q": "Which model control should restrict a manager to their assigned stores in the same report?",
+    "o": [
+      "Sensitivity label",
+      "Build permission on a semantic model",
+      "Workspace Viewer role",
+      "Dynamic row-level security"
+    ],
+    "a": 3,
+    "e": "Apply an identity-based role filter and a tested filter path from assigned regions or stores to the fact. Unknown identities should match no authorized rows.",
+    "task": "4.2",
+    "domain": "manage"
+  },
+  {
+    "q": "Clicking a product incorrectly filters a benchmark chart that must stay fixed. Where should that interaction be changed?",
+    "o": [
+      "Meaningful tab order and alternative text",
+      "Sync slicers across pages",
+      "Edit visual interactions",
+      "Bookmark with Data disabled"
+    ],
+    "a": 2,
+    "e": "Set how a selection filters, highlights or leaves each target visual unaffected.",
+    "task": "3.2",
+    "domain": "report"
+  },
+  {
+    "q": "A price of 12,50 arrives from a comma-decimal supplier. How should Power Query interpret it?",
+    "o": [
+      "Keep error rows in a diagnostic query",
+      "Normalize values before deduplication",
+      "Whole-dataset profiling",
+      "Type conversion using locale"
+    ],
+    "a": 3,
+    "e": "Interpret numbers and dates using the source culture before assigning their analysis type.",
+    "task": "1.2",
+    "domain": "prepare"
+  },
+  {
+    "q": "Two facts must use the same fiscal calendar, including days without transactions. What should the model add?",
+    "o": [
+      "Role-playing date dimensions",
+      "One-to-many, single direction",
+      "USERELATIONSHIP inside CALCULATE",
+      "Dedicated date table"
+    ],
+    "a": 3,
+    "e": "Use a complete, unique calendar covering the analysis period for consistent time filtering and date intelligence.",
+    "task": "2.1",
+    "domain": "model"
+  },
+  {
+    "q": "A team wants counts of orders in successive ranges of purchase size. What should it create?",
+    "o": [
+      "Time-series anomaly detection",
+      "Bins for a continuous measure",
+      "Key influencers visual"
+    ],
+    "a": 1,
+    "e": "Group numeric observations into useful intervals when a distribution is easier to interpret than a list of distinct values.",
+    "task": "3.3",
+    "domain": "report"
+  },
+  {
+    "q": "Which two choices give a keyboard user a meaningful route through a selected customer’s detail page?",
+    "o": [
+      "Drillthrough page with a context field",
+      "Edit visual interactions",
+      "Meaningful tab order and alternative text",
+      "Bookmark with Data disabled",
+      "Sync slicers across pages"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "A drillthrough destination receives the selected entity through its configured filter field and can offer return navigation. Use a logical keyboard sequence and describe the visual’s purpose for assistive technology. Test navigation without a pointer.",
+    "task": "3.2",
+    "domain": "report"
+  },
+  {
+    "q": "Changing reporting year on one page should change year on three other pages. Which feature applies?",
+    "o": [
+      "Edit visual interactions",
+      "Sync slicers across pages",
+      "Drillthrough page with a context field",
+      "Meaningful tab order and alternative text"
+    ],
+    "a": 1,
+    "e": "A shared slicer state lets selections propagate across selected pages with independent visibility settings.",
+    "task": "3.2",
+    "domain": "report"
+  },
+  {
+    "q": "Two stores deliver the same sales fields in separate files. What operation produces one longer sales table?",
+    "o": [
+      "Merge queries",
+      "Append queries",
+      "Group by the reporting grain",
+      "Disable load on staging"
+    ],
+    "a": 1,
+    "e": "Append stacks compatible row sets. Align column names and data types to avoid sparse or misleading fields.",
+    "task": "1.3",
+    "domain": "prepare"
+  },
+  {
+    "q": "Which two operations turn changing month columns into rows and then produce totals by store and month?",
+    "o": [
+      "Append queries",
+      "Merge queries",
+      "Unpivot other columns",
+      "Group by the reporting grain",
+      "Disable load on staging"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Preserve stable identifiers and turn the remaining period columns into attribute-value rows. Isolate any unrelated metadata first. Aggregate only after defining the output key and how each numeric field combines.",
+    "task": "1.3",
+    "domain": "prepare"
+  },
+  {
+    "q": "The same queries must point at a different server during acceptance. Which reusable input should the author create?",
+    "o": [
+      "Power Query parameter",
+      "DirectQuery",
+      "Import",
+      "Live connection to a shared semantic model"
+    ],
+    "a": 0,
+    "e": "A parameter carries a changeable input such as a server name into the query definition. Credentials and privacy remain connection settings.",
+    "task": "1.1",
+    "domain": "prepare"
+  },
+  {
+    "q": "A visual spends 90% of its measured time drawing thousands of points. Which first change tests the dominant delay?",
+    "o": [
+      "Inspect the DAX query",
+      "Simplify the visual",
+      "Aggregate before loading",
+      "Remove unused high-cardinality columns"
+    ],
+    "a": 1,
+    "e": "When display dominates, reduce marks or visual complexity and repeat the same interaction with unchanged filters.",
+    "task": "2.3",
+    "domain": "model"
+  },
+  {
+    "q": "A keyboard reader lands on decorative items before the main finding and cannot identify the chart. Which accessibility change should be made?",
+    "o": [
+      "Sync slicers across pages",
+      "Meaningful tab order and alternative text",
+      "Bookmark with Data disabled",
+      "Drillthrough page with a context field"
+    ],
+    "a": 1,
+    "e": "Use a logical keyboard sequence and describe the visual’s purpose for assistive technology. Test navigation without a pointer.",
+    "task": "3.2",
+    "domain": "report"
+  },
+  {
+    "q": "A running calculation should depend on the displayed matrix order and apply only to that matrix. Which feature fits?",
+    "o": [
+      "Visual calculation",
+      "Paginated report",
+      "Report theme",
+      "Copilot page generation"
+    ],
+    "a": 0,
+    "e": "Calculate over the aggregated data displayed by a visual when the computation is local to that presentation.",
+    "task": "3.1",
+    "domain": "report"
+  },
+  {
+    "q": "Regional and executive readers require different menus from one published package. Which distribution method fits?",
+    "o": [
+      "Power BI app with audiences",
+      "Subscription",
+      "Scheduled semantic model refresh",
+      "Standard on-premises data gateway"
+    ],
+    "a": 0,
+    "e": "Publish a curated package for consumer groups while workspace editors work on the underlying items. Update the app to release changes.",
+    "task": "4.1",
+    "domain": "manage"
+  },
+  {
+    "q": "A report only displays daily totals and will never drill to individual clicks. Which design can reduce fact rows?",
+    "o": [
+      "Aggregate before loading",
+      "Simplify the visual",
+      "Remove unused high-cardinality columns",
+      "Inspect the DAX query"
+    ],
+    "a": 0,
+    "e": "A coarser fact can reduce row count if the users’ lowest required detail and calculations are preserved.",
+    "task": "2.3",
+    "domain": "model"
+  },
+  {
+    "q": "Several measures need the same time-intelligence choices without a copy of each formula. Which model feature fits?",
+    "o": [
+      "Calculation group",
+      "CALCULATE with a filter argument",
+      "Last nonblank balance",
+      "SUMX across the visible line rows"
+    ],
+    "a": 0,
+    "e": "A calculation group can apply common transformations such as current period and prior year across compatible measures.",
+    "task": "2.2",
+    "domain": "model"
+  }
+]

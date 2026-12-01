@@ -1,0 +1,41 @@
+[
+  {
+    "q": "The report spends most of its delay drawing markers. What should the first experiment change?",
+    "o": [
+      "Remove unused high-cardinality columns",
+      "Aggregate before loading",
+      "Simplify the visual",
+      "Inspect the DAX query"
+    ],
+    "a": 2,
+    "e": "Simplify the visual. When display dominates, reduce marks or visual complexity and repeat the same interaction with unchanged filters.",
+    "task": "2.3",
+    "domain": "model"
+  },
+  {
+    "q": "A never-used unique string dominates storage. What should be evaluated?",
+    "o": [
+      "Aggregate before loading",
+      "Inspect the DAX query",
+      "Simplify the visual",
+      "Remove unused high-cardinality columns"
+    ],
+    "a": 3,
+    "e": "Fields with many distinct values can enlarge the model unnecessarily if they serve no relationship, calculation or report.",
+    "task": "2.3",
+    "domain": "model"
+  },
+  {
+    "q": "Which investigation matches a long query with very short display time?",
+    "o": [
+      "Simplify the visual",
+      "Remove unused high-cardinality columns",
+      "Inspect the DAX query",
+      "Aggregate before loading"
+    ],
+    "a": 2,
+    "e": "Capture the slow visual query and isolate expensive calculations or relationships using a comparable filter context.",
+    "task": "2.3",
+    "domain": "model"
+  }
+]

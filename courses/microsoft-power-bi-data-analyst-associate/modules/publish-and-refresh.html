@@ -1,0 +1,32 @@
+<h2 id="task-4-1">Distribute the report and refresh its model under the correct identity</h2>
+<p>Store managers need a stable published report while analysts keep editing the workspace copy. Its source database is behind the company firewall. Treat distribution, refresh connectivity and credentials as separate operational decisions.</p>
+<p>The narrated example uses a shared on-premises gateway for a private database. The preceding app example groups published content for different audiences.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A new chart appears in the workspace but the published app audience still sees the previous page. Should the owner restart the gateway?</p>
+<details><summary>Check your reasoning</summary><p>First verify that the intended report and audience are included and publish the app update. Gateway and model refresh affect data access and freshness; they do not publish layout changes to the app.</p></details>
+<p><a href="https://www.youtube.com/watch?v=et7yc_LEooc&amp;t=6251s">PL-300 recording · 1:44:11</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Standard on-premises data gateway</dt><dd>Use a configured shared gateway for supported private sources reachable inside the network; map the semantic model to its connection.</dd>
+<dt>Power BI app with audiences</dt><dd>Publish a curated package for consumer groups while workspace editors work on the underlying items. Update the app to release changes.</dd>
+<dt>Scheduled semantic model refresh</dt><dd>Configure recurrence, a working source connection and the appropriate stored credentials for imported data.</dd>
+<dt>Dashboard with pinned tiles</dt><dd>A service dashboard can bring selected visuals from several reports into a single monitoring surface.</dd>
+<dt>Subscription</dt><dd>Send a scheduled report or dashboard update to an eligible recipient, subject to permissions and tenant settings.</dd>
+</dl>
+<h3 id="release-check">Test two independent clocks</h3>
+<p>Record the report version visible to the app audience and the latest loaded sale timestamp. Publish a layout change without rerunning import: the layout can change while the sales timestamp stays constant. Refresh the model without updating the app: values can change while its layout stays the same. Use those two observations to locate a release or a freshness fault.</p>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Work through these exercises in the order of the published guide. The checklist numbers are local references.</p>
+<ol>
+<li id="skill-4-1-1">Create a workspace with appropriate licensing and settings; test separately as an author and a consumer.</li>
+<li id="skill-4-1-2">Configure app audiences, release a layout change and inspect the published app as a recipient.</li>
+<li id="skill-4-1-3">Publish a revision and verify that the intended report and model were updated in the intended workspace.</li>
+<li id="skill-4-1-4">Pin selected visuals from two reports and inspect how a dashboard tile drills back to its source.</li>
+<li id="skill-4-1-5">Choose an app, shared item or workspace role based on each audience’s need to consume or edit.</li>
+<li id="skill-4-1-6">Contrast a scheduled subscription with a supported threshold alert; test who receives each notification.</li>
+<li id="skill-4-1-7">Promote content for discovery or request authorized certification. Check actual item permissions separately.</li>
+<li id="skill-4-1-8">Determine whether the service can reach the source directly and whether a shared gateway connection is required.</li>
+<li id="skill-4-1-9">Configure credentials and refresh frequency for an import model. Inspect refresh history and source row counts after a run.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300#create-and-manage-workspaces-and-assets">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-analytics-engineer-associate/modules/release-and-lineage">Promote a Fabric change without breaking its consumers</a></p>

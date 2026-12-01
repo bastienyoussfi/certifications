@@ -1,0 +1,41 @@
+[
+  {
+    "q": "New month headers should become new fact rows automatically. Which operation fits?",
+    "o": [
+      "Unpivot other columns",
+      "Merge queries",
+      "Reference the staging query",
+      "Disable load on staging"
+    ],
+    "a": 0,
+    "e": "Unpivot other columns. Preserve stable identifiers and turn the remaining period columns into attribute-value rows. Isolate any unrelated metadata first.",
+    "task": "1.3",
+    "domain": "prepare"
+  },
+  {
+    "q": "A transaction must acquire one lookup attribute through its product key. Which operation should be used?",
+    "o": [
+      "Disable load on staging",
+      "Unpivot other columns",
+      "Merge queries",
+      "Group by the reporting grain"
+    ],
+    "a": 2,
+    "e": "A merge uses matching keys to add information across tables. Check uniqueness on the lookup side.",
+    "task": "1.3",
+    "domain": "prepare"
+  },
+  {
+    "q": "How should an intermediate cleaning query be kept out of the model while its dependents still refresh?",
+    "o": [
+      "Disable load on staging",
+      "Unpivot other columns",
+      "Merge queries",
+      "Reference the staging query"
+    ],
+    "a": 0,
+    "e": "Keep an intermediate query available to dependent queries without exposing an intermediate table in the semantic model.",
+    "task": "1.3",
+    "domain": "prepare"
+  }
+]

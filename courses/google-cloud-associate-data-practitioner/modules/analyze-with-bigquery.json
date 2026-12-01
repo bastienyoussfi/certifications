@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A report needs one partition and two columns. Which design limits unnecessary scan work?",
+    "o": [
+      "Group-level rate from aggregate counts",
+      "Notebook over an aggregated extract",
+      "Window function over a defined partition",
+      "Partition pruning with column projection"
+    ],
+    "a": 3,
+    "e": "Partition pruning with column projection. Filter on a usable partition key and select only the necessary fields. Inspect the dry-run estimate before and after the change.",
+    "task": "2.1",
+    "domain": "analyze"
+  },
+  {
+    "q": "How can each event retain its detail while showing the prior event for its device?",
+    "o": [
+      "Window function over a defined partition",
+      "Group-level rate from aggregate counts",
+      "Explicit business-day boundary",
+      "Partition pruning with column projection"
+    ],
+    "a": 0,
+    "e": "Use a window to rank or compare rows within each entity while preserving detail and choosing an explicit order.",
+    "task": "2.1",
+    "domain": "analyze"
+  },
+  {
+    "q": "An analyst wants Python charts without loading the complete warehouse table. Which approach fits?",
+    "o": [
+      "Explicit business-day boundary",
+      "Notebook over an aggregated extract",
+      "Group-level rate from aggregate counts",
+      "Window function over a defined partition"
+    ],
+    "a": 1,
+    "e": "Use SQL to reduce the data first, then use a managed notebook to explore and visualize an affordable, representative result.",
+    "task": "2.1",
+    "domain": "analyze"
+  }
+]

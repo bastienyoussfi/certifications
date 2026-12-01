@@ -1,0 +1,25 @@
+<h2 id="task-1-2">Find the records hidden by a clean preview</h2>
+<p>A supplier export previews correctly yet refresh fails on the last file of the month. Record the input row count, inspect the failing conversion and decide how an analyst should account for rejected rows.</p>
+<p>The narrated price example extends profiling beyond the initial thousand rows to expose defects missed by the preview.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A file has 1,200 price values. The first 1,000 are valid; six later values cannot be parsed. What is the error rate and where do those rows belong?</p>
+<details><summary>Check your reasoning</summary><p>Six of 1,200 is 0.5%. Profile all rows, retain the six records with their keys, and reconcile accepted plus rejected counts to 1,200. A zero price would mean a free item, so substituting zero needs a business rule.</p></details>
+<p><a href="https://www.youtube.com/watch?v=et7yc_LEooc&amp;t=580s">PL-300 recording · 9:40</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Whole-dataset profiling</dt><dd>A profile over the entire input can reveal errors or rare values outside the preview sample.</dd>
+<dt>Type conversion using locale</dt><dd>Interpret numbers and dates using the source culture before assigning their analysis type.</dd>
+<dt>Keep error rows in a diagnostic query</dt><dd>Preserve rejected identifiers and source values so repairs and excluded totals can be audited.</dd>
+<dt>Normalize values before deduplication</dt><dd>Trim whitespace, standardize case where appropriate and choose a deterministic survivor using the business key.</dd>
+</dl>
+<h3 id="separate-error-categories">Separate missing values from failed conversions</h3>
+<p>Take three source prices: an empty field, the text “unknown” and 0. A missing amount may be valid pending an invoice; the second value fails numeric parsing; the third is a recorded price. Count each group separately. Replacing all three with zero would make a discounted order indistinguishable from an unreadable invoice.</p>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Work through these exercises in the order of the published guide. The checklist numbers are local references.</p>
+<ol>
+<li id="skill-1-2-1">Compare count, distinct count, distribution and error rate for a key column across the full dataset.</li>
+<li id="skill-1-2-2">Normalize invalid categories and distinguish a missing quantity from an observed zero. Preserve a reason for rejected values.</li>
+<li id="skill-1-2-3">Inspect the first failing step and source record; fix a conversion or connection error and reconcile the refreshed row count.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300#profile-and-clean-the-data">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-analytics-engineer-associate/modules/shape-and-reconcile">Build a sales fact table at a stable grain</a></p>

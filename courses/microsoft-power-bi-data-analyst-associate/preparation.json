@@ -1,0 +1,133 @@
+{
+  "label": "PL-300",
+  "published": "2026-12-02",
+  "summary": "Plan a PL-300 study cycle around reconciling monthly sales, measuring report latency and testing reader access.",
+  "introduction": "Follow a supplier extract from Power Query through a date-aware measure to a report viewed by two store managers. Test the data totals and the access boundary independently.",
+  "startingPoint": "Try a worked case in a domain you rarely use, then open its recording passage and repeat the decision with a changed constraint.",
+  "schedule": "Microsoft allows 100 minutes for PL-300. Each independent practice paper here has 50 locally scored questions. Microsoft’s delivered question count can vary.",
+  "resources": "Use the dated provider guide for scope and the timestamped course recording for worked decisions.",
+  "review": "Group missed items by objective. Revisit the assumption that changed your answer and test it on the second paper.",
+  "practiceIntro": "Work through an unpivot with a missing cell, a slow visual and overlapping store assignments.",
+  "steps": [
+    {
+      "module": "shape-tables",
+      "title": "Turn changing source columns into a stable sales table",
+      "body": "Unpivot an expanding monthly file, preserve zeroes and reconcile the remaining observations."
+    },
+    {
+      "module": "time-the-visual",
+      "title": "Use timings to decide what to optimize",
+      "body": "Record a repeatable interaction and isolate display time from DAX time."
+    },
+    {
+      "module": "test-viewer-access",
+      "title": "Prove which rows each report viewer can see",
+      "body": "Check an assigned viewer, an overlapping assignment and an unknown identity."
+    }
+  ],
+  "cases": [
+    {
+      "module": "shape-tables",
+      "topic": "Turn changing source columns into a stable sales table",
+      "question": "Two products have March and April columns. One of the four cells is blank and another is zero. How should the analyst validate an unpivot that excludes null cells?",
+      "options": [
+        "Expect four nonzero rows",
+        "Expect three observations, including the zero, and retain the missing product-month for reconciliation",
+        "Replace both values with their mean"
+      ],
+      "answer": 1,
+      "reason": "A reported zero is an observed value, while the blank has no observed amount. Check three retained rows and reconcile the missing product-month.",
+      "variant": "If the source contract defines a blank as a reported zero, document that rule and expect four observations.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "time-the-visual",
+      "topic": "Use timings to decide what to optimize",
+      "question": "Performance Analyzer records 250 ms of DAX time and 2,100 ms of visual display. What is the most informative next experiment?",
+      "options": [
+        "Simplify the visual and repeat the same interaction",
+        "Change the daily refresh time",
+        "Rebuild the source gateway"
+      ],
+      "answer": 0,
+      "reason": "Display dominates the recorded delay. Repeat the same selection to isolate the effect of simplifying the visual.",
+      "variant": "If DAX accounts for most elapsed time on the next visual, inspect its query and measures.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "test-viewer-access",
+      "topic": "Prove which rows each report viewer can see",
+      "question": "A viewer has two identical grants for East. A second viewer has no grant. Which outcome is appropriate for East’s 12 units?",
+      "options": [
+        "Both readers see 12",
+        "The first reader sees 24 and the second sees nothing",
+        "The first reader sees 12 and the second sees no rows"
+      ],
+      "answer": 2,
+      "reason": "Entitlement membership grants visibility without multiplying matching facts. The unassigned reader has no authorized store.",
+      "variant": "If the first reader is a workspace editor, validate security again under a genuine Viewer identity.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-02",
+    "reviewed": "2026-12-02",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "PL-300 exam format and domain weights",
+    "summary": "Microsoft allows 100 minutes for PL-300. Each independent practice paper here has 50 locally scored questions. Microsoft’s delivered question count can vary.",
+    "heading": "Apply the PL-300 objectives",
+    "intro": "Follow a supplier extract from Power Query through a date-aware measure to a report viewed by two store managers. Test the data totals and the access boundary independently.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is the PL-300 assessment?",
+        "answer": "Microsoft allows 100 minutes for PL-300. Each independent practice paper here has 50 locally scored questions. Microsoft’s delivered question count can vary.",
+        "sourceLabel": "Provider exam details",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the PL-300 domains weighted?",
+        "answer": "Microsoft assigns 25–30% each to preparation, modeling and visualization/analysis. Managing and securing Power BI carries 15–20%.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300"
+      }
+    ],
+    "steps": [
+      {
+        "module": "shape-tables",
+        "heading": "Turn changing source columns into a stable sales table",
+        "body": "Unpivot an expanding monthly file, preserve zeroes and reconcile the remaining observations."
+      },
+      {
+        "module": "time-the-visual",
+        "heading": "Use timings to decide what to optimize",
+        "body": "Record a repeatable interaction and isolate display time from DAX time."
+      },
+      {
+        "module": "test-viewer-access",
+        "heading": "Prove which rows each report viewer can see",
+        "body": "Check an assigned viewer, an overlapping assignment and an unknown identity."
+      }
+    ],
+    "worked": {
+      "title": "Turn changing source columns into a stable sales table",
+      "prompt": "Two products have March and April columns. One of the four cells is blank and another is zero. How should the analyst validate an unpivot that excludes null cells?",
+      "answer": "A reported zero is an observed value, while the blank has no observed amount. Check three retained rows and reconcile the missing product-month."
+    }
+  }
+}

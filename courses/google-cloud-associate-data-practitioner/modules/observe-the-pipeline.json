@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A daily SQL statement has no external dependencies. Which native schedule should be evaluated?",
+    "o": [
+      "Pub/Sub to BigQuery ingestion",
+      "Managed Airflow DAG",
+      "BigQuery scheduled query",
+      "Eventarc trigger to a handler"
+    ],
+    "a": 2,
+    "e": "BigQuery scheduled query. A recurring SQL-only operation can use a native schedule when it has no separate cross-service dependency graph.",
+    "task": "3.2",
+    "domain": "orchestrate"
+  },
+  {
+    "q": "A growing queue appears inside a running Dataflow job. What should the operator inspect?",
+    "o": [
+      "Dataflow job graph and stage metrics",
+      "BigQuery scheduled query",
+      "Pub/Sub to BigQuery ingestion",
+      "Eventarc trigger to a handler"
+    ],
+    "a": 0,
+    "e": "Inspect bottlenecks, system lag, throughput and worker evidence by stage before increasing capacity across the job.",
+    "task": "3.2",
+    "domain": "orchestrate"
+  },
+  {
+    "q": "Which mechanism routes a finalized-object event to a Cloud Run handler?",
+    "o": [
+      "Managed Airflow DAG",
+      "Eventarc trigger to a handler",
+      "BigQuery scheduled query",
+      "Dataflow job graph and stage metrics"
+    ],
+    "a": 1,
+    "e": "Route supported service events to an authorized handler for event-driven work. Make the handler safe to retry.",
+    "task": "3.2",
+    "domain": "orchestrate"
+  }
+]

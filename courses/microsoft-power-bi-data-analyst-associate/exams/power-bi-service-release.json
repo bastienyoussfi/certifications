@@ -1,0 +1,658 @@
+[
+  {
+    "q": "March includes a booking of 48 that ships in April. An April booking of 12 ships in May. Those are the only orders. What pair should April display as booked and shipped?",
+    "o": [
+      "12 booked, 48 shipped",
+      "48 booked, 12 shipped",
+      "60 booked, 60 shipped",
+      "12 booked, 12 shipped"
+    ],
+    "a": 0,
+    "e": "The order date puts 12 in April. The ship date puts the earlier 48 in April. Use separate relationship contexts.",
+    "task": "2.1",
+    "domain": "model"
+  },
+  {
+    "q": "A report requires context-specific branch detail and a logical assistive-technology reading sequence. Which two design choices address both?",
+    "o": [
+      "Drillthrough page with a context field",
+      "Meaningful tab order and alternative text",
+      "Sync slicers across pages",
+      "Bookmark with Data disabled",
+      "Edit visual interactions"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "A drillthrough destination receives the selected entity through its configured filter field and can offer return navigation. Use a logical keyboard sequence and describe the visual’s purpose for assistive technology. Test navigation without a pointer.",
+    "task": "3.2",
+    "domain": "report"
+  },
+  {
+    "q": "A fact is reduced from one row per order line to one row per store-day. Which requested feature must be reconsidered before approving the change?",
+    "o": [
+      "Showing daily sales by store",
+      "Summing daily sales to a month",
+      "Drilling from a daily total into individual invoice lines",
+      "Sorting store names"
+    ],
+    "a": 2,
+    "e": "The store-day table no longer retains invoice-line detail. Preserve a detail route if that drilldown is a requirement.",
+    "task": "2.3",
+    "domain": "model"
+  },
+  {
+    "q": "A phone layout presents the correct numbers, but its keyboard sequence begins with four decorative shapes and the KPI is announced as blank. What should be tested after repair?",
+    "o": [
+      "Data refresh and gateway failover",
+      "Tab sequence and accessible descriptions under a real reader interaction",
+      "The current workspace capacity price",
+      "Only the desktop canvas background"
+    ],
+    "a": 1,
+    "e": "The failure is in reading and navigation. Verify that the main finding is reachable in a meaningful sequence and has a useful description.",
+    "task": "3.2",
+    "domain": "report"
+  },
+  {
+    "q": "The service target can be met by storing one record per shop-hour instead of each sensor ping. Which model change fits?",
+    "o": [
+      "Simplify the visual",
+      "Remove unused high-cardinality columns",
+      "Inspect the DAX query",
+      "Aggregate before loading"
+    ],
+    "a": 3,
+    "e": "A coarser fact can reduce row count if the users’ lowest required detail and calculations are preserved.",
+    "task": "2.3",
+    "domain": "model"
+  },
+  {
+    "q": "DAX takes 120 ms and visual display takes 2,400 ms. Which experiment most directly targets the bottleneck?",
+    "o": [
+      "Remove unused high-cardinality columns",
+      "Aggregate before loading",
+      "Inspect the DAX query",
+      "Simplify the visual"
+    ],
+    "a": 3,
+    "e": "When display dominates, reduce marks or visual complexity and repeat the same interaction with unchanged filters.",
+    "task": "2.3",
+    "domain": "model"
+  },
+  {
+    "q": "A Copilot-generated page labels a chart as profit but its value matches revenue before cost. What evidence should determine whether the page can ship?",
+    "o": [
+      "A second generated visual with the same title",
+      "A larger chart",
+      "Comparison with the approved profit measure under known filters",
+      "The default color palette"
+    ],
+    "a": 2,
+    "e": "Generated titles do not prove semantic correctness. Validate the bound field and value against independently known cases.",
+    "task": "3.1",
+    "domain": "report"
+  },
+  {
+    "q": "A one-day spike occurs on the first day after the company doubles the number of reporting sensors. What should the analyst examine first?",
+    "o": [
+      "Whether rate per active sensor also changed",
+      "Whether the chart uses a different title",
+      "Whether to mark the whole month as missing",
+      "Whether to switch all slicers off"
+    ],
+    "a": 0,
+    "e": "A change in exposure can increase counts without changing per-sensor behavior. Normalize by comparable coverage before interpreting the anomaly.",
+    "task": "3.3",
+    "domain": "report"
+  },
+  {
+    "q": "An analyst connects to a shared model and can read its report, but cannot create a thin report from it. What should be checked before copying the dataset?",
+    "o": [
+      "Their semantic model Build permission",
+      "The font of the original report",
+      "The partition refresh horizon",
+      "The default date format"
+    ],
+    "a": 0,
+    "e": "Reading a report and building new content over its model require different permissions. Use the existing governed model when access is appropriate.",
+    "task": "1.1",
+    "domain": "prepare"
+  },
+  {
+    "q": "A small workbook powers an interactive report that should stay responsive between scheduled loads. Which mode is a suitable starting point?",
+    "o": [
+      "DirectQuery",
+      "Live connection to a shared semantic model",
+      "Power Query parameter",
+      "Import"
+    ],
+    "a": 3,
+    "e": "Import stores a compressed snapshot in the semantic model. Changes in the source become visible after refresh.",
+    "task": "1.1",
+    "domain": "prepare"
+  },
+  {
+    "q": "Of 4,000 source rows, 3,970 convert successfully and 20 are in the error table. How many rows still lack an explanation?",
+    "o": [
+      "0",
+      "10",
+      "20",
+      "30"
+    ],
+    "a": 1,
+    "e": "Accepted plus explicitly rejected equals 3,990. Ten rows remain unaccounted for at the same grain.",
+    "task": "1.2",
+    "domain": "prepare"
+  },
+  {
+    "q": "Every chart in a new report should start from the same corporate colors. Which report-level feature reduces repeated formatting?",
+    "o": [
+      "Report theme",
+      "Conditional formatting",
+      "Paginated report",
+      "Copilot page generation"
+    ],
+    "a": 0,
+    "e": "A theme supplies reusable visual defaults such as fonts and a color palette across pages.",
+    "task": "3.1",
+    "domain": "report"
+  },
+  {
+    "q": "A table has one amount column per month. Which two operations produce a monthly summary at the regional grain?",
+    "o": [
+      "Group by the reporting grain",
+      "Append queries",
+      "Reference the staging query",
+      "Unpivot other columns",
+      "Disable load on staging"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "Preserve stable identifiers and turn the remaining period columns into attribute-value rows. Isolate any unrelated metadata first. Aggregate only after defining the output key and how each numeric field combines.",
+    "task": "1.3",
+    "domain": "prepare"
+  },
+  {
+    "q": "A permanent fix needs the exact records that fail a type change. Which diagnostic output should be produced?",
+    "o": [
+      "Type conversion using locale",
+      "Normalize values before deduplication",
+      "Keep error rows in a diagnostic query",
+      "Whole-dataset profiling"
+    ],
+    "a": 2,
+    "e": "Preserve rejected identifiers and source values so repairs and excluded totals can be audited.",
+    "task": "1.2",
+    "domain": "prepare"
+  },
+  {
+    "q": "One app audience has the revised report. A second audience still cannot see it after the model refresh. What should the publisher inspect?",
+    "o": [
+      "The DAX calculation group",
+      "The chart’s axis label",
+      "The report’s font size",
+      "The app audience content selection and published update"
+    ],
+    "a": 3,
+    "e": "Refresh updates data. The app’s publication and content assignment determine what a given audience can open.",
+    "task": "4.1",
+    "domain": "manage"
+  },
+  {
+    "q": "A region lookup should filter its transactions without a return path across other facts. What cardinality and direction fit?",
+    "o": [
+      "Role-playing date dimensions",
+      "Dedicated date table",
+      "One-to-many, single direction",
+      "USERELATIONSHIP inside CALCULATE"
+    ],
+    "a": 2,
+    "e": "A dimension with unique keys normally filters many fact rows. Extra paths or bidirectional filtering need a specific reason.",
+    "task": "2.1",
+    "domain": "model"
+  },
+  {
+    "q": "The service must load new records from a cloud source each morning. Which setting controls that operation?",
+    "o": [
+      "Subscription",
+      "Dashboard with pinned tiles",
+      "Scheduled semantic model refresh",
+      "Power BI app with audiences"
+    ],
+    "a": 2,
+    "e": "Configure recurrence, a working source connection and the appropriate stored credentials for imported data.",
+    "task": "4.1",
+    "domain": "manage"
+  },
+  {
+    "q": "Two invoice lines worth 14 and 16 match two customer lookup rows each. What total will a naive expanded join return?",
+    "o": [
+      "30",
+      "32",
+      "46",
+      "60"
+    ],
+    "a": 3,
+    "e": "Each invoice line is repeated for both lookup matches. Reconcile the join cardinality against the source total of 30.",
+    "task": "1.3",
+    "domain": "prepare"
+  },
+  {
+    "q": "The service should show selected KPIs from two reports together without redesigning either report. What can the owner create?",
+    "o": [
+      "Dashboard with pinned tiles",
+      "Subscription",
+      "Scheduled semantic model refresh",
+      "Standard on-premises data gateway"
+    ],
+    "a": 0,
+    "e": "A service dashboard can bring selected visuals from several reports into a single monitoring surface.",
+    "task": "4.1",
+    "domain": "manage"
+  },
+  {
+    "q": "A user passes View as testing but sees every row when opening the workspace as a Contributor. Which verification is appropriate?",
+    "o": [
+      "Test a Viewer assigned to the published role and its intended groups",
+      "Remove the role and set a visual filter",
+      "Hide the fact in the Fields pane",
+      "Make the Contributor an Admin"
+    ],
+    "a": 0,
+    "e": "RLS restricts consumers with read access. Elevated workspace roles can edit the model, so they are unsuitable for proving the viewer’s effective rows.",
+    "task": "4.2",
+    "domain": "manage"
+  },
+  {
+    "q": "A bar selection should highlight one chart but leave another unchanged. Which feature controls those targets?",
+    "o": [
+      "Sync slicers across pages",
+      "Edit visual interactions",
+      "Meaningful tab order and alternative text",
+      "Drillthrough page with a context field"
+    ],
+    "a": 1,
+    "e": "Set how a selection filters, highlights or leaves each target visual unaffected.",
+    "task": "3.2",
+    "domain": "report"
+  },
+  {
+    "q": "A regulator requires a fixed-layout statement with page headers for every customer. Which format fits?",
+    "o": [
+      "Report theme",
+      "Copilot page generation",
+      "Conditional formatting",
+      "Paginated report"
+    ],
+    "a": 3,
+    "e": "A precisely laid out multi-page listing is suited to printing and repeating headers across page breaks.",
+    "task": "3.1",
+    "domain": "report"
+  },
+  {
+    "q": "A summary visual should open a detail page for the selected branch. What should the designer configure?",
+    "o": [
+      "Sync slicers across pages",
+      "Bookmark with Data disabled",
+      "Drillthrough page with a context field",
+      "Edit visual interactions"
+    ],
+    "a": 2,
+    "e": "A drillthrough destination receives the selected entity through its configured filter field and can offer return navigation.",
+    "task": "3.2",
+    "domain": "report"
+  },
+  {
+    "q": "Which item setting signals that a report contains restricted financial data and can follow a supported export?",
+    "o": [
+      "Build permission on a semantic model",
+      "Sensitivity label",
+      "Workspace Viewer role",
+      "Dynamic row-level security"
+    ],
+    "a": 1,
+    "e": "Apply the required classification to the item and inspect supported downstream exports; enforce actual access with permissions and security roles.",
+    "task": "4.2",
+    "domain": "manage"
+  },
+  {
+    "q": "An author needs a continuous set of dates across years for month comparisons. Which model object fits?",
+    "o": [
+      "Numeric sort-by column",
+      "Dedicated date table",
+      "USERELATIONSHIP inside CALCULATE",
+      "Role-playing date dimensions"
+    ],
+    "a": 1,
+    "e": "Use a complete, unique calendar covering the analysis period for consistent time filtering and date intelligence.",
+    "task": "2.1",
+    "domain": "model"
+  },
+  {
+    "q": "Inventory snapshots at close are Friday 30 and Saturday 28. Sunday has no observation. What should a last-observed weekly closing balance show?",
+    "o": [
+      "0",
+      "28",
+      "29",
+      "58"
+    ],
+    "a": 1,
+    "e": "The last known balance in the week is 28. Summing successive stocks produces a different and usually meaningless quantity.",
+    "task": "2.2",
+    "domain": "model"
+  },
+  {
+    "q": "Finance wants consistent year-over-year variants across cost and revenue. Where should shared transformation logic live?",
+    "o": [
+      "SUMX across the visible line rows",
+      "Calculation group",
+      "CALCULATE with a filter argument",
+      "Last nonblank balance"
+    ],
+    "a": 1,
+    "e": "A calculation group can apply common transformations such as current period and prior year across compatible measures.",
+    "task": "2.2",
+    "domain": "model"
+  },
+  {
+    "q": "Dates use day/month order but refresh assumes month/day. Which repair preserves the source meaning?",
+    "o": [
+      "Type conversion using locale",
+      "Keep error rows in a diagnostic query",
+      "Normalize values before deduplication",
+      "Whole-dataset profiling"
+    ],
+    "a": 0,
+    "e": "Interpret numbers and dates using the source culture before assigning their analysis type.",
+    "task": "1.2",
+    "domain": "prepare"
+  },
+  {
+    "q": "End-of-month balance is blank because month end is a holiday. Which aggregation should the author evaluate?",
+    "o": [
+      "Last nonblank balance",
+      "DIVIDE on aggregated measures",
+      "CALCULATE with a filter argument",
+      "SUMX across the visible line rows"
+    ],
+    "a": 0,
+    "e": "Use the most recent eligible snapshot within the period for a closing balance. Adding successive daily balances overstates stock.",
+    "task": "2.2",
+    "domain": "model"
+  },
+  {
+    "q": "The query used to normalize files must still evaluate for its dependents but should not appear to report authors. Which setting fits?",
+    "o": [
+      "Append queries",
+      "Disable load on staging",
+      "Unpivot other columns",
+      "Merge queries"
+    ],
+    "a": 1,
+    "e": "Keep an intermediate query available to dependent queries without exposing an intermediate table in the semantic model.",
+    "task": "1.3",
+    "domain": "prepare"
+  },
+  {
+    "q": "A licensed report author has a vetted model and wants a draft page for regions, trends and variance. Which authoring aid fits?",
+    "o": [
+      "Copilot page generation",
+      "Paginated report",
+      "Visual calculation",
+      "Conditional formatting"
+    ],
+    "a": 0,
+    "e": "In a supported environment, describe the analytical question, inspect the generated page and validate its fields and measures.",
+    "task": "3.1",
+    "domain": "report"
+  },
+  {
+    "q": "One small branch has a high margin and one large branch has a low margin. How should total margin rate be calculated?",
+    "o": [
+      "CALCULATE with a filter argument",
+      "DIVIDE on aggregated measures",
+      "Last nonblank balance",
+      "SUMX across the visible line rows"
+    ],
+    "a": 1,
+    "e": "Compute a rate from its aggregate numerator and denominator, handling zero according to the measure’s meaning.",
+    "task": "2.2",
+    "domain": "model"
+  },
+  {
+    "q": "The May rows should sit below the April rows at identical grain. Which operation fits?",
+    "o": [
+      "Append queries",
+      "Unpivot other columns",
+      "Disable load on staging",
+      "Reference the staging query"
+    ],
+    "a": 0,
+    "e": "Append stacks compatible row sets. Align column names and data types to avoid sparse or misleading fields.",
+    "task": "1.3",
+    "domain": "prepare"
+  },
+  {
+    "q": "An analyst must match staged sales to account attributes without stacking the two schemas. What should they do?",
+    "o": [
+      "Merge queries",
+      "Disable load on staging",
+      "Group by the reporting grain",
+      "Append queries"
+    ],
+    "a": 0,
+    "e": "A merge uses matching keys to add information across tables. Check uniqueness on the lookup side.",
+    "task": "1.3",
+    "domain": "prepare"
+  },
+  {
+    "q": "What should be reviewed when a screen reader traverses visuals in an order unrelated to the report narrative?",
+    "o": [
+      "Bookmark with Data disabled",
+      "Drillthrough page with a context field",
+      "Sync slicers across pages",
+      "Meaningful tab order and alternative text"
+    ],
+    "a": 3,
+    "e": "Use a logical keyboard sequence and describe the visual’s purpose for assistive technology. Test navigation without a pointer.",
+    "task": "3.2",
+    "domain": "report"
+  },
+  {
+    "q": "An order-date slicer should normally filter bookings. Which technique switches to the ship-date relationship for one measure?",
+    "o": [
+      "Role-playing date dimensions",
+      "One-to-many, single direction",
+      "Dedicated date table",
+      "USERELATIONSHIP inside CALCULATE"
+    ],
+    "a": 3,
+    "e": "A measure can activate an existing inactive relationship during its evaluation while the default date path serves ordinary measures.",
+    "task": "2.1",
+    "domain": "model"
+  },
+  {
+    "q": "A staging fix should flow into both dimensions on refresh. How should the dependent queries be created?",
+    "o": [
+      "Group by the reporting grain",
+      "Append queries",
+      "Reference the staging query",
+      "Disable load on staging"
+    ],
+    "a": 2,
+    "e": "A reference starts from an existing query’s result and follows its upstream steps. It does not guarantee a single source read.",
+    "task": "1.3",
+    "domain": "prepare"
+  },
+  {
+    "q": "A folder path is embedded in twelve query steps. What should the author reference before moving the report?",
+    "o": [
+      "Live connection to a shared semantic model",
+      "DirectQuery",
+      "Import",
+      "Power Query parameter"
+    ],
+    "a": 3,
+    "e": "A parameter carries a changeable input such as a server name into the query definition. Credentials and privacy remain connection settings.",
+    "task": "1.1",
+    "domain": "prepare"
+  },
+  {
+    "q": "A report filter can be removed, yet records must stay restricted by signed-in identity. What should the model implement?",
+    "o": [
+      "Sensitivity label",
+      "Workspace Viewer role",
+      "Dynamic row-level security",
+      "Build permission on a semantic model"
+    ],
+    "a": 2,
+    "e": "Apply an identity-based role filter and a tested filter path from assigned regions or stores to the fact. Unknown identities should match no authorized rows.",
+    "task": "4.2",
+    "domain": "manage"
+  },
+  {
+    "q": "Which model permission enables new thin reports for an otherwise authorized analyst?",
+    "o": [
+      "Workspace Viewer role",
+      "Build permission on a semantic model",
+      "Sensitivity label",
+      "Dynamic row-level security"
+    ],
+    "a": 1,
+    "e": "Grant Build deliberately when an authorized analyst must create their own reports from a shared model.",
+    "task": "4.2",
+    "domain": "manage"
+  },
+  {
+    "q": "Multiplying total quantity by a single average unit price misstates revenue. Which pattern should replace it?",
+    "o": [
+      "SUMX across the visible line rows",
+      "CALCULATE with a filter argument",
+      "Calculation group",
+      "DIVIDE on aggregated measures"
+    ],
+    "a": 0,
+    "e": "Multiply quantity and price at line grain before adding amounts in the current filter context.",
+    "task": "2.2",
+    "domain": "model"
+  },
+  {
+    "q": "Repeated records differ only in casing and formatting of their business key. Which repair comes before uniqueness testing?",
+    "o": [
+      "Keep error rows in a diagnostic query",
+      "Whole-dataset profiling",
+      "Normalize values before deduplication",
+      "Type conversion using locale"
+    ],
+    "a": 2,
+    "e": "Trim whitespace, standardize case where appropriate and choose a deterministic survivor using the business key.",
+    "task": "1.2",
+    "domain": "prepare"
+  },
+  {
+    "q": "A long daily series has one exceptional point. What analysis should precede proposing its cause?",
+    "o": [
+      "Time-series anomaly detection",
+      "Key influencers visual",
+      "Bins for a continuous measure"
+    ],
+    "a": 0,
+    "e": "Identify an unusual observation relative to the expected time-series pattern and inspect it in context.",
+    "task": "3.3",
+    "domain": "report"
+  },
+  {
+    "q": "A slow measure appears in multiple otherwise fast visuals. Where should the developer focus the next diagnostic?",
+    "o": [
+      "Remove unused high-cardinality columns",
+      "Inspect the DAX query",
+      "Aggregate before loading",
+      "Simplify the visual"
+    ],
+    "a": 1,
+    "e": "Capture the slow visual query and isolate expensive calculations or relationships using a comparable filter context.",
+    "task": "2.3",
+    "domain": "model"
+  },
+  {
+    "q": "A fiscal-period label needs its fiscal sequence even when display text sorts differently. What should define its order?",
+    "o": [
+      "Dedicated date table",
+      "Numeric sort-by column",
+      "USERELATIONSHIP inside CALCULATE",
+      "Role-playing date dimensions"
+    ],
+    "a": 1,
+    "e": "Sort a display label by its corresponding ordinal when the label’s lexical order is unsuitable.",
+    "task": "2.1",
+    "domain": "model"
+  },
+  {
+    "q": "A report must query a supported operational database at interaction time. Which connection would you benchmark?",
+    "o": [
+      "Power Query parameter",
+      "Live connection to a shared semantic model",
+      "DirectQuery",
+      "Import"
+    ],
+    "a": 2,
+    "e": "A supported source executes queries when visuals request data. Test source latency, credentials and concurrency under expected load.",
+    "task": "1.1",
+    "domain": "prepare"
+  },
+  {
+    "q": "A workspace has approved reports and drafts. What should the publisher curate for a broad audience?",
+    "o": [
+      "Power BI app with audiences",
+      "Subscription",
+      "Scheduled semantic model refresh",
+      "Standard on-premises data gateway"
+    ],
+    "a": 0,
+    "e": "Publish a curated package for consumer groups while workspace editors work on the underlying items. Update the app to release changes.",
+    "task": "4.1",
+    "domain": "manage"
+  },
+  {
+    "q": "An analyst wants candidate drivers of a categorical outcome across the customer population. Which visual fits?",
+    "o": [
+      "Key influencers visual",
+      "Time-series anomaly detection",
+      "Bins for a continuous measure"
+    ],
+    "a": 0,
+    "e": "Compare candidate explanatory fields for associations with a selected outcome and investigate confounders before taking action.",
+    "task": "3.3",
+    "domain": "report"
+  },
+  {
+    "q": "Which feature delivers a regular email update on a supported report rather than waiting for a metric breach?",
+    "o": [
+      "Scheduled semantic model refresh",
+      "Power BI app with audiences",
+      "Standard on-premises data gateway",
+      "Subscription"
+    ],
+    "a": 3,
+    "e": "Send a scheduled report or dashboard update to an eligible recipient, subject to permissions and tenant settings.",
+    "task": "4.1",
+    "domain": "manage"
+  },
+  {
+    "q": "A report must retain numeric values while drawing attention to threshold breaches. Which feature should the author use?",
+    "o": [
+      "Report theme",
+      "Paginated report",
+      "Conditional formatting",
+      "Visual calculation"
+    ],
+    "a": 2,
+    "e": "Apply colors, icons or rules based on values; add labels or other cues so color is not the only signal.",
+    "task": "3.1",
+    "domain": "report"
+  }
+]

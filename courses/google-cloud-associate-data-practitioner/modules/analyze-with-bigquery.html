@@ -1,0 +1,33 @@
+<h2 id="task-2-1">Turn a business question into a bounded analytical query</h2>
+<p>A fleet dashboard reads a year of vehicle events to show yesterday’s delays. Define the numerator, denominator and time zone first, then bound the scan and test the result on a hand-checkable subset.</p>
+<p>The speaker explains why a partition predicate plus selecting only required columns can reduce the bytes processed. The next lesson moves exploratory work into a notebook.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Depot North reports 8 late trips out of 10 and South reports 20 out of 100. What is the region’s late-trip rate?</p>
+<details><summary>Check your reasoning</summary><p>There are 28 late trips among 110, about 25.5%. The average of the two percentages is 50% and gives a ten-trip depot the same influence as a hundred-trip depot.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OHddokMZqbQ&amp;t=2327s">Associate Data Practitioner recording · 38:47</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Partition pruning with column projection</dt><dd>Filter on a usable partition key and select only the necessary fields. Inspect the dry-run estimate before and after the change.</dd>
+<dt>Window function over a defined partition</dt><dd>Use a window to rank or compare rows within each entity while preserving detail and choosing an explicit order.</dd>
+<dt>Group-level rate from aggregate counts</dt><dd>Sum the numerator and denominator at the requested grain before taking their ratio; handle a zero denominator explicitly.</dd>
+<dt>Notebook over an aggregated extract</dt><dd>Use SQL to reduce the data first, then use a managed notebook to explore and visualize an affordable, representative result.</dd>
+<dt>Explicit business-day boundary</dt><dd>Derive the reporting date in the business time zone and define half-open intervals to avoid missing or double-counting rows at midnight.</dd>
+</dl>
+<h3 id="try-the-example">Inspect a small GoogleSQL result</h3>
+<p>In a BigQuery query editor, use a small inline sample to check the grain and division before scanning a production table.</p>
+<pre><code>WITH depots AS (
+  SELECT 8 AS late, 10 AS trips UNION ALL
+  SELECT 20, 100
+)
+SELECT ROUND(100 * SAFE_DIVIDE(SUM(late), SUM(trips)), 1) AS late_pct
+FROM depots;</code></pre>
+<p>The single result is 25.5. Run a dry run on the production version with its partition predicate and required columns, then inspect processed bytes in the completed job.</p>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Work through these exercises in the order of the published guide. The checklist numbers are local references.</p>
+<ol>
+<li id="skill-2-1-1">Write a GoogleSQL query over one partition with an explicit business grain, then compare the dry-run estimate with a broad query.</li>
+<li id="skill-2-1-2">Fetch a bounded aggregate into a managed Jupyter notebook such as Colab Enterprise, plot a distribution and inspect missing categories.</li>
+<li id="skill-2-1-3">Define the late-trip rate including denominator and reporting zone. Compare the aggregate with a hand-calculated pair of branches.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/v1.0_associate_data_practitioner_exam_guide_english.pdf#page=2">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/analyze-grain">Choose the grain before aggregating</a></p>

@@ -4,6 +4,8 @@ import { test } from './fixtures.js';
 
 const catalog = loadCatalog();
 for (const [id, lab] of [
+  ['microsoft-power-bi-data-analyst-associate', 'test-viewer-access'],
+  ['google-cloud-associate-data-practitioner', 'train-and-evaluate'],
   ['microsoft-fabric-analytics-engineer-associate', 'release-and-lineage'],
   ['aws-certified-machine-learning-engineer-associate', 'promotion-and-rollback'],
   ['aws-certified-data-engineer-associate', 'capture-events'],

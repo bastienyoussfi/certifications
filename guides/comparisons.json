@@ -412,5 +412,51 @@
       }
     ],
     "published": "2026-12-01"
+  },
+  {
+    "slug": "pl-300-vs-dp-600",
+    "title": "PL-300 vs DP-600 for a Power BI team",
+    "description": "Decide whether to start with report authoring and reader access or with the Fabric assets and shared model that feed the report.",
+    "overlap": "Both use semantic models and performance timings. The report author owns the reader’s question, interactions and accessibility. An analytics engineer also owns upstream transformations, releases and enterprise model behavior.",
+    "scenario": "A margin dashboard changes after a warehouse release. Check the measure under two date contexts and inspect the visual for PL-300. Trace dependencies and test deployment bindings for DP-600.",
+    "nextStep": "Choose the lesson for the artifact you own, then follow the handoff to the other role.",
+    "paths": [
+      {
+        "course": "microsoft-power-bi-data-analyst-associate",
+        "module": "relationships-and-dates",
+        "title": "Test the report’s date meaning",
+        "body": "Compare booked and shipped totals when an order crosses month end."
+      },
+      {
+        "course": "microsoft-fabric-analytics-engineer-associate",
+        "module": "release-and-lineage",
+        "title": "Trace the upstream release",
+        "body": "Identify the model and reports that depend on the changed dataflow."
+      }
+    ],
+    "published": "2026-12-02"
+  },
+  {
+    "slug": "google-data-practitioner-vs-dea-c01",
+    "title": "Google Cloud Associate Data Practitioner vs AWS DEA-C01",
+    "description": "Compare the Google Cloud and AWS data paths through one event pipeline and its analytical consumers.",
+    "overlap": "Both courses address ingestion, transformations and monitoring. The Google path adds introductory model evaluation and Looker dashboards; the AWS course emphasizes engineering and operating governed data products on AWS.",
+    "scenario": "A utility receives the same reading twice and later forecasts demand. On Google Cloud, inspect Dataflow stages, reconcile BigQuery rows and evaluate a held-out forecast. On AWS, follow the consumer checkpoint and idempotent write into the governed destination.",
+    "nextStep": "Choose the cloud where you can test the actual access and delivery path. Use the other course to compare how a repeated event affects the final ledger.",
+    "paths": [
+      {
+        "course": "google-cloud-associate-data-practitioner",
+        "module": "observe-the-pipeline",
+        "title": "Locate the growing queue",
+        "body": "Compare stage rates and check which events should contribute to the sink."
+      },
+      {
+        "course": "aws-certified-data-engineer-associate",
+        "module": "capture-events",
+        "title": "Replay a delivered event",
+        "body": "Check when the consumer can acknowledge a durable write without counting it twice."
+      }
+    ],
+    "published": "2026-12-02"
   }
 ]

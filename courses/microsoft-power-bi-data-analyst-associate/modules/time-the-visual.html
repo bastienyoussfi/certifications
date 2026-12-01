@@ -1,0 +1,23 @@
+<h2 id="task-2-3">Use timings to decide what to optimize</h2>
+<p>A dense scatterplot feels slow after a release. Record a repeatable interaction and separate visual display time from DAX execution before proposing a model change.</p>
+<p>The instructor compares 1,800 milliseconds of visual display with 200 milliseconds of DAX time to choose a rendering experiment.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A visual drops from 2.4 s to 1.4 s after simplifying its marks. DAX stays at 0.2 s. What conclusion can you support?</p>
+<details><summary>Check your reasoning</summary><p>The measured interaction improved by one second while the recorded query duration stayed constant. Repeat with representative slicers and record cache conditions before extending the conclusion to other pages.</p></details>
+<p><a href="https://www.youtube.com/watch?v=et7yc_LEooc&amp;t=3275s">PL-300 recording · 54:35</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Simplify the visual</dt><dd>When display dominates, reduce marks or visual complexity and repeat the same interaction with unchanged filters.</dd>
+<dt>Inspect the DAX query</dt><dd>Capture the slow visual query and isolate expensive calculations or relationships using a comparable filter context.</dd>
+<dt>Remove unused high-cardinality columns</dt><dd>Fields with many distinct values can enlarge the model unnecessarily if they serve no relationship, calculation or report.</dd>
+<dt>Aggregate before loading</dt><dd>A coarser fact can reduce row count if the users’ lowest required detail and calculations are preserved.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Work through these exercises in the order of the published guide. The checklist numbers are local references.</p>
+<ol>
+<li id="skill-2-3-1">Remove an unused unique-text column and filter irrelevant historical rows. Verify that required detail and totals remain available.</li>
+<li id="skill-2-3-2">Record the interaction in Performance Analyzer, copy its DAX to query view and compare duration under the same selections.</li>
+<li id="skill-2-3-3">Summarize click detail to the lowest required report grain. Check which drilldowns and distinct-count measures would change.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300#optimize-model-performance">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-analytics-engineer-associate/modules/measure-and-refresh">Measure report latency and refresh only the required history</a></p>

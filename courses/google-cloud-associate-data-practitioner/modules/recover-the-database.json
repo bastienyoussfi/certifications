@@ -1,0 +1,38 @@
+[
+  {
+    "q": "A deletion replicated successfully and a pre-change restore point is available. What should the operator use?",
+    "o": [
+      "Independent backup with a tested restore",
+      "Cloud SQL point-in-time recovery",
+      "Regional high-availability configuration"
+    ],
+    "a": 1,
+    "e": "Cloud SQL point-in-time recovery. For a supported instance with PITR enabled and retained logs, restore to a point before a committed mistake and verify the recovered state.",
+    "task": "4.3",
+    "domain": "manage"
+  },
+  {
+    "q": "Which design directly reduces the outage caused by loss of one Cloud SQL zone?",
+    "o": [
+      "Regional high-availability configuration",
+      "Cloud SQL point-in-time recovery",
+      "Independent backup with a tested restore"
+    ],
+    "a": 0,
+    "e": "A regional HA design can fail over to a standby in another zone when the primary zone becomes unavailable.",
+    "task": "4.3",
+    "domain": "manage"
+  },
+  {
+    "q": "What provides evidence that a retained database copy can actually be recovered on time?",
+    "o": [
+      "Independent backup with a tested restore",
+      "Regional high-availability configuration",
+      "Cloud SQL point-in-time recovery"
+    ],
+    "a": 0,
+    "e": "A retained backup and restore runbook provide a recovery path independent of current serving replicas. Test coverage, timing and permissions.",
+    "task": "4.3",
+    "domain": "manage"
+  }
+]

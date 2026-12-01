@@ -1,0 +1,41 @@
+[
+  {
+    "q": "An inactive calendar link already points to ShipDate. How should one measure select it?",
+    "o": [
+      "Numeric sort-by column",
+      "One-to-many, single direction",
+      "Dedicated date table",
+      "USERELATIONSHIP inside CALCULATE"
+    ],
+    "a": 3,
+    "e": "USERELATIONSHIP inside CALCULATE. A measure can activate an existing inactive relationship during its evaluation while the default date path serves ordinary measures.",
+    "task": "2.1",
+    "domain": "model"
+  },
+  {
+    "q": "All reports must share fiscal dates even on days with no sales. What should be modeled?",
+    "o": [
+      "Dedicated date table",
+      "Role-playing date dimensions",
+      "One-to-many, single direction",
+      "Numeric sort-by column"
+    ],
+    "a": 0,
+    "e": "Use a complete, unique calendar covering the analysis period for consistent time filtering and date intelligence.",
+    "task": "2.1",
+    "domain": "model"
+  },
+  {
+    "q": "Two date slicers must work independently in the same visual. Which pattern fits?",
+    "o": [
+      "USERELATIONSHIP inside CALCULATE",
+      "One-to-many, single direction",
+      "Dedicated date table",
+      "Role-playing date dimensions"
+    ],
+    "a": 3,
+    "e": "Separate date roles can support independent slicers for order and delivery periods at the same time.",
+    "task": "2.1",
+    "domain": "model"
+  }
+]

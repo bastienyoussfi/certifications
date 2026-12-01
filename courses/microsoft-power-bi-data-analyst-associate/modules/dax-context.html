@@ -1,0 +1,34 @@
+<h2 id="task-2-2">Calculate margins and balances at the correct grain</h2>
+<p>A finance report combines flows such as revenue with snapshots such as inventory on hand. Decide what a total means across dates and products before writing its DAX expression.</p>
+<p>The recording explains why a month that ends on a non-trading day needs the last available balance in the period.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Store A makes 10 margin on 100 revenue and B makes 180 on 900. Is the overall margin 15%?</p>
+<details><summary>Check your reasoning</summary><p>Combined margin is 190 divided by 1,000, or 19%. The simple average of the two store percentages gives 15% and weights their very different revenue equally.</p></details>
+<p><a href="https://www.youtube.com/watch?v=et7yc_LEooc&amp;t=2856s">PL-300 recording · 47:36</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Last nonblank balance</dt><dd>Use the most recent eligible snapshot within the period for a closing balance. Adding successive daily balances overstates stock.</dd>
+<dt>DIVIDE on aggregated measures</dt><dd>Compute a rate from its aggregate numerator and denominator, handling zero according to the measure’s meaning.</dd>
+<dt>CALCULATE with a filter argument</dt><dd>Modify the filter context for evaluation of a measure, considering whether filters replace or intersect existing selections.</dd>
+<dt>SUMX across the visible line rows</dt><dd>Multiply quantity and price at line grain before adding amounts in the current filter context.</dd>
+<dt>Calculation group</dt><dd>A calculation group can apply common transformations such as current period and prior year across compatible measures.</dd>
+</dl>
+<h3 id="try-the-example">Calculate margin under the current selection</h3>
+<p>Use a pair of additive amounts to derive the percentage at each level of the matrix.</p>
+<pre><code>Gross margin = SUM(Sales[Revenue]) - SUM(Sales[Cost])
+Margin rate = DIVIDE([Gross margin], SUM(Sales[Revenue]))</code></pre>
+<p>For stores with revenues 100 and 900 and costs 90 and 720, the total margin amount is 190. The total rate is 19%. If revenue is zero, DIVIDE returns blank unless you provide an alternate result.</p>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Work through these exercises in the order of the published guide. The checklist numbers are local references.</p>
+<ol>
+<li id="skill-2-2-1">Define total quantity as a measure and test it by product and at the grand total.</li>
+<li id="skill-2-2-2">Use CALCULATE to evaluate a base measure for a chosen status; check whether existing filters are overwritten or intersected.</li>
+<li id="skill-2-2-3">Compare current and prior-period revenue against the common calendar. Decide how to display missing comparative periods.</li>
+<li id="skill-2-2-4">Use median and average on a skewed order sample and explain which statistic describes a typical order better.</li>
+<li id="skill-2-2-5">Calculate the latest nonblank balance within the reporting period; decide whether individual entities need different last dates.</li>
+<li id="skill-2-2-6">Generate a quick measure and inspect the resulting DAX against a hand-calculated slice.</li>
+<li id="skill-2-2-7">Compare a refresh-time classification column with a computed date table; inspect their effect on model size.</li>
+<li id="skill-2-2-8">Implement a shared prior-year calculation for compatible measures and verify currency and count outputs separately.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300#create-model-calculations-by-using-dax">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-analytics-engineer-associate/modules/model-grain-and-measures">Model shared ownership and reusable calculations</a></p>

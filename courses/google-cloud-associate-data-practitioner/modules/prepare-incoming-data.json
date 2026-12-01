@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A remote archive must move once and the usable network cannot finish in time. Which physical service could fit?",
+    "o": [
+      "Transfer Appliance",
+      "ETL before storage",
+      "Data quality quarantine",
+      "Business-key duplicate checks"
+    ],
+    "a": 0,
+    "e": "Transfer Appliance. An offline bulk transfer can fit a large one-time migration when the available network cannot meet the deadline. Account for staging, shipping and import lead time.",
+    "task": "1.1",
+    "domain": "prepare"
+  },
+  {
+    "q": "Where should the intake pipeline retain a malformed record and its failure reason?",
+    "o": [
+      "ELT in BigQuery",
+      "Storage Transfer Service",
+      "Data quality quarantine",
+      "Business-key duplicate checks"
+    ],
+    "a": 2,
+    "e": "Retain invalid records, reasons and source identifiers outside the accepted facts so processing can be reconciled and repaired.",
+    "task": "1.1",
+    "domain": "prepare"
+  },
+  {
+    "q": "Approved raw data already lands in BigQuery. Which pattern transforms it there?",
+    "o": [
+      "Normalize units before aggregation",
+      "ETL before storage",
+      "End-to-end reconciliation",
+      "ELT in BigQuery"
+    ],
+    "a": 3,
+    "e": "Load permitted source data, then transform it in the analytical engine when SQL and destination compute meet the needs.",
+    "task": "1.1",
+    "domain": "prepare"
+  }
+]

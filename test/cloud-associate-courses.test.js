@@ -4,6 +4,10 @@ import { loadCatalog } from '../app/catalog.js';
 
 const catalog = loadCatalog();
 const courses = [
+  { id: 'microsoft-power-bi-data-analyst-associate', minutes: 100, unscored: 0,
+    topics: [3, 3, 3, 2], scored: [14, 14, 13, 9] },
+  { id: 'google-cloud-associate-data-practitioner', minutes: 120, unscored: 0, singleChoiceOnly: true,
+    topics: [2, 3, 2, 4], scored: [17, 15, 10, 14] },
   { id: 'microsoft-fabric-analytics-engineer-associate', minutes: 100, unscored: 0,
     topics: [2, 3, 2], scored: [14, 23, 13] },
   { id: 'aws-certified-machine-learning-engineer-associate', minutes: 170, unscored: 0,
@@ -40,7 +44,7 @@ for (const spec of courses) {
       assert.equal(paper.questions.filter(q => q.unscored).length, spec.unscored);
       assert.deepEqual(domains.map(domain =>
         paper.questions.filter(q => q.domain === domain && !q.unscored).length), spec.scored);
-      assert.ok(paper.questions.some(q => Array.isArray(q.a) && !q.unscored));
+      assert.equal(paper.questions.some(q => Array.isArray(q.a) && !q.unscored), !spec.singleChoiceOnly);
       for (const q of paper.questions) assert.ok(tasks.includes(q.task));
     }
     for (const lesson of lessons) {

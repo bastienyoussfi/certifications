@@ -1,0 +1,24 @@
+<h2 id="task-2-2">Define a measure once and share the right dashboard</h2>
+<p>Operations and finance display different averages for the same stations. Identify whether the difference is a business definition, a join that multiplies rows or a dashboard filter before changing the charts.</p>
+<p>The recording walks through editing a LookML parameter in development and defining an average measure that multiple dashboards can reuse.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An average jumps after adding ticket comments to an Explore. Every ticket can have many comments. Is changing the chart label sufficient?</p>
+<details><summary>Check your reasoning</summary><p>Check the join relationship and the grain of the measure. A ticket with three comments can receive triple weight. Reconcile against a ticket-level calculation and test a ticket with no comments before promoting the model.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OHddokMZqbQ&amp;t=2780s">Associate Data Practitioner recording · 46:20</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>LookML measure</dt><dd>Give a governed aggregation one reusable definition in the Looker model and validate it at the intended grain.</dd>
+<dt>LookML development workflow</dt><dd>Edit and validate changes in a development workspace, compare known results and deploy through the team’s release process.</dd>
+<dt>Dashboard filter bound to the intended tiles</dt><dd>Configure filter-field mapping and test each target tile. A control on the dashboard need not affect every query automatically.</dd>
+<dt>Looker Studio report with a supported connector</dt><dd>The guide’s Looker Studio, now Data Studio, can support a connector-based self-service report. Evaluate data credentials and sharing separately.</dd>
+<dt>Effective access for the intended reader</dt><dd>Check dashboard sharing, model or data access and credential configuration with a real reader identity before distributing a link.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Work through these exercises in the order of the published guide. The checklist numbers are local references.</p>
+<ol>
+<li id="skill-2-2-1">Create a dashboard answering one operational question. Modify its date control and test the published result as an intended reader.</li>
+<li id="skill-2-2-2">Compare governed LookML metrics in Looker with a connector-based Looker Studio report. Recognize Data Studio as the current name in the documentation.</li>
+<li id="skill-2-2-3">Change a label or value format in development, validate the LookML and compare a representative query before deployment.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/v1.0_associate_data_practitioner_exam_guide_english.pdf#page=2">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/catalog-partitions">Keep catalog metadata aligned with physical data</a></p>

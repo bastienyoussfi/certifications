@@ -1,0 +1,22 @@
+<h2 id="task-4-3">Choose failover or recovery based on what failed</h2>
+<p>A zonal outage and an accidental committed deletion have different recovery paths. Define the point in time and the duration of interruption the business can tolerate, then verify the restored data before reopening writes.</p>
+<p>The speaker recovers Cloud SQL to the minute before a faulty change because the replicated copy has also received the deletion.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A backup completed at 09:00, valid transactions continued until 10:14, and a bad change committed at 10:15. What should the recovery test prove?</p>
+<details><summary>Check your reasoning</summary><p>Restore to a separate instance just before the bad change if PITR is available. Verify a known 10:14 transaction exists and the faulty change does not. Reconcile later valid writes before deciding how to cut clients over.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OHddokMZqbQ&amp;t=6619s">Associate Data Practitioner recording · 1:50:19</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Cloud SQL point-in-time recovery</dt><dd>For a supported instance with PITR enabled and retained logs, restore to a point before a committed mistake and verify the recovered state.</dd>
+<dt>Regional high-availability configuration</dt><dd>A regional HA design can fail over to a standby in another zone when the primary zone becomes unavailable.</dd>
+<dt>Independent backup with a tested restore</dt><dd>A retained backup and restore runbook provide a recovery path independent of current serving replicas. Test coverage, timing and permissions.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Work through these exercises in the order of the published guide. The checklist numbers are local references.</p>
+<ol>
+<li id="skill-4-3-1">Test a managed backup restore and point-in-time recovery for a supported Cloud SQL instance. Verify the last known good record and elapsed time.</li>
+<li id="skill-4-3-2">Compare a serving replica or standby with a historical restore. Explain what happens to a committed deletion under replication.</li>
+<li id="skill-4-3-3">Choose primary and secondary locations for the required failure scope. A second zone addresses a different outage from a second region.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/v1.0_associate_data_practitioner_exam_guide_english.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/retention-rules">Separate archival, expiry and recovery</a></p>

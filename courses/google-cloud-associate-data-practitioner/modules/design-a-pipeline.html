@@ -1,0 +1,24 @@
+<h2 id="task-3-1">Choose the transformation engine and its data contract</h2>
+<p>A retailer needs two pipelines. The warehouse team transforms approved tables with SQL, while the platform team handles out-of-order events. Write down latency, dependencies and grain before deciding how many services the pipeline needs.</p>
+<p>The recording chooses Dataform for versioned BigQuery SQL transformations with dependencies, tests and scheduling.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A SQL model publishes branch totals successfully even though a replay duplicated source receipts. What should the pipeline assert before release?</p>
+<details><summary>Check your reasoning</summary><p>Test the business key for uniqueness at the intended revision, reconcile the amount by branch and fail the publishing stage if either assertion fails. A successful SQL job only establishes execution.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OHddokMZqbQ&amp;t=4418s">Associate Data Practitioner recording · 1:13:38</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Dataform</dt><dd>Use version-controlled BigQuery SQL transformations with declared dependencies and assertions for a warehouse-centric DAG.</dd>
+<dt>Dataflow with Apache Beam</dt><dd>A Beam pipeline can process bounded or unbounded inputs and express event-time windows and lateness policies.</dd>
+<dt>Managed Spark workload</dt><dd>Use a managed Spark service when an existing Spark application, its dependencies and batch operations are central to the job.</dd>
+<dt>Cloud Data Fusion</dt><dd>Use managed visual data integration when supported connectors and a graphical pipeline suit the team’s sources and skills.</dd>
+<dt>Pre-load transformation for restricted data</dt><dd>Apply the required cleaning or masking before data crosses a boundary that cannot store the original fields.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Work through these exercises in the order of the published guide. The checklist numbers are local references.</p>
+<ol>
+<li id="skill-3-1-1">Compare managed Spark, Dataflow, Cloud Data Fusion and Dataform for the team’s code, streaming semantics, connectors and maintenance skills. Use orchestration to coordinate the chosen tools.</li>
+<li id="skill-3-1-2">Trace a prohibited identifier from source to destination. Choose pre-load transformation if landing raw data would violate the boundary.</li>
+<li id="skill-3-1-3">For a nightly relational aggregate, specify landing, execution identity, transformation, assertions and destination. Remove any service with no specific role.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/v1.0_associate_data_practitioner_exam_guide_english.pdf#page=2">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/transform-records">Choose a transformation for the data shape</a></p>

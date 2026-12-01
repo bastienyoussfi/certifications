@@ -1,0 +1,41 @@
+[
+  {
+    "q": "How should a rolling window remove old partitions but preserve the table?",
+    "o": [
+      "Cloud Storage lifecycle rule",
+      "Table expiration",
+      "Partition expiration",
+      "Archive storage class"
+    ],
+    "a": 2,
+    "e": "Partition expiration. Expire each eligible time partition by age while keeping the table available for new data. Check the partitioning column and policy horizon.",
+    "task": "4.2",
+    "domain": "manage"
+  },
+  {
+    "q": "An entire temporary table should vanish after its useful life. Which expiration scope applies?",
+    "o": [
+      "Archive storage class",
+      "Partition expiration",
+      "Cloud Storage lifecycle rule",
+      "Table expiration"
+    ],
+    "a": 3,
+    "e": "A table-level expiration removes the table at its expiration time, which fits a disposable staging table with a fixed lifetime.",
+    "task": "4.2",
+    "domain": "manage"
+  },
+  {
+    "q": "How should Cloud Storage automatically transition objects based on age?",
+    "o": [
+      "Table expiration",
+      "Partition expiration",
+      "Cloud Storage lifecycle rule",
+      "Archive storage class"
+    ],
+    "a": 2,
+    "e": "Use eligible object conditions to change storage class or delete objects, accounting for retention protections and execution timing.",
+    "task": "4.2",
+    "domain": "manage"
+  }
+]

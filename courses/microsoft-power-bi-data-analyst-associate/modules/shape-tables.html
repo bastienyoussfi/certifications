@@ -1,0 +1,56 @@
+<h2 id="task-1-3">Turn changing source columns into a stable sales table</h2>
+<p>A branch sends one row per product, with months as columns. Next month it will add another column. Reshape the table into one row per product and period so the same model can handle the next delivery.</p>
+<p>The instructor keeps the product key fixed and unpivots the other fields, including new month columns on subsequent refreshes.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Two products each have January and February amounts. After unpivoting, how would you detect both missing rows and duplicated money?</p>
+<details><summary>Check your reasoning</summary><p>Expect four product-month records if all four amounts are present. Reconcile their sum to the four original cells and assert one row per product-month. Define how genuinely missing months should be represented.</p></details>
+<p><a href="https://www.youtube.com/watch?v=et7yc_LEooc&amp;t=1042s">PL-300 recording · 17:22</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Unpivot other columns</dt><dd>Preserve stable identifiers and turn the remaining period columns into attribute-value rows. Isolate any unrelated metadata first.</dd>
+<dt>Append queries</dt><dd>Append stacks compatible row sets. Align column names and data types to avoid sparse or misleading fields.</dd>
+<dt>Merge queries</dt><dd>A merge uses matching keys to add information across tables. Check uniqueness on the lookup side.</dd>
+<dt>Reference the staging query</dt><dd>A reference starts from an existing query’s result and follows its upstream steps. It does not guarantee a single source read.</dd>
+<dt>Disable load on staging</dt><dd>Keep an intermediate query available to dependent queries without exposing an intermediate table in the semantic model.</dd>
+<dt>Group by the reporting grain</dt><dd>Aggregate only after defining the output key and how each numeric field combines.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Work through these exercises in the order of the published guide. The checklist numbers are local references.</p>
+<ol>
+<li id="skill-1-3-1">Convert an amount using the supplier’s numeric locale and verify precision on a known invoice.</li>
+<li id="skill-1-3-2">Split a compound identifier or derive line amount from quantity and price, then check against a known record.</li>
+<li id="skill-1-3-3">Group by branch and day and reconcile the daily totals back to order lines.</li>
+<li id="skill-1-3-4">Unpivot monthly headers into rows, pivot a category into fields and identify when transposing would exchange the wrong axes.</li>
+<li id="skill-1-3-5">Turn a JSON list into records and expand nested fields while preserving parent identifiers.</li>
+<li id="skill-1-3-6">Separate order-line facts from product attributes. Verify one dimension row per business key.</li>
+<li id="skill-1-3-7">Compare a reference with a duplicate after editing the staging query. Observe which derived definition follows the edit.</li>
+<li id="skill-1-3-8">Append two months with the same schema; merge customer attributes by key and count unmatched facts.</li>
+<li id="skill-1-3-9">Choose stable dimension and fact keys; detect blank or duplicated dimension keys before defining the relationship.</li>
+<li id="skill-1-3-10">Keep intermediate query dependencies available during refresh while disabling their model load.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300#transform-and-load-the-data">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Reconcile a changing set of month columns</h2>
+<p>Predict how many product-month rows survive when April is added and one cell is missing. Zero represents a measured sale of zero. This Python exercise mirrors the shape of an unpivot. Run with Python 3 and its standard library.</p>
+<pre><code>wide = [
+    {&quot;sku&quot;: &quot;A&quot;, &quot;Mar&quot;: 8, &quot;Apr&quot;: 0},
+    {&quot;sku&quot;: &quot;B&quot;, &quot;Mar&quot;: 4, &quot;Apr&quot;: None},
+]
+facts = []
+missing = []
+for product in wide:
+    for month, value in product.items():
+        if month == &quot;sku&quot;:
+            continue
+        key = (product[&quot;sku&quot;], month)
+        if value is None:
+            missing.append(key)
+        else:
+            facts.append((*key, value))
+assert len({(sku, month) for sku, month, _ in facts}) == len(facts)
+print(&quot;rows:&quot;, len(facts), &quot;sum:&quot;, sum(value for _, _, value in facts))
+print(&quot;missing:&quot;, missing)
+print(&quot;observed zeros:&quot;, sum(value == 0 for _, _, value in facts))</code></pre>
+<details><summary>Check the result</summary><pre>rows: 3 sum: 12
+missing: [(&#x27;B&#x27;, &#x27;Apr&#x27;)]
+observed zeros: 1</pre><p>One of four source cells has no observation. The zero remains an explicit fact. Add May to both products and verify that the transformation accepts the new month without changing the loop. In Power Query, keep any extra non-month metadata out of the unpivot set.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-fabric-analytics-engineer-associate/modules/shape-and-reconcile">Build a sales fact table at a stable grain</a></p>

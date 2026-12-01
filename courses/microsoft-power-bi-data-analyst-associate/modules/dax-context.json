@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Sales values differ by branch. How should combined margin rate be computed?",
+    "o": [
+      "SUMX across the visible line rows",
+      "CALCULATE with a filter argument",
+      "Last nonblank balance",
+      "DIVIDE on aggregated measures"
+    ],
+    "a": 3,
+    "e": "DIVIDE on aggregated measures. Compute a rate from its aggregate numerator and denominator, handling zero according to the measure’s meaning.",
+    "task": "2.2",
+    "domain": "model"
+  },
+  {
+    "q": "A fact has separate per-line quantity and price. Which calculation sums revenue correctly?",
+    "o": [
+      "CALCULATE with a filter argument",
+      "SUMX across the visible line rows",
+      "DIVIDE on aggregated measures",
+      "Calculation group"
+    ],
+    "a": 1,
+    "e": "Multiply quantity and price at line grain before adding amounts in the current filter context.",
+    "task": "2.2",
+    "domain": "model"
+  },
+  {
+    "q": "Which aggregation suits a closing balance when month-end has no observation?",
+    "o": [
+      "DIVIDE on aggregated measures",
+      "Calculation group",
+      "SUMX across the visible line rows",
+      "Last nonblank balance"
+    ],
+    "a": 3,
+    "e": "Use the most recent eligible snapshot within the period for a closing balance. Adding successive daily balances overstates stock.",
+    "task": "2.2",
+    "domain": "model"
+  }
+]

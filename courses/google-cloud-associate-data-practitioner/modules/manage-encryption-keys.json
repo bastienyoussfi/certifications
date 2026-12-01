@@ -1,0 +1,38 @@
+[
+  {
+    "q": "The human can create a dataset but the BigQuery service cannot use its key. What should be checked?",
+    "o": [
+      "Service identity access to the matching KMS key",
+      "TLS for data in transit",
+      "Google-managed encryption at rest"
+    ],
+    "a": 0,
+    "e": "Service identity access to the matching KMS key. The appropriate service identity needs the documented cryptographic permissions on the selected key, with a supported location and service configuration.",
+    "task": "4.4",
+    "domain": "manage"
+  },
+  {
+    "q": "Which control protects records while crossing a network?",
+    "o": [
+      "TLS for data in transit",
+      "Google-managed encryption at rest",
+      "Service identity access to the matching KMS key"
+    ],
+    "a": 0,
+    "e": "Use appropriate encrypted transport and endpoint verification to protect information traveling between services.",
+    "task": "4.4",
+    "domain": "manage"
+  },
+  {
+    "q": "Which key model suits an owner who needs default provider-managed encryption?",
+    "o": [
+      "TLS for data in transit",
+      "Google-managed encryption at rest",
+      "Service identity access to the matching KMS key"
+    ],
+    "a": 1,
+    "e": "Default service-managed keys suit workloads where provider-managed encryption satisfies policy and customer control of the key lifecycle is unnecessary.",
+    "task": "4.4",
+    "domain": "manage"
+  }
+]

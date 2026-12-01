@@ -1,0 +1,133 @@
+{
+  "label": "Associate Data Practitioner",
+  "published": "2026-12-02",
+  "summary": "Plan Google Cloud Associate Data Practitioner preparation around a held-out forecast, a delayed pipeline and a database restore.",
+  "introduction": "Trace meter readings from landing to a governed dashboard. Check what happens when an event is delivered twice, a forecast misses and a committed deletion reaches the replica.",
+  "startingPoint": "Try a worked case in a domain you rarely use, then open its recording passage and repeat the decision with a changed constraint.",
+  "schedule": "Google lists 50–60 multiple-choice questions in two hours for the standard Associate Data Practitioner exam. Each independent practice paper here contains 56 locally scored questions in 120 minutes.",
+  "resources": "Use the dated provider guide for scope and the timestamped course recording for worked decisions.",
+  "review": "Group missed items by objective. Revisit the assumption that changed your answer and test it on the second paper.",
+  "practiceIntro": "Evaluate a forecast, locate a growing queue and recover a database to the correct point in time.",
+  "steps": [
+    {
+      "module": "train-and-evaluate",
+      "title": "Train, evaluate and use a model without leaking the outcome",
+      "body": "Fit a model on historical pairs, predict a held-out period and compare error against a simple baseline."
+    },
+    {
+      "module": "observe-the-pipeline",
+      "title": "Schedule work, trace a growing backlog and recover from retries",
+      "body": "Locate the first growing queue and account for a retried delivery in the sink."
+    },
+    {
+      "module": "recover-the-database",
+      "title": "Choose failover or recovery based on what failed",
+      "body": "Specify the restore target and validate a known transaction on either side of the recovery point."
+    }
+  ],
+  "cases": [
+    {
+      "module": "train-and-evaluate",
+      "topic": "Train, evaluate and use a model without leaking the outcome",
+      "question": "A demand forecast has MAE 1.4 on a later period. A constant baseline has MAE 1.0 on the same labels. What does this support?",
+      "options": [
+        "Promote the model because it has fitted parameters",
+        "Keep the baseline for this comparison and investigate the larger model error",
+        "Mix held-out labels into training before reporting the same score"
+      ],
+      "answer": 1,
+      "reason": "Lower MAE is better on the same outcome and period. The candidate must demonstrate an improvement under a valid held-out comparison.",
+      "variant": "If rare peaks matter more, add a peak-period metric without changing the held-out examples.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "observe-the-pipeline",
+      "topic": "Schedule work, trace a growing backlog and recover from retries",
+      "question": "The read stage accepts 90 events/minute, enrichment finishes 60, and the sink commits 60. Which stage deserves investigation first?",
+      "options": [
+        "Enrichment, where 30 events per minute accumulate",
+        "The sink, because it commits fewer than 90",
+        "The scheduler, because the job has started"
+      ],
+      "answer": 0,
+      "reason": "The sink keeps up with its input. Enrichment is the first stage where work accumulates under this steady load.",
+      "variant": "If sink throughput drops below enrichment output, inspect sink latency, quota and replay behavior.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "recover-the-database",
+      "topic": "Choose failover or recovery based on what failed",
+      "question": "A deletion is committed at 14:31 and the secondary already reflects it. Which recovery check fits a 14:30 target?",
+      "options": [
+        "Read the replica and assume it is older",
+        "Wait for the next replicated transaction",
+        "Restore to a separate instance and verify a valid 14:30 write and absence of the deletion"
+      ],
+      "answer": 2,
+      "reason": "Replication copies committed changes. Validate the selected historical restore point before planning cutover and replay.",
+      "variant": "If the problem is an unavailable zone with valid data, examine the high-availability failover path instead.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-02",
+    "reviewed": "2026-12-02",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "Associate Data Practitioner exam format and domain weights",
+    "summary": "Google lists 50–60 multiple-choice questions in two hours for the standard Associate Data Practitioner exam. Each independent practice paper here contains 56 locally scored questions in 120 minutes.",
+    "heading": "Apply the Associate Data Practitioner objectives",
+    "intro": "Trace meter readings from landing to a governed dashboard. Check what happens when an event is delivered twice, a forecast misses and a committed deletion reaches the replica.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is the Associate Data Practitioner assessment?",
+        "answer": "Google lists 50–60 multiple-choice questions in two hours for the standard Associate Data Practitioner exam. Each independent practice paper here contains 56 locally scored questions in 120 minutes.",
+        "sourceLabel": "Provider exam details",
+        "url": "https://cloud.google.com/learn/certification/data-practitioner"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the Associate Data Practitioner domains weighted?",
+        "answer": "Google assigns approximately 30% to preparation and ingestion, 27% to analysis and presentation, 18% to orchestration and 25% to data management.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://services.google.com/fh/files/misc/v1.0_associate_data_practitioner_exam_guide_english.pdf"
+      }
+    ],
+    "steps": [
+      {
+        "module": "train-and-evaluate",
+        "heading": "Train, evaluate and use a model without leaking the outcome",
+        "body": "Fit a model on historical pairs, predict a held-out period and compare error against a simple baseline."
+      },
+      {
+        "module": "observe-the-pipeline",
+        "heading": "Schedule work, trace a growing backlog and recover from retries",
+        "body": "Locate the first growing queue and account for a retried delivery in the sink."
+      },
+      {
+        "module": "recover-the-database",
+        "heading": "Choose failover or recovery based on what failed",
+        "body": "Specify the restore target and validate a known transaction on either side of the recovery point."
+      }
+    ],
+    "worked": {
+      "title": "Train, evaluate and use a model without leaking the outcome",
+      "prompt": "A demand forecast has MAE 1.4 on a later period. A constant baseline has MAE 1.0 on the same labels. What does this support?",
+      "answer": "Lower MAE is better on the same outcome and period. The candidate must demonstrate an improvement under a valid held-out comparison."
+    }
+  }
+}

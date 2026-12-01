@@ -1,0 +1,34 @@
+<h2 id="task-3-2">Preserve reader context across interactions and layouts</h2>
+<p>A regional manager selects West and opens a bookmark that changes the report layout. The page unexpectedly switches back to North. Decide which states belong to the bookmark and which belong to the reader.</p>
+<p>The instructor disables a bookmark’s Data property when switching layouts should preserve a slicer choice.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A report reader chooses one store, opens its detail and then returns to the summary. How would you test the interaction before release?</p>
+<details><summary>Check your reasoning</summary><p>Use the store key as a drillthrough field. Follow the route with the keyboard, verify the detail belongs to that store and that Back restores the expected summary. Repeat in the mobile layout.</p></details>
+<p><a href="https://www.youtube.com/watch?v=et7yc_LEooc&amp;t=4630s">PL-300 recording · 1:17:10</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Bookmark with Data disabled</dt><dd>Capture display or layout changes while leaving the reader’s current filter and slicer state intact.</dd>
+<dt>Drillthrough page with a context field</dt><dd>A drillthrough destination receives the selected entity through its configured filter field and can offer return navigation.</dd>
+<dt>Edit visual interactions</dt><dd>Set how a selection filters, highlights or leaves each target visual unaffected.</dd>
+<dt>Sync slicers across pages</dt><dd>A shared slicer state lets selections propagate across selected pages with independent visibility settings.</dd>
+<dt>Meaningful tab order and alternative text</dt><dd>Use a logical keyboard sequence and describe the visual’s purpose for assistive technology. Test navigation without a pointer.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Work through these exercises in the order of the published guide. The checklist numbers are local references.</p>
+<ol>
+<li id="skill-3-2-1">Save a layout-only bookmark and confirm it preserves an active slicer selection.</li>
+<li id="skill-3-2-2">Create a report-page tooltip and check its context for two different data points.</li>
+<li id="skill-3-2-3">Configure one visual to filter, another to highlight and a third to ignore the same selection.</li>
+<li id="skill-3-2-4">Set up page navigation and a clear return path. Check keyboard activation and meaningful link text.</li>
+<li id="skill-3-2-5">Sort by a metric and then by a business-defined month sequence. Check which question each order answers.</li>
+<li id="skill-3-2-6">Synchronize a slicer across two pages, hide it on one page and verify the selection still propagates.</li>
+<li id="skill-3-2-7">Group supporting shapes and visuals in the Selection pane and test their stacking order and visibility.</li>
+<li id="skill-3-2-8">Create a drillthrough destination, pass the entity field and verify that the Back button returns to the expected view.</li>
+<li id="skill-3-2-9">Choose whether readers may export summarized or underlying data and test under a consumer identity.</li>
+<li id="skill-3-2-10">Arrange the most important cards first in mobile layout and test labels on a narrow device.</li>
+<li id="skill-3-2-11">Enable supported visual personalization and test how a reader restores the original view.</li>
+<li id="skill-3-2-12">Check alternative text, contrast, keyboard order and meaningful labels with a screen reader and without a pointer.</li>
+<li id="skill-3-2-13">Evaluate automatic page refresh for a supported live-query report and test the actual interval against capacity and source load.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300#enhance-reports-for-usability-and-storytelling">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-analytics-engineer-associate/modules/model-grain-and-measures">Model shared ownership and reusable calculations</a></p>

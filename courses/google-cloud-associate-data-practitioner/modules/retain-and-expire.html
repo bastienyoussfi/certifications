@@ -1,0 +1,25 @@
+<h2 id="task-4-2">Choose retention and expiration at the correct boundary</h2>
+<p>A telemetry table receives new rows every day but retains only a fixed period of history. An archive of source objects has a different recovery target. Choose policies separately for the live partitions and the archived files.</p>
+<p>The recording distinguishes expiration of old BigQuery partitions from expiration of the whole table while ingestion continues.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Archived monthly files are read every week for a new dashboard. Does the original cold-storage decision still hold?</p>
+<details><summary>Check your reasoning</summary><p>Recalculate total storage plus retrieval charges under observed access and minimum durations. Keep the required retention, but consider a separate frequently accessed analytical copy or a warmer object class.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OHddokMZqbQ&amp;t=6244s">Associate Data Practitioner recording · 1:44:04</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Partition expiration</dt><dd>Expire each eligible time partition by age while keeping the table available for new data. Check the partitioning column and policy horizon.</dd>
+<dt>Table expiration</dt><dd>A table-level expiration removes the table at its expiration time, which fits a disposable staging table with a fixed lifetime.</dd>
+<dt>Cloud Storage lifecycle rule</dt><dd>Use eligible object conditions to change storage class or delete objects, accounting for retention protections and execution timing.</dd>
+<dt>Archive storage class</dt><dd>Evaluate very infrequent reads, minimum storage duration and retrieval charges before choosing the coldest class.</dd>
+</dl>
+<h3 id="retention-boundary">Work out which partition expires</h3>
+<p>Consider daily time-unit partitions with a three-day expiration. The partition beginning May 1 at 00:00 UTC becomes eligible to expire on May 4 at 00:00 UTC. Inserting a record late into that partition does not grant it three fresh days. Check the partition time, table-level expiration and applicable retention requirements before promising how long users can query that record.</p>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Work through these exercises in the order of the published guide. The checklist numbers are local references.</p>
+<ol>
+<li id="skill-4-2-1">Compare Standard, Nearline, Coldline and Archive using access frequency, retrieval charges and minimum storage durations.</li>
+<li id="skill-4-2-2">Configure an age-based object rule and a BigQuery partition expiration policy separately. Verify what disappears and what remains available for new writes.</li>
+<li id="skill-4-2-3">Compare a low-access object archive with keeping historical analytical data in its warehouse. Include retrieval time, legal retention and read costs.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/v1.0_associate_data_practitioner_exam_guide_english.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/retention-rules">Separate archival, expiry and recovery</a></p>

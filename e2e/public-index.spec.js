@@ -2,6 +2,8 @@ import { expect } from '@playwright/test';
 import { test } from './fixtures.js';
 
 for (const [course, exam] of [
+  ['microsoft-power-bi-data-analyst-associate', 'PL-300'],
+  ['google-cloud-associate-data-practitioner', 'Google Cloud Associate Data Practitioner'],
   ['microsoft-fabric-analytics-engineer-associate', 'DP-600'],
   ['aws-certified-machine-learning-engineer-associate', 'MLA-C02'],
   ['aws-certified-data-engineer-associate', 'DEA-C01'],

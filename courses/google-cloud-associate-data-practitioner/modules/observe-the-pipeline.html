@@ -1,0 +1,45 @@
+<h2 id="task-3-2">Schedule work, trace a growing backlog and recover from retries</h2>
+<p>A nightly job chains distributed processing, a warehouse query and a partner API. A second flow consumes live dispatch events. Use a scheduler that can encode the dependencies and expose which stage failed.</p>
+<p>The instructor selects a managed Airflow DAG for a Python team coordinating multiple services, retries and alerts. The following lesson inspects Dataflow execution.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A worker writes an event and fails before acknowledging it. The message arrives again. How should the consumer and operator respond?</p>
+<details><summary>Check your reasoning</summary><p>Use a stable event identity and an atomic replay-safe sink write. Check stage throughput, retry logs and unique destination counts before scaling. Increasing worker count alone can accelerate the duplicate.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OHddokMZqbQ&amp;t=4740s">Associate Data Practitioner recording · 1:19:00</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Managed Airflow DAG</dt><dd>Express cross-service dependencies, retries and alerts in a Python DAG when the workflow justifies Airflow’s operational overhead.</dd>
+<dt>BigQuery scheduled query</dt><dd>A recurring SQL-only operation can use a native schedule when it has no separate cross-service dependency graph.</dd>
+<dt>Dataflow job graph and stage metrics</dt><dd>Inspect bottlenecks, system lag, throughput and worker evidence by stage before increasing capacity across the job.</dd>
+<dt>Pub/Sub to BigQuery ingestion</dt><dd>A supported BigQuery subscription or a subscriber pipeline can deliver events to the warehouse. Match schema, delivery behavior and transformation needs.</dd>
+<dt>Eventarc trigger to a handler</dt><dd>Route supported service events to an authorized handler for event-driven work. Make the handler safe to retry.</dd>
+</dl>
+<h3 id="try-the-example">Interpret stage evidence before scaling</h3>
+<p>At steady state, read and sink workers each report spare CPU, but an enrichment call has a long response tail. Compare the stage rates in the exercise below with its latency distribution, logs and per-key traffic.</p>
+<p>A small hot group can hold a window open while most workers appear idle. Check event-time progress as well as total throughput. If a partner endpoint slows all requests, bound retries and respect its service limits before increasing concurrency.</p>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Work through these exercises in the order of the published guide. The checklist numbers are local references.</p>
+<ol>
+<li id="skill-3-2-1">Schedule a recurring BigQuery statement with a defined execution identity and time zone. Test a retry against the same target partition.</li>
+<li id="skill-3-2-2">Locate the first growing Dataflow stage in the job graph and inspect lag, throughput, parallelism and per-stage errors.</li>
+<li id="skill-3-2-3">Correlate a stage failure with Cloud Logging entries and Cloud Monitoring metrics. Record what changed immediately before the failure.</li>
+<li id="skill-3-2-4">Choose a scheduled query for one SQL operation, Workflows for suitable service calls, managed Airflow for a Python DAG or Spark workflow templates for supported Spark sequences.</li>
+<li id="skill-3-2-5">Choose between a supported direct BigQuery subscription and a transforming subscriber. Test redelivery, schema errors and replay at the destination.</li>
+<li id="skill-3-2-6">Route an eligible storage or messaging event through Eventarc to an authorized handler. Pass the event ID into a retry-safe pipeline launch.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/v1.0_associate_data_practitioner_exam_guide_english.pdf#page=2">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Locate the backlog and replay a delivery</h2>
+<p>The stage snapshot records incoming and completed elements per minute under a steady load. Predict the growing queue and the outputs of a retried batch. Run with Python 3 and its standard library.</p>
+<pre><code>stages = [(&quot;read&quot;, 80, 80), (&quot;enrich&quot;, 80, 55), (&quot;write&quot;, 55, 55)]
+for name, arrived, completed in stages:
+    if arrived &gt; completed:
+        print(name, &quot;backlog growth/min:&quot;, arrived - completed)
+deliveries = [(&quot;evt-14&quot;, 8), (&quot;evt-15&quot;, 10), (&quot;evt-14&quot;, 8)]
+ledger = {}
+for key, units in deliveries:
+    ledger.setdefault(key, units)
+print(&quot;raw units:&quot;, sum(units for _, units in deliveries))
+print(&quot;unique events:&quot;, len(ledger), &quot;ledger units:&quot;, sum(ledger.values()))</code></pre>
+<details><summary>Check the result</summary><pre>enrich backlog growth/min: 25
+raw units: 26
+unique events: 2 ledger units: 18</pre><p>The first sustained mismatch is at enrichment. Investigate its worker logs, hot keys and external call latency. A stable event key prevents this identical replay from contributing twice. A real sink needs atomic deduplication and an explicit policy for conflicting revisions.</p></details>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/diagnose-lag">Trace a delay to the responsible stage</a></p>

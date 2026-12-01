@@ -1,0 +1,24 @@
+<h2 id="task-1-1">Choose a connection for the report’s freshness and access needs</h2>
+<p>A store manager wants stock changes to appear as they happen, while finance needs a stable month-end snapshot. Choose the connection for the question before deciding how often to refresh it.</p>
+<p>The recording chooses DirectQuery for live inventory in Azure SQL where an imported copy is prohibited.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A regional dashboard needs approved sales measures, but a second page needs continuously changing stock in SQL. Must the two requirements use identical connection settings?</p>
+<details><summary>Check your reasoning</summary><p>Build the sales view on the shared model. For stock, test a supported live-query design against its permitted access path and latency target. A refresh schedule alone cannot satisfy a prohibition on copying source rows.</p></details>
+<p><a href="https://www.youtube.com/watch?v=et7yc_LEooc&amp;t=286s">PL-300 recording · 4:46</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>DirectQuery</dt><dd>A supported source executes queries when visuals request data. Test source latency, credentials and concurrency under expected load.</dd>
+<dt>Import</dt><dd>Import stores a compressed snapshot in the semantic model. Changes in the source become visible after refresh.</dd>
+<dt>Live connection to a shared semantic model</dt><dd>Use the published model’s governed relationships and measures when building a thin report. Verify Build permission for authors.</dd>
+<dt>Power Query parameter</dt><dd>A parameter carries a changeable input such as a server name into the query definition. Credentials and privacy remain connection settings.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Work through these exercises in the order of the published guide. The checklist numbers are local references.</p>
+<ol>
+<li id="skill-1-1-1">Connect a thin report to an existing governed model, then compare its available measures with those exposed by a direct table connection.</li>
+<li id="skill-1-1-2">Inspect credentials and privacy levels for two sources before combining their data. Check refresh under the service identity.</li>
+<li id="skill-1-1-3">Choose Import for an accepted snapshot, DirectQuery for live source queries or Direct Lake for eligible Fabric tables. Test latency and freshness.</li>
+<li id="skill-1-1-4">Turn a source folder or server into a typed parameter and verify that changing it redirects the query.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300#get-or-connect-to-data">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-analytics-engineer-associate/modules/discover-and-connect">Choose how data enters Fabric</a></p>

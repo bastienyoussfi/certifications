@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A preview misses nulls in the last thousand rows. Which check addresses this?",
+    "o": [
+      "Type conversion using locale",
+      "Whole-dataset profiling",
+      "Normalize values before deduplication",
+      "Keep error rows in a diagnostic query"
+    ],
+    "a": 1,
+    "e": "Whole-dataset profiling. A profile over the entire input can reveal errors or rare values outside the preview sample.",
+    "task": "1.2",
+    "domain": "prepare"
+  },
+  {
+    "q": "A date parser inverts month and day for one supplier. What should be changed?",
+    "o": [
+      "Whole-dataset profiling",
+      "Keep error rows in a diagnostic query",
+      "Normalize values before deduplication",
+      "Type conversion using locale"
+    ],
+    "a": 3,
+    "e": "Interpret numbers and dates using the source culture before assigning their analysis type.",
+    "task": "1.2",
+    "domain": "prepare"
+  },
+  {
+    "q": "A finance reviewer needs the identifiers of failed numeric conversions. What should the query retain?",
+    "o": [
+      "Normalize values before deduplication",
+      "Whole-dataset profiling",
+      "Type conversion using locale",
+      "Keep error rows in a diagnostic query"
+    ],
+    "a": 3,
+    "e": "Preserve rejected identifiers and source values so repairs and excluded totals can be audited.",
+    "task": "1.2",
+    "domain": "prepare"
+  }
+]

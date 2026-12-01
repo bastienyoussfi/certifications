@@ -1,0 +1,34 @@
+<h2 id="task-1-2">Match data format, extraction method and serving store</h2>
+<p>A transport service records fares, application profiles, vehicle telemetry and scanned receipts. Each has a different write pattern and retrieval key. Choose how to extract and store each dataset before selecting a tool to load it.</p>
+<p>The instructor distinguishes a conventional regional relational workload from a demanding PostgreSQL-compatible workload and a globally distributed relational transaction.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A team chooses multi-region placement solely because a table is large. What should govern the location choice?</p>
+<details><summary>Check your reasoning</summary><p>Check residency, failure tolerance and the locations of consumers and adjacent services. A regional database near its application and an independently placed recovery copy can serve very different requirements. Verify the actual service’s supported locations and replication semantics.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OHddokMZqbQ&amp;t=1362s">Associate Data Practitioner recording · 22:42</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Cloud SQL</dt><dd>A managed relational engine can support a conventional regional application with SQL transactions and supported database engines.</dd>
+<dt>Spanner</dt><dd>Spanner supports horizontally scaled relational transactions with strong consistency in suitable regional or multi-region configurations.</dd>
+<dt>Bigtable</dt><dd>Use a deliberate row key for very high-throughput, low-latency key or range access on wide-column data.</dd>
+<dt>Firestore</dt><dd>A document database suits application records with evolving fields and known document or indexed query access patterns.</dd>
+<dt>Cloud Storage</dt><dd>An object store handles original binary assets and files addressed by object name, with selectable locations and lifecycle rules.</dd>
+<dt>BigQuery</dt><dd>A serverless analytical warehouse suits large projected scans, joins and aggregations across historical data.</dd>
+<dt>Parquet</dt><dd>Columnar files support projection and efficient analytical reads when the workload selects a subset of columns.</dd>
+<dt>Database Migration Service</dt><dd>Use a supported managed database migration path including continuous changes where supported, with a planned cutover.</dd>
+<dt>BigQuery Data Transfer Service</dt><dd>Supported connectors schedule ingestion into BigQuery. Check connector permissions, availability and transfer history.</dd>
+</dl>
+<h3 id="compare-two-reads">Choose between a warehouse and an operational store</h3>
+<p>A dispatcher asks for vehicle 17’s last five readings. A planner asks for last year’s fleet utilization across 20,000 vehicles. A row key designed for a device and time interval suits the first request. A partitioned BigQuery table with projected columns suits the second. Estimate reads for each query before trying to make one physical layout serve both.</p>
+<p>When you place the warehouse dataset and its input bucket, check the supported location pairing. A location label covering several regions does not by itself establish the redundancy or recovery guarantees your business requires.</p>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Work through these exercises in the order of the published guide. The checklist numbers are local references.</p>
+<ol>
+<li id="skill-1-2-1">Compare CSV typing, JSON nesting, Parquet column projection, Avro record schemas and a live database table for a named workload.</li>
+<li id="skill-1-2-2">Choose a managed database migration for supported change capture, BigQuery Data Transfer Service for supported connectors, or a pipeline when extraction needs custom processing.</li>
+<li id="skill-1-2-3">Select a store from the required read and write patterns. Check a point read, a transactional update and a historical analytical scan against the choice.</li>
+<li id="skill-1-2-4">Compare regional, dual-region, multi-region and zonal options only where the service supports them. Record residency, availability and colocation constraints.</li>
+<li id="skill-1-2-5">Classify a relational ledger, nested device event and photograph. Choose how each will be stored and discovered.</li>
+<li id="skill-1-2-6">Use the appropriate loader or API for a batch. For a BigQuery file load, check dataset location, schema, error policy and completed job statistics.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/v1.0_associate_data_practitioner_exam_guide_english.pdf#page=1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/choose-storage">Match storage to the query and update pattern</a></p>

@@ -1,0 +1,41 @@
+[
+  {
+    "q": "An analyst can create query jobs and needs just one approved dataset. Which read grant fits?",
+    "o": [
+      "BigQuery Job User on the execution project",
+      "BigQuery sharing listing",
+      "Dataset-scoped BigQuery Data Viewer",
+      "Uniform bucket-level access"
+    ],
+    "a": 2,
+    "e": "Dataset-scoped BigQuery Data Viewer. Grant appropriate read permissions on the specific dataset or selected resources rather than every dataset in the project.",
+    "task": "4.1",
+    "domain": "manage"
+  },
+  {
+    "q": "Which role addresses query-job creation in an execution project?",
+    "o": [
+      "BigQuery sharing listing",
+      "BigQuery Job User on the execution project",
+      "Uniform bucket-level access",
+      "Dataset-scoped BigQuery Data Viewer"
+    ],
+    "a": 1,
+    "e": "The job runs under a billing or execution project that requires permission to create jobs, separate from reading input tables.",
+    "task": "4.1",
+    "domain": "manage"
+  },
+  {
+    "q": "How should a bucket owner consistently use IAM instead of object ACLs?",
+    "o": [
+      "Uniform bucket-level access",
+      "BigQuery sharing listing",
+      "BigQuery Job User on the execution project",
+      "Dataset-scoped BigQuery Data Viewer"
+    ],
+    "a": 0,
+    "e": "Use IAM consistently at bucket scope and disable object ACL authorization when legacy per-object ACLs are unnecessary.",
+    "task": "4.1",
+    "domain": "manage"
+  }
+]

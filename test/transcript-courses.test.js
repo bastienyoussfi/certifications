@@ -5,6 +5,8 @@ import { esc } from '../app/ui.js';
 
 const catalog = loadCatalog();
 const courses = [
+  'microsoft-power-bi-data-analyst-associate',
+  'google-cloud-associate-data-practitioner',
   'microsoft-fabric-analytics-engineer-associate',
   'aws-certified-machine-learning-engineer-associate',
   'aws-certified-cloudops-engineer-associate',
@@ -81,6 +83,8 @@ test('every certification exposes its official exam guide and a working timestam
 });
 
 for (const [id, skillCounts] of [
+  ['microsoft-power-bi-data-analyst-associate', [4, 3, 10, 5, 8, 3, 11, 13, 6, 9, 6]],
+  ['google-cloud-associate-data-practitioner', [4, 6, 3, 3, 6, 3, 6, 4, 3, 3, 3]],
   ['microsoft-fabric-analytics-engineer-associate', [5, 6, 5, 9, 4, 7, 5]],
   ['aws-certified-machine-learning-engineer-associate', [9, 9, 7, 8, 9, 10, 8, 11, 11, 6, 10, 9]],
   ['aws-certified-data-engineer-associate', [12, 10, 4, 11, 8, 6, 6, 6, 9, 6, 8, 5, 7, 6, 4, 5, 7]],

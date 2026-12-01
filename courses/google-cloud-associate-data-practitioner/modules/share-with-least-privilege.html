@@ -1,0 +1,27 @@
+<h2 id="task-4-1">Separate query execution, data access and governed sharing</h2>
+<p>An analyst may query one billing dataset from a separate project. The job needs permission to run and permission to read the selected data. Check those two resources independently before extending access.</p>
+<p>The speaker distinguishes dataset-level read access from the project-level ability to create a query job.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A viewer has Data Viewer on the billing dataset but still gets a job-creation error in a different project. Should you grant dataset ownership?</p>
+<details><summary>Check your reasoning</summary><p>Keep the data grant scoped. Check the execution project and grant the necessary job-creation permission there. Then test a query against the allowed dataset and an unauthorized dataset as the same user.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OHddokMZqbQ&amp;t=5813s">Associate Data Practitioner recording · 1:36:53</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Dataset-scoped BigQuery Data Viewer</dt><dd>Grant appropriate read permissions on the specific dataset or selected resources rather than every dataset in the project.</dd>
+<dt>BigQuery Job User on the execution project</dt><dd>The job runs under a billing or execution project that requires permission to create jobs, separate from reading input tables.</dd>
+<dt>Uniform bucket-level access</dt><dd>Use IAM consistently at bucket scope and disable object ACL authorization when legacy per-object ACLs are unnecessary.</dd>
+<dt>BigQuery sharing listing</dt><dd>A governed listing can make an approved data product discoverable and subscribable without maintaining a private extract for each consumer. The guide calls this Analytics Hub.</dd>
+</dl>
+<h3 id="access-test">Write a two-query access test</h3>
+<p>Use a test identity that belongs to the intended reader group. Run a small query on the authorized dataset from the designated execution project. Then repeat with a comparable restricted dataset. For a useful test, neither query should read a previously cached result or use a more privileged service identity.</p>
+<p>If the first fails, record the denied permission and resource. If the second succeeds, inspect inherited project or organization roles and group membership before changing dataset bindings.</p>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Work through these exercises in the order of the published guide. The checklist numbers are local references.</p>
+<ol>
+<li id="skill-4-1-1">Separate data reading, job execution and data administration. Give a test reader access to the approved resource and verify an unrelated dataset remains inaccessible.</li>
+<li id="skill-4-1-2">Compare broad basic roles, service-specific predefined roles and the permissions required by one operation at one resource.</li>
+<li id="skill-4-1-3">Check bucket IAM, uniform access and public access prevention against the policy. Inspect inherited grants as well as bucket-level grants.</li>
+<li id="skill-4-1-4">Publish an approved data product through BigQuery sharing, called Analytics Hub in the guide. Test access as a subscriber and define how consumers are removed.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/v1.0_associate_data_practitioner_exam_guide_english.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/govern-access">Grant access to the precise data boundary</a></p>

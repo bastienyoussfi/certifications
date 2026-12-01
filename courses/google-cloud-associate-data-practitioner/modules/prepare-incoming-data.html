@@ -1,0 +1,28 @@
+<h2 id="task-1-1">Move and clean source data under real transfer constraints</h2>
+<p>A transit operator must move six years of records to Google Cloud, then receive daily updates. Estimate transfer time from usable bandwidth, check source access and separate the initial bulk move from the recurring flow.</p>
+<p>The recording weighs the size of a 400 TB migration against a busy internet circuit and explains when shipping a Transfer Appliance is appropriate.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A 90 TB archive has a sustained 100 Mbps path. Even before overhead, can it finish in ten days?</p>
+<details><summary>Check your reasoning</summary><p>Using decimal units, 90 TB is 720 trillion bits. At 100 million bits per second it takes about 83 days. Compare additional usable bandwidth with an offline transfer, then plan the changes made while the initial snapshot is in transit.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OHddokMZqbQ&amp;t=470s">Associate Data Practitioner recording · 7:50</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Transfer Appliance</dt><dd>An offline bulk transfer can fit a large one-time migration when the available network cannot meet the deadline. Account for staging, shipping and import lead time.</dd>
+<dt>Storage Transfer Service</dt><dd>Use managed, recurring object transfers between supported sources and destinations with monitoring and appropriate identities.</dd>
+<dt>ETL before storage</dt><dd>Transform before loading the analytical destination when policy forbids prohibited raw fields from being present there.</dd>
+<dt>ELT in BigQuery</dt><dd>Load permitted source data, then transform it in the analytical engine when SQL and destination compute meet the needs.</dd>
+<dt>Data quality quarantine</dt><dd>Retain invalid records, reasons and source identifiers outside the accepted facts so processing can be reconciled and repaired.</dd>
+<dt>Normalize units before aggregation</dt><dd>Convert measured values into an agreed unit and retain provenance before comparing or summing them.</dd>
+<dt>Business-key duplicate checks</dt><dd>Detect replays with a stable business or event key and specify what makes one revision newer before choosing a survivor.</dd>
+<dt>End-to-end reconciliation</dt><dd>Compare source totals and counts with the accepted and rejected outputs at the same grain. Verify checksums for byte-identical copies.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Work through these exercises in the order of the published guide. The checklist numbers are local references.</p>
+<ol>
+<li id="skill-1-1-1">Sketch ETL, ELT and a staged ETLT design for a meter feed. Locate the first copy permitted to hold unmasked identifiers.</li>
+<li id="skill-1-1-2">Estimate the elapsed time for an online transfer using sustained throughput. Compare managed recurring object transfer with an offline appliance and its logistics.</li>
+<li id="skill-1-1-3">Check schema, uniqueness, acceptable ranges, required keys and source-to-target totals; retain exact exceptions.</li>
+<li id="skill-1-1-4">Clean a unit mismatch in BigQuery SQL or a suitable ETL engine. Keep the original value and reconcile accepted and rejected rows.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/v1.0_associate_data_practitioner_exam_guide_english.pdf#page=1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/quality-gates">Keep bad records from quietly reaching consumers</a></p>

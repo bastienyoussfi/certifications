@@ -1,0 +1,42 @@
+<h2 id="task-4-2">Prove which rows each report viewer can see</h2>
+<p>A manager can oversee several stores. Use a governed identity mapping and test each intended viewer’s effective rows, including a viewer without an assignment. A report page filter alone is an inadequate access boundary.</p>
+<p>The recording associates a dynamic row-level role with the signed-in user and checks its behavior before assigning membership in the service.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A viewer belongs to two assigned store groups, while a newly hired viewer has none. What should your test cover?</p>
+<details><summary>Check your reasoning</summary><p>Verify the effective union of authorized rows for the first identity and an empty result for the unassigned identity. Test actual Viewer accounts after release and inspect effective membership, including any overlapping roles.</p></details>
+<p><a href="https://www.youtube.com/watch?v=et7yc_LEooc&amp;t=6562s">PL-300 recording · 1:49:22</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Dynamic row-level security</dt><dd>Apply an identity-based role filter and a tested filter path from assigned regions or stores to the fact. Unknown identities should match no authorized rows.</dd>
+<dt>Workspace Viewer role</dt><dd>A user who only consumes workspace content should have read-level access. Model RLS applies to viewers; elevated workspace editors have different access.</dd>
+<dt>Build permission on a semantic model</dt><dd>Grant Build deliberately when an authorized analyst must create their own reports from a shared model.</dd>
+<dt>Sensitivity label</dt><dd>Apply the required classification to the item and inspect supported downstream exports; enforce actual access with permissions and security roles.</dd>
+</dl>
+<h3 id="try-the-example">Rehearse the same test in Power BI</h3>
+<p>In a practice model with one region per row in Region and StoreSales on the many side, create a security role on Region. For this single-manager-per-region fixture, store the manager’s sign-in address on Region.</p>
+<pre><code>Region[ManagerUPN] = USERPRINCIPALNAME()</code></pre>
+<p>Publish the model, assign the appropriate users or group to the role, and compare the same matrix as each viewer. An editor’s workspace privileges change the test. For a many-to-many entitlement table, verify security-filter propagation explicitly before relying on its results.</p>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Work through these exercises in the order of the published guide. The checklist numbers are local references.</p>
+<ol>
+<li id="skill-4-2-1">Use Viewer for consumers and grant editing roles only to those maintaining the workspace. Test effective access.</li>
+<li id="skill-4-2-2">Share only the required report with a reader and inspect any inherited or group-based permission.</li>
+<li id="skill-4-2-3">Check a model reader’s permissions separately from an author who must build a thin report.</li>
+<li id="skill-4-2-4">Define a dynamic identity filter, verify relationship propagation and test the absence of an authorized mapping.</li>
+<li id="skill-4-2-5">Assign an eligible user or group to the role in the service. Test a viewer who belongs to overlapping groups.</li>
+<li id="skill-4-2-6">Classify the item with a sensitivity label and examine a supported export under the organization’s policy.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300#secure-and-govern-power-bi-items">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Test the report as three different viewers</h2>
+<p>This local fixture models identity-to-store filtering. Predict each total, including the result for an unassigned account. In Power BI, repeat the checks with View as and actual Viewer identities in the service. Run with Python 3 and its standard library.</p>
+<pre><code>grants = [(&quot;lee@example.test&quot;, &quot;W&quot;), (&quot;lee@example.test&quot;, &quot;E&quot;),
+          (&quot;sam@example.test&quot;, &quot;E&quot;), (&quot;lee@example.test&quot;, &quot;E&quot;)]
+sales = [(&quot;W&quot;, 30), (&quot;E&quot;, 12), (&quot;S&quot;, 50)]
+for viewer in [&quot;lee@example.test&quot;, &quot;sam@example.test&quot;, &quot;new@example.test&quot;]:
+    stores = {store for principal, store in grants if principal == viewer}
+    visible = [amount for store, amount in sales if store in stores]
+    print(viewer, len(visible), sum(visible))</code></pre>
+<details><summary>Check the result</summary><pre>lee@example.test 2 42
+sam@example.test 1 12
+new@example.test 0 0</pre><p>Duplicate grants do not multiply sales. The unassigned identity sees no rows. In the actual model, check the relationship path from the security mapping to the fact and test under read-only access.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-fabric-analytics-engineer-associate/modules/access-and-trust">Give analysts the access their work requires</a></p>

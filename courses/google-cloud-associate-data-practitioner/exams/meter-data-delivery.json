@@ -1,0 +1,726 @@
+[
+  {
+    "q": "A query scans all fields in a large CSV export to read only meter_id and kwh. Which file rewrite most directly helps repeated analytical projection?",
+    "o": [
+      "Compress the same CSV and give it a .parquet suffix",
+      "Write real Parquet with a typed schema and verify projected scans",
+      "Split each row into a separate JSON file",
+      "Base64-encode the CSV"
+    ],
+    "a": 1,
+    "e": "A real columnar representation lets compatible engines read the requested columns. Changing a filename or textual encoding does not change the layout.",
+    "task": "1.2",
+    "domain": "prepare"
+  },
+  {
+    "q": "Analytics reads only six fields from a wide historical file. Which columnar format suits the requirement?",
+    "o": [
+      "Parquet",
+      "Database Migration Service",
+      "Spanner",
+      "Firestore"
+    ],
+    "a": 0,
+    "e": "Columnar files support projection and efficient analytical reads when the workload selects a subset of columns.",
+    "task": "1.2",
+    "domain": "prepare"
+  },
+  {
+    "q": "A time-partitioned table accepts new data indefinitely. A policy requires old daily partitions to expire while newer ones remain. Which object should carry the age-based expiry?",
+    "o": [
+      "The entire project",
+      "The dataset’s IAM policy",
+      "The partition expiration setting",
+      "The query billing account"
+    ],
+    "a": 2,
+    "e": "Partition expiration applies to the eligible slices while the table remains available for current ingestion.",
+    "task": "4.2",
+    "domain": "manage"
+  },
+  {
+    "q": "A forecast predicts 8 and 13 units. Actual usage is 10 and 12. What is its mean absolute error?",
+    "o": [
+      "0.5 units",
+      "1.5 units",
+      "2.5 units",
+      "3 units"
+    ],
+    "a": 1,
+    "e": "The absolute errors are 2 and 1, and their average is 1.5 units.",
+    "task": "2.3",
+    "domain": "analyze"
+  },
+  {
+    "q": "A source has 36 TB to move over a link with 100 Mbps sustained capacity. Ignoring overhead and using decimal units, approximately how long is the transfer?",
+    "o": [
+      "8 hours",
+      "3.3 days",
+      "33.3 days",
+      "333 days"
+    ],
+    "a": 2,
+    "e": "36 trillion bytes are 288 trillion bits. At 100 million bits per second this takes about 2.88 million seconds, or 33.3 days.",
+    "task": "1.1",
+    "domain": "prepare"
+  },
+  {
+    "q": "North has 4 delayed trips among 20. South has 12 among 180. What regional delay percentage should be reported?",
+    "o": [
+      "8%",
+      "13.3%",
+      "16%",
+      "20%"
+    ],
+    "a": 0,
+    "e": "The combined rate is 16 delayed trips divided by 200 trips, or 8%.",
+    "task": "2.1",
+    "domain": "analyze"
+  },
+  {
+    "q": "Under steady demand a stage receives 140 records/minute and completes 95. How much does its backlog grow in four minutes?",
+    "o": [
+      "45 records",
+      "95 records",
+      "140 records",
+      "180 records"
+    ],
+    "a": 3,
+    "e": "Net growth is 45 records per minute. At that rate four minutes adds 180 records.",
+    "task": "3.2",
+    "domain": "orchestrate"
+  },
+  {
+    "q": "Two depots have unequal trip counts. How should a regional late-trip rate combine their results?",
+    "o": [
+      "Explicit business-day boundary",
+      "Window function over a defined partition",
+      "Notebook over an aggregated extract",
+      "Group-level rate from aggregate counts"
+    ],
+    "a": 3,
+    "e": "Sum the numerator and denominator at the requested grain before taking their ratio; handle a zero denominator explicitly.",
+    "task": "2.1",
+    "domain": "analyze"
+  },
+  {
+    "q": "A team must migrate a supported relational database and minimize the final cutover outage. Which managed migration service should it evaluate?",
+    "o": [
+      "Firestore",
+      "Cloud SQL",
+      "Database Migration Service",
+      "Cloud Storage"
+    ],
+    "a": 2,
+    "e": "Use a supported managed database migration path including continuous changes where supported, with a planned cutover.",
+    "task": "1.2",
+    "domain": "prepare"
+  },
+  {
+    "q": "A batch contains malformed timestamps that must be investigated without losing the source keys. What should the intake pipeline create?",
+    "o": [
+      "Business-key duplicate checks",
+      "Data quality quarantine",
+      "Storage Transfer Service",
+      "Transfer Appliance"
+    ],
+    "a": 1,
+    "e": "Retain invalid records, reasons and source identifiers outside the accepted facts so processing can be reconciled and repaired.",
+    "task": "1.1",
+    "domain": "prepare"
+  },
+  {
+    "q": "A regional ticketing app depends on standard PostgreSQL transactions and needs a managed database. What store is a suitable baseline?",
+    "o": [
+      "Spanner",
+      "BigQuery Data Transfer Service",
+      "Bigtable",
+      "Cloud SQL"
+    ],
+    "a": 3,
+    "e": "A managed relational engine can support a conventional regional application with SQL transactions and supported database engines.",
+    "task": "1.2",
+    "domain": "prepare"
+  },
+  {
+    "q": "A Python team needs dependencies and retries across Spark, Dataflow, SQL and an external API. Which orchestrator fits?",
+    "o": [
+      "Eventarc trigger to a handler",
+      "Pub/Sub to BigQuery ingestion",
+      "Managed Airflow DAG",
+      "Dataflow job graph and stage metrics"
+    ],
+    "a": 2,
+    "e": "Express cross-service dependencies, retries and alerts in a Python DAG when the workflow justifies Airflow’s operational overhead.",
+    "task": "3.2",
+    "domain": "orchestrate"
+  },
+  {
+    "q": "Ticket A costs 10 and has three comments; ticket B costs 30 and has one. A joined query averages comment-level rows. What ticket-level average should a governed measure recover?",
+    "o": [
+      "10",
+      "15",
+      "20",
+      "30"
+    ],
+    "a": 2,
+    "e": "There are two tickets, so the intended average is (10 + 30) / 2 = 20. The expanded rows incorrectly produce 15.",
+    "task": "2.2",
+    "domain": "analyze"
+  },
+  {
+    "q": "A Dataform project has staging, a cleaned dimension and a sales mart. The mart requires the dimension, and the dimension requires staging. Which execution order respects the dependencies?",
+    "o": [
+      "Mart, staging, dimension",
+      "Dimension, mart, staging",
+      "Staging, dimension, mart",
+      "Start all with no dependencies"
+    ],
+    "a": 2,
+    "e": "Each published relation must be ready before a dependent transformation reads it. Declare dependency edges and run assertions at the appropriate boundaries.",
+    "task": "3.1",
+    "domain": "orchestrate"
+  },
+  {
+    "q": "A destructive update commits at 09:16. A known good transaction committed at 09:14 and appears on the replica. Which recovery target should be checked first, assuming PITR coverage?",
+    "o": [
+      "09:15 on a separate restored instance",
+      "09:17 on the current replica",
+      "Tomorrow’s automated backup",
+      "A table expiration date"
+    ],
+    "a": 0,
+    "e": "A point after the known good transaction and before the bad update fits the immediate recovery objective. Validate data before redirecting clients.",
+    "task": "4.3",
+    "domain": "manage"
+  },
+  {
+    "q": "An owner must demonstrate that archived database state can be restored by a separate recovery team. Which control provides evidence?",
+    "o": [
+      "Regional high-availability configuration",
+      "Independent backup with a tested restore",
+      "Cloud SQL point-in-time recovery"
+    ],
+    "a": 1,
+    "e": "A retained backup and restore runbook provide a recovery path independent of current serving replicas. Test coverage, timing and permissions.",
+    "task": "4.3",
+    "domain": "manage"
+  },
+  {
+    "q": "A trained model performs well on training data. What BigQuery ML step should quantify generalization on a later period?",
+    "o": [
+      "ML.PREDICT",
+      "ML.EVALUATE on held-out labels",
+      "Remote model with an authorized connection",
+      "Model Registry version tracking"
+    ],
+    "a": 1,
+    "e": "Evaluate a trained model against unseen labeled examples and a simple baseline with a metric suited to the target.",
+    "task": "2.3",
+    "domain": "analyze"
+  },
+  {
+    "q": "A person has BigQuery Job User on project P and Data Viewer on dataset A. Dataset B has no applicable grant. Which outcome is expected, assuming no additional permissions?",
+    "o": [
+      "They can read every dataset in P",
+      "They can run an authorized query over A but cannot read B",
+      "They can update A",
+      "They can grant access to B"
+    ],
+    "a": 1,
+    "e": "Permission to create the job is separate from rights on the data it reads and writes.",
+    "task": "4.1",
+    "domain": "manage"
+  },
+  {
+    "q": "A faulty update reached both primary and replica at 10:15. Which recovery capability targets the state just before it?",
+    "o": [
+      "Independent backup with a tested restore",
+      "Cloud SQL point-in-time recovery",
+      "Regional high-availability configuration"
+    ],
+    "a": 1,
+    "e": "For a supported instance with PITR enabled and retained logs, restore to a point before a committed mistake and verify the recovered state.",
+    "task": "4.3",
+    "domain": "manage"
+  },
+  {
+    "q": "A mobile app stores per-user preferences with different nested properties. Which document database fits?",
+    "o": [
+      "Bigtable",
+      "Database Migration Service",
+      "Firestore",
+      "Cloud SQL"
+    ],
+    "a": 2,
+    "e": "A document database suits application records with evolving fields and known document or indexed query access patterns.",
+    "task": "1.2",
+    "domain": "prepare"
+  },
+  {
+    "q": "The integration team needs a visual designer and supported enterprise connectors for a scheduled pipeline. What service fits?",
+    "o": [
+      "Cloud Data Fusion",
+      "Managed Spark workload",
+      "Pre-load transformation for restricted data",
+      "Dataform"
+    ],
+    "a": 0,
+    "e": "Use managed visual data integration when supported connectors and a graphical pipeline suit the team’s sources and skills.",
+    "task": "3.1",
+    "domain": "orchestrate"
+  },
+  {
+    "q": "A seven-year archive is almost never read. Which class should be costed against retrieval and retention assumptions?",
+    "o": [
+      "Cloud Storage lifecycle rule",
+      "Archive storage class",
+      "Table expiration",
+      "Partition expiration"
+    ],
+    "a": 1,
+    "e": "Evaluate very infrequent reads, minimum storage duration and retrieval charges before choosing the coldest class.",
+    "task": "4.2",
+    "domain": "manage"
+  },
+  {
+    "q": "A stream needs event-time windowing and managed parallel processing. Which transformation service fits?",
+    "o": [
+      "Pre-load transformation for restricted data",
+      "Managed Spark workload",
+      "Dataflow with Apache Beam",
+      "Dataform"
+    ],
+    "a": 2,
+    "e": "A Beam pipeline can process bounded or unbounded inputs and express event-time windows and lateness policies.",
+    "task": "3.1",
+    "domain": "orchestrate"
+  },
+  {
+    "q": "A region selector changes only three of four KPI tiles. What configuration should the designer inspect?",
+    "o": [
+      "LookML development workflow",
+      "Effective access for the intended reader",
+      "Dashboard filter bound to the intended tiles",
+      "Looker Studio report with a supported connector"
+    ],
+    "a": 2,
+    "e": "Configure filter-field mapping and test each target tile. A control on the dashboard need not affect every query automatically.",
+    "task": "2.2",
+    "domain": "analyze"
+  },
+  {
+    "q": "A small team needs a connector-based dashboard over a spreadsheet with no LookML project. Which tool should it evaluate?",
+    "o": [
+      "Dashboard filter bound to the intended tiles",
+      "LookML development workflow",
+      "Looker Studio report with a supported connector",
+      "Effective access for the intended reader"
+    ],
+    "a": 2,
+    "e": "The guide’s Looker Studio, now Data Studio, can support a connector-based self-service report. Evaluate data credentials and sharing separately.",
+    "task": "2.2",
+    "domain": "analyze"
+  },
+  {
+    "q": "Policy prohibits raw identifiers in the reporting warehouse. Where should redaction occur in the pipeline?",
+    "o": [
+      "Dataform",
+      "Cloud Data Fusion",
+      "Dataflow with Apache Beam",
+      "Pre-load transformation for restricted data"
+    ],
+    "a": 3,
+    "e": "Apply the required cleaning or masking before data crosses a boundary that cannot store the original fields.",
+    "task": "3.1",
+    "domain": "orchestrate"
+  },
+  {
+    "q": "A bucket owner wants access governed through IAM without independent per-object ACL grants. Which setting fits?",
+    "o": [
+      "Uniform bucket-level access",
+      "BigQuery sharing listing",
+      "Dataset-scoped BigQuery Data Viewer",
+      "BigQuery Job User on the execution project"
+    ],
+    "a": 0,
+    "e": "Use IAM consistently at bucket scope and disable object ACL authorization when legacy per-object ACLs are unnecessary.",
+    "task": "4.1",
+    "domain": "manage"
+  },
+  {
+    "q": "Objects should move to a colder class after a given age and eventually be removed. Which mechanism automates this?",
+    "o": [
+      "Table expiration",
+      "Archive storage class",
+      "Partition expiration",
+      "Cloud Storage lifecycle rule"
+    ],
+    "a": 3,
+    "e": "Use eligible object conditions to change storage class or delete objects, accounting for retention protections and execution timing.",
+    "task": "4.2",
+    "domain": "manage"
+  },
+  {
+    "q": "A team aggregates billions of historical fare lines by day and route using SQL. Which store fits the primary workload?",
+    "o": [
+      "Bigtable",
+      "Cloud Storage",
+      "BigQuery Data Transfer Service",
+      "BigQuery"
+    ],
+    "a": 3,
+    "e": "A serverless analytical warehouse suits large projected scans, joins and aggregations across historical data.",
+    "task": "1.2",
+    "domain": "prepare"
+  },
+  {
+    "q": "Each finalized object should start a Cloud Run validation service. What routes the storage event to the handler?",
+    "o": [
+      "BigQuery scheduled query",
+      "Dataflow job graph and stage metrics",
+      "Eventarc trigger to a handler",
+      "Managed Airflow DAG"
+    ],
+    "a": 2,
+    "e": "Route supported service events to an authorized handler for event-driven work. Make the handler safe to retry.",
+    "task": "3.2",
+    "domain": "orchestrate"
+  },
+  {
+    "q": "A dashboard opens for its author but colleagues see missing data. What should the owner validate?",
+    "o": [
+      "Looker Studio report with a supported connector",
+      "Effective access for the intended reader",
+      "LookML measure",
+      "LookML development workflow"
+    ],
+    "a": 1,
+    "e": "Check dashboard sharing, model or data access and credential configuration with a real reader identity before distributing a link.",
+    "task": "2.2",
+    "domain": "analyze"
+  },
+  {
+    "q": "Two deliveries repeat a reading with the same event ID. How should the quality gate guard the published count?",
+    "o": [
+      "End-to-end reconciliation",
+      "Data quality quarantine",
+      "Storage Transfer Service",
+      "Business-key duplicate checks"
+    ],
+    "a": 3,
+    "e": "Detect replays with a stable business or event key and specify what makes one revision newer before choosing a survivor.",
+    "task": "1.1",
+    "domain": "prepare"
+  },
+  {
+    "q": "Several Looker dashboards must use the same validated average fare definition. Where should it be defined?",
+    "o": [
+      "Effective access for the intended reader",
+      "LookML measure",
+      "Dashboard filter bound to the intended tiles",
+      "LookML development workflow"
+    ],
+    "a": 1,
+    "e": "Give a governed aggregation one reusable definition in the Looker model and validate it at the intended grain.",
+    "task": "2.2",
+    "domain": "analyze"
+  },
+  {
+    "q": "The team must preserve raw audio and PDF receipts before extraction. Which store is suitable?",
+    "o": [
+      "Database Migration Service",
+      "Bigtable",
+      "Parquet",
+      "Cloud Storage"
+    ],
+    "a": 3,
+    "e": "An object store handles original binary assets and files addressed by object name, with selectable locations and lifecycle rules.",
+    "task": "1.2",
+    "domain": "prepare"
+  },
+  {
+    "q": "An analyst already has permission to create query jobs and needs read-only access to one complete billing dataset. Which grant fits?",
+    "o": [
+      "Dataset-scoped BigQuery Data Viewer",
+      "Uniform bucket-level access",
+      "BigQuery sharing listing",
+      "BigQuery Job User on the execution project"
+    ],
+    "a": 0,
+    "e": "Grant appropriate read permissions on the specific dataset or selected resources rather than every dataset in the project.",
+    "task": "4.1",
+    "domain": "manage"
+  },
+  {
+    "q": "A Python analyst wants to plot daily totals from terabytes of detailed events. How should data enter the notebook?",
+    "o": [
+      "Partition pruning with column projection",
+      "Notebook over an aggregated extract",
+      "Group-level rate from aggregate counts",
+      "Explicit business-day boundary"
+    ],
+    "a": 1,
+    "e": "Use SQL to reduce the data first, then use a managed notebook to explore and visualize an affordable, representative result.",
+    "task": "2.1",
+    "domain": "analyze"
+  },
+  {
+    "q": "Several approved models share one business name. What should identify exactly which evaluated artifact a team releases?",
+    "o": [
+      "Remote model with an authorized connection",
+      "ML.EVALUATE on held-out labels",
+      "Model Registry version tracking",
+      "BigQuery ML regression model"
+    ],
+    "a": 2,
+    "e": "Register and identify model versions and their evaluation artifacts to support discovery, controlled release and rollback.",
+    "task": "2.3",
+    "domain": "analyze"
+  },
+  {
+    "q": "Direct identifiers may never reach the analytical warehouse. Which processing order removes them before that boundary?",
+    "o": [
+      "ETL before storage",
+      "Normalize units before aggregation",
+      "ELT in BigQuery",
+      "Storage Transfer Service"
+    ],
+    "a": 0,
+    "e": "Transform before loading the analytical destination when policy forbids prohibited raw fields from being present there.",
+    "task": "1.1",
+    "domain": "prepare"
+  },
+  {
+    "q": "A globally deployed booking system needs consistent relational transactions across regions. Which database should be evaluated?",
+    "o": [
+      "Firestore",
+      "Spanner",
+      "BigQuery",
+      "Database Migration Service"
+    ],
+    "a": 1,
+    "e": "Spanner supports horizontally scaled relational transactions with strong consistency in suitable regional or multi-region configurations.",
+    "task": "1.2",
+    "domain": "prepare"
+  },
+  {
+    "q": "Meter load is a continuous target with labeled historical BigQuery rows. Which modeling approach is an appropriate baseline?",
+    "o": [
+      "BigQuery ML regression model",
+      "Remote model with an authorized connection",
+      "ML.EVALUATE on held-out labels",
+      "Model Registry version tracking"
+    ],
+    "a": 0,
+    "e": "Numerical targets in a warehouse can be modeled with a supported regression algorithm in SQL. Fit only on information available at prediction time.",
+    "task": "2.3",
+    "domain": "analyze"
+  },
+  {
+    "q": "Events already arrive in Pub/Sub and need supported direct warehouse delivery with minimal transformation. Which integration should be assessed?",
+    "o": [
+      "Eventarc trigger to a handler",
+      "BigQuery scheduled query",
+      "Pub/Sub to BigQuery ingestion",
+      "Dataflow job graph and stage metrics"
+    ],
+    "a": 2,
+    "e": "A supported BigQuery subscription or a subscriber pipeline can deliver events to the warehouse. Match schema, delivery behavior and transformation needs.",
+    "task": "3.2",
+    "domain": "orchestrate"
+  },
+  {
+    "q": "A daily partitioned table has 120 columns but a report needs three columns for one day. Which query change targets bytes scanned?",
+    "o": [
+      "Group-level rate from aggregate counts",
+      "Partition pruning with column projection",
+      "Notebook over an aggregated extract",
+      "Window function over a defined partition"
+    ],
+    "a": 1,
+    "e": "Filter on a usable partition key and select only the necessary fields. Inspect the dry-run estimate before and after the change.",
+    "task": "2.1",
+    "domain": "analyze"
+  },
+  {
+    "q": "A warehouse team needs SQL dependencies, assertions and code review inside a BigQuery transformation pipeline. What fits?",
+    "o": [
+      "Managed Spark workload",
+      "Cloud Data Fusion",
+      "Dataflow with Apache Beam",
+      "Dataform"
+    ],
+    "a": 3,
+    "e": "Use version-controlled BigQuery SQL transformations with declared dependencies and assertions for a warehouse-centric DAG.",
+    "task": "3.1",
+    "domain": "orchestrate"
+  },
+  {
+    "q": "A customer-managed key and BigQuery dataset are in compatible locations. The analyst has table creation rights but encryption fails. Which principal needs the documented key role?",
+    "o": [
+      "Every analyst in the organization",
+      "The person who created the project only",
+      "The billing administrator",
+      "The appropriate BigQuery encryption service identity"
+    ],
+    "a": 3,
+    "e": "The managed service uses its designated identity for cryptographic operations. Grant the scoped key role to that identity and test again.",
+    "task": "4.4",
+    "domain": "manage"
+  },
+  {
+    "q": "A compatible external object store must send incremental updates into Cloud Storage every night. Which managed transfer service fits?",
+    "o": [
+      "Storage Transfer Service",
+      "Transfer Appliance",
+      "ETL before storage",
+      "Normalize units before aggregation"
+    ],
+    "a": 0,
+    "e": "Use managed, recurring object transfers between supported sources and destinations with monitoring and appropriate identities.",
+    "task": "1.1",
+    "domain": "prepare"
+  },
+  {
+    "q": "Some meters report watt-hours and others kilowatt-hours. What must occur before district totals are combined?",
+    "o": [
+      "ETL before storage",
+      "Normalize units before aggregation",
+      "Data quality quarantine",
+      "Transfer Appliance"
+    ],
+    "a": 1,
+    "e": "Convert measured values into an agreed unit and retain provenance before comparing or summing them.",
+    "task": "1.1",
+    "domain": "prepare"
+  },
+  {
+    "q": "The next day’s features are ready but actual demand is unknown. Which BigQuery ML function produces forecast values for the regression model?",
+    "o": [
+      "ML.PREDICT",
+      "Remote model with an authorized connection",
+      "Model Registry version tracking",
+      "ML.EVALUATE on held-out labels"
+    ],
+    "a": 0,
+    "e": "Use the trained model with a compatible set of feature columns to generate predictions for new rows.",
+    "task": "2.3",
+    "domain": "analyze"
+  },
+  {
+    "q": "A one-time archive would occupy the available network for months, and secure shipment fits the deadline. Which option should be evaluated?",
+    "o": [
+      "Business-key duplicate checks",
+      "Normalize units before aggregation",
+      "Data quality quarantine",
+      "Transfer Appliance"
+    ],
+    "a": 3,
+    "e": "An offline bulk transfer can fit a large one-time migration when the available network cannot meet the deadline. Account for staging, shipping and import lead time.",
+    "task": "1.1",
+    "domain": "prepare"
+  },
+  {
+    "q": "A BigQuery dataset uses CMEK but its service identity lacks encrypt/decrypt access. Which permission boundary should be fixed?",
+    "o": [
+      "Service identity access to the matching KMS key",
+      "Google-managed encryption at rest",
+      "TLS for data in transit"
+    ],
+    "a": 0,
+    "e": "The appropriate service identity needs the documented cryptographic permissions on the selected key, with a supported location and service configuration.",
+    "task": "4.4",
+    "domain": "manage"
+  },
+  {
+    "q": "An overnight record is assigned to the wrong service day because UTC differs from the agency’s reporting zone. What should be defined?",
+    "o": [
+      "Group-level rate from aggregate counts",
+      "Partition pruning with column projection",
+      "Explicit business-day boundary",
+      "Window function over a defined partition"
+    ],
+    "a": 2,
+    "e": "Derive the reporting date in the business time zone and define half-open intervals to avoid missing or double-counting rows at midnight.",
+    "task": "2.1",
+    "domain": "analyze"
+  },
+  {
+    "q": "The workload requires default encryption at rest and has no customer key-rotation mandate. Which key ownership model fits?",
+    "o": [
+      "Google-managed encryption at rest",
+      "Service identity access to the matching KMS key",
+      "TLS for data in transit"
+    ],
+    "a": 0,
+    "e": "Default service-managed keys suit workloads where provider-managed encryption satisfies policy and customer control of the key lifecycle is unnecessary.",
+    "task": "4.4",
+    "domain": "manage"
+  },
+  {
+    "q": "Source throughput is steady but end-to-end delay rises. Which view helps locate the first stage falling behind?",
+    "o": [
+      "Eventarc trigger to a handler",
+      "Managed Airflow DAG",
+      "Dataflow job graph and stage metrics",
+      "BigQuery scheduled query"
+    ],
+    "a": 2,
+    "e": "Inspect bottlenecks, system lag, throughput and worker evidence by stage before increasing capacity across the job.",
+    "task": "3.2",
+    "domain": "orchestrate"
+  },
+  {
+    "q": "Several partners need controlled access to a published analytical data product. Which mechanism should the steward evaluate?",
+    "o": [
+      "BigQuery sharing listing",
+      "BigQuery Job User on the execution project",
+      "Uniform bucket-level access",
+      "Dataset-scoped BigQuery Data Viewer"
+    ],
+    "a": 0,
+    "e": "A governed listing can make an approved data product discoverable and subscribable without maintaining a private extract for each consumer. The guide calls this Analytics Hub.",
+    "task": "4.1",
+    "domain": "manage"
+  },
+  {
+    "q": "A job reports success after loading 97 of 100 manifests. What validation establishes where the remainder went?",
+    "o": [
+      "Data quality quarantine",
+      "End-to-end reconciliation",
+      "Normalize units before aggregation",
+      "ETL before storage"
+    ],
+    "a": 1,
+    "e": "Compare source totals and counts with the accepted and rejected outputs at the same grain. Verify checksums for byte-identical copies.",
+    "task": "1.1",
+    "domain": "prepare"
+  },
+  {
+    "q": "Telemetry reads seek a specific device and time interval at very high throughput. Which database fits a suitable row-key design?",
+    "o": [
+      "Cloud Storage",
+      "Database Migration Service",
+      "BigQuery",
+      "Bigtable"
+    ],
+    "a": 3,
+    "e": "Use a deliberate row key for very high-throughput, low-latency key or range access on wide-column data.",
+    "task": "1.2",
+    "domain": "prepare"
+  },
+  {
+    "q": "A daily partitioned table must retain a rolling 400 days and continue receiving tomorrow’s records. What setting fits?",
+    "o": [
+      "Archive storage class",
+      "Partition expiration",
+      "Table expiration",
+      "Cloud Storage lifecycle rule"
+    ],
+    "a": 1,
+    "e": "Expire each eligible time partition by age while keeping the table available for new data. Check the partitioning column and policy horizon.",
+    "task": "4.2",
+    "domain": "manage"
+  }
+]

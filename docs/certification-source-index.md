@@ -1,6 +1,6 @@
 # Certification source index
 
-Reviewed December 1, 2026. Every certification has a provider exam guide, a full-course transcript or recorded series, and a public map that identifies how the recording supports the lessons. The SQLite workshop is a separate, uncredentialed course.
+Reviewed December 2, 2026. Every certification has a provider exam guide, a full-course transcript or recorded series, and a public map that identifies how the recording supports the lessons. The SQLite workshop is a separate, uncredentialed course.
 
 | Certification | Exam scope | Course recording | Coverage and edition |
 | --- | --- | --- | --- |
@@ -28,6 +28,8 @@ Reviewed December 1, 2026. Every certification has a provider exam guide, a full
 | Fabric Data Engineer Associate | [Official guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700) | [YouTube](https://www.youtube.com/watch?v=mkPnRAnD1mA) | [Lesson map](https://letsgetcertified.com/courses/microsoft-fabric-data-engineer-associate/modules/exam-field-guide#recording-map). The recording covers all three domains of the October 19, 2026 DP-700 guide. The map pairs each of the ten Microsoft skills groups with its chapter and practice questions. |
 | Microsoft Certified: Fabric Analytics Engineer Associate (DP-600) | [Official guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600) | [YouTube](https://www.youtube.com/watch?v=s68HvuZiSMg) | [Lesson map](https://letsgetcertified.com/courses/microsoft-fabric-analytics-engineer-associate/modules/exam-field-guide#recording-map). All seven skill groups follow the October 19, 2026 Microsoft outline. The worked examples reference the October full-course recording. |
 | AWS Certified Machine Learning Engineer – Associate (MLA-C02) | [Official guide](https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html) | [YouTube](https://www.youtube.com/watch?v=mqUvv8LJgf0) | [Lesson map](https://letsgetcertified.com/courses/aws-certified-machine-learning-engineer-associate/modules/exam-field-guide#recording-map). All twelve tasks follow the MLA-C02 blueprint. The November recording covers traditional ML, foundation models and agent operations. The practice papers use the English beta appointment length. |
+| Microsoft Certified: Power BI Data Analyst Associate | [Official guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300) | [YouTube](https://www.youtube.com/watch?v=et7yc_LEooc) | [Lesson map](https://letsgetcertified.com/courses/microsoft-power-bi-data-analyst-associate/modules/exam-field-guide#recording-map). The complete October recording covers all eleven groups in the April 20, 2026 Microsoft guide. Each group links to a spoken example, original skill exercises and both practice papers. |
+| Google Cloud Associate Data Practitioner | [Official guide](https://services.google.com/fh/files/misc/v1.0_associate_data_practitioner_exam_guide_english.pdf) | [YouTube](https://www.youtube.com/watch?v=OHddokMZqbQ) | [Lesson map](https://letsgetcertified.com/courses/google-cloud-associate-data-practitioner/modules/exam-field-guide#recording-map). The November 2026 full course covers all eleven numbered objectives in Google’s English guide. The map traces each objective to a spoken example and independent practice items. |
 
 ## Transcripts checked for this release
 
@@ -50,6 +52,8 @@ The recordings below were transcribed from their original English YouTube audio 
 | [GH-900 Full Course 2026: GitHub Foundations Exam Prep (8 Lessons, 24 Questions)](https://www.youtube.com/watch?v=Zr8qZi2ETbE) | 51:17 | 0:00 | 51:03 | 691 |
 | [DP-600 full course · Cert Espresso](https://www.youtube.com/watch?v=s68HvuZiSMg) | 1:45:18 | 0:00 | 1:44:56 | 1,473 |
 | [MLA-C02 full course · Cert Espresso](https://www.youtube.com/watch?v=mqUvv8LJgf0) | 3:22:04 | 0:00 | 3:21:44 | 2,867 |
+| [Microsoft Certified: Power BI Data Analyst Associate full course · Cert Espresso](https://www.youtube.com/watch?v=et7yc_LEooc) | 2:00:08 | 0:00 | 1:59:51 | 1,714 |
+| [Google Cloud Associate Data Practitioner full course · Cert Espresso](https://www.youtube.com/watch?v=OHddokMZqbQ) | 2:07:46 | 0:00 | 2:07:31 | 1,813 |
 
 The [earlier nine-course review](certification-transcript-review.md) records its 21 caption tracks and transcriptions separately. The SAA-C03 map includes the complete 50-hour walkthrough and explains the October 2026 removal of Elastic Transcoder from the in-scope service list. AWS did not add a new task in that revision.
 

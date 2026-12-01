@@ -1,0 +1,22 @@
+<h2 id="task-4-4">Trace encryption decisions to the data, service identity and key</h2>
+<p>A dataset uses customer-managed encryption keys and its owner can create tables, yet a new encrypted table fails. Check the service identity and key location before changing the human operator’s permissions.</p>
+<p>The recording traces a BigQuery table-creation error to the service identity’s missing permission on a customer-managed KMS key.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A policy requires the organization to control key lifecycle and audit use. Is supplying raw key material on each request equivalent to CMEK?</p>
+<details><summary>Check your reasoning</summary><p>With CMEK, use a supported service integration with a customer-managed Cloud KMS key and scoped permissions. Customer-supplied keys have a different custody and request model and limited product support. Check the service and recovery requirements before choosing.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OHddokMZqbQ&amp;t=6980s">Associate Data Practitioner recording · 1:56:20</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Service identity access to the matching KMS key</dt><dd>The appropriate service identity needs the documented cryptographic permissions on the selected key, with a supported location and service configuration.</dd>
+<dt>TLS for data in transit</dt><dd>Use appropriate encrypted transport and endpoint verification to protect information traveling between services.</dd>
+<dt>Google-managed encryption at rest</dt><dd>Default service-managed keys suit workloads where provider-managed encryption satisfies policy and customer control of the key lifecycle is unnecessary.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Work through these exercises in the order of the published guide. The checklist numbers are local references.</p>
+<ol>
+<li id="skill-4-4-1">Select provider-managed keys, a supported KMS-integrated customer-managed key, or customer-supplied key material based on custody, recovery and service support.</li>
+<li id="skill-4-4-2">Verify key location, service principal, IAM access, audit evidence and the impact of disabling a CMEK before rotating or restricting it.</li>
+<li id="skill-4-4-3">Draw the transfer path and persistent copies. Identify where TLS protects transport and where storage encryption and key permissions protect data at rest.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/v1.0_associate_data_practitioner_exam_guide_english.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/protect-values">Choose a control for the exposure point</a></p>
