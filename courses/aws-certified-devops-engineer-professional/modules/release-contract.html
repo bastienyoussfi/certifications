@@ -10,3 +10,9 @@
 <p><a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-create-cross-account.html">Cross-account pipelines</a></p>
 <p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html#dop-02-task-1-1">Official DOP-C02 skills for this topic</a></p>
 <p>Related lesson in AWS Certified Developer – Associate. <a href="/courses/aws-certified-developer-associate/modules/release-artifacts">Package a reproducible release</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A stage in a second account sees the pipeline execution but cannot find its input in the destination Region. What would you inspect before changing IAM?</p>
+<details><summary>Check your reasoning</summary><p>Trace the artifact for that Region from the producing action to the consuming action. Check the regional artifact store and object first. Then test the deployment role’s bucket and key access against that object. Additional permissions cannot supply a missing artifact.</p></details>
+<p><a href="https://www.youtube.com/watch?v=j4Kzfk_ACPY&amp;t=6798s">sthithapragna · DOP-C02 full course · 1:53:18</a></p>
+</section>

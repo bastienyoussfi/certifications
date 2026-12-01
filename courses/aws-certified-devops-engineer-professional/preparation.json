@@ -7,7 +7,7 @@
   "schedule": "Take the lesson quizzes and both local exercises. Reserve 180 minutes for Release watch. Review missed objectives before attempting Platform handover.",
   "resources": "Open the official exam outline for scope and the credential page for requirements. Use the linked videos alongside the current outline.",
   "review": "Classify each missed item by the boundary it tests. Separate permission to assume a role from permission to use a key, and a successful deployment from a recovered user transaction.",
-  "practiceIntro": "Test three DOP-C02 decisions. Choose an answer, examine the evidence and reconsider the decision when the constraint changes.",
+  "practiceIntro": "Work through release approval, recovery timing, event age and alarm evaluation. For each decision, identify the measurement that would change your answer.",
   "steps": [
     {
       "module": "progressive-delivery",
@@ -75,6 +75,23 @@
       "lessonSection": {
         "id": "case-1",
         "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "monitoring-as-code",
+      "topic": "Evaluating a noisy alarm",
+      "question": "One-minute error rates breach a threshold in minutes one, three and five. Must those minutes be consecutive for a three-out-of-five alarm?",
+      "options": [
+        "Yes, because any healthy point resets the full window.",
+        "No, three breaching datapoints in the evaluation window satisfy the condition.",
+        "Only if the metric is published by a Lambda function."
+      ],
+      "answer": 1,
+      "reason": "With five actual datapoints, the alarm evaluates how many breach in that window. The three do not have to be adjacent. Publishing service and notification delivery are separate concerns.",
+      "variant": "Now remove the last two datapoints. Inspect the alarm’s missing-data setting and the real data CloudWatch can retrieve before predicting its state.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Practice with the recording"
       }
     }
   ],

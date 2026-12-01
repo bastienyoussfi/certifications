@@ -55,3 +55,14 @@ Original ID preserved</pre><p>The first plan treats the addresses as distinct. T
 <p>HashiCorp objective references: 5a–5d.</p>
 <p><a href="https://developer.hashicorp.com/terraform/language/modules/develop/refactoring">Move resource and module addresses</a> · <a href="https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004#exam-content-list">Official Terraform 004 objectives for this domain</a></p>
 <p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/workflow-reuse">Choose a starter, reusable workflow or composite action</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A resource moves from the root module into a child module without changing the remote object. What should a reviewer see in the plan?</p>
+<details><summary>Check your reasoning</summary><p>Declare the address transition in a moved block. Inspect the old and new addresses and confirm the plan describes a move without replacement. Keep the migration declaration for callers upgrading from the earlier layout.</p></details>
+<p><a href="https://www.youtube.com/watch?v=hjI1934H0F4&amp;t=14795s">sthithapragna · Terraform Associate 004 full course · 4:06:35</a></p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>5a–5d</strong> Compare using a local module with pinning a registry module version. Pass one value into the child and return a declared output. Review the plan when changing the module source, version or address so a refactor does not replace working infrastructure.</li>
+</ul>
+</details>

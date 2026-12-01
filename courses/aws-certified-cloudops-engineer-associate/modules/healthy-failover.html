@@ -9,3 +9,14 @@
 <details><summary>Check your reasoning</summary><p>Confirm the application uses the supported database endpoint, re-resolves it and reconnects. Failover of the managed database does not guarantee every client recovers automatically.</p></details></section>
 <p><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html">ALB target group health checks</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-domain2.html#sysops-administrator-associate-03-domain2-task2">Official SOA-C03 objectives for this domain</a></p>
 <p>Related lesson in AWS Certified Solutions Architect – Associate. <a href="/courses/aws-certified-solutions-architect-associate/modules/recovery-design">Test failure domains and recovery objectives</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>An Auto Scaling group retains a target that the load balancer removed from rotation. Which two health decisions should you inspect?</p>
+<details><summary>Check your reasoning</summary><p>The load balancer decides whether to route traffic. The group decides whether to replace an instance using its configured health checks and grace period. Check whether load-balancer health is enabled for the group and whether startup time explains the apparent delay.</p></details>
+<p><a href="https://www.youtube.com/watch?v=DfDO84jmdKY&amp;t=12828s">sthithapragna · SOA-C03 full course · 3:33:48</a></p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>2.2.1–2.2.2</strong> Induce the loss of a backend in a test deployment. Observe the ELB target health decision, the Route 53 health decision and the client’s next request. Verify the alternate zone can handle both the data path and the extra load.</li>
+</ul>
+</details>

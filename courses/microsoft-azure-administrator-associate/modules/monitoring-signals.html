@@ -10,3 +10,11 @@
 <p><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/platform/diagnostic-settings">Azure Monitor diagnostic settings</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104#monitor-and-maintain-azure-resources-1015">Official AZ-104 objectives for this domain</a></p>
 <p><a href="https://learn.microsoft.com/en-us/shows/exam-readiness-zone/preparing-for-az-104-monitor-and-maintain-azure-resources-5-of-5">Microsoft Exam Readiness Zone on monitor and maintain azure resources</a></p>
 <p>Related lesson in Microsoft Certified: Azure Fundamentals. <a href="/courses/microsoft-azure-fundamentals/modules/observe-and-diagnose">Choose evidence for an Azure incident</a>.</p>
+<h2>Finding the failing layer</h2>
+<p>Start with Azure Monitor Insights for the VM, storage account or network. Use a time-bounded log query for an individual failure and Connection Monitor for repeated path tests. Compare the source and destination of the failing flow before changing an NSG rule.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A metric alert fires, but the duty engineer receives no notification. How would you narrow the fault?</p>
+<details><summary>Check your reasoning</summary><p>Inspect the alert state and firing time, the action group attached to the rule and any alert processing rule that suppresses notifications. Test the receiver independently before adjusting the threshold.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FaSmDZJq7e0&amp;t=7039s">Current AZ-104 course · 1:57:19</a> · <a href="https://www.youtube.com/watch?v=0Knf9nub4-k&amp;t=13848s">John Savill · AZ-104 Study Cram v2 · 3:50:48</a></p>
+</section>

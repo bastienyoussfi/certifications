@@ -7,7 +7,7 @@
   "schedule": "Take the lesson quizzes and both local exercises. Reserve 100 minutes for Architecture board. Review missed objectives before attempting Regional expansion.",
   "resources": "Open the official exam outline for scope and the credential page for requirements. Use the linked videos alongside the current outline.",
   "review": "For each missed decision, write the one requirement that rules out the nearest alternative. Revisit the worked case, change that requirement and explain how the design would change.",
-  "practiceIntro": "Test three AZ-305 decisions. Choose an answer, examine the evidence and reconsider the decision when the constraint changes.",
+  "practiceIntro": "Compare a recovery budget, a migration dependency, inherited governance and an identity that must survive a rebuild. Explain the constraint driving each decision.",
   "steps": [
     {
       "module": "recovery-options",
@@ -75,6 +75,23 @@
       "lessonSection": {
         "id": "case-1",
         "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "identity-design",
+      "topic": "Identity across a rebuild",
+      "question": "A single app must keep stable vault permissions through frequent resource replacement. Its owners want to avoid client secrets. What best fits?",
+      "options": [
+        "Use a user-assigned managed identity with a lifecycle independent of the app.",
+        "Store a newly generated password in every deployment template.",
+        "Grant vault access to everyone who can deploy the app."
+      ],
+      "answer": 0,
+      "reason": "Attach the preprovisioned identity to each replacement and assign vault access to that identity. Protect who can attach and use it. Test a read under the replacement workload before cutover.",
+      "variant": "If the identity must disappear when the app is deleted, reconsider a system-assigned identity and plan for assignment of permissions after recreation.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Practice with the recording"
       }
     }
   ],

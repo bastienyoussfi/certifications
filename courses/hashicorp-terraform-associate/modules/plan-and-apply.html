@@ -39,3 +39,14 @@ create 3</pre><p>Validation checks the structure. Planning with real inputs eval
 <p>HashiCorp objective references: 3a–3g.</p>
 <p><a href="https://developer.hashicorp.com/terraform/cli/run">Terraform CLI workflow</a> · <a href="https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004#exam-content-list">Official Terraform 004 objectives for this domain</a></p>
 <p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/release-trust">Verify authority and provenance before deployment</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A pipeline validates configuration on Monday and wants to apply it on Friday. What would let a reviewer approve the actual proposed changes?</p>
+<details><summary>Check your reasoning</summary><p>Generate a plan for the target state and inputs, inspect it and apply the reviewed saved plan when it is still valid. If state changes make that plan stale, generate and review a new one. Formatting and validation alone do not inspect live infrastructure.</p></details>
+<p><a href="https://www.youtube.com/watch?v=hjI1934H0F4&amp;t=5074s">sthithapragna · Terraform Associate 004 full course · 1:24:34</a></p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>3a–3g</strong> In a disposable workspace, format the file, initialize, validate, save a plan and inspect it before applying. Generate a destroy plan afterwards. For each command identify whether it can change formatting, local metadata, managed state or the remote object.</li>
+</ul>
+</details>

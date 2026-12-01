@@ -9,3 +9,18 @@
 <details><summary>Check your reasoning</summary><p>Inspect the application’s secret version and caching interval, then verify a fresh connection with the current secret. Keep credentials out of diagnostic logs.</p></details></section>
 <p><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html">Using AWS KMS keys for S3 encryption</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-domain4.html#sysops-administrator-associate-03-domain4-task2">Official SOA-C03 objectives for this domain</a></p>
 <p>Related lesson in AWS Certified Developer – Associate. <a href="/courses/aws-certified-developer-associate/modules/protected-data">Protect data and deliver secrets</a>.</p>
+<h2>Applying a classification policy</h2>
+<p>Classify a sample export as internal or restricted and record which principals can read, copy, decrypt and log its contents. Use discovery findings to locate unexpectedly sensitive objects, then enforce the classification with bucket, key and access controls. A tag documents intent only when controls actually use it.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A workload can read an S3 object’s metadata but cannot decrypt the object. Which permission path should you trace?</p>
+<details><summary>Check your reasoning</summary><p>Identify the object’s encryption key and the principal making the read. Check the IAM permissions and applicable key policy or grant, including encryption context conditions. Testing an unencrypted object exercises a different path.</p></details>
+<p><a href="https://www.youtube.com/watch?v=DfDO84jmdKY&amp;t=23712s">sthithapragna · SOA-C03 full course · 6:35:12</a></p>
+<h3>Apply the current exam objectives</h3>
+<p>For a restore into another account, record the source key, the key protecting the target copy and the service role used to recover. Exercise a restore while access to the primary account is absent. A successful scheduled copy can mask a key dependency that surfaces only during recovery.</p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>4.2.1–4.2.5</strong> Classify a sample export, identify its KMS key, check the TLS certificate at the real endpoint and locate the application secret. Compare configuration, threat and software findings in the reporting account. Verify a fix by rechecking the originating control.</li>
+</ul>
+</details>

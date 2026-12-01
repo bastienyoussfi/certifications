@@ -10,3 +10,11 @@
 <p><a href="https://learn.microsoft.com/en-us/azure/data-factory/tutorial-incremental-copy-overview">Incrementally load data with Azure Data Factory</a></p>
 <p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305#design-data-integration">Official AZ-305 skills for this topic</a></p>
 <p>Related lesson in Microsoft Certified: Azure Data Fundamentals. <a href="/courses/microsoft-azure-data-fundamentals/modules/analytical-pipelines">Move records into an analytical store you can trust</a>.</p>
+<h2>Distinguishing movement from analysis</h2>
+<p>Use an orchestration pipeline to copy and transform data on a schedule. Choose a query or analytical engine based on data shape, concurrency and latency. If analysts need near-live alerts, design ingestion, windowing and late-event behavior independently from the historical reporting pipeline.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A warehouse must have yesterday’s complete ledger, while fraud analysts need signals within seconds. Why use two ingestion paths?</p>
+<details><summary>Check your reasoning</summary><p>A scheduled pipeline can validate completeness and replay the daily ledger. A streaming path can process events continuously with checkpoints and a defined late-event policy. Give each path its own latency and correctness target.</p></details>
+<p><a href="https://www.youtube.com/watch?v=N51BrfUMBH8&amp;t=2765s">Current AZ-305 course · 46:05</a> · <a href="https://www.youtube.com/watch?v=vq9LuCM4YP4&amp;t=7388s">John Savill · AZ-305 Study Cram · 2:03:08</a></p>
+</section>

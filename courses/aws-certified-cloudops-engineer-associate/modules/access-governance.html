@@ -10,3 +10,15 @@
 <details><summary>Check your reasoning</summary><p>Use Config history and rule evaluations for the resource state. Correlate that time with a CloudTrail management event to identify the principal and change.</p></details></section>
 <p><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html">AWS Identity and Access Management policy evaluation</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-domain4.html#sysops-administrator-associate-03-domain4-task1">Official SOA-C03 objectives for this domain</a></p>
 <p>Related lesson in AWS Certified Developer – Associate. <a href="/courses/aws-certified-developer-associate/modules/runtime-identity">Trace the caller’s effective permissions</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>An operator receives AdministratorAccess in a member account but still cannot change a governed setting. Why?</p>
+<details><summary>Check your reasoning</summary><p>Check the effective organizational policies, permissions boundary and any resource-based deny for that action. Compare the denied request with its CloudTrail event. Expanding an identity policy cannot override an applicable explicit deny.</p></details>
+<p><a href="https://www.youtube.com/watch?v=DfDO84jmdKY&amp;t=22857s">sthithapragna · SOA-C03 full course · 6:20:57</a></p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>4.1.1–4.1.3</strong> Trace a federated principal from IAM Identity Center to an assumed role and the requested resource. Compare a CloudTrail denial with the identity policy, resource policy and organizational ceiling. Use IAM Access Analyzer for access findings and the policy simulator to test a specific policy hypothesis.</li>
+<li><strong>4.1.4–4.1.5</strong> Assign an owner to a Trusted Advisor finding, document the correction and verify it independently. Use a Config conformance pack across the intended accounts and Regions to detect recurrence.</li>
+</ul>
+</details>

@@ -10,3 +10,18 @@
 <details><summary>Check your reasoning</summary><p>Inspect the referenced material and license, document the team&#x27;s decision and involve the appropriate reviewer where obligations are unclear. An accepted suggestion still needs review before distribution.</p></details></section>
 <p><a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion">GitHub documentation</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300">GH-300 skills outline</a></p>
 <p>Related lesson in GitHub Foundations. <a href="/courses/github-foundations/modules/access-and-governance">Separate identity, read access and merge authority</a>.</p>
+<h2>Checking an exclusion on an agent surface</h2>
+<p>Use the product’s current instructions to verify which paths its tools recognize as excluded. Limit filesystem and repository permissions independently where sensitive files must be inaccessible. Validate the configuration using a harmless fixture and the same client and mode that developers actually use.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>An administrator configures content exclusions and wants to promise the team that every Copilot surface honors them. What should they verify?</p>
+<details><summary>Check your reasoning</summary><p>Identify the exact client, interaction mode and repository context. Check current feature support and test exclusion behavior with a harmless fixture. Keep repository permissions and secret management in place for surfaces outside that coverage.</p></details>
+<p><a href="https://www.youtube.com/watch?v=zmhlRYY1CkE&amp;t=4004s">Current GH-300 course · 1:06:44</a> · <a href="https://www.youtube.com/watch?v=B8GkmeEflAI&amp;t=1643s">Lionel Gurret · GH-300 Study Cram · 27:23</a></p>
+<h3>Apply the current exam objectives</h3>
+<p>Configure a harmless excluded file in a supported editor and test inline suggestions and chat separately. Then check documented support for the CLI and agent features in use. Review organizational feature policies, code review enablement and audit events independently of local editor settings.</p>
+<p><a href="https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot">Configuring and testing Copilot content exclusions</a></p>
+<p><a href="https://www.youtube.com/watch?v=zmhlRYY1CkE&amp;t=1847s">What a Copilot audit event records · 30:47</a></p>
+</section>
+<details id="objective-exercise"><summary>Troubleshooting a policy</summary>
+<p>Check the repository, plan, organization settings and client mode under the affected identity. Test an exclusion and public-code matching separately. For a returned code reference, inspect the source and applicable license before accepting the change.</p>
+</details>

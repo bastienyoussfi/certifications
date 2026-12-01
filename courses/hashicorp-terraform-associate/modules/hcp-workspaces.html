@@ -10,3 +10,16 @@
 <p>HashiCorp objective references: 8a–8d.</p>
 <p><a href="https://developer.hashicorp.com/terraform/cloud-docs/workspaces">HCP Terraform workspaces</a> · <a href="https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004#exam-content-list">Official Terraform 004 objectives for this domain</a></p>
 <p>Related lesson in GitHub Administration. <a href="/courses/github-administration/modules/identity-and-access">Trace a person&#x27;s effective access</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>Several HCP Terraform workspaces consume one shared value, and staging needs an exception. What should the owner inspect?</p>
+<details><summary>Check your reasoning</summary><p>List applicable variable sets, their scopes and priority settings, then compare the staging workspace variable. A priority variable set can change the expected precedence. Confirm the resolved input in a plan without exposing sensitive values.</p></details>
+<p><a href="https://www.youtube.com/watch?v=hjI1934H0F4&amp;t=18748s">sthithapragna · Terraform Associate 004 full course · 5:12:28</a></p>
+<h3>Apply the current exam objectives</h3>
+<p>Two workspaces can use identical configuration and still govern separate infrastructure because each owns its state. Before triggering a downstream run, confirm that the upstream run applied, that the downstream workspace can access only its intended outputs and that sensitive values are handled appropriately.</p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>8a–8d</strong> Connect a VCS repository to an HCP Terraform workspace, inspect a speculative plan and identify who can approve an apply. Group workspaces in a project and compare workspace inputs with variable sets. Verify the run used the intended credentials and state.</li>
+</ul>
+</details>

@@ -10,3 +10,12 @@
 <p><a href="https://learn.microsoft.com/en-us/azure/service-bus-messaging/compare-messaging-services">Compare Azure messaging services</a></p>
 <p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305#design-an-application-architecture">Official AZ-305 skills for this topic</a></p>
 <p>Related lesson in Azure Administrator Associate. <a href="/courses/microsoft-azure-administrator-associate/modules/app-services">Configure App Service plans, slots and connectivity</a>.</p>
+<h2>Replacing a shared cache</h2>
+<p>For a new design, evaluate Azure Managed Redis. For an existing Azure Cache for Redis deployment, identify the tier and cloud before setting a deadline. Test the client’s TLS settings, endpoint switch, warm-up behavior and acceptable cache-miss load during migration.</p>
+<p><a href="https://www.youtube.com/watch?v=N51BrfUMBH8&amp;t=4859s">Current AZ-305 recording · 1:20:59</a> · <a href="https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/retirement-faq">Azure Cache for Redis retirement by tier</a></p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>An order event has three independent subscribers and one must retry for a day. How should the architecture isolate their failures?</p>
+<details><summary>Check your reasoning</summary><p>Give each consumer its own durable subscription or queue and its own retry policy. Keep a stable order identifier so consumers can process redelivery safely. One consumer’s backlog should be measurable without delaying the other two.</p></details>
+<p><a href="https://www.youtube.com/watch?v=N51BrfUMBH8&amp;t=4704s">Current AZ-305 course · 1:18:24</a> · <a href="https://www.youtube.com/watch?v=vq9LuCM4YP4&amp;t=8835s">John Savill · AZ-305 Study Cram · 2:27:15</a></p>
+</section>

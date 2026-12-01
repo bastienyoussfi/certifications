@@ -10,3 +10,16 @@
 <details><summary>Check your reasoning</summary><p>It establishes that the modeled network configuration allows the analyzed path. Check real flow records at the same time and confirm the application is listening and healthy.</p></details></section>
 <p><a href="https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html">Understand VPC Reachability Analyzer</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-domain5.html#sysops-administrator-associate-03-domain5-task3">Official SOA-C03 objectives for this domain</a></p>
 <p>Related lesson in AWS Certified Developer – Associate. <a href="/courses/aws-certified-developer-associate/modules/failure-evidence">Locate the first failing boundary</a>.</p>
+<h2>Separating a network error from an edge error</h2>
+<p>Trace a failed hybrid request through name resolution, route advertisements and the VPN or Direct Connect path. Compare VPC flow logs with load balancer access logs. For a cached HTTP error, inspect the CloudFront behavior, cache key and error TTL before changing a healthy network path.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>Traffic reaches an instance on one port and receives no response. Which return-path control is easy to overlook?</p>
+<details><summary>Check your reasoning</summary><p>Follow both directions through routing, security groups and network ACLs. Security groups track connections, whereas a stateless ACL needs return traffic to be allowed explicitly. Check the observed ports and flow-log disposition before editing rules.</p></details>
+<p><a href="https://www.youtube.com/watch?v=DfDO84jmdKY&amp;t=26316s">sthithapragna · SOA-C03 full course · 7:18:36</a></p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>5.3.1–5.3.5</strong> Start with source, destination, protocol and time. Inspect routes and filters, then compare flow, load balancer and application logs. For a hybrid failure measure the link. For a stale edge response inspect the cache. Use CloudWatch network measurements as corroborating evidence.</li>
+</ul>
+</details>

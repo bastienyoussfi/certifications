@@ -20,3 +20,18 @@ for usage in periods:
 <details><summary>Check your output</summary><p>The first period has 1,000 minutes and costs 2,600 units. The second has 800 minutes and costs 2,800 units. An additional large-runner minute costs four standard-runner minutes in this exercise. Use actual billable units and current rates for a real investigation.</p></details>
 <p><a href="https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization">GitHub documentation</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-100">GH-100 skills outline</a></p>
 <p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/workflow-efficiency">Reduce CI minutes without losing release evidence</a>.</p>
+<h2>Reviewing package cost and access together</h2>
+<p>Compare two package versions with different retention periods. Identify the publishing workflow’s identity, the package visibility, its consumers and its stored size. Before removing a version to save storage, verify that deployed builds can still install or pull their required version.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>The Actions bill rises while active-user counts stay flat. Which comparison can identify the change?</p>
+<details><summary>Check your reasoning</summary><p>Group metered usage by repository, workflow, runner type and period. Compare execution counts, duration and artifact retention with the prior period. Seat usage and metered compute can move independently, so each needs its own denominator.</p></details>
+<p><a href="https://www.youtube.com/watch?v=fPrerWWSBks&amp;t=615s">Microsoft Learn · GH-100 episode 7 · 10:15</a></p>
+<h3>Apply the current exam objectives</h3>
+<p>Separate recurring seat charges, Actions compute and Packages storage in the usage export. Assign each charge to an owner before optimizing it. For package growth, inspect publish frequency and retention of versions separately from the cost of the workflow that built them.</p>
+<p><a href="https://www.youtube.com/watch?v=bs65hsyFzo8&amp;t=440s">Separating subscriptions and metered usage · 7:20</a></p>
+<p><a href="https://www.youtube.com/watch?v=YMDRebrNYU4&amp;t=269s">Publishing a container image to GitHub Packages · 4:29</a></p>
+</section>
+<details id="objective-exercise"><summary>Adoption versus consumption</summary>
+<p>A team increases build frequency while a different team acquires unused seats. Use activity reports for adoption, usage exports for charges and the audit log for administrative changes. Choose a separate owner and a measurable improvement for each team.</p>
+</details>

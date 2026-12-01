@@ -9,3 +9,13 @@
 <details><summary>Check your reasoning</summary><p>Check the actual load-balancing rule, backend listener and application on the intended service port. A dedicated health endpoint might remain healthy while a business operation fails.</p></details></section>
 <p><a href="https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-custom-probe-overview">Azure Load Balancer probes</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104#implement-and-manage-virtual-networking-1520">Official AZ-104 objectives for this domain</a></p>
 <p>Related lesson in Microsoft Certified: Azure Fundamentals. <a href="/courses/microsoft-azure-fundamentals/modules/hosting-and-networking">Connect a workload to the right hosting platform</a>.</p>
+<h2>Choosing a load balancer for a new deployment</h2>
+<p>The Basic Azure Load Balancer shown in older training retired on September 30, 2025. For a regional TCP or UDP service using Standard Load Balancer, define a backend pool, health probe and load-balancing rule, and allow the intended traffic in the network security group. Test one unhealthy backend and one healthy backend before opening the service to users.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A TCP service appears in public DNS but half its connections stall. Which parts of the path can you test independently?</p>
+<details><summary>Check your reasoning</summary><p>Resolve the name from an affected client, confirm the frontend IP, then inspect the load-balancing rule, health probe and backend membership. A correct DNS answer does not show whether any backend accepts the probe or the application traffic.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FaSmDZJq7e0&amp;t=6235s">Current AZ-104 course · 1:43:55</a> · <a href="https://www.youtube.com/watch?v=0Knf9nub4-k&amp;t=7923s">John Savill · AZ-104 Study Cram v2 · 2:12:03</a></p>
+<p><a href="https://learn.microsoft.com/en-us/azure/load-balancer/skus">Supported Azure Load Balancer SKUs</a></p>
+<p><a href="https://www.youtube.com/watch?v=FaSmDZJq7e0&amp;t=6399s">Selecting the supported load balancer SKU · 1:46:39</a></p>
+</section>

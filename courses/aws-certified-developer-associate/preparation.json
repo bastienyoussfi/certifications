@@ -7,7 +7,7 @@
   "schedule": "Study one domain per session and complete its lesson quizzes. Take Application release in a single 130-minute sitting. Review missed topics before starting Production review.",
   "resources": "Use the official skills outline for scope and the provider’s exam page for scheduling and assessment details. The resources tab links the supporting material.",
   "review": "After the first paper, classify each miss as a delivery-contract, permission, deployment or diagnostic decision. Re-run the matching lab or worked example before the second paper.",
-  "practiceIntro": "Try three DVA-C03 decisions about retry safety, model permissions and release health. Compare the evidence in each case with the worked answer.",
+  "practiceIntro": "Practice retry safety, agent permissions, deployment health and testing an execution role. Compare the evidence in each case with the worked answer.",
   "steps": [
     {
       "module": "event-contracts",
@@ -75,6 +75,23 @@
       "lessonSection": {
         "id": "case-1",
         "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "test-boundaries",
+      "topic": "Testing a deployed identity",
+      "question": "A generated unit test uses a mock topic and passes. The deployed Lambda function cannot publish to the real topic. What would exercise the missing boundary?",
+      "options": [
+        "Run an integration test in an isolated AWS environment under the deployed execution role.",
+        "Run the same mock under a second local username.",
+        "Copy production credentials into the unit-test fixture."
+      ],
+      "answer": 0,
+      "reason": "The mock checks application behavior without evaluating IAM or the topic policy. A real publish from the test deployment exercises the effective principal, target and authorization path.",
+      "variant": "If the test role can publish but subscribers receive nothing, examine subscription filters, delivery metrics and target permissions as a second boundary.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Practice with the recording"
       }
     }
   ],

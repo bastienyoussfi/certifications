@@ -24,3 +24,12 @@ for grams, expected in cases:
 <details><summary>Check your output</summary><p>The output is 1001 2 1. Add 2001 grams and derive its expected value without calling either function. It should produce a second mismatch, 2001 3 2.</p></details>
 <p><a href="https://docs.github.com/en/copilot/tutorials/write-tests">GitHub documentation</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300">GH-300 skills outline</a></p>
 <p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/diagnose-workflow-runs">Find the first failing job and reproduce its inputs</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>Generated tests pass even when the implementation returns a constant. What would make the suite discriminate between behaviors?</p>
+<details><summary>Check your reasoning</summary><p>Add a second input with a different expected outcome and a failure-path assertion. Run the tests against a deliberately incorrect local implementation, then restore the intended behavior. Review what the assertions prove independently of coverage percentage.</p></details>
+<p><a href="https://www.youtube.com/watch?v=zmhlRYY1CkE&amp;t=3738s">Current GH-300 course · 1:02:18</a> · <a href="https://www.youtube.com/watch?v=B8GkmeEflAI&amp;t=1194s">Lionel Gurret · GH-300 Study Cram · 19:54</a></p>
+</section>
+<details id="objective-exercise"><summary>Modernizing a dependency</summary>
+<p>Capture observable behavior with fixtures before asking for a refactor. Use generated test data where it covers the real boundary conditions and exclude customer records. Run both unit and integration checks and measure the performance claim separately.</p>
+</details>

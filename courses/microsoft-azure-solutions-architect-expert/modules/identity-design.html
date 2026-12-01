@@ -10,3 +10,11 @@
 <p><a href="https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview">Managed identities for Azure resources</a></p>
 <p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305#design-authentication-and-authorization-solutions">Official AZ-305 skills for this topic</a></p>
 <p>Related lesson in Azure Administrator Associate. <a href="/courses/microsoft-azure-administrator-associate/modules/role-scopes">Explain effective resource access</a>.</p>
+<h2>Authorizing a hybrid workload</h2>
+<p>Identify the authority that authenticates a caller and the system that actually grants the requested operation. An Azure role assignment can authorize a cloud resource while an on-premises file server still enforces its own directory groups and file permissions. Check both ends of a hybrid access path.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>Two Azure apps should access the same vault, and one will be rebuilt during every deployment. Which identity lifecycle fits?</p>
+<details><summary>Check your reasoning</summary><p>A user-assigned managed identity can outlive an app and can be assigned to more than one resource. A system-assigned identity follows its resource. Share an identity only if the apps should also share permissions and the same audit identity.</p></details>
+<p><a href="https://www.youtube.com/watch?v=N51BrfUMBH8&amp;t=568s">Current AZ-305 course · 9:28</a> · <a href="https://www.youtube.com/watch?v=vq9LuCM4YP4&amp;t=2088s">John Savill · AZ-305 Study Cram · 34:48</a></p>
+</section>

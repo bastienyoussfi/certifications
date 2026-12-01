@@ -7,7 +7,7 @@
   "schedule": "Study one domain per session and complete its lesson quizzes. Take Change review in a single 60-minute sitting. Review missed topics before starting Workspace handover.",
   "resources": "Use the official skills outline for scope and the provider’s exam page for scheduling and assessment details. The resources tab links the supporting material.",
   "review": "After the first paper, label each miss by the evidence needed to answer it: configuration, state, a plan or workspace permissions. Revisit that lesson and try the second paper without the map.",
-  "practiceIntro": "Try three Terraform Associate cases about saved plans, state identity and HCP workspaces. Check the worked reasoning and then change one assumption.",
+  "practiceIntro": "Practice saved plans, state identity, workspace permissions and sensitive values. Check the worked reasoning and then change one assumption.",
   "steps": [
     {
       "module": "plan-and-apply",
@@ -75,6 +75,23 @@
       "lessonSection": {
         "id": "case-1",
         "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "configuration-contracts",
+      "topic": "Sensitive state",
+      "question": "A variable is marked sensitive. The requirement is that its short-lived value never persist in the Terraform state. Which design should the reviewer evaluate?",
+      "options": [
+        "Disable colored terminal output.",
+        "Protect the repository branch and keep the current resource argument.",
+        "Use an ephemeral input in a supported write-only argument and verify the resulting state."
+      ],
+      "answer": 2,
+      "reason": "Sensitive display redaction and persistence are independent. The receiving provider argument must support the intended data flow. Test with a synthetic value in a disposable workspace.",
+      "variant": "If the provider only exposes a normal persisted argument, review a different credential delivery mechanism and control access to any state already written.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Practice with the recording"
       }
     }
   ],

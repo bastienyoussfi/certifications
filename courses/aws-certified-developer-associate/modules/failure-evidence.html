@@ -9,3 +9,14 @@
 <details><summary>Check your reasoning</summary><p>Group errors by affected endpoint and release. Look for an equivalent baseline and see whether the dependency was also unhealthy for the old version. Use traces to identify the first failing boundary.</p></details></section>
 <p><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html">CloudWatch Logs Insights queries</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html#dva-03-task4.1">Official DVA-C03 objectives for this domain</a></p>
 <p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/diagnose-workflow-runs">Find the first failing job and reproduce its inputs</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>An assistant blames DynamoDB for a timeout. Which observations would support or overturn that diagnosis?</p>
+<details><summary>Check your reasoning</summary><p>Trace one failed request, align timestamps across the function and downstream call and inspect throttling, retry counts and duration. Compare a successful request under similar load. Treat the assistant’s diagnosis as a hypothesis until the measurements distinguish a slow dependency from client retry or connection delays.</p></details>
+<p><a href="https://www.youtube.com/watch?v=7j1FwaX4Ukk&amp;t=10561s">Cert Espresso · DVA-C03 full course · 2:56:01</a></p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>4.1.1–4.1.5</strong> Find the first failing call with a time-bounded log query and follow the trace to the affected dependency. Compare the deployment event with the actual error. Accept a proposed root cause only after a controlled check distinguishes it from the nearest alternative.</li>
+</ul>
+</details>

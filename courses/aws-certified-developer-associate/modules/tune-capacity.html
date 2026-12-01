@@ -18,3 +18,16 @@ for memory_gb, duration_ms in profiles:
 2 GB: 0.880 GB-s</pre><p>The 1 GB profile meets the target with less compute consumption. Tighten the target to 500 ms and only the 2 GB profile qualifies. Real benchmarking also needs a representative duration distribution.</p></details>
 <p><a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html">Lambda memory configuration</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html#dva-03-task4.3">Official DVA-C03 objectives for this domain</a></p>
 <p>Related lesson in AWS Certified Solutions Architect – Associate. <a href="/courses/aws-certified-solutions-architect-associate/modules/elastic-compute">Scale compute against a measured bottleneck</a>.</p>
+<h2>Choosing a cache from the access path</h2>
+<p>If users around the world repeatedly read one public image, test a CloudFront cache hit at the edge. For repeated DynamoDB reads that tolerate eventual consistency, evaluate DAX. For shared application results with explicit expiration, consider ElastiCache. Include cold reads, invalidation and stale responses in the benchmark.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A performance assistant recommends raising Lambda memory after a slow test run. How would you decide whether to adopt the change?</p>
+<details><summary>Check your reasoning</summary><p>Replay a representative load with the existing and proposed settings. Compare duration, cost per successful request, throttling and time spent in downstream calls. If the delay is a repeated cache miss, a memory increase may leave both latency and cost worse.</p></details>
+<p><a href="https://www.youtube.com/watch?v=7j1FwaX4Ukk&amp;t=11831s">Cert Espresso · DVA-C03 full course · 3:17:11</a></p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>4.3.1–4.3.6</strong> Run the same load with a changed concurrency limit, memory setting or cache configuration, one change at a time. Compare queue age, database connections, hit ratio, latency and cost. Use that comparison to validate or reject an assistant’s optimization proposal.</li>
+</ul>
+</details>

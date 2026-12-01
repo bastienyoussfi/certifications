@@ -10,3 +10,11 @@
 <p><a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html">CloudTrail event history</a></p>
 <p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html#dop-02-task-4-2">Official DOP-C02 skills for this topic</a></p>
 <p>Related lesson in AWS Certified Developer – Associate. <a href="/courses/aws-certified-developer-associate/modules/failure-evidence">Locate the first failing boundary</a>.</p>
+<h2>Distinguishing an alert from a finding</h2>
+<p>A CloudWatch alarm measures a time-series condition. An Inspector finding describes an affected workload or artifact, and a Config evaluation records compliance against a rule. Correlate account, resource and time before treating simultaneous signals as the same incident.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>An API call waits behind a queue. The function handling it reports only 40 milliseconds. How would you account for the rest?</p>
+<details><summary>Check your reasoning</summary><p>Carry a correlation identifier across the producer, message and consumer. Compare the enqueue and receive times with downstream trace spans. A short function duration can coexist with a long queue wait.</p></details>
+<p><a href="https://www.youtube.com/watch?v=j4Kzfk_ACPY&amp;t=17586s">sthithapragna · DOP-C02 full course · 4:53:06</a></p>
+</section>

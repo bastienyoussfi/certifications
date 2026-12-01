@@ -25,3 +25,16 @@ Targets met: False</pre><p>The clean point meets the 20-minute data-loss objecti
 <p><a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html">AWS Backup restore testing</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-domain2.html#sysops-administrator-associate-03-domain2-task3">Official SOA-C03 objectives for this domain</a></p>
 <p><a href="https://www.youtube.com/watch?v=YFcoAZQvcHM">AWS re:Invent 2024 — What’s new with AWS Backup (STG203)</a></p>
 <p>Related lesson in Azure Administrator Associate. <a href="/courses/microsoft-azure-administrator-associate/modules/recovery-drills">Prove a backup restore and a regional failover</a>.</p>
+<h2>Testing a backup assignment</h2>
+<p>Assign a policy to tagged test resources and verify which recovery points AWS Backup creates. Restore a volume and a database separately, then test how to recover an earlier version of an S3 object. A backup assignment, a snapshot and object versioning have different recovery and retention behavior.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A backup operator can delete every recovery point in the production account. What change would make the next exercise more meaningful?</p>
+<details><summary>Check your reasoning</summary><p>Evaluate a separate backup account with scoped administration and an appropriate vault protection or lock policy. Verify the copy, retention and restore permissions in that account. Test retention settings carefully before committing a compliance-mode vault lock.</p></details>
+<p><a href="https://www.youtube.com/watch?v=DfDO84jmdKY&amp;t=14598s">sthithapragna · SOA-C03 full course · 4:03:18</a></p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>2.3.1–2.3.4</strong> Recover a database to a chosen point and a file or object to an earlier version. Compare the measured recovery with backup/restore, pilot light, warm standby and active/active alternatives. Include cost, key access and data loss in the comparison.</li>
+</ul>
+</details>

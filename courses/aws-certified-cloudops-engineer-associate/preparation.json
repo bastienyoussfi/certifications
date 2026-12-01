@@ -7,7 +7,7 @@
   "schedule": "Study one domain per session and complete its lesson quizzes. Take Operations watch in a single 130-minute sitting. Review missed topics before starting Service recovery.",
   "resources": "Use the official skills outline for scope and the provider’s exam page for scheduling and assessment details. The resources tab links the supporting material.",
   "review": "For each missed decision, record the affected resource, the first useful signal and the evidence of recovery. Repeat the relevant drill before taking the second paper.",
-  "practiceIntro": "Practice three CloudOps decisions about service availability, restore points and network evidence. Explain each choice before checking the worked answer.",
+  "practiceIntro": "Work through service availability, restore points, network evidence and an AI-assisted remediation. Explain each choice before checking the answer.",
   "steps": [
     {
       "module": "alarm-evidence",
@@ -75,6 +75,23 @@
       "lessonSection": {
         "id": "case-1",
         "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "operational-remediation",
+      "topic": "Automated investigation",
+      "question": "An assistant recommends a fleet-wide restart after a latency spike. What should the operator do first?",
+      "options": [
+        "Validate the affected targets and supporting telemetry, then test a bounded remediation.",
+        "Raise concurrency so the entire fleet returns together.",
+        "Disable the alarm while the restart completes."
+      ],
+      "answer": 0,
+      "reason": "An investigation can identify a plausible cause without proving that every node shares it. A small tagged target set, stop condition and post-action check contain the operational impact.",
+      "variant": "Suppose the first target recovers but dependency latency continues rising. Stop expansion and investigate the downstream signal.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Practice with the recording"
       }
     }
   ],

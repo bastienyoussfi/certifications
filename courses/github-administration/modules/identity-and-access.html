@@ -22,3 +22,13 @@ print(effective())</code></pre>
 <details><summary>Check your output</summary><p>The three results are write, write and read. The second write is explained by the direct grant. Change that grant to triage and predict the outcome before rerunning.</p></details>
 <p><a href="https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/understanding-iam-for-enterprises/about-enterprise-managed-users">GitHub documentation</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-100">GH-100 skills outline</a></p>
 <p>Related lesson in GitHub Foundations. <a href="/courses/github-foundations/modules/access-and-governance">Separate identity, read access and merge authority</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A contractor can sign in through the identity provider but cannot read a private repository. What should the administrator check next?</p>
+<details><summary>Check your reasoning</summary><p>Trace the account’s organization membership, team membership and repository role. SSO proves identity for a session, while provisioning and team synchronization affect which grants exist. Check the user’s effective access after synchronization completes.</p></details>
+<p><a href="https://www.youtube.com/watch?v=AyVFo2vNfms&amp;t=1079s">Microsoft Learn · GH-100 episode 2 · 17:59</a></p>
+<p><a href="https://www.youtube.com/watch?v=VfWmhlyXUQA&amp;t=842s">Team synchronization and provisioning · 14:02</a></p>
+</section>
+<details id="objective-exercise"><summary>Access review</summary>
+<p>For a personal account and an Enterprise Managed User, identify the account owner, authentication method, provisioning mechanism and repository grant. Test removing team membership and removing the identity separately. Record the actor and evidence needed to revoke the last surviving grant.</p>
+</details>

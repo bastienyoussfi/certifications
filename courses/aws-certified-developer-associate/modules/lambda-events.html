@@ -10,3 +10,14 @@
 <p><a href="https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html">Lambda event source mappings for SQS</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html#dva-03-task1.2">Official DVA-C03 objectives for this domain</a></p>
 <p><a href="https://www.youtube.com/watch?v=4zFJ3zDWgeM">AWS re:Invent session on Lambda event processing</a></p>
 <p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/workflow-events">Select a workflow event and its permissions</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>An asynchronous invocation reports success to its caller, yet no invoice appears. Where would you look for the eventual processing result?</p>
+<details><summary>Check your reasoning</summary><p>An accepted asynchronous event can still fail while Lambda processes it. Inspect the function’s error metrics, retry and event-age settings, and any configured failure destination. Capture a correlation identifier at submission so the final invocation record can be reconciled with the caller’s receipt.</p></details>
+<p><a href="https://www.youtube.com/watch?v=7j1FwaX4Ukk&amp;t=3344s">Cert Espresso · DVA-C03 full course · 55:44</a></p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>1.2.1–1.2.4</strong> A function reads a private database and consumes a queue. Check its subnet route, security group, role and configuration first. Then compare a synchronous test event, an asynchronous invoke and a polled queue batch. Identify who retries each one and where a failed record goes.</li>
+</ul>
+</details>

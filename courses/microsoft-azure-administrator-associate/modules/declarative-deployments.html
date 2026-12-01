@@ -10,3 +10,11 @@
 <p><a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/deploy-what-if">ARM deployment what-if</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104#deploy-and-manage-azure-compute-resources-2025">Official AZ-104 objectives for this domain</a></p>
 <p><a href="https://learn.microsoft.com/en-us/shows/exam-readiness-zone/preparing-for-az-104-deploy-and-manage-azure-compute-resources-3-of-5">Microsoft Exam Readiness Zone on deploy and manage azure compute resources</a></p>
 <p>Related lesson in Microsoft Certified: Azure Fundamentals. <a href="/courses/microsoft-azure-fundamentals/modules/deploy-and-manage">Choose the management surface and repeat a deployment</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A template deploys correctly to development but proposes changing the production resource names. What should the administrator review?</p>
+<details><summary>Check your reasoning</summary><p>Compare parameter values, target subscription and deployment scope, then run a what-if for that target. Use stable names where the existing resource must be updated. Template validation by itself cannot reveal all environment-specific effects.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FaSmDZJq7e0&amp;t=3491s">Current AZ-104 course · 58:11</a> · <a href="https://www.youtube.com/watch?v=0Knf9nub4-k&amp;t=11421s">John Savill · AZ-104 Study Cram v2 · 3:10:21</a></p>
+<h3>Apply the current exam objectives</h3>
+<p>Export a small resource group’s template, convert it to Bicep and inspect names, parameters, dependencies and generated defaults. Use what-if on a disposable target before deployment. An exported resource is a starting point for reusable configuration, and a successful conversion still needs a review.</p>
+</section>

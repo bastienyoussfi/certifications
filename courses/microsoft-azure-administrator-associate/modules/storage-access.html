@@ -10,3 +10,11 @@
 <p><a href="https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview">Azure Storage shared access signatures</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104#implement-and-manage-storage-1520">Official AZ-104 objectives for this domain</a></p>
 <p><a href="https://learn.microsoft.com/en-us/shows/exam-readiness-zone/preparing-for-az-104-implement-and-manage-storage-2-of-5">Microsoft Exam Readiness Zone on implement and manage storage</a></p>
 <p>Related lesson in Microsoft Certified: Azure Data Fundamentals. <a href="/courses/microsoft-azure-data-fundamentals/modules/azure-storage-interfaces">Distinguish blobs, shares and keyed entities</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>Two legacy integrations use the same storage account key. How can the administrator rotate it without interrupting both?</p>
+<details><summary>Check your reasoning</summary><p>Identify consumers of each key. Move the integrations to the second valid key, verify access, then regenerate the retired one. Where supported, migrate clients to Microsoft Entra authorization so later rotations have fewer consumers.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FaSmDZJq7e0&amp;t=2332s">Current AZ-104 course · 38:52</a> · <a href="https://www.youtube.com/watch?v=0Knf9nub4-k&amp;t=10601s">John Savill · AZ-104 Study Cram v2 · 2:56:41</a></p>
+<h3>Apply the current exam objectives</h3>
+<p>For a service SAS linked to a stored access policy, identify which policy change would withdraw access. Compare it with an ad hoc SAS and a user delegation SAS. Check the type of SAS before promising individual revocation, then test from a client allowed by the storage firewall.</p>
+</section>

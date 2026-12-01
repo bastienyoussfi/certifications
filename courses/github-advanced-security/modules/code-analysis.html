@@ -12,3 +12,15 @@
 <details><summary>Check your reasoning</summary><p>Assign a distinct stable analysis category to each component. Keep the category consistent across later runs of the same analysis and inspect the resulting tool status.</p></details></section>
 <p><a href="https://docs.github.com/en/code-security/reference/code-scanning/sarif-files/sarif-support">GitHub SARIF support</a> · <a href="https://docs.github.com/en/code-security/concepts/code-scanning/tool-status-page">Read tool status</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500">GH-500 skills outline</a></p>
 <p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/diagnose-workflow-runs">Find the first failing job and reproduce its inputs</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>One repository needs a nonstandard build and a second already produces SARIF in external CI. How would you onboard their findings?</p>
+<details><summary>Check your reasoning</summary><p>Use an appropriate CodeQL workflow for the build that needs customization. For the other repository, validate its supported SARIF output and upload it for the correct revision and analysis category. Verify scans on a known commit before enforcing a merge check.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rlhng4rAZd0&amp;t=4493s">Current GH-500 course · 1:14:53</a> · <a href="https://www.youtube.com/watch?v=i740xlsqxEM&amp;t=4964s">freeCodeCamp · GitHub Advanced Security course · 1:22:44</a></p>
+<h3>Apply the current exam objectives</h3>
+<p>For a suggested Copilot Autofix, read the finding, inspect the patch, run the affected tests and verify that the next analysis resolves the finding on the intended branch. A generated suggestion still needs a developer to establish that the revised behavior is correct.</p>
+<p><a href="https://www.youtube.com/watch?v=rlhng4rAZd0&amp;t=5018s">Evaluating a suggested Copilot Autofix · 1:23:38</a></p>
+</section>
+<details id="objective-exercise"><summary>Coverage after a CI change</summary>
+<p>Compare default setup, an approved custom workflow and an external SARIF producer. Check language and build coverage, commit and branch identity, category and analysis age. If a job fails, inspect the analysis and upload stages independently.</p>
+</details>

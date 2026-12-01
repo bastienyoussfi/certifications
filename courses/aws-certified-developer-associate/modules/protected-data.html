@@ -9,3 +9,15 @@
 <details><summary>Check your reasoning</summary><p>TLS ends at the endpoint. Apply appropriate storage or client-side encryption for retained data. Decide who controls the decryption key and audit its use. For internal certificates, check whether a private CA is appropriate.</p></details></section>
 <p><a href="https://docs.aws.amazon.com/kms/latest/developerguide/data-keys.html">AWS KMS data keys</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain2.html#dva-03-task2.2">Official DVA-C03 objectives for this domain</a></p>
 <p>Related lesson in AWS Certified Solutions Architect – Associate. <a href="/courses/aws-certified-solutions-architect-associate/modules/data-protection">Keep data readable, private and recoverable</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>An application encrypts data at rest but accidentally records confidential fields in diagnostic output. Which change addresses the disclosure?</p>
+<details><summary>Check your reasoning</summary><p>Limit logging to approved fields and redact before data reaches the log sink. Review historical access and retention separately. Encryption protects stored bytes while authorized log readers can still see the plaintext fields the application emitted.</p></details>
+<p><a href="https://www.youtube.com/watch?v=7j1FwaX4Ukk&amp;t=6274s">Cert Espresso · DVA-C03 full course · 1:44:34</a></p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>2.2.1–2.2.5</strong> Sketch where TLS terminates and who can decrypt the stored payload. Compare client-side and server-side encryption. Keep private keys protected when generating development credentials and verify the certificate issuer, hostname and chain separately from KMS authorization.</li>
+<li><strong>2.2.6–2.2.7</strong> Separate a database password from personal information in a log event. Fetch the password at runtime with scoped access and rotation. Mask personal fields before log delivery, then verify which readers can retrieve historical records.</li>
+</ul>
+</details>

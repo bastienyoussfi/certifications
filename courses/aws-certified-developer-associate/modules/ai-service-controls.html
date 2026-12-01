@@ -9,3 +9,18 @@
 <details><summary>Check your reasoning</summary><p>Investigate retrieval authorization, cache keys and session isolation. A private endpoint protects the network path and cannot determine which authenticated users may see specific records.</p></details></section>
 <p><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html">Amazon Bedrock Guardrails</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain2.html#dva-03-task2.3">Official DVA-C03 objectives for this domain</a></p>
 <p>Related lesson in AWS Certified AI Practitioner. <a href="/courses/aws-certified-ai-practitioner/modules/protecting-ai-data">Protect the data path and validate model outputs</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>Two tenants submit identical questions. A shared response cache returns a fragment of the first tenant’s order to the second. What needs to change?</p>
+<details><summary>Check your reasoning</summary><p>Bind cache entries and retrieval results to authorized tenant context, isolate conversation state and recheck permissions before returning stored content. Test with two synthetic tenants and the same prompt. Filtering sensitive text cannot establish ownership of an otherwise ordinary order number.</p></details>
+<p><a href="https://www.youtube.com/watch?v=7j1FwaX4Ukk&amp;t=6641s">Cert Espresso · DVA-C03 full course · 1:50:41</a></p>
+<h3>Apply the current exam objectives</h3>
+<p>For a private inference path, verify model access, the role’s invocation permissions, the service’s handling of inputs and outputs, and DNS for the VPC endpoint. Test denied topics and sensitive-data filtering with synthetic text. Record only a correlation ID, policy decision and latency when raw prompt or response logging would expose customer data.</p>
+<p><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-userconfirmation.html">User confirmation for Bedrock agent actions</a></p>
+<p><a href="https://www.youtube.com/watch?v=7j1FwaX4Ukk&amp;t=6782s">Filtering content, isolating sessions and approving actions · 1:53:02</a></p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>2.3.1–2.3.5</strong> Trace one inference call from model access and private network path through the input and output checks. Test session isolation and a denied tool request with two synthetic tenants. Inspect what the logging configuration actually retained.</li>
+</ul>
+</details>

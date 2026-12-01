@@ -9,3 +9,11 @@
 <details><summary>Check your reasoning</summary><p>Check the private DNS zone, the client network’s resolution path and the expected record. Endpoint approval alone does not force the client to use that address.</p></details></section>
 <p><a href="https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview">Azure private endpoints</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104#implement-and-manage-virtual-networking-1520">Official AZ-104 objectives for this domain</a></p>
 <p>Related lesson in Microsoft Certified: Azure Fundamentals. <a href="/courses/microsoft-azure-fundamentals/modules/identity-and-access">Verify identity and limit the blast radius</a>.</p>
+<h2>Service endpoint or private endpoint</h2>
+<p>A service endpoint identifies a permitted subnet to a supported Azure service over its public service address. A private endpoint exposes a private IP in the virtual network. Test resolution and reachability from the client subnet and a connected on-premises network before choosing a storage firewall rule.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A subnet rule permits HTTPS but one VM’s connection is still denied. Which evaluation did the administrator skip?</p>
+<details><summary>Check your reasoning</summary><p>Check effective rules from both the subnet and NIC, in the traffic direction being tested. Within an NSG, the first matching priority decides the outcome. Use the actual source, destination and port when checking the result.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FaSmDZJq7e0&amp;t=5855s">Current AZ-104 course · 1:37:35</a> · <a href="https://www.youtube.com/watch?v=0Knf9nub4-k&amp;t=5327s">John Savill · AZ-104 Study Cram v2 · 1:28:47</a></p>
+</section>

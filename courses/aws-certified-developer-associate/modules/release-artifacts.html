@@ -9,3 +9,16 @@
 <details><summary>Check your reasoning</summary><p>Build or acquire dependencies for the target operating system, architecture and runtime, then test the assembled artifact. A source-only unit test cannot validate a native binary’s compatibility.</p></details></section>
 <p><a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-package.html">Lambda deployment packages</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html#dva-03-task3.1">Official DVA-C03 objectives for this domain</a></p>
 <p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/outputs-and-artifacts">Move results between steps, jobs and reviewers</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A pipeline builds a container image successfully but a new ECS deployment starts the previous code. What would let you prove which build is running?</p>
+<details><summary>Check your reasoning</summary><p>Record the image digest produced in ECR, the deployed task definition revision and the digest of the running task. Promote the tested digest and check the execution role can pull it. A moving tag makes the source of a rollback difficult to establish.</p></details>
+<p><a href="https://www.youtube.com/watch?v=7j1FwaX4Ukk&amp;t=7691s">Cert Espresso · DVA-C03 full course · 2:08:11</a></p>
+<h3>Apply the current exam objectives</h3>
+<p>For a container deployed to EKS, separate the registry pull identity from the workload identity used by the running application. Test image retrieval and service authorization independently. For a Lambda container image, publish a new function revision pinned to the intended image and verify the function’s configured image after deployment.</p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>3.1.1–3.1.5</strong> Map a source revision to locked dependencies, package or image digest, environment configuration and API stage URL. Move the artifact to another stage and change only that stage’s configuration. Confirm that a rollback can still retrieve the older image.</li>
+</ul>
+</details>

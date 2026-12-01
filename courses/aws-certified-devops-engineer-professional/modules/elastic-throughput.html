@@ -10,3 +10,11 @@
 <p><a href="https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html">Scale an EC2 fleet from an SQS backlog</a></p>
 <p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html#dop-02-task-3-2">Official DOP-C02 skills for this topic</a></p>
 <p>Related lesson in AWS Certified CloudOps Engineer – Associate. <a href="/courses/aws-certified-cloudops-engineer-associate/modules/capacity-signals">Scale on demand that the fleet can serve</a>.</p>
+<h2>Following scaling across two layers</h2>
+<p>An ECS service raises its desired task count, but tasks remain pending when its EC2 capacity provider lacks room. An EKS workload likewise needs both schedulable pods and available nodes. Compare those paths with a Lambda consumer constrained by reserved concurrency, then check whether the database can accept the added traffic.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A queue has twice as many messages after a marketing campaign, but the worker fleet is also twice as large. Should the target-tracking policy scale again?</p>
+<details><summary>Check your reasoning</summary><p>Calculate visible backlog per in-service worker and compare it with the target derived from acceptable wait time and processing rate. Also watch the oldest message. A raw queue count alone cannot show whether the fleet is keeping up.</p></details>
+<p><a href="https://www.youtube.com/watch?v=j4Kzfk_ACPY&amp;t=13317s">sthithapragna · DOP-C02 full course · 3:41:57</a></p>
+</section>

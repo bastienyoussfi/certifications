@@ -9,3 +9,18 @@
 <details><summary>Check your reasoning</summary><p>Include a representative valid fixture with an independently calculated expected result. Distinguish invalid inputs from valid edge cases. Keep each integration fixture isolated so a previous run cannot make the test pass.</p></details></section>
 <p><a href="https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.html">Testing serverless applications</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html#dva-03-task3.2">Official DVA-C03 objectives for this domain</a></p>
 <p>Related lesson in GitHub Copilot. <a href="/courses/github-copilot/modules/testing-and-refactoring">Verify tests, refactors and performance claims</a>.</p>
+<h2>Checking an integration at three levels</h2>
+<p>Start with an API Gateway mock integration that returns a known error, then send a representative JSON event to a SAM local handler. Finally deploy an isolated stage and repeat the request using the real authorizer, service role and network path. Record which defects can pass each earlier check.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A serverless integration test passes once, then fails on every rerun because yesterday’s order already exists. How do you keep the test repeatable?</p>
+<details><summary>Check your reasoning</summary><p>Create isolated test fixtures with a per-run namespace, capture the generated identifiers and clean up only that run’s resources. Make a separate idempotency test reuse the same business identifier intentionally. This keeps fixture collisions from masquerading as application failures.</p></details>
+<p><a href="https://www.youtube.com/watch?v=7j1FwaX4Ukk&amp;t=8527s">Cert Espresso · DVA-C03 full course · 2:22:07</a></p>
+<h3>Apply the current exam objectives</h3>
+<p>Ask a coding assistant for edge cases after defining the expected outcomes independently. Include duplicate messages, partial failures and a call from the wrong tenant. Reject tests that merely mirror the implementation or that require production credentials.</p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>3.2.1–3.2.5</strong> Use a JSON event, an API mock and a deployed integration as three different tests. Give the run its own alias, image tag or stage. Ask an assistant for one missing failure case, then prove that its assertion fails on an incorrect implementation.</li>
+</ul>
+</details>

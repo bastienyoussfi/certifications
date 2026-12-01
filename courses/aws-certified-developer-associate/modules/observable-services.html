@@ -9,3 +9,16 @@
 <details><summary>Check your reasoning</summary><p>The canary error rate is 5% and stable is 0.2%. Compare like operations and inspect sample sizes, then evaluate the alarm threshold for the canary.</p></details></section>
 <p><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html">Using CloudWatch alarms</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html#dva-03-task4.2">Official DVA-C03 objectives for this domain</a></p>
 <p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/run-evidence">Retrieve the correct logs and build artifacts</a>.</p>
+<h2>Connecting an alert to a trace</h2>
+<p>Publish a low-cardinality custom metric for failed checkouts and alarm on a meaningful rate. Put request identifiers in structured logs and trace context. Test liveness separately from readiness by making a dependency unavailable while the process remains alive.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>An API returns a request ID, but the asynchronous worker’s logs have no matching entry. How would you make the event traceable?</p>
+<details><summary>Check your reasoning</summary><p>Preserve a correlation identifier in the message and log structured event names with that identifier at publish and consume time. Use traces where supported, and compare queue delay with handler duration. Exclude credentials and raw customer input from diagnostic fields.</p></details>
+<p><a href="https://www.youtube.com/watch?v=7j1FwaX4Ukk&amp;t=10958s">Cert Espresso · DVA-C03 full course · 3:02:38</a></p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>4.2.1–4.2.5</strong> Emit a structured operation event and a bounded-cardinality metric. Connect its alarm to a test notification. Trace a failed request and demonstrate that readiness can fail while the process still answers its liveness probe.</li>
+</ul>
+</details>

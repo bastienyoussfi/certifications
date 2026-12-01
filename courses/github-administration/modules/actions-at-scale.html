@@ -10,3 +10,14 @@
 <details><summary>Check your reasoning</summary><p>Verify the requested labels and the group&#x27;s eligible fleet. Provide a compatible runner or change the workload after validating its dependencies. High total idle capacity cannot execute an incompatible job.</p></details></section>
 <p><a href="https://docs.github.com/en/actions/concepts/runners/runner-groups">GitHub documentation</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-100">GH-100 skills outline</a></p>
 <p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/runner-fleets">Diagnose runner queues, image changes and connectivity</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A reusable workflow runs successfully from its own repository but cannot deploy when called by a second repository. What should the administrator trace?</p>
+<details><summary>Check your reasoning</summary><p>Start from the caller’s effective token permissions, which the called workflow cannot elevate. Check how secrets are passed and which environment requires approval. Then check access to the reusable workflow and its runner group from that caller.</p></details>
+<p><a href="https://www.youtube.com/watch?v=X5QE9ufcRPg&amp;t=1030s">Microsoft Learn · GH-100 episode 8 · 17:10</a></p>
+<h3>Apply the current exam objectives</h3>
+<p>For a job that must reach a private Azure service, distinguish a supported GitHub-hosted private networking configuration from a self-hosted runner placed in the network. Test DNS, routes and least-privilege identity from an actual job in the runner group. A successful workflow dispatch proves none of those three.</p>
+</section>
+<details id="objective-exercise"><summary>Secrets and networking</summary>
+<p>Give a synthetic release job one repository-scoped value and one environment-protected value. Predict when the job can read each and what its reusable workflow receives. Compare that with a short-lived credential from an external vault accessed through OIDC.</p>
+</details>

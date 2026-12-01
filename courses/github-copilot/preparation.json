@@ -7,7 +7,7 @@
   "schedule": "Spend one session on the client and the context it supplies, one on prompts and validation, and one on administration and data controls. Take the workbench paper first. Revisit the weakest domain before sitting the rollout paper on another day.",
   "resources": "Use the dated Microsoft Learn outline for exam scope and GitHub documentation for product behavior. The resources page also links to the provider’s practice assessment and practical exercises.",
   "review": "For each missed item, record whether the problem was task selection, missing context, incorrect behavior or excessive access. Repeat the relevant exercise with one changed fixture.",
-  "practiceIntro": "Work through original GH-300 questions on timezone assumptions, generated test fixtures and schema context. Check each answer, then try the follow-up.",
+  "practiceIntro": "Compare timezone assumptions, generated test fixtures, model context and a delegated agent’s permissions. Check each answer, then try the follow-up.",
   "steps": [
     {
       "module": "prompt-design",
@@ -75,6 +75,23 @@
       "lessonSection": {
         "id": "case-1",
         "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "copilot-surfaces",
+      "topic": "Tool permissions in a delegated task",
+      "question": "A coding agent needs to read a ticket and propose a pull request. The connected issue tool can also close every ticket. Which change best scopes the task?",
+      "options": [
+        "Give the agent permanent access to all operations and add a reminder.",
+        "Limit the permitted tool operations, constrain the repository and require review of the proposed change.",
+        "Rely on a prompt asking the agent to be careful."
+      ],
+      "answer": 1,
+      "reason": "A prompt gives directions. The configured tool and repository permissions define which actions are possible. Review the proposed change and its tests before accepting it.",
+      "variant": "If closing one ticket becomes an explicit requirement, authorize that action separately and record which ticket the reviewer approved.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Practice with the recording"
       }
     }
   ],

@@ -20,3 +20,16 @@ zone-b: 75.00%
 regional: 99.65%</pre><p>Zone B misses the target even though the region clears it. Trace target health in that zone. Compare both availability and request counts after remediation.</p></details>
 <p><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html">CloudWatch alarm evaluation</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-domain1.html#sysops-administrator-associate-03-domain1-task1">Official SOA-C03 objectives for this domain</a></p>
 <p>Related lesson in AWS Certified Developer – Associate. <a href="/courses/aws-certified-developer-associate/modules/observable-services">Instrument the service boundary</a>.</p>
+<h2>Tracing an alarm to its action</h2>
+<p>Separate the raw CloudWatch metric, the evaluated threshold and the action attached to the alarm. When several components should page one operator, evaluate a composite alarm and verify its supported actions. Use an EventBridge alarm-state-change event for a separate automation path and test delivery independently.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A host stops publishing a heartbeat. What determines whether an alarm opens an incident?</p>
+<details><summary>Check your reasoning</summary><p>Inspect the period, evaluation periods, datapoints required and treatment of missing data. Model a stopped publisher separately from a published zero. A missing heartbeat and a zero error count have different operational meanings.</p></details>
+<p><a href="https://www.youtube.com/watch?v=DfDO84jmdKY&amp;t=1500s">sthithapragna · SOA-C03 full course · 25:00</a></p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>1.1.1–1.1.5</strong> Follow a guest-memory metric from the CloudWatch agent to a cross-account dashboard. Generate a test breach and trace the alarm or composite condition through SNS or EventBridge. Use workload metrics and CloudTrail for their respective performance and API-audit questions.</li>
+</ul>
+</details>

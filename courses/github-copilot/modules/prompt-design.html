@@ -23,3 +23,14 @@ print(&quot;4 parcel cases passed&quot;)</code></pre>
 <details><summary>Check your output</summary><p>The printed count is four. Try a proposed implementation that converts the suffix to an integer and ignores its length. BX-3 should expose why the contract requires exactly three digits.</p></details>
 <p><a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering">GitHub documentation</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300">GH-300 skills outline</a></p>
 <p>Related lesson in GitHub Foundations. <a href="/courses/github-foundations/modules/collaboration-tools">Move a support conversation through issue and review</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A generated migration script mishandles empty values. What should a second prompt contain?</p>
+<details><summary>Check your reasoning</summary><p>Provide the source and destination shapes, one example with an empty value, the expected result and the constraint on existing records. Ask for the smallest change and a test. Examples make the ambiguous case observable.</p></details>
+<p><a href="https://www.youtube.com/watch?v=zmhlRYY1CkE&amp;t=2763s">Current GH-300 course · 46:03</a> · <a href="https://www.youtube.com/watch?v=B8GkmeEflAI&amp;t=752s">Lionel Gurret · GH-300 Study Cram · 12:32</a></p>
+<h3>Apply the current exam objectives</h3>
+<p>Turn a working troubleshooting prompt into a reusable prompt file. Keep stable constraints and acceptance checks in the file. Pass the changing stack trace or failing test as task context. Start a fresh conversation to check that the prompt still works without the previous chat history.</p>
+</section>
+<details id="objective-exercise"><summary>Zero-shot and few-shot prompts</summary>
+<p>Write one request with a schema and acceptance rules. Then add two examples with different edge cases. Compare the outputs against a third, unseen case. Keep the validation independent of examples already shown to the model.</p>
+</details>

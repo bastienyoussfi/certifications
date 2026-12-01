@@ -10,3 +10,11 @@
 <p><a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/stopped-task-errors.html">Diagnose stopped ECS tasks</a></p>
 <p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html#dop-02-task-5-3">Official DOP-C02 skills for this topic</a></p>
 <p>Related lesson in AWS Certified CloudOps Engineer – Associate. <a href="/courses/aws-certified-cloudops-engineer-associate/modules/network-diagnostics">Diagnose the failing network layer</a>.</p>
+<h2>Reconstructing a deployment failure</h2>
+<p>Start at the earliest failed CloudFormation event or deployment hook, then connect it to the relevant service log, CloudTrail API event or X-Ray trace. Keep the failed revision and timestamps. A rollback can produce many later symptoms that obscure the first useful error.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A release failure and an IAM policy change share a five-minute window. How do you establish which change mattered?</p>
+<details><summary>Check your reasoning</summary><p>Line up the pipeline execution, the failed service event and the CloudTrail record by timestamp, principal and resource. Reconstruct the first denied operation. Coincident changes are candidates until the failed request matches their scope.</p></details>
+<p><a href="https://www.youtube.com/watch?v=j4Kzfk_ACPY&amp;t=21303s">sthithapragna · DOP-C02 full course · 5:55:03</a></p>
+</section>

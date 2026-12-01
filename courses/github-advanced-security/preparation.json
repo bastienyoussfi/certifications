@@ -7,7 +7,7 @@
   "schedule": "In your first two sessions, trace the controls and work through the inventory lab. In the next two, investigate code analysis, alert ownership and coverage. Take Release readiness under the 100-minute limit. Revisit the lessons behind your missed items before sitting Portfolio review.",
   "resources": "Use the dated Microsoft Learn outline for exam scope and GitHub documentation for product behavior. The resources page also links to the provider’s exam page and two official learning paths.",
   "review": "For each missed decision, write down the evidence available, the person who can act and the observation that would confirm the fix. On the second paper, check whether you still confuse a successful configuration change with a successful scan.",
-  "practiceIntro": "Work through three GH-500 decisions about credential revocation, release inventory and scan coverage. Check your reasoning and try each follow-up.",
+  "practiceIntro": "Practice credential response, release inventory, scan coverage and a campaign’s remediation order. Name the evidence that supports your choice.",
   "steps": [
     {
       "module": "secret-protection",
@@ -75,6 +75,23 @@
       "lessonSection": {
         "id": "case-1",
         "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "remediation-operations",
+      "topic": "Assigning campaign priority",
+      "question": "Two teams have the same dependency advisory. Which evidence is most useful for deciding the remediation order?",
+      "options": [
+        "Only the order in which the alerts appeared.",
+        "The number of people assigned to each team.",
+        "Deployment exposure, use of the affected component, exploitation likelihood and a fix path."
+      ],
+      "answer": 2,
+      "reason": "Advisory severity is a starting point. Combine it with runtime evidence and likelihood, record the rationale, and give each affected repository an accountable owner.",
+      "variant": "If the first team has fixed its manifest, verify the deployed version before marking the business risk resolved.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Practice with the recording"
       }
     }
   ],

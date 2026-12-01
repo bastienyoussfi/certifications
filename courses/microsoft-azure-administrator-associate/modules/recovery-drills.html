@@ -9,3 +9,13 @@
 <details><summary>Check your reasoning</summary><p>Identify the last known good business state, restore the candidate point into isolation and compare application records. Record both data loss relative to incident time and elapsed recovery time.</p></details></section>
 <p><a href="https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview">Azure Site Recovery overview</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104#monitor-and-maintain-azure-resources-1015">Official AZ-104 objectives for this domain</a></p>
 <p>Related lesson in Microsoft Certified: Azure Fundamentals. <a href="/courses/microsoft-azure-fundamentals/modules/benefits">Match cloud benefits to failure and demand</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>An Azure VM backup completed last night. How do you show that one deleted file can be recovered before the team’s deadline?</p>
+<details><summary>Check your reasoning</summary><p>Choose a recovery point from before deletion and a supported file or disk restore method. Recover to an isolated location, open the file as the intended user and record elapsed time. Cross-region replication alone would also replicate a deletion.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FaSmDZJq7e0&amp;t=7381s">Current AZ-104 course · 2:03:01</a> · <a href="https://www.youtube.com/watch?v=vq9LuCM4YP4&amp;t=3990s">John Savill · AZ-305 Study Cram · 1:06:30</a></p>
+<h3>Apply the current exam objectives</h3>
+<p>For a VM, compare a Recovery Services vault’s backup policy with a Site Recovery replication policy. An Azure managed disk protected by Azure Disk Backup uses a Backup vault. A VM protected as a VM uses a Recovery Services vault. Choose the recovery unit before creating a vault. Run a Site Recovery test failover into an isolated network, validate a transaction, clean up the test and inspect the backup job report separately.</p>
+<p><a href="https://learn.microsoft.com/en-us/azure/backup/backup-support-matrix">Azure Backup workload and vault support</a></p>
+<p><a href="https://www.youtube.com/watch?v=FaSmDZJq7e0&amp;t=7410s">Choosing a vault for the protected workload · 2:03:30</a></p>
+</section>

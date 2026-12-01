@@ -10,3 +10,14 @@
 <details><summary>Check your reasoning</summary><p>Identify the cached key and TTL. Deploy a versioned path and update references or invalidate the old path, then verify the response on a new viewer request.</p></details></section>
 <p><a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html">Route 53 Resolver for hybrid DNS</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-domain5.html#sysops-administrator-associate-03-domain5-task2">Official SOA-C03 objectives for this domain</a></p>
 <p>Related lesson in Azure Administrator Associate. <a href="/courses/microsoft-azure-administrator-associate/modules/dns-and-balancing">Resolve a service name and probe its backends</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>An operator changes a CloudFront origin, but viewers still receive yesterday’s response. Which observation distinguishes a cache issue from a bad origin?</p>
+<details><summary>Check your reasoning</summary><p>Compare the object directly at the intended origin and through the distribution using the same cache key. Inspect cache status, TTL and invalidation. Changing DNS or routing does not empty an existing edge cache.</p></details>
+<p><a href="https://www.youtube.com/watch?v=DfDO84jmdKY&amp;t=28836s">sthithapragna · SOA-C03 full course · 8:00:36</a></p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>5.2.1–5.2.3</strong> Run the same DNS query from the VPC and from on premises, then inspect the Resolver path and query logs. Compare a Route 53 health-based routing response, CloudFront caching and Global Accelerator’s network path using the application’s actual protocol.</li>
+</ul>
+</details>

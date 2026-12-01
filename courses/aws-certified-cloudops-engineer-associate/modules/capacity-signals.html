@@ -9,3 +9,16 @@
 <details><summary>Check your reasoning</summary><p>Inspect connection counts and database load, quotas, cache hit rate and downstream latency. Adding workers can raise contention when the bottleneck is elsewhere.</p></details></section>
 <p><a href="https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html">Target tracking for EC2 Auto Scaling</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-domain2.html#sysops-administrator-associate-03-domain2-task1">Official SOA-C03 objectives for this domain</a></p>
 <p>Related lesson in AWS Certified Developer – Associate. <a href="/courses/aws-certified-developer-associate/modules/tune-capacity">Tune the constrained resource</a>.</p>
+<h2>Measuring cache-assisted scaling</h2>
+<p>Warm a representative key set at the edge or in ElastiCache and record the origin request rate. Repeat with an empty cache to model a new location or a restart. Size origin capacity for an acceptable miss pattern and track evictions, hit rate and latency alongside CPU.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A service launches new instances on schedule, yet the backlog grows for ten minutes. What would you time?</p>
+<details><summary>Check your reasoning</summary><p>Measure boot, application initialization, registration and the time until a new worker completes its first job. Align warm-up and scaling decisions with productive capacity. Average CPU can fall as new instances start even while useful capacity lags.</p></details>
+<p><a href="https://www.youtube.com/watch?v=DfDO84jmdKY&amp;t=10876s">sthithapragna · SOA-C03 full course · 3:01:16</a></p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>2.1.1–2.1.3</strong> Scale the worker, cache and data tier separately during a repeatable burst. An EC2 target-tracking policy changes worker count. Read replicas, DynamoDB capacity and cache hits address different downstream limits.</li>
+</ul>
+</details>

@@ -10,3 +10,14 @@
 <details><summary>Check your reasoning</summary><p>Inspect the route table for the NAT gateway’s public subnet. It needs a path to the internet gateway. Then verify filters and the expected source address at the destination.</p></details></section>
 <p><a href="https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html">Connect to AWS services with gateway endpoints</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-domain5.html#sysops-administrator-associate-03-domain5-task1">Official SOA-C03 objectives for this domain</a></p>
 <p>Related lesson in Azure Administrator Associate. <a href="/courses/microsoft-azure-administrator-associate/modules/network-paths">Trace the effective network route</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>An application using an interface endpoint still resolves a service to a public address. How would you isolate the cause?</p>
+<details><summary>Check your reasoning</summary><p>Check private DNS for the endpoint and name resolution from the application’s actual network. Then verify connectivity to the endpoint interfaces and their security group. A working endpoint in another subnet does not establish which address this client resolves.</p></details>
+<p><a href="https://www.youtube.com/watch?v=DfDO84jmdKY&amp;t=27162s">sthithapragna · SOA-C03 full course · 7:32:42</a></p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>5.1.1–5.1.4</strong> Draw the subnets, route tables and return path for a private service call. Compare a VPC endpoint with peering or a hybrid path. Decide whether DNS Firewall, WAF or Network Firewall can observe the traffic, then estimate transfer and gateway charges for the chosen path.</li>
+</ul>
+</details>

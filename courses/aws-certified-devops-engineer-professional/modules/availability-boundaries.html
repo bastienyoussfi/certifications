@@ -10,3 +10,11 @@
 <p><a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html">AWS reliability design principles</a></p>
 <p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html#dop-02-task-3-1">Official DOP-C02 skills for this topic</a></p>
 <p>Related lesson in AWS Certified CloudOps Engineer – Associate. <a href="/courses/aws-certified-cloudops-engineer-associate/modules/healthy-failover">Keep traffic on healthy capacity</a>.</p>
+<h2>Translating availability into a budget</h2>
+<p>For a 30-day month, a 99.9% availability objective allows about 43 minutes of downtime. Include the identity provider, database and routing path in the transaction you measure. Make explicit whether a region-wide failure or a planned maintenance window is within the service promise.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A regional endpoint passes its health probe, but its replica is twenty minutes behind the primary. What must a failover decision include?</p>
+<details><summary>Check your reasoning</summary><p>Compare replication lag with the agreed recovery point. Check that the secondary can accept the required writes and that the application can reconnect. Moving traffic establishes a route, while data currency determines which transactions users can recover.</p></details>
+<p><a href="https://www.youtube.com/watch?v=j4Kzfk_ACPY&amp;t=12258s">sthithapragna · DOP-C02 full course · 3:24:18</a></p>
+</section>

@@ -7,7 +7,7 @@
   "schedule": "Study identity and deployment first, then practice policy and integration decisions together. Use a separate session for Actions and cost evidence. Take one timed paper, revisit its weakest domain and attempt the second paper with a fresh set of scenarios.",
   "resources": "Use the dated Microsoft Learn outline for exam scope and GitHub documentation for product behavior. The resources page also links to the provider’s practice assessment and practical exercises.",
   "review": "For each missed question, name the administrator who can act, the scope of the change and the evidence that would confirm success. Recheck any answer relying on a higher privilege than the work requires.",
-  "practiceIntro": "Practice three GH-100 decisions about inherited permissions, runner access and audit evidence. Each worked answer includes a change to the original scenario.",
+  "practiceIntro": "Practice inherited permissions, runner access, audit evidence and metered usage. Each worked answer includes a change to the original scenario.",
   "steps": [
     {
       "module": "identity-and-access",
@@ -75,6 +75,23 @@
       "lessonSection": {
         "id": "case-2",
         "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "enterprise-usage",
+      "topic": "Attributing a usage increase",
+      "question": "The number of enterprise members is unchanged, but costs rose after a CI migration. Which export comparison is most useful?",
+      "options": [
+        "Compare organization display names before and after the migration.",
+        "Count organization owners across the enterprise.",
+        "Break down metered usage by repository, runner type, time window and storage."
+      ],
+      "answer": 2,
+      "reason": "A flat seat count does not explain compute minutes or storage growth. Attribute the largest change to the workload before choosing an optimization.",
+      "variant": "If compute usage is unchanged, compare retained artifacts and Packages versions over the same billing period.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Practice with the recording"
       }
     }
   ],

@@ -29,3 +29,15 @@ for parent, relation, child in relationships:
 <details><summary>Check your output</summary><p>Expected output: receipt depends on affected format 1.4. The store depends on format through receipt. Change format to version 1.5 and rerun. The empty result addresses this single advisory match. Establish which inventory belongs to the deployed release before closing its ticket.</p></details>
 <p><a href="https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-graph">GitHub dependency graph</a> · <a href="https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-dependency-review-action">Configure dependency review</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500">GH-500 skills outline</a></p>
 <p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/release-trust">Verify authority and provenance before deployment</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A pull request changes an indirect dependency that no developer remembers adding. How can the reviewer determine whether it belongs in the release?</p>
+<details><summary>Check your reasoning</summary><p>Use the manifest or lockfile and dependency graph to identify its introducing package. Review the dependency change, advisory and license policy before merge. A current inventory and a pre-merge dependency check answer different questions.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rlhng4rAZd0&amp;t=4082s">Current GH-500 course · 1:08:02</a> · <a href="https://www.youtube.com/watch?v=i740xlsqxEM&amp;t=3739s">freeCodeCamp · GitHub Advanced Security course · 1:02:19</a></p>
+<h3>Apply the current exam objectives</h3>
+<p>Use an SBOM to share a point-in-time component inventory. For prioritization, compare advisory severity, EPSS likelihood, runtime exposure and whether a fixed version exists. A pre-merge dependency review can enforce a license or severity rule on a proposed change, while a campaign can coordinate fixes already in the default branch.</p>
+<p><a href="https://www.youtube.com/watch?v=rlhng4rAZd0&amp;t=3282s">Exporting the software bill of materials · 54:42</a></p>
+</section>
+<details id="objective-exercise"><summary>Supply chain decisions</summary>
+<p>Compare a newly introduced package, an existing advisory and a grouped version-update pull request. Use the dependency graph or SBOM for inventory, Dependabot for eligible alerts and updates, and dependency review for changes at merge time. Verify the policy against an approved test dependency.</p>
+</details>

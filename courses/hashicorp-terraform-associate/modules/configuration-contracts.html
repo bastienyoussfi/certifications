@@ -22,3 +22,19 @@ locals {
 <p>HashiCorp objective references: 4a–4h.</p>
 <p><a href="https://developer.hashicorp.com/terraform/language/manage-sensitive-data">Terraform sensitive and ephemeral data</a> · <a href="https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004#exam-content-list">Official Terraform 004 objectives for this domain</a></p>
 <p>Related lesson in Azure Administrator Associate. <a href="/courses/microsoft-azure-administrator-associate/modules/declarative-deployments">Read and preview a Bicep deployment</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>The team wants an invalid input rejected and a public endpoint checked after deployment. Which failure should stop the run?</p>
+<details><summary>Check your reasoning</summary><p>Reject invalid caller input with variable validation. Use a resource precondition or postcondition for a blocking requirement at the appropriate stage. A check block is suitable when the team wants a warning and continued execution.</p></details>
+<p><a href="https://www.youtube.com/watch?v=hjI1934H0F4&amp;t=10528s">sthithapragna · Terraform Associate 004 full course · 2:55:28</a></p>
+<h3>Apply the current exam objectives</h3>
+<p>A sensitive input hides a value from normal display, but that alone does not remove it from persisted state. For a supported provider argument, trace an ephemeral input into a write-only argument. Inspect the resulting plan and state in a disposable local exercise using a synthetic marker. Keep credentials out of the example.</p>
+<p><a href="https://developer.hashicorp.com/terraform/language/manage-sensitive-data/write-only">Write-only resource arguments</a></p>
+<p><a href="https://www.youtube.com/watch?v=hjI1934H0F4&amp;t=11248s">Using ephemeral values with a write-only argument · 3:07:28</a></p>
+</section>
+<details id="skill-checks"><summary>Practice the individual exam skills</summary>
+<ul>
+<li><strong>4a–4d</strong> Read an existing network with a data source, create a subnet with a resource and reference an attribute to connect them. Pass a map of named subnets as input and expose only the output the caller needs.</li>
+<li><strong>4e–4h</strong> Use an expression to derive stable instance keys. Prefer references for dependency ordering and add an explicit dependency only when the relationship is otherwise invisible. Test invalid input and trace a short-lived secret from Vault to a supported write-only argument.</li>
+</ul>
+</details>

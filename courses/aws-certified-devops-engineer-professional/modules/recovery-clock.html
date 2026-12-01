@@ -21,3 +21,11 @@ automated: gap 6 min, outage 33 min, meets both True</pre><p>Both drills use the
 <p><a href="https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html">Disaster recovery options in the cloud</a></p>
 <p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html#dop-02-task-3-3">Official DOP-C02 skills for this topic</a></p>
 <p>Related lesson in AWS Certified CloudOps Engineer – Associate. <a href="/courses/aws-certified-cloudops-engineer-associate/modules/restore-objectives">Prove a recovery point and a recovery time</a>.</p>
+<h2>Recovering a failed backend</h2>
+<p>Exercise the health probe with a backend that accepts a TCP connection but cannot complete application work. Check whether the load balancer stops routing and whether the fleet launches a healthy replacement. Include registration, warm-up and a successful external transaction in the recovery measurement.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A restore exercise meets its time target once the database starts. Why might the business still miss its recovery objective?</p>
+<details><summary>Check your reasoning</summary><p>Measure until a client completes a representative transaction through the restored application, including routing, credentials and replay. Separately compare the last recovered record with the outage time to quantify data loss.</p></details>
+<p><a href="https://www.youtube.com/watch?v=j4Kzfk_ACPY&amp;t=14505s">sthithapragna · DOP-C02 full course · 4:01:45</a></p>
+</section>

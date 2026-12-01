@@ -10,3 +10,11 @@
 <p><a href="https://learn.microsoft.com/en-us/azure/well-architected/reliability/redundancy">Design for redundancy</a></p>
 <p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305#design-for-high-availability">Official AZ-305 skills for this topic</a></p>
 <p>Related lesson in Azure Administrator Associate. <a href="/courses/microsoft-azure-administrator-associate/modules/dns-and-balancing">Resolve a service name and probe its backends</a>.</p>
+<h2>Choosing protection for each data model</h2>
+<p>For a relational database, check tier-specific zone redundancy and regional failover support. For a multi-region document database, examine write regions, consistency and conflict resolution. For objects, check the storage replication option and how reads resume. Test one client read and one write through each relevant fault.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>The frontend spans three zones, but all sessions live on one VM. What should a zone-failure test establish?</p>
+<details><summary>Check your reasoning</summary><p>Remove the zone containing session state and attempt a complete signed-in transaction. Replicate or externalize state where the service requires session continuity. Count the dependency’s failure domain when evaluating the end-to-end availability target.</p></details>
+<p><a href="https://www.youtube.com/watch?v=N51BrfUMBH8&amp;t=3576s">Current AZ-305 course · 59:36</a> · <a href="https://www.youtube.com/watch?v=vq9LuCM4YP4&amp;t=3305s">John Savill · AZ-305 Study Cram · 55:05</a></p>
+</section>

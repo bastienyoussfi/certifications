@@ -9,3 +9,9 @@
 <details><summary>Check your reasoning</summary><p>Instance count controls parallel work. VM size controls per-instance capacity. Measure the request’s working set, then test a suitable size or change the workload.</p></details></section>
 <p><a href="https://learn.microsoft.com/en-us/azure/virtual-machines/availability">Azure VM availability</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104#deploy-and-manage-azure-compute-resources-2025">Official AZ-104 objectives for this domain</a></p>
 <p>Related lesson in Microsoft Certified: Azure Fundamentals. <a href="/courses/microsoft-azure-fundamentals/modules/azure-footprint">Place resources and inherit controls</a>.</p>
+<section class="worked-case" id="recording-case">
+<h2>Practice with the recording</h2>
+<p>A pair of VMs survives one host failure but both disappear during a zone outage. How was the original design bounded?</p>
+<details><summary>Check your reasoning</summary><p>Fault domains in an availability set reduce shared hardware exposure within a datacenter. To tolerate losing a zone, deploy supported instances across zones and ensure the frontend and stateful dependencies can also survive that failure.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FaSmDZJq7e0&amp;t=4143s">Current AZ-104 course · 1:09:03</a> · <a href="https://www.youtube.com/watch?v=0Knf9nub4-k&amp;t=12491s">John Savill · AZ-104 Study Cram v2 · 3:28:11</a></p>
+</section>

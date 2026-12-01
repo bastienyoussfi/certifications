@@ -7,7 +7,7 @@
   "schedule": "Study one domain per session and complete its lesson quizzes. Take Estate rollout in a single 100-minute sitting. Review missed topics before starting Service handover.",
   "resources": "Use the official skills outline for scope and the provider’s exam page for scheduling and assessment details. The resources tab links the supporting material.",
   "review": "After the first paper, write down the evidence that distinguishes a missing role, a network restriction and an unhealthy resource. Revisit each missed topic before attempting the second paper.",
-  "practiceIntro": "Work through AZ-104 examples on effective access, network paths and recovery points. Check each answer, then change one assumption and try again.",
+  "practiceIntro": "Practice effective access, network paths, recovery points and Azure Policy remediation. Check each answer, then try the follow-up.",
   "steps": [
     {
       "module": "role-scopes",
@@ -75,6 +75,23 @@
       "lessonSection": {
         "id": "case-1",
         "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "governance-controls",
+      "topic": "Remediating existing resources",
+      "question": "A policy audit correctly lists twenty resources missing a cost tag. Which action can populate a tag on those resources centrally?",
+      "options": [
+        "Increase the budget threshold on their subscription.",
+        "Use an applicable modify policy with the required identity permissions and run remediation.",
+        "Wait for the audit report to evaluate the same resources again."
+      ],
+      "answer": 1,
+      "reason": "Audit supplies compliance evidence. A modify policy and a remediation task can change eligible existing resources when the identity is authorized. Verify the resulting tag values as well as policy state.",
+      "variant": "If the target tag value must come from the parent resource group, test that the parent carries the expected tag before remediating its children.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Practice with the recording"
       }
     }
   ],
