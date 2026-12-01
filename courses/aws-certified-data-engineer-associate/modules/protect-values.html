@@ -1,0 +1,22 @@
+<h2 id="task-4-3">Choose a control for the exposure point</h2>
+<p>A partner receives an encrypted export across AWS accounts. Trace authorization for the object and for the KMS key independently. Protect transport with TLS. Masking at query time can hide a value in results while the stored original remains accessible through privileged paths. Test using the partner identity and a masked consumer separately.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>Customer-managed KMS key policy and caller permission</dt><dd>Cross-account decryption needs both a usable key policy and permission for the calling principal.</dd>
+<dt>TLS enforcement</dt><dd>TLS protects data while it moves between systems.</dd>
+<dt>Dynamic masking</dt><dd>A query-time masking policy changes the presented value for a role while retaining the original for authorized uses.</dd>
+</dl>
+<h3 id="guide-scope">Practise each AWS skill</h3>
+<p>These references use the skill numbers in the AWS guide.</p>
+<ol>
+<li id="skill-4-3-1"><strong>4.3.1</strong> · Compare masking, reversible tokenization and irreversible anonymization against the actual disclosure requirement.</li>
+<li id="skill-4-3-2"><strong>4.3.2</strong> · Test authorized encrypt and decrypt separately and record which KMS key protects the data.</li>
+<li id="skill-4-3-3"><strong>4.3.3</strong> · Verify both key policy and caller permissions for a cross-account read; test using the external identity.</li>
+<li id="skill-4-3-4"><strong>4.3.4</strong> · Require TLS for transfers and consider client-side encryption if plaintext must never reach an intermediary.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain4.html#data-engineer-associate-01-domain4-task3">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>A cross-account reader can list the object and has an encrypted HTTPS connection, but cannot open an SSE-KMS export. Where is the remaining decision boundary?</p>
+<details><summary>Check your reasoning</summary><p>Check permission for the calling identity and the external customer-managed key policy, plus any applicable S3 GetObject grant. TLS protects transport; it cannot grant access to key material.</p></details>
+<p><a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=11021s">DEA-C01 recording · 3:03:41</a></p></section>
+<p>Related lesson in Fabric Data Engineer Associate · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/authorize-readers">Test security at the actual read surface</a>.</p>

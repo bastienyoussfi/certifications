@@ -1,0 +1,25 @@
+<h2 id="task-3-2">Choose the grain before aggregating</h2>
+<p>A daily active-user dashboard joins sessions to purchases. Define whether one row represents a person, a session or an order. Aggregate each input to the intended grain before a many-to-many join. For rolling metrics spell out the time window and how missing dates are represented. Compare a sampled calculation with a small hand-worked example.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>Preaggregate before the join</dt><dd>Aligning both inputs to the target grain prevents multiple matches from inflating sums.</dd>
+<dt>Windowed moving average</dt><dd>A window can retain each day while computing a mean across neighboring days.</dd>
+<dt>Conditional aggregation or pivot</dt><dd>Grouping by a key and placing categories in columns produces a comparative cross-tab.</dd>
+<dt>QuickSight dashboard</dt><dd>A published dashboard presents repeatable interactive views over an approved dataset.</dd>
+</dl>
+<h3 id="guide-scope">Practise each AWS skill</h3>
+<p>These references use the skill numbers in the AWS guide.</p>
+<ol>
+<li id="skill-3-2-1"><strong>3.2.1</strong> · Publish a view of approved metrics in QuickSight and verify the dashboard against a known source total.</li>
+<li id="skill-3-2-2"><strong>3.2.2</strong> · Inspect invalid dates and duplicate business keys with a notebook or SQL before imputing or removing records.</li>
+<li id="skill-3-2-3"><strong>3.2.3</strong> · Write a grouped Athena or Redshift view and reconcile one group&#x27;s result with its source rows.</li>
+<li id="skill-3-2-4"><strong>3.2.4</strong> · Use an Athena Spark notebook for exploratory profiling and identify which findings must move into repeatable code.</li>
+<li id="skill-3-2-5"><strong>3.2.5</strong> · Compare cost and latency of serverless and provisioned execution for a sporadic investigation and a steady dashboard.</li>
+<li id="skill-3-2-6"><strong>3.2.6</strong> · Hand-calculate a rolling mean, a grouped sum and a pivot for the same tiny dataset to verify their grains.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain3.html#data-engineer-associate-01-domain3-task2">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>A store with two sales lines and three tender payments produces six joined records. Which check proves a redesigned dashboard preserves both measures?</p>
+<details><summary>Check your reasoning</summary><p>Aggregate each side to the order key first, reconcile each independent subtotal against its source and then join the single rows. Validate at both order and store-day grain.</p></details>
+<p><a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=8011s">DEA-C01 recording · 2:13:31</a></p></section>
+<p>Related lesson in Data Engineer Associate · <a href="/courses/databricks-data-engineer-associate/modules/spark-sql">SQL commands and logic</a>.</p>

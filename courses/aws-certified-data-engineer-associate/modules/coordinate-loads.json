@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which service records the progress of a long-lived callback workflow?",
+    "o": [
+      "SQS dead-letter queue",
+      "SNS notification",
+      "Step Functions state machine",
+      "MWAA DAG"
+    ],
+    "a": 2,
+    "e": "The waiting state belongs to the orchestration service, so no compute worker has to stay alive during the callback.",
+    "task": "1.3",
+    "domain": "ingestion"
+  },
+  {
+    "q": "Which orchestrator fits a team migrating Airflow DAGs with historical backfills?",
+    "o": [
+      "Step Functions state machine",
+      "SNS notification",
+      "MWAA DAG",
+      "SQS dead-letter queue"
+    ],
+    "a": 2,
+    "e": "Managed Airflow supports DAG dependencies, operators and date-based backfill.",
+    "task": "1.3",
+    "domain": "ingestion"
+  },
+  {
+    "q": "A poison message must survive for manual review after its final retry. Where should it land?",
+    "o": [
+      "SQS dead-letter queue",
+      "MWAA DAG",
+      "SNS notification",
+      "Step Functions state machine"
+    ],
+    "a": 0,
+    "e": "Exhausted message retries can be isolated for inspection and later redrive.",
+    "task": "1.3",
+    "domain": "ingestion"
+  }
+]

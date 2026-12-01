@@ -1,0 +1,25 @@
+<h2 id="task-4-1">Establish a workload identity and network path</h2>
+<p>A Glue job must query a database in a private subnet. Separate the identity that calls AWS APIs, the credential accepted by the database and the path used by packets. Test name resolution and security group reachability before rotating a password. For analytical projects, scope membership and runtime roles to the project and domain boundary.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>Workload IAM role</dt><dd>Assuming a role supplies temporary AWS credentials to a service without embedding static keys.</dd>
+<dt>Secrets Manager rotation</dt><dd>A managed rotation workflow can replace a database password and update consumers through a secret reference.</dd>
+<dt>Security group rule</dt><dd>Network rules must allow the source and port even with correct authentication.</dd>
+</dl>
+<h3 id="guide-scope">Practise each AWS skill</h3>
+<p>These references use the skill numbers in the AWS guide.</p>
+<ol>
+<li id="skill-4-1-1"><strong>4.1.1</strong> · Check the inbound source group and port on a private destination and the job&#x27;s permitted outbound path.</li>
+<li id="skill-4-1-2"><strong>4.1.2</strong> · Trace an assumed role and the relevant endpoint policy independently of network reachability.</li>
+<li id="skill-4-1-3"><strong>4.1.3</strong> · Rotate a database secret in a test environment and confirm the worker can reconnect without a code release.</li>
+<li id="skill-4-1-4"><strong>4.1.4</strong> · Select a service role and trust relationship that allow the right workload to obtain temporary credentials.</li>
+<li id="skill-4-1-5"><strong>4.1.5</strong> · Compare the role policy, S3 access-point policy and endpoint policy for a request from a private subnet.</li>
+<li id="skill-4-1-6"><strong>4.1.6</strong> · Draw who patches and monitors a managed database versus an application running on a self-managed instance.</li>
+<li id="skill-4-1-7"><strong>4.1.7</strong> · Identify the domain, delegated domain unit and project where a Unified Studio collaborator should receive access.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain4.html#data-engineer-associate-01-domain4-task1">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>A private ETL job times out before a connection is established. Rotating its secret did nothing. What two boundaries distinguish a network failure from a bad credential?</p>
+<details><summary>Check your reasoning</summary><p>Verify the route and allowed source security group on the database port. Once a connection reaches authentication, inspect secret version, database identity and grant. Record which stage failed before changing credentials again.</p></details>
+<p><a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=10081s">DEA-C01 recording · 2:48:01</a></p></section>
+<p>Related lesson in Fabric Data Engineer Associate · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/authorize-readers">Test security at the actual read surface</a>.</p>

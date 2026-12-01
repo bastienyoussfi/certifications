@@ -1,0 +1,23 @@
+<h2 id="task-1-3">Coordinate retries and dependent loads</h2>
+<p>A daily load fans out across regions, then publishes one manifest. Assign each region a deterministic run key. Retry transient errors locally, stop on a contract violation, and publish only when every required output is committed. Record which step failed so a later repair can reuse successful work.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>Step Functions state machine</dt><dd>A managed state machine represents branches, retries and waits without holding a worker open.</dd>
+<dt>MWAA DAG</dt><dd>Managed Airflow supports DAG dependencies, operators and date-based backfill.</dd>
+<dt>SQS dead-letter queue</dt><dd>Exhausted message retries can be isolated for inspection and later redrive.</dd>
+<dt>SNS notification</dt><dd>Publishing an alert fans a status change out to subscribed operators and services.</dd>
+</dl>
+<h3 id="guide-scope">Practise each AWS skill</h3>
+<p>These references use the skill numbers in the AWS guide.</p>
+<ol>
+<li id="skill-1-3-1"><strong>1.3.1</strong> · Draw a daily load as a dependency graph, then choose a managed DAG, state machine or Glue workflow to run it.</li>
+<li id="skill-1-3-2"><strong>1.3.2</strong> · Inject a partial regional failure and prove that only committed partitions enter the published manifest.</li>
+<li id="skill-1-3-3"><strong>1.3.3</strong> · Add a callback, timeout and catch path to a serverless orchestration without keeping a function alive during the wait.</li>
+<li id="skill-1-3-4"><strong>1.3.4</strong> · Choose separately how a failed input is buffered and how the people responsible receive a notification.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html#data-engineer-associate-01-domain1-task3">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>The regional copy finishes at an unpredictable time. Today a fixed timer started publication before the last region finished. What should release publication, and how should a retry behave?</p>
+<details><summary>Check your reasoning</summary><p>Use explicit success evidence for all required regions of the same logical run. A retry should reuse committed outputs and withhold the manifest until reconciliation succeeds. A schedule can start an attempt but cannot certify its inputs.</p></details>
+<p><a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=1884s">DEA-C01 recording · 31:24</a></p></section>
+<p>Related lesson in Fabric Data Engineer Associate · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/schedule-dependencies">Design a parameterized orchestration</a>.</p>

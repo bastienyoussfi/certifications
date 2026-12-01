@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Repeated projections against a wide CSV are expensive. Which curated layout helps?",
+    "o": [
+      "Partitioned Parquet",
+      "Explicit schema and quarantine",
+      "JDBC connection with restricted network access",
+      "Validate model output against a schema"
+    ],
+    "a": 0,
+    "e": "Prune the date partition first, then read the required columns from the retained files.",
+    "task": "1.2",
+    "domain": "ingestion"
+  },
+  {
+    "q": "A data preparation job needs a distributed join across billions of rows. Which option fits?",
+    "o": [
+      "Validate model output against a schema",
+      "Glue Spark job",
+      "JDBC connection with restricted network access",
+      "Partitioned Parquet"
+    ],
+    "a": 1,
+    "e": "Distributed transformation fits a large join that exceeds a single function's runtime and memory.",
+    "task": "1.2",
+    "domain": "ingestion"
+  },
+  {
+    "q": "A note classifier responds successfully with an impossible label. What should intercept it?",
+    "o": [
+      "Glue Spark job",
+      "Validate model output against a schema",
+      "Partitioned Parquet",
+      "Explicit schema and quarantine"
+    ],
+    "a": 1,
+    "e": "Generated labels can be malformed or outside the contract even when the API call succeeds.",
+    "task": "1.2",
+    "domain": "ingestion"
+  }
+]

@@ -1,0 +1,27 @@
+<h2 id="task-3-3">Trace a delay to the responsible stage</h2>
+<p>A pipeline reports success while its consumer falls behind. Track freshness of the newest business event alongside processing time, queue depth and errors. Join operational log messages by run ID. For questions about an API actor, consult CloudTrail and verify whether the relevant data events were enabled.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>CloudWatch Logs Insights</dt><dd>Structured application logs can be searched and grouped by run ID and error class.</dd>
+<dt>CloudTrail event history or trail</dt><dd>CloudTrail records supported API actions and the calling identity; event type and configuration determine coverage.</dd>
+<dt>Consumer lag metric and alarm</dt><dd>A backlog or age alarm identifies stalled consumption even when function invocations succeed.</dd>
+<dt>Spark stage and task metrics</dt><dd>Per-task durations, spill and partition sizes distinguish skew from a uniformly slow stage.</dd>
+</dl>
+<h3 id="guide-scope">Practise each AWS skill</h3>
+<p>These references use the skill numbers in the AWS guide.</p>
+<ol>
+<li id="skill-3-3-1"><strong>3.3.1</strong> · Retrieve the retained interval and resource-specific evidence an auditor asked for, preserving its request IDs.</li>
+<li id="skill-3-3-2"><strong>3.3.2</strong> · Design records that connect source event, job run and destination write without logging sensitive payloads.</li>
+<li id="skill-3-3-3"><strong>3.3.3</strong> · Trigger an alert on a breached freshness threshold, then verify that the intended operator receives it.</li>
+<li id="skill-3-3-4"><strong>3.3.4</strong> · Compare task timing, spill, throttling and consumer lag to locate a bottleneck before selecting its remedy.</li>
+<li id="skill-3-3-5"><strong>3.3.5</strong> · Look up the principal and parameters of a configuration-changing API call in CloudTrail.</li>
+<li id="skill-3-3-6"><strong>3.3.6</strong> · Rerun the failed Glue or EMR partition and compare business results with the last known successful run.</li>
+<li id="skill-3-3-7"><strong>3.3.7</strong> · Emit structured application messages to CloudWatch Logs with retention settings and a stable correlation key.</li>
+<li id="skill-3-3-8"><strong>3.3.8</strong> · Compare an immediate Logs Insights investigation with Athena over archives and indexed OpenSearch queries.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain3.html#data-engineer-associate-01-domain3-task3">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>Two incidents overlap. Yesterday someone changed a role, and today consumer event age grew. Which evidence can connect the change to the operational symptom?</p>
+<details><summary>Check your reasoning</summary><p>Identify the change and principal in CloudTrail, then correlate timestamps with consumer exceptions and lag. A change record alone cannot establish cause; check whether the backlog drains after restoring the required access.</p></details>
+<p><a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=8465s">DEA-C01 recording · 2:21:05</a></p></section>
+<p>Related lesson in Fabric Data Engineer Associate · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/monitor-freshness">Follow freshness from landing to report</a>.</p>

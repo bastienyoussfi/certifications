@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A public tracking endpoint always knows the shipment key. What should serve the lookup?",
+    "o": [
+      "HNSW vector index",
+      "Redshift Spectrum",
+      "Apache Iceberg table",
+      "DynamoDB keyed access"
+    ],
+    "a": 3,
+    "e": "The caller already supplies the complete key, so a table scan would do unnecessary work.",
+    "task": "2.1",
+    "domain": "storage"
+  },
+  {
+    "q": "A reader must see one consistent revision while multiple data files change. What should organize them?",
+    "o": [
+      "HNSW vector index",
+      "Apache Iceberg table",
+      "Redshift Spectrum",
+      "DynamoDB keyed access"
+    ],
+    "a": 1,
+    "e": "Snapshot metadata and atomic commits support consistent multi-file table revisions.",
+    "task": "2.1",
+    "domain": "storage"
+  },
+  {
+    "q": "Which index searches an embedding graph for approximate neighbors?",
+    "o": [
+      "Federated query",
+      "Redshift Spectrum",
+      "HNSW vector index",
+      "DynamoDB keyed access"
+    ],
+    "a": 2,
+    "e": "A proximity graph accelerates approximate nearest-neighbor retrieval for embeddings.",
+    "task": "2.1",
+    "domain": "storage"
+  }
+]

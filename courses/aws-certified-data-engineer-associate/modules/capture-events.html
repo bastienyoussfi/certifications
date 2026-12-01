@@ -1,0 +1,47 @@
+<h2 id="task-1-1">Capture a feed you can replay</h2>
+<p>A parcel carrier polls a paginated partner API and also receives scanner events. Persist the page cursor only after its records are durable. Honor the partner&#x27;s retry interval and retain an event identifier across attempts. On Kinesis, partition by a key that distributes writes while preserving the order a consumer actually needs. Two independent consumers may need their own read throughput and checkpoints.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>Durable consumer checkpoint</dt><dd>A committed position lets a reader resume after its last successful sink write.</dd>
+<dt>Bounded exponential backoff with jitter</dt><dd>Spreading retries reduces synchronized calls while respecting the upstream quota.</dd>
+<dt>Enhanced fan-out</dt><dd>Each registered Kinesis consumer receives dedicated read throughput per shard.</dd>
+<dt>S3 object-created event</dt><dd>Object completion can start a file-specific workflow without polling the entire bucket.</dd>
+<dt>A conditional write keyed by event ID</dt><dd>A sink that recognizes previously applied events can safely receive the same record twice.</dd>
+<dt>A scheduled batch extract</dt><dd>A scheduled pull fits a source that publishes one fixed snapshot and exposes no change feed.</dd>
+</dl>
+<h3 id="guide-scope">Practise each AWS skill</h3>
+<p>These references use the skill numbers in the AWS guide.</p>
+<ol>
+<li id="skill-1-1-1"><strong>1.1.1</strong> · Compare Kinesis, MSK and a database change stream for a reader that must resume yesterday&#x27;s position.</li>
+<li id="skill-1-1-2"><strong>1.1.2</strong> · Choose a nightly full extract, a DMS snapshot plus CDC or a file batch, given the source&#x27;s change contract.</li>
+<li id="skill-1-1-3"><strong>1.1.3</strong> · Set an input prefix, split size and concurrency for a partitioned batch. Measure source pressure before raising parallelism.</li>
+<li id="skill-1-1-4"><strong>1.1.4</strong> · Follow a paginated partner response through its last continuation token and store the raw response identifier.</li>
+<li id="skill-1-1-5"><strong>1.1.5</strong> · Schedule a daily crawler after file delivery; decide what should happen when delivery is late.</li>
+<li id="skill-1-1-6"><strong>1.1.6</strong> · Trigger on the completed manifest, not on the first piece of a multipart delivery. Make repeated triggers harmless.</li>
+<li id="skill-1-1-7"><strong>1.1.7</strong> · Trace a Kinesis batch to its Lambda event source mapping and predict the result of a partial processing failure.</li>
+<li id="skill-1-1-8"><strong>1.1.8</strong> · Choose a stable egress IP and verify it against the upstream allowlist before troubleshooting application credentials.</li>
+<li id="skill-1-1-9"><strong>1.1.9</strong> · Honor returned retry limits and bound retries so a delayed source cannot overwhelm another destination.</li>
+<li id="skill-1-1-10"><strong>1.1.10</strong> · Separate combining many producers into a stream from giving independent consumers their own read throughput.</li>
+<li id="skill-1-1-11"><strong>1.1.11</strong> · Restart from a prior position, compare final totals and explain how retention constrains the replay window.</li>
+<li id="skill-1-1-12"><strong>1.1.12</strong> · Compare field projection with a running account balance. Identify the state and key the second operation must retain.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html#data-engineer-associate-01-domain1-task1">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>An API lists pages 41 and 42. Page 41 reached the ledger, but saving its cursor failed. A second reader is already processing scanner events. Which state belongs to which reader, and when should the API cursor move?</p>
+<details><summary>Check your reasoning</summary><p>Give each consumer its own position. Re-fetch page 41 and apply stable event IDs at the sink. Save the API cursor after that write succeeds. Adding read throughput for scanner consumers changes capacity and leaves the API commit order to the application.</p></details>
+<p><a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=246s">DEA-C01 recording · 4:06</a></p></section>
+<p>Related recording chapters: <a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=633s">10:33</a>.</p>
+<h2 id="local-lab">Replay a partially delivered batch</h2>
+<p><a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=935s">15:35 · Replay and retained records</a>. Listen for what makes an earlier stream range readable again. In the lab, the separate question is whether applying that range twice changes the ledger.</p>
+<p>A scanner has resent one message and reused the same parcel ID for a second real event. Predict the count and total if the sink deduplicates by event ID. Change the key to parcel ID and explain the lost update. Run with Python 3 and its standard library.</p>
+<pre><code>import sqlite3
+
+db = sqlite3.connect(&quot;:memory:&quot;)
+db.execute(&quot;CREATE TABLE ledger (event TEXT PRIMARY KEY, parcel TEXT, delta INTEGER)&quot;)
+batch = [(&quot;e1&quot;, &quot;p1&quot;, 4), (&quot;e1&quot;, &quot;p1&quot;, 4), (&quot;e2&quot;, &quot;p1&quot;, -1)]
+for delivery in (batch[:1], batch):
+    with db:
+        db.executemany(&quot;INSERT OR IGNORE INTO ledger VALUES (?, ?, ?)&quot;, delivery)
+print(db.execute(&quot;SELECT COUNT(*), SUM(delta) FROM ledger&quot;).fetchone())</code></pre>
+<details><summary>Check the result</summary><pre>(2, 3)</pre><p>The first message survives both retries. The later adjustment has a different event ID and must also survive. A parcel key would discard the adjustment.</p></details>
+<p>Related lesson in Fabric Data Engineer Associate · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/incremental-loads">Load new and changed records safely</a>.</p>

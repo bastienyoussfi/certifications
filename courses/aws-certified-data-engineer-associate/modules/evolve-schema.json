@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which model retains prior customer categories for as-of revenue reporting?",
+    "o": [
+      "Versioned embedding rebuild",
+      "Column-level lineage",
+      "Access-pattern partition key",
+      "Type 2 dimension"
+    ],
+    "a": 3,
+    "e": "Join the sale timestamp to the effective interval. A current-only overwrite would erase the earlier attribution.",
+    "task": "2.4",
+    "domain": "storage"
+  },
+  {
+    "q": "What should document the source columns of an aggregated regulatory measure?",
+    "o": [
+      "Access-pattern partition key",
+      "Versioned embedding rebuild",
+      "Type 2 dimension",
+      "Column-level lineage"
+    ],
+    "a": 3,
+    "e": "Tracing an output field to its source expressions identifies affected consumers of a schema change.",
+    "task": "2.4",
+    "domain": "storage"
+  },
+  {
+    "q": "What should accompany a change in the embedding model's vector space?",
+    "o": [
+      "Column-level lineage",
+      "Type 2 dimension",
+      "Access-pattern partition key",
+      "Versioned embedding rebuild"
+    ],
+    "a": 3,
+    "e": "Embeddings produced by incompatible models cannot safely share one similarity space.",
+    "task": "2.4",
+    "domain": "storage"
+  }
+]

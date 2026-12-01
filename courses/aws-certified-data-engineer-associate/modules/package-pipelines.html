@@ -1,0 +1,32 @@
+<h2 id="task-1-4">Ship pipeline code against a repeatable contract</h2>
+<p>A Lambda consumer overwhelms a database during backfill. Measure safe concurrent connections and reserve concurrency at the worker. Put event contracts and deployment templates under version control. Test empty, duplicate and out-of-order input before promoting the same built artifact between environments.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>Reserved concurrency</dt><dd>A per-function concurrency ceiling bounds simultaneous downstream work.</dd>
+<dt>SAM template</dt><dd>AWS SAM expresses serverless resources and their event bindings in version-controlled infrastructure.</dd>
+<dt>EFS mount</dt><dd>An EFS file system provides shared persistent files across eligible Lambda execution environments.</dd>
+<dt>Keyed lookup structure</dt><dd>Indexing by a stable key avoids repeatedly scanning a complete reference list.</dd>
+<dt>Fixture-based contract test</dt><dd>Known input and expected output expose behavioral regressions before release.</dd>
+</dl>
+<h3 id="guide-scope">Practise each AWS skill</h3>
+<p>These references use the skill numbers in the AWS guide.</p>
+<ol>
+<li id="skill-1-4-1"><strong>1.4.1</strong> · Profile the hottest transform and compare its output and runtime before and after a keyed lookup replaces a scan.</li>
+<li id="skill-1-4-2"><strong>1.4.2</strong> · Set a Lambda concurrency ceiling from the destination&#x27;s measured capacity and measure cold starts separately.</li>
+<li id="skill-1-4-3"><strong>1.4.3</strong> · Select SQL, Python or distributed Spark for three transformations with different data volumes and dependency needs.</li>
+<li id="skill-1-4-4"><strong>1.4.4</strong> · Put a deterministic fixture, error log and performance metric beside the transform&#x27;s versioned code.</li>
+<li id="skill-1-4-5"><strong>1.4.5</strong> · Review a proposed infrastructure diff for new permissions, changed destinations and replacement of persistent state.</li>
+<li id="skill-1-4-6"><strong>1.4.6</strong> · Describe the function, event binding and queue in one SAM application; check the deployed binding in a test environment.</li>
+<li id="skill-1-4-7"><strong>1.4.7</strong> · Compare per-environment temporary disk with a mounted shared file system when two invocations need persistent shared files.</li>
+<li id="skill-1-4-8"><strong>1.4.8</strong> · Recreate a test stack from CloudFormation or synthesized CDK and inspect the change set before promotion.</li>
+<li id="skill-1-4-9"><strong>1.4.9</strong> · Design a CI gate that catches both an invalid input contract and a deployment that cannot write its destination.</li>
+<li id="skill-1-4-10"><strong>1.4.10</strong> · Explain where a distributed join exchanges keys and how one hot key can leave most workers idle.</li>
+<li id="skill-1-4-11"><strong>1.4.11</strong> · Choose a dictionary for identity lookup, a tree for hierarchy or a graph for dependencies, and explain the access cost.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html#data-engineer-associate-01-domain1-task4">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>A worker opens one database connection per invocation. Provisioned concurrency made cold starts faster, yet the database still refuses connections during backfills. Which limit is missing?</p>
+<details><summary>Check your reasoning</summary><p>Measure safe concurrent connections and cap overlapping invocations or workers accordingly. Provisioned concurrency prepares execution environments. Reserved concurrency can bound simultaneous executions for one Lambda function.</p></details>
+<p><a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=2290s">DEA-C01 recording · 38:10</a></p></section>
+<p>Related recording chapters: <a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=2722s">45:22</a>.</p>
+<p>Related lesson in Fabric Data Engineer Associate · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/promote-items">Promote a reviewed Fabric change</a>.</p>

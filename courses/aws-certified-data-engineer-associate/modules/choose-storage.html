@@ -1,0 +1,29 @@
+<h2 id="task-2-1">Match storage to the query and update pattern</h2>
+<p>A freight platform needs a hot shipment lookup and historical fleet analysis. Write down the key, expected cardinality, mutation rate and latency target before selecting a store. For lakes shared across engines, check snapshot and transaction support. For embedding search, measure recall at a latency target against a labeled set.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>DynamoDB keyed access</dt><dd>A known partition key supports predictable point reads without scanning a warehouse.</dd>
+<dt>Redshift Spectrum</dt><dd>Spectrum queries externally stored lake files through a Redshift external schema.</dd>
+<dt>Apache Iceberg table</dt><dd>Snapshot metadata and atomic commits support consistent multi-file table revisions.</dd>
+<dt>HNSW vector index</dt><dd>A proximity graph accelerates approximate nearest-neighbor retrieval for embeddings.</dd>
+<dt>Federated query</dt><dd>Federation can query a supported operational source remotely without copying its entire database.</dd>
+</dl>
+<h3 id="guide-scope">Practise each AWS skill</h3>
+<p>These references use the skill numbers in the AWS guide.</p>
+<ol>
+<li id="skill-2-1-1"><strong>2.1.1</strong> · Choose a hot key-value store, warehouse or object store for three readers with different access patterns and budgets.</li>
+<li id="skill-2-1-2"><strong>2.1.2</strong> · Configure the partition, distribution or sort key from real predicates, then inspect one representative plan.</li>
+<li id="skill-2-1-3"><strong>2.1.3</strong> · Compare MemoryDB lookups and Aurora vector search using a realistic key request and an embedding query.</li>
+<li id="skill-2-1-4"><strong>2.1.4</strong> · Plan a partner SFTP migration through Transfer Family and verify the object&#x27;s destination and ownership.</li>
+<li id="skill-2-1-5"><strong>2.1.5</strong> · Distinguish a live federated read, a refreshed materialized result and Spectrum over external S3 files.</li>
+<li id="skill-2-1-6"><strong>2.1.6</strong> · Investigate a blocked Redshift transaction using its lock holder and transaction age before deciding on recovery.</li>
+<li id="skill-2-1-7"><strong>2.1.7</strong> · Read the same Iceberg snapshot during a concurrent update and explain where the consistent version is defined.</li>
+<li id="skill-2-1-8"><strong>2.1.8</strong> · Benchmark an HNSW graph and an IVF index on the same vectors, measuring recall, query latency and build resources.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain2.html#data-engineer-associate-01-domain2-task1">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>A Redshift load reads one very large input file while other slices sit idle. A separate application needs nearest-neighbor search. Would changing the warehouse table&#x27;s sort key solve either bottleneck?</p>
+<details><summary>Check your reasoning</summary><p>For an appropriate splittable input layout, measure parallel COPY with similarly sized files and inspect slice utilization. For similarity search, evaluate an index built for embeddings using latency and recall. A sort key alone addresses neither cause.</p></details>
+<p><a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=3776s">DEA-C01 recording · 1:02:56</a></p></section>
+<p>Related recording chapters: <a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=4262s">1:11:02</a> · <a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=4707s">1:18:27</a>.</p>
+<p>Related lesson in Data Engineer Associate · <a href="/courses/databricks-data-engineer-associate/modules/compute">Compute and cluster types</a>.</p>

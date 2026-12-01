@@ -1,0 +1,25 @@
+<h2 id="task-2-3">Separate archival, expiry and recovery</h2>
+<p>An archive has a ninety-day online window and a contractual deletion deadline. Inventory current objects, noncurrent versions, replicas and exports before setting policies. Calculate restore delay and verify a recovery by reading restored data. DynamoDB TTL is asynchronous, so applications enforcing an exact deadline must also filter expired records.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>S3 lifecycle transition</dt><dd>A transition changes storage class according to age while preserving the object.</dd>
+<dt>Noncurrent-version expiration</dt><dd>In a versioned bucket, retiring current keys alone leaves older versions stored.</dd>
+<dt>DynamoDB TTL</dt><dd>TTL schedules eventual deletion of items carrying an epoch expiration attribute.</dd>
+<dt>Redshift UNLOAD</dt><dd>UNLOAD exports a query result from Redshift to S3 for retention or downstream use.</dd>
+</dl>
+<h3 id="guide-scope">Practise each AWS skill</h3>
+<p>These references use the skill numbers in the AWS guide.</p>
+<ol>
+<li id="skill-2-3-1"><strong>2.3.1</strong> · Design a Redshift COPY from several balanced files and an UNLOAD of a filtered result. Reconcile both directions.</li>
+<li id="skill-2-3-2"><strong>2.3.2</strong> · Estimate storage and restore impact when changing a prefix&#x27;s lifecycle transition to a colder class.</li>
+<li id="skill-2-3-3"><strong>2.3.3</strong> · Select an expiration age, test it on a scoped prefix and verify the affected current object versions.</li>
+<li id="skill-2-3-4"><strong>2.3.4</strong> · Compare noncurrent object version cleanup with eventual DynamoDB TTL removal under the retention contract.</li>
+<li id="skill-2-3-5"><strong>2.3.5</strong> · Inventory primary, historical, replicated and backed-up copies before attesting to a deletion request.</li>
+<li id="skill-2-3-6"><strong>2.3.6</strong> · Restore a representative retained object and verify both its age and the elapsed recovery time.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain2.html#data-engineer-associate-01-domain2-task3">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>A customer deletes a versioned object. A month later retained bytes remain high, and an auditor still finds an older version. Which evidence should you inspect before declaring deletion complete?</p>
+<details><summary>Check your reasoning</summary><p>Read the version listing, delete markers, noncurrent expiration, replication destinations and protected backups. Apply the agreed retention policy to each copy and verify the resulting version inventory.</p></details>
+<p><a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=5634s">DEA-C01 recording · 1:33:54</a></p></section>
+<p>Related lesson in Data Engineer Associate · <a href="/courses/databricks-data-engineer-associate/modules/delta-lake">Delta Lake</a>.</p>

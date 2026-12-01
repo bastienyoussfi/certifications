@@ -1,0 +1,31 @@
+<h2 id="task-2-2">Choose a batch ingestion and transformation path</h2>
+<p>A team ingests a relational source, reuses another domain&#x27;s lake files and publishes a daily fact. A shortcut references accessible data in place; mirroring maintains an analytical replica from a supported source. Use pipelines for movement, Dataflow Gen2 for Power Query transformations, and notebooks for code-heavy work. For a SQL-first warehouse, set grain and group before joining wide facts. Resolve null keys, duplicates and late rows with explicit rules.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>OneLake shortcut</dt><dd>A shortcut references data at another accessible location through the lakehouse namespace.</dd>
+<dt>Fabric mirroring</dt><dd>Mirroring maintains a replicated analytical representation from supported sources.</dd>
+<dt>Dataflow Gen2</dt><dd>Power Query provides a low-code transformation path with reusable applied steps.</dd>
+<dt>PySpark notebook</dt><dd>Distributed code supports complex custom transformations and large joins over lakehouse data.</dd>
+<dt>Warehouse T-SQL</dt><dd>Set-based relational operations support SQL-oriented transformation and aggregation in a warehouse.</dd>
+<dt>Pipeline copy activity</dt><dd>A copy activity moves data between supported sources and destinations with orchestration and monitoring.</dd>
+</dl>
+<h3 id="guide-scope">Practise each Microsoft skill</h3>
+<p>These local references follow the Microsoft bullet order within this skills group.</p>
+<ol>
+<li id="skill-2-2-1"><strong>2.2.1</strong> · Choose a lakehouse, warehouse or Eventhouse by reader, query language and latency of the intended output.</li>
+<li id="skill-2-2-2"><strong>2.2.2</strong> · Implement the same small cleansing rule conceptually in Dataflow Gen2, a notebook and T-SQL; choose the one the owning team can operate.</li>
+<li id="skill-2-2-3"><strong>2.2.3</strong> · Create a shortcut to an accessible source and verify whether the reader follows that reference or a copied dataset.</li>
+<li id="skill-2-2-4"><strong>2.2.4</strong> · Trace an insert and update from a supported mirrored database to the analytical replica and measure observed delay.</li>
+<li id="skill-2-2-5"><strong>2.2.5</strong> · Parameterize a copy activity by date and reconcile its count with the concrete source partition for that run.</li>
+<li id="skill-2-2-6"><strong>2.2.6</strong> · Express a keyed transform in PySpark, SQL and KQL and compare results on a fixture with one null key.</li>
+<li id="skill-2-2-7"><strong>2.2.7</strong> · Flatten an order for reporting while preserving its agreed grain. Check that joining multi-valued attributes cannot multiply revenue.</li>
+<li id="skill-2-2-8"><strong>2.2.8</strong> · Group by store and day, then reconcile the sum with the unmapped source before publishing the aggregation.</li>
+<li id="skill-2-2-9"><strong>2.2.9</strong> · Apply separate rules for repeated events, missing keys and corrections that arrive after the initial daily close.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700#ingest-and-transform-batch-data">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>A reporting team wants another domain&#x27;s files as published and a second source&#x27;s operational changes continually replicated. Which integration suits each source?</p>
+<details><summary>Check your reasoning</summary><p>Use a shortcut for the accessible files when referencing them in place meets the contract. For a supported operational source, use mirroring when a continuously maintained analytical copy meets its latency and access requirements.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mkPnRAnD1mA&amp;t=2124s">DP-700 recording · 35:24</a></p></section>
+<p>Related recording chapters: <a href="https://www.youtube.com/watch?v=mkPnRAnD1mA&amp;t=2424s">40:24</a>.</p>
+<p>Related lesson in AWS Data Engineer – Associate · <a href="/courses/aws-certified-data-engineer-associate/modules/transform-records">Choose a transformation for the data shape</a>.</p>

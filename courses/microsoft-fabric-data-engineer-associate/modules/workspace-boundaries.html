@@ -1,0 +1,24 @@
+<h2 id="task-1-1">Configure a workspace for its workloads</h2>
+<p>A research workspace runs PySpark notebooks and scheduled workflows. Record the capacity, runtime, libraries and starter pool used by a successful run. Set defaults at workspace scope and verify what an item can override. Assign the workspace to its business domain for organization, then check OneLake access separately.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>Spark environment</dt><dd>An environment pins a runtime, libraries and Spark configuration for repeatable notebook sessions.</dd>
+<dt>Workspace Spark pool settings</dt><dd>Pool configuration determines available compute for Spark sessions in the workspace.</dd>
+<dt>Fabric domain assignment</dt><dd>Domains organize workspaces by business ownership and support delegated governance.</dd>
+<dt>OneLake workspace settings</dt><dd>OneLake settings govern relevant workspace storage behavior and integration options.</dd>
+<dt>Data workflow workspace settings</dt><dd>Workflow environment defaults are configured separately from Spark notebook settings.</dd>
+</dl>
+<h3 id="guide-scope">Practise each Microsoft skill</h3>
+<p>These local references follow the Microsoft bullet order within this skills group.</p>
+<ol>
+<li id="skill-1-1-1"><strong>1.1.1</strong> · Compare the effective Spark pool, environment and runtime for two notebooks in the same workspace.</li>
+<li id="skill-1-1-2"><strong>1.1.2</strong> · Assign a workspace to its business domain and verify which delegated administration responsibilities apply.</li>
+<li id="skill-1-1-3"><strong>1.1.3</strong> · Review the workspace&#x27;s OneLake settings and test the storage behavior from the actual consuming item.</li>
+<li id="skill-1-1-4"><strong>1.1.4</strong> · Check the environment and defaults used by a Data Workflows item independently of notebook settings.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700#configure-microsoft-fabric-workspace-settings">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>A pinned library works for one Spark notebook but another fails in the same workspace. Both teams say they used the default pool. What should you compare first?</p>
+<details><summary>Check your reasoning</summary><p>Inspect the effective environments, runtime and library versions bound to both items. A pool selects compute and session behavior. Reproduce in a new session after aligning the runtime and package set.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mkPnRAnD1mA&amp;t=189s">DP-700 recording · 3:09</a></p></section>
+<p>Related lesson in Data Engineer Associate · <a href="/courses/databricks-data-engineer-associate/modules/compute">Compute and cluster types</a>.</p>

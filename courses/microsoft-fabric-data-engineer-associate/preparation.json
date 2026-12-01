@@ -1,0 +1,133 @@
+{
+  "label": "DP-700",
+  "published": "2026-12-01",
+  "summary": "Plan DP-700 preparation in Fabric, from workspace configuration to streaming and monitoring. Rehearse a failed incremental load before attempting a timed paper.",
+  "introduction": "Follow one out-of-order shipment from landing into a windowed report. Trace its workspace permissions, durable write, transformation and refresh before tuning any component.",
+  "startingPoint": "Open the recording map, choose an unfamiliar task and solve its case before revealing the answer.",
+  "schedule": "Microsoft allows 100 minutes for DP-700. Each independent practice paper here contains 50 scored questions. Microsoft does not promise a fixed item count for a candidate’s exam. Complete the local labs between your first and second papers.",
+  "resources": "Use the dated provider outline for scope and the timestamped recording to review the explanation.",
+  "review": "For each error, record the evidence that changes the design choice. Find the corresponding item on the second paper and explain your decision before submitting.",
+  "practiceIntro": "Solve three DP-700 cases involving an older order revision, out-of-order telemetry and a failing Power Query step in Microsoft Fabric.",
+  "steps": [
+    {
+      "module": "incremental-loads",
+      "title": "Load new and changed records safely",
+      "body": "Crash the incremental loader, rerun it twice and explain the final checkpoint and values."
+    },
+    {
+      "module": "event-time",
+      "title": "Process events according to when they happened",
+      "body": "Bucket the same telemetry by capture and arrival time. Explain which reading moved."
+    },
+    {
+      "module": "repair-stage",
+      "title": "Diagnose the first failing Fabric item",
+      "body": "Pick a failed ingestion and identify the first diagnostic that distinguishes schema rejection from a broken connection."
+    }
+  ],
+  "cases": [
+    {
+      "module": "incremental-loads",
+      "topic": "Load new and changed records safely",
+      "question": "The destination already contains order 24 at revision 7. A replay sends revisions 5 and 7 again. What should the merge leave behind?",
+      "options": [
+        "Two more fact rows",
+        "One row at revision 7 with its original value",
+        "One row at revision 5"
+      ],
+      "answer": 1,
+      "reason": "The business key identifies the row, and the revision predicate permits only a newer version to replace it. A duplicate cannot create another business effect.",
+      "variant": "An authoritative correction of revision 8 should update the row exactly once.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "event-time",
+      "topic": "Process events according to when they happened",
+      "question": "A van reports positions at 09:04 and 09:06. Both arrive at 09:07. Which interpretation preserves the original five-minute reporting intervals?",
+      "options": [
+        "Group both by 09:07",
+        "Discard the first position because it arrived second",
+        "Use capture time and define how long a closed interval can accept updates"
+      ],
+      "answer": 2,
+      "reason": "Capture time assigns the observations to distinct intervals. A lateness policy makes corrections and state retention explicit.",
+      "variant": "If the report instead measures message arrival at the gateway, arrival time becomes the relevant clock.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "repair-stage",
+      "topic": "Diagnose the first failing Fabric item",
+      "question": "A dataflow begins rejecting invoices after their amount changes from a numeric value to a formatted string. Where should the owner look first?",
+      "options": [
+        "The first failing type-conversion step and one rejected input",
+        "The model-refresh schedule",
+        "The workspace domain name"
+      ],
+      "answer": 0,
+      "reason": "Inspecting the transformation step with a rejected record distinguishes parsing from missing data or a permission error.",
+      "variant": "If the same source now times out before a record arrives, inspect connectivity and credentials before the transformation.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-01",
+    "reviewed": "2026-12-01",
+    "scope": "Independent study materials and practice papers.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "DP-700 exam format and domain weights",
+    "summary": "Microsoft allows 100 minutes for DP-700. Each independent practice paper here contains 50 scored questions. Microsoft does not promise a fixed item count for a candidate’s exam.",
+    "heading": "Practice a data engineering decision",
+    "intro": "Follow one out-of-order shipment from landing into a windowed report. Trace its workspace permissions, durable write, transformation and refresh before tuning any component.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How much time is available for DP-700?",
+        "answer": "Microsoft allows 100 minutes for DP-700. Each independent practice paper here contains 50 scored questions. Microsoft does not promise a fixed item count for a candidate’s exam.",
+        "sourceLabel": "Provider exam details",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the DP-700 domains weighted?",
+        "answer": "Each of the three skills areas carries 30–35%.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700"
+      }
+    ],
+    "steps": [
+      {
+        "module": "incremental-loads",
+        "heading": "Load new and changed records safely",
+        "body": "Crash the incremental loader, rerun it twice and explain the final checkpoint and values."
+      },
+      {
+        "module": "event-time",
+        "heading": "Process events according to when they happened",
+        "body": "Bucket the same telemetry by capture and arrival time. Explain which reading moved."
+      },
+      {
+        "module": "repair-stage",
+        "heading": "Diagnose the first failing Fabric item",
+        "body": "Pick a failed ingestion and identify the first diagnostic that distinguishes schema rejection from a broken connection."
+      }
+    ],
+    "worked": {
+      "title": "Load new and changed records safely",
+      "prompt": "The destination already contains order 24 at revision 7. A replay sends revisions 5 and 7 again. What should the merge leave behind?",
+      "answer": "The business key identifies the row, and the revision predicate permits only a newer version to replace it. A duplicate cannot create another business effect."
+    }
+  }
+}

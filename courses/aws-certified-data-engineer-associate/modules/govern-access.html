@@ -1,0 +1,24 @@
+<h2 id="task-4-2">Grant access to the precise data boundary</h2>
+<p>A sales analyst must query product totals but never customer contact fields. Trace the principal from the query service to the catalog and storage. Choose the narrowest applicable grant and test from the analyst&#x27;s role. Review direct storage paths separately so an alternate read path cannot silently grant broader access.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>Lake Formation column grant</dt><dd>Fine-grained catalog permissions can expose selected columns to integrated query engines.</dd>
+<dt>Resource-scoped IAM policy</dt><dd>An explicit resource and small action set limits the operations a workload can perform.</dd>
+<dt>Tag-based authorization</dt><dd>Policies can grant access by matching governed resource tags to an approved classification.</dd>
+</dl>
+<h3 id="guide-scope">Practise each AWS skill</h3>
+<p>These references use the skill numbers in the AWS guide.</p>
+<ol>
+<li id="skill-4-2-1"><strong>4.2.1</strong> · Replace a broad managed grant with actions and resource ARNs derived from the workload&#x27;s required operations.</li>
+<li id="skill-4-2-2"><strong>4.2.2</strong> · Choose a rotating stored secret or protected parameter and test the reader&#x27;s access to its specific value.</li>
+<li id="skill-4-2-3"><strong>4.2.3</strong> · Test a Redshift role&#x27;s schema and table grants as that role, including an operation it should be denied.</li>
+<li id="skill-4-2-4"><strong>4.2.4</strong> · Trace an Athena query through a Lake Formation table or column grant and check alternate storage access.</li>
+<li id="skill-4-2-5"><strong>4.2.5</strong> · Compare a job-function role with tag-based grants when new datasets inherit access from classification.</li>
+<li id="skill-4-2-6"><strong>4.2.6</strong> · Verify a narrow policy using a positive and negative test on closely related resource prefixes.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain4.html#data-engineer-associate-01-domain4-task2">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>A query role sees only approved columns in Athena, but the same person can retrieve the underlying files. What permission test was missed?</p>
+<details><summary>Check your reasoning</summary><p>Trace direct S3 permissions, including resource policies and alternate roles. Test both direct file access and Lake Formation-governed queries from the actual reader identity.</p></details>
+<p><a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=10550s">DEA-C01 recording · 2:55:50</a></p></section>
+<p>Related lesson in Data Engineer Associate · <a href="/courses/databricks-data-engineer-associate/modules/access-control">Access control</a>.</p>

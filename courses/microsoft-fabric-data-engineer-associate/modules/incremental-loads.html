@@ -1,0 +1,59 @@
+<h2 id="task-2-1">Load new and changed records safely</h2>
+<p>A dispatch fact may arrive after midnight and be corrected a day later. An event-time watermark alone would miss that correction. Capture a trustworthy change position or overlap the previous interval and merge by business key and source version. Commit the destination before advancing the checkpoint. Record an explicit policy for facts whose dimension member has yet to arrive.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>Change-position checkpoint</dt><dd>A source change position captures updates even when the business event happened earlier.</dd>
+<dt>Version-aware merge</dt><dd>A keyed merge with a source sequence prevents duplicates and an old replay overwriting newer state.</dd>
+<dt>Type 2 dimension</dt><dd>A versioned dimension preserves attributes and their validity intervals for historical joins.</dd>
+<dt>Inferred or unknown dimension member</dt><dd>An explicit placeholder allows the fact to load while preserving a way to resolve the missing dimension later.</dd>
+<dt>Full refresh</dt><dd>Rebuilding from a complete authoritative snapshot is reasonable for a small table without change tracking.</dd>
+<dt>Commit target before advancing the checkpoint</dt><dd>A checkpoint must describe durable destination state so a failed write remains replayable.</dd>
+</dl>
+<h3 id="guide-scope">Practise each Microsoft skill</h3>
+<p>These local references follow the Microsoft bullet order within this skills group.</p>
+<ol>
+<li id="skill-2-1-1"><strong>2.1.1</strong> · Compare a full refresh with a change-driven load after an update to a record whose creation date is outside the extract window.</li>
+<li id="skill-2-1-2"><strong>2.1.2</strong> · Prepare fact grain, natural keys, surrogate keys and effective dates. Reconcile a fact arriving before its customer dimension.</li>
+<li id="skill-2-1-3"><strong>2.1.3</strong> · Choose a streaming checkpoint, event identifier and lateness policy, then simulate a restart before the sink write completes.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700#design-and-implement-loading-patterns">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>The source changes order A on Friday, but A still carries Tuesday&#x27;s sale timestamp. A load filters only on event date. How can the engineer prove corrections will reach the target?</p>
+<details><summary>Check your reasoning</summary><p>Use a trustworthy change position or a bounded overlap plus reconciliation. Merge only newer source revisions and replay the same input after a simulated failure. Check both row count and final value.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mkPnRAnD1mA&amp;t=1835s">DP-700 recording · 30:35</a></p></section>
+<h2 id="local-lab">Recover after a failed incremental load</h2>
+<p><a href="https://www.youtube.com/watch?v=mkPnRAnD1mA&amp;t=1886s">31:26 · Change detection and watermarks</a>. Identify what information the cursor must retain, then use the lab to test a failure between reading the source and committing the target.</p>
+<p>Run a simulated write followed by a crash before checkpointing. Predict the checkpoint, target and retry result. Change the predicate so an older revision can overwrite a newer one and observe the regression. Run with Python 3 and its standard library.</p>
+<pre><code>import sqlite3
+
+db = sqlite3.connect(&quot;:memory:&quot;)
+db.executescript(&quot;&quot;&quot;
+CREATE TABLE target (id TEXT PRIMARY KEY, revision INTEGER, amount INTEGER);
+CREATE TABLE cursor_state (position INTEGER);
+INSERT INTO cursor_state VALUES (0);
+&quot;&quot;&quot;)
+changes = [(1, &quot;A&quot;, 2, 15), (2, &quot;A&quot;, 1, 10), (3, &quot;B&quot;, 1, 7)]
+def load(fail):
+    position, = db.execute(&quot;SELECT position FROM cursor_state&quot;).fetchone()
+    with db:
+        for sequence, key, revision, amount in changes:
+            if sequence &gt; position:
+                db.execute(&quot;&quot;&quot;
+                    INSERT INTO target VALUES (?, ?, ?)
+                    ON CONFLICT(id) DO UPDATE SET revision=excluded.revision, amount=excluded.amount
+                    WHERE excluded.revision &gt; target.revision
+                &quot;&quot;&quot;, (key, revision, amount))
+        if fail:
+            raise RuntimeError(&quot;interrupted&quot;)
+        db.execute(&quot;UPDATE cursor_state SET position=?&quot;, (changes[-1][0],))
+
+try:
+    load(True)
+except RuntimeError:
+    print(&quot;checkpoint after failure:&quot;, db.execute(&quot;SELECT position FROM cursor_state&quot;).fetchone()[0])
+load(False)
+load(False)
+print(list(db.execute(&quot;SELECT * FROM target ORDER BY id&quot;)))</code></pre>
+<details><summary>Check the result</summary><pre>checkpoint after failure: 0
+[(&#x27;A&#x27;, 2, 15), (&#x27;B&#x27;, 1, 7)]</pre><p>The transaction rolls back the incomplete run. The later source position carrying an older business revision cannot overwrite A. In Fabric, where a source checkpoint and destination may not share a transaction, commit an idempotent destination write before advancing the cursor.</p></details>
+<p>Related lesson in AWS Data Engineer – Associate · <a href="/courses/aws-certified-data-engineer-associate/modules/capture-events">Capture a feed you can replay</a>.</p>

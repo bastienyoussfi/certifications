@@ -2,6 +2,8 @@ import { expect } from '@playwright/test';
 import { test } from './fixtures.js';
 
 for (const [course, exam] of [
+  ['aws-certified-data-engineer-associate', 'DEA-C01'],
+  ['microsoft-fabric-data-engineer-associate', 'DP-700'],
   ['aws-certified-devops-engineer-professional', 'DOP-C02'],
   ['microsoft-azure-solutions-architect-expert', 'AZ-305'],
   ['hashicorp-terraform-associate', 'Terraform 004'],

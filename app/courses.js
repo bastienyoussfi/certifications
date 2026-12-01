@@ -97,7 +97,16 @@ function plan(ctx, course, state) {
 }
 
 function sourceList(course) {
-  return `<p class="section-intro">${esc(course.version)}. Sources checked ${day(course.reviewed)}.</p><div class="source-list">${course.sources.map((source) => `<a href="${esc(source.url)}" rel="noopener"><span><strong>${esc(source.title)}</strong><small>${esc(new URL(source.url).hostname)}</small></span>${icon('external', 16)}</a>`).join('')}</div>`;
+  const review = course.transcriptReview;
+  const recording = review && course.sources.find(source => source.url === review.recording);
+  const guide = course.sources.find(source => source.official);
+  const evidence = recording && guide ? `<section class="prose" aria-labelledby="source-method"><h3 id="source-method">How this course was sourced</h3>
+    <p>${esc(review.edition)}</p><p><a href="${esc(guide.url)}">Official exam guide</a> ·
+    <a href="${esc(recording.url)}">${esc(recording.title)}</a> ·
+    <a href="${modulePath(course, course.modules[0])}#${esc(review.anchor)}">Transcript and lesson map</a></p></section>` : '';
+  const sources = evidence ? course.sources.filter(source => source !== recording && source !== guide) : course.sources;
+  const links = sources.map(source => `<a href="${esc(source.url)}" rel="noopener"><span><strong>${esc(source.title)}</strong><small>${esc(new URL(source.url).hostname)}</small></span>${icon('external', 16)}</a>`).join('');
+  return `<p class="section-intro">${esc(course.version)}. Sources checked ${day(course.reviewed)}.</p>${evidence}${links ? `<div class="source-list">${links}</div>` : ''}`;
 }
 
 function courseSchema(origin, course) {

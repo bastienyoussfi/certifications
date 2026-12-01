@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A batch has durable output but the reader lost its in-memory offset. What should it recover?",
+    "o": [
+      "A conditional write keyed by event ID",
+      "S3 object-created event",
+      "Bounded exponential backoff with jitter",
+      "Durable consumer checkpoint"
+    ],
+    "a": 3,
+    "e": "The reader can safely fetch a committed page again when its sink recognizes each immutable event ID.",
+    "task": "1.1",
+    "domain": "ingestion"
+  },
+  {
+    "q": "What protects a paginated API with a strict request budget during retries?",
+    "o": [
+      "Bounded exponential backoff with jitter",
+      "A conditional write keyed by event ID",
+      "Enhanced fan-out",
+      "Durable consumer checkpoint"
+    ],
+    "a": 0,
+    "e": "Spreading retries reduces synchronized calls while respecting the upstream quota.",
+    "task": "1.1",
+    "domain": "ingestion"
+  },
+  {
+    "q": "Which rule preserves an order total when a retained event is replayed?",
+    "o": [
+      "Durable consumer checkpoint",
+      "Enhanced fan-out",
+      "A scheduled batch extract",
+      "A conditional write keyed by event ID"
+    ],
+    "a": 3,
+    "e": "A sink that recognizes previously applied events can safely receive the same record twice.",
+    "task": "1.1",
+    "domain": "ingestion"
+  }
+]

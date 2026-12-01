@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which window makes nonoverlapping event-time buckets?",
+    "o": [
+      "Spark Structured Streaming checkpoint",
+      "Watermark and lateness policy",
+      "Tumbling event-time window",
+      "KQL time bin and summarize"
+    ],
+    "a": 2,
+    "e": "A capture timestamp belongs to one fixed interval even when the transport delivers it after the interval ends.",
+    "task": "2.3",
+    "domain": "ingestion"
+  },
+  {
+    "q": "What bounds how long a stateful query accounts for late input?",
+    "o": [
+      "Eventstream routing",
+      "KQL time bin and summarize",
+      "Watermark and lateness policy",
+      "Sliding or hopping window"
+    ],
+    "a": 2,
+    "e": "A watermark bounds retained state and defines how late records can contribute under the chosen operator.",
+    "task": "2.3",
+    "domain": "ingestion"
+  },
+  {
+    "q": "What lets a Spark stream recover its processing position?",
+    "o": [
+      "Watermark and lateness policy",
+      "Eventstream routing",
+      "Tumbling event-time window",
+      "Spark Structured Streaming checkpoint"
+    ],
+    "a": 3,
+    "e": "A durable checkpoint stores streaming progress and recovery information for the Spark query.",
+    "task": "2.3",
+    "domain": "ingestion"
+  }
+]

@@ -63,3 +63,56 @@ for (const id of courses) {
     }
   });
 }
+
+test('every certification exposes its official exam guide and a working timestamped recording map', () => {
+  for (const course of catalog.values()) {
+    if (course.type !== 'Certification prep') continue;
+    const review = course.transcriptReview;
+    assert.ok(review?.edition, course.id);
+    assert.ok(course.sources.some(source => source.official && source.url.startsWith('https://')), course.id);
+    assert.ok(course.sources.some(source => source.url === review.recording), course.id);
+    const video = new URL(review.recording).searchParams.get('v');
+    const orientation = course.modules[0].body;
+    assert.ok(orientation.includes('id="' + review.anchor + '"'), course.id);
+    assert.ok(orientation.includes(video + '&amp;t='), course.id);
+  }
+});
+
+for (const [id, skillCounts] of [
+  ['aws-certified-data-engineer-associate', [12, 10, 4, 11, 8, 6, 6, 6, 9, 6, 8, 5, 7, 6, 4, 5, 7]],
+  ['microsoft-fabric-data-engineer-associate', [4, 3, 6, 3, 3, 9, 5, 4, 6, 6]],
+]) {
+  test(id + ' has a worked recording case and a checklist for every published skill', () => {
+    const [orientation, ...lessons] = catalog.get(id).modules;
+    checkRecordingIndex(orientation.body, 'transcript-index');
+    assert.equal(lessons.length, skillCounts.length);
+    for (const [i, lesson] of lessons.entries()) {
+      const prefix = 'skill-' + lesson.objectives[0].replace('.', '-') + '-';
+      const ids = [...lesson.body.matchAll(/<li id="(skill-[\d-]+)">/g)].map(match => match[1]);
+      assert.deepEqual(ids, Array.from({ length: skillCounts[i] }, (_, index) => prefix + (index + 1)));
+      const href = 'href="' + esc(lesson.videoUrl) + '"';
+      assert.ok(orientation.body.includes(href), lesson.id);
+      assert.ok(lesson.body.split('id="recording-case"')[1].split('</section>')[0].includes(href), lesson.id);
+    }
+    assert.equal(lessons.filter(lesson => lesson.body.includes('id="local-lab"')).length, 2);
+  });
+}
+
+test('updated editions index the full recording and link each lesson to its exercise', () => {
+  for (const course of catalog.values()) {
+    if (course.transcriptReview?.anchor !== 'edition-recording') continue;
+    const [orientation, ...lessons] = course.modules;
+    checkRecordingIndex(orientation.body, 'edition-index');
+    assert.ok(orientation.body.includes('id="transcript-evidence"'), course.id);
+    for (const lesson of lessons) {
+      const recording = new URL(lesson.videoUrl);
+      assert.match(recording.searchParams.get('t'), /^\d+s$/);
+      recording.searchParams.delete('t');
+      assert.equal(recording.href, course.transcriptReview.recording);
+      const href = 'href="' + esc(lesson.videoUrl) + '"';
+      assert.ok(orientation.body.includes(href), lesson.id);
+      assert.ok(orientation.body.includes('./' + lesson.id + '#edition-chapter'), lesson.id);
+      assert.ok(lesson.body.split('id="edition-chapter"')[1].split('</section>')[0].includes(href), lesson.id);
+    }
+  }
+});

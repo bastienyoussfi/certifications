@@ -23,6 +23,7 @@ export function editorialPage(ctx, catalog) {
       <p class="lead">${brand} is an independent study project. Its course material, question banks and revision history are maintained in the <a href="${project}">public project repository</a>.</p>
       <div class="prose"><h2 id="sources">How to check a study guide</h2>
       <p>Each certification course links to its provider’s exam objectives and identifies the edition it covers. Exam-facts guides cite the provider beside facts such as price, testing time and question count. Check your appointment date, language and market when you compare editions or book an exam.</p>
+      <p>Open a course’s Resources tab to find its full recording or series and follow the transcript map to a lesson timestamp. The <a href="${project}/blob/main/docs/certification-source-index.md">certification source index</a> lists the official guides, recording editions and transcript review methods across the catalog.</p>
       <h2 id="questions">How the practice material is checked</h2>
       <p>The project publishes worked cases with explanations and separate timed practice papers. Automated checks validate answer choices, correct-answer indices and links between lessons and objectives. The course sources and revision history let readers check the evidence behind a decision.</p>
       <h2 id="editions">How edition changes are recorded</h2>

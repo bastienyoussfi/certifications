@@ -1,0 +1,27 @@
+<h2 id="task-3-3">Optimize the measured bottleneck</h2>
+<p>A report slows after frequent micro-batches. Measure files scanned, warehouse query duration, data movement and Spark stage skew independently. Compact small Delta files when file-open overhead dominates. Measure again against the same query and data volume. For real-time processing observe ingestion latency and transformation throughput before changing stream or Eventhouse capacity.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>Delta file compaction</dt><dd>Combining many small files reduces file-open and metadata overhead for subsequent reads.</dd>
+<dt>Filter and project early</dt><dd>Restricting rows and columns before expensive operations reduces work when the engine can push the predicates down.</dd>
+<dt>Spark skew remediation</dt><dd>A hot shuffle partition can be treated with an appropriate repartitioning or skew-aware strategy.</dd>
+<dt>Measured copy parallelism</dt><dd>Copy concurrency can raise throughput until the source, destination or capacity becomes the limit.</dd>
+<dt>Eventstream throughput and destination diagnostics</dt><dd>Per-stage throughput and destination health distinguish stream processing delay from sink backpressure.</dd>
+<dt>KQL query plan and time filtering</dt><dd>Restricting time ranges and inspecting expensive operators reduces Eventhouse query work.</dd>
+</dl>
+<h3 id="guide-scope">Practise each Microsoft skill</h3>
+<p>These local references follow the Microsoft bullet order within this skills group.</p>
+<ol>
+<li id="skill-3-3-1"><strong>3.3.1</strong> · Benchmark a Delta scan before and after compacting a comparable set of small files.</li>
+<li id="skill-3-3-2"><strong>3.3.2</strong> · Change one pipeline parameter such as parallel copies and measure whether the source or sink becomes saturated.</li>
+<li id="skill-3-3-3"><strong>3.3.3</strong> · Inspect an expensive warehouse query and its data movement before changing the load or physical layout.</li>
+<li id="skill-3-3-4"><strong>3.3.4</strong> · Compare incoming eventstream rate, destination throughput and Eventhouse query duration during a sustained burst.</li>
+<li id="skill-3-3-5"><strong>3.3.5</strong> · Use stage metrics to distinguish skew, shuffle pressure and insufficient memory before adjusting Spark compute.</li>
+<li id="skill-3-3-6"><strong>3.3.6</strong> · Narrow a query&#x27;s time predicate and projected columns, then compare the plan, bytes read and measured duration.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700#optimize-performance">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>A dashboard reads the same dates every morning. After several days of micro-batches, file count rises tenfold while data volume barely changes. Which experiment isolates the suspected overhead?</p>
+<details><summary>Check your reasoning</summary><p>Compact a comparable Delta partition, run the same query against comparable input, and compare file count and elapsed time. Inspect query and Spark metrics if the latency persists.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mkPnRAnD1mA&amp;t=4044s">DP-700 recording · 1:07:24</a></p></section>
+<p>Related lesson in Data Engineer Associate · <a href="/courses/databricks-data-engineer-associate/modules/troubleshooting">Troubleshooting and optimization</a>.</p>

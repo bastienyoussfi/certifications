@@ -1,0 +1,882 @@
+[
+  {
+    "q": "A pilot scans thirty partitions to produce a single-day analytical extract. Consumers read only two numeric columns. Which two changes address the scan and storage layout?",
+    "o": [
+      "Partition pruning before the transform",
+      "Increasing concurrency without measuring input volume",
+      "Repeatedly serializing every result as CSV",
+      "Columnar output for analytical reads",
+      "Dropping fields that fail validation without a trace"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "Restricting input to the requested partition cuts transform work. Columnar output lets downstream readers project the required measures without reading every field.",
+    "task": "1.2",
+    "domain": "ingestion"
+  },
+  {
+    "q": "EMR's final stage stalls while other executors wait. What identifies the slow partition?",
+    "o": [
+      "CloudTrail event history or trail",
+      "Spark stage and task metrics",
+      "Consumer lag metric and alarm",
+      "CloudWatch Logs Insights"
+    ],
+    "a": 1,
+    "e": "Per-task durations, spill and partition sizes distinguish skew from a uniformly slow stage.",
+    "task": "3.3",
+    "domain": "operations",
+    "unscored": true
+  },
+  {
+    "q": "A backfill invokes more functions than its destination can serve. Which Lambda setting caps active invocations?",
+    "o": [
+      "SAM template",
+      "Reserved concurrency",
+      "EFS mount",
+      "Fixture-based contract test"
+    ],
+    "a": 1,
+    "e": "A per-function concurrency ceiling bounds simultaneous downstream work.",
+    "task": "1.4",
+    "domain": "ingestion"
+  },
+  {
+    "q": "Millions of membership tests dominate a job. What should replace a repeated linear search?",
+    "o": [
+      "Reserved concurrency",
+      "Keyed lookup structure",
+      "Fixture-based contract test",
+      "EFS mount"
+    ],
+    "a": 1,
+    "e": "Indexing by a stable key avoids repeatedly scanning a complete reference list.",
+    "task": "1.4",
+    "domain": "ingestion"
+  },
+  {
+    "q": "An API returns a continuation token after the first thousand keys. What SDK capability should handle it?",
+    "o": [
+      "Athena SQL",
+      "SDK paginator",
+      "EventBridge Scheduler",
+      "Execution history"
+    ],
+    "a": 1,
+    "e": "Paginated list responses require subsequent requests to enumerate every matching resource.",
+    "task": "3.1",
+    "domain": "operations"
+  },
+  {
+    "q": "A runbook asks for a one-off SQL check over Parquet partitions. What should execute it?",
+    "o": [
+      "EventBridge Scheduler",
+      "Execution history",
+      "Athena SQL",
+      "SDK paginator"
+    ],
+    "a": 2,
+    "e": "Ad hoc SQL over cataloged lake files can verify a prepared dataset without provisioning a cluster.",
+    "task": "3.1",
+    "domain": "operations",
+    "unscored": true
+  },
+  {
+    "q": "Which destination can collect structured job messages with a batch correlation ID?",
+    "o": [
+      "Athena over archived trail files",
+      "CloudTrail S3 data events",
+      "Application logs in CloudWatch Logs",
+      "A point-in-time database snapshot"
+    ],
+    "a": 2,
+    "e": "A structured business event can retain the workflow run, validation step and outcome.",
+    "task": "4.4",
+    "domain": "governance"
+  },
+  {
+    "q": "A profile changes region twice in a year and both past states must be reportable. How should it be modeled?",
+    "o": [
+      "Versioned embedding rebuild",
+      "Type 2 dimension",
+      "Access-pattern partition key",
+      "Column-level lineage"
+    ],
+    "a": 1,
+    "e": "Versioned rows with validity intervals preserve the attribute value that applied at an event time.",
+    "task": "2.4",
+    "domain": "storage"
+  },
+  {
+    "q": "A new table should inherit analyst access once the steward assigns its approved tag. What grant pattern fits?",
+    "o": [
+      "An S3 retention policy applied to the table files",
+      "Lake Formation column grant",
+      "Resource-scoped IAM policy",
+      "Tag-based authorization"
+    ],
+    "a": 3,
+    "e": "Policies can grant access by matching governed resource tags to an approved classification.",
+    "task": "4.2",
+    "domain": "governance",
+    "unscored": true
+  },
+  {
+    "q": "An object is invisible to a normal lookup, but the deletion attestation covers historical copies too. Which two steps address that requirement?",
+    "o": [
+      "Use a storage-class transition as permanent erasure",
+      "Treat a delete marker as proof all versions are gone",
+      "Disable all recovery tests after the first deletion",
+      "Expire noncurrent versions according to the agreed retention policy",
+      "Inventory replica and backup retention separately"
+    ],
+    "a": [
+      3,
+      4
+    ],
+    "e": "Historical object versions and downstream copies have independent retention behavior. Check both inventories and enforce the approved timeline on each.",
+    "task": "2.3",
+    "domain": "storage"
+  },
+  {
+    "q": "A broad managed policy lets a reader delete data. What should replace it for this workload?",
+    "o": [
+      "Lake Formation column grant",
+      "Resource-scoped IAM policy",
+      "An S3 retention policy applied to the table files",
+      "Tag-based authorization"
+    ],
+    "a": 1,
+    "e": "An explicit resource and small action set limits the operations a workload can perform.",
+    "task": "4.2",
+    "domain": "governance"
+  },
+  {
+    "q": "A lake operator needs to query an older table snapshot after a faulty merge. Which format supports that design?",
+    "o": [
+      "Apache Iceberg table",
+      "HNSW vector index",
+      "Redshift Spectrum",
+      "Federated query"
+    ],
+    "a": 0,
+    "e": "Snapshot metadata and atomic commits support consistent multi-file table revisions.",
+    "task": "2.1",
+    "domain": "storage"
+  },
+  {
+    "q": "A team wants recurring schema discovery for files under a known prefix. What should it schedule?",
+    "o": [
+      "Business catalog entry",
+      "Glue connection",
+      "Glue crawler",
+      "Register the missing partition"
+    ],
+    "a": 2,
+    "e": "A crawler examines reachable data and writes inferred technical metadata to the Glue Data Catalog.",
+    "task": "2.2",
+    "domain": "storage"
+  },
+  {
+    "q": "A scheduled orchestration reached its catch path. What shows which state raised the error?",
+    "o": [
+      "Athena SQL",
+      "SDK paginator",
+      "Execution history",
+      "EventBridge Scheduler"
+    ],
+    "a": 2,
+    "e": "The attempt's input, transitions and failing step identify the repair boundary.",
+    "task": "3.1",
+    "domain": "operations"
+  },
+  {
+    "q": "A heavily skewed join leaves almost all executors idle. Which targeted adjustment deserves a measured trial?",
+    "o": [
+      "Stratified sampling",
+      "Uniqueness rule",
+      "Completeness rule",
+      "Split or salt the hot key"
+    ],
+    "a": 3,
+    "e": "Distributing an oversized key's work can reduce stragglers when a correct downstream aggregation recombines it.",
+    "task": "3.4",
+    "domain": "operations"
+  },
+  {
+    "q": "How should an ETL process obtain automatically refreshed AWS credentials?",
+    "o": [
+      "Workload IAM role",
+      "Security group rule",
+      "Secrets Manager rotation",
+      "An AWS Organizations service control policy"
+    ],
+    "a": 0,
+    "e": "Assuming a role supplies temporary AWS credentials to a service without embedding static keys.",
+    "task": "4.1",
+    "domain": "governance"
+  },
+  {
+    "q": "An application repeatedly fetches one device record by its stable key. Which storage pattern suits it?",
+    "o": [
+      "Apache Iceberg table",
+      "DynamoDB keyed access",
+      "Redshift Spectrum",
+      "Federated query"
+    ],
+    "a": 1,
+    "e": "A known partition key supports predictable point reads without scanning a warehouse.",
+    "task": "2.1",
+    "domain": "storage"
+  },
+  {
+    "q": "The projection permitted to one team excludes personal email. How can the governed table enforce that boundary?",
+    "o": [
+      "An S3 retention policy applied to the table files",
+      "Tag-based authorization",
+      "Resource-scoped IAM policy",
+      "Lake Formation column grant"
+    ],
+    "a": 3,
+    "e": "Fine-grained catalog permissions can expose selected columns to integrated query engines.",
+    "task": "4.2",
+    "domain": "governance"
+  },
+  {
+    "q": "A workload stopped loading after a role policy edit. Which two checks distinguish the recorded administrative action from the job’s resulting error?",
+    "o": [
+      "Treat successful invocation totals as proof of freshness",
+      "Rotate every identity before collecting evidence",
+      "Correlate the role change using CloudTrail",
+      "Infer the caller from the ETL row count",
+      "Inspect run-specific application exceptions in CloudWatch Logs"
+    ],
+    "a": [
+      2,
+      4
+    ],
+    "e": "CloudTrail identifies the changing principal and API operation. The application exception identifies the failing step and affected run.",
+    "task": "3.3",
+    "domain": "operations"
+  },
+  {
+    "q": "The compliance team wants to reconstruct successive changes to a recorded sharing configuration. Where should it look?",
+    "o": [
+      "Governed Redshift data share",
+      "Region-restricted replication and backup policies",
+      "Amazon Macie discovery",
+      "AWS Config history"
+    ],
+    "a": 3,
+    "e": "Configuration history shows how a recorded resource's settings changed over time.",
+    "task": "4.5",
+    "domain": "governance"
+  },
+  {
+    "q": "A backup plan automatically copies records to a prohibited region. What must governance constrain?",
+    "o": [
+      "Amazon Macie discovery",
+      "Governed Redshift data share",
+      "AWS Config history",
+      "Region-restricted replication and backup policies"
+    ],
+    "a": 3,
+    "e": "Locations of copies and backups matter when processing or storage is limited to approved regions.",
+    "task": "4.5",
+    "domain": "governance"
+  },
+  {
+    "q": "A retry succeeded but the original application error needs to be reconstructed. Where should structured messages be grouped?",
+    "o": [
+      "Spark stage and task metrics",
+      "CloudWatch Logs Insights",
+      "Consumer lag metric and alarm",
+      "CloudTrail event history or trail"
+    ],
+    "a": 1,
+    "e": "Structured application logs can be searched and grouped by run ID and error class.",
+    "task": "3.3",
+    "domain": "operations"
+  },
+  {
+    "q": "Analysts need to find the steward of a certified metric before requesting access. What should they search?",
+    "o": [
+      "Glue connection",
+      "Business catalog entry",
+      "Register the missing partition",
+      "Glue crawler"
+    ],
+    "a": 1,
+    "e": "Definitions, an owner and subscription context help consumers locate the approved business asset.",
+    "task": "2.2",
+    "domain": "storage",
+    "unscored": true
+  },
+  {
+    "q": "A partner needs Parquet output from a Redshift query. Which operation produces the extract?",
+    "o": [
+      "Noncurrent-version expiration",
+      "DynamoDB TTL",
+      "Redshift UNLOAD",
+      "S3 lifecycle transition"
+    ],
+    "a": 2,
+    "e": "UNLOAD exports a query result from Redshift to S3 for retention or downstream use.",
+    "task": "2.3",
+    "domain": "storage",
+    "unscored": true
+  },
+  {
+    "q": "A final failure should notify email and an operations subscriber. Which service handles fan-out?",
+    "o": [
+      "Step Functions state machine",
+      "SNS notification",
+      "SQS dead-letter queue",
+      "MWAA DAG"
+    ],
+    "a": 1,
+    "e": "Publishing an alert fans a status change out to subscribed operators and services.",
+    "task": "1.3",
+    "domain": "ingestion"
+  },
+  {
+    "q": "The proposed key has three values for millions of active devices. Which design decision needs revisiting?",
+    "o": [
+      "Type 2 dimension",
+      "Access-pattern partition key",
+      "Versioned embedding rebuild",
+      "Column-level lineage"
+    ],
+    "a": 1,
+    "e": "Distributing frequently accessed keys reduces hot partitions and supports the intended queries.",
+    "task": "2.4",
+    "domain": "storage"
+  },
+  {
+    "q": "A Spark job needs a supported driver and a routable SQL endpoint. Which integration should it use?",
+    "o": [
+      "Partitioned Parquet",
+      "Glue Spark job",
+      "Explicit schema and quarantine",
+      "JDBC connection with restricted network access"
+    ],
+    "a": 3,
+    "e": "The driver, endpoint routing and read permissions must all allow the relational extract.",
+    "task": "1.2",
+    "domain": "ingestion"
+  },
+  {
+    "q": "A partner with GetObject cannot decrypt an export protected with the producer’s KMS key. Which two policy locations should be inspected?",
+    "o": [
+      "Choose a different storage class",
+      "Turn off TLS for cross-account requests",
+      "Grant S3 ListBucket to every user",
+      "Grant the external reader the appropriate KMS permission",
+      "Allow the relevant decrypt operation in the customer-managed key policy"
+    ],
+    "a": [
+      3,
+      4
+    ],
+    "e": "Cross-account key use depends on the producer key policy and caller-side permission. Object access authorization alone cannot authorize KMS.",
+    "task": "4.3",
+    "domain": "governance"
+  },
+  {
+    "q": "Hundreds of clients retry simultaneously after an outage. What reduces the next burst?",
+    "o": [
+      "Durable consumer checkpoint",
+      "Bounded exponential backoff with jitter",
+      "A scheduled batch extract",
+      "Enhanced fan-out"
+    ],
+    "a": 1,
+    "e": "Spreading retries reduces synchronized calls while respecting the upstream quota.",
+    "task": "1.1",
+    "domain": "ingestion"
+  },
+  {
+    "q": "A weekly timer delays files that land on Tuesday. Which signal expresses the real dependency?",
+    "o": [
+      "Enhanced fan-out",
+      "S3 object-created event",
+      "Bounded exponential backoff with jitter",
+      "Durable consumer checkpoint"
+    ],
+    "a": 1,
+    "e": "Object completion can start a file-specific workflow without polling the entire bucket.",
+    "task": "1.1",
+    "domain": "ingestion"
+  },
+  {
+    "q": "A model occasionally emits prose instead of JSON. Which boundary check protects the consumer?",
+    "o": [
+      "Partitioned Parquet",
+      "Explicit schema and quarantine",
+      "Validate model output against a schema",
+      "Glue Spark job"
+    ],
+    "a": 2,
+    "e": "Generated labels can be malformed or outside the contract even when the API call succeeds.",
+    "task": "1.2",
+    "domain": "ingestion",
+    "unscored": true
+  },
+  {
+    "q": "The business promises delivery within five minutes. Which measurement reveals an accumulating backlog?",
+    "o": [
+      "Spark stage and task metrics",
+      "CloudWatch Logs Insights",
+      "CloudTrail event history or trail",
+      "Consumer lag metric and alarm"
+    ],
+    "a": 3,
+    "e": "A backlog or age alarm identifies stalled consumption even when function invocations succeed.",
+    "task": "3.3",
+    "domain": "operations"
+  },
+  {
+    "q": "Credentials in a job script went stale after a password rotation. Where should its rotating credential be managed?",
+    "o": [
+      "Workload IAM role",
+      "Secrets Manager rotation",
+      "Security group rule",
+      "An AWS Organizations service control policy"
+    ],
+    "a": 1,
+    "e": "A managed rotation workflow can replace a database password and update consumers through a secret reference.",
+    "task": "4.1",
+    "domain": "governance"
+  },
+  {
+    "q": "A team needs to join fresh external database rows to warehouse tables in place. Which query method fits?",
+    "o": [
+      "Federated query",
+      "HNSW vector index",
+      "DynamoDB keyed access",
+      "Apache Iceberg table"
+    ],
+    "a": 0,
+    "e": "Federation can query a supported operational source remotely without copying its entire database.",
+    "task": "2.1",
+    "domain": "storage",
+    "unscored": true
+  },
+  {
+    "q": "A Lambda batch retry includes an already committed parcel. Which sink rule prevents duplication?",
+    "o": [
+      "A scheduled batch extract",
+      "Bounded exponential backoff with jitter",
+      "Durable consumer checkpoint",
+      "A conditional write keyed by event ID"
+    ],
+    "a": 3,
+    "e": "A sink that recognizes previously applied events can safely receive the same record twice.",
+    "task": "1.1",
+    "domain": "ingestion"
+  },
+  {
+    "q": "Operators need to retain failed queue messages for investigation. Which destination fits?",
+    "o": [
+      "Step Functions state machine",
+      "SQS dead-letter queue",
+      "SNS notification",
+      "MWAA DAG"
+    ],
+    "a": 1,
+    "e": "Exhausted message retries can be isolated for inspection and later redrive.",
+    "task": "1.3",
+    "domain": "ingestion"
+  },
+  {
+    "q": "A multistage transformation needs Spark SQL and a distributed shuffle. What should run it?",
+    "o": [
+      "Partitioned Parquet",
+      "Glue Spark job",
+      "Explicit schema and quarantine",
+      "JDBC connection with restricted network access"
+    ],
+    "a": 1,
+    "e": "Distributed transformation fits a large join that exceeds a single function's runtime and memory.",
+    "task": "1.2",
+    "domain": "ingestion"
+  },
+  {
+    "q": "An external reader has S3 access to an SSE-KMS export. What also has to authorize decryption?",
+    "o": [
+      "Customer-managed KMS key policy and caller permission",
+      "Dynamic masking",
+      "An S3 object retention lock",
+      "TLS enforcement"
+    ],
+    "a": 0,
+    "e": "Cross-account decryption needs both a usable key policy and permission for the calling principal.",
+    "task": "4.3",
+    "domain": "governance"
+  },
+  {
+    "q": "Rows contain region and quarter; the dashboard needs four quarter columns. Which operation reshapes the result?",
+    "o": [
+      "Preaggregate before the join",
+      "Windowed moving average",
+      "QuickSight dashboard",
+      "Conditional aggregation or pivot"
+    ],
+    "a": 3,
+    "e": "Grouping by a key and placing categories in columns produces a comparative cross-tab.",
+    "task": "3.2",
+    "domain": "operations"
+  },
+  {
+    "q": "A trader needs each day's measure plus its recent trend on the same row. Which calculation is appropriate?",
+    "o": [
+      "Conditional aggregation or pivot",
+      "QuickSight dashboard",
+      "Preaggregate before the join",
+      "Windowed moving average"
+    ],
+    "a": 3,
+    "e": "A window can retain each day while computing a mean across neighboring days.",
+    "task": "3.2",
+    "domain": "operations"
+  },
+  {
+    "q": "A source contract guarantees one record per invoice revision. Which assertion detects violations?",
+    "o": [
+      "Split or salt the hot key",
+      "Stratified sampling",
+      "Completeness rule",
+      "Uniqueness rule"
+    ],
+    "a": 3,
+    "e": "Comparing key count with distinct key count detects repeated business keys.",
+    "task": "3.4",
+    "domain": "operations"
+  },
+  {
+    "q": "A derived balance has the wrong sign. What shows which input expression supplied it?",
+    "o": [
+      "Column-level lineage",
+      "Access-pattern partition key",
+      "Type 2 dimension",
+      "Versioned embedding rebuild"
+    ],
+    "a": 0,
+    "e": "Tracing an output field to its source expressions identifies affected consumers of a schema change.",
+    "task": "2.4",
+    "domain": "storage"
+  },
+  {
+    "q": "How should old raw files move automatically to their selected archival storage class?",
+    "o": [
+      "S3 lifecycle transition",
+      "DynamoDB TTL",
+      "Noncurrent-version expiration",
+      "Redshift UNLOAD"
+    ],
+    "a": 0,
+    "e": "A transition changes storage class according to age while preserving the object.",
+    "task": "2.3",
+    "domain": "storage"
+  },
+  {
+    "q": "After a checkpoint write fails, which two controls let the reader repeat a batch without double counting?",
+    "o": [
+      "A conditional write keyed by event ID",
+      "S3 object-created event",
+      "Bounded exponential backoff with jitter",
+      "Durable consumer checkpoint",
+      "A scheduled batch extract"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "A committed position lets a reader resume after its last successful sink write. A sink that recognizes previously applied events can safely receive the same record twice.",
+    "task": "1.1",
+    "domain": "ingestion"
+  },
+  {
+    "q": "A finance source opens its read window only on Sunday at 01:00. How should the extract begin?",
+    "o": [
+      "S3 object-created event",
+      "A scheduled batch extract",
+      "Enhanced fan-out",
+      "Durable consumer checkpoint"
+    ],
+    "a": 1,
+    "e": "A scheduled pull fits a source that publishes one fixed snapshot and exposes no change feed.",
+    "task": "1.1",
+    "domain": "ingestion",
+    "unscored": true
+  },
+  {
+    "q": "An external table still points to a correct root but its newest partition is absent. What should be added?",
+    "o": [
+      "Glue connection",
+      "Register the missing partition",
+      "Glue crawler",
+      "Business catalog entry"
+    ],
+    "a": 1,
+    "e": "A partitioned table can omit physically present files if its catalog lacks the partition.",
+    "task": "2.2",
+    "domain": "storage"
+  },
+  {
+    "q": "Engineers want to keep their Python DAGs and Airflow operators. What should run their schedules?",
+    "o": [
+      "SNS notification",
+      "Step Functions state machine",
+      "MWAA DAG",
+      "SQS dead-letter queue"
+    ],
+    "a": 2,
+    "e": "Managed Airflow supports DAG dependencies, operators and date-based backfill.",
+    "task": "1.3",
+    "domain": "ingestion"
+  },
+  {
+    "q": "Storage grows after current objects expire in a versioned bucket. Which policy needs review?",
+    "o": [
+      "Redshift UNLOAD",
+      "S3 lifecycle transition",
+      "DynamoDB TTL",
+      "Noncurrent-version expiration"
+    ],
+    "a": 3,
+    "e": "In a versioned bucket, retiring current keys alone leaves older versions stored.",
+    "task": "2.3",
+    "domain": "storage"
+  },
+  {
+    "q": "Cold history must stay in the lake but remain queryable from Redshift. Which option fits?",
+    "o": [
+      "DynamoDB keyed access",
+      "Apache Iceberg table",
+      "Federated query",
+      "Redshift Spectrum"
+    ],
+    "a": 3,
+    "e": "Spectrum queries externally stored lake files through a Redshift external schema.",
+    "task": "2.1",
+    "domain": "storage"
+  },
+  {
+    "q": "A retained JSON trail is in the lake and analysts need a one-off SQL investigation. Which option suits it?",
+    "o": [
+      "A point-in-time database snapshot",
+      "Athena over archived trail files",
+      "Application logs in CloudWatch Logs",
+      "CloudTrail S3 data events"
+    ],
+    "a": 1,
+    "e": "SQL over retained trail logs supports retrospective analysis across the selected time range.",
+    "task": "4.4",
+    "domain": "governance",
+    "unscored": true
+  },
+  {
+    "q": "A new account needs the same serverless topology from a pull request. What should describe it?",
+    "o": [
+      "SAM template",
+      "Keyed lookup structure",
+      "Reserved concurrency",
+      "Fixture-based contract test"
+    ],
+    "a": 0,
+    "e": "AWS SAM expresses serverless resources and their event bindings in version-controlled infrastructure.",
+    "task": "1.4",
+    "domain": "ingestion"
+  },
+  {
+    "q": "One malformed row silently becomes zero revenue. Which control should replace that coercion?",
+    "o": [
+      "JDBC connection with restricted network access",
+      "Explicit schema and quarantine",
+      "Validate model output against a schema",
+      "Partitioned Parquet"
+    ],
+    "a": 1,
+    "e": "Retaining invalid rows separately preserves evidence while valid records can proceed.",
+    "task": "1.2",
+    "domain": "ingestion"
+  },
+  {
+    "q": "Results degrade after half a corpus is re-embedded with an incompatible model. What migration is required?",
+    "o": [
+      "Versioned embedding rebuild",
+      "Column-level lineage",
+      "Type 2 dimension",
+      "Access-pattern partition key"
+    ],
+    "a": 0,
+    "e": "Embeddings produced by incompatible models cannot safely share one similarity space.",
+    "task": "2.4",
+    "domain": "storage",
+    "unscored": true
+  },
+  {
+    "q": "A producer wants to revoke access to an approved analytical view without managing exported copies. Which pattern suits it?",
+    "o": [
+      "Region-restricted replication and backup policies",
+      "Amazon Macie discovery",
+      "Governed Redshift data share",
+      "AWS Config history"
+    ],
+    "a": 2,
+    "e": "A data share exposes approved warehouse objects to authorized consumers without exporting a separate file for each one.",
+    "task": "4.5",
+    "domain": "governance",
+    "unscored": true
+  },
+  {
+    "q": "A private JDBC endpoint accepts traffic only from a listed source group. Which configuration must allow the worker?",
+    "o": [
+      "An AWS Organizations service control policy",
+      "Secrets Manager rotation",
+      "Security group rule",
+      "Workload IAM role"
+    ],
+    "a": 2,
+    "e": "Network rules must allow the source and port even with correct authentication.",
+    "task": "4.1",
+    "domain": "governance",
+    "unscored": true
+  },
+  {
+    "q": "A relational source changes endpoints. Which Glue configuration defines its connection details?",
+    "o": [
+      "Register the missing partition",
+      "Business catalog entry",
+      "Glue connection",
+      "Glue crawler"
+    ],
+    "a": 2,
+    "e": "A cataloging job needs connection properties and network access to inspect a JDBC source.",
+    "task": "2.2",
+    "domain": "storage"
+  },
+  {
+    "q": "The ranking service trades exact recall for fast graph-based similarity lookup. Which index is appropriate?",
+    "o": [
+      "Federated query",
+      "HNSW vector index",
+      "DynamoDB keyed access",
+      "Apache Iceberg table"
+    ],
+    "a": 1,
+    "e": "A proximity graph accelerates approximate nearest-neighbor retrieval for embeddings.",
+    "task": "2.1",
+    "domain": "storage"
+  },
+  {
+    "q": "Operations needs visual drill-down by region without writing SQL. What should the data team publish?",
+    "o": [
+      "Preaggregate before the join",
+      "Conditional aggregation or pivot",
+      "QuickSight dashboard",
+      "Windowed moving average"
+    ],
+    "a": 2,
+    "e": "A published dashboard presents repeatable interactive views over an approved dataset.",
+    "task": "3.2",
+    "domain": "operations",
+    "unscored": true
+  },
+  {
+    "q": "The team must prove that replaying a duplicate still yields one row after a code change. Which test provides evidence?",
+    "o": [
+      "Keyed lookup structure",
+      "Reserved concurrency",
+      "Fixture-based contract test",
+      "EFS mount"
+    ],
+    "a": 2,
+    "e": "Known input and expected output expose behavioral regressions before release.",
+    "task": "1.4",
+    "domain": "ingestion",
+    "unscored": true
+  },
+  {
+    "q": "Adding a fraud consumer slows the reporting consumer while writes stay flat. Which Kinesis feature addresses shared read throughput?",
+    "o": [
+      "Bounded exponential backoff with jitter",
+      "Enhanced fan-out",
+      "A conditional write keyed by event ID",
+      "Durable consumer checkpoint"
+    ],
+    "a": 1,
+    "e": "Each registered Kinesis consumer receives dedicated read throughput per shard.",
+    "task": "1.1",
+    "domain": "ingestion"
+  },
+  {
+    "q": "Which service can launch an hourly reconciliation independently of source notifications?",
+    "o": [
+      "EventBridge Scheduler",
+      "SDK paginator",
+      "Athena SQL",
+      "Execution history"
+    ],
+    "a": 0,
+    "e": "A recurring time expression invokes the target for each scheduled interval.",
+    "task": "3.1",
+    "domain": "operations"
+  },
+  {
+    "q": "A warehouse must redact displayed account numbers for support queries. Which presentation policy applies?",
+    "o": [
+      "TLS enforcement",
+      "Customer-managed KMS key policy and caller permission",
+      "An S3 object retention lock",
+      "Dynamic masking"
+    ],
+    "a": 3,
+    "e": "A query-time masking policy changes the presented value for a role while retaining the original for authorized uses.",
+    "task": "4.3",
+    "domain": "governance",
+    "unscored": true
+  },
+  {
+    "q": "A native library reads a shared persistent directory larger than the local cache. What can be mounted?",
+    "o": [
+      "EFS mount",
+      "SAM template",
+      "Fixture-based contract test",
+      "Reserved concurrency"
+    ],
+    "a": 0,
+    "e": "An EFS file system provides shared persistent files across eligible Lambda execution environments.",
+    "task": "1.4",
+    "domain": "ingestion"
+  },
+  {
+    "q": "A service team needs inspectable branches and per-step retries without running Airflow. Which orchestrator fits?",
+    "o": [
+      "Step Functions state machine",
+      "MWAA DAG",
+      "SQS dead-letter queue",
+      "SNS notification"
+    ],
+    "a": 0,
+    "e": "A managed state machine represents branches, retries and waits without holding a worker open.",
+    "task": "1.3",
+    "domain": "ingestion"
+  },
+  {
+    "q": "Quality reviewers need examples from every payment method regardless of popularity. How should they sample?",
+    "o": [
+      "Stratified sampling",
+      "Split or salt the hot key",
+      "Completeness rule",
+      "Uniqueness rule"
+    ],
+    "a": 0,
+    "e": "Sampling within groups preserves visibility into rare populations that random selection can miss.",
+    "task": "3.4",
+    "domain": "operations"
+  }
+]

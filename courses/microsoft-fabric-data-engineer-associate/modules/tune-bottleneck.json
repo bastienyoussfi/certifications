@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which maintenance operation addresses file-open overhead on a Delta table?",
+    "o": [
+      "KQL query plan and time filtering",
+      "Delta file compaction",
+      "Eventstream throughput and destination diagnostics",
+      "Filter and project early"
+    ],
+    "a": 1,
+    "e": "Benchmark an equivalent partition before and after compaction to keep the result comparable.",
+    "task": "3.3",
+    "domain": "operations"
+  },
+  {
+    "q": "Which diagnosis fits one overloaded shuffle partition while most tasks finish early?",
+    "o": [
+      "Measured copy parallelism",
+      "Spark skew remediation",
+      "KQL query plan and time filtering",
+      "Eventstream throughput and destination diagnostics"
+    ],
+    "a": 1,
+    "e": "A hot shuffle partition can be treated with an appropriate repartitioning or skew-aware strategy.",
+    "task": "3.3",
+    "domain": "operations"
+  },
+  {
+    "q": "A source and sink have spare throughput while independent copies run serially. Which tuning change should be benchmarked?",
+    "o": [
+      "Spark skew remediation",
+      "Measured copy parallelism",
+      "Eventstream throughput and destination diagnostics",
+      "KQL query plan and time filtering"
+    ],
+    "a": 1,
+    "e": "Copy concurrency can raise throughput until the source, destination or capacity becomes the limit.",
+    "task": "3.3",
+    "domain": "operations"
+  }
+]

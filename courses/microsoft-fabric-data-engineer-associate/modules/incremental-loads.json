@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What prevents a duplicate older revision from replacing a newer row?",
+    "o": [
+      "Full refresh",
+      "Commit target before advancing the checkpoint",
+      "Version-aware merge",
+      "Type 2 dimension"
+    ],
+    "a": 2,
+    "e": "Compare the incoming revision with the durable revision for the same key. Arrival order alone can regress the row.",
+    "task": "2.1",
+    "domain": "ingestion"
+  },
+  {
+    "q": "Which dimension preserves the attribute that applied when a fact occurred?",
+    "o": [
+      "Commit target before advancing the checkpoint",
+      "Type 2 dimension",
+      "Inferred or unknown dimension member",
+      "Change-position checkpoint"
+    ],
+    "a": 1,
+    "e": "A versioned dimension preserves attributes and their validity intervals for historical joins.",
+    "task": "2.1",
+    "domain": "ingestion"
+  },
+  {
+    "q": "Which commit rule lets a failed load replay its input safely?",
+    "o": [
+      "Commit target before advancing the checkpoint",
+      "Change-position checkpoint",
+      "Version-aware merge",
+      "Inferred or unknown dimension member"
+    ],
+    "a": 0,
+    "e": "A checkpoint must describe durable destination state so a failed write remains replayable.",
+    "task": "2.1",
+    "domain": "ingestion"
+  }
+]

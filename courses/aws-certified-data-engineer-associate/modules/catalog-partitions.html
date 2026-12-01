@@ -1,0 +1,25 @@
+<h2 id="task-2-2">Keep catalog metadata aligned with physical data</h2>
+<p>A lake contains yesterday&#x27;s files yet its query returns no new rows. Inspect the location, schema, partition listing and reader&#x27;s permissions independently. A crawler updates technical metadata. A business catalog adds ownership, definitions and discovery; neither grants an engine the ability to read an inaccessible object by itself.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>Glue crawler</dt><dd>A crawler examines reachable data and writes inferred technical metadata to the Glue Data Catalog.</dd>
+<dt>Register the missing partition</dt><dd>A partitioned table can omit physically present files if its catalog lacks the partition.</dd>
+<dt>Glue connection</dt><dd>A cataloging job needs connection properties and network access to inspect a JDBC source.</dd>
+<dt>Business catalog entry</dt><dd>Definitions, an owner and subscription context help consumers locate the approved business asset.</dd>
+</dl>
+<h3 id="guide-scope">Practise each AWS skill</h3>
+<p>These references use the skill numbers in the AWS guide.</p>
+<ol>
+<li id="skill-2-2-1"><strong>2.2.1</strong> · Query a Glue-registered external table and trace a result back to its physical data location.</li>
+<li id="skill-2-2-2"><strong>2.2.2</strong> · Let two engines reference the same metastore definition, then inspect their schema view after an approved change.</li>
+<li id="skill-2-2-3"><strong>2.2.3</strong> · Run discovery against a representative subset and review an inferred column type before exposing it to readers.</li>
+<li id="skill-2-2-4"><strong>2.2.4</strong> · Add a dated S3 partition and compare a physical listing with the catalog&#x27;s visible partitions.</li>
+<li id="skill-2-2-5"><strong>2.2.5</strong> · Test a crawler connection using its runtime identity and network path before starting full discovery.</li>
+<li id="skill-2-2-6"><strong>2.2.6</strong> · Publish an asset with an owner, glossary term and access contact in a business catalog.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain2.html#data-engineer-associate-01-domain2-task2">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>A partition directory exists, yet its rows appear only when an engineer queries the precise object path. A steward can find the dataset in the business catalog. What should change?</p>
+<details><summary>Check your reasoning</summary><p>Verify the external table location and register the missing partition or repair discovery. The steward&#x27;s entry explains ownership and access requests. Its existence cannot update the engine&#x27;s partition metadata by itself.</p></details>
+<p><a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=5186s">DEA-C01 recording · 1:26:26</a></p></section>
+<p>Related lesson in Data Engineer Associate · <a href="/courses/databricks-data-engineer-associate/modules/unity-catalog">Unity Catalog</a>.</p>

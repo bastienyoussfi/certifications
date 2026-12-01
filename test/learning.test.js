@@ -301,6 +301,7 @@ test('a new course package automatically supplies library, lesson, quiz, mock an
     id,
     title: 'Sample certification',
     shortTitle: 'Sample',
+    transcriptReview: undefined,
     domains: { basics: 'Basics' },
     modules: [entry],
     exams: [{ id: 'trial', title: 'Trial exam', description: 'Check your knowledge.', minutes: 5 }],

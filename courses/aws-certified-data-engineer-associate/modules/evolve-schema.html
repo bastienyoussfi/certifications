@@ -1,0 +1,25 @@
+<h2 id="task-2-4">Evolve schemas without losing history or lineage</h2>
+<p>A customer tier can change after a purchase. Decide whether an analyst needs the tier at purchase time or today&#x27;s tier. Preserve effective dates when historical reporting matters. Trace a derived column to its source and transformation version before changing its type. In embedding pipelines, keep model version and distance metric with the index.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>Type 2 dimension</dt><dd>Versioned rows with validity intervals preserve the attribute value that applied at an event time.</dd>
+<dt>Access-pattern partition key</dt><dd>Distributing frequently accessed keys reduces hot partitions and supports the intended queries.</dd>
+<dt>Column-level lineage</dt><dd>Tracing an output field to its source expressions identifies affected consumers of a schema change.</dd>
+<dt>Versioned embedding rebuild</dt><dd>Embeddings produced by incompatible models cannot safely share one similarity space.</dd>
+</dl>
+<h3 id="guide-scope">Practise each AWS skill</h3>
+<p>These references use the skill numbers in the AWS guide.</p>
+<ol>
+<li id="skill-2-4-1"><strong>2.4.1</strong> · Choose a star schema for warehouse analytics and a key schema for operational lookup, then govern permitted access.</li>
+<li id="skill-2-4-2"><strong>2.4.2</strong> · Handle an optional new field and a breaking type change separately at ingestion and in dependent consumers.</li>
+<li id="skill-2-4-3"><strong>2.4.3</strong> · Inspect conversion output for one incompatible source type before starting a heterogeneous database migration.</li>
+<li id="skill-2-4-4"><strong>2.4.4</strong> · Trace one derived business field to its input, transformation revision and downstream readers.</li>
+<li id="skill-2-4-5"><strong>2.4.5</strong> · Choose a partition predicate, sort order and compression scheme using an actual query and storage measurement.</li>
+<li id="skill-2-4-6"><strong>2.4.6</strong> · Version the embedding model and metric with each index, and test a familiar semantic query after rebuilding.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain2.html#data-engineer-associate-01-domain2-task4">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>The same invoice&#x27;s history points to different customer regions after an overnight refresh. Which join would let the report reproduce the region recorded when the sale occurred?</p>
+<details><summary>Check your reasoning</summary><p>Maintain nonoverlapping effective intervals per customer and join on both customer key and sale timestamp. Check interval boundaries and one-row-per-invoice grain before summing money.</p></details>
+<p><a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=6093s">DEA-C01 recording · 1:41:33</a></p></section>
+<p>Related lesson in Fabric Data Engineer Associate · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/incremental-loads">Load new and changed records safely</a>.</p>

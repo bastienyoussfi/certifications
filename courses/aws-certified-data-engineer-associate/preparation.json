@@ -1,0 +1,133 @@
+{
+  "label": "DEA-C01",
+  "published": "2026-12-01",
+  "summary": "Build a DEA-C01 study plan around event replay, storage selection and quality gates. Use the local ledger lab and two weighted AWS practice papers to check progress.",
+  "introduction": "Start with a late or repeated shipment event. Trace it through ingestion, a queryable store and quality checks before deciding how to govern its output.",
+  "startingPoint": "Open the recording map, choose an unfamiliar task and solve its case before revealing the answer.",
+  "schedule": "Each practice paper has 65 questions in 130 minutes, including 50 scored and 15 unscored items, matching the published AWS format. Complete the local labs between your first and second papers.",
+  "resources": "Use the dated provider outline for scope and the timestamped recording to review the explanation.",
+  "review": "For each error, record the evidence that changes the design choice. Find the corresponding item on the second paper and explain your decision before submitting.",
+  "practiceIntro": "Work three DEA-C01 cases on replay-safe AWS ingestion, an operational lookup versus a lake query, and a balanced batch with duplicate invoices.",
+  "steps": [
+    {
+      "module": "capture-events",
+      "title": "Capture a feed you can replay",
+      "body": "Simulate an interruption after the first durable event and inspect the ledger after replay."
+    },
+    {
+      "module": "choose-storage",
+      "title": "Match storage to the query and update pattern",
+      "body": "Write down a point read and a historical analytical query. Choose a store and access path for each."
+    },
+    {
+      "module": "quality-gates",
+      "title": "Keep bad records from quietly reaching consumers",
+      "body": "Run the balanced-batch lab, repair its two defects and prove that both assertions pass."
+    }
+  ],
+  "cases": [
+    {
+      "module": "capture-events",
+      "topic": "Capture a feed you can replay",
+      "question": "A carrier redelivers one file under a new object name. The event IDs inside have not changed. Which write keeps the freight balance correct?",
+      "options": [
+        "Skip all events for a parcel already seen",
+        "Apply each immutable event ID once at the destination",
+        "Advance the reader position before opening the file"
+      ],
+      "answer": 1,
+      "reason": "The event identifies the business effect independently of the object name. Distinct adjustments for the same parcel still apply.",
+      "variant": "A genuine correction arrives for the same parcel with a new event ID. It should change the balance once.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "choose-storage",
+      "topic": "Match storage to the query and update pattern",
+      "question": "One customer wants a current shipment by ID. Another scans several years of shipments from S3 using an existing Redshift cluster. Which pair matches these paths?",
+      "options": [
+        "DynamoDB point read and Redshift Spectrum",
+        "One unpartitioned text scan for both clients",
+        "An approximate vector index for both clients"
+      ],
+      "answer": 0,
+      "reason": "The API knows a precise key. Spectrum lets Redshift query external lake data without loading every historical record into the warehouse.",
+      "variant": "If the second workload needs fresh rows from an operational database, revisit federation and its impact on that source.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "quality-gates",
+      "topic": "Keep bad records from quietly reaching consumers",
+      "question": "A reconciliation expects 400 invoices and receives 400. One invoice appears twice, and another never arrived. Which comparison exposes both discrepancies?",
+      "options": [
+        "Match the two row counts",
+        "Count populated invoice dates",
+        "Compare business-key sets and duplicate counts against the source"
+      ],
+      "answer": 2,
+      "reason": "Checking set differences finds the missing key. Counting repeats finds the replacement duplicate that hid the discrepancy.",
+      "variant": "An invoice may have several revisions. Define whether the key includes a revision before enforcing uniqueness.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-01",
+    "reviewed": "2026-12-01",
+    "scope": "Independent study materials and practice papers.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "DEA-C01 exam format and domain weights",
+    "summary": "Each practice paper has 65 questions in 130 minutes, including 50 scored and 15 unscored items, matching the published AWS format.",
+    "heading": "Practice a data engineering decision",
+    "intro": "Start with a late or repeated shipment event. Trace it through ingestion, a queryable store and quality checks before deciding how to govern its output.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How much time is available for DEA-C01?",
+        "answer": "Each practice paper has 65 questions in 130 minutes, including 50 scored and 15 unscored items, matching the published AWS format.",
+        "sourceLabel": "Provider exam details",
+        "url": "https://aws.amazon.com/certification/certified-data-engineer-associate/"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the DEA-C01 domains weighted?",
+        "answer": "Ingestion and transformation 34%, data store management 26%, data operations and support 22%, data security and governance 18%.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html"
+      }
+    ],
+    "steps": [
+      {
+        "module": "capture-events",
+        "heading": "Capture a feed you can replay",
+        "body": "Simulate an interruption after the first durable event and inspect the ledger after replay."
+      },
+      {
+        "module": "choose-storage",
+        "heading": "Match storage to the query and update pattern",
+        "body": "Write down a point read and a historical analytical query. Choose a store and access path for each."
+      },
+      {
+        "module": "quality-gates",
+        "heading": "Keep bad records from quietly reaching consumers",
+        "body": "Run the balanced-batch lab, repair its two defects and prove that both assertions pass."
+      }
+    ],
+    "worked": {
+      "title": "Capture a feed you can replay",
+      "prompt": "A carrier redelivers one file under a new object name. The event IDs inside have not changed. Which write keeps the freight balance correct?",
+      "answer": "The event identifies the business effect independently of the object name. Distinct adjustments for the same parcel still apply."
+    }
+  }
+}

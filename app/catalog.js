@@ -172,6 +172,15 @@ function loadCourse(folder, directoryName) {
   }
   course.modules = activities(course.modules, 'modules');
   course.exams = activities(course.exams ?? [], 'exams');
+  if (course.transcriptReview !== undefined) {
+    const review = course.transcriptReview;
+    assert(review && hasText(review.edition) && slug.test(review.anchor) &&
+      course.sources.some(source => source.official) &&
+      course.sources.some(source => source.url === review.recording) &&
+      /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(review.recording) &&
+      course.modules[0].body.includes('id="' + review.anchor + '"'),
+      'Invalid certification transcript review in ' + folder);
+  }
   course.quizCount = course.modules.reduce((total, entry) => total + entry.questions.length, 0);
   course.preparation = loadPreparation(folder, course);
   return course;

@@ -1,0 +1,23 @@
+<h2 id="task-1-2">Promote a reviewed Fabric change</h2>
+<p>A team maintains a warehouse and its orchestration items in dev, test and production. Sync supported item definitions with Git and review diffs. Use a SQL database project to validate schema references before promoting changes. A deployment stage needs its own connections and bindings. Validate stage-specific settings with one bounded read after promotion.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>Workspace Git integration</dt><dd>Git captures supported item definitions and provides branches, history and review.</dd>
+<dt>SQL database project</dt><dd>A project represents schema as source and validates dependent SQL objects in a build.</dd>
+<dt>Fabric deployment pipeline</dt><dd>Deployment stages compare and promote supported artifacts between assigned workspaces.</dd>
+<dt>Stage-specific binding</dt><dd>A target item must point to the data and connection intended for its environment.</dd>
+<dt>Isolated development workspace</dt><dd>A separate workspace contains unfinished changes while they are reviewed.</dd>
+</dl>
+<h3 id="guide-scope">Practise each Microsoft skill</h3>
+<p>These local references follow the Microsoft bullet order within this skills group.</p>
+<ol>
+<li id="skill-1-2-1"><strong>1.2.1</strong> · Sync a supported item to a feature branch, review a change and identify the revision promoted to the shared workspace.</li>
+<li id="skill-1-2-2"><strong>1.2.2</strong> · Build a SQL database project containing a renamed column and a dependent view; identify the unresolved reference.</li>
+<li id="skill-1-2-3"><strong>1.2.3</strong> · Assign environments to deployment stages and test the target workspace&#x27;s connections after promotion.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700#implement-lifecycle-management-in-fabric">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>A reviewed warehouse definition deploys cleanly but reads test customers in production. Which release evidence would have exposed the mistake?</p>
+<details><summary>Check your reasoning</summary><p>Validate target-specific connections, bindings and supported deployment rules. Run a small read using a known production identifier after promotion. A successful schema build verifies definitions, not the environment behind each connection.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mkPnRAnD1mA&amp;t=822s">DP-700 recording · 13:42</a></p></section>
+<p>Related lesson in Data Engineer Associate · <a href="/courses/databricks-data-engineer-associate/modules/version-control">Version control and CI/CD</a>.</p>

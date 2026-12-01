@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What moves retained objects from Standard into a lower-cost storage class on a schedule?",
+    "o": [
+      "DynamoDB TTL",
+      "Redshift UNLOAD",
+      "Noncurrent-version expiration",
+      "S3 lifecycle transition"
+    ],
+    "a": 3,
+    "e": "A transition determines how the retained bytes are stored. Test the chosen class against the recovery deadline.",
+    "task": "2.3",
+    "domain": "storage"
+  },
+  {
+    "q": "A versioned bucket still contains historical personal data after current objects expire. Which rule addresses the residual versions?",
+    "o": [
+      "Redshift UNLOAD",
+      "DynamoDB TTL",
+      "S3 lifecycle transition",
+      "Noncurrent-version expiration"
+    ],
+    "a": 3,
+    "e": "In a versioned bucket, retiring current keys alone leaves older versions stored.",
+    "task": "2.3",
+    "domain": "storage"
+  },
+  {
+    "q": "Which operation writes a warehouse query result back to the lake?",
+    "o": [
+      "DynamoDB TTL",
+      "S3 lifecycle transition",
+      "Redshift UNLOAD",
+      "Noncurrent-version expiration"
+    ],
+    "a": 2,
+    "e": "UNLOAD exports a query result from Redshift to S3 for retention or downstream use.",
+    "task": "2.3",
+    "domain": "storage"
+  }
+]

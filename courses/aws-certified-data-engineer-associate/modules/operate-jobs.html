@@ -1,0 +1,29 @@
+<h2 id="task-3-1">Automate a recoverable processing run</h2>
+<p>An hourly price import runs from an EventBridge schedule. Capture the scheduled interval separately from the wall clock so late retries read the same input. Carry the interval, source revision and attempt through the workflow. Use SDK pagination when listing inputs and record the precise job run ID when polling a managed transform.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>EventBridge Scheduler</dt><dd>A recurring time expression invokes the target for each scheduled interval.</dd>
+<dt>SDK paginator</dt><dd>Paginated list responses require subsequent requests to enumerate every matching resource.</dd>
+<dt>Execution history</dt><dd>The attempt&#x27;s input, transitions and failing step identify the repair boundary.</dd>
+<dt>Athena SQL</dt><dd>Ad hoc SQL over cataloged lake files can verify a prepared dataset without provisioning a cluster.</dd>
+</dl>
+<h3 id="guide-scope">Practise each AWS skill</h3>
+<p>These references use the skill numbers in the AWS guide.</p>
+<ol>
+<li id="skill-3-1-1"><strong>3.1.1</strong> · Draw a scheduled state machine and an Airflow backfill; identify which best supports the operational recovery contract.</li>
+<li id="skill-3-1-2"><strong>3.1.2</strong> · Isolate the first failed state or DAG task, inspect its exact inputs and verify which outputs already committed.</li>
+<li id="skill-3-1-3"><strong>3.1.3</strong> · Use the SDK&#x27;s paginator to enumerate a large prefix; verify the last page and avoid repeating committed writes.</li>
+<li id="skill-3-1-4"><strong>3.1.4</strong> · Choose Glue, EMR or Redshift for a transform based on existing compute, data location and language requirements.</li>
+<li id="skill-3-1-5"><strong>3.1.5</strong> · Handle a breaking API version and rate-limited pagination while keeping the consumer&#x27;s persisted contract stable.</li>
+<li id="skill-3-1-6"><strong>3.1.6</strong> · Profile raw input in DataBrew or Unified Studio before committing a recipe that changes types and removes rows.</li>
+<li id="skill-3-1-7"><strong>3.1.7</strong> · Query one expected partition with Athena to distinguish an inaccessible file from genuinely empty output.</li>
+<li id="skill-3-1-8"><strong>3.1.8</strong> · Use Lambda for a bounded event action and define its timeout, retry ceiling and deduplication key.</li>
+<li id="skill-3-1-9"><strong>3.1.9</strong> · Schedule a run or trigger on an arrival based on the real dependency and record the logical processing interval.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain3.html#data-engineer-associate-01-domain3-task1">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>An operator wants to rerun yesterday&#x27;s failed region. The workflow currently constructs its prefix from the wall clock. What should be captured before attempting recovery?</p>
+<details><summary>Check your reasoning</summary><p>Capture the original input interval, region and source revision and pass them explicitly. Inspect the failed state and its side effects, then rerun the incomplete work using the original input.</p></details>
+<p><a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=7128s">DEA-C01 recording · 1:58:48</a></p></section>
+<p>Related recording chapters: <a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=7599s">2:06:39</a>.</p>
+<p>Related lesson in Fabric Data Engineer Associate · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/repair-stage">Diagnose the first failing Fabric item</a>.</p>

@@ -1,0 +1,23 @@
+<h2 id="task-1-4">Design a parameterized orchestration</h2>
+<p>A supplier drops one manifest per region. Pass its exact path and logical date to a pipeline that coordinates copy, notebook validation and publication. Use activity dependencies for success and failure branches. Set a retry policy only where replay is safe, and attach an idempotency key before enabling an event trigger that may deliver duplicates.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>Pipeline activity dependency</dt><dd>A pipeline expresses ordering and branching across copy, notebook and other activities.</dd>
+<dt>Notebook parameter</dt><dd>A parameter cell allows one notebook implementation to process different dates or inputs.</dd>
+<dt>Event-based trigger</dt><dd>An arrival event starts processing when an irregular input becomes available.</dd>
+<dt>Schedule trigger</dt><dd>A schedule expresses a time-based business dependency independently of file events.</dd>
+<dt>Dynamic expression</dt><dd>Expressions can derive activity inputs from pipeline parameters or preceding outputs.</dd>
+</dl>
+<h3 id="guide-scope">Practise each Microsoft skill</h3>
+<p>These local references follow the Microsoft bullet order within this skills group.</p>
+<ol>
+<li id="skill-1-4-1"><strong>1.4.1</strong> · Choose a pipeline for cross-item dependencies and a notebook for code-heavy transformation; specify where each receives input.</li>
+<li id="skill-1-4-2"><strong>1.4.2</strong> · Compare a fixed daily reconciliation with a manifest-arrival job and attach the appropriate trigger to each.</li>
+<li id="skill-1-4-3"><strong>1.4.3</strong> · Pass a partition name from a trigger through a pipeline expression into a notebook parameter; prove a retry reads the same input.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700#orchestrate-processes">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>A supplier delivers two manifests on one day. The notebook reads a path derived from today&#x27;s date, so the second run reprocesses the first. What should the trigger pass?</p>
+<details><summary>Check your reasoning</summary><p>Pass the manifest path and logical source identifier through the pipeline into the notebook. Use those parameters for reads and a durable run key so each arrival selects its own input.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mkPnRAnD1mA&amp;t=1094s">DP-700 recording · 18:14</a></p></section>
+<p>Related lesson in AWS Data Engineer – Associate · <a href="/courses/aws-certified-data-engineer-associate/modules/coordinate-loads">Coordinate retries and dependent loads</a>.</p>

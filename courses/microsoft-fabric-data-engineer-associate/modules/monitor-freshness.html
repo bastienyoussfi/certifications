@@ -1,0 +1,24 @@
+<h2 id="task-3-1">Follow freshness from landing to report</h2>
+<p>A pipeline is green but the dashboard still shows yesterday&#x27;s sales. Compare source availability, ingestion run, transformation output and semantic model refresh separately. Keep the latest business timestamp and expected row count for each stage. The first stage whose evidence falls behind identifies the operator and the appropriate alert.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>Fabric Monitor hub</dt><dd>The hub lists supported item runs and their statuses across the workspaces visible to the user.</dd>
+<dt>Semantic model refresh history</dt><dd>A completed upstream load does not establish that the consumer model refreshed its data.</dd>
+<dt>Business timestamp freshness</dt><dd>The newest source timestamp in output reveals staleness even when a run technically succeeds.</dd>
+<dt>Activity output and row counts</dt><dd>Activity metrics show how much data moved at a specific pipeline stage.</dd>
+<dt>Threshold alert with an owner</dt><dd>A monitored condition needs a clear threshold and recipient who can investigate.</dd>
+</dl>
+<h3 id="guide-scope">Practise each Microsoft skill</h3>
+<p>These local references follow the Microsoft bullet order within this skills group.</p>
+<ol>
+<li id="skill-3-1-1"><strong>3.1.1</strong> · Compare the newest source record, successfully copied record and expected freshness threshold for one ingestion.</li>
+<li id="skill-3-1-2"><strong>3.1.2</strong> · Check row counts before and after the transform, then trace one rejection back to its input identifier.</li>
+<li id="skill-3-1-3"><strong>3.1.3</strong> · Verify the actual semantic model refresh time and status after a source load succeeds.</li>
+<li id="skill-3-1-4"><strong>3.1.4</strong> · Name an owner, threshold and notification route for a slow or stale pipeline; test using a controlled breach.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700#monitor-fabric-items">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>A copy reports 10,000 rows, the warehouse maximum event date is today, and an import-mode report shows yesterday. Which team has the next diagnostic?</p>
+<details><summary>Check your reasoning</summary><p>Inspect the semantic model&#x27;s refresh history, source binding and last successful refresh. Compare its refresh time with the arrival of today&#x27;s rows before asking ingestion to replay a healthy load.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mkPnRAnD1mA&amp;t=3770s">DP-700 recording · 1:02:50</a></p></section>
+<p>Related lesson in AWS Data Engineer – Associate · <a href="/courses/aws-certified-data-engineer-associate/modules/diagnose-lag">Trace a delay to the responsible stage</a>.</p>

@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which rule detects repeated invoice IDs even if the total input row count is unchanged?",
+    "o": [
+      "Split or salt the hot key",
+      "Stratified sampling",
+      "Completeness rule",
+      "Uniqueness rule"
+    ],
+    "a": 3,
+    "e": "Group by the invoice key and inspect repeated keys. An unchanged total can conceal one missing and one repeated invoice.",
+    "task": "3.4",
+    "domain": "operations"
+  },
+  {
+    "q": "Which assertion detects mandatory values missing from a complete-looking file?",
+    "o": [
+      "Completeness rule",
+      "Uniqueness rule",
+      "Split or salt the hot key",
+      "Stratified sampling"
+    ],
+    "a": 0,
+    "e": "A non-null or non-empty check measures whether a required field is present.",
+    "task": "3.4",
+    "domain": "operations"
+  },
+  {
+    "q": "A uniform sample almost never inspects the smallest region. Which strategy should replace it?",
+    "o": [
+      "Stratified sampling",
+      "Split or salt the hot key",
+      "Completeness rule",
+      "Uniqueness rule"
+    ],
+    "a": 0,
+    "e": "Sampling within groups preserves visibility into rare populations that random selection can miss.",
+    "task": "3.4",
+    "domain": "operations"
+  }
+]

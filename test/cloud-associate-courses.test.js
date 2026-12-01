@@ -4,6 +4,10 @@ import { loadCatalog } from '../app/catalog.js';
 
 const catalog = loadCatalog();
 const courses = [
+  { id: 'aws-certified-data-engineer-associate', minutes: 130, unscored: 15,
+    topics: [4, 4, 4, 5], scored: [17, 13, 11, 9] },
+  { id: 'microsoft-fabric-data-engineer-associate', minutes: 100, unscored: 0,
+    topics: [4, 3, 3], scored: [17, 17, 16] },
   { id: 'aws-certified-devops-engineer-professional', minutes: 180, unscored: 10,
     topics: [4, 3, 3, 3, 3, 3], scored: [14, 11, 10, 10, 9, 11] },
   { id: 'microsoft-azure-solutions-architect-expert', minutes: 100, unscored: 0,

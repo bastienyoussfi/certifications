@@ -1,0 +1,27 @@
+<h2 id="task-3-2">Diagnose the first failing Fabric item</h2>
+<p>A run fails after a source changes its numeric type. Inspect the failed activity&#x27;s output, then the underlying engine&#x27;s diagnostic. A dataflow Applied Step, Spark exception, Eventhouse ingestion failure, eventstream destination error and T-SQL statement each point to a different repair. Preserve one rejected input and rerun a bounded interval after fixing the contract.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>Failed activity output</dt><dd>The first failed activity reveals its error code, parameters and upstream dependencies.</dd>
+<dt>Dataflow applied step diagnostics</dt><dd>Following the applied steps identifies the transformation and type conversion that failed.</dd>
+<dt>Notebook exception and Spark logs</dt><dd>Notebook output and Spark diagnostics expose failing cells, tasks and executor errors.</dd>
+<dt>Eventhouse ingestion failures</dt><dd>Ingestion errors can identify rejected payloads, incompatible mappings and schema mismatches.</dd>
+<dt>Eventstream source and destination status</dt><dd>Stream component health isolates connection, transformation and destination problems.</dd>
+<dt>T-SQL error details</dt><dd>The failing statement and SQL engine message identify schema, permission or conversion problems in relational execution.</dd>
+</dl>
+<h3 id="guide-scope">Practise each Microsoft skill</h3>
+<p>These local references follow the Microsoft bullet order within this skills group.</p>
+<ol>
+<li id="skill-3-2-1"><strong>3.2.1</strong> · Find the first failing pipeline activity and inspect its resolved inputs before rerunning the whole pipeline.</li>
+<li id="skill-3-2-2"><strong>3.2.2</strong> · Walk a failed dataflow through Applied Steps and reproduce its first invalid conversion with one source row.</li>
+<li id="skill-3-2-3"><strong>3.2.3</strong> · Read the failing notebook cell and its Spark driver or executor diagnostics to locate the first causal exception.</li>
+<li id="skill-3-2-4"><strong>3.2.4</strong> · Look up rejected Eventhouse ingestion using the correct database, table, time window and mapping.</li>
+<li id="skill-3-2-5"><strong>3.2.5</strong> · Compare eventstream source health with destination status to isolate the branch that stopped delivering.</li>
+<li id="skill-3-2-6"><strong>3.2.6</strong> · Inspect the exact T-SQL error and statement and retry a bounded sample once the schema or permissions are corrected.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700#identify-and-resolve-errors">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>A pipeline reports a successful send to Eventhouse while a KQL table remains empty. Which records distinguish rejected payloads from a query against the wrong table?</p>
+<details><summary>Check your reasoning</summary><p>Check the database, target table and mapping on the destination. Inspect ingestion failures for a matching request and try a bounded query on the intended table. Only replay after identifying where the records stopped.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mkPnRAnD1mA&amp;t=3468s">DP-700 recording · 57:48</a></p></section>
+<p>Related lesson in AWS Data Engineer – Associate · <a href="/courses/aws-certified-data-engineer-associate/modules/operate-jobs">Automate a recoverable processing run</a>.</p>

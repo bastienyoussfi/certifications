@@ -1,0 +1,26 @@
+<h2 id="task-4-5">Share governed data across organizational boundaries</h2>
+<p>A partner needs approved aggregates in one region. Inventory who can subscribe, what can leave, and where backups and replicas land. Use a discoverer to flag sensitive objects, then enforce permissions and location policies separately. Retain configuration history to explain when a control changed.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>Amazon Macie discovery</dt><dd>Discovery jobs identify potential sensitive data in S3 objects for classification and follow-up.</dd>
+<dt>Region-restricted replication and backup policies</dt><dd>Locations of copies and backups matter when processing or storage is limited to approved regions.</dd>
+<dt>AWS Config history</dt><dd>Configuration history shows how a recorded resource&#x27;s settings changed over time.</dd>
+<dt>Governed Redshift data share</dt><dd>A data share exposes approved warehouse objects to authorized consumers without exporting a separate file for each one.</dd>
+</dl>
+<h3 id="guide-scope">Practise each AWS skill</h3>
+<p>These references use the skill numbers in the AWS guide.</p>
+<ol>
+<li id="skill-4-5-1"><strong>4.5.1</strong> · Grant a consumer access to a specific Redshift data share and prove that unrelated tables remain inaccessible.</li>
+<li id="skill-4-5-2"><strong>4.5.2</strong> · Turn a Macie finding into a reviewed classification and a Lake Formation restriction on the governed reader path.</li>
+<li id="skill-4-5-3"><strong>4.5.3</strong> · Inspect replication and backup targets, including default copies created outside the primary Region.</li>
+<li id="skill-4-5-4"><strong>4.5.4</strong> · Use AWS Config history to reconstruct when the resource stopped satisfying its approved configuration.</li>
+<li id="skill-4-5-5"><strong>4.5.5</strong> · Trace all copies and processing locations against the allowed jurisdiction before approving distribution.</li>
+<li id="skill-4-5-6"><strong>4.5.6</strong> · Review a SageMaker Catalog subscription from request to project approval and verify the resulting consumer permissions.</li>
+<li id="skill-4-5-7"><strong>4.5.7</strong> · Define the producer, steward, consumer and revocation path for a published data product.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain4.html#data-engineer-associate-01-domain4-task5">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>A curated share remains in the approved region, but an automatic disaster-recovery copy crosses the boundary. Which evidence should the data owner bring to review?</p>
+<details><summary>Check your reasoning</summary><p>Inventory share consumers and every backup or replication destination. Check the effective regional policy and configuration history, then verify the approved recovery design with a restore in an allowed location.</p></details>
+<p><a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=11960s">DEA-C01 recording · 3:19:20</a></p></section>
+<p>Related lesson in Data Engineer Associate · <a href="/courses/databricks-data-engineer-associate/modules/unity-catalog">Unity Catalog</a>.</p>

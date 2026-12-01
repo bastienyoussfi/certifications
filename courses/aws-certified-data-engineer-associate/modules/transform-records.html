@@ -1,0 +1,31 @@
+<h2 id="task-1-2">Choose a transformation for the data shape</h2>
+<p>A claims feed arrives as CSV plus free-text notes. Parse the structured fields with an explicit schema and quarantine invalid values alongside their source keys. Convert repeated analytical reads to compressed columnar files. If an LLM classifies a note, validate its structured output against an allowed vocabulary and route uncertain cases to review.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>Partitioned Parquet</dt><dd>Columnar reads and pruning reduce bytes scanned when predicates match the layout.</dd>
+<dt>Glue Spark job</dt><dd>Distributed transformation fits a large join that exceeds a single function&#x27;s runtime and memory.</dd>
+<dt>Explicit schema and quarantine</dt><dd>Retaining invalid rows separately preserves evidence while valid records can proceed.</dd>
+<dt>JDBC connection with restricted network access</dt><dd>The driver, endpoint routing and read permissions must all allow the relational extract.</dd>
+<dt>Validate model output against a schema</dt><dd>Generated labels can be malformed or outside the contract even when the API call succeeds.</dd>
+</dl>
+<h3 id="guide-scope">Practise each AWS skill</h3>
+<p>These references use the skill numbers in the AWS guide.</p>
+<ol>
+<li id="skill-1-2-1"><strong>1.2.1</strong> · Measure CPU, memory and startup overhead on a containerized transform before changing task or pod size.</li>
+<li id="skill-1-2-2"><strong>1.2.2</strong> · Check a JDBC or ODBC driver, route and authenticated read using a single-row query.</li>
+<li id="skill-1-2-3"><strong>1.2.3</strong> · Join a reference snapshot to events as of the event time, then inspect unmatched and multiply matched records.</li>
+<li id="skill-1-2-4"><strong>1.2.4</strong> · Compare cost per successful partition before and after pruning input or changing compute.</li>
+<li id="skill-1-2-5"><strong>1.2.5</strong> · Choose among a bounded Lambda transform, distributed Glue or EMR and warehouse SQL using job size and dependencies.</li>
+<li id="skill-1-2-6"><strong>1.2.6</strong> · Convert a known CSV sample to typed columnar output and reconcile nulls, numeric precision and row count.</li>
+<li id="skill-1-2-7"><strong>1.2.7</strong> · Identify the slowest Spark task or the first rejected record before deciding whether the fault is skew or invalid input.</li>
+<li id="skill-1-2-8"><strong>1.2.8</strong> · Sketch an authenticated, paginated endpoint for serving a curated dataset and define its response version.</li>
+<li id="skill-1-2-9"><strong>1.2.9</strong> · Characterize the daily volume, peak arrival rate and schema diversity of a mixed telemetry feed.</li>
+<li id="skill-1-2-10"><strong>1.2.10</strong> · Validate one structured LLM output against a schema; record model version and route a failing label for review.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html#data-engineer-associate-01-domain1-task2">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>A Spark job spends most of its time on one partition. Its output also contains malformed note classifications. Which two measurements tell you whether the fixes work?</p>
+<details><summary>Check your reasoning</summary><p>Compare the slowest task with the median and inspect the key distribution before repartitioning. Independently validate model output against the allowed labels and count quarantined records. A faster job can still publish invalid classifications.</p></details>
+<p><a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=1057s">DEA-C01 recording · 17:37</a></p></section>
+<p>Related recording chapters: <a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=1473s">24:33</a>.</p>
+<p>Related lesson in Fabric Data Engineer Associate · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/batch-shapes">Choose a batch ingestion and transformation path</a>.</p>

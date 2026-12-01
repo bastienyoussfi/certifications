@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What identity should a managed job assume to call S3 without hard-coded AWS keys?",
+    "o": [
+      "Secrets Manager rotation",
+      "Workload IAM role",
+      "Security group rule",
+      "An AWS Organizations service control policy"
+    ],
+    "a": 1,
+    "e": "Temporary service credentials follow the assumed role and do not require distributing a static key to the workers.",
+    "task": "4.1",
+    "domain": "governance"
+  },
+  {
+    "q": "Which control manages the lifecycle of a database password used by an ETL job?",
+    "o": [
+      "An AWS Organizations service control policy",
+      "Workload IAM role",
+      "Secrets Manager rotation",
+      "Security group rule"
+    ],
+    "a": 2,
+    "e": "A managed rotation workflow can replace a database password and update consumers through a secret reference.",
+    "task": "4.1",
+    "domain": "governance"
+  },
+  {
+    "q": "Authentication is never attempted because the TCP connection times out. Where should the network review start?",
+    "o": [
+      "An AWS Organizations service control policy",
+      "Workload IAM role",
+      "Security group rule",
+      "Secrets Manager rotation"
+    ],
+    "a": 2,
+    "e": "Network rules must allow the source and port even with correct authentication.",
+    "task": "4.1",
+    "domain": "governance"
+  }
+]

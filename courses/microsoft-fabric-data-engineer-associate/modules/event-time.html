@@ -1,0 +1,41 @@
+<h2 id="task-2-3">Process events according to when they happened</h2>
+<p>A sensor reports at 12:01 but its message arrives at 12:05. Separate the event timestamp from arrival time. Choose the grouping window, permissible lateness and deduplication key before selecting an engine. Eventstreams can route events with low-code transformations. Use Structured Streaming for custom state and checkpoints, and KQL in Eventhouse for time-oriented exploration.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>Tumbling event-time window</dt><dd>Fixed nonoverlapping event-time windows assign each event to one interval.</dd>
+<dt>Sliding or hopping window</dt><dd>Overlapping windows allow one event to contribute to multiple time intervals.</dd>
+<dt>Watermark and lateness policy</dt><dd>A watermark bounds retained state and defines how late records can contribute under the chosen operator.</dd>
+<dt>Eventstream routing</dt><dd>A Fabric eventstream can filter and route incoming streams to supported destinations without custom Spark code.</dd>
+<dt>Spark Structured Streaming checkpoint</dt><dd>A durable checkpoint stores streaming progress and recovery information for the Spark query.</dd>
+<dt>KQL time bin and summarize</dt><dd>Eventhouse supports time-binned aggregation over ingested events through KQL.</dd>
+</dl>
+<h3 id="guide-scope">Practise each Microsoft skill</h3>
+<p>These local references follow the Microsoft bullet order within this skills group.</p>
+<ol>
+<li id="skill-2-3-1"><strong>2.3.1</strong> · Choose Eventstream, Structured Streaming or Eventhouse KQL from code requirements, state and the destination.</li>
+<li id="skill-2-3-2"><strong>2.3.2</strong> · Configure a source, filter and two destinations in an eventstream; trace a single sample event through the intended branch.</li>
+<li id="skill-2-3-3"><strong>2.3.3</strong> · Give a stateful Spark streaming query its checkpoint and verify that a restart resumes the correct position.</li>
+<li id="skill-2-3-4"><strong>2.3.4</strong> · Run a KQL aggregation against ingested telemetry and compare a bounded interval with a hand-counted sample.</li>
+<li id="skill-2-3-5"><strong>2.3.5</strong> · Compute the same counts with tumbling and overlapping windows. Explain exactly which samples contribute twice.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700#ingest-and-transform-streaming-data">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>A reading captured at 10:04 arrives after a 10:06 reading. Operations wants five-minute totals by capture time. Which batch should change, and what limits further corrections?</p>
+<details><summary>Check your reasoning</summary><p>The late reading belongs to the 10:00–10:05 window. Its arrival can update that window while the permitted event-time lateness and processing mode allow it. Define what to do with later arrivals explicitly.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mkPnRAnD1mA&amp;t=2712s">DP-700 recording · 45:12</a></p></section>
+<h2 id="local-lab">Measure the effect of an out-of-order arrival</h2>
+<p><a href="https://www.youtube.com/watch?v=mkPnRAnD1mA&amp;t=2914s">48:34 · Tumbling and overlapping windows</a>. A fixed five-minute window determines which bucket owns a reading. The lab tests how that answer changes when you switch clocks.</p>
+<p>Each pair is (event minute, arrival minute). Group the same records into five-minute capture and arrival windows. Decide how late a reading must be allowed to arrive to retain the third event. Run with Python 3 and its standard library.</p>
+<pre><code>from collections import Counter
+
+readings = [(1, 1), (6, 6), (4, 8), (9, 9)]
+def buckets(index):
+    counts = Counter(pair[index] // 5 * 5 for pair in readings)
+    return sorted(counts.items())
+print(&quot;event time:&quot;, buckets(0))
+print(&quot;arrival time:&quot;, buckets(1))
+print(&quot;maximum delay:&quot;, max(arrival - event for event, arrival in readings))</code></pre>
+<details><summary>Check the result</summary><pre>event time: [(0, 2), (5, 2)]
+arrival time: [(0, 1), (5, 3)]
+maximum delay: 4</pre><p>The 12:04 event arrives at 12:08 but belongs in the earlier capture-time bucket. The observed four-minute transport delay and the two-minute gap behind the largest event time seen before its arrival answer different questions. A watermark is based on observed event-time progress.</p></details>
+<p>Related lesson in Data Engineer Associate · <a href="/courses/databricks-data-engineer-associate/modules/structured-streaming">Structured Streaming</a>.</p>

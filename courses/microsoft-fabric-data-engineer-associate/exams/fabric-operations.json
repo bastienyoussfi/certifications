@@ -1,0 +1,664 @@
+[
+  {
+    "q": "A parameterized batch copies records from several connections without modifying their values. What should perform the movement?",
+    "o": [
+      "Fabric mirroring",
+      "Pipeline copy activity",
+      "Dataflow Gen2",
+      "Warehouse T-SQL"
+    ],
+    "a": 1,
+    "e": "A copy activity moves data between supported sources and destinations with orchestration and monitoring.",
+    "task": "2.2",
+    "domain": "ingestion"
+  },
+  {
+    "q": "The dashboard is a day behind, and an operator claims the last pipeline succeeded. Which two observations would localize the freshness problem?",
+    "o": [
+      "Rebuild every workspace without a diagnostic",
+      "Inspect the import model’s refresh history and source binding",
+      "Treat a green pipeline run as proof the dashboard is current",
+      "Verify the latest committed business timestamp upstream",
+      "Check an unrelated capacity’s average CPU instead of the affected run"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "Business timestamps establish the freshness of the actual output. Refresh history and binding show whether the model consumed those results.",
+    "task": "3.1",
+    "domain": "operations"
+  },
+  {
+    "q": "A copy activity failed before writing rows. Which run-level evidence should be opened first?",
+    "o": [
+      "T-SQL error details",
+      "Notebook exception and Spark logs",
+      "Failed activity output",
+      "Eventhouse ingestion failures"
+    ],
+    "a": 2,
+    "e": "The first failed activity reveals its error code, parameters and upstream dependencies.",
+    "task": "3.2",
+    "domain": "operations"
+  },
+  {
+    "q": "Every activity is green but the newest event is a week old. Which business measure exposes the problem?",
+    "o": [
+      "Activity output and row counts",
+      "Semantic model refresh history",
+      "Business timestamp freshness",
+      "Threshold alert with an owner"
+    ],
+    "a": 2,
+    "e": "The newest source timestamp in output reveals staleness even when a run technically succeeds.",
+    "task": "3.1",
+    "domain": "operations"
+  },
+  {
+    "q": "A store moved between regions and both historical assignments must remain queryable. Which model suits it?",
+    "o": [
+      "Inferred or unknown dimension member",
+      "Type 2 dimension",
+      "Commit target before advancing the checkpoint",
+      "Version-aware merge"
+    ],
+    "a": 1,
+    "e": "A versioned dimension preserves attributes and their validity intervals for historical joins.",
+    "task": "2.1",
+    "domain": "ingestion"
+  },
+  {
+    "q": "A deployment renamed a SQL column and a warehouse transform now fails. Which diagnostic is closest to the failure?",
+    "o": [
+      "Eventhouse ingestion failures",
+      "Notebook exception and Spark logs",
+      "Failed activity output",
+      "T-SQL error details"
+    ],
+    "a": 3,
+    "e": "The failing statement and SQL engine message identify schema, permission or conversion problems in relational execution.",
+    "task": "3.2",
+    "domain": "operations"
+  },
+  {
+    "q": "Analysts need maintainable low-code type conversions and splits during ingestion. Which tool fits?",
+    "o": [
+      "Pipeline copy activity",
+      "Dataflow Gen2",
+      "OneLake shortcut",
+      "PySpark notebook"
+    ],
+    "a": 1,
+    "e": "Power Query provides a low-code transformation path with reusable applied steps.",
+    "task": "2.2",
+    "domain": "ingestion"
+  },
+  {
+    "q": "A redeployed stream reprocesses its entire source after losing its progress directory. Which artifact was missing?",
+    "o": [
+      "Sliding or hopping window",
+      "KQL time bin and summarize",
+      "Spark Structured Streaming checkpoint",
+      "Watermark and lateness policy"
+    ],
+    "a": 2,
+    "e": "A durable checkpoint stores streaming progress and recovery information for the Spark query.",
+    "task": "2.3",
+    "domain": "ingestion"
+  },
+  {
+    "q": "A pipeline has many independent files and ample throughput. What bounded adjustment can shorten copy duration?",
+    "o": [
+      "Measured copy parallelism",
+      "KQL query plan and time filtering",
+      "Filter and project early",
+      "Spark skew remediation"
+    ],
+    "a": 0,
+    "e": "Copy concurrency can raise throughput until the source, destination or capacity becomes the limit.",
+    "task": "3.3",
+    "domain": "operations"
+  },
+  {
+    "q": "An artifact looks identical across stages, but production references a development database. What mapping needs review?",
+    "o": [
+      "SQL database project",
+      "Isolated development workspace",
+      "Stage-specific binding",
+      "Workspace Git integration"
+    ],
+    "a": 2,
+    "e": "A target item must point to the data and connection intended for its environment.",
+    "task": "1.2",
+    "domain": "implementation"
+  },
+  {
+    "q": "A Power Query merge succeeds but a following conversion drops rows. Which diagnostics reveal that step?",
+    "o": [
+      "Failed activity output",
+      "Dataflow applied step diagnostics",
+      "Eventstream source and destination status",
+      "T-SQL error details"
+    ],
+    "a": 1,
+    "e": "Following the applied steps identifies the transformation and type conversion that failed.",
+    "task": "3.2",
+    "domain": "operations"
+  },
+  {
+    "q": "A team wants supported source changes replicated into OneLake with managed synchronization. Which feature applies?",
+    "o": [
+      "OneLake shortcut",
+      "Pipeline copy activity",
+      "Dataflow Gen2",
+      "Fabric mirroring"
+    ],
+    "a": 3,
+    "e": "Mirroring maintains a replicated analytical representation from supported sources.",
+    "task": "2.2",
+    "domain": "ingestion"
+  },
+  {
+    "q": "The warehouse needs an end-of-day completeness report on a fixed clock. What should invoke the pipeline?",
+    "o": [
+      "Pipeline activity dependency",
+      "Notebook parameter",
+      "Dynamic expression",
+      "Schedule trigger"
+    ],
+    "a": 3,
+    "e": "A schedule expresses a time-based business dependency independently of file events.",
+    "task": "1.4",
+    "domain": "implementation"
+  },
+  {
+    "q": "Which view identifies which supported items failed during the morning run window?",
+    "o": [
+      "Activity output and row counts",
+      "Fabric Monitor hub",
+      "Business timestamp freshness",
+      "Semantic model refresh history"
+    ],
+    "a": 1,
+    "e": "The hub lists supported item runs and their statuses across the workspaces visible to the user.",
+    "task": "3.1",
+    "domain": "operations"
+  },
+  {
+    "q": "A storage integration differs between otherwise identical Fabric workspaces. Which workspace settings warrant comparison?",
+    "o": [
+      "Data workflow workspace settings",
+      "OneLake workspace settings",
+      "Fabric domain assignment",
+      "Workspace Spark pool settings"
+    ],
+    "a": 1,
+    "e": "OneLake settings govern relevant workspace storage behavior and integration options.",
+    "task": "1.1",
+    "domain": "implementation"
+  },
+  {
+    "q": "A default Spark session starts with the wrong pool configuration. Which setting establishes the workspace default?",
+    "o": [
+      "Workspace Spark pool settings",
+      "OneLake workspace settings",
+      "Data workflow workspace settings",
+      "Spark environment"
+    ],
+    "a": 0,
+    "e": "Pool configuration determines available compute for Spark sessions in the workspace.",
+    "task": "1.1",
+    "domain": "implementation"
+  },
+  {
+    "q": "A stream's end-to-end delay rises while source volume is unchanged. Which evidence can locate backpressure?",
+    "o": [
+      "Filter and project early",
+      "Eventstream throughput and destination diagnostics",
+      "Measured copy parallelism",
+      "KQL query plan and time filtering"
+    ],
+    "a": 1,
+    "e": "Per-stage throughput and destination health distinguish stream processing delay from sink backpressure.",
+    "task": "3.3",
+    "domain": "operations"
+  },
+  {
+    "q": "A SQL team wants to denormalize warehouse tables into an analytical fact without moving data out. What fits?",
+    "o": [
+      "Warehouse T-SQL",
+      "Fabric mirroring",
+      "Dataflow Gen2",
+      "OneLake shortcut"
+    ],
+    "a": 0,
+    "e": "Set-based relational operations support SQL-oriented transformation and aggregation in a warehouse.",
+    "task": "2.2",
+    "domain": "ingestion"
+  },
+  {
+    "q": "A regional user can query approved records and may also have OneLake access. Which two checks assess the separate read surfaces?",
+    "o": [
+      "Treat a sensitivity label as a grant",
+      "Test the same identity through the direct file path",
+      "Use a workspace administrator for every negative test",
+      "Endorse the item as a substitute for access testing",
+      "Test the SQL reader with its intended row predicate"
+    ],
+    "a": [
+      1,
+      4
+    ],
+    "e": "SQL predicates govern the query path. A direct OneLake file read exercises a different permission boundary. Run both as the restricted identity.",
+    "task": "1.3",
+    "domain": "implementation"
+  },
+  {
+    "q": "A later activity needs a value returned by an earlier lookup. Which mechanism supplies the value at runtime?",
+    "o": [
+      "Event-based trigger",
+      "Schedule trigger",
+      "Dynamic expression",
+      "Notebook parameter"
+    ],
+    "a": 2,
+    "e": "Expressions can derive activity inputs from pipeline parameters or preceding outputs.",
+    "task": "1.4",
+    "domain": "implementation"
+  },
+  {
+    "q": "A KQL report is slow despite normal ingestion. What should guide query-specific optimization?",
+    "o": [
+      "Filter and project early",
+      "Eventstream throughput and destination diagnostics",
+      "Spark skew remediation",
+      "KQL query plan and time filtering"
+    ],
+    "a": 3,
+    "e": "Restricting time ranges and inspecting expensive operators reduces Eventhouse query work.",
+    "task": "3.3",
+    "domain": "operations"
+  },
+  {
+    "q": "Which commit sequence prevents a restart from skipping a partially written batch?",
+    "o": [
+      "Full refresh",
+      "Change-position checkpoint",
+      "Commit target before advancing the checkpoint",
+      "Version-aware merge"
+    ],
+    "a": 2,
+    "e": "A checkpoint must describe durable destination state so a failed write remains replayable.",
+    "task": "2.1",
+    "domain": "ingestion"
+  },
+  {
+    "q": "A steward needs to group several workspaces under one business domain. Which setting fits?",
+    "o": [
+      "Workspace Spark pool settings",
+      "OneLake workspace settings",
+      "Fabric domain assignment",
+      "Spark environment"
+    ],
+    "a": 2,
+    "e": "Domains organize workspaces by business ownership and support delegated governance.",
+    "task": "1.1",
+    "domain": "implementation"
+  },
+  {
+    "q": "Several workspaces must see the same supported external folder without separate ingestion jobs. Which Fabric feature fits?",
+    "o": [
+      "Warehouse T-SQL",
+      "OneLake shortcut",
+      "Pipeline copy activity",
+      "Fabric mirroring"
+    ],
+    "a": 1,
+    "e": "A shortcut references data at another accessible location through the lakehouse namespace.",
+    "task": "2.2",
+    "domain": "ingestion"
+  },
+  {
+    "q": "An owner wants discovery to surface an approved authoritative item. What should its steward request?",
+    "o": [
+      "Item endorsement",
+      "Column-level permission",
+      "Row-level security",
+      "OneLake file-level access"
+    ],
+    "a": 0,
+    "e": "Endorsement identifies trusted content in discovery without granting data access.",
+    "task": "1.3",
+    "domain": "implementation"
+  },
+  {
+    "q": "The business wants its information classification to travel with supported exports. What should it apply?",
+    "o": [
+      "Row-level security",
+      "Sensitivity label",
+      "Item endorsement",
+      "Column-level permission"
+    ],
+    "a": 1,
+    "e": "A label classifies information and supports applicable information protection policies.",
+    "task": "1.3",
+    "domain": "implementation"
+  },
+  {
+    "q": "A device may arrive six minutes late. What should define its eligibility for an event-time aggregation?",
+    "o": [
+      "KQL time bin and summarize",
+      "Spark Structured Streaming checkpoint",
+      "Watermark and lateness policy",
+      "Eventstream routing"
+    ],
+    "a": 2,
+    "e": "A watermark bounds retained state and defines how late records can contribute under the chosen operator.",
+    "task": "2.3",
+    "domain": "ingestion"
+  },
+  {
+    "q": "A KQL table is empty after an ingestion schema change. Which diagnostic should be examined?",
+    "o": [
+      "T-SQL error details",
+      "Eventstream source and destination status",
+      "Eventhouse ingestion failures",
+      "Failed activity output"
+    ],
+    "a": 2,
+    "e": "Ingestion errors can identify rejected payloads, incompatible mappings and schema mismatches.",
+    "task": "3.2",
+    "domain": "operations"
+  },
+  {
+    "q": "A ten-row lookup must exactly mirror every current source value, including removals. Which load pattern fits?",
+    "o": [
+      "Full refresh",
+      "Commit target before advancing the checkpoint",
+      "Type 2 dimension",
+      "Change-position checkpoint"
+    ],
+    "a": 0,
+    "e": "Rebuilding from a complete authoritative snapshot is reasonable for a small table without change tracking.",
+    "task": "2.1",
+    "domain": "ingestion"
+  },
+  {
+    "q": "Unmodified telemetry goes to one sink and filtered anomalies to another. What visual stream router fits?",
+    "o": [
+      "Spark Structured Streaming checkpoint",
+      "Eventstream routing",
+      "Sliding or hopping window",
+      "Watermark and lateness policy"
+    ],
+    "a": 1,
+    "e": "A Fabric eventstream can filter and route incoming streams to supported destinations without custom Spark code.",
+    "task": "2.3",
+    "domain": "ingestion"
+  },
+  {
+    "q": "An Airflow-based workflow requires a different environment configuration from the workspace's notebooks. Where should this be reviewed?",
+    "o": [
+      "Fabric domain assignment",
+      "Data workflow workspace settings",
+      "Workspace Spark pool settings",
+      "Spark environment"
+    ],
+    "a": 1,
+    "e": "Workflow environment defaults are configured separately from Spark notebook settings.",
+    "task": "1.1",
+    "domain": "implementation"
+  },
+  {
+    "q": "A late product master record blocks a complete daily fact feed. Which temporary modeling pattern fits?",
+    "o": [
+      "Change-position checkpoint",
+      "Type 2 dimension",
+      "Full refresh",
+      "Inferred or unknown dimension member"
+    ],
+    "a": 3,
+    "e": "An explicit placeholder allows the fact to load while preserving a way to resolve the missing dimension later.",
+    "task": "2.1",
+    "domain": "ingestion"
+  },
+  {
+    "q": "The team needs rolling five-minute totals emitted at one-minute intervals. Which pattern applies?",
+    "o": [
+      "Eventstream routing",
+      "Tumbling event-time window",
+      "Spark Structured Streaming checkpoint",
+      "Sliding or hopping window"
+    ],
+    "a": 3,
+    "e": "Overlapping windows allow one event to contribute to multiple time intervals.",
+    "task": "2.3",
+    "domain": "ingestion"
+  },
+  {
+    "q": "A refactor needs an independent set of artifacts before stage promotion. What workspace boundary helps?",
+    "o": [
+      "Isolated development workspace",
+      "Stage-specific binding",
+      "SQL database project",
+      "Workspace Git integration"
+    ],
+    "a": 0,
+    "e": "A separate workspace contains unfinished changes while they are reviewed.",
+    "task": "1.2",
+    "domain": "implementation"
+  },
+  {
+    "q": "A failed batch is replayed after its newer correction. Which sink rule prevents regression?",
+    "o": [
+      "Change-position checkpoint",
+      "Inferred or unknown dimension member",
+      "Version-aware merge",
+      "Full refresh"
+    ],
+    "a": 2,
+    "e": "A keyed merge with a source sequence prevents duplicates and an old replay overwriting newer state.",
+    "task": "2.1",
+    "domain": "ingestion"
+  },
+  {
+    "q": "A manifest's creation is the actual readiness condition. Which trigger expresses it?",
+    "o": [
+      "Schedule trigger",
+      "Notebook parameter",
+      "Event-based trigger",
+      "Pipeline activity dependency"
+    ],
+    "a": 2,
+    "e": "An arrival event starts processing when an irregular input becomes available.",
+    "task": "1.4",
+    "domain": "implementation"
+  },
+  {
+    "q": "The support team needs the exact item count from one copy run. Where should it look?",
+    "o": [
+      "Fabric Monitor hub",
+      "Activity output and row counts",
+      "Threshold alert with an owner",
+      "Business timestamp freshness"
+    ],
+    "a": 1,
+    "e": "Activity metrics show how much data moved at a specific pipeline stage.",
+    "task": "3.1",
+    "domain": "operations"
+  },
+  {
+    "q": "A real-time dashboard queries historical telemetry already in a KQL database. Which aggregation should group by time?",
+    "o": [
+      "Watermark and lateness policy",
+      "KQL time bin and summarize",
+      "Sliding or hopping window",
+      "Tumbling event-time window"
+    ],
+    "a": 1,
+    "e": "Eventhouse supports time-binned aggregation over ingested events through KQL.",
+    "task": "2.3",
+    "domain": "ingestion"
+  },
+  {
+    "q": "How should a pipeline supply its business date to a reusable notebook?",
+    "o": [
+      "Schedule trigger",
+      "Notebook parameter",
+      "Dynamic expression",
+      "Pipeline activity dependency"
+    ],
+    "a": 1,
+    "e": "A parameter cell allows one notebook implementation to process different dates or inputs.",
+    "task": "1.4",
+    "domain": "implementation"
+  },
+  {
+    "q": "An engineer must reuse a PySpark library to prepare nested input. Which development surface should host it?",
+    "o": [
+      "OneLake shortcut",
+      "Pipeline copy activity",
+      "PySpark notebook",
+      "Warehouse T-SQL"
+    ],
+    "a": 2,
+    "e": "Distributed code supports complex custom transformations and large joins over lakehouse data.",
+    "task": "2.2",
+    "domain": "ingestion"
+  },
+  {
+    "q": "A pipeline reports only that its notebook failed. Which evidence should the notebook owner inspect?",
+    "o": [
+      "Eventhouse ingestion failures",
+      "T-SQL error details",
+      "Eventstream source and destination status",
+      "Notebook exception and Spark logs"
+    ],
+    "a": 3,
+    "e": "Notebook output and Spark diagnostics expose failing cells, tasks and executor errors.",
+    "task": "3.2",
+    "domain": "operations"
+  },
+  {
+    "q": "A warehouse reads many unused columns before a large join. Which optimization reduces the working set?",
+    "o": [
+      "Filter and project early",
+      "Measured copy parallelism",
+      "Eventstream throughput and destination diagnostics",
+      "Spark skew remediation"
+    ],
+    "a": 0,
+    "e": "Restricting rows and columns before expensive operations reduces work when the engine can push the predicates down.",
+    "task": "3.3",
+    "domain": "operations"
+  },
+  {
+    "q": "The real-time stream stops routing after its target changes. What should the operator inspect?",
+    "o": [
+      "Eventhouse ingestion failures",
+      "Notebook exception and Spark logs",
+      "T-SQL error details",
+      "Eventstream source and destination status"
+    ],
+    "a": 3,
+    "e": "Stream component health isolates connection, transformation and destination problems.",
+    "task": "3.2",
+    "domain": "operations"
+  },
+  {
+    "q": "The same table should show different customers to different representatives. What restricts records?",
+    "o": [
+      "Sensitivity label",
+      "Row-level security",
+      "Column-level permission",
+      "Item endorsement"
+    ],
+    "a": 1,
+    "e": "A row predicate limits which records are visible to a reader.",
+    "task": "1.3",
+    "domain": "implementation"
+  },
+  {
+    "q": "A trend is visible only after users complain. What operational control turns the threshold into a notification?",
+    "o": [
+      "Business timestamp freshness",
+      "Activity output and row counts",
+      "Fabric Monitor hub",
+      "Threshold alert with an owner"
+    ],
+    "a": 3,
+    "e": "A monitored condition needs a clear threshold and recipient who can investigate.",
+    "task": "3.1",
+    "domain": "operations"
+  },
+  {
+    "q": "A join is dominated by one highly frequent customer key. Which optimization should be evaluated?",
+    "o": [
+      "Eventstream throughput and destination diagnostics",
+      "Filter and project early",
+      "Spark skew remediation",
+      "Measured copy parallelism"
+    ],
+    "a": 2,
+    "e": "A hot shuffle partition can be treated with an appropriate repartitioning or skew-aware strategy.",
+    "task": "3.3",
+    "domain": "operations"
+  },
+  {
+    "q": "A release manager wants to compare paired items before promoting them to another workspace. What should be used?",
+    "o": [
+      "Stage-specific binding",
+      "Isolated development workspace",
+      "Workspace Git integration",
+      "Fabric deployment pipeline"
+    ],
+    "a": 3,
+    "e": "Deployment stages compare and promote supported artifacts between assigned workspaces.",
+    "task": "1.2",
+    "domain": "implementation"
+  },
+  {
+    "q": "A warehouse team wants version-controlled DDL with a build step. Which project fits?",
+    "o": [
+      "Fabric deployment pipeline",
+      "Workspace Git integration",
+      "SQL database project",
+      "Stage-specific binding"
+    ],
+    "a": 2,
+    "e": "A project represents schema as source and validates dependent SQL objects in a build.",
+    "task": "1.2",
+    "domain": "implementation"
+  },
+  {
+    "q": "A consumer needs only three fields from a secured SQL table. Which permission granularity fits?",
+    "o": [
+      "Item endorsement",
+      "Column-level permission",
+      "Row-level security",
+      "OneLake file-level access"
+    ],
+    "a": 1,
+    "e": "Column permissions can restrict access to selected fields on a supported SQL surface.",
+    "task": "1.3",
+    "domain": "implementation"
+  },
+  {
+    "q": "A run may receive old revisions and crash during the destination write. Which two safeguards protect the next retry?",
+    "o": [
+      "Change-position checkpoint",
+      "Version-aware merge",
+      "Commit target before advancing the checkpoint",
+      "Full refresh",
+      "Type 2 dimension"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "A keyed merge with a source sequence prevents duplicates and an old replay overwriting newer state. A checkpoint must describe durable destination state so a failed write remains replayable.",
+    "task": "2.1",
+    "domain": "ingestion"
+  }
+]

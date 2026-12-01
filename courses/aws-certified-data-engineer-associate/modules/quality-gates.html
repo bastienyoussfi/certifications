@@ -1,0 +1,38 @@
+<h2 id="task-3-4">Keep bad records from quietly reaching consumers</h2>
+<p>A daily fact table can pass a row-count test even when half its business keys repeat. Test completeness, uniqueness and reference integrity separately. Stratify samples if rare categories carry greater risk. A skewed partition affects runtime; it can also make an unbalanced sample unrepresentative.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>Completeness rule</dt><dd>A non-null or non-empty check measures whether a required field is present.</dd>
+<dt>Uniqueness rule</dt><dd>Comparing key count with distinct key count detects repeated business keys.</dd>
+<dt>Stratified sampling</dt><dd>Sampling within groups preserves visibility into rare populations that random selection can miss.</dd>
+<dt>Split or salt the hot key</dt><dd>Distributing an oversized key&#x27;s work can reduce stragglers when a correct downstream aggregation recombines it.</dd>
+</dl>
+<h3 id="guide-scope">Practise each AWS skill</h3>
+<p>These references use the skill numbers in the AWS guide.</p>
+<ol>
+<li id="skill-3-4-1"><strong>3.4.1</strong> · Reject or quarantine rows lacking a required value while retaining source identifiers for reprocessing.</li>
+<li id="skill-3-4-2"><strong>3.4.2</strong> · Implement separate range, uniqueness and completeness rules; state which rules block publication.</li>
+<li id="skill-3-4-3"><strong>3.4.3</strong> · Compare source and destination keys by partition and investigate a sample mismatch before approving reconciliation.</li>
+<li id="skill-3-4-4"><strong>3.4.4</strong> · Represent rare vendors deliberately in a stratified sample and explain what the sample cannot prove.</li>
+<li id="skill-3-4-5"><strong>3.4.5</strong> · Measure a hot key&#x27;s share, split its processing when appropriate and recombine partial results at the correct grain.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain3.html#data-engineer-associate-01-domain3-task4">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>A quality sample contains no records from a low-volume but regulated supplier. The overall completeness score is 99.9%. What test would let the steward judge the supplier&#x27;s feed?</p>
+<details><summary>Check your reasoning</summary><p>Validate mandatory fields and unique keys for that supplier independently. Stratify the review by supplier and compare rejection rates. The aggregate score can hide a concentrated defect.</p></details>
+<p><a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=8938s">DEA-C01 recording · 2:28:58</a></p></section>
+<h2 id="local-lab">Catch a balanced but corrupt batch</h2>
+<p><a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=8993s">2:29:53 · Completeness and uniqueness</a>. The recording distinguishes required values from unique keys. Predict which rule will fail for each damaged invoice.</p>
+<p>Both sources claim four input rows. Predict which checks fail before running the code. Replace the repeated invoice with i4 and the missing country with GB, then rerun the checks. Run with Python 3 and its standard library.</p>
+<pre><code>from collections import Counter
+
+expected = 4
+batch = [(&quot;i1&quot;, &quot;US&quot;), (&quot;i2&quot;, &quot;&quot;), (&quot;i2&quot;, &quot;FR&quot;), (&quot;i3&quot;, &quot;GB&quot;)]
+counts = Counter(invoice for invoice, country in batch)
+print(&quot;rows match:&quot;, len(batch) == expected)
+print(&quot;duplicate keys:&quot;, sorted(key for key, n in counts.items() if n &gt; 1))
+print(&quot;missing countries:&quot;, sum(not country for _, country in batch))</code></pre>
+<details><summary>Check the result</summary><pre>rows match: True
+duplicate keys: [&#x27;i2&#x27;]
+missing countries: 1</pre><p>A total by itself cannot distinguish a duplicate from the missing invoice it replaces. Run completeness and uniqueness checks independently.</p></details>
+<p>Related lesson in Data Engineer Associate · <a href="/courses/databricks-data-engineer-associate/modules/data-integrity">Data integrity</a>.</p>

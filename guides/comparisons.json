@@ -343,5 +343,28 @@
       }
     ],
     "published": "2026-12-01"
+  },
+  {
+    "slug": "dea-c01-vs-dp-700",
+    "title": "DEA-C01 vs DP-700 for data engineers",
+    "description": "Choose DEA-C01 if you build pipelines across AWS services such as Glue, S3, Kinesis and Redshift. Choose DP-700 if your team builds and operates analytical items in Microsoft Fabric. Both paths give you a local exercise you can try before choosing.",
+    "overlap": "Both courses require you to explain what happens when input arrives twice or late, how access is enforced, and which signals show that a consumer is receiving fresh data. The AWS path asks you to connect services and their permission boundaries. The Fabric path asks you to select and operate workspace items that share OneLake.",
+    "scenario": "A distributor receives late delivery corrections from a carrier. On AWS, follow an event through a consumer checkpoint, an idempotent write and a governed query. In Fabric, follow the change position through a version-aware merge and check when the semantic model next refreshes. In either case, verify the final amount when a stale correction is replayed.",
+    "nextStep": "Run the replay lab on the platform you know least well. Predict the final rows before running it and explain why a successful job can still produce an incorrect dashboard. If grain, keys or event time are unfamiliar, the DP-900 course introduces those concepts.",
+    "paths": [
+      {
+        "course": "aws-certified-data-engineer-associate",
+        "module": "capture-events",
+        "title": "Replay a delivery on AWS",
+        "body": "Trace which event survives a repeated delivery, then explain which checkpoint the next consumer should restore."
+      },
+      {
+        "course": "microsoft-fabric-data-engineer-associate",
+        "module": "incremental-loads",
+        "title": "Recover a Fabric incremental load",
+        "body": "Run the local crash-and-retry example. Identify why an older revision cannot overwrite the newest value."
+      }
+    ],
+    "published": "2026-12-01"
   }
 ]

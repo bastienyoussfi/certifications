@@ -1,0 +1,23 @@
+<h2 id="task-4-4">Construct an audit trail that answers who did what</h2>
+<p>An auditor asks which identity accessed regulated objects. Enable relevant S3 data events before the activity and retain trails outside the workload&#x27;s normal write boundary. An application log helps explain business intent but may omit the service principal, so correlate timestamps, request IDs and resources across sources.</p>
+<h3 id="reasoning">Decisions to rehearse</h3>
+<dl>
+<dt>CloudTrail S3 data events</dt><dd>Object-level calls such as GetObject require relevant data-event collection.</dd>
+<dt>Application logs in CloudWatch Logs</dt><dd>A structured business event can retain the workflow run, validation step and outcome.</dd>
+<dt>Athena over archived trail files</dt><dd>SQL over retained trail logs supports retrospective analysis across the selected time range.</dd>
+</dl>
+<h3 id="guide-scope">Practise each AWS skill</h3>
+<p>These references use the skill numbers in the AWS guide.</p>
+<ol>
+<li id="skill-4-4-1"><strong>4.4.1</strong> · Enable the required CloudTrail management or data events before the activity and check recorded caller identity.</li>
+<li id="skill-4-4-2"><strong>4.4.2</strong> · Record the application&#x27;s run ID, validation outcome and timestamp in its own protected operational logs.</li>
+<li id="skill-4-4-3"><strong>4.4.3</strong> · For an existing CloudTrail Lake event data store, select the event scope and retention needed for a central investigation.</li>
+<li id="skill-4-4-4"><strong>4.4.4</strong> · Choose Athena, Logs Insights or OpenSearch from the retained data location and the query latency requirement.</li>
+<li id="skill-4-4-5"><strong>4.4.5</strong> · Design a central delivery path for high-volume service logs, then estimate the cost of batch parsing in EMR.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain4.html#data-engineer-associate-01-domain4-task4">Official skills for this topic</a></p>
+<section class="worked-case"><h3 id="recording-case">Work through the decision</h3>
+<p>A control-plane trail records changes to a bucket but has no object-read event for a sensitive file. Can the auditor infer that nobody read it?</p>
+<details><summary>Check your reasoning</summary><p>First determine whether S3 object data events were selected during the period and whether the logs were retained. With that collection missing, the evidence is insufficient to draw the conclusion.</p></details>
+<p><a href="https://www.youtube.com/watch?v=bEoCFYjrpwM&amp;t=11509s">DEA-C01 recording · 3:11:49</a></p></section>
+<p>Related lesson in Fabric Data Engineer Associate · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/monitor-freshness">Follow freshness from landing to report</a>.</p>
