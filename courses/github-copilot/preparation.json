@@ -1,0 +1,140 @@
+{
+  "label": "GH-300",
+  "published": "2026-12-01",
+  "summary": "Build a GH-300 study routine around writing prompts, checking generated changes and reviewing privacy settings. Use two local labs to test your assumptions.",
+  "introduction": "Begin with a small function whose behavior you know. Write one example the function should accept, one it should reject and one that exposes a boundary. Keep the expected results separate from the prompt.",
+  "startingPoint": "Begin with the objective map and the first case in Review an AI-assisted change. Explain what evidence would change your answer before opening the worked reasoning.",
+  "schedule": "Spend one session on the client and the context it supplies, one on prompts and validation, and one on administration and data controls. Take the workbench paper first. Revisit the weakest domain before sitting the rollout paper on another day.",
+  "resources": "Use the dated Microsoft Learn outline for exam scope and GitHub documentation for product behavior. The resources page also links to the provider’s practice assessment and practical exercises.",
+  "review": "For each missed item, record whether the problem was task selection, missing context, incorrect behavior or excessive access. Repeat the relevant exercise with one changed fixture.",
+  "practiceIntro": "Work through original GH-300 questions on timezone assumptions, generated test fixtures and schema context. Check each answer, then try the follow-up.",
+  "steps": [
+    {
+      "module": "prompt-design",
+      "title": "Write a parser contract",
+      "body": "Specify a valid identifier with leading zeros and an invalid one. Draft a zero-shot prompt, add two demonstrations, and compare the results on a third input."
+    },
+    {
+      "module": "testing-and-refactoring",
+      "title": "Catch a plausible rounding error",
+      "body": "Run the local billing exercise. Change the implementation to round down, then identify which fixture detects the error and why."
+    },
+    {
+      "module": "privacy-and-controls",
+      "title": "Draw the data boundary",
+      "body": "List the repository, editor, service and any third-party tool. For each one, identify the data it can read and the setting or permission that controls that access."
+    }
+  ],
+  "cases": [
+    {
+      "module": "responsible-use",
+      "topic": "A good-looking timezone fix",
+      "question": "A proposed calendar fix silently converts every unknown time zone to UTC. The tests exercise only Paris and London. What should the maintainer do first?",
+      "options": [
+        "Define the expected behavior for an unknown zone and test it",
+        "Increase the number of Paris appointments",
+        "Accept the fix after formatting it"
+      ],
+      "answer": 0,
+      "reason": "Both existing zones may pass while every unknown one changes meaning. The product owner must decide how an unknown zone should be represented.",
+      "variant": "Repeat the exercise with a missing zone and a valid zone during a clock change.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "testing-and-refactoring",
+      "topic": "A fixture that hides a regression",
+      "question": "An expected result is produced by importing the same helper that the candidate implementation uses. How can the reviewer make the test useful?",
+      "options": [
+        "Add another import of the helper",
+        "Derive a fixture independently from the business rule",
+        "Run the same assertion repeatedly"
+      ],
+      "answer": 1,
+      "reason": "Two calls to the same incorrect helper can agree. An independently derived expected result can expose the shared error.",
+      "variant": "Introduce a deliberate off-by-one change and confirm the test fails.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "suggestion-lifecycle",
+      "topic": "Context for a local model version",
+      "question": "A suggestion handles a field that exists only in next year’s schema. Which information best grounds a revised request?",
+      "options": [
+        "The complete billing export",
+        "The number of historical commits",
+        "The schema version and relevant current field definitions"
+      ],
+      "answer": 2,
+      "reason": "The schema constrains which fields the running code can actually use. A shorter, relevant context is easier to verify.",
+      "variant": "If the request concerns a migration instead, include both schemas and name the transition direction.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-01",
+    "reviewed": "2026-12-01",
+    "title": "GH-300 exam format, objectives and practice timing",
+    "summary": "GitHub Copilot gives candidates 100 minutes for the official assessment. Each independent practice paper here has 50 scored items and a 100-minute limit.",
+    "scope": "English August 7, 2026 skills outline. The practice question count is specific to this course.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How much time does GH-300 allow?",
+        "answer": "Microsoft Learn lists 100 minutes for the assessment. Use the credential page for the current proctoring and scheduling options in your region.",
+        "sourceLabel": "Official credential page",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/"
+      },
+      {
+        "id": "exam-scope",
+        "question": "What does the current skills outline cover?",
+        "answer": "The English outline separates responsible use, Copilot features, data flow, prompting, productivity and privacy. Its detailed feature section covers the IDE, CLI, team policies and delegated work.",
+        "sourceLabel": "Official skills outline",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300"
+      },
+      {
+        "id": "study-focus",
+        "question": "How should I prepare for the updated CLI and agent topics?",
+        "answer": "Practice choosing among an inline edit, a conversation, a terminal session and a delegated pull request. Inspect the proposed actions and validate the resulting change with independent evidence.",
+        "sourceLabel": "Exam objectives",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300"
+      }
+    ],
+    "heading": "Rehearse the decisions on the outline",
+    "intro": "Begin with a small function whose behavior you know. Write one example the function should accept, one it should reject and one that exposes a boundary. Keep the expected results separate from the prompt.",
+    "steps": [
+      {
+        "module": "prompt-design",
+        "heading": "Write a parser contract",
+        "body": "Specify a valid identifier with leading zeros and an invalid one. Draft a zero-shot prompt, add two demonstrations, and compare the results on a third input."
+      },
+      {
+        "module": "testing-and-refactoring",
+        "heading": "Catch a plausible rounding error",
+        "body": "Run the local billing exercise. Change the implementation to round down, then identify which fixture detects the error and why."
+      },
+      {
+        "module": "privacy-and-controls",
+        "heading": "Draw the data boundary",
+        "body": "List the repository, editor, service and any third-party tool. For each one, identify the data it can read and the setting or permission that controls that access."
+      }
+    ],
+    "worked": {
+      "title": "Plan a review checkpoint",
+      "prompt": "A 50-item paper allows 100 minutes. If you reserve 20 minutes for a final review, when should you reach item 25?",
+      "answer": "You have 80 first-pass minutes. Reach the midpoint in 40 minutes, then use the review period for items whose policy scope or evidence you need to reconsider."
+    }
+  }
+}

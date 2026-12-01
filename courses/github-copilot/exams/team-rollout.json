@@ -1,0 +1,614 @@
+[
+  {
+    "q": "An assistant rewrites an alert using color alone to distinguish urgent orders. What should a reviewer require?",
+    "o": [
+      "A comment identifying the chosen palette",
+      "An accessible cue that works without color and a test of the result",
+      "A brighter version of the same two colors"
+    ],
+    "a": 1,
+    "e": "The design must communicate urgency to people who cannot distinguish the colors.",
+    "task": "1.1",
+    "domain": "responsible-use"
+  },
+  {
+    "q": "A product owner needs a quick interactive prototype to discuss a form with users. Which Copilot capability is closest?",
+    "o": [
+      "An organization audit export",
+      "A code-review rules file",
+      "Spark"
+    ],
+    "a": 2,
+    "e": "Spark supports prototyping an app from a description.",
+    "task": "2.1",
+    "domain": "copilot-surfaces"
+  },
+  {
+    "q": "A prompt asks for a routine using the latest feature, but the project's runtime predates it. Which extra context matters?",
+    "o": [
+      "The total number of repository contributors",
+      "The developer's profile biography",
+      "The runtime version and supported interface"
+    ],
+    "a": 2,
+    "e": "Version-specific constraints prevent unsupported assumptions.",
+    "task": "3.1",
+    "domain": "suggestion-lifecycle"
+  },
+  {
+    "q": "A formatter must emit literal tabs. Which prompt detail removes the most ambiguity?",
+    "o": [
+      "Ask for conventional whitespace",
+      "Show one input and its escaped expected output",
+      "Say the formatting should look nice"
+    ],
+    "a": 1,
+    "e": "A visible representation makes tabs distinguishable from spaces.",
+    "task": "4.1",
+    "domain": "prompt-design"
+  },
+  {
+    "q": "A model-written test uses only positive numbers for a signed balance. What added example reveals a sign bug?",
+    "o": [
+      "An overdrawn balance with an independently calculated expected result",
+      "Another large positive number",
+      "A different label for the same fixture"
+    ],
+    "a": 0,
+    "e": "A negative case exercises a different behavioral boundary.",
+    "task": "5.1",
+    "domain": "testing-and-refactoring"
+  },
+  {
+    "q": "An organization edits an exclusion but a test file still informs output. What should the administrator verify first?",
+    "o": [
+      "Whether a new billing period has started",
+      "Effective policy scope, path match and documented client support",
+      "Whether a coworker can star the repository"
+    ],
+    "a": 1,
+    "e": "A policy outside the current seat, path or supported surface may have no effect.",
+    "task": "6.1",
+    "domain": "privacy-and-controls"
+  },
+  {
+    "q": "An intern plans to paste actual patient appointments into a prompt to illustrate a sorting bug. What provides equivalent evidence?",
+    "o": [
+      "A shorter portion of the identifiable export",
+      "Synthetic appointments with the same tie and ordering conditions",
+      "The same export with the filename removed"
+    ],
+    "a": 1,
+    "e": "Preserving the failing relationship is sufficient to explain the bug.",
+    "task": "1.1",
+    "domain": "responsible-use"
+  },
+  {
+    "q": "A reviewer wants relevant design notes and a shortlist of source files grouped for future chats. What should they assemble?",
+    "o": [
+      "A branch protection rule",
+      "A seat reclamation report",
+      "A Copilot Space with curated context"
+    ],
+    "a": 2,
+    "e": "Spaces let teams organize material that informs a conversation.",
+    "task": "2.1",
+    "domain": "copilot-surfaces"
+  },
+  {
+    "q": "Part of a long conversation discusses the old output format. A new task needs a different one. What is a useful diagnostic?",
+    "o": [
+      "Append a copy of every old turn to the request",
+      "Reinstall the language runtime first",
+      "Start fresh with only the current format and compare"
+    ],
+    "a": 2,
+    "e": "This tests whether stale history was influencing the response.",
+    "task": "3.1",
+    "domain": "suggestion-lifecycle"
+  },
+  {
+    "q": "The specification is six pages long. The issue concerns one validation branch. What should be supplied first?",
+    "o": [
+      "The full call stack without inputs or expected behavior",
+      "The relevant section, function signature and failing fixture",
+      "Only the entire unlabelled document"
+    ],
+    "a": 1,
+    "e": "Targeted context links the observed failure to its rule.",
+    "task": "4.1",
+    "domain": "prompt-design"
+  },
+  {
+    "q": "A refactor changes a sort to ignore case. What should a reviewer ask for?",
+    "o": [
+      "The number of removed comments",
+      "The required ordering and tie behavior with mixed-case examples",
+      "A claim that alphabetical sorting is always interchangeable"
+    ],
+    "a": 1,
+    "e": "The comparison rule is observable to callers.",
+    "task": "5.1",
+    "domain": "testing-and-refactoring"
+  },
+  {
+    "q": "The team wants to permit code assistance on an export routine containing real addresses in fixtures. What design is preferable?",
+    "o": [
+      "Add more comments describing the records",
+      "Replace real fixtures with representative synthetic addresses and restrict the originals",
+      "Rely solely on a private branch name"
+    ],
+    "a": 1,
+    "e": "Removing sensitive data from the development workspace reduces exposure.",
+    "task": "6.1",
+    "domain": "privacy-and-controls"
+  },
+  {
+    "q": "A generated batch job retries a charge when a response times out. What is the crucial acceptance scenario?",
+    "o": [
+      "A request succeeded upstream but its response was lost",
+      "A larger batch where every request succeeds",
+      "A smaller batch with a different display name"
+    ],
+    "a": 0,
+    "e": "The proposed retry could charge twice. Test the agreed idempotency behavior.",
+    "task": "1.1",
+    "domain": "responsible-use"
+  },
+  {
+    "q": "An organization must determine who enabled a Copilot policy yesterday. Where should the owner start?",
+    "o": [
+      "The organization's applicable audit events",
+      "A generated pull request description",
+      "The CLI's local installation folder"
+    ],
+    "a": 0,
+    "e": "A policy change needs actor and time evidence.",
+    "task": "2.1",
+    "domain": "copilot-surfaces"
+  },
+  {
+    "q": "A privacy review asks what is sent and what is retained. How should the engineer organize the answer?",
+    "o": [
+      "Assume all transmitted inputs are retained indefinitely",
+      "Infer transmission rules from response latency",
+      "Describe request inputs and the applicable retention policy separately"
+    ],
+    "a": 2,
+    "e": "Processing a request and retaining its data are different events.",
+    "task": "3.1",
+    "domain": "suggestion-lifecycle"
+  },
+  {
+    "q": "Two prompt drafts produce different date parsers. How should the team compare them?",
+    "o": [
+      "Judge by response length",
+      "Use a different dataset for each prompt",
+      "Use the same held-out fixture set and score the same outcomes"
+    ],
+    "a": 2,
+    "e": "A controlled comparison makes differences interpretable.",
+    "task": "4.1",
+    "domain": "prompt-design"
+  },
+  {
+    "q": "Every unit test mocks the message queue. What question remains unanswered?",
+    "o": [
+      "Whether a pure helper can add two integers",
+      "Whether a mock was invoked",
+      "Whether real serialization and delivery work across the queue boundary"
+    ],
+    "a": 2,
+    "e": "Integration testing covers assumptions the mocks encode.",
+    "task": "5.1",
+    "domain": "testing-and-refactoring"
+  },
+  {
+    "q": "No code match appeared during generation. What can the release owner conclude about licensing?",
+    "o": [
+      "The organization still needs its normal provenance and license review",
+      "All generated code is necessarily public domain",
+      "All output must be discarded"
+    ],
+    "a": 0,
+    "e": "An absence of a match is not a license determination.",
+    "task": "6.1",
+    "domain": "privacy-and-controls"
+  },
+  {
+    "q": "A model claims a project uses a permissive license. What should a release owner inspect?",
+    "o": [
+      "The cadence of dependency releases",
+      "The response's confidence adjectives",
+      "The actual license and notices for the included material"
+    ],
+    "a": 2,
+    "e": "Distribution obligations depend on the material and its terms.",
+    "task": "1.1",
+    "domain": "responsible-use"
+  },
+  {
+    "q": "A developer installed Copilot CLI but the terminal cannot locate its command. Which step comes first?",
+    "o": [
+      "Change public-code matching settings",
+      "Verify supported installation and executable discovery in the shell",
+      "Regenerate repository custom instructions"
+    ],
+    "a": 1,
+    "e": "Command discovery is a local prerequisite to authentication or chat.",
+    "task": "2.1",
+    "domain": "copilot-surfaces"
+  },
+  {
+    "q": "A suggestion compiles after the developer adds a missing dependency. What is still unknown?",
+    "o": [
+      "Whether the editor supports text insertion",
+      "Whether the dependency can be installed in this environment",
+      "Whether it meets the requested behavior"
+    ],
+    "a": 2,
+    "e": "Compilation checks structure and types, while behavior needs verification.",
+    "task": "3.1",
+    "domain": "suggestion-lifecycle"
+  },
+  {
+    "q": "A developer wants the assistant to stop and ask when locale is unspecified. What belongs in the prompt?",
+    "o": [
+      "An assumption that the assistant will infer the office location",
+      "An example that supplies only unambiguous ISO dates",
+      "An explicit instruction to request the locale before parsing"
+    ],
+    "a": 2,
+    "e": "Making ambiguity handling explicit avoids silent incorrect defaults.",
+    "task": "4.1",
+    "domain": "prompt-design"
+  },
+  {
+    "q": "An assistant recommends a faster algorithm based on a benchmark that omits large inputs. What next?",
+    "o": [
+      "Repeat measurements with the production-like input distribution and inspect correctness",
+      "Publish the maximum speedup immediately",
+      "Compare one warm run with one cold run"
+    ],
+    "a": 0,
+    "e": "A skewed workload can reverse the performance conclusion.",
+    "task": "5.1",
+    "domain": "testing-and-refactoring"
+  },
+  {
+    "q": "A colleague pastes excluded text directly into an external tool. Which safeguard would address the underlying risk?",
+    "o": [
+      "A rule that only changes inline completion styling",
+      "A longer exclusion glob in an unrelated repository",
+      "Training and controls on disclosure plus access restrictions on sensitive data"
+    ],
+    "a": 2,
+    "e": "Data handling depends on the full path by which content is shared.",
+    "task": "6.1",
+    "domain": "privacy-and-controls"
+  },
+  {
+    "q": "A team wants evidence that suggestions improve review quality. Which measure is informative?",
+    "o": [
+      "Review outcomes and escaped defects for comparable changes",
+      "Total generated characters",
+      "Percentage of developers with the extension installed"
+    ],
+    "a": 0,
+    "e": "Adoption and volume alone do not measure correctness.",
+    "task": "1.1",
+    "domain": "responsible-use"
+  },
+  {
+    "q": "A help desk must reconcile assigned Copilot seats against approved users. Which integration is appropriate?",
+    "o": [
+      "The Copilot seat management REST endpoints with authorized access",
+      "A collection of inline acceptance screenshots",
+      "A generated usage summary from a random repository"
+    ],
+    "a": 0,
+    "e": "Seat inventory comes from the organization's licensing records.",
+    "task": "2.1",
+    "domain": "copilot-surfaces"
+  },
+  {
+    "q": "A model confidently gives two incompatible answers about the same helper. What resolves the discrepancy?",
+    "o": [
+      "Inspect the current helper contract and execute a representative example",
+      "Choose the longer response",
+      "Ask it to repeat both claims faster"
+    ],
+    "a": 0,
+    "e": "Local source and observable behavior decide which claim holds.",
+    "task": "3.1",
+    "domain": "suggestion-lifecycle"
+  },
+  {
+    "q": "A task requests documentation examples for a public function. Which input is essential?",
+    "o": [
+      "A future interface proposal without a released signature",
+      "Examples from a different major release with unknown compatibility",
+      "The actual current signature, return contract and error behavior"
+    ],
+    "a": 2,
+    "e": "Examples must match the interface readers will call.",
+    "task": "4.1",
+    "domain": "prompt-design"
+  },
+  {
+    "q": "A generated export escapes commas but corrupts embedded quotes. Which fixture would have exposed it?",
+    "o": [
+      "A longer list of plain integers",
+      "A quoted field containing a comma and a literal quote, checked after round trip",
+      "A file containing only column headers"
+    ],
+    "a": 1,
+    "e": "Round-tripping the special characters tests the actual escaping contract.",
+    "task": "5.1",
+    "domain": "testing-and-refactoring"
+  },
+  {
+    "q": "An admin needs to validate the effect of a policy without collecting private prompts. Which evidence is proportionate?",
+    "o": [
+      "All local source files from every workstation",
+      "A synthetic reproduction, effective policy and client version",
+      "A complete transcript of each developer's chat"
+    ],
+    "a": 1,
+    "e": "A controlled reproduction tests policy behavior without unrelated disclosures.",
+    "task": "6.1",
+    "domain": "privacy-and-controls"
+  },
+  {
+    "q": "Which pair makes a generated change to unit conversion easier to audit?",
+    "o": [
+      "Require all reviewers to use the same chat session",
+      "Treat the generated prose as the canonical specification",
+      "Record the accepted units and boundary rules",
+      "Keep a focused diff with reproducible tests"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Explicit units and observable tests let another reviewer independently evaluate the change.",
+    "task": "1.1",
+    "domain": "responsible-use"
+  },
+  {
+    "q": "An IDE chat answer depends on an external data source. What should be reviewed before enabling its connector?",
+    "o": [
+      "The server owner and the exact permissions granted to its tools",
+      "Only the permissions requested by its previous release",
+      "Only whether Copilot itself was approved last year"
+    ],
+    "a": 0,
+    "e": "Connector trust depends on its operator and granted capabilities.",
+    "task": "2.1",
+    "domain": "copilot-surfaces"
+  },
+  {
+    "q": "An organization wants evidence that changing a privacy preference altered service behavior. Which source should govern the interpretation?",
+    "o": [
+      "The number of suggestions accepted after the change",
+      "Documented effect of the effective setting under the organization's current terms",
+      "An assistant's conversational promise to forget data"
+    ],
+    "a": 1,
+    "e": "A policy and its documented scope provide the relevant evidence.",
+    "task": "3.1",
+    "domain": "suggestion-lifecycle"
+  },
+  {
+    "q": "A support team repeatedly asks for triage notes with four specific fields. Which reusable prompt detail matters most?",
+    "o": [
+      "Tell the assistant to use as much detail as possible",
+      "Name the four fields and define what evidence belongs in each",
+      "Ask for a nicely formatted note"
+    ],
+    "a": 1,
+    "e": "A concrete output schema makes completeness verifiable.",
+    "task": "4.1",
+    "domain": "prompt-design"
+  },
+  {
+    "q": "A documentation generator says an error is returned as null, but clients may depend on an exception. What is the right check?",
+    "o": [
+      "Choose whichever explanation is shorter",
+      "Add both contradictory statements to the same example",
+      "Execute the failure case on the supported version and document the observed contract"
+    ],
+    "a": 2,
+    "e": "The failure mode is observable API behavior.",
+    "task": "5.1",
+    "domain": "testing-and-refactoring"
+  },
+  {
+    "q": "A project mirrors development files to a remote filesystem. Before relying on path exclusions, what should its owner check?",
+    "o": [
+      "The total number of mirrored files",
+      "Documented support and limitations for that filesystem and client",
+      "Whether a local directory with the same name is excluded"
+    ],
+    "a": 1,
+    "e": "Support can depend on the actual source and client surface.",
+    "task": "6.1",
+    "domain": "privacy-and-controls"
+  },
+  {
+    "q": "A prototype classifies all unknown users into the most common language. What should be established before adoption?",
+    "o": [
+      "Whether the fallback increases overall classification volume",
+      "Whether the prompt uses a more formal tone",
+      "The fallback's impact on each affected group and a way to correct it"
+    ],
+    "a": 2,
+    "e": "A common default can disproportionately harm smaller groups.",
+    "task": "1.1",
+    "domain": "responsible-use"
+  },
+  {
+    "q": "A team wants to prototype a small portal and later ship it to customers. Which two checkpoints belong after generating the prototype?",
+    "o": [
+      "Publish the prototype unchanged because it renders",
+      "Review its handling of data and permissions",
+      "Test the user journeys against acceptance criteria",
+      "Assume generated hosting implies a security review"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "Prototype generation does not establish access control or correctness.",
+    "task": "2.1",
+    "domain": "copilot-surfaces"
+  },
+  {
+    "q": "A generated SQL example chooses a column from a previous schema revision. What changes would ground the request?",
+    "o": [
+      "Increase the output length alone",
+      "Remove all schema references and ask for more confidence",
+      "Provide the present schema and the failing query"
+    ],
+    "a": 2,
+    "e": "A current schema constrains which columns exist.",
+    "task": "3.1",
+    "domain": "suggestion-lifecycle"
+  },
+  {
+    "q": "The specification and an old chat message disagree about empty inputs. What should the engineer do?",
+    "o": [
+      "Resolve the contract, remove outdated context and give a representative example",
+      "Ask for a majority vote among paragraphs",
+      "Keep both instructions without indicating priority"
+    ],
+    "a": 0,
+    "e": "Conflicting context should be reconciled against the authoritative specification.",
+    "task": "4.1",
+    "domain": "prompt-design"
+  },
+  {
+    "q": "A developer wants to learn an unfamiliar module without losing track of their original issue. What is an efficient use of Copilot?",
+    "o": [
+      "Ask for a wholesale rewrite before reading the module",
+      "Accept a diagram as proof that the failing function is unreachable",
+      "Ask for an explanation of the relevant call path and verify it against source and a focused trace"
+    ],
+    "a": 2,
+    "e": "A scoped explanation reduces context switching while retaining verifiable evidence.",
+    "task": "5.1",
+    "domain": "testing-and-refactoring"
+  },
+  {
+    "q": "A product owner asks who owns outputs and whether they can always be distributed as-is. What should a reviewer consult?",
+    "o": [
+      "The assumption that filtering automatically transfers rights",
+      "The applicable terms, third-party rights and the organization's acceptance policy",
+      "The code completion's length as a proxy for ownership"
+    ],
+    "a": 1,
+    "e": "Product terms and third-party material can both affect distribution decisions.",
+    "task": "6.1",
+    "domain": "privacy-and-controls"
+  },
+  {
+    "q": "The code passes manual review but its generated comments promise a refund that the product cannot issue. What should happen?",
+    "o": [
+      "Keep the promise until a user asks for clarification",
+      "Correct the documentation and check the examples against supported behavior",
+      "Approve because comments do not execute"
+    ],
+    "a": 1,
+    "e": "Users rely on documentation as part of the delivered product.",
+    "task": "1.1",
+    "domain": "responsible-use"
+  },
+  {
+    "q": "A maintainer gets a useful local chat answer and wants to start a separate unrelated design investigation. What best limits context drift?",
+    "o": [
+      "Continue the same chat and repeat all earlier messages",
+      "Assume selecting a different file clears all previous messages",
+      "Start a new session and provide the new design inputs"
+    ],
+    "a": 2,
+    "e": "A new session avoids irrelevant history influencing the second task.",
+    "task": "2.1",
+    "domain": "copilot-surfaces"
+  },
+  {
+    "q": "A meeting needs an overview of changes in a large pull request. What should accompany its generated summary?",
+    "o": [
+      "Only a chart of contributor activity",
+      "Links to the diff, important decisions and outstanding review items",
+      "A claim that summarization substitutes for reviewing the patch"
+    ],
+    "a": 1,
+    "e": "A summary helps readers navigate evidence and remaining work.",
+    "task": "2.1",
+    "domain": "copilot-surfaces"
+  },
+  {
+    "q": "Users report that code review suggestions ignore a written standard. What is the most diagnostic first experiment?",
+    "o": [
+      "Check where supported instructions are loaded and test a small example that violates the rule",
+      "Move every engineering document into one large prompt",
+      "Disable CI checks before testing the review behavior"
+    ],
+    "a": 0,
+    "e": "A small known example isolates instruction delivery and review behavior.",
+    "task": "2.1",
+    "domain": "copilot-surfaces"
+  },
+  {
+    "q": "A team replacing ad hoc subscriptions wants controlled onboarding and removal. Which pair of records should be reconciled?",
+    "o": [
+      "Approved organizational assignments",
+      "Actual seat assignments from the service",
+      "Each person's total Git commits",
+      "The list of authors of accepted code suggestions"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Reconciliation compares the desired entitlement with the actual grant.",
+    "task": "2.1",
+    "domain": "copilot-surfaces"
+  },
+  {
+    "q": "An approved extension can provide inline assistance but cannot start a chosen agent experience. How should the help desk investigate?",
+    "o": [
+      "Check that client's supported features, plan and effective feature policies",
+      "Assume every installed client supports identical capabilities",
+      "Treat a functioning inline completion as proof every feature is enabled"
+    ],
+    "a": 0,
+    "e": "Entitlement, policy and surface support all affect availability.",
+    "task": "2.1",
+    "domain": "copilot-surfaces"
+  },
+  {
+    "q": "An engineer receives an unhelpful response to a clearly bounded task. What feedback is most actionable?",
+    "o": [
+      "Submit the entire private data archive without filtering",
+      "Accept the change so it appears in the activity logs",
+      "Use the supported feedback control and describe a minimal non-sensitive example and expected behavior"
+    ],
+    "a": 2,
+    "e": "A focused example enables investigation without unnecessary disclosures.",
+    "task": "2.1",
+    "domain": "copilot-surfaces"
+  },
+  {
+    "q": "Two agents are asked to update the same migration file simultaneously. How should the maintainer redesign the work?",
+    "o": [
+      "Exclude all tests until both drafts are merged",
+      "Separate independent investigations and give one owner the integrated edit",
+      "Let the first agent to finish choose the public interface"
+    ],
+    "a": 1,
+    "e": "Explicit ownership reduces conflicting changes and preserves a reviewable diff.",
+    "task": "2.1",
+    "domain": "copilot-surfaces"
+  }
+]

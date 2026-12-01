@@ -1,0 +1,25 @@
+<h2 id="task-4-1">Give the model an observable contract</h2>
+<p>Imagine a shipping parser that receives strings like BX-003 and must preserve leading zeros. Asking for an ID parser leaves the crucial rule implicit. Provide the function signature, two valid input-output pairs, one invalid input and the required error behavior. A zero-shot prompt gives instructions without demonstrations; a few-shot prompt includes worked examples that exhibit the rule. Include a counterexample so that a model cannot satisfy the examples by always trimming punctuation.</p>
+<p>Break a large change into explanation, plan, small edit and verification. Keep the relevant code and constraints near the request. When a later request concerns a different subsystem, replace stale examples or start a fresh chat. Compare outputs on the same fixtures, recording correctness separately from concision. A reusable prompt can capture the evaluation steps for the next maintainer.</p>
+<p>A prompt for the parcel exercise might say: accept BX- followed by exactly three ASCII digits, return a Boolean and avoid coercing the suffix to an integer. State whether bx-003 is allowed. When a reviewer asks for a faster parser later, carry forward these constraints and test the same unseen cases.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>Try two prompts for a day/month parser. The first asks for a date parser. The second specifies that 04/05 means 4 May and asks for an error on 31/02.</p>
+<details><summary>Check your reasoning</summary><p>Run both proposals on those fixtures and add an unseen one such as 13/04. Write the expected dates yourself before reading the responses. An implementation that passes the examples by swapping every field can still fail a boundary case.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A request contains a 200-line unrelated build log and a one-line failing assertion.</p>
+<details><summary>Check your reasoning</summary><p>Keep the assertion, the function it exercises, the actual input and expected output. Add a linked interface only if it resolves ambiguity. Irrelevant context makes competing explanations harder to evaluate.</p></details></section>
+<h2 id="local-lab">Compare a prompt against a contract</h2>
+<p>Run this example with Python 3. Treat the cases as the contract for a parcel ID. Draft a no-example prompt for the same task, then a second prompt using only the first two examples. Reserve the last two cases for evaluation. You can compare answers on paper or with an approved assistant in a disposable workspace.</p>
+<pre><code>import re
+
+def valid_parcel(text):
+    return re.fullmatch(r&quot;BX-[0-9]{3}&quot;, text) is not None
+
+cases = [(&quot;BX-003&quot;, True), (&quot;BX-3&quot;, False),
+         (&quot;bx-003&quot;, False), (&quot;BX-1234&quot;, False)]
+for text, expected in cases:
+    assert valid_parcel(text) == expected
+print(&quot;4 parcel cases passed&quot;)</code></pre>
+<details><summary>Check your output</summary><p>The printed count is four. Try a proposed implementation that converts the suffix to an integer and ignores its length. BX-3 should expose why the contract requires exactly three digits.</p></details>
+<p><a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering">GitHub documentation</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300">GH-300 skills outline</a></p>
+<p>Related lesson in GitHub Foundations. <a href="/courses/github-foundations/modules/collaboration-tools">Move a support conversation through issue and review</a>.</p>

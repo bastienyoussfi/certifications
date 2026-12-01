@@ -1,0 +1,140 @@
+{
+  "label": "GH-100",
+  "published": "2026-12-01",
+  "summary": "Plan your GH-100 practice from identity provisioning to runner queues. Reconstruct effective grants and reconcile a cost increase before your timed review.",
+  "introduction": "Sketch three rows for a contractor, a managed employee and a reporting application. For each, record the identity, where access is granted and who can revoke it.",
+  "startingPoint": "Begin with the objective map and the first case in Trace a person's effective access. Explain what evidence would change your answer before opening the worked reasoning.",
+  "schedule": "Study identity and deployment first, then practice policy and integration decisions together. Use a separate session for Actions and cost evidence. Take one timed paper, revisit its weakest domain and attempt the second paper with a fresh set of scenarios.",
+  "resources": "Use the dated Microsoft Learn outline for exam scope and GitHub documentation for product behavior. The resources page also links to the provider’s practice assessment and practical exercises.",
+  "review": "For each missed question, name the administrator who can act, the scope of the change and the evidence that would confirm success. Recheck any answer relying on a higher privilege than the work requires.",
+  "practiceIntro": "Practice three GH-100 decisions about inherited permissions, runner access and audit evidence. Each worked answer includes a change to the original scenario.",
+  "steps": [
+    {
+      "module": "identity-and-access",
+      "title": "Reconstruct an access grant",
+      "body": "Run the access exercise. Remove team membership and identify the remaining source of write access before proposing a role change."
+    },
+    {
+      "module": "actions-at-scale",
+      "title": "Trace a waiting release job",
+      "body": "List group membership, labels and availability. Separate a job waiting for a runner from a step already running against an unreachable service."
+    },
+    {
+      "module": "enterprise-usage",
+      "title": "Reconcile a cost increase",
+      "body": "Calculate the cost of the two synthetic runner mixes in the local exercise. Identify the unit price that explains the change despite fewer minutes."
+    }
+  ],
+  "cases": [
+    {
+      "module": "identity-and-access",
+      "topic": "A group removal that did not remove access",
+      "question": "A transfer removes an employee from the payments team. They can still triage payments issues. Which evidence should the owner inspect first?",
+      "options": [
+        "The last successful CI run",
+        "Their direct grants, other teams and organization base permissions",
+        "Their preferred authentication factor"
+      ],
+      "answer": 1,
+      "reason": "Access can come from several places. Check the effective authorization paths before changing the employee’s authentication settings.",
+      "variant": "If the account itself is missing, investigate identity provisioning before repository roles.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "actions-at-scale",
+      "topic": "A release blocked before execution",
+      "question": "A release job waits for fifteen minutes without any step output. An idle runner with the correct label is in a group restricted to another repository. Which change addresses the immediate cause?",
+      "options": [
+        "Increase the job timeout",
+        "Retry the registry login",
+        "Authorize an appropriate runner group for the repository"
+      ],
+      "answer": 2,
+      "reason": "An idle compatible runner is only eligible if its group admits the workload. Registry connectivity matters after assignment.",
+      "variant": "If the first step has already started, investigate step duration or network dependencies.",
+      "lessonSection": {
+        "id": "case-2",
+        "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "enterprise-usage",
+      "topic": "An audit event with no current owner",
+      "question": "An audit event shows that a user granted write access last quarter. What is needed to establish whether the access exists today?",
+      "options": [
+        "Reconcile current direct and inherited grants for the resource",
+        "Assume the original grant still applies",
+        "Use the current invoice total"
+      ],
+      "answer": 0,
+      "reason": "A historical grant can be superseded, revoked or replaced through another path. Current effective access answers the present-tense question.",
+      "variant": "For a historical access decision, preserve the dated sequence of changes as well as a snapshot.",
+      "lessonSection": {
+        "id": "case-2",
+        "label": "Worked lesson case"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-01",
+    "reviewed": "2026-12-01",
+    "title": "GH-100 exam format, objectives and practice timing",
+    "summary": "GitHub Administration gives candidates 100 minutes for the official assessment. Each independent practice paper here has 50 scored items and a 100-minute limit.",
+    "scope": "English July 2026 skills outline. The practice question count is specific to this course.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How much time does GH-100 allow?",
+        "answer": "Microsoft Learn lists 100 minutes for the assessment. Use the credential page for the current proctoring and scheduling options in your region.",
+        "sourceLabel": "Official credential page",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-administration/"
+      },
+      {
+        "id": "exam-scope",
+        "question": "What does the current skills outline cover?",
+        "answer": "The July 2026 English outline includes enterprise identity, deployment, secure development, Actions administration and usage. Security and compliance carry 25–30%, and Actions carries 20–25%.",
+        "sourceLabel": "Official skills outline",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-100"
+      },
+      {
+        "id": "study-focus",
+        "question": "Which topics deserve the most scenario practice?",
+        "answer": "Start with repository protection, integration access and Actions administration. Rehearse who controls a setting, what scope it has and which report or test would verify its effect.",
+        "sourceLabel": "Exam objectives",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-100"
+      }
+    ],
+    "heading": "Rehearse the decisions on the outline",
+    "intro": "Sketch three rows for a contractor, a managed employee and a reporting application. For each, record the identity, where access is granted and who can revoke it.",
+    "steps": [
+      {
+        "module": "identity-and-access",
+        "heading": "Reconstruct an access grant",
+        "body": "Run the access exercise. Remove team membership and identify the remaining source of write access before proposing a role change."
+      },
+      {
+        "module": "actions-at-scale",
+        "heading": "Trace a waiting release job",
+        "body": "List group membership, labels and availability. Separate a job waiting for a runner from a step already running against an unreachable service."
+      },
+      {
+        "module": "enterprise-usage",
+        "heading": "Reconcile a cost increase",
+        "body": "Calculate the cost of the two synthetic runner mixes in the local exercise. Identify the unit price that explains the change despite fewer minutes."
+      }
+    ],
+    "worked": {
+      "title": "Budget time for a policy investigation",
+      "prompt": "You have 100 minutes for a 50-question practice paper. After 20 questions, 39 minutes have passed. Can you reserve fifteen minutes for review while keeping the same pace?",
+      "answer": "At the current pace the remaining 30 questions would take 58.5 minutes, leaving 2.5 minutes. To reserve fifteen minutes, give the remaining questions 46 minutes, roughly 92 seconds each. Flag longer cases and return to them."
+    }
+  }
+}

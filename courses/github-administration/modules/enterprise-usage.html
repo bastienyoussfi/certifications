@@ -1,0 +1,22 @@
+<h2 id="task-5-1">Use a unit that matches the question</h2>
+<p>A finance report shows 400 assigned seats but a CI cost increase. Seat assignment describes access to the product. For metered services, break usage down by product, repository, runner type, duration and retention interval. Compare equal time windows and consider different rates before comparing totals. Measure queue time separately from compute time. An idle-looking personal account may operate an integration; investigate ownership before removing its seat.</p>
+<p>For an audit, set a UTC time window and identify the actor, action, organization and resource. Stream or export the supported events to the approved retention system where required. Look for actual authorization grants alongside membership changes. Use aggregate adoption trends, such as active repositories among those enabled, to design coaching or reclaim unused resources. Separate individual activity records from the aggregate data the finance team needs.</p>
+<p>For adoption, define an eligible population, a time window and what action counts. For an invoice, use the metered unit and billed resource class. For an access incident, use the audit event and effective permission. Mixing the three can lead to reclaiming a license when the actual cost increase came from a change in runner size.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>A report says runner minutes fell 20 percent while the bill stayed flat.</p>
+<details><summary>Check your reasoning</summary><p>Compare the types and rates of runners, included allowances, storage and billing periods. A change to a more expensive machine can offset fewer minutes. Confirm the explanation on a per-repository breakdown.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>One organization reports an unexplained ruleset change last Tuesday.</p>
+<details><summary>Check your reasoning</summary><p>Narrow the audit query to the organization, resource, action and UTC interval. Preserve the actor and event evidence, then inspect current ruleset settings. Escalate to Support with timestamps and diagnostics when the evidence points to service behavior outside the administrator&#x27;s control.</p></details></section>
+<h2 id="local-lab">Reconcile runner minutes and cost</h2>
+<p>These invented rates use integer cost units per minute. Run the snippet in Python 3 to compare identical billing windows, then explain why a falling total of minutes can accompany a rising bill.</p>
+<pre><code>rates = {&quot;standard&quot;: 2, &quot;large&quot;: 8}
+periods = [{&quot;standard&quot;: 900, &quot;large&quot;: 100},
+           {&quot;standard&quot;: 600, &quot;large&quot;: 200}]
+for usage in periods:
+    minutes = sum(usage.values())
+    cost = sum(usage[machine] * rates[machine] for machine in usage)
+    print(minutes, cost)</code></pre>
+<details><summary>Check your output</summary><p>The first period has 1,000 minutes and costs 2,600 units. The second has 800 minutes and costs 2,800 units. An additional large-runner minute costs four standard-runner minutes in this exercise. Use actual billable units and current rates for a real investigation.</p></details>
+<p><a href="https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization">GitHub documentation</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-100">GH-100 skills outline</a></p>
+<p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/workflow-efficiency">Reduce CI minutes without losing release evidence</a>.</p>

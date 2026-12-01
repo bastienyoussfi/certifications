@@ -1,0 +1,26 @@
+<h2 id="task-5-1">Write the expected value independently</h2>
+<p>A courier bills one additional unit for each started kilogram. Write a small table before asking Copilot for a refactor. If weights are integer grams, the extra unit starts at 1,001 grams. Inputs 1, 999, 1,000 and 1,001 should produce 1, 1, 1 and 2. Require the candidate and the original to pass the same contract. Compare outputs before timing the two implementations.</p>
+<p>A unit test isolates the rounding calculation. An integration test submits an order through the real application interface and checks the value actually stored on an invoice. Use synthetic orders in a disposable database. Ask Copilot for edge cases or a first draft of documentation, then trace each assertion or example to a supported behavior. For performance claims, measure the same input distribution and environment before and after the edit.</p>
+<p>For the courier example, record the expected charge on paper before asking for test code. Next, deliberately replace the ceiling calculation with integer division. If the suite still passes, find the uncovered boundary. Put that fixture in the test suite as a regression for the specific failure.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>A generated test asserts that the billing function returned an integer. It passes when the function always returns one.</p>
+<details><summary>Check your reasoning</summary><p>Add an independent expected value on each side of the threshold. Include 1,001 grams to distinguish the broken implementation. Choose the zero-weight rule with the product owner before encoding it in the suite.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A team wants to replace a legacy parser and publish its new usage instructions.</p>
+<details><summary>Check your reasoning</summary><p>Capture representative old outputs first. Compare the replacement on ordinary and malformed inputs, decide which differences are intentional and run the documentation examples against the shipping version.</p></details></section>
+<h2 id="local-lab">Catch a billing regression</h2>
+<p>Run this self-contained Python 3 example. Both formulas look plausible. Predict which input first distinguishes them, then compare the results with the written expectation. The contract covers positive whole grams.</p>
+<pre><code>def started_kilograms(grams):
+    return (grams + 999) // 1000
+
+def rounded_down(grams):
+    return max(1, grams // 1000)
+
+cases = [(1, 1), (999, 1), (1000, 1), (1001, 2)]
+for grams, expected in cases:
+    assert started_kilograms(grams) == expected
+    if rounded_down(grams) != expected:
+        print(grams, expected, rounded_down(grams))</code></pre>
+<details><summary>Check your output</summary><p>The output is 1001 2 1. Add 2001 grams and derive its expected value without calling either function. It should produce a second mismatch, 2001 3 2.</p></details>
+<p><a href="https://docs.github.com/en/copilot/tutorials/write-tests">GitHub documentation</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300">GH-300 skills outline</a></p>
+<p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/diagnose-workflow-runs">Find the first failing job and reproduce its inputs</a>.</p>

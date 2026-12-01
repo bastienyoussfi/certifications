@@ -1,7 +1,10 @@
 import { expect } from '@playwright/test';
 import { test } from './fixtures.js';
 
-for (const [course, exam] of [['github-foundations', 'GH-900'], ['github-actions', 'GH-200']]) {
+for (const [course, exam] of [
+  ['github-foundations', 'GH-900'], ['github-actions', 'GH-200'],
+  ['github-copilot', 'GH-300'], ['github-administration', 'GH-100'],
+]) {
   test(exam + ' exposes its own share image to a signed-out crawler', async ({ browser, baseURL }) => {
     const context = await browser.newContext({ javaScriptEnabled: false, userAgent: 'Twitterbot/1.0' });
     try {

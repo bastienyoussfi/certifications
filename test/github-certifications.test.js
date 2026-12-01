@@ -3,6 +3,37 @@ import test from 'node:test';
 import { loadCatalog } from '../app/catalog.js';
 
 const catalog = loadCatalog();
+
+for (const [id, domainCounts] of [
+  ['github-copilot', [8, 14, 7, 7, 7, 7]],
+  ['github-administration', [9, 7, 15, 12, 7]],
+]) {
+  test(id + ' maps both timed papers to the published topic lessons', () => {
+    const course = catalog.get(id);
+    const [map, ...lessons] = course.modules;
+    assert.equal(course.exams.length, 2);
+    for (const paper of course.exams) {
+      assert.equal(paper.minutes, 100);
+      assert.equal(paper.questions.length, 50);
+      const counts = Object.keys(course.domains).map(domain =>
+        paper.questions.filter(q => q.domain === domain && !q.unscored).length);
+      assert.deepEqual(counts, domainCounts);
+    }
+    for (const lesson of lessons) {
+      const [task] = lesson.objectives;
+      const anchor = 'task-' + task.replace('.', '-');
+      assert.ok(lesson.body.includes('id="' + anchor + '"'));
+      const cells = course.exams.map(paper => {
+        const items = paper.questions.flatMap((q, index) => q.task === task ? [index + 1] : []);
+        assert.ok(items.length);
+        return '<td>' + items.join(', ') + '</td>';
+      });
+      const row = map.body.split('<tr>').find(s => s.includes('href="./' + lesson.id + '#' + anchor + '"'));
+      assert.ok(row?.includes(cells.join('')), 'Wrong paper references for ' + lesson.id);
+    }
+  });
+}
+
 const blueprints = [
   { id: 'github-foundations', skills: [[3, 4], [5], [4], [5], [4], [5], [6]],
     counts: [17, 8, 7, 8, 5, 9, 6], chapters: 26, duration: '9:54:07' },

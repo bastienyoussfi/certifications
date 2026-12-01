@@ -1,0 +1,614 @@
+[
+  {
+    "q": "An employee leaves a managed enterprise. Which system should initiate account lifecycle changes?",
+    "o": [
+      "The identity provider's deprovisioning process",
+      "A repository issue assignment",
+      "A manually edited CODEOWNERS entry"
+    ],
+    "a": 0,
+    "e": "Deprovisioning should follow the authoritative identity source.",
+    "task": "1.1",
+    "domain": "identity-and-access"
+  },
+  {
+    "q": "A new team uses the cloud service with personal accounts and needs centralized sign-in. Which path should it evaluate before changing deployment?",
+    "o": [
+      "Moving every repository to a self-hosted runner",
+      "Making each employee an enterprise owner",
+      "SAML SSO for its supported enterprise configuration"
+    ],
+    "a": 2,
+    "e": "Central authentication does not by itself require a Server migration.",
+    "task": "2.1",
+    "domain": "enterprise-operations"
+  },
+  {
+    "q": "An organization policy requires a status check but a release branch escaped it. What should be investigated?",
+    "o": [
+      "Ruleset targeting, enforcement and bypass actors",
+      "The review count on a branch outside the rule target",
+      "The number of assigned Copilot seats"
+    ],
+    "a": 0,
+    "e": "An enforced rule only covers matching targets and applicable actors.",
+    "task": "3.1",
+    "domain": "repository-protection"
+  },
+  {
+    "q": "A teammate's OAuth integration loses access when that teammate loses repository access. Why?",
+    "o": [
+      "OAuth Apps always require public repositories",
+      "The integration acts within the user's authorization",
+      "The repository must have run out of storage"
+    ],
+    "a": 1,
+    "e": "A delegated authorization cannot supply rights removed from the user.",
+    "task": "3.2",
+    "domain": "repository-protection"
+  },
+  {
+    "q": "A team wants to share a sequence of steps inside the caller's existing job. Which packaging fits?",
+    "o": [
+      "A second enterprise account",
+      "A protected branch ruleset",
+      "A composite action"
+    ],
+    "a": 2,
+    "e": "Composite actions bundle steps while the caller owns the job.",
+    "task": "4.1",
+    "domain": "actions-at-scale"
+  },
+  {
+    "q": "A report compares 31 December days with seven January days. How should the analyst improve it?",
+    "o": [
+      "Add all figures without noting the time span",
+      "Compare only the highest observed day",
+      "Compare equal windows and normalize for activity where appropriate"
+    ],
+    "a": 2,
+    "e": "Comparable exposure prevents a calendar artifact from being mistaken for growth.",
+    "task": "5.1",
+    "domain": "enterprise-usage"
+  },
+  {
+    "q": "A group membership changed at the IdP, but the expected review team still has the old roster. What should be checked?",
+    "o": [
+      "The reviewer's Git commit email only",
+      "The repository archive settings",
+      "The group-to-team mapping and its synchronization status"
+    ],
+    "a": 2,
+    "e": "The mapping determines which external membership is reflected in the team.",
+    "task": "1.1",
+    "domain": "identity-and-access"
+  },
+  {
+    "q": "During a Server incident, a support bundle contains internal hostnames. How should it be delivered?",
+    "o": [
+      "As an attachment on a public issue",
+      "In the public project wiki",
+      "Through the approved restricted support channel"
+    ],
+    "a": 2,
+    "e": "Operational diagnostics can contain sensitive infrastructure details.",
+    "task": "2.1",
+    "domain": "enterprise-operations"
+  },
+  {
+    "q": "A maintainer receives a confidential report and needs to coordinate a fix before publication. What workflow is appropriate?",
+    "o": [
+      "A public announcement containing unpatched details immediately",
+      "A public issue with affected customer data",
+      "A private repository security advisory where available"
+    ],
+    "a": 2,
+    "e": "A private advisory supports coordinated investigation and disclosure.",
+    "task": "3.1",
+    "domain": "repository-protection"
+  },
+  {
+    "q": "A poller is throttled even though its primary rate-limit counter is positive. Which evidence should it inspect?",
+    "o": [
+      "The success of a request that used another credential",
+      "The installation date of the API client alone",
+      "The response for secondary-limit guidance and retry timing"
+    ],
+    "a": 2,
+    "e": "Secondary protection can be triggered independently of the primary allowance.",
+    "task": "3.2",
+    "domain": "repository-protection"
+  },
+  {
+    "q": "A repository is granted a runner group but jobs from a specific workflow still cannot run there. What should be reviewed?",
+    "o": [
+      "The artifact name alone",
+      "Any workflow restrictions on the group and the caller's exact reference",
+      "Whether a runner with similar labels succeeded for another repository"
+    ],
+    "a": 1,
+    "e": "Group policy can constrain permitted workflows in addition to repository access.",
+    "task": "4.1",
+    "domain": "actions-at-scale"
+  },
+  {
+    "q": "A team sees rising storage charges while CPU minutes are flat. Which evidence is relevant?",
+    "o": [
+      "Repository membership changes alone",
+      "Pull request approval latency",
+      "Artifact sizes, retention settings and storage usage over time"
+    ],
+    "a": 2,
+    "e": "Stored bytes can grow independently of computation.",
+    "task": "5.1",
+    "domain": "enterprise-usage"
+  },
+  {
+    "q": "A security reviewer wants stronger authentication for administrators. Which change addresses that request most directly?",
+    "o": [
+      "Add an extra required build check",
+      "Enforce the supported MFA policy for the authentication model",
+      "Promote repository maintainers to owners"
+    ],
+    "a": 1,
+    "e": "Stronger login authentication is distinct from repository authorization.",
+    "task": "1.1",
+    "domain": "identity-and-access"
+  },
+  {
+    "q": "An audit asks whether a Server backup can actually recover an instance. What evidence answers it?",
+    "o": [
+      "A documented restore rehearsal and measured recovery time",
+      "The size of the backup folder alone",
+      "A screenshot of the scheduled job alone"
+    ],
+    "a": 0,
+    "e": "Restoring tests both data and operational procedures.",
+    "task": "2.1",
+    "domain": "enterprise-operations"
+  },
+  {
+    "q": "A dependency update fixes an advisory but breaks a downstream interface. What should the team do?",
+    "o": [
+      "Assess exposure, test the change and document a time-bound mitigation if needed",
+      "Silently dismiss the alert because CI failed",
+      "Merge the change solely because a bot opened it"
+    ],
+    "a": 0,
+    "e": "Security response includes safe delivery and tracking any remaining risk.",
+    "task": "3.1",
+    "domain": "repository-protection"
+  },
+  {
+    "q": "A vendor changes a GitHub App to request write access for a previously read-only integration. Which action fits?",
+    "o": [
+      "Review the new permission and approve only if justified",
+      "Assume the original approval covers every future privilege",
+      "Grant enterprise ownership to avoid future reviews"
+    ],
+    "a": 0,
+    "e": "An expanded grant deserves a new assessment.",
+    "task": "3.2",
+    "domain": "repository-protection"
+  },
+  {
+    "q": "A workflow should only read source but its token can change repository state. What should be narrowed?",
+    "o": [
+      "The runner group assigned to the repository",
+      "The job or workflow token permissions",
+      "The secret's descriptive name"
+    ],
+    "a": 1,
+    "e": "Set rights for the operations the workload actually performs.",
+    "task": "4.1",
+    "domain": "actions-at-scale"
+  },
+  {
+    "q": "Finance asks how many distinct people need seats across several organizations. Which source is appropriate?",
+    "o": [
+      "Sum of raw organization member counts",
+      "Number of workflow initiators",
+      "The enterprise license report and its identity definitions"
+    ],
+    "a": 2,
+    "e": "One person can belong to multiple organizations. Use enterprise-level licensing definitions.",
+    "task": "5.1",
+    "domain": "enterprise-usage"
+  },
+  {
+    "q": "A manager needs to manage only one repository's settings. Which grant has the appropriate scope?",
+    "o": [
+      "Repository admin on that repository",
+      "Organization owner",
+      "Enterprise owner"
+    ],
+    "a": 0,
+    "e": "The requested authority applies to a single repository.",
+    "task": "1.1",
+    "domain": "identity-and-access"
+  },
+  {
+    "q": "A team compares two GitHub deployments solely by the price of seats. Which missing cost matters for Server?",
+    "o": [
+      "A comparison of repository counts alone",
+      "Operating, patching and recovering the infrastructure",
+      "Public profile image hosting alone"
+    ],
+    "a": 1,
+    "e": "Self-hosting shifts operational costs and duties to the customer.",
+    "task": "2.1",
+    "domain": "enterprise-operations"
+  },
+  {
+    "q": "After a token incident, an executive asks what happened after detection. Which artifact answers best?",
+    "o": [
+      "The current repository visibility alone",
+      "A timeline of containment, investigation, recovery and owners",
+      "A count of lines deleted from the source file"
+    ],
+    "a": 1,
+    "e": "The response timeline records what was acted on and verified.",
+    "task": "3.1",
+    "domain": "repository-protection"
+  },
+  {
+    "q": "A personal token is embedded in an old automation. Who is the effective actor?",
+    "o": [
+      "The user who owns the token, within its grants",
+      "A newly created organization account",
+      "Whoever last edited the workflow file"
+    ],
+    "a": 0,
+    "e": "The credential's owner and permissions determine the acting identity.",
+    "task": "3.2",
+    "domain": "repository-protection"
+  },
+  {
+    "q": "A central credential is meant for three repositories. Which configuration is most targeted?",
+    "o": [
+      "An enterprise notice listing the credential value",
+      "A copy in every repository's documentation",
+      "An organization secret restricted to the selected repositories"
+    ],
+    "a": 2,
+    "e": "Selected repository access gives explicit scope and a single management point.",
+    "task": "4.1",
+    "domain": "actions-at-scale"
+  },
+  {
+    "q": "An API usage report shows a single automation polling every repository. Which change should be evaluated?",
+    "o": [
+      "Narrow the monitored set and use relevant events or incremental reads",
+      "Buy more seats before measuring requests",
+      "Disable all repository activity logs"
+    ],
+    "a": 0,
+    "e": "Reducing unnecessary requests addresses the usage source directly.",
+    "task": "5.1",
+    "domain": "enterprise-usage"
+  },
+  {
+    "q": "A department uses personal GitHub accounts with enterprise SAML. Who owns the underlying personal account?",
+    "o": [
+      "The administrator of the user's largest repository",
+      "The individual, with enterprise access governed separately",
+      "The enterprise as a provisioned managed user"
+    ],
+    "a": 1,
+    "e": "Federating access to an organization does not convert personal accounts to managed ones.",
+    "task": "1.1",
+    "domain": "identity-and-access"
+  },
+  {
+    "q": "A branch naming convention is advisory while production approval is mandatory. How should the runbook distinguish them?",
+    "o": [
+      "Document the convention and identify the enforceable approval gate and owner",
+      "Treat both as hard controls because both are written down",
+      "Leave responsibility unspecified for both"
+    ],
+    "a": 0,
+    "e": "Governance requires knowing which controls block an action and who owns them.",
+    "task": "2.1",
+    "domain": "enterprise-operations"
+  },
+  {
+    "q": "A company wants a long-lived audit trail for compliance. What should the administrator verify?",
+    "o": [
+      "That all branch names include the month",
+      "The required events, export or streaming coverage, retention and access controls",
+      "That a single maintainer can see today's activity page"
+    ],
+    "a": 1,
+    "e": "The collection must retain the right evidence for the required period.",
+    "task": "3.1",
+    "domain": "repository-protection"
+  },
+  {
+    "q": "An integration was retired last month. What should its owner check now?",
+    "o": [
+      "Remove obsolete installations or grants and revoke unused credentials",
+      "Leave credentials active until the next redesign",
+      "Archive the documentation as the only cleanup"
+    ],
+    "a": 0,
+    "e": "Ending the business purpose should end the access lifecycle.",
+    "task": "3.2",
+    "domain": "repository-protection"
+  },
+  {
+    "q": "Jobs start promptly but builds became twice as long after a toolchain change. Which metric should be examined?",
+    "o": [
+      "Execution time and resource use by step",
+      "Queue time alone",
+      "Seat allocation by department"
+    ],
+    "a": 0,
+    "e": "The delay occurs during execution, so queue capacity is a poor first explanation.",
+    "task": "4.1",
+    "domain": "actions-at-scale"
+  },
+  {
+    "q": "A service problem affects one enterprise instance and persists after internal checks. What is the most useful escalation?",
+    "o": [
+      "A one-line message saying GitHub is slow",
+      "Version or deployment type, impact, timing and sanitized diagnostics",
+      "An unfiltered archive of every developer's private documents"
+    ],
+    "a": 1,
+    "e": "Specific operational evidence helps Support reproduce and triage the issue.",
+    "task": "5.1",
+    "domain": "enterprise-usage"
+  },
+  {
+    "q": "One developer needs to edit project labels in two repositories for a month. What should the administrator record?",
+    "o": [
+      "An indefinite enterprise-owner appointment",
+      "Only the employee's job title and hire date",
+      "Target repositories, least required role, owner and review or expiry date"
+    ],
+    "a": 2,
+    "e": "A bounded grant is easier to audit and withdraw when the work ends.",
+    "task": "1.1",
+    "domain": "identity-and-access"
+  },
+  {
+    "q": "A ticket reports intermittent problems only on one Enterprise Server version. Which pair should accompany escalation?",
+    "o": [
+      "Exact appliance version and time window",
+      "Sanitized diagnostics from affected components",
+      "An unrelated enterprise's support bundle",
+      "A full list of developer passwords"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "These details establish deployment-specific scope while protecting sensitive information.",
+    "task": "2.1",
+    "domain": "enterprise-operations"
+  },
+  {
+    "q": "A company has code scanning configured on one language but the repository adds another. What should the owner verify?",
+    "o": [
+      "That all source files share one extension",
+      "That the analysis configuration covers the new language and results reach the right revision",
+      "That a previous scan found no alerts in the original language"
+    ],
+    "a": 1,
+    "e": "Coverage must be reassessed when the codebase changes.",
+    "task": "3.1",
+    "domain": "repository-protection"
+  },
+  {
+    "q": "Two tools reuse the same user's API credential and compete for quota. What is the most useful first measurement?",
+    "o": [
+      "Request volume and rate-limit response headers by client and identity",
+      "Only the total storage used by each repository",
+      "Runner queue depth for unrelated workloads"
+    ],
+    "a": 0,
+    "e": "Attributing calls reveals shared budget pressure and avoidable polling.",
+    "task": "3.2",
+    "domain": "repository-protection"
+  },
+  {
+    "q": "A single large private runner group is shared with every repository. Two regulated projects need isolation. What boundary should be redesigned?",
+    "o": [
+      "Change only the display labels on the same unrestricted group",
+      "Hide the group names in documentation",
+      "Separate eligible runner groups and restrict which repositories or workflows can use them"
+    ],
+    "a": 2,
+    "e": "Labels express capabilities while group policies govern access.",
+    "task": "4.1",
+    "domain": "actions-at-scale"
+  },
+  {
+    "q": "The infrastructure team wants to optimize a recurring job that rebuilds unchanged outputs. What evidence should drive its experiment?",
+    "o": [
+      "A baseline of job frequency, execution cost and safe reuse opportunities",
+      "The runtime of a single successful run without its frequency",
+      "The oldest timestamp in the audit log"
+    ],
+    "a": 0,
+    "e": "Measure the recurring cost and verify that any reuse preserves correct results.",
+    "task": "5.1",
+    "domain": "enterprise-usage"
+  },
+  {
+    "q": "A review finds an SSO-enforced organization with a former contractor still listed as a direct collaborator. What action addresses residual access?",
+    "o": [
+      "Only remove the user from a mailing list",
+      "Review and remove any unjustified direct grant as part of offboarding",
+      "Assume SSO configuration removes every historical collaborator automatically"
+    ],
+    "a": 1,
+    "e": "Access review must reconcile the actual membership and grants.",
+    "task": "1.1",
+    "domain": "identity-and-access"
+  },
+  {
+    "q": "A business unit requires regional hosting but does not want to operate a server. Which question distinguishes viable proposals?",
+    "o": [
+      "Whether the default branch has a regional name",
+      "Whether its self-hosted runner is located in that region",
+      "Whether the managed cloud offering supports the required region, identity model and data scope"
+    ],
+    "a": 2,
+    "e": "The location of a runner does not establish the hosting or residency of the service's data.",
+    "task": "2.1",
+    "domain": "enterprise-operations"
+  },
+  {
+    "q": "An organization is rolling out push protection and expects legitimate test credentials in training projects. Which approach is auditable?",
+    "o": [
+      "Store real training credentials in the public README",
+      "Use harmless fixtures and define a tightly controlled exception review process",
+      "Permanently disable all protections for all repositories"
+    ],
+    "a": 1,
+    "e": "Reducing false positives and controlling exceptions preserve meaningful protection.",
+    "task": "3.1",
+    "domain": "repository-protection"
+  },
+  {
+    "q": "An application can read issues but receives a permission error when it attempts an unapproved write. What should be done?",
+    "o": [
+      "Automatically grant full repository administration",
+      "Assume the token expired because every permission error means expiry",
+      "Review whether the write is needed before requesting an expanded permission"
+    ],
+    "a": 2,
+    "e": "A failed operation can reflect a correctly scoped grant.",
+    "task": "3.2",
+    "domain": "repository-protection"
+  },
+  {
+    "q": "An integration consumes a secret from a reusable release workflow. Which statement should the caller validate?",
+    "o": [
+      "That an issue label grants access to organization secrets",
+      "That the specific secret is available at the caller's scope and passed through supported mappings",
+      "That referencing any reusable workflow passes all secrets automatically"
+    ],
+    "a": 1,
+    "e": "Secret availability must cross the actual caller-to-workflow boundary.",
+    "task": "4.1",
+    "domain": "actions-at-scale"
+  },
+  {
+    "q": "A usage spike and a policy change occurred on the same day. What would strengthen the causal claim?",
+    "o": [
+      "Compare affected and unaffected repositories and align event times with subsequent usage",
+      "Assume every increase on that date has the same cause",
+      "Discard all activity before the change"
+    ],
+    "a": 0,
+    "e": "An attributable time sequence and comparison narrow plausible explanations.",
+    "task": "5.1",
+    "domain": "enterprise-usage"
+  },
+  {
+    "q": "An enterprise wants authoritative membership reviews. Which two inventories should be compared?",
+    "o": [
+      "Approved IdP group assignments",
+      "Effective GitHub organization, team and direct access",
+      "Only repository storage totals",
+      "The full history of commit messages"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "The comparison reveals missing provisioning and excess grants.",
+    "task": "1.1",
+    "domain": "identity-and-access"
+  },
+  {
+    "q": "A repository has an old dismissed advisory. What is the best review question?",
+    "o": [
+      "Whether the documented justification still holds for the deployed version and exposure",
+      "Whether the maintainer's profile is still active",
+      "Whether a recent build produced fewer logs"
+    ],
+    "a": 0,
+    "e": "Risk decisions can change with deployment context and dependency versions.",
+    "task": "3.1",
+    "domain": "repository-protection"
+  },
+  {
+    "q": "Jobs fail only when moved to a subnet with a different egress address. What evidence should be collected?",
+    "o": [
+      "The last reviewer of the workflow comments",
+      "The language used for step names",
+      "The actual egress path and the destination's approved allow-list entries"
+    ],
+    "a": 2,
+    "e": "A location-specific network failure can arise from routing or allowed source addresses.",
+    "task": "4.1",
+    "domain": "actions-at-scale"
+  },
+  {
+    "q": "An admin proposes sharing a managed employee identity among three contractors. What accountability is lost?",
+    "o": [
+      "The ability to see a repository's default branch",
+      "The ability to calculate storage consumption",
+      "Attribution of actions and independent offboarding for each person"
+    ],
+    "a": 2,
+    "e": "Distinct identities tie authorization and audit events to individuals.",
+    "task": "1.1",
+    "domain": "identity-and-access"
+  },
+  {
+    "q": "A release workflow can deploy from any branch through a third-party vault. Which review is most important?",
+    "o": [
+      "The vault's trust conditions on identity, repository and release context",
+      "The number of lines in the caller workflow",
+      "Only the expiry time of a credential issued with broad trust"
+    ],
+    "a": 0,
+    "e": "The external trust policy decides which workloads can acquire credentials.",
+    "task": "4.1",
+    "domain": "actions-at-scale"
+  },
+  {
+    "q": "A new version of a central release workflow changes an output name. What minimizes disruption?",
+    "o": [
+      "Replace the referenced version in every caller without trials",
+      "Document only how the new output looks in the UI",
+      "Version the breaking interface and test representative callers before migration"
+    ],
+    "a": 2,
+    "e": "A controlled migration protects consumers of the old output.",
+    "task": "4.1",
+    "domain": "actions-at-scale"
+  },
+  {
+    "q": "A workflow runs in two minutes locally but waits ten minutes before starting in CI. Which two data points distinguish queueing from slow execution?",
+    "o": [
+      "Step durations after assignment",
+      "Only the final artifact size",
+      "Number of organization owners",
+      "Time from submission to runner assignment"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "These timings separate waiting for an eligible worker from running the job.",
+    "task": "4.1",
+    "domain": "actions-at-scale"
+  },
+  {
+    "q": "A self-hosted job uses a proprietary tool license that must stay on a dedicated machine. Which routing choice is appropriate?",
+    "o": [
+      "Give every repository access and rely on a memorable runner name",
+      "Put the license value in repository topics",
+      "Restrict eligible repositories to a dedicated group and label the tool capability"
+    ],
+    "a": 2,
+    "e": "Access policy and capability selection protect different aspects of the requirement.",
+    "task": "4.1",
+    "domain": "actions-at-scale"
+  }
+]

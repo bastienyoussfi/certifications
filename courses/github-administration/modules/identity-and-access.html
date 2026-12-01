@@ -1,0 +1,24 @@
+<h2 id="task-1-1">Distinguish sign-in from effective permission</h2>
+<p>A publisher uses Enterprise Cloud with personal accounts. Connecting an identity through SAML lets the enterprise enforce its sign-in requirements. A successful sign-in alone grants no repository role. Enterprise Managed Users have a different lifecycle: the identity provider provisions managed accounts, and the enterprise controls them. Check the identity provider&#x27;s supported integration, provisioning logs and group mappings. SCIM manages the identity lifecycle. Team synchronization maps group membership to teams. Two-factor authentication strengthens sign-in; it does not decide which repositories a user may administer.</p>
+<p>For a permission review, start with the enterprise and organization policies. Inspect organization base permissions, team access, direct grants, custom roles where applicable and outside collaborators. A person can inherit a stronger grant along a second path. An enterprise team can centralize membership used across organizations; verify how it is assigned in each organization. Record the effective permission and its source before changing it.</p>
+<p>During a transfer, ask two questions in order: can the employee authenticate to the enterprise, and what can that identity do on this repository? Use an administrator-approved view of effective access instead of inferring permissions from an old invitation. For managed identities, confirm what deprovisioning does to the account before removing an individual repository grant.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>An engineer was removed from the release team but can still push to the repository.</p>
+<details><summary>Check your reasoning</summary><p>Inspect direct write access and grants through other teams or the organization base permission. Remove the unintended path and verify effective access with the repository administrator. Re-enforcing SSO would only repeat authentication.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A new managed employee exists in the directory but has no GitHub account. Another has an account but cannot triage issues.</p>
+<details><summary>Check your reasoning</summary><p>Check provisioning and assignment for the first employee. For the second, inspect mapped memberships and the repository role. Those failures occur at different steps in the access chain.</p></details></section>
+<h2 id="local-lab">Find the surviving grant</h2>
+<p>This Python 3 exercise models standard repository roles and two example grant paths. Predict access after each removal. Real reviews also need organization base permissions, other teams and any custom roles.</p>
+<pre><code>roles = [&quot;none&quot;, &quot;read&quot;, &quot;triage&quot;, &quot;write&quot;, &quot;maintain&quot;, &quot;admin&quot;]
+grants = {&quot;release-team&quot;: &quot;write&quot;, &quot;direct&quot;: &quot;write&quot;, &quot;base&quot;: &quot;read&quot;}
+def effective():
+    return max(grants.values(), key=roles.index)
+print(effective())
+del grants[&quot;release-team&quot;]
+print(effective())
+del grants[&quot;direct&quot;]
+print(effective())</code></pre>
+<details><summary>Check your output</summary><p>The three results are write, write and read. The second write is explained by the direct grant. Change that grant to triage and predict the outcome before rerunning.</p></details>
+<p><a href="https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/understanding-iam-for-enterprises/about-enterprise-managed-users">GitHub documentation</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-100">GH-100 skills outline</a></p>
+<p>Related lesson in GitHub Foundations. <a href="/courses/github-foundations/modules/access-and-governance">Separate identity, read access and merge authority</a>.</p>
