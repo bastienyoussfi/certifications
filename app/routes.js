@@ -1,6 +1,7 @@
 import { loadingScriptHash } from './loading.js';
 import { coursePath, modulePath, entriesFor } from './course-paths.js';
 import { encodePassword, passwordMatches, Problem } from './learning-store.js';
+import { guideEntries, guidePage, guideRoot, guidesDirectory } from './guides.js';
 import { coursePage, lessonPage, library } from './courses.js';
 import { accountPage, assessmentPage, dashboard } from './learner.js';
 import { attemptPath, brand, button, esc, layout } from './ui.js';
@@ -83,7 +84,7 @@ export async function handleRequest(req, { store, catalog, publicOrigin, canonic
     const url = new URL(req.url, requestOrigin);
     const path = (ctx.path = url.pathname);
     const post = req.method === 'POST';
-    if (!post && /^\/courses(?:\/[a-z0-9-]+)*\/$/.test(path)) {
+    if (!post && /^\/(?:courses|guides)(?:\/[a-z0-9-]+)*\/$/.test(path)) {
       return redirect(path.slice(0, -1) + url.search, 308);
     }
     const asset = path.match(
@@ -118,12 +119,19 @@ export async function handleRequest(req, { store, catalog, publicOrigin, canonic
         const base = ctx.origin + coursePath(course);
         lines.push(`- [${course.title}](${base}) — ${course.version}. ${course.description} [Sources](${base}/resources).`);
       }
+      const guides = guideEntries(catalog);
+      if (guides.length) {
+        lines.push('', '## Certification preparation', '', `- [All preparation guides](${ctx.origin}${guideRoot})`);
+        for (const guide of guides) lines.push(`- [${guide.title}](${ctx.origin}${guide.path})`);
+      }
       lines.push('', '## Directories', '', `- [Course library](${ctx.origin}/courses)`,
         `- [Mock exams](${ctx.origin}/exams)`, `- [All public study pages](${ctx.origin}/sitemap.xml)`, '');
       return send(200, lines.join('\n'), 'text/plain; charset=utf-8');
     }
     if (!post && path === '/sitemap.xml') {
+      const guides = guideEntries(catalog);
       const pages = ['/courses', '/exams'];
+      if (guides.length) pages.push(guideRoot, ...guides.map(guide => guide.path));
       for (const c of catalog.values())
         pages.push(
           coursePath(c),
@@ -140,6 +148,13 @@ export async function handleRequest(req, { store, catalog, publicOrigin, canonic
     store.cleanup();
     let secret = readCookie(req, cookieName);
     ctx.session = store.getSession(secret);
+    if (!post && (path === guideRoot || path.startsWith(guideRoot + '/'))) {
+      const guides = guideEntries(catalog);
+      if (!guides.length) return missing();
+      if (path === guideRoot) return send(200, guidesDirectory(ctx, guides));
+      const entry = guides.find(guide => guide.path === path) ?? missing();
+      return send(200, guidePage(ctx, entry, guides));
+    }
     if (!ctx.session) {
       if (post) throw new Problem(403, 'Your session expired. Reload the page and try again.');
       secret = store.guest();

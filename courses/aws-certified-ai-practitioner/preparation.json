@@ -1,0 +1,69 @@
+{
+  "label": "AIF-C01",
+  "published": "2026-12-01",
+  "steps": [
+    {
+      "title": "Choose a baseline",
+      "module": "choosing-an-ai-use-case",
+      "body": "For a damaged-goods queue, specify the helpful output, who acts on it and the cost of a missed case. Compare a rule, a classifier and a generative assistant. Change the task from assigning labels to drafting letters and write down which design choice changes."
+    },
+    {
+      "title": "Follow one answer back to its source",
+      "module": "foundation-model-design",
+      "body": "Sketch how a policy assistant retrieves a paragraph and cites it. Mark the places where a stale source, a missing permission or an irrelevant chunk could spoil an otherwise fluent answer. Test what happens when the policy changes after the model was trained."
+    },
+    {
+      "title": "Measure what the user receives",
+      "module": "evaluating-ai",
+      "body": "Create four sample requests, including one whose answer is missing from the source. Score retrieval and answer support separately. A prompt edit can repair an unsupported answer when the right evidence was present. A missing source needs a different repair."
+    }
+  ],
+  "cases": [
+    {
+      "topic": "Updating a help desk assistant",
+      "question": "A support policy changes every Friday. The assistant already writes in the right tone, but cites last month's return window. Which change should the pilot test first?",
+      "options": [
+        "Increase the maximum answer length",
+        "Refresh the approved policy index and test retrieval on dated questions",
+        "Fine-tune a new writing style each Friday"
+      ],
+      "answer": 1,
+      "reason": "The defect is a stale fact. Verify which version was ingested, whether the right passage reached the prompt, and whether the answer is supported by it. A larger response budget and a new style leave the stale evidence in place.",
+      "variant": "If the retrieved facts are current but the answer consistently uses the wrong format, test a prompt template and schema validation.",
+      "module": "foundation-model-design"
+    },
+    {
+      "topic": "Measuring missed defects",
+      "question": "Of 20 known defective parts, a detector flagged 15. It also flagged five good parts. Which measure directly answers how many real defects it caught?",
+      "options": [
+        "Recall, 15 out of 20",
+        "Accuracy, 15 out of 20",
+        "Recall, 15 out of 25"
+      ],
+      "answer": 0,
+      "reason": "The denominator for recall is every actual defect, so the result is 75%. The five false alarms affect precision and review workload. Accuracy additionally needs a count of the good parts correctly left alone.",
+      "variant": "If reviewers ask how many flagged parts actually needed inspection, use the number of alerts as the denominator.",
+      "module": "ml-lifecycle"
+    },
+    {
+      "topic": "Approving a tool action",
+      "question": "A travel assistant finds a cheaper ticket and drafts a change. The traveler has authorized searches only. What should happen before any purchase?",
+      "options": [
+        "The model should repeat the proposed change twice",
+        "The application should treat a low price as approval",
+        "The application should obtain and verify approval for that specific change"
+      ],
+      "answer": 2,
+      "reason": "A good recommendation and permission to commit money are different facts. Check the traveler, itinerary and permitted action at execution time. Repeating the suggestion changes none of those facts.",
+      "variant": "A read-only availability lookup can use its own narrowly scoped permission without granting purchase rights.",
+      "module": "generative-building-blocks"
+    }
+  ],
+  "introduction": "Start AIF-C01 by deciding which problems need a model at all. Then trace one generative application from input to verified output. That sequence gives Bedrock, evaluation metrics and governance a place in a design you can explain. It also exposes gaps that a list of AWS service names can hide.",
+  "startingPoint": "A short first session can be as simple as sorting three requests: calculate a contractual fee, rank tickets by urgency, and draft a reply. If your solutions differ and you can explain why, spend your next session on the model lifecycle. If all three led you to a chatbot, begin with use-case selection.",
+  "review": "For each missed mock item, record whether you misread the business goal, chose the wrong model technique or accepted the wrong evidence of quality. Try an unfamiliar case in your weakest group before opening the second paper.",
+  "practiceIntro": "Practice three AIF-C01 decisions that depend on the input, the evidence available at inference time and the cost of a wrong prediction.",
+  "schedule": "For a first week with short evening sessions, spend the first on the rule-versus-model exercise and the second on the policy assistant. On the third, score the four requests yourself and identify one retrieval failure and one generation failure. Use a longer weekend block for a timed paper only after you can explain both. Add sessions for the other domains your result flags.",
+  "resources": "Use the freeCodeCamp Bedrock demonstration to follow a real input through retrieval. Pause before the answer and predict which passage should appear. Use the AWS guide to check the scope of newer agent and governance topics, then try the evaluation lesson on the same example.",
+  "summary": "Prepare for AIF-C01 with a study plan for model selection, Bedrock, evaluation and governance. Try a worked AI use case and plan your timed practice."
+}

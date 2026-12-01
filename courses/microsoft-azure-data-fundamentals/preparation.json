@@ -1,0 +1,69 @@
+{
+  "label": "DP-900",
+  "published": "2026-12-01",
+  "steps": [
+    {
+      "title": "Model the operational records",
+      "module": "relational-design",
+      "body": "Draw an order header, three order lines and two payments. Predict the number of rows when lines and payments are joined only by order ID. Run the lesson's SQLite example, then aggregate each child table to the order grain before joining."
+    },
+    {
+      "title": "Choose a store from its reader",
+      "module": "azure-storage-interfaces",
+      "body": "A scanner writes PDFs to a mounted share while a website retrieves published PDFs by object name. Specify the interface each client requires and choose the matching storage service. Now consider a status entity usually read by partition and row key."
+    },
+    {
+      "title": "Trace a metric through Fabric and Power BI",
+      "module": "analytical-pipelines",
+      "body": "Sketch raw sales, a curated table and a monthly report. Simulate a source replay by adding a sale twice. Compare source keys, row counts and sales totals before fixing the visual. If the table is correct, move the investigation to relationships and measure filters."
+    }
+  ],
+  "cases": [
+    {
+      "topic": "Reconciling an order",
+      "question": "An order has two lines worth 12 and 18, plus two separate payment records. A report joins lines to payments by order ID before summing line value. What line total will this query return?",
+      "options": [
+        "30",
+        "60",
+        "120"
+      ],
+      "answer": 1,
+      "reason": "Each of the two lines matches each payment. The sum is 12 + 12 + 18 + 18. Aggregate line amounts and payments separately at order grain before combining them for a one-row order report.",
+      "variant": "With only one payment, the same broken query could appear correct. Include a multi-payment order in the test.",
+      "module": "relational-design"
+    },
+    {
+      "topic": "Keeping a legacy scanner working",
+      "question": "A scanner must write files over SMB and cannot be reprogrammed. Which Azure interface should receive its writes?",
+      "options": [
+        "An Azure Files share with the required connectivity and authentication",
+        "A blob's HTTPS URL copied into the SMB path",
+        "An Azure Table entity for each scanned page"
+      ],
+      "answer": 0,
+      "reason": "A share exposes compatible file operations. A blob endpoint expects object operations, and a table stores keyed entities. Those are different client contracts even if the data represents the same document.",
+      "variant": "A website can separately publish and read an approved copy through Blob Storage.",
+      "module": "azure-storage-interfaces"
+    },
+    {
+      "topic": "Calculating a margin for two stores",
+      "question": "Store A earned 20 on sales of 100. Store B earned 30 on sales of 400. What gross margin should a Power BI measure show for the two stores together?",
+      "options": [
+        "13.75%, the mean of the two store percentages",
+        "25%, the mean profit divided by the smaller store's sales",
+        "10%, total profit divided by total sales"
+      ],
+      "answer": 2,
+      "reason": "The combined margin is 50 divided by 500. A measure using the sums of profit and sales in the current filter context preserves that business definition when the reader selects different stores.",
+      "variant": "If the business explicitly wants each store to have equal weight, label that as a different metric.",
+      "module": "power-bi-modeling"
+    }
+  ],
+  "introduction": "Prepare for DP-900 by tracing a sale from a transaction to an analytical report. Choose how to store the order, decide how it reaches an analytical system, then explain the number on a Power BI visual. That single example connects the four major areas of the course.",
+  "startingPoint": "If SQL is new, begin with a small customer and order table. If you already build reports, try explaining how a retry upstream could double the revenue bar even when its DAX measure is correct. Choose the first learning session from the part of that explanation you cannot yet supply.",
+  "review": "Use the first practice paper to classify each miss as a data shape, access pattern, platform choice or analytical calculation. Rebuild the smallest example that distinguishes the two alternatives you considered. Then attempt the other paper with the examples closed.",
+  "practiceIntro": "Work through three DP-900 cases about join grain, file access and Power BI measures. Small examples let you check the result yourself before reading the explanation.",
+  "schedule": "In three short sessions, sketch the order tables, run the join and turn its output into a measure. Schedule a fourth session for the non-relational storage decision. If you already write SQL daily, spend the first session on streaming or Fabric and use the join only as a check.",
+  "resources": "Use the Microsoft skills outline for the current analytics scope. The freeCodeCamp recording gives you a concrete trip from Azure SQL to a Power BI report. Pair its Synapse-era demonstrations with the course's Fabric and OneLake material when deciding where a modern workload runs.",
+  "summary": "Prepare for DP-900 by tracing a sale from a SQL transaction to a Power BI report. Practice storage decisions, Fabric pipelines and join errors."
+}

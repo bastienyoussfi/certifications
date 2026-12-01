@@ -1,0 +1,69 @@
+{
+  "label": "Databricks Data Engineer Associate",
+  "published": "2026-12-01",
+  "steps": [
+    {
+      "title": "Make ingestion reproducible",
+      "module": "incremental-ingestion",
+      "body": "Use a small group of new files and keep a record of what has been processed. Predict what happens when the same files are presented again. Identify which state belongs to ingestion and which constraints belong at the target business-key level."
+    },
+    {
+      "title": "Inspect the Delta transaction",
+      "module": "delta-lake",
+      "body": "Track a correction to yesterday's sales table. Record the earlier version, apply the correction and compare the two states. Explain what retained history can recover and how retention decisions affect that recovery."
+    },
+    {
+      "title": "Run a job under its real identity",
+      "module": "access-control",
+      "body": "A notebook works interactively but its scheduled job cannot read the input table. Write down the job identity, its compute and its catalog, schema and table permissions. Test the smallest necessary read under that identity before changing the pipeline logic."
+    }
+  ],
+  "cases": [
+    {
+      "topic": "Distinguishing files from business events",
+      "question": "Yesterday's event ID appears again today inside a different newly delivered file. File discovery is working as configured. What else does a pipeline need for a one-row-per-event target?",
+      "options": [
+        "A business-key deduplication or merge policy at the correct grain",
+        "A larger cluster to read both files faster",
+        "A new random event ID for every delivery"
+      ],
+      "answer": 0,
+      "reason": "Discovery can correctly identify both files as new while their contents describe the same business event. Decide how late corrections and duplicates should update the target, then enforce that rule using the event key.",
+      "variant": "If two equal-valued events have different genuine IDs, keep both. Deduplicating on amount alone would lose valid facts.",
+      "module": "incremental-ingestion"
+    },
+    {
+      "topic": "Recovering a failed task",
+      "question": "An ingestion task completed and committed a valid batch. A dependent transformation failed because of a corrected configuration issue. What should the operator evaluate first?",
+      "options": [
+        "Deleting the valid input before retrying",
+        "Repairing the failed task and affected dependents after verifying upstream state",
+        "Running every job in the workspace from the beginning"
+      ],
+      "answer": 1,
+      "reason": "Find the failed task and its dependencies, verify the input it will read, then choose the smallest safe repair. Re-running successful writes unnecessarily can add work or duplicate effects in a poorly designed target.",
+      "variant": "If upstream output was incorrect, repairing only the downstream transformation would propagate that error.",
+      "module": "lakeflow-jobs"
+    },
+    {
+      "topic": "A job cannot read one table",
+      "question": "A scheduled identity can use its catalog and schema but lacks SELECT on the table. An administrator can read it from the same compute. What is the narrowest relevant change?",
+      "options": [
+        "Make every workspace user a catalog owner",
+        "Increase the compute size",
+        "Grant the job identity the required SELECT privilege on the intended table"
+      ],
+      "answer": 2,
+      "reason": "The evidence points to authorization for that identity and object. Verify its existing USE privileges and grant the missing read privilege. A larger cluster does not confer access.",
+      "variant": "If the identity already had the required privileges, confirm the fully qualified object and the identity actually used by the scheduled run.",
+      "module": "access-control"
+    }
+  ],
+  "introduction": "Prepare for the Databricks Data Engineer Associate exam by following one dataset from arriving files to a governed table. Build a small repeatable pipeline, run it twice, and explain what changed on the second run. Then introduce a late file or a failed task and practice recovery.",
+  "startingPoint": "New to Databricks? First identify the workspace, compute, catalog and table involved in one query. Already comfortable with notebooks? Start with a replay. Record the source rows and target rows before running a failed batch again. The difference exposes assumptions that successful demos hide.",
+  "review": "For every missed mock question, classify the fault as source discovery, table contents, orchestration or access. Try to make two of those faults produce the same surface symptom and identify a check that distinguishes them. Then take the fresh mock before looking at its explanations.",
+  "practiceIntro": "Practice three Databricks decisions involving incremental ingestion, failed job tasks and least-privilege reads. Trace what each component actually remembers or controls.",
+  "schedule": "Give the pipeline a short lab session on each of three days. Load the sample files, replay an input, then run a repair under the scheduled identity. Save the before-and-after row counts and expected permissions. Take the first mock in a separate block and use a later notebook session to reproduce your most consequential miss.",
+  "resources": "Use the Databricks exam guide to select an objective. Follow one freeCodeCamp pipeline demonstration far enough to predict its output, then change the input or rerun a task. Use the official Databricks documentation linked in the course for current platform terminology and behavior.",
+  "summary": "Prepare for Databricks Data Engineer Associate by running a pipeline twice. Practice Delta history, job repair and Unity Catalog access before mock exams."
+}

@@ -69,6 +69,8 @@ for (const width of [320, 1440]) {
         for (const url of ['/courses', '/courses?provider=Anthropic', '/courses?type=missing',
           '/courses/anthropic-claude-certified-architect-foundations/modules/exam-field-guide',
           '/courses/sql-querying-with-sqlite/modules/select-and-order', course, course + '/exams', course + '/resources', lesson,
+          '/guides', '/guides/aws-certified-ai-practitioner/study-plan',
+          '/guides/microsoft-azure-data-fundamentals/practice-questions', '/guides/compare/az-900-vs-dp-900',
           '/exams', '/progress', '/account/login', '/account/register', '/missing-page']) {
           await test.step(url, () => checkPageSkeleton(page, url));
         }

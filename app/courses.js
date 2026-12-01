@@ -1,3 +1,4 @@
+import { guideRoot, practicePath, studyPlanPath } from './guides.js';
 import { courseLabel, courseMark } from './course-logos.js';
 import { coursePath, modulePath, startPath } from './course-paths.js';
 import {
@@ -45,6 +46,7 @@ function mockList(ctx, course, attempts) {
 function curriculum(course, state) {
   const groups = Map.groupBy(course.modules, (mod) => mod.group);
   return `<div class="section-heading"><div>${eyebrow('Study path', 'book')}<h2>Course curriculum</h2></div><span class="count-note">${groups.size} sections</span></div>
+    ${course.preparation ? `<p class="section-intro"><a href="${studyPlanPath(course)}">${esc(course.preparation.label)} study plan</a> · <a href="${practicePath(course)}">Worked practice questions</a></p>` : ''}
     <div class="groups">${[...groups]
       .map(
         (
@@ -212,6 +214,7 @@ export function lessonPage(ctx, course, mod, progress) {
     <aside class="lesson-side"><nav class="contents" aria-label="Course outline"><h2 class="outline-heading">Course outline</h2><button class="outline-toggle" type="button" aria-controls="course-outline" aria-expanded="false">Course outline ${icon('down', 16)}</button><ol id="course-outline">${course.modules.map((m) => `<li><a href="${modulePath(course, m)}" ${m.id === mod.id ? 'aria-current="page"' : ''}><span>${state.done.has(m.id) ? icon('check', 14) : number(m.index + 1)}</span>${esc(m.title)}</a></li>`).join('')}</ol></nav>
     <p class="section-intro">${esc(course.version)}. Course sources checked <time datetime="${esc(course.reviewed)}">${day(course.reviewed)}</time>.</p>
     ${official ? `<a class="text-link" href="${esc(official.url)}">${icon('external', 15)} ${course.exams.length ? 'Official exam guide' : 'Official documentation'}</a>` : ''}
+    ${course.preparation && mod.index === 0 ? `<a class="text-link" href="${studyPlanPath(course)}">${icon('compass', 15)} ${esc(course.preparation.label)} preparation plan</a>` : ''}
     <a class="text-link" href="${coursePath(course)}/resources#study">${icon('link', 15)} Course sources</a></aside></div></div>`,
   });
 }
@@ -268,7 +271,7 @@ export function library(ctx, catalog, progress, exams, params) {
       '@context': 'https://schema.org',
       ...(exams ? { '@type': 'CollectionPage', name: title, url: ctx.origin + ctx.path, mainEntity: listing } : listing),
     },
-    content: `<div class="inner directory"><div class="page-intro"><h1>${title}</h1></div>
+    content: `<div class="inner directory"><div class="page-intro"><h1>${title}</h1>${!exams && courses.some(c => c.preparation) ? `<p><a href="${guideRoot}">Compare certifications and find a study plan</a></p>` : ''}</div>
     <form class="catalog-filters" role="search" aria-label="Filter courses" method="get" action="${ctx.path}">
       <label><span>Search courses</span><input type="search" name="q" value="${esc(query)}" placeholder="Title or topic"></label>
       ${selects.join('')}${submitButton('Apply filters', 'primary')}

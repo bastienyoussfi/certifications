@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { DatabaseSync } from 'node:sqlite';
 import { Readable } from 'node:stream';
 import { createApp } from '../app/http.js';
+import comparisons from '../guides/comparisons.json' with { type: 'json' };
 import { loadCatalog, coursePath, modulePath, startPath } from '../app/catalog.js';
 
 // Drive the HTTP handler with isolated cookie jars and real SQLite, without opening a network port.
@@ -319,6 +320,7 @@ test('a new course package automatically supplies library, lesson, quiz, mock an
   const courses = new Map([...catalog, ...extra]);
   const request = fixture(t, courses).client();
   assert.equal((await request('/')).headers.location, '/courses');
+  assert.equal((await request('/guides/' + id + '/study-plan')).status, 404);
   const page = await request('/courses/' + id);
   assert.match(page.body, /Sample certification study guide/);
   assert.ok((await request('/sitemap.xml')).body.includes('/courses/' + id + '/modules/first'));
@@ -656,5 +658,57 @@ test('SAP-C03 teaches and assesses every numbered skill and publishes the scored
       const mockCells = professional.exams.map(e => '<td>' + referenceNumbers(e.questions) + '</td>').join('');
       assert.ok(row.includes(quizLink + '</td>' + mockCells), 'Incorrect published references for ' + id);
     }
+  }
+});
+
+test('public preparation guides resolve from the catalog, with crawlable links and consistent metadata', async t => {
+  const request = fixture(t).client();
+  const sitemap = (await request('/sitemap.xml')).body;
+  const llms = (await request('/llms.txt')).body;
+  const directory = await request('/guides');
+  const schemas = html => [...html.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/gs)].map(m => JSON.parse(m[1]));
+  const list = schemas(directory.body).find(schema => schema['@type'] === 'CollectionPage').mainEntity;
+  assert.equal(directory.status, 200);
+  assert.equal(directory.headers['set-cookie'], undefined);
+  assert.ok((await request('/courses')).body.includes('href="/guides"'));
+  assert.ok(sitemap.includes('<loc>' + origin + '/guides</loc>'));
+  const published = new Set(list.itemListElement.map(item => item.url));
+  assert.equal(list.numberOfItems, published.size);
+  for (const comparison of comparisons) {
+    assert.ok(published.has(origin + '/guides/compare/' + comparison.slug), comparison.slug);
+  }
+  const links = html => [...new Set([...html.matchAll(/href="(\/[^"#?]+)(?:#[^"]*)?"/g)].map(m => m[1]))];
+  const targets = new Set();
+  for (const url of published) {
+    const path = new URL(url).pathname;
+    assert.ok(directory.body.includes('href="' + path + '"'));
+    assert.ok(sitemap.includes('<loc>' + url + '</loc>'));
+    assert.ok(llms.includes('(' + url + ')'));
+    const res = await request(path);
+    assert.equal(res.status, 200, path);
+    assert.ok(res.body.includes('rel="canonical" href="' + url + '"'));
+    assert.doesNotMatch(res.body, /name="robots" content="noindex/);
+    const article = schemas(res.body).find(schema => schema['@type'] === 'Article');
+    assert.equal(article.mainEntityOfPage, url);
+    assert.ok(article.citation.length && article.citation.every(source => res.body.includes(source)));
+    const trail = schemas(res.body).find(schema => schema['@type'] === 'BreadcrumbList');
+    assert.equal(trail.itemListElement.at(-1).item, url);
+    assert.ok(!res.body.includes('undefined'));
+    for (const href of links(res.body)) if (/^\/(courses|guides)(\/|$)/.test(href)) targets.add(href);
+  }
+  for (const path of targets) assert.equal((await request(path)).status, 200, path);
+  for (const item of catalog.values()) {
+    const base = '/guides/' + item.id;
+    for (const suffix of ['/study-plan', '/practice-questions']) {
+      const expected = Boolean(item.preparation);
+      assert.equal(published.has(origin + base + suffix), expected, item.id);
+      if (expected) assert.ok((await request(coursePath(item))).body.includes('href="' + base + suffix + '"'));
+    }
+  }
+  const redirect = await request('/guides/compare/az-900-vs-dp-900/');
+  assert.equal(redirect.status, 308);
+  assert.equal(redirect.headers.location, '/guides/compare/az-900-vs-dp-900');
+  for (const path of ['/guides/compare/missing', '/guides/sql-querying-with-sqlite/study-plan', '/guides/aws-certified-cloud-practitioner/unknown']) {
+    assert.equal((await request(path)).status, 404, path);
   }
 });

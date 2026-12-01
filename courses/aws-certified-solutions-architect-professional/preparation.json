@@ -1,0 +1,69 @@
+{
+  "label": "SAP-C03",
+  "published": "2026-12-01",
+  "steps": [
+    {
+      "title": "Write a migration rehearsal",
+      "module": "migration-waves",
+      "body": "Group a front end, its database and an on-premises identity dependency into a proposed wave. Identify what can move independently, what needs a temporary link and the last safe rollback point after writes begin at the destination."
+    },
+    {
+      "title": "Run a recovery tabletop",
+      "module": "continuity-drills",
+      "body": "Give two teams the same regional failure. Have one restore data and the other restore the application, permissions and external connections. Time the first verified business transaction, then investigate the gap between database availability and usable service."
+    },
+    {
+      "title": "Trace the cost of one workflow",
+      "module": "transfer-economics",
+      "body": "Follow request and response bytes between zones, regions and the internet. Draw each leg before estimating transfer costs. Evaluate a cheaper route against residency and availability constraints and document which requirement rules it in or out."
+    }
+  ],
+  "cases": [
+    {
+      "topic": "Rolling back a write cutover",
+      "question": "A migration wave has switched writes to the new database. Ten minutes later, the team wants to route clients back to the old writer. What must it resolve first?",
+      "options": [
+        "Whether the DNS label sorts before the old one",
+        "Whether the old writer contains the newly committed changes and can safely regain ownership",
+        "Whether the read-only dashboard has refreshed"
+      ],
+      "answer": 1,
+      "reason": "A traffic rollback can lose acknowledged writes or create two authorities. Identify the authoritative writer, reconcile changes and fence competing writes before switching traffic.",
+      "variant": "A rollback before any new writes were accepted has a different reconciliation burden.",
+      "module": "migration-waves"
+    },
+    {
+      "topic": "Measuring recovery end to end",
+      "question": "The replica was promoted in six minutes. Orders succeeded only after an identity dependency recovered 25 minutes after the incident began. Which observation belongs in the recovery report?",
+      "options": [
+        "Customer-facing order recovery took about 25 minutes",
+        "The six-minute promotion proves the order service recovered in six minutes",
+        "Recovery time can be inferred from replica size alone"
+      ],
+      "answer": 0,
+      "reason": "Measure the business operation that defines recovery. A successful promotion is a component milestone. A required identity dependency can keep the service unavailable after the database is writable.",
+      "variant": "If the business also has a data-loss objective, compare recovered transactions with acknowledged writes separately.",
+      "module": "continuity-drills"
+    },
+    {
+      "topic": "Overriding an organizational guardrail",
+      "question": "An application role has an Allow for an action. Its member account is under an applicable service control policy with an explicit Deny for that action. What can the application team conclude?",
+      "options": [
+        "A second identity Allow cancels the Deny",
+        "Changing the role name bypasses the policy",
+        "The request remains denied while the applicable explicit Deny stands"
+      ],
+      "answer": 2,
+      "reason": "A service control policy limits what member-account principals can do. An identity permission cannot override an applicable explicit Deny. Any policy change belongs with the owners of the organizational control.",
+      "variant": "If the organization permits the action, the principal still needs the required service permissions.",
+      "module": "organization-governance"
+    }
+  ],
+  "introduction": "Prepare for SAP-C03 with a design you can defend during a migration, an incident and a finance review. Start with a multi-account system from work or draw a fictional retailer. Record who controls identity, where data may move and what the business can lose during a rollback.",
+  "startingPoint": "If you already operate a single AWS application, spend the first session drawing dependencies outside its account. Include an identity provider, a network path and a team that owns a downstream service. Those boundaries change the answer to otherwise familiar architecture questions.",
+  "review": "When a mock item has two plausible architectures, write the one sentence that disqualifies each alternative. Check the answer against the current SAP-C03 objective map, especially when studying from older SAP-C02 videos. Use the second paper for a fresh design review.",
+  "practiceIntro": "Try three Professional-level decisions where a locally sensible change can fail across accounts, regions or migration waves.",
+  "schedule": "Use short sessions to build an account map, a migration wave and an outage timeline separately. Use the first long session to reconcile all three. Budget a separate uninterrupted block for the first full mock and a later session to explain the alternatives you rejected. A three-hour paper needs its own slot on the calendar.",
+  "resources": "The freeCodeCamp recording follows SAP-C02. Use its migration and recovery demonstrations for design practice, then check every design against the linked SAP-C03 study map. Give current AI integration, governance and inference-cost objectives their own review session.",
+  "summary": "Build a SAP-C03 study plan around migration cutovers, regional recovery and cross-account decisions. Use the current blueprint alongside SAP-C02 recordings."
+}

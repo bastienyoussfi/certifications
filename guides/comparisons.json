@@ -1,0 +1,140 @@
+[
+  {
+    "slug": "az-900-vs-dp-900",
+    "title": "AZ-900 vs DP-900 — which Azure certification should you take first?",
+    "description": "Choose AZ-900 if your immediate work involves Azure subscriptions, identities, compute and governance. Choose DP-900 if you need to explain where business data lives, how it is processed and how it becomes a report. A newcomer to data can start on that path directly.",
+    "overlap": "The two courses both discuss storage. AZ-900 asks you to place it in an Azure environment, choose redundancy and manage its cost. DP-900 asks how a client reads it, whether the workload is transactional or analytical, and how the contents reach consumers.",
+    "scenario": "A retailer has just moved its sales system to Azure. One team needs to restrict deployments to approved regions and give auditors read access. Start that team with AZ-900 governance and identities. Another team sees revenue doubled after a failed overnight reload. Start those analysts with DP-900 pipeline replay and table grain. Working for the same retailer does not give the teams the same learning objective.",
+    "nextStep": "If you plan to do both, draw one sales workload and label its subscription, identities and region. Add the source order, the analytical copy and the measure used in the report. Study the side you cannot explain first, then reuse the drawing when you switch courses.",
+    "paths": [
+      {
+        "course": "microsoft-azure-fundamentals",
+        "module": "governance",
+        "title": "Try the platform decision",
+        "body": "A team wants approved regions enforced for future deployments. Pick the Azure control, then decide who should be allowed to change it. If that resembles the questions you get at work, start with AZ-900."
+      },
+      {
+        "course": "microsoft-azure-data-fundamentals",
+        "module": "relational-design",
+        "title": "Try the data decision",
+        "body": "An order has multiple payments and several line items. Predict the number of rows after a join and explain how you would avoid overstating revenue. If that problem is closer to your role, start with DP-900."
+      }
+    ],
+    "published": "2026-12-01"
+  },
+  {
+    "slug": "clf-c02-vs-aif-c01",
+    "title": "CLF-C02 vs AIF-C01 — cloud fundamentals or AI first?",
+    "description": "Choose CLF-C02 if you need to discuss running and paying for workloads on AWS. Choose AIF-C01 if you need to decide whether an AI use case makes sense, choose an approach and evaluate its output. Knowing a product name gives you only a small part of either decision.",
+    "overlap": "Both paths cover security and shared responsibility. Cloud Practitioner follows the ownership of a hosted workload and its bill. AI Practitioner follows evidence, permissions and costs through a model-powered application. Knowing who patches a server will not tell you if a generated answer is supported by its source.",
+    "scenario": "Imagine a customer-support pilot. The finance lead asks why the AWS bill moved after the pilot launched. CLF-C02 helps that person distinguish usage investigation from a budget alert. The product lead asks why a bot gives the wrong warranty period with a convincing citation. AIF-C01 helps that person distinguish retrieving the wrong document from generating an unsupported claim.",
+    "nextStep": "If you can already describe a region, IAM role and consumption bill, try the AI diagnostic first when the pilot is your assignment. If you still need those concepts to follow the design meeting, work through the relevant Cloud Practitioner lessons and then return to the pilot.",
+    "paths": [
+      {
+        "course": "aws-certified-cloud-practitioner",
+        "module": "billing-and-budgets",
+        "title": "Trace the service charge",
+        "body": "Explain where to look for last month's spend by service, and what you would use to notify an owner when spend approaches a threshold."
+      },
+      {
+        "course": "aws-certified-ai-practitioner",
+        "module": "evaluating-ai",
+        "title": "Trace the answer",
+        "body": "Given a wrong warranty answer, ask whether the correct passage was retrieved and whether the model's answer follows from it. Design a separate measurement for each stage."
+      }
+    ],
+    "published": "2026-12-01"
+  },
+  {
+    "slug": "saa-c03-vs-sap-c03",
+    "title": "SAA-C03 vs SAP-C03 — which AWS architecture exam fits your work?",
+    "description": "Choose SAA-C03 if you are learning to make sound design decisions within an AWS workload. Choose SAP-C03 when you already make those decisions and need to reconcile them across accounts, migrations, governance and recovery dependencies. This comparison uses the SAP-C03 edition of the Professional course.",
+    "overlap": "A queue, a replica and a backup can appear in both courses. At Associate level, practice identifying which failure each component handles. At Professional level, extend the diagram to who owns each component, when it can be changed and how the rest of the system behaves during the change.",
+    "scenario": "Picture a checkout database that must move to another region. An Associate exercise asks you to distinguish restoring accidentally deleted data from surviving a zone outage. A Professional exercise starts after replication is working: a cutover has accepted new orders, identity depends on a separate team, and the business requests rollback. Now write ownership, reconciliation and verification steps that preserve acknowledged orders.",
+    "nextStep": "Try describing a past design in two drawings. First draw the request and its data dependencies. Then draw the organizations, cutover sequence and recovery evidence. Difficulty with the first drawing points to Associate practice. Difficulty only with the second suggests a concrete starting point for Professional preparation.",
+    "paths": [
+      {
+        "course": "aws-certified-solutions-architect-associate",
+        "module": "recovery-design",
+        "title": "Try the workload recovery case",
+        "body": "State the tolerated outage and data loss. Choose a recovery mechanism and name the observation that proves the application can serve traffic again."
+      },
+      {
+        "course": "aws-certified-solutions-architect-professional",
+        "module": "migration-waves",
+        "title": "Try the migration decision",
+        "body": "State which system owns writes during each cutover step. Explain how you would reconcile transactions accepted just before someone requests a rollback."
+      }
+    ],
+    "published": "2026-12-01"
+  },
+  {
+    "slug": "ccar-f-vs-ccar-p",
+    "title": "Claude Architect Foundations vs Professional — which should you study?",
+    "description": "Choose Foundations to learn the mechanics of a dependable Claude application. Choose Professional when you can already trace a tool loop and need to design approval, isolation, recovery and release evidence across a system. The Professional material here follows the guide effective December 7, 2026.",
+    "overlap": "Both courses use tool calls, structured output and evaluation. Foundations asks how one application should react to a particular tool result. Professional extends the same decision across versions, identity boundaries, deployment and operational recovery. Check the linked provider guide for the edition that applies to your exam date.",
+    "scenario": "Take a support assistant that offers a seat change. In the Foundations exercise, show the model request, read-only availability lookup, returned seats and next response. In the Professional exercise, imagine the final booking call times out after an approved change. A second operator opens the case. Decide which stored evidence proves whether the change happened, whether a retry is safe, and whether the original approval still matches the proposal.",
+    "nextStep": "If the model's proposed action already feels like proof that a booking happened, start with Foundations. If you can reconstruct the action but cannot yet recover an uncertain operation across systems, begin the Professional path with approval records and reconciliation.",
+    "paths": [
+      {
+        "course": "anthropic-claude-certified-architect-foundations",
+        "module": "agent-loop",
+        "title": "Try the tool-loop decision",
+        "body": "Trace one call to look up a seat. Label the model's proposal, the application's verification and the tool's actual response. Explain how each changes the next turn."
+      },
+      {
+        "course": "anthropic-claude-certified-architect-professional",
+        "module": "approval-and-evidence",
+        "title": "Try the audit decision",
+        "body": "A supervisor approves one itinerary and the proposal subsequently changes. Identify what the stored approval covers and what must be verified before an external write."
+      }
+    ],
+    "published": "2026-12-01"
+  },
+  {
+    "slug": "clf-c02-vs-az-900",
+    "title": "AWS Cloud Practitioner vs Azure Fundamentals — which should you learn first?",
+    "description": "If you expect to help an AWS team with accounts, service choices or billing, start with CLF-C02. If your organization manages Azure subscriptions, resource groups and Microsoft Entra identities, start with AZ-900. When either platform is possible, use a real workload to make the decision.",
+    "overlap": "Both introduce consumption pricing, geographic failure boundaries, managed services and customer responsibilities. Those concepts transfer well. Account structures, identity models and the way each cloud applies governance controls deserve their own practice. Treating every service as a one-to-one translation creates gaps.",
+    "scenario": "Suppose your team needs to explain an unexpected bill and stop future deployments in a restricted region. For AWS, draw the paying and workload accounts and find the service driving cost. For Azure, draw the subscription and resource groups, place the policy assignment and identify the role that can change it. Pick the path that helps you resolve a real question in the environment you can access.",
+    "nextStep": "If you plan to take both, keep a two-column study sheet organized by decisions such as limiting a deployment or restoring a resource. Fill in the scope, control and owner for each platform. A table containing only product names makes a weaker rehearsal.",
+    "paths": [
+      {
+        "course": "aws-certified-cloud-practitioner",
+        "module": "responsibility",
+        "title": "Map an AWS workload",
+        "body": "For EC2 and a managed database, identify the owner of the guest OS, data access and recovery checks. Choose an example you can explain to a service owner."
+      },
+      {
+        "course": "microsoft-azure-fundamentals",
+        "module": "deploy-and-manage",
+        "title": "Follow an Azure deployment",
+        "body": "Trace how a declared resource becomes a deployment and how the team would repeat the change. Link it to the correct subscription, permissions and governance scope."
+      }
+    ],
+    "published": "2026-12-01"
+  },
+  {
+    "slug": "dp-900-vs-databricks-data-engineer-associate",
+    "title": "DP-900 vs Databricks Data Engineer Associate — concepts or implementation?",
+    "description": "Choose DP-900 to learn how relational, non-relational and analytical workloads fit together on Azure. Choose Databricks Data Engineer Associate if you need to build, recover and govern data pipelines on Databricks. Experience owning a report does not necessarily mean you have practiced operating its pipeline.",
+    "overlap": "Both paths use lakehouse terminology. DP-900 asks what a lakehouse provides, which workloads it serves and how it relates to a report. Databricks goes further into incremental ingestion, table writes, compute, job dependencies and the privileges under which scheduled work runs.",
+    "scenario": "Consider sales totals that jumped after a backfill. On the DP-900 path, identify whether the duplication is in the source, analytical table, relationship or measure. On the Databricks path, inspect the failed run, checkpoint and target keys. Design a repair that preserves real transactions with equal amounts while removing repeated deliveries of the same event.",
+    "nextStep": "If you struggle to tell a point lookup from a scan across historical facts, start with DP-900. If you can identify the workload and now need a safe rerun procedure, start with Databricks. Use the same small sales dataset in both to see exactly where conceptual modeling turns into engineering.",
+    "paths": [
+      {
+        "course": "microsoft-azure-data-fundamentals",
+        "module": "analytical-pipelines",
+        "title": "Explain the path to the report",
+        "body": "Draw the path from operational records to a curated dataset. Say where transformations run, what the report reads and how fresh the data needs to be."
+      },
+      {
+        "course": "databricks-data-engineer-associate",
+        "module": "incremental-ingestion",
+        "title": "Design the second run",
+        "body": "Assume a new input file contains yesterday's business event. Identify what file discovery remembers and which rule must protect the target data."
+      }
+    ],
+    "published": "2026-12-01"
+  }
+]

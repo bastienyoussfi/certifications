@@ -1,0 +1,69 @@
+{
+  "label": "CCAR-P",
+  "published": "2026-12-01",
+  "steps": [
+    {
+      "title": "Separate proposal from authority",
+      "module": "decision-boundaries",
+      "body": "Sketch an assistant that drafts a contract change. Mark which fields it may propose, who approves the exact change and which service can commit it. Change the approved amount after review and explain which approval must now be renewed."
+    },
+    {
+      "title": "Diagnose from the first missing event",
+      "module": "production-diagnostics",
+      "body": "Record receipt of a request, retrieval of evidence, tool selection, validation and the downstream outcome. Construct two failures that return the same friendly error message. Decide which observable event separates them and which information should stay out of logs."
+    },
+    {
+      "title": "Design a defensible release gate",
+      "module": "evaluation-design",
+      "body": "Define a suite with ordinary successes, denied operations and ambiguous outcomes. Choose an evaluation for each failure type and state which result would block deployment. An average improvement can hide a regression on a consequential operation."
+    }
+  ],
+  "cases": [
+    {
+      "topic": "Binding approval to a transaction",
+      "question": "A reviewer approved a vendor payment of 400. Before execution, a revised proposal changes the recipient while retaining the amount. Which state should the workflow enter?",
+      "options": [
+        "Approved, because the amount is unchanged",
+        "Awaiting approval of the revised material parameters",
+        "Executed, because the model generated a confirmation"
+      ],
+      "answer": 1,
+      "reason": "A meaningful approval binds the actor to the material details of the action. Changing the recipient breaks that binding. Preserve both versions and obtain approval for the exact proposal that may proceed.",
+      "variant": "If only a presentation label changes, check whether any material execution parameter changed before invalidating an approval.",
+      "module": "approval-and-evidence"
+    },
+    {
+      "topic": "Choosing useful context",
+      "question": "A support worker with access to one tenant asks an assistant to summarize an incident. The search service can access notes from many tenants. Where should the scope be enforced?",
+      "options": [
+        "In the retrieval path using the authenticated user's scope",
+        "Only in a closing reminder to avoid sensitive information",
+        "Only by hiding citations in the final UI"
+      ],
+      "answer": 0,
+      "reason": "The application knows the authenticated user's permissions. Apply them before unauthorized passages enter the request. Hiding a citation cannot remove content that was already supplied.",
+      "variant": "Record identifiers and access decisions in appropriately controlled evidence so an authorized operator can reconstruct the retrieval.",
+      "module": "identity-and-tools"
+    },
+    {
+      "topic": "Evaluating a reliability improvement",
+      "question": "A candidate workflow completes more tasks overall but occasionally repeats an irreversible downstream action after a timeout. Which release test matters most?",
+      "options": [
+        "Average length of the assistant's final reply",
+        "Median token count for successful calls",
+        "A replay test that compares actual side effects and reconciliation after ambiguous failures"
+      ],
+      "answer": 2,
+      "reason": "End-to-end percentages can conceal a rare, costly failure. Simulate an ambiguous response, inspect the authoritative system state and verify that recovery preserves one intended action.",
+      "variant": "For a read-only tool, the consequence of a retry changes. Choose the release threshold from the action's impact.",
+      "module": "connections-and-recovery"
+    }
+  ],
+  "introduction": "For the CCAR-P blueprint effective December 7, 2026, prepare by auditing a workflow that crosses tools, people and data boundaries. Choose one decision the model may propose, then follow approval, execution, evidence and recovery. The strongest practice cases have a verifiable final state.",
+  "startingPoint": "Start by checking the exam date against the linked Anthropic guide. If you are comfortable with a single tool loop, take an incident involving two systems and list which one owns the durable record. If that distinction is unfamiliar, reconstruct a single action before studying orchestration.",
+  "review": "When reviewing the first mock, separate faults in model choice from faults in system design. Write one extra trace observation that would distinguish the two. Reserve the second paper for a full sitting using the December blueprint linked on this page.",
+  "practiceIntro": "These CCAR-P cases use approval evidence, scoped context and failure evaluation. They follow the December 7, 2026 edition of the course.",
+  "schedule": "Build the approval record in one short session and the incident trace in another. In a third, change a material input after approval and test how recovery behaves. Use a separate uninterrupted mock session once you can reconcile state across both systems. Revisit the edition date before scheduling the real exam.",
+  "resources": "Start with Anthropic's December 7 Professional guide. The Foundations recording in the course resources helps rehearse individual agent and tool mechanics. Use the Professional lessons and their objective map to extend those mechanics into release, governance and recovery decisions.",
+  "summary": "Prepare for the December 7 CCAR-P blueprint with approval records, incident traces and release gates. Pick focused lessons and plan your mock exams."
+}

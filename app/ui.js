@@ -98,9 +98,9 @@ export function layout(
     .join('')}</select></label>`;
   return `<!doctype html><html lang="en" data-theme="${ctx.theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="${ctx.theme === 'system' ? 'light dark' : ctx.theme}">
   <title>${esc(title)} · ${brand}</title><meta name="description" content="${esc(description)}">
-  ${publicPage ? `<link rel="canonical" href="${esc(canonical)}"><meta property="og:type" content="website"><meta property="og:site_name" content="${brand}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(canonical)}">` : '<meta name="robots" content="noindex,nofollow">'}
+  ${publicPage ? `<link rel="canonical" href="${esc(canonical)}"><meta property="og:type" content="${schema?.['@type'] === 'Article' ? 'article' : 'website'}"><meta property="og:site_name" content="${brand}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(canonical)}">` : '<meta name="robots" content="noindex,nofollow">'}
   ${structured.map(item => `<script type="application/ld+json">${jsonLd(item)}</script>`).join('')}
-  <script>${loadingBootstrap}</script><link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/app.css?v=8"><script src="/assets/study.js?v=6" defer></script></head>
+  <script>${loadingBootstrap}</script><link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/app.css?v=9"><script src="/assets/study.js?v=6" defer></script></head>
   <body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-inner">${brandmark()}
   <nav aria-label="Main navigation">${nav(active)}</nav>
   <div class="account-nav">${appearance}${ctx.session?.email ? button('My account', '/account', 'quiet', 'person') : `<a class="signin" href="${authPath('login', next)}">Sign in</a>${button('Create account', authPath('register', next), 'primary')}`}</div></div></header>

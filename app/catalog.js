@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,6 +11,26 @@ const webLink = (value) =>
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
+}
+
+function loadPreparation(folder, course) {
+  const file = join(folder, 'preparation.json');
+  if (!existsSync(file)) return undefined;
+  const guide = readJSON(file);
+  const modules = new Set(course.modules.map(mod => mod.id));
+  const hasFields = (row, keys) => keys.every(key => hasText(row?.[key]));
+  assert(course.type === 'Certification prep' && course.exams.length &&
+    hasFields(guide, ['label', 'summary', 'introduction', 'startingPoint', 'schedule', 'resources', 'review', 'practiceIntro']) &&
+    /^\d{4}-\d{2}-\d{2}$/.test(guide.published) && Number.isFinite(Date.parse(guide.published)) &&
+    Array.isArray(guide.steps) && guide.steps.length && guide.steps.every(step =>
+      hasFields(step, ['title', 'body']) && modules.has(step.module)) &&
+    Array.isArray(guide.cases) && guide.cases.length && guide.cases.every(item =>
+      hasFields(item, ['topic', 'question', 'reason', 'variant']) && modules.has(item.module) &&
+      Array.isArray(item.options) && item.options.length >= 2 && item.options.every(hasText) &&
+      new Set(item.options).size === item.options.length &&
+      Number.isInteger(item.answer) && item.answer >= 0 && item.answer < item.options.length),
+    'Invalid certification guide in ' + file);
+  return guide;
 }
 
 function loadCourse(folder, directoryName) {
@@ -96,6 +116,7 @@ function loadCourse(folder, directoryName) {
   course.modules = activities(course.modules, 'modules');
   course.exams = activities(course.exams ?? [], 'exams');
   course.quizCount = course.modules.reduce((total, entry) => total + entry.questions.length, 0);
+  course.preparation = loadPreparation(folder, course);
   return course;
 }
 

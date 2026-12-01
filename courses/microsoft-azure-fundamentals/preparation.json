@@ -1,0 +1,69 @@
+{
+  "label": "AZ-900",
+  "published": "2026-12-01",
+  "steps": [
+    {
+      "title": "Assign the operational work",
+      "module": "service-boundaries",
+      "body": "Choose a small web application. Compare hosting on a VM with a managed application platform. List who patches the operating system, who supplies application code, and who controls access to the data. Use the same workload so only the hosting boundary changes."
+    },
+    {
+      "title": "Separate geography from administration",
+      "module": "azure-footprint",
+      "body": "Draw a resource group containing two related resources, then mark the actual region of each resource. Ask what an Availability Zone protects and what a resource group lets an operator manage. The labels answer different design questions."
+    },
+    {
+      "title": "Give each control one job",
+      "module": "governance",
+      "body": "Take a request to restrict deployment regions, protect an existing resource from accidental deletion and let a teammate read logs. Pick a policy, lock or role assignment for each purpose. Change the scope and predict which resources inherit the control."
+    }
+  ],
+  "cases": [
+    {
+      "topic": "Limiting deployment regions",
+      "question": "A subscription owner wants new deployments outside an approved region list to be rejected. Engineers still need permission to deploy in approved regions. Which control matches the rule?",
+      "options": [
+        "A cost budget",
+        "A read-only role on every engineer",
+        "An Azure Policy assignment with an appropriate deny rule"
+      ],
+      "answer": 2,
+      "reason": "A policy can evaluate a resource's region during deployment. A budget monitors spending. Removing write access would also prevent the permitted deployments.",
+      "variant": "If the requirement changes to deciding who may write a resource, examine Azure role assignments.",
+      "module": "governance"
+    },
+    {
+      "topic": "Protecting a running application",
+      "question": "A supported service can use redundant instances in separate Availability Zones of one region. Which event does that placement primarily address?",
+      "options": [
+        "Failure affecting a single zone",
+        "Loss of every region worldwide",
+        "A mistaken application-level delete replicated to every instance"
+      ],
+      "answer": 0,
+      "reason": "Zones provide separate failure locations within a region. This design still needs a plan for regional loss and for recovering earlier data after an application mistake.",
+      "variant": "If the requirement is regional disaster recovery, identify an appropriate second-region design and test failover.",
+      "module": "azure-footprint"
+    },
+    {
+      "topic": "Choosing a service model",
+      "question": "A small team deploys its own web code and wants the provider to manage the host OS. Which responsibility will the team still own on a suitable managed application platform?",
+      "options": [
+        "Replacing physical host disks",
+        "Maintaining its application logic and access settings",
+        "Patching the host hypervisor"
+      ],
+      "answer": 1,
+      "reason": "The managed platform can take on host operations. The customer retains responsibility for its code, identities and configuration choices. These duties matter even when there is no guest OS to patch.",
+      "variant": "A VM would add guest operating-system management to the team's duties.",
+      "module": "service-boundaries"
+    }
+  ],
+  "introduction": "Start AZ-900 with one Azure subscription and three questions. Who can make a change, what rules apply to the resource, and who sees the bill? Once those answers are clear, study the geography and service choices that determine how a workload runs.",
+  "startingPoint": "If Azure is unfamiliar, draw a management group, a subscription, a resource group and a resource. Place a budget owner and an application owner on the drawing. If you already administer subscriptions, start with the example below about applying a policy and restricting deletion.",
+  "review": "During a mock review, collect service pairs you repeatedly confuse. Write a new one-sentence Azure scenario for each member of the pair. If changing a verb from “observe” to “enforce” changes your answer, keep that verb in your notes for the second paper.",
+  "practiceIntro": "Test your AZ-900 reasoning on responsibility, policy and resilience. Each case asks for the purpose of an Azure feature before asking for its name.",
+  "schedule": "Try one short session on a subscription diagram, one on resource placement and one on assigning a policy, role and lock. At the end of the week, redraw the setup without notes. If one control still seems to do all three jobs, work its lesson quiz before trying a timed paper.",
+  "resources": "Start with the Microsoft skills outline and use the freeCodeCamp demonstration when a service is hard to visualize. Return to the outline after a portal walkthrough and describe the decision in words. That remains useful when the portal layout changes.",
+  "summary": "Study for AZ-900 with a subscription diagram, service ownership exercise and governance cases. Choose the right resources and try two timed practice papers."
+}

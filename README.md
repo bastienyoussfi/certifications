@@ -12,6 +12,12 @@ The AWS Associate course follows SAA-C03 guide v1.1. Its [study map](courses/aws
 
 The Claude Foundations course follows the November 2026 v1.1 exam guide. Its opening module maps all 30 tasks to worked cases, module quiz items and both mock papers. It includes a chapter-by-chapter review of freeCodeCamp’s full Architect Foundations transcript, six scenario exercises, and links to the lessons. The agent-loop and batch-processing lessons contain runnable Python replays. Each of the two independent, 120-minute practice papers has 60 questions and covers every task. The Professional course follows the guide effective December 7, 2026. Its study map links all 39 objectives to worked cases, module quiz items, and both independent 70-item, 120-minute papers. The lessons include original decision exercises and two runnable Python replays. Timestamped passages from freeCodeCamp’s Architect Foundations and RAG and MCP Fundamentals videos are linked where they inform a case. The December Professional blueprint determines exam coverage. Each paper grades 60 questions and includes 10 unscored items for practice. The Databricks course has 21 modules and two 45-question papers. The SQLite workshop has four runnable lessons with quizzes.
 
+## Public preparation guides
+
+The [preparation directory](https://letsgetcertified.com/guides) brings together exam study plans, worked questions and comparisons. A course can publish a study plan and a practice walkthrough by adding a `preparation.json` file beside its manifest. The [DP-900 editorial file](courses/microsoft-azure-data-fundamentals/preparation.json) shows the format. Each stage and example refers to an existing lesson ID. Write fresh scenarios for these public pages so learners can still take the timed mocks unseen. The catalog checks references and answer choices when it loads. Courses without this optional file keep their existing routes.
+
+A [comparison](guides/comparisons.json) names two courses and a practical decision for each. The app publishes it when both guides are available. The directory, article pages, structured data, internal links, sitemap and `llms.txt` use the same catalog.
+
 ## Run locally
 
 Use Node.js 24 or later. The app uses Node’s HTTP, crypto, and SQLite libraries. Playwright runs the browser tests. Wrangler runs the Cloudflare version locally and publishes it.

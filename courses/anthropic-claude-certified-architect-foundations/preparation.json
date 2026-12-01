@@ -1,0 +1,69 @@
+{
+  "label": "CCAR-F",
+  "published": "2026-12-01",
+  "steps": [
+    {
+      "title": "Trace an entire tool loop",
+      "module": "agent-loop",
+      "body": "Write out a dialogue in which a customer asks for a refund and the model proposes a billing lookup. Include the application's identity check, the actual tool result, and the next model turn. Mark the first event that proves the account was found."
+    },
+    {
+      "title": "Make the tool contract precise",
+      "module": "tool-contracts",
+      "body": "Define separate successful, missing-record and temporarily unavailable outcomes. Give the model enough information to choose whether to continue, ask for a different identifier or escalate. Test the tool on a well-formed request for a nonexistent item."
+    },
+    {
+      "title": "Make a review reproducible",
+      "module": "prompt-contracts",
+      "body": "Create two sample pull-request comments: one points to behavior that breaks a documented contract and one expresses a style preference. Define which should count as a finding and what evidence the finding must contain. Try the rubric on a third example."
+    }
+  ],
+  "cases": [
+    {
+      "topic": "A lookup times out",
+      "question": "A support tool times out while looking up an invoice. The next assistant response says the invoice does not exist. What information should the application preserve?",
+      "options": [
+        "A fabricated empty invoice to keep the schema valid",
+        "A successful lookup with zero balance",
+        "A distinguishable temporary failure, separate from a confirmed missing invoice"
+      ],
+      "answer": 2,
+      "reason": "A timeout leaves the record's existence unknown. Returning a typed failure supports a bounded retry or escalation. A confirmed missing record can justify asking for a different invoice ID.",
+      "variant": "Test this separately from a successful lookup that returns an empty list.",
+      "module": "tool-contracts"
+    },
+    {
+      "topic": "Handing off an unresolved case",
+      "question": "A human takes over a long conversation after the identity check succeeds but a refund attempt has an uncertain outcome. Which summary is most useful?",
+      "options": [
+        "Verified identity, actions attempted, evidence and the unresolved refund state",
+        "Only the customer's most recent sentence",
+        "A statement that the refund succeeded because the assistant intended to issue one"
+      ],
+      "answer": 0,
+      "reason": "The reviewer needs both what is known and what to reconcile before another payment action. Record the source of each material fact. A transcript fragment or an unsupported success claim can cause duplicate work.",
+      "variant": "A later confirmed payment record changes the status of the unresolved action and should be included in the handoff.",
+      "module": "case-management"
+    },
+    {
+      "topic": "Designing a code-review rubric",
+      "question": "A review assistant correctly flags broken return contracts but also files many comments about harmless naming preferences. What is the most targeted adjustment?",
+      "options": [
+        "Increase severity on every comment so developers pay attention",
+        "Define a contract violation with evidence and test the revised criterion on labeled examples",
+        "Suppress every code-review finding"
+      ],
+      "answer": 1,
+      "reason": "A useful criterion ties a triggering input to an observable contradiction. Test both true issues and benign examples to see whether the change reduces noise while retaining meaningful findings.",
+      "variant": "If the evidence is correct but the severity is wrong, tune the severity rule separately.",
+      "module": "prompt-contracts"
+    }
+  ],
+  "introduction": "Study for Claude Certified Architect – Foundations by tracing what happens after Claude proposes a tool call. Use a single customer support workflow: identify the customer, select a permitted tool, read its result and decide whether the task is complete. Then change one assumption at a time.",
+  "startingPoint": "If you have only used chat interfaces, write down a tool request and its corresponding result as separate events. If you build with the API already, try explaining what happens when the same action is retried after the client disconnects. That distinction determines where to begin.",
+  "review": "Classify wrong answers by who owns the next step: model, application, tool or human reviewer. Redraw one missed scenario with a different tool result. Use the second mock when you can identify the safe next action without relying on the original phrasing.",
+  "practiceIntro": "These original CCAR-F cases ask what information belongs in a tool result, a handoff and a review instruction. Each case has an observable outcome you can test.",
+  "schedule": "Use the same support case on three different days. First trace a successful lookup. Then return a typed failure. Finally, hand the unresolved case to a person. Keep the three traces and compare where the model's next turn should change. Set aside a separate two-hour block for a timed practice paper.",
+  "resources": "Read the linked Anthropic guide's sample scenarios to see how much context a question supplies. In the freeCodeCamp tool-loop demonstration, pause when the model requests a tool. Predict the application's next event, then check it against the agent-loop lesson.",
+  "summary": "Prepare for CCAR-F with a Claude tool loop, a failed lookup and a human handoff. Practice evidence-based review and plan for a timed mock."
+}

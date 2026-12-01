@@ -1,0 +1,69 @@
+{
+  "label": "SAA-C03",
+  "published": "2026-12-01",
+  "steps": [
+    {
+      "title": "Trace the access request",
+      "module": "account-access",
+      "body": "Draw a workload in one account reading data in another. Identify the caller, the trust decision and the data permission. Then change the target from an unencrypted object to an encrypted object and check which additional control matters."
+    },
+    {
+      "title": "Break the order flow",
+      "module": "queue-and-workflow",
+      "body": "Walk an order through a queue. Imagine the consumer commits the database update but loses its acknowledgment. Explain how to retry the message while keeping one order, then decide when an operator should examine a repeatedly failing message."
+    },
+    {
+      "title": "Prove recovery",
+      "module": "recovery-design",
+      "body": "Write a maximum data-loss interval and maximum outage duration for an example service. Evaluate a restore design against both. Include the time to make the application usable and check its dependencies, rather than counting only the database restore."
+    }
+  ],
+  "cases": [
+    {
+      "topic": "The lost acknowledgment",
+      "question": "A worker charges an order and then loses its queue acknowledgment. The message arrives again. Which control protects the customer from being charged twice?",
+      "options": [
+        "A longer visibility timeout as the only control",
+        "An idempotency key enforced at the charging boundary",
+        "A larger pool of consumers"
+      ],
+      "answer": 1,
+      "reason": "A consumer can fail after committing the charge. The payment operation must recognize the same logical order and return the earlier result or prevent another commit. Longer timeouts reduce some overlaps but cannot eliminate this failure.",
+      "variant": "If the first call's outcome is uncertain, reconcile against the payment record before issuing a new operation.",
+      "module": "queue-and-workflow"
+    },
+    {
+      "topic": "Recovering a deleted row",
+      "question": "A database with a synchronous standby remains available after an operator accidentally deletes valid rows. What capability addresses the missing data?",
+      "options": [
+        "Faster failover to the same replicated state",
+        "More read replicas of the current data",
+        "A retained recovery point before the delete and a tested restore procedure"
+      ],
+      "answer": 2,
+      "reason": "Replication can copy the deletion to the standby. A historical recovery point lets the operator recover the earlier rows and reconcile subsequent legitimate changes.",
+      "variant": "If the only failure were loss of the active instance, the availability design would address a different requirement.",
+      "module": "recovery-design"
+    },
+    {
+      "topic": "Offloading read traffic",
+      "question": "A product catalog can tolerate slightly stale reads. Reports overload its relational primary, while writes still meet their target. Which change should be evaluated first?",
+      "options": [
+        "Route eligible reads to a read replica and measure lag",
+        "Send every write to an independent replica",
+        "Move the primary to archival storage"
+      ],
+      "answer": 0,
+      "reason": "A read replica can offload suitable reads. Monitor replication lag against the application's tolerance. The premise gives no reason to split write ownership or put active database storage in an archive.",
+      "variant": "A read immediately following a purchase may still need the primary if it must reflect that write.",
+      "module": "database-performance"
+    }
+  ],
+  "introduction": "For SAA-C03, practice changing one constraint in a working AWS design. A queue helps when work can wait. A second Availability Zone helps when a zone fails. Neither choice alone proves you can restore yesterday's records. Explaining those differences is a better diagnostic than reciting an architecture diagram.",
+  "startingPoint": "If you are new to AWS networking or storage, start by tracing a single request to its data. If you already deploy workloads, draw one that you know and remove an Availability Zone. List the dependencies that still need to survive before you call the system resilient.",
+  "review": "Review mock mistakes by the binding constraint: access, failure isolation, throughput or cost. For one missed design, name a change that would make the runner-up correct. Take the second mock once you can defend that boundary without the answer choices.",
+  "practiceIntro": "These SAA-C03 examples test whether an AWS design still works after a retry, an accidental delete or a change in database traffic.",
+  "schedule": "Across three evenings, draw the normal request, replay it after a failed acknowledgment, then recover it after a delete. On a longer study day, work the first mock in one sitting and keep the following short session for reviewing design tradeoffs. If the storage or network choices still depend on guessing, add a focused lesson before the next paper.",
+  "resources": "Open the AWS objective map alongside the freeCodeCamp architecture walkthrough. Choose one decision per chapter and write two service options under it. Return to the official objective and the lesson's worked case to identify the constraint that rules one option out.",
+  "summary": "Prepare for SAA-C03 by tracing access, testing queue retries and proving recovery. Work through architecture cases and plan your two timed mocks."
+}
