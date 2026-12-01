@@ -65,5 +65,55 @@
   "practiceIntro": "Practice three AIF-C01 decisions that depend on the input, the evidence available at inference time and the cost of a wrong prediction.",
   "schedule": "For a first week with short evening sessions, spend the first on the rule-versus-model exercise and the second on the policy assistant. On the third, score the four requests yourself and identify one retrieval failure and one generation failure. Use a longer weekend block for a timed paper only after you can explain both. Add sessions for the other domains your result flags.",
   "resources": "Use the freeCodeCamp Bedrock demonstration to follow a real input through retrieval. Pause before the answer and predict which passage should appear. Use the AWS guide to check the scope of newer agent and governance topics, then try the evaluation lesson on the same example.",
-  "summary": "Prepare for AIF-C01 with a study plan for model selection, Bedrock, evaluation and governance. Try a worked AI use case and plan your timed practice."
+  "summary": "Prepare for AIF-C01 with a study plan for model selection, Bedrock, evaluation and governance. Try a worked AI use case and plan your timed practice.",
+  "examBrief": {
+    "slug": "exam-cost-format-and-syllabus",
+    "published": "2026-12-01",
+    "title": "AWS AI Practitioner AIF-C01 exam cost, format and syllabus",
+    "summary": "Budget for the AWS AI Practitioner exam, see how its five domains are weighted and use a support-ticket example to distinguish retrieval, tuning and evaluation.",
+    "facts": [
+      {
+        "question": "How much does AIF-C01 cost?",
+        "answer": "AWS lists the exam at US$100. The appointment is 90 minutes of testing for 65 questions. Check the checkout amount in your testing currency.",
+        "sourceLabel": "AWS exam price and format",
+        "url": "https://aws.amazon.com/certification/certified-ai-practitioner/"
+      },
+      {
+        "question": "How is the exam scored?",
+        "answer": "AWS scores 50 items and mixes in 15 unscored items. The passing scaled score is 700 on a 100–1,000 scale. Answer each item, since the exam does not identify which ones count.",
+        "sourceLabel": "AWS scoring guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
+      },
+      {
+        "question": "Which topics carry the most weight?",
+        "answer": "Foundation model applications account for 28% of scored content, generative AI fundamentals 24%, and AI and ML fundamentals 20%. Responsible AI and security, compliance and governance each account for 14%.",
+        "sourceLabel": "AWS domain weights",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
+      }
+    ],
+    "heading": "Read a model-selection question through one support ticket",
+    "intro": "A support team wants an assistant to draft answers from a warranty manual. Three different faults can sound like “the model needs more training.” Use the evidence in the ticket to choose a remedy.",
+    "steps": [
+      {
+        "heading": "The answer quotes last year’s policy",
+        "body": "Inspect the passages returned for the ticket. If the current manual is missing, refresh the indexed source, retrieve the right passage and ask for a citation. Fine-tuning on last year’s examples leaves the freshness problem in place.",
+        "module": "foundation-model-design"
+      },
+      {
+        "heading": "The facts are right but the format is wrong",
+        "body": "Give the model a short output contract and a representative example. Check the returned fields programmatically. If the task is stable and examples are plentiful, compare a tuned model against this baseline before paying for training.",
+        "module": "adapting-a-model"
+      },
+      {
+        "heading": "The average looks good but one language fails",
+        "body": "Keep a held-out set of tickets in each language. Report factual accuracy and inappropriate refusals for each group so a large English sample cannot hide a smaller group’s failures.",
+        "module": "evaluating-ai"
+      }
+    ],
+    "worked": {
+      "title": "Work out what a headline accuracy number hides",
+      "prompt": "In a practice review, the assistant answers 85 of 90 English tickets and 5 of 10 Spanish tickets correctly. What would you show the owner before expanding the rollout?",
+      "answer": "Overall accuracy is 90 out of 100. The two slices are about 94% and 50%. Show the sample sizes, review the Spanish failures for retrieval and language quality, and collect more examples before drawing a conclusion about that group."
+    }
+  }
 }

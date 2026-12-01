@@ -65,5 +65,55 @@
   "practiceIntro": "Practice three Databricks decisions involving incremental ingestion, failed job tasks and least-privilege reads. Trace what each component actually remembers or controls.",
   "schedule": "Give the pipeline a short lab session on each of three days. Load the sample files, replay an input, then run a repair under the scheduled identity. Save the before-and-after row counts and expected permissions. Take the first mock in a separate block and use a later notebook session to reproduce your most consequential miss.",
   "resources": "Use the Databricks exam guide to select an objective. Follow one freeCodeCamp pipeline demonstration far enough to predict its output, then change the input or rerun a task. Use the official Databricks documentation linked in the course for current platform terminology and behavior.",
-  "summary": "Prepare for Databricks Data Engineer Associate by running a pipeline twice. Practice Delta history, job repair and Unity Catalog access before mock exams."
+  "summary": "Prepare for Databricks Data Engineer Associate by running a pipeline twice. Practice Delta history, job repair and Unity Catalog access before mock exams.",
+  "examBrief": {
+    "slug": "exam-cost-passing-score-and-timing",
+    "published": "2026-12-01",
+    "title": "Databricks Data Engineer Associate exam cost, passing score and timing",
+    "summary": "Check the Databricks fee and published scoring policy, budget time for unscored items and use a small incremental-load exercise to find your weakest pipeline decision.",
+    "facts": [
+      {
+        "question": "What is the exam fee and how many questions are there?",
+        "answer": "The guide lists US$200 plus applicable taxes, 90 minutes, 45 scored multiple-choice questions and up to 10 additional unidentified unscored items. The time limit already accounts for those extra items.",
+        "sourceLabel": "Databricks exam guide",
+        "url": "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Engineer-Associate-Exam-Guide-August-2026.pdf"
+      },
+      {
+        "question": "What percentage do I need to pass?",
+        "answer": "Databricks does not publish a passing score for this exam. It sets the threshold statistically and may change it as the exam is updated. Use the provider’s current FAQ when checking a percentage quoted by a practice site.",
+        "sourceLabel": "Databricks passing-score FAQ",
+        "url": "https://www.databricks.com/learn/certification/data-engineer-associate"
+      },
+      {
+        "question": "Which pipeline skills should I rehearse together?",
+        "answer": "The guide assigns 21% to ingestion and loading and 22% to transformation and modeling. Use the same input files for both tasks so you can explain where duplicate handling belongs.",
+        "sourceLabel": "Databricks skills outline",
+        "url": "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Engineer-Associate-Exam-Guide-August-2026.pdf"
+      }
+    ],
+    "heading": "Use an incremental-load rehearsal to choose your next lesson",
+    "intro": "Create two tiny input files on paper. File A contains events A1 and A2. File B contains A2 and B1. Work out the expected row counts at each layer before opening a notebook.",
+    "steps": [
+      {
+        "heading": "Separate an already-seen file from a repeated event",
+        "body": "A file tracker can record that file A was processed. File B is new even though one event inside it has appeared before. Count four input rows and three distinct event IDs across the two files.",
+        "module": "incremental-ingestion"
+      },
+      {
+        "heading": "Define what one output row means",
+        "body": "For a silver table with one row per event, deduplicate on the event key. If A2 can be corrected, specify which revision wins and preserve enough ordering information to make a retry deterministic.",
+        "module": "delta-lake"
+      },
+      {
+        "heading": "Re-run the job and inspect evidence",
+        "body": "Replay the same batch. Record input file names, rows read, unique keys written and the job outcome. If row counts change unexpectedly, identify which layer lost its tracking state before tuning compute.",
+        "module": "troubleshooting"
+      }
+    ],
+    "worked": {
+      "title": "Set a timing checkpoint when the total varies",
+      "prompt": "You reserve ten of the 90 minutes for review. How should the first-pass pace change if your practice paper shows 55 items instead of 45?",
+      "answer": "You have 80 minutes for the first pass. That is about 1 minute 27 seconds per item for 55 items, or 1 minute 47 seconds for 45. Use the displayed total to set your pace and treat every item as scored while answering."
+    }
+  }
 }

@@ -1,4 +1,4 @@
-import { guideRoot, practicePath, studyPlanPath } from './guides.js';
+import { examBriefPath, guideRoot, practicePath, studyPlanPath } from './guides.js';
 import { courseLabel, courseMark } from './course-logos.js';
 import { coursePath, modulePath, startPath } from './course-paths.js';
 import {
@@ -46,7 +46,7 @@ function mockList(ctx, course, attempts) {
 function curriculum(course, state) {
   const groups = Map.groupBy(course.modules, (mod) => mod.group);
   return `<div class="section-heading"><div>${eyebrow('Study path', 'book')}<h2>Course curriculum</h2></div><span class="count-note">${groups.size} sections</span></div>
-    ${course.preparation ? `<p class="section-intro"><a href="${studyPlanPath(course)}">${esc(course.preparation.label)} study plan</a> · <a href="${practicePath(course)}">Worked practice questions</a></p>` : ''}
+    ${course.preparation ? `<p class="section-intro"><a href="${studyPlanPath(course)}">${esc(course.preparation.label)} study plan</a> · <a href="${practicePath(course)}">Worked practice questions</a>${course.preparation.examBrief ? ` · <a href="${examBriefPath(course)}">${esc(course.preparation.examBrief.title)}</a>` : ''}</p>` : ''}
     <div class="groups">${[...groups]
       .map(
         (

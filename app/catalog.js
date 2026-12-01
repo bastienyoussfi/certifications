@@ -19,9 +19,10 @@ function loadPreparation(folder, course) {
   const guide = readJSON(file);
   const modules = new Set(course.modules.map(mod => mod.id));
   const hasFields = (row, keys) => keys.every(key => hasText(row?.[key]));
+  const validDate = date => /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date));
   assert(course.type === 'Certification prep' && course.exams.length &&
     hasFields(guide, ['label', 'summary', 'introduction', 'startingPoint', 'schedule', 'resources', 'review', 'practiceIntro']) &&
-    /^\d{4}-\d{2}-\d{2}$/.test(guide.published) && Number.isFinite(Date.parse(guide.published)) &&
+    validDate(guide.published) &&
     Array.isArray(guide.steps) && guide.steps.length && guide.steps.every(step =>
       hasFields(step, ['title', 'body']) && modules.has(step.module)) &&
     Array.isArray(guide.cases) && guide.cases.length && guide.cases.every(item =>
@@ -30,6 +31,16 @@ function loadPreparation(folder, course) {
       new Set(item.options).size === item.options.length &&
       Number.isInteger(item.answer) && item.answer >= 0 && item.answer < item.options.length),
     'Invalid certification guide in ' + file);
+  const brief = guide.examBrief;
+  if (brief !== undefined) {
+    assert(hasFields(brief, ['title', 'summary', 'slug', 'heading', 'intro']) &&
+      slug.test(brief.slug) && !['study-plan', 'practice-questions'].includes(brief.slug) && validDate(brief.published) &&
+      Array.isArray(brief.facts) && brief.facts.length && brief.facts.every(fact =>
+        hasFields(fact, ['question', 'answer', 'sourceLabel']) && webLink(fact.url)) &&
+      Array.isArray(brief.steps) && brief.steps.length && brief.steps.every(step =>
+        hasFields(step, ['heading', 'body']) && modules.has(step.module)) &&
+      hasFields(brief.worked, ['title', 'prompt', 'answer']), 'Invalid exam brief in ' + file);
+  }
   return guide;
 }
 

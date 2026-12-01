@@ -70,6 +70,7 @@ for (const width of [320, 1440]) {
           '/courses/anthropic-claude-certified-architect-foundations/modules/exam-field-guide',
           '/courses/sql-querying-with-sqlite/modules/select-and-order', course, course + '/exams', course + '/resources', lesson,
           '/guides', '/guides/aws-certified-ai-practitioner/study-plan',
+          '/guides/anthropic-claude-certified-architect-professional/december-exam-format-and-pacing',
           '/guides/microsoft-azure-data-fundamentals/practice-questions', '/guides/compare/az-900-vs-dp-900',
           '/exams', '/progress', '/account/login', '/account/register', '/missing-page']) {
           await test.step(url, () => checkPageSkeleton(page, url));

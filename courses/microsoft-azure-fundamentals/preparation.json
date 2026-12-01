@@ -65,5 +65,55 @@
   "practiceIntro": "Test your AZ-900 reasoning on responsibility, policy and resilience. Each case asks for the purpose of an Azure feature before asking for its name.",
   "schedule": "Try one short session on a subscription diagram, one on resource placement and one on assigning a policy, role and lock. At the end of the week, redraw the setup without notes. If one control still seems to do all three jobs, work its lesson quiz before trying a timed paper.",
   "resources": "Start with the Microsoft skills outline and use the freeCodeCamp demonstration when a service is hard to visualize. Return to the outline after a portal walkthrough and describe the decision in words. That remains useful when the portal layout changes.",
-  "summary": "Study for AZ-900 with a subscription diagram, service ownership exercise and governance cases. Choose the right resources and try two timed practice papers."
+  "summary": "Study for AZ-900 with a subscription diagram, service ownership exercise and governance cases. Choose the right resources and try two timed practice papers.",
+  "examBrief": {
+    "slug": "exam-cost-scheduling-and-objectives",
+    "published": "2026-12-01",
+    "title": "AZ-900 exam cost, scheduling and objectives",
+    "summary": "Check the regional Azure Fundamentals price and the time to reserve. Use one subscription, two teams and a regional restriction to rehearse three AZ-900 objectives.",
+    "facts": [
+      {
+        "question": "Where do I find my AZ-900 exam fee?",
+        "answer": "Microsoft lists US$99 for the US. In the scheduling section, select the country or region where the exam will be proctored. Check its local fee and choose the scheduling link. Microsoft recommends a personal Microsoft account so you keep access to your record when you change employers.",
+        "sourceLabel": "Microsoft booking and regional pricing",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/"
+      },
+      {
+        "question": "Is 45 minutes enough time to block on my calendar?",
+        "answer": "Microsoft gives Fundamentals candidates 45 minutes of exam time and schedules a 65-minute seat period that includes instructions and other exam screens. Allow separately for check-in. The live question count can vary.",
+        "sourceLabel": "Microsoft exam duration and seat time",
+        "url": "https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience"
+      },
+      {
+        "question": "Which objectives should I cover?",
+        "answer": "The published ranges are 25–30% cloud concepts, 35–40% architecture and services, and 30–35% management and governance. Use these ranges when allocating practice time.",
+        "sourceLabel": "AZ-900 skills measured",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900"
+      }
+    ],
+    "heading": "Rehearse the objectives with a two-team Azure subscription",
+    "intro": "A retailer is moving a seasonal catalogue to Azure. The same setup can test three different decisions. Sketch it once and change the requirement for each pass.",
+    "steps": [
+      {
+        "heading": "Cloud concepts: who runs the operating system?",
+        "body": "The catalogue team can deploy code but cannot staff an operating-system patch rotation. Compare running a virtual machine with using a managed application platform. Name the layer Microsoft maintains in each case and the application responsibilities the retailer keeps.",
+        "module": "service-boundaries"
+      },
+      {
+        "heading": "Architecture: where should the control apply?",
+        "body": "Draw a subscription containing separate production and testing resource groups. Put a team-specific change at resource-group scope and a shared requirement at subscription scope. Trace which resources inherit each.",
+        "module": "azure-footprint"
+      },
+      {
+        "heading": "Governance: what actually prevents deployment?",
+        "body": "A finance owner wants notification at a spending threshold. A compliance owner wants to deny deployments outside an approved region. Assign a budget alert to the first goal and a location policy with a deny effect to the second.",
+        "module": "governance"
+      }
+    ],
+    "worked": {
+      "title": "Check whether a failed deployment is a permissions problem",
+      "prompt": "A contributor can deploy a resource in the approved region. The same deployment in another region fails with a policy denial. Would granting that person broader deployment rights meet the requirement?",
+      "answer": "The policy already enforces the location restriction. Check the policy assignment and allowed locations, then select an approved region. Broader role permissions do not remove the deny decision and would give the user unnecessary access."
+    }
+  }
 }

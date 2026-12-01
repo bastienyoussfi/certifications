@@ -65,5 +65,55 @@
   "practiceIntro": "These CCAR-P cases use approval evidence, scoped context and failure evaluation. They follow the December 7, 2026 edition of the course.",
   "schedule": "Build the approval record in one short session and the incident trace in another. In a third, change a material input after approval and test how recovery behaves. Use a separate uninterrupted mock session once you can reconcile state across both systems. Revisit the edition date before scheduling the real exam.",
   "resources": "Start with Anthropic's December 7 Professional guide. The Foundations recording in the course resources helps rehearse individual agent and tool mechanics. Use the Professional lessons and their objective map to extend those mechanics into release, governance and recovery decisions.",
-  "summary": "Prepare for the December 7 CCAR-P blueprint with approval records, incident traces and release gates. Pick focused lessons and plan your mock exams."
+  "summary": "Prepare for the December 7 CCAR-P blueprint with approval records, incident traces and release gates. Pick focused lessons and plan your mock exams.",
+  "examBrief": {
+    "slug": "december-exam-format-and-pacing",
+    "published": "2026-12-01",
+    "title": "Claude Certified Architect Professional exam format before and from December 7",
+    "summary": "Match your CCAR-P appointment to the correct guide, compare the two item counts and rehearse a production incident inside the December exam’s time budget.",
+    "facts": [
+      {
+        "question": "What if my appointment is before December 7, 2026?",
+        "answer": "The November guide lists 63 items in 120 minutes. Keep that guide with your booking if you sit before December 7. A pacing schedule built around 70 items describes the next edition.",
+        "sourceLabel": "Anthropic November Professional guide",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf"
+      },
+      {
+        "question": "What changes on December 7?",
+        "answer": "The guide effective December 7, 2026 specifies 70 items in 120 minutes. Sixty count toward the score and ten are unidentified unscored items. The listed fee is US$175 and the passing scaled score is 720. Foundations knowledge is recommended, with no certification prerequisite.",
+        "sourceLabel": "Anthropic December Professional guide",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf"
+      },
+      {
+        "question": "Where do I confirm the edition at registration?",
+        "answer": "Open Architect – Professional in the Partner Academy and check the effective date beside the exam guide. Compare it to your sitting date, especially when rescheduling across the change.",
+        "sourceLabel": "Anthropic certification and registration directory",
+        "url": "https://anthropic-partners.skilljar.com/page/partner-certifications"
+      }
+    ],
+    "heading": "Rehearse a 70-item first pass with an incident trace",
+    "intro": "For a December-format mock, reserve 15 minutes for review. The first pass then has 105 minutes, or 90 seconds per item. A useful halfway checkpoint is question 35 at about 52½ minutes elapsed.",
+    "steps": [
+      {
+        "heading": "Read the incident in time order",
+        "body": "A support assistant now takes eight seconds to draft a reply. Split the timeline into retrieval, model calls and tools. A request to change models needs evidence that model time is on the critical path.",
+        "module": "production-diagnostics"
+      },
+      {
+        "heading": "Track what the system is allowed to change",
+        "body": "A slow approval service can dominate latency even when retrieval is fast. Write down the decision owner, the evidence they need and which actions may proceed while approval is pending.",
+        "module": "approval-and-evidence"
+      },
+      {
+        "heading": "Choose a release signal you could defend",
+        "body": "Replay representative requests before rollout. Compare end-to-end latency and response quality on the affected workflow, and set a rollback condition on the real user outcome.",
+        "module": "evaluation-design"
+      }
+    ],
+    "worked": {
+      "title": "Spend 90 seconds on the first failing boundary",
+      "prompt": "A trace shows retrieval taking 0.3 seconds, model output 0.9 seconds and a required approval lookup 6.8 seconds, all in sequence. An engineer proposes halving model time. Would that reach a five-second target?",
+      "answer": "The current path totals eight seconds. Halving model time saves 0.45 seconds and yields 7.55 seconds. Investigate the approval lookup and its dependencies while preserving the approval requirement. Measure the revised end-to-end path before claiming the target."
+    }
+  }
 }

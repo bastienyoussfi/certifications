@@ -65,5 +65,49 @@
   "practiceIntro": "These original CCAR-F cases ask what information belongs in a tool result, a handoff and a review instruction. Each case has an observable outcome you can test.",
   "schedule": "Use the same support case on three different days. First trace a successful lookup. Then return a typed failure. Finally, hand the unresolved case to a person. Keep the three traces and compare where the model's next turn should change. Set aside a separate two-hour block for a timed practice paper.",
   "resources": "Read the linked Anthropic guide's sample scenarios to see how much context a question supplies. In the freeCodeCamp tool-loop demonstration, pause when the model requests a tool. Predict the application's next event, then check it against the agent-loop lesson.",
-  "summary": "Prepare for CCAR-F with a Claude tool loop, a failed lookup and a human handoff. Practice evidence-based review and plan for a timed mock."
+  "summary": "Prepare for CCAR-F with a Claude tool loop, a failed lookup and a human handoff. Practice evidence-based review and plan for a timed mock.",
+  "examBrief": {
+    "slug": "exam-cost-registration-and-scenarios",
+    "published": "2026-12-01",
+    "title": "Claude Certified Architect Foundations exam cost, registration and scenarios",
+    "summary": "Find the CCAR-F fee and booking steps, then practice keeping actor, permission and evidence straight across the multiple questions that share an exam scenario.",
+    "facts": [
+      {
+        "question": "What does the Foundations exam cost and where do I register?",
+        "answer": "The guide lists US$125. Start from Architect – Foundations in the Anthropic Partner Academy, confirm the exam profile, and continue to Pearson for the appointment and checkout. Check the amount shown for your account.",
+        "sourceLabel": "Anthropic Foundations guide and registration instructions",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf"
+      },
+      {
+        "question": "What is the scenario format?",
+        "answer": "The November 2026 CCAR-F guide specifies 60 items in 120 minutes, with four scenario families selected from six. Each item tells you how many responses to select. The passing scaled score is 720 on a 100–1,000 scale.",
+        "sourceLabel": "Anthropic Foundations exam details",
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf"
+      }
+    ],
+    "heading": "Keep a three-line record while reading a scenario",
+    "intro": "Try this with an original lost-parcel case. A customer wants a replacement, a support agent can check shipment status and a supervisor must approve an expensive replacement. Carry the same facts across the questions until the prompt changes them.",
+    "steps": [
+      {
+        "heading": "Actor: who is asking and who can approve?",
+        "body": "A customer request starts the investigation. It does not grant the agent the supervisor’s authority. Record who made the request, who owns the decision, and the identifier of the order being discussed.",
+        "module": "tool-access"
+      },
+      {
+        "heading": "Action: what has the tool actually done?",
+        "body": "A status lookup reads a record. A replacement order changes it. Have the tool return an explicit outcome and a durable order reference. A fluent response to the customer is insufficient evidence that the order was created.",
+        "module": "agent-loop"
+      },
+      {
+        "heading": "Evidence: what will the next agent need?",
+        "body": "At handoff, preserve the order identifier, verified shipment state, approval status and unresolved action. Label customer statements as reported facts until a reliable system confirms them.",
+        "module": "case-management"
+      }
+    ],
+    "worked": {
+      "title": "Change one fact and decide what survives",
+      "prompt": "The supervisor approved a replacement for order A. During the conversation the customer corrects the order number to B. The delivery address matches. What may the agent carry forward?",
+      "answer": "The customer’s request and the conversation history remain useful. Look up B, verify the item and obtain approval bound to B before submitting a replacement. A matching address does not transfer authorization from one order to another."
+    }
+  }
 }

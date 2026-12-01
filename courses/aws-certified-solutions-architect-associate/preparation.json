@@ -65,5 +65,49 @@
   "practiceIntro": "These SAA-C03 examples test whether an AWS design still works after a retry, an accidental delete or a change in database traffic.",
   "schedule": "Across three evenings, draw the normal request, replay it after a failed acknowledgment, then recover it after a delete. On a longer study day, work the first mock in one sitting and keep the following short session for reviewing design tradeoffs. If the storage or network choices still depend on guessing, add a focused lesson before the next paper.",
   "resources": "Open the AWS objective map alongside the freeCodeCamp architecture walkthrough. Choose one decision per chapter and write two service options under it. Return to the official objective and the lesson's worked case to identify the constraint that rules one option out.",
-  "summary": "Prepare for SAA-C03 by tracing access, testing queue retries and proving recovery. Work through architecture cases and plan your two timed mocks."
+  "summary": "Prepare for SAA-C03 by tracing access, testing queue retries and proving recovery. Work through architecture cases and plan your two timed mocks.",
+  "examBrief": {
+    "slug": "exam-cost-time-and-passing-score",
+    "published": "2026-12-01",
+    "title": "SAA-C03 exam cost, time limit and passing score",
+    "summary": "Check the AWS Solutions Architect Associate fee and scoring, then rehearse a 130-minute paper with checkpoints and a recovery-design decision you can time yourself.",
+    "facts": [
+      {
+        "question": "How much does the SAA-C03 exam cost?",
+        "answer": "AWS lists US$150 for the Associate exam. Check your testing currency at registration. The exam allows 130 minutes for 65 questions.",
+        "sourceLabel": "AWS Associate price and format",
+        "url": "https://aws.amazon.com/certification/certified-solutions-architect-associate/"
+      },
+      {
+        "question": "What score do I need to pass?",
+        "answer": "AWS sets the passing scaled score at 720 on a scale of 100–1,000. Of the 65 questions, 50 are scored and 15 are unscored. The provider does not identify the unscored questions during the exam.",
+        "sourceLabel": "AWS Associate scoring guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html"
+      }
+    ],
+    "heading": "Use checkpoints on a timed architecture paper",
+    "intro": "Reserve 20 minutes for review on a practice attempt. That leaves 110 minutes for the first pass, about 1 minute 42 seconds per question. Use the checkpoints as a rehearsal and adjust them for your reading speed.",
+    "steps": [
+      {
+        "heading": "After 22 questions, aim for about 37 minutes elapsed",
+        "body": "Mark the binding constraint in each long question. “Recover within an hour” limits downtime. “Lose at most five minutes of writes” limits data loss. Write them on separate lines before comparing recovery strategies.",
+        "module": "recovery-design"
+      },
+      {
+        "heading": "After 44 questions, aim for about 74 minutes elapsed",
+        "body": "When two options both improve availability, draw the request and its return path. Check which dependency would still fail. A second application instance cannot restore a database or reach a service behind a broken route.",
+        "module": "workload-perimeter"
+      },
+      {
+        "heading": "At 110 minutes, spend the review window on a named doubt",
+        "body": "For a cost question, name the omitted charge or assumption before changing an answer. Reads, writes, data transfer and retrieval can change the result even when a storage price per GB looks lower.",
+        "module": "storage-economics"
+      }
+    ],
+    "worked": {
+      "title": "Time one recovery decision",
+      "prompt": "A batch runs every hour and takes 15 minutes. Its last completed checkpoint is at 09:00 and the system fails at 09:52. The owner permits ten minutes of lost work. Does a faster restore solve the requirement?",
+      "answer": "The checkpoint is 52 minutes old. Faster restoration can shorten the outage but cannot recover the missing writes. Look for a design that captures changes frequently enough, then test restore time separately against the downtime target."
+    }
+  }
 }

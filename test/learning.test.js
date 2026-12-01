@@ -699,6 +699,19 @@ test('public preparation guides resolve from the catalog, with crawlable links a
   for (const path of targets) assert.equal((await request(path)).status, 200, path);
   for (const item of catalog.values()) {
     const base = '/guides/' + item.id;
+    if (item.type === 'Certification prep') {
+      const brief = item.preparation.examBrief;
+      assert.ok(brief, item.id);
+      const path = base + '/' + brief.slug;
+      assert.ok(published.has(origin + path), item.id);
+      assert.ok((await request(coursePath(item))).body.includes('href="' + path + '"'));
+      const page = await request(path);
+      const article = schemas(page.body).find(schema => schema['@type'] === 'Article');
+      assert.equal(article.headline, brief.title);
+      assert.ok(brief.facts.every(fact => article.citation.includes(fact.url)));
+      assert.ok(page.body.includes('<summary>Show the worked answer</summary>'));
+      for (const step of brief.steps) assert.ok(page.body.includes('href="' + coursePath(item) + '/modules/' + step.module + '"'));
+    }
     for (const suffix of ['/study-plan', '/practice-questions']) {
       const expected = Boolean(item.preparation);
       assert.equal(published.has(origin + base + suffix), expected, item.id);

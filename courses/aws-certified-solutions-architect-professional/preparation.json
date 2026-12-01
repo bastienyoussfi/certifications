@@ -65,5 +65,61 @@
   "practiceIntro": "Try three Professional-level decisions where a locally sensible change can fail across accounts, regions or migration waves.",
   "schedule": "Use short sessions to build an account map, a migration wave and an outage timeline separately. Use the first long session to reconcile all three. Budget a separate uninterrupted block for the first full mock and a later session to explain the alternatives you rejected. A three-hour paper needs its own slot on the calendar.",
   "resources": "The freeCodeCamp recording follows SAP-C02. Use its migration and recovery demonstrations for design practice, then check every design against the linked SAP-C03 study map. Give current AI integration, governance and inference-cost objectives their own review session.",
-  "summary": "Build a SAP-C03 study plan around migration cutovers, regional recovery and cross-account decisions. Use the current blueprint alongside SAP-C02 recordings."
+  "summary": "Build a SAP-C03 study plan around migration cutovers, regional recovery and cross-account decisions. Use the current blueprint alongside SAP-C02 recordings.",
+  "examBrief": {
+    "slug": "sap-c03-vs-sap-c02",
+    "published": "2026-12-01",
+    "title": "SAP-C03 vs SAP-C02 — what changed in AWS Solutions Architect Professional?",
+    "summary": "Find the cutover date and new domain weights, then audit an older SAP-C02 course for the architecture decisions it still teaches and the SAP-C03 gaps to fill.",
+    "facts": [
+      {
+        "question": "Which exam can I take?",
+        "answer": "SAP-C02 ran through November 16, 2026. AWS began using SAP-C03 on November 17, 2026. Use C03 when choosing a guide, a set of objectives or a new appointment.",
+        "sourceLabel": "AWS version comparison",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/sap-03-comparison.html"
+      },
+      {
+        "question": "What does the current Professional exam cost?",
+        "answer": "AWS lists US$300 and allows 180 minutes for 75 questions. Confirm your local price at registration. Use SAP-C03 when checking that a practice paper matches the current exam.",
+        "sourceLabel": "AWS Professional exam fee and format",
+        "url": "https://aws.amazon.com/certification/certified-solutions-architect-professional/"
+      },
+      {
+        "question": "How did the blueprint change?",
+        "answer": "C02 grouped work into four domains. C03 uses five: cloud architecture and implementation (25%), security and governance (25%), cost (15%), resilience and migration (15%), and operations and automation (20%). These are weights for scored content.",
+        "sourceLabel": "AWS side-by-side domain table",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/sap-03-comparison.html"
+      },
+      {
+        "question": "Can I reuse an older course?",
+        "answer": "AWS identifies additions, removals and regrouped tasks. Its additions include generative AI integration, agent tools and inference design. Match each older demonstration to a current task before counting it as covered.",
+        "sourceLabel": "AWS task-level change list",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/sap-03-comparison.html"
+      }
+    ],
+    "heading": "Audit a SAP-C02 notebook before starting over",
+    "intro": "Take one design you already understand and write the decision the older material taught. Open the C03 comparison and mark what you can reuse, what needs a new constraint and what has no matching example.",
+    "steps": [
+      {
+        "heading": "Keep the migration dependency map",
+        "body": "If the old exercise lists application dependencies, keep the map. Add a test transaction, a cutover owner and a condition for rolling back after writes arrive. That turns a migration diagram into a rehearsal you can review.",
+        "module": "migration-waves"
+      },
+      {
+        "heading": "Extend the AI design",
+        "body": "Add an assistant that can read order history and propose a credit. Draw separate read and write permissions. Identify where human approval is bound to the exact credit and how a retry is prevented from issuing it twice.",
+        "module": "ai-integration"
+      },
+      {
+        "heading": "Measure the operational outcome",
+        "body": "For a deployment, specify the customer journey, an observable regression and a rollback signal. A dashboard of average infrastructure utilization alone will miss a release that breaks only the payment step.",
+        "module": "observability"
+      }
+    ],
+    "worked": {
+      "title": "Give an old diagram a C03 cost review",
+      "prompt": "A design review compares two inference deployments using only hourly compute price. The cheaper deployment handles fewer requests and more of its answers fail validation. What should the updated review measure?",
+      "answer": "Count completed, validated requests over the same workload and time window. Divide all relevant costs, including retries, by that count. Compare latency and quality against the same requirements before recommending the cheaper design."
+    }
+  }
 }

@@ -7,6 +7,7 @@ const directoryTitle = 'Certification preparation guides';
 const link = (href, label) => `<a href="${esc(href)}">${esc(label)}</a>`;
 export const studyPlanPath = course => guideRoot + '/' + course.id + '/study-plan';
 export const practicePath = course => guideRoot + '/' + course.id + '/practice-questions';
+export const examBriefPath = course => guideRoot + '/' + course.id + '/' + course.preparation.examBrief.slug;
 const courseName = course => /^[A-Z]+-[A-Z0-9]+$/.test(course.preparation.label)
   ? course.title + ' (' + course.preparation.label + ')' : course.title;
 const planTitle = course => 'How to prepare for ' + courseName(course);
@@ -23,6 +24,10 @@ export function guideEntries(catalog) {
       { kind: 'practice', path: practicePath(course), title: practiceTitle(course),
         description: prep.practiceIntro, courses: [course], date: prep.published },
     );
+    if (prep.examBrief) {
+      const { title, summary, published } = prep.examBrief;
+      entries.push({ kind: 'brief', path: examBriefPath(course), title, description: summary, courses: [course], date: published });
+    }
   }
   for (const comparison of comparisons) {
     const courses = comparison.paths.map(path => catalog.get(path.course));
@@ -41,7 +46,7 @@ function guideLinks(entries) {
 
 export function guidesDirectory(ctx, entries) {
   const breadcrumbs = [['Course library', '/courses'], [directoryTitle]];
-  const description = 'Choose a certification, build a study plan and try original practice questions for AWS, Microsoft Azure, Anthropic and Databricks exams.';
+  const description = 'Compare certifications, check exam fees and formats, build a study plan and try original practice questions for AWS, Azure, Anthropic and Databricks.';
   const plans = entries.filter(entry => entry.kind === 'plan');
   const compare = entries.filter(entry => entry.kind === 'comparison');
   const providers = Map.groupBy(plans, entry => entry.courses[0].provider);
@@ -57,11 +62,11 @@ export function guidesDirectory(ctx, entries) {
       },
     },
     content: `<div class="inner directory guide-directory">${crumbs(breadcrumbs)}
-      <header class="page-intro"><h1>${directoryTitle}</h1><p class="lead">Deciding which exam to take? Compare the work each one tests. If you already have an exam in mind, choose a study plan or try its practice questions.</p></header>
+      <header class="page-intro"><h1>${directoryTitle}</h1><p class="lead">Compare the exams, check the cost and format for your certification, or try a study plan and worked practice questions.</p></header>
       <div class="prose">${compare.length ? '<h2>Which certification should I take?</h2>' + guideLinks(compare) : ''}
       ${[...providers].map(([name, set]) => '<h2>' + esc(name) + ' preparation guides</h2><div class="guide-list">' + set.map(({ courses: [course] }) =>
         `<section><h3>${esc(courseName(course))}</h3><p>${esc(course.preparation.introduction)}</p>
-           <p>${link(studyPlanPath(course), course.preparation.label + ' study plan')} · ${link(practicePath(course), course.preparation.label + ' practice questions')}</p></section>`).join('') + '</div>').join('')}
+           ${guideLinks(entries.filter(entry => entry.kind !== 'comparison' && entry.courses[0] === course))}</section>`).join('') + '</div>').join('')}
       </div></div>`,
   });
 }
@@ -100,6 +105,18 @@ function practiceWalkthrough(course) {
     <h2>What should I practice next?</h2><p>${esc(prep.review)} ${link(coursePath(course) + '/exams#study', 'Open the timed mock exams')}.</p>`;
 }
 
+function examBrief(course) {
+  const brief = course.preparation.examBrief;
+  const { worked } = brief;
+  return `${brief.facts.map(fact =>
+    `<section><h2>${esc(fact.question)}</h2><p>${esc(fact.answer)} ${link(fact.url, fact.sourceLabel)}.</p></section>`).join('')}
+    <h2>${esc(brief.heading)}</h2><p>${esc(brief.intro)}</p>
+    ${brief.steps.map(step => `<section><h3>${esc(step.heading)}</h3><p>${esc(step.body)}</p>
+      <p>${lessonLink(course, step.module)}</p></section>`).join('')}
+    <h2>${esc(worked.title)}</h2><p>${esc(worked.prompt)}</p>
+    <details class="worked-case"><summary>Show the worked answer</summary><p>${esc(worked.answer)}</p></details>`;
+}
+
 function comparePaths(entry) {
   const { comparison, courses } = entry;
   return `<h2>Where do the exams overlap?</h2><p>${esc(comparison.overlap)}</p>
@@ -112,7 +129,7 @@ function comparePaths(entry) {
 export function guidePage(ctx, entry, entries) {
   const { courses, title, description, date, path } = entry;
   const course = courses[0];
-  const trailName = entry.kind === 'comparison'
+  const trailName = entry.kind === 'brief' ? title : entry.kind === 'comparison'
     ? courses.map(c => c.preparation.label).join(' vs ')
     : course.preparation.label + (entry.kind === 'plan' ? ' study plan' : ' practice questions');
   const breadcrumbs = [['Course library', '/courses'], [directoryTitle, guideRoot], [trailName]];
@@ -120,7 +137,12 @@ export function guidePage(ctx, entry, entries) {
     (entry.kind !== 'comparison' || other.kind === 'practice'));
   const sources = courses.map(c => c.sources.find(source => source.official) ?? c.sources[0]);
   const body = entry.kind === 'comparison' ? comparePaths(entry)
+    : entry.kind === 'brief' ? examBrief(course)
     : entry.kind === 'plan' ? studyPlan(course) : practiceWalkthrough(course);
+  const citations = new Set(sources.map(source => source.url));
+  if (entry.kind === 'brief') {
+    for (const fact of course.preparation.examBrief.facts) citations.add(fact.url);
+  }
   const url = ctx.origin + path;
   return layout(ctx, {
     title, description, publicPage: true, active: 'library', breadcrumbs,
@@ -128,7 +150,7 @@ export function guidePage(ctx, entry, entries) {
       '@context': 'https://schema.org', '@type': 'Article', '@id': url + '#article',
       url, mainEntityOfPage: url, headline: title, description, inLanguage: 'en', isAccessibleForFree: true,
       datePublished: date, author: { '@type': 'Organization', '@id': ctx.origin + '/#publisher', name: brand, url: ctx.origin + '/' },
-      citation: sources.map(source => source.url),
+      citation: [...citations],
       about: courses.map(c => ({ '@type': 'Course', '@id': ctx.origin + coursePath(c) + '#course', name: c.title })),
     },
     content: `<div class="inner">${crumbs(breadcrumbs)}<div class="lesson-grid"><article class="reader">

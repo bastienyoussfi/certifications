@@ -65,5 +65,55 @@
   "practiceIntro": "Work through three DP-900 cases about join grain, file access and Power BI measures. Small examples let you check the result yourself before reading the explanation.",
   "schedule": "In three short sessions, sketch the order tables, run the join and turn its output into a measure. Schedule a fourth session for the non-relational storage decision. If you already write SQL daily, spend the first session on streaming or Fabric and use the join only as a check.",
   "resources": "Use the Microsoft skills outline for the current analytics scope. The freeCodeCamp recording gives you a concrete trip from Azure SQL to a Power BI report. Pair its Synapse-era demonstrations with the course's Fabric and OneLake material when deciding where a modern workload runs.",
-  "summary": "Prepare for DP-900 by tracing a sale from a SQL transaction to a Power BI report. Practice storage decisions, Fabric pipelines and join errors."
+  "summary": "Prepare for DP-900 by tracing a sale from a SQL transaction to a Power BI report. Practice storage decisions, Fabric pipelines and join errors.",
+  "examBrief": {
+    "slug": "exam-topics-and-data-service-selection",
+    "published": "2026-12-01",
+    "title": "DP-900 exam topics and Azure data service selection guide",
+    "summary": "Use the Azure Data Fundamentals skills outline to route one order through a transaction store, a document store and an analytical model. Check the exam timing and local fee.",
+    "facts": [
+      {
+        "question": "What topics are on DP-900?",
+        "answer": "The four ranges are core data concepts (25–30%), relational data (20–25%), non-relational data (15–20%) and analytics workloads (25–30%). You need to recognize the shape of the data and the work people do with it.",
+        "sourceLabel": "Microsoft DP-900 skills outline",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "question": "Where are the exam cost and timing listed?",
+        "answer": "Microsoft allows 45 minutes of testing. Select your proctoring country or region on the credential page to see the applicable exam fee before scheduling.",
+        "sourceLabel": "Microsoft DP-900 booking details",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-data-fundamentals/"
+      },
+      {
+        "question": "How should I interpret a practice score?",
+        "answer": "Microsoft requires a scaled score of 700. Microsoft adjusts for difficulty, so 70% on a set of independently written questions cannot establish the official result. Inspect the work behind the missed answers.",
+        "sourceLabel": "Microsoft scoring and score reports",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports"
+      }
+    ],
+    "heading": "Follow one order through three different workloads",
+    "intro": "An online store checks out a basket, serves a product catalogue and publishes monthly revenue. A single word such as “sales” or “JSON” does not choose the storage service. Start with the operation each client must perform.",
+    "steps": [
+      {
+        "heading": "Post a payment and its order lines together",
+        "body": "Use a relational transaction when related changes must commit or roll back together. Put order lines in their own table and relate them to the order key. A total computed from half a committed order would misstate the sale.",
+        "module": "relational-design"
+      },
+      {
+        "heading": "Read one item with category-specific fields",
+        "body": "A camera and a jacket need different attributes. A document can keep each item and its nested attributes together. For a Cosmos DB design, check whether you know the partition key as well as the item ID for frequent point reads.",
+        "module": "cosmos-db"
+      },
+      {
+        "heading": "Report monthly sales without scanning checkout tables",
+        "body": "Build a separate analytical model. State the grain as one fact row per order line and join it to product and date dimensions. This lets a reporting tool group revenue by product category and month.",
+        "module": "power-bi-modeling"
+      }
+    ],
+    "worked": {
+      "title": "Catch a double count before choosing a chart",
+      "prompt": "Order 81 has two lines worth 30 and 20. A report joins the order header total of 50 to both rows and sums that column. What revenue will it display, and how should the model change?",
+      "answer": "It will display 100. At line grain, sum the line amounts to get 50. For an order-level measure, aggregate from one row per order. Changing the chart type will preserve the error if the measure still adds a repeated header total."
+    }
+  }
 }
