@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { loadCatalog } from '../app/catalog.js';
+
+const catalog = loadCatalog();
+const courses = [
+  { id: 'aws-certified-developer-associate', minutes: 130, unscored: 15,
+    topics: [3, 3, 3, 3], scored: [15, 13, 11, 11] },
+  { id: 'microsoft-azure-administrator-associate', minutes: 100, unscored: 0,
+    topics: [3, 3, 4, 3, 2], scored: [12, 10, 12, 9, 7] },
+];
+
+for (const spec of courses) {
+  test(spec.id + ' maps every topic to its quiz and both weighted papers', () => {
+    const course = catalog.get(spec.id);
+    const [map, ...lessons] = course.modules;
+    const domains = Object.keys(course.domains);
+    const tasks = spec.topics.flatMap((size, domain) =>
+      Array.from({ length: size }, (_, i) => (domain + 1) + '.' + (i + 1)));
+    assert.deepEqual(lessons.flatMap(lesson => lesson.objectives), tasks);
+    assert.equal(course.exams.length, 2);
+    for (const paper of course.exams) {
+      assert.equal(paper.minutes, spec.minutes);
+      assert.equal(paper.questions.filter(q => q.unscored).length, spec.unscored);
+      assert.deepEqual(domains.map(domain =>
+        paper.questions.filter(q => q.domain === domain && !q.unscored).length), spec.scored);
+      assert.ok(paper.questions.some(q => Array.isArray(q.a) && !q.unscored));
+      for (const q of paper.questions) assert.ok(tasks.includes(q.task));
+    }
+    for (const lesson of lessons) {
+      const [task] = lesson.objectives;
+      const anchor = 'task-' + task.replace('.', '-');
+      assert.ok(lesson.body.includes('id="' + anchor + '"'));
+      assert.equal(lesson.questions.length, 3);
+      assert.ok(lesson.questions.every(q => q.task === task && q.domain === lesson.domain));
+      const cells = course.exams.map(paper => {
+        assert.ok(paper.questions.some(q => q.task === task && !q.unscored));
+        const numbers = paper.questions.flatMap((q, i) => q.task === task ? [i + 1] : []);
+        return '<td>' + numbers.join(', ') + '</td>';
+      });
+      const row = map.body.split('<tr>').find(row => row.includes('./' + lesson.id + '#' + anchor + '"'));
+      assert.ok(row?.includes('./' + lesson.id + '#practice"'));
+      assert.ok(row.includes(cells.join('')), 'Wrong paper references for ' + task);
+    }
+  });
+}

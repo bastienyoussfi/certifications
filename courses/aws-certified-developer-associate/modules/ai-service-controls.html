@@ -1,0 +1,11 @@
+<h2 id="task-2-3">Authorize AI calls and protect application context</h2>
+<p>Separate permission to invoke a model from permission to perform an action suggested by its output. Authorize a tool against the authenticated user and tenant, validate arguments and require approval for consequential changes. Scope retrieval to the user’s allowed records before passing context to the model. Isolate conversations and caches by tenant and user where appropriate.</p>
+<p>Limit inference permissions to approved models and resources. A supported VPC endpoint can keep traffic on a private path. Review the selected service’s handling of inputs, retention and logging. Use managed guardrails to screen content and sensitive information where appropriate. Log request IDs and decisions without routinely storing full prompts, retrieved records or responses.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>An assistant drafts a refund for an agent who may view orders but cannot issue refunds. Which component makes the final decision?</p>
+<details><summary>Check your reasoning</summary><p>The application’s tool handler must check the caller’s refund authorization and any required approval before making a change. A well-formed model response supplies neither.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>Model calls work over a private connection, but responses contain another tenant’s documents. What should the service owner change?</p>
+<details><summary>Check your reasoning</summary><p>Investigate retrieval authorization, cache keys and session isolation. A private endpoint protects the network path and cannot determine which authenticated users may see specific records.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html">Amazon Bedrock Guardrails</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain2.html#dva-03-task2.3">Official DVA-C03 objectives for this domain</a></p>
+<p>Related lesson in AWS Certified AI Practitioner. <a href="/courses/aws-certified-ai-practitioner/modules/protecting-ai-data">Protect the data path and validate model outputs</a>.</p>

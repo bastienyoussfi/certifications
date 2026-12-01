@@ -1,0 +1,664 @@
+[
+  {
+    "q": "An approved public service must retain the same public address through normal lifecycle events of its backend. Which allocation should be evaluated?",
+    "o": [
+      "Use non-overlapping address ranges",
+      "Use a static public IP allocation",
+      "Inspect effective routes and longest-prefix match",
+      "Check forwarding and the return route"
+    ],
+    "a": 1,
+    "e": "A static public IP resource preserves its allocated address while retained.",
+    "domain": "network",
+    "task": "4.1"
+  },
+  {
+    "q": "Finance needs both a threshold notification and a department label for cost grouping. Which two controls fit?",
+    "o": [
+      "Assign an Azure Policy definition",
+      "Apply a CanNotDelete lock",
+      "Apply an ownership or cost tag",
+      "Remediate existing noncompliant resources",
+      "Configure a budget alert"
+    ],
+    "a": [
+      2,
+      4
+    ],
+    "e": "A budget routes spend notifications and consistent tags identify department ownership.",
+    "domain": "identity",
+    "task": "1.3"
+  },
+  {
+    "q": "A narrow allow never takes effect because a broader same-direction rule runs first. What property should be inspected?",
+    "o": [
+      "Use an application security group",
+      "Enable a service endpoint and allow the subnet",
+      "Review NSG rule priority",
+      "Use Azure Bastion"
+    ],
+    "a": 2,
+    "e": "Compare rule priority within that NSG.",
+    "domain": "network",
+    "task": "4.2"
+  },
+  {
+    "q": "A new private endpoint exists but clients still resolve storage to the public endpoint. What should be examined?",
+    "o": [
+      "Check SAS start, expiry and allowed operation",
+      "Inspect share permissions and file ACLs",
+      "Review the storage firewall and network path",
+      "Review the service SAS stored access policy"
+    ],
+    "a": 2,
+    "e": "DNS and network policy determine the endpoint the traffic actually reaches.",
+    "domain": "storage",
+    "task": "2.1"
+  },
+  {
+    "q": "A staging endpoint accidentally uses production settings after a release swap. Which configuration should be reviewed?",
+    "o": [
+      "Bind a matching TLS certificate",
+      "Mark the setting as slot-specific",
+      "Use a deployment slot swap",
+      "Scale up the App Service plan"
+    ],
+    "a": 1,
+    "e": "Identify settings that must stay with each slot and mark them accordingly.",
+    "domain": "compute",
+    "task": "3.4"
+  },
+  {
+    "q": "A Bicep module must populate an endpoint with another declared resource’s ID. Which feature avoids manually constructing the ID?",
+    "o": [
+      "Review the deployment target scope",
+      "Run a what-if preview",
+      "Use a symbolic resource reference",
+      "Supply a typed parameter file"
+    ],
+    "a": 2,
+    "e": "Use the symbolic resource reference and its properties.",
+    "domain": "compute",
+    "task": "3.1"
+  },
+  {
+    "q": "An operator wants to delegate resource access without changing application data. Which permission should be evaluated directly?",
+    "o": [
+      "Check role assignment management permission",
+      "Inspect inherited role assignments",
+      "Inspect applicable deny assignments and conditions",
+      "Review the Microsoft Entra directory role"
+    ],
+    "a": 0,
+    "e": "The ability to write role assignments is distinct from data access.",
+    "domain": "identity",
+    "task": "1.2"
+  },
+  {
+    "q": "A team loses VM access after a subscription-level group assignment is removed. What previous access path explains this?",
+    "o": [
+      "Inspect applicable deny assignments and conditions",
+      "Review the Microsoft Entra directory role",
+      "Inspect inherited role assignments",
+      "Assign Storage Blob Data Reader at container scope"
+    ],
+    "a": 2,
+    "e": "A subscription assignment can flow to child resource groups and VMs.",
+    "domain": "identity",
+    "task": "1.2"
+  },
+  {
+    "q": "Only blobs in the exports prefix should transition after ninety days. Which control expresses this selection and timing?",
+    "o": [
+      "Use an Azure file share",
+      "Enable container soft delete",
+      "Apply a blob lifecycle policy",
+      "Use blob soft delete"
+    ],
+    "a": 2,
+    "e": "A scoped lifecycle management policy combines filters and age conditions.",
+    "domain": "storage",
+    "task": "2.3"
+  },
+  {
+    "q": "A noncritical fixture needs local replication only and has no zone or region resilience requirement. Which option fits the stated need?",
+    "o": [
+      "Use AzCopy and inspect its transfer log",
+      "Check customer-managed key access",
+      "Configure object replication",
+      "Choose locally redundant storage"
+    ],
+    "a": 3,
+    "e": "LRS maintains redundant copies in a local physical location.",
+    "domain": "storage",
+    "task": "2.2"
+  },
+  {
+    "q": "The team needs evidence that its recovery plan starts dependent services in the right order without disrupting production. What should it run?",
+    "o": [
+      "Inspect backup job reports and alerts",
+      "Restore a prior backup point in isolation",
+      "Run a Site Recovery test failover",
+      "Configure an appropriate backup policy"
+    ],
+    "a": 2,
+    "e": "An isolated test failover exercises the recovery sequence.",
+    "domain": "monitor",
+    "task": "5.2"
+  },
+  {
+    "q": "An operator wants to see whether a proposed update will create a second resource or update the existing one. What can preview this?",
+    "o": [
+      "Run a what-if preview",
+      "Review the deployment target scope",
+      "Review and parameterize the exported template",
+      "Inspect failed deployment operations"
+    ],
+    "a": 0,
+    "e": "Use what-if at the same scope and with the intended parameters.",
+    "domain": "compute",
+    "task": "3.1"
+  },
+  {
+    "q": "A deployment pipeline needs a central destination for versioned private container images. Where should they be pushed?",
+    "o": [
+      "Use Azure Container Instances",
+      "Use a Container Apps revision traffic split",
+      "Increase CPU or memory per replica",
+      "Store the image in Azure Container Registry"
+    ],
+    "a": 3,
+    "e": "Container Registry supplies the image repository.",
+    "domain": "compute",
+    "task": "3.3"
+  },
+  {
+    "q": "A stateful firewall receives the outbound traffic but sessions fail. Which two checks explain the forward and return paths?",
+    "o": [
+      "Configure direct VNet peering",
+      "Associate the route table with the intended subnet",
+      "Use non-overlapping address ranges",
+      "Inspect effective routes and longest-prefix match",
+      "Check forwarding and the return route"
+    ],
+    "a": [
+      3,
+      4
+    ],
+    "e": "Inspect the selected routes and trace forwarding and return routing at the appliance.",
+    "domain": "network",
+    "task": "4.1"
+  },
+  {
+    "q": "An application team wants a small fraction of requests routed to its new Container Apps revision. What setting fits?",
+    "o": [
+      "Increase CPU or memory per replica",
+      "Use an event-driven Container Apps scale rule",
+      "Use a Container Apps revision traffic split",
+      "Store the image in Azure Container Registry"
+    ],
+    "a": 2,
+    "e": "Revision traffic weights can distribute incoming requests across active revisions.",
+    "domain": "compute",
+    "task": "3.3"
+  },
+  {
+    "q": "Two VMs in one supported location should be distributed across fault and update domains without specifying zones. Which feature fits?",
+    "o": [
+      "Review encryption-at-host prerequisites",
+      "Validate a resource-group move",
+      "Use an availability set",
+      "Deploy across availability zones"
+    ],
+    "a": 2,
+    "e": "An availability set provides those placement domains.",
+    "domain": "compute",
+    "task": "3.2"
+  },
+  {
+    "q": "Storage should accept a named subnet using its service public endpoint and a VNet rule. What network feature fits?",
+    "o": [
+      "Create a private endpoint and configure DNS",
+      "Inspect effective NSG rules at both layers",
+      "Use an application security group",
+      "Enable a service endpoint and allow the subnet"
+    ],
+    "a": 3,
+    "e": "A service endpoint supplies the subnet identity used by the storage rule.",
+    "domain": "network",
+    "task": "4.2"
+  },
+  {
+    "q": "An administrator wants to manage directory groups after being made subscription Owner. Which authorization system still governs that task?",
+    "o": [
+      "Inspect applicable deny assignments and conditions",
+      "Review the Microsoft Entra directory role",
+      "Inspect inherited role assignments",
+      "Assign Storage Blob Data Reader at container scope"
+    ],
+    "a": 1,
+    "e": "Subscription ownership does not confer Microsoft Entra directory administration.",
+    "domain": "identity",
+    "task": "1.2"
+  },
+  {
+    "q": "A contractor’s home tenant manages authentication and the project needs time-limited collaboration. Which identity type fits?",
+    "o": [
+      "Check SSPR scope and registered methods",
+      "Change membership in an assigned group",
+      "Assign the required product license",
+      "Invite an external guest"
+    ],
+    "a": 3,
+    "e": "A guest identity preserves the external authentication relationship.",
+    "domain": "identity",
+    "task": "1.1"
+  },
+  {
+    "q": "A pilot reset policy works for one group but a new employee cannot register for reset. What configuration should be inspected?",
+    "o": [
+      "Assign the required product license",
+      "Change membership in an assigned group",
+      "Review the dynamic group rule and user attributes",
+      "Check SSPR scope and registered methods"
+    ],
+    "a": 3,
+    "e": "Check the enabled population and registration of permitted methods.",
+    "domain": "identity",
+    "task": "1.1"
+  },
+  {
+    "q": "A customer-owned encryption key was disabled during a rotation. What should the operator verify when restoring access?",
+    "o": [
+      "Choose locally redundant storage",
+      "Check customer-managed key access",
+      "Use AzCopy and inspect its transfer log",
+      "Choose zone-redundant storage"
+    ],
+    "a": 1,
+    "e": "Confirm key availability, the configured key version and the storage identity’s authorization.",
+    "domain": "storage",
+    "task": "2.2"
+  },
+  {
+    "q": "A membership change reverses after recalculation of a rule-based group. What determines the persistent membership?",
+    "o": [
+      "Assign the required product license",
+      "Review the dynamic group rule and user attributes",
+      "Change membership in an assigned group",
+      "Invite an external guest"
+    ],
+    "a": 1,
+    "e": "Correct the relevant attribute or rule rather than treating membership as manual.",
+    "domain": "identity",
+    "task": "1.1"
+  },
+  {
+    "q": "An SMB share rejects an outside client at the network boundary and denies a folder to a connected internal user. Which two checks address the separate symptoms?",
+    "o": [
+      "Review the service SAS stored access policy",
+      "Rotate account keys in sequence",
+      "Check SAS start, expiry and allowed operation",
+      "Review the storage firewall and network path",
+      "Inspect share permissions and file ACLs"
+    ],
+    "a": [
+      3,
+      4
+    ],
+    "e": "Verify the external network path first. For the connected user, inspect share-level permissions and the directory ACL.",
+    "domain": "storage",
+    "task": "2.1"
+  },
+  {
+    "q": "Most clients have the new address but some retain the old IP immediately after a DNS change. What should be inspected?",
+    "o": [
+      "Use an internal load balancer",
+      "Check the frontend rule and backend pool",
+      "Inspect DNS TTL and client caching",
+      "Link the private DNS zone to the VNet"
+    ],
+    "a": 2,
+    "e": "Previously cached records may remain valid until their TTL expires.",
+    "domain": "network",
+    "task": "4.3"
+  },
+  {
+    "q": "Several individual blobs were deleted inside an existing container. What feature can preserve those deletions for a retention window?",
+    "o": [
+      "Use blob soft delete",
+      "Use an Azure file share",
+      "Enable container soft delete",
+      "Create a file share snapshot"
+    ],
+    "a": 0,
+    "e": "Blob soft delete protects individual deleted blobs under its configured retention.",
+    "domain": "storage",
+    "task": "2.3"
+  },
+  {
+    "q": "A single worker needs more memory than the present instance size provides. What plan change supplies larger workers?",
+    "o": [
+      "Use a deployment slot swap",
+      "Scale up the App Service plan",
+      "Configure outbound VNet integration",
+      "Scale out the App Service plan"
+    ],
+    "a": 1,
+    "e": "Scaling up changes the resource size or tier.",
+    "domain": "compute",
+    "task": "3.4"
+  },
+  {
+    "q": "A payroll application needs a private address shared by multiple healthy backend VMs. Which Azure frontend fits?",
+    "o": [
+      "Inspect the health probe and backend listener",
+      "Inspect DNS TTL and client caching",
+      "Use an internal load balancer",
+      "Check the frontend rule and backend pool"
+    ],
+    "a": 2,
+    "e": "An internal load balancer can distribute flows behind a private frontend.",
+    "domain": "network",
+    "task": "4.3"
+  },
+  {
+    "q": "All instances drop out of rotation after the application changes its health path. What should be synchronized?",
+    "o": [
+      "Inspect the health probe and backend listener",
+      "Link the private DNS zone to the VNet",
+      "Inspect DNS TTL and client caching",
+      "Use an internal load balancer"
+    ],
+    "a": 0,
+    "e": "Update the probe to a healthy reachable endpoint and verify backend responses.",
+    "domain": "network",
+    "task": "4.3"
+  },
+  {
+    "q": "A user can list the storage account but cannot download invoices using an Entra token. Which grant should be evaluated?",
+    "o": [
+      "Check role assignment management permission",
+      "Review the Microsoft Entra directory role",
+      "Inspect inherited role assignments",
+      "Assign Storage Blob Data Reader at container scope"
+    ],
+    "a": 3,
+    "e": "Blob download is a data-plane operation.",
+    "domain": "identity",
+    "task": "1.2"
+  },
+  {
+    "q": "Owners want a compliance inventory before rejecting disallowed VM sizes. What mechanism supports an initial audit?",
+    "o": [
+      "Assign an Azure Policy definition",
+      "Apply a CanNotDelete lock",
+      "Apply an ownership or cost tag",
+      "Group subscriptions under a management group"
+    ],
+    "a": 0,
+    "e": "Azure Policy can audit resources before a stricter enforcement policy is selected.",
+    "domain": "identity",
+    "task": "1.3"
+  },
+  {
+    "q": "Replicas need consistent model settings and automatic instance-count changes triggered by demand. Which service grouping fits?",
+    "o": [
+      "Check the VM size and aggregate disk limits",
+      "Use a VM scale set with autoscale",
+      "Use an availability set",
+      "Deploy across availability zones"
+    ],
+    "a": 1,
+    "e": "VM scale sets coordinate instance configuration and scaling.",
+    "domain": "compute",
+    "task": "3.2"
+  },
+  {
+    "q": "Private clients should reach the app through a private IP on their VNet. Which inbound mechanism fits?",
+    "o": [
+      "Configure outbound VNet integration",
+      "Use a private endpoint for inbound access",
+      "Scale out the App Service plan",
+      "Bind a matching TLS certificate"
+    ],
+    "a": 1,
+    "e": "A private endpoint exposes the app through a private network interface.",
+    "domain": "compute",
+    "task": "3.4"
+  },
+  {
+    "q": "Platform metrics exist for a VM but expected guest operating-system records are missing. Which collection path should be verified?",
+    "o": [
+      "Configure diagnostic settings for the resource",
+      "Create a metric alert with a time window",
+      "Inspect the action group",
+      "Verify agent and data collection rule"
+    ],
+    "a": 3,
+    "e": "Guest data depends on the configured agent and collection rule.",
+    "domain": "monitor",
+    "task": "5.1"
+  },
+  {
+    "q": "Someone changed invoices incorrectly on Tuesday. Healthy replicas contain Tuesday’s changes. What can recover Monday’s data?",
+    "o": [
+      "Run a Site Recovery test failover",
+      "Plan reprotection after committed failover",
+      "Restore a prior backup point in isolation",
+      "Validate application recovery time"
+    ],
+    "a": 2,
+    "e": "Restore a validated point predating the incorrect write.",
+    "domain": "monitor",
+    "task": "5.2"
+  },
+  {
+    "q": "A team wants its running service in a different Azure region. What type of change must it plan?",
+    "o": [
+      "Use an availability set",
+      "Review encryption-at-host prerequisites",
+      "Plan a supported regional migration",
+      "Check the VM size and aggregate disk limits"
+    ],
+    "a": 2,
+    "e": "A resource-group move alone does not relocate physical resources to another region.",
+    "domain": "compute",
+    "task": "3.2"
+  },
+  {
+    "q": "An operator needs yesterday’s earlier file contents from a protected share snapshot. Which recovery source should be inspected?",
+    "o": [
+      "Enable container soft delete",
+      "Use blob soft delete",
+      "Create a file share snapshot",
+      "Rehydrate the archived blob"
+    ],
+    "a": 2,
+    "e": "The point-in-time share snapshot contains the file view from its creation.",
+    "domain": "storage",
+    "task": "2.3"
+  },
+  {
+    "q": "An administrator wants a prioritized list of potentially underused resources to investigate. What service output is relevant?",
+    "o": [
+      "Apply a CanNotDelete lock",
+      "Review Azure Advisor recommendations",
+      "Configure a budget alert",
+      "Assign an Azure Policy definition"
+    ],
+    "a": 1,
+    "e": "Advisor supplies recommendations that should be validated against workload needs.",
+    "domain": "identity",
+    "task": "1.3"
+  },
+  {
+    "q": "A service’s oldest available backup is three days old when it needs a month of historical restore points. What must be corrected for future recovery?",
+    "o": [
+      "Configure an appropriate backup policy",
+      "Run a Site Recovery test failover",
+      "Inspect backup job reports and alerts",
+      "Check workload support for the vault type"
+    ],
+    "a": 0,
+    "e": "Adjust policy retention and verify new recovery points over time.",
+    "domain": "monitor",
+    "task": "5.2"
+  },
+  {
+    "q": "A proposed new spoke overlaps a network it must connect to. What design choice should change before peering?",
+    "o": [
+      "Inspect effective routes and longest-prefix match",
+      "Configure direct VNet peering",
+      "Check forwarding and the return route",
+      "Use non-overlapping address ranges"
+    ],
+    "a": 3,
+    "e": "Plan distinct address ranges to ensure unambiguous routing.",
+    "domain": "network",
+    "task": "4.1"
+  },
+  {
+    "q": "A colleague can manage resource groups but lacks a specific productivity service. What should the administrator verify?",
+    "o": [
+      "Review the dynamic group rule and user attributes",
+      "Check SSPR scope and registered methods",
+      "Assign the required product license",
+      "Invite an external guest"
+    ],
+    "a": 2,
+    "e": "The service requires an appropriate enabled product plan.",
+    "domain": "identity",
+    "task": "1.1"
+  },
+  {
+    "q": "After a regional failover is committed, the team needs protection in the reverse direction. Which step should be planned?",
+    "o": [
+      "Plan reprotection after committed failover",
+      "Inspect backup job reports and alerts",
+      "Check workload support for the vault type",
+      "Restore a prior backup point in isolation"
+    ],
+    "a": 0,
+    "e": "Reprotection re-establishes the required replication relationship for supported workloads.",
+    "domain": "monitor",
+    "task": "5.2"
+  },
+  {
+    "q": "An operator wants RDP access through a managed entry point while VM addresses stay private. Which service addresses that requirement?",
+    "o": [
+      "Use an application security group",
+      "Create a private endpoint and configure DNS",
+      "Review NSG rule priority",
+      "Use Azure Bastion"
+    ],
+    "a": 3,
+    "e": "Bastion brokers administrative connections to supported VMs.",
+    "domain": "network",
+    "task": "4.2"
+  },
+  {
+    "q": "The network team needs repeated reachability observations between two endpoints over time. Which service fits?",
+    "o": [
+      "Set an alert processing rule",
+      "Create a metric alert with a time window",
+      "Verify agent and data collection rule",
+      "Use Connection Monitor"
+    ],
+    "a": 3,
+    "e": "Connection Monitor can measure reachability and latency over time.",
+    "domain": "monitor",
+    "task": "5.1"
+  },
+  {
+    "q": "A shared network should survive accidental deletion while its configuration remains editable. What safeguard fits?",
+    "o": [
+      "Assign an Azure Policy definition",
+      "Configure a budget alert",
+      "Apply a CanNotDelete lock",
+      "Apply an ownership or cost tag"
+    ],
+    "a": 2,
+    "e": "A deletion lock restricts the relevant management operations.",
+    "domain": "identity",
+    "task": "1.3"
+  },
+  {
+    "q": "An editor saves several valid revisions to the same blob name and needs to retrieve one from before an overwrite. What supports this?",
+    "o": [
+      "Apply a blob lifecycle policy",
+      "Use an Azure file share",
+      "Use blob versioning",
+      "Create a file share snapshot"
+    ],
+    "a": 2,
+    "e": "Versioning gives prior blob states separate version identities.",
+    "domain": "storage",
+    "task": "2.3"
+  },
+  {
+    "q": "A signed URL starts working ten minutes after issuance even though the network route is healthy. What fields should be inspected?",
+    "o": [
+      "Inspect share permissions and file ACLs",
+      "Check SAS start, expiry and allowed operation",
+      "Review the service SAS stored access policy",
+      "Rotate account keys in sequence"
+    ],
+    "a": 1,
+    "e": "Time bounds, clock differences and permissions can explain SAS validity failures.",
+    "domain": "storage",
+    "task": "2.1"
+  },
+  {
+    "q": "Several services send records to one workspace. How can the owner compare failures by service in a chosen interval?",
+    "o": [
+      "Verify agent and data collection rule",
+      "Query workspace logs with KQL",
+      "Inspect the action group",
+      "Use Connection Monitor"
+    ],
+    "a": 1,
+    "e": "A KQL query can filter and aggregate the stored records by resource or service.",
+    "domain": "monitor",
+    "task": "5.1"
+  },
+  {
+    "q": "ARM validation passed but a resource provider rejected a capacity request during deployment. What gives the specific failure?",
+    "o": [
+      "Use a symbolic resource reference",
+      "Run a what-if preview",
+      "Supply a typed parameter file",
+      "Inspect failed deployment operations"
+    ],
+    "a": 3,
+    "e": "Deployment operations record the provider error for the affected resource.",
+    "domain": "compute",
+    "task": "3.1"
+  },
+  {
+    "q": "Two storage accounts require a policy to copy newly changed supported blobs by prefix. What feature should be evaluated?",
+    "o": [
+      "Choose locally redundant storage",
+      "Configure object replication",
+      "Choose zone-redundant storage",
+      "Use a read-access geo-redundant option"
+    ],
+    "a": 1,
+    "e": "Object replication supports policies scoped to eligible blobs.",
+    "domain": "storage",
+    "task": "2.2"
+  },
+  {
+    "q": "The service should add workers when queue messages accumulate even with no web requests. How should it scale?",
+    "o": [
+      "Use an event-driven Container Apps scale rule",
+      "Grant the runtime scoped registry pull rights",
+      "Use Azure Container Instances",
+      "Increase CPU or memory per replica"
+    ],
+    "a": 0,
+    "e": "Select a queue-based rule and give it access to the signal.",
+    "domain": "compute",
+    "task": "3.3"
+  }
+]

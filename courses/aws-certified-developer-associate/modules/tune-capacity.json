@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Additional workers raise database connection errors while throughput stays flat. What resource should be bounded?",
+    "o": [
+      "Benchmark memory and duration together",
+      "Compare tail latency under the same load",
+      "Measure oldest message age",
+      "Bound connection-pool concurrency"
+    ],
+    "a": 3,
+    "e": "Control concurrent connections to the downstream database.",
+    "domain": "operations",
+    "task": "4.3"
+  },
+  {
+    "q": "Queue depth looks stable but the team needs to know whether customers are waiting longer. What should be monitored?",
+    "o": [
+      "Measure oldest message age",
+      "Use provisioned concurrency for startup",
+      "Compare tail latency under the same load",
+      "Cache repeated reads with a freshness limit"
+    ],
+    "a": 0,
+    "e": "The oldest pending message age measures delay in the backlog.",
+    "domain": "operations",
+    "task": "4.3"
+  },
+  {
+    "q": "A tuning experiment used twice the normal traffic for only the new configuration. How should the two versions be compared?",
+    "o": [
+      "Use provisioned concurrency for startup",
+      "Bound connection-pool concurrency",
+      "Compare tail latency under the same load",
+      "Benchmark memory and duration together"
+    ],
+    "a": 2,
+    "e": "Use comparable workload and percentile measurements before attributing changes to the configuration.",
+    "domain": "operations",
+    "task": "4.3"
+  }
+]

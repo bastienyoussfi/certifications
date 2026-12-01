@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A model returns a valid tool name and argument schema. What control decides whether this user may run it?",
+    "o": [
+      "Scope the role to approved inference resources",
+      "Require an authorized human approval",
+      "Use an appropriate VPC endpoint",
+      "Authorize the tool call against the user"
+    ],
+    "a": 3,
+    "e": "Application authorization checks the caller’s rights for the action.",
+    "domain": "security",
+    "task": "2.3"
+  },
+  {
+    "q": "Two tenants reuse the same conversation key and see mixed history. What design change addresses the cause?",
+    "o": [
+      "Filter retrieved documents by access rights",
+      "Log metadata with sensitive content removed",
+      "Isolate session state by tenant and user",
+      "Require an authorized human approval"
+    ],
+    "a": 2,
+    "e": "Partition session and cache identity by the authorized tenant and user.",
+    "domain": "security",
+    "task": "2.3"
+  },
+  {
+    "q": "A summarization service searches indexed records. Where should it enforce the user’s document scope before inference?",
+    "o": [
+      "Require an authorized human approval",
+      "Scope the role to approved inference resources",
+      "Filter retrieved documents by access rights",
+      "Authorize the tool call against the user"
+    ],
+    "a": 2,
+    "e": "Filter retrieved records by the caller’s rights before they enter the context.",
+    "domain": "security",
+    "task": "2.3"
+  }
+]

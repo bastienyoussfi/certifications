@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Two workers may try to create the same booking record. What enforces a single winner?",
+    "o": [
+      "Distribute the partition key",
+      "Read the base table with strong consistency",
+      "Use a conditional write",
+      "Store the payload in S3"
+    ],
+    "a": 2,
+    "e": "A conditional write tests existence atomically.",
+    "domain": "development",
+    "task": "1.3"
+  },
+  {
+    "q": "An item remained visible briefly after its TTL. How can a deadline still be enforced?",
+    "o": [
+      "Distribute the partition key",
+      "Use a cache with an invalidation policy",
+      "Check expiry in the read path",
+      "Use a relational transaction"
+    ],
+    "a": 2,
+    "e": "The application can reject expired data before asynchronous deletion.",
+    "domain": "development",
+    "task": "1.3"
+  },
+  {
+    "q": "A single logical key concentrates writes from every branch of a retailer. What could reduce the hot partition risk?",
+    "o": [
+      "Use a relational transaction",
+      "Distribute the partition key",
+      "Check expiry in the read path",
+      "Use a cache with an invalidation policy"
+    ],
+    "a": 1,
+    "e": "Distribute independent branch traffic across an appropriate high-cardinality key.",
+    "domain": "development",
+    "task": "1.3"
+  }
+]

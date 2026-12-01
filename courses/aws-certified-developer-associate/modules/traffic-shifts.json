@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A stack update might replace a persistent resource. What should be inspected before executing it?",
+    "o": [
+      "Shift a canary fraction to a new version",
+      "Update the task definition image reference",
+      "Add a pipeline approval stage",
+      "Inspect the infrastructure change set"
+    ],
+    "a": 3,
+    "e": "A change set previews expected replacements and changes.",
+    "domain": "delivery",
+    "task": "3.3"
+  },
+  {
+    "q": "A release must wait for an authorized human after automated tests. Where should the decision be represented?",
+    "o": [
+      "Add a pipeline approval stage",
+      "Use a blue/green target swap",
+      "Update the task definition image reference",
+      "Attach a revision-specific alarm"
+    ],
+    "a": 0,
+    "e": "A recorded approval stage controls progression through the existing pipeline.",
+    "domain": "delivery",
+    "task": "3.3"
+  },
+  {
+    "q": "Two independently provisioned environments allow rollback by switching the active target back. What rollout type is this?",
+    "o": [
+      "Add a pipeline approval stage",
+      "Roll back to the last verified revision",
+      "Use a blue/green target swap",
+      "Shift a canary fraction to a new version"
+    ],
+    "a": 2,
+    "e": "Blue/green keeps two environments available for a traffic cutover.",
+    "domain": "delivery",
+    "task": "3.3"
+  }
+]

@@ -1,0 +1,11 @@
+<h2 id="task-1-3">Apply policy, locks and cost controls</h2>
+<p>Management groups organize subscriptions into scopes for inherited assignments. Resource groups collect resources with a related lifecycle. Tags describe ownership and cost allocation. They are metadata and do not automatically flow from a resource group to each child. Azure Policy evaluates resources against assigned definitions and initiatives. An audit records noncompliance. A deny can prevent a noncompliant create or update.</p>
+<p>A CanNotDelete resource lock protects against control-plane deletion but generally permits updates. A ReadOnly lock is broader and can affect operations implemented using POST. Budget alerts notify people when spend crosses configured thresholds. A budget alone does not stop consumption. Advisor recommendations provide opportunities to investigate before changing capacity.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>A team asks for a budget to stop deployments outside approved regions. Which two needs have been combined?</p>
+<details><summary>Check your reasoning</summary><p>Use an Azure Policy assignment with an appropriate location rule to govern deployment location. Use a separate cost budget and notification path to monitor expenditure.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>An organization assigned a region policy in audit mode and sees deployments outside the region. Has the assignment failed?</p>
+<details><summary>Check your reasoning</summary><p>Audit records noncompliance. To prevent future out-of-policy deployments, evaluate a deny effect with tested scope and documented exemptions. Review existing resources individually.</p></details></section>
+<p><a href="https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-basics">Azure Policy effects</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104#manage-azure-identities-and-governance-2025">Official AZ-104 objectives for this domain</a></p>
+<p>Related lesson in Microsoft Certified: Azure Fundamentals. <a href="/courses/microsoft-azure-fundamentals/modules/governance">Separate data governance, policy and protection</a>.</p>

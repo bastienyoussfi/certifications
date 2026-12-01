@@ -1,0 +1,11 @@
+<h2 id="task-3-2">Place, size and protect virtual machines</h2>
+<p>A VM size determines vCPU, memory, supported disks and performance limits. Check regional and zonal availability and quota before resizing. A disk’s own limit and the VM’s aggregate limit can each constrain I/O. Managed disks support different redundancy and performance options. Encryption at host covers data on the VM host where supported and must be planned with size and subscription prerequisites.</p>
+<p>Availability zones separate failure locations in a region. Availability sets distribute VMs across fault and update domains. Scale sets manage a fleet with a shared model and can autoscale on metrics. Moving between resource groups or subscriptions changes resource organization subject to move constraints. Moving a workload to another region needs a supported regional move or migration process and validation of dependencies.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>A larger disk promises higher throughput, but observed throughput stays at the same ceiling. Which other limit belongs in the diagnosis?</p>
+<details><summary>Check your reasoning</summary><p>Check the VM size’s aggregate disk throughput, workload queueing and disk metrics before purchasing another disk tier. Increasing only one limit may leave the bottleneck in place.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>A scale set has more instances after autoscale, but one oversized request still exhausts memory. What does the operator need to distinguish?</p>
+<details><summary>Check your reasoning</summary><p>Instance count controls parallel work. VM size controls per-instance capacity. Measure the request’s working set, then test a suitable size or change the workload.</p></details></section>
+<p><a href="https://learn.microsoft.com/en-us/azure/virtual-machines/availability">Azure VM availability</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104#deploy-and-manage-azure-compute-resources-2025">Official AZ-104 objectives for this domain</a></p>
+<p>Related lesson in Microsoft Certified: Azure Fundamentals. <a href="/courses/microsoft-azure-fundamentals/modules/azure-footprint">Place resources and inherit controls</a>.</p>

@@ -1,0 +1,11 @@
+<h2 id="task-2-1">Trace the caller’s effective permissions</h2>
+<p>Follow an application request through the caller, action, resource and any conditions. A Cognito user pool authenticates users and issues tokens. An identity pool can exchange recognized identities for temporary AWS credentials. An SDK can sign service requests with credentials from its default provider chain. Use a workload role for a function or task and scope its permissions to what it needs.</p>
+<p>For cross-account role assumption, inspect the target trust policy and the caller’s permission to assume the role. Then inspect the role’s permissions for its eventual service call. Policy boundaries and organization controls may further limit a grant. An applicable explicit deny wins. An authorization failure gives no assurance that network access has also been configured.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>A task can assume its reporting role but cannot read the specified report object. Where should the investigation move?</p>
+<details><summary>Check your reasoning</summary><p>Assumption already succeeded. Inspect the assumed role’s permissions for the object action and ARN, the bucket policy, and any relevant explicit deny. A role trust change alone cannot grant object access.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>A developer wants users to sign service requests with their application passwords. How should the credentials flow instead?</p>
+<details><summary>Check your reasoning</summary><p>Authenticate the user through the chosen identity provider. Where the client requires AWS access, exchange identity for limited temporary credentials. The AWS SDK uses those credentials to sign authorized service requests.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html">AWS SDK credential providers</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain2.html#dva-03-task2.1">Official DVA-C03 objectives for this domain</a></p>
+<p>Related lesson in AWS Certified Solutions Architect – Associate. <a href="/courses/aws-certified-solutions-architect-associate/modules/account-access">Grant access across accounts</a>.</p>

@@ -2,6 +2,8 @@ import { expect } from '@playwright/test';
 import { test } from './fixtures.js';
 
 for (const [course, exam] of [
+  ['aws-certified-developer-associate', 'DVA-C03'],
+  ['microsoft-azure-administrator-associate', 'AZ-104'],
   ['github-foundations', 'GH-900'], ['github-actions', 'GH-200'],
   ['github-advanced-security', 'GH-500'],
   ['github-copilot', 'GH-300'], ['github-administration', 'GH-100'],

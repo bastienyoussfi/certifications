@@ -1,0 +1,11 @@
+<h2 id="task-4-1">Locate the first failing boundary</h2>
+<p>Start with a single affected request and time interval. Compare a healthy request on the same revision or a failing request before and after the deployment. Metrics show frequency, traces show where elapsed time accumulated and structured logs explain the event. Use a correlation ID to follow one request across asynchronous boundaries.</p>
+<p>Inspect the first unsuccessful build or deployment event rather than the last generic failure message. Group errors by revision, endpoint or dependency and compare the affected population. AI can suggest a cause from logs, but validate any suggestion against timestamps, stack traces and a controlled test before changing production.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>The API reports a timeout at 10:03. Its handler logged success after 100 ms. How can both be true?</p>
+<details><summary>Check your reasoning</summary><p>Trace the same request end to end. Another hop may have spent the deadline waiting, or the handler’s success log may precede sending the response. Confirm that the IDs and timestamps belong to the same request.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>The deployment and error spikes have close timestamps. How can you avoid blaming the wrong change?</p>
+<details><summary>Check your reasoning</summary><p>Group errors by affected endpoint and release. Look for an equivalent baseline and see whether the dependency was also unhealthy for the old version. Use traces to identify the first failing boundary.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html">CloudWatch Logs Insights queries</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html#dva-03-task4.1">Official DVA-C03 objectives for this domain</a></p>
+<p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/diagnose-workflow-runs">Find the first failing job and reproduce its inputs</a>.</p>

@@ -1,0 +1,11 @@
+<h2 id="task-4-3">Resolve a service name and probe its backends</h2>
+<p>Azure DNS hosts authoritative zones and their records. Public DNS delegation points the parent to the zone’s authoritative name servers. A private DNS zone needs an appropriate VNet link or other resolution path. Test from the affected client network. A public lookup may be correct while a private client receives a different answer. Cached records remain subject to TTL.</p>
+<p>Choose a public or internal Azure Load Balancer from where clients must connect. A load-balancing rule maps a frontend and port to a backend pool. A health probe determines which backends are eligible for new flows. Check probe protocol, path or port, service listeners and NSGs. A healthy probe on a different port cannot prove that the real application route works.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>An internal service name resolves to the right frontend, but no backend receives new traffic. Which evidence should be examined now?</p>
+<details><summary>Check your reasoning</summary><p>Inspect the frontend rule, backend pool membership and health probe status. Confirm that the probe endpoint responds and its traffic can reach the backend.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>A frontend probe is healthy on port 80, but the client request on 443 still fails. What evidence is missing?</p>
+<details><summary>Check your reasoning</summary><p>Check the actual load-balancing rule, backend listener and application on the intended service port. A dedicated health endpoint might remain healthy while a business operation fails.</p></details></section>
+<p><a href="https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-custom-probe-overview">Azure Load Balancer probes</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104#implement-and-manage-virtual-networking-1520">Official AZ-104 objectives for this domain</a></p>
+<p>Related lesson in Microsoft Certified: Azure Fundamentals. <a href="/courses/microsoft-azure-fundamentals/modules/hosting-and-networking">Connect a workload to the right hosting platform</a>.</p>

@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Checkout may acknowledge immediately while a slow worker catches up. What absorbs the burst?",
+    "o": [
+      "Buffer work in an SQS queue",
+      "Use a partitioned Kinesis stream",
+      "Deduplicate by business operation ID",
+      "Apply bounded backoff with jitter"
+    ],
+    "a": 0,
+    "e": "A queue lets publishers and workers run at different rates.",
+    "domain": "development",
+    "task": "1.1"
+  },
+  {
+    "q": "Two deliveries refer to the same payment. What guards its business effect?",
+    "o": [
+      "Use a synchronous request and response",
+      "Deduplicate by business operation ID",
+      "Buffer work in an SQS queue",
+      "Validate the versioned payload schema"
+    ],
+    "a": 1,
+    "e": "A stable payment key identifies the same operation across delivery attempts.",
+    "domain": "development",
+    "task": "1.1"
+  },
+  {
+    "q": "Product-created and order-created events share a bus. Which option directs only the product events to a catalog consumer?",
+    "o": [
+      "Apply bounded backoff with jitter",
+      "Route events with EventBridge rules",
+      "Use a partitioned Kinesis stream",
+      "Use a synchronous request and response"
+    ],
+    "a": 1,
+    "e": "An event rule can select the event type before delivery.",
+    "domain": "development",
+    "task": "1.1"
+  }
+]

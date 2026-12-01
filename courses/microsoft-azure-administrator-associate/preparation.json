@@ -1,0 +1,133 @@
+{
+  "label": "AZ-104",
+  "published": "2026-12-01",
+  "summary": "Build an AZ-104 study plan around resource scope, blob access, workload deployment, routing and restore drills. Use local exercises and two timed papers.",
+  "introduction": "Begin with an operator who can see a storage account but cannot read its blobs. Then follow one Azure workload from deployment and network access through monitoring and restore.",
+  "startingPoint": "Open the objective map and try the first worked case. Write down what evidence would change your decision before opening the solution.",
+  "schedule": "Study one domain per session and complete its lesson quizzes. Take Estate rollout in a single 100-minute sitting. Review missed topics before starting Service handover.",
+  "resources": "Use the official skills outline for scope and the provider’s exam page for scheduling and assessment details. The resources tab links the supporting material.",
+  "review": "After the first paper, write down the evidence that distinguishes a missing role, a network restriction and an unhealthy resource. Revisit each missed topic before attempting the second paper.",
+  "practiceIntro": "Work through AZ-104 examples on effective access, network paths and recovery points. Check each answer, then change one assumption and try again.",
+  "steps": [
+    {
+      "module": "role-scopes",
+      "title": "Explain the two access planes",
+      "body": "Run the local scope exercise. Identify the inherited grant that shows an account and the separate role needed to read its blobs."
+    },
+    {
+      "module": "network-paths",
+      "title": "Trace a private connection",
+      "body": "Check destination, prefix length, next hop, name resolution and effective rules. Run the route exercise and predict the result before changing input."
+    },
+    {
+      "module": "recovery-drills",
+      "title": "Verify recovery objectives",
+      "body": "Choose a recovery point for a target time. Record who validates application data after a restore or a test failover."
+    }
+  ],
+  "cases": [
+    {
+      "module": "role-scopes",
+      "topic": "Blob access",
+      "question": "An operator can inspect account properties but cannot list blob contents using Entra authentication. What grant should you evaluate?",
+      "options": [
+        "A directory-wide license",
+        "A resource lock",
+        "A blob data role at the required scope"
+      ],
+      "answer": 2,
+      "reason": "Control-plane visibility and permission to read blob data are separate.",
+      "variant": "If the role exists, inspect network reachability and the identity actually used.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "network-paths",
+      "topic": "Route choice",
+      "question": "A subnet has a default route and a more specific route covering a destination. Which should you inspect first?",
+      "options": [
+        "The matching longer prefix",
+        "The route added earliest",
+        "The most recently created subnet"
+      ],
+      "answer": 0,
+      "reason": "Longest-prefix match selects the more specific route before source preference breaks equal-prefix ties.",
+      "variant": "Then verify the next hop and effective security rules for both ends.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "recovery-drills",
+      "topic": "Recovering deleted data",
+      "question": "A bad write was replicated to a secondary region. What can recover the earlier business state?",
+      "options": [
+        "Another replica of current data",
+        "A validated recovery point from before the write",
+        "A shorter DNS TTL"
+      ],
+      "answer": 1,
+      "reason": "Replication may faithfully copy an unwanted write. A prior recovery point can preserve the earlier state.",
+      "variant": "Restore into isolation and validate the application before reconnecting users.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-01",
+    "reviewed": "2026-12-01",
+    "title": "AZ-104 exam format, objectives and practice timing",
+    "summary": "Microsoft lists 100 minutes for AZ-104. Each independent practice paper here uses 50 scored questions in 100 minutes. The 50-item count and raw practice score are editorial choices.",
+    "scope": "April 17, 2026 skills outline. Independent practice papers.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How much time does AZ-104 allow?",
+        "answer": "Microsoft lists 100 minutes for AZ-104. Each independent practice paper here uses 50 scored questions in 100 minutes. The 50-item count and raw practice score are editorial choices.",
+        "sourceLabel": "Official exam information",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the AZ-104 domains weighted?",
+        "answer": "Microsoft assigns 20–25% each to identity and governance and to compute, 15–20% each to storage and networking, and 10–15% to monitoring and maintenance. Our 50-item papers use 12, 10, 12, 9 and 7 questions in outline order.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104"
+      }
+    ],
+    "heading": "Rehearse the decisions on the outline",
+    "intro": "Begin with an operator who can see a storage account but cannot read its blobs. Then follow one Azure workload from deployment and network access through monitoring and restore.",
+    "steps": [
+      {
+        "module": "role-scopes",
+        "heading": "Explain the two access planes",
+        "body": "Run the local scope exercise. Identify the inherited grant that shows an account and the separate role needed to read its blobs."
+      },
+      {
+        "module": "network-paths",
+        "heading": "Trace a private connection",
+        "body": "Check destination, prefix length, next hop, name resolution and effective rules. Run the route exercise and predict the result before changing input."
+      },
+      {
+        "module": "recovery-drills",
+        "heading": "Verify recovery objectives",
+        "body": "Choose a recovery point for a target time. Record who validates application data after a restore or a test failover."
+      }
+    ],
+    "worked": {
+      "title": "Work backward from the restore target",
+      "prompt": "A service has recent replica health data but no evidence that yesterday’s records can be recovered. What exercise should its owner run?",
+      "answer": "Restore an appropriate backup point into an isolated location. Verify the records with the application owner and record elapsed time against the recovery objective."
+    }
+  }
+}

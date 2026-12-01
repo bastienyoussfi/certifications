@@ -1,0 +1,11 @@
+<h2 id="task-2-2">Choose storage redundancy and movement</h2>
+<p>Choose redundancy by failure domain and reading requirements. LRS keeps local copies, ZRS distributes writes synchronously across availability zones in a supported region, and geo-redundant options also copy asynchronously to a secondary region. Read-access variants expose a secondary read endpoint. Check supported combinations and replication lag before promising recovery time or data currency.</p>
+<p>Object replication can copy eligible block blobs asynchronously between accounts. It requires compatible account features and permissions. Review versioning and change-feed prerequisites. For bulk copies, use AzCopy with narrowly scoped authorization and inspect transfer logs. Azure Storage Explorer helps inspect containers and objects interactively. Keep customer-managed key access and key availability intact if encryption uses a customer-owned key.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>Data must remain available when one zone fails, and cross-region recovery is handled separately. Where would you start?</p>
+<details><summary>Check your reasoning</summary><p>Evaluate ZRS support in the desired region and account type. A read-access geo replica addresses a different failure domain and may lag.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>A geo-redundant account successfully accepted an update seconds before a regional incident. Can a secondary read prove the write replicated?</p>
+<details><summary>Check your reasoning</summary><p>Geo-replication is asynchronous. Check last synchronization evidence and the recovery documentation. Distinguish replication durability from the availability of a read-access secondary endpoint.</p></details></section>
+<p><a href="https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy">Azure Storage redundancy</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104#implement-and-manage-storage-1520">Official AZ-104 objectives for this domain</a></p>
+<p>Related lesson in Microsoft Certified: Azure Fundamentals. <a href="/courses/microsoft-azure-fundamentals/modules/storage-and-migration">Choose storage and move a dataset</a>.</p>

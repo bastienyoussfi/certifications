@@ -1,0 +1,25 @@
+<h2 id="task-1-2">Explain effective resource access</h2>
+<p>An Azure role assignment joins a principal, a role definition and a scope. A grant at a parent generally applies to resources beneath it. Multiple grants can contribute permissions. Evaluate deny assignments and role conditions when present. Distinguish Microsoft Entra directory roles from Azure resource roles.</p>
+<p>Reader can inspect management-plane properties. Blob data access through Entra authentication requires appropriate data actions, such as those granted by Storage Blob Data Reader. Assign the role at the smallest scope that covers the requirement. Inspect effective assignments, including group membership and inherited grants, before adding another role.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>A colleague can open the account overview and wants to read only the receipts container. Which grant would you evaluate?</p>
+<details><summary>Check your reasoning</summary><p>A blob data reader assignment on the receipts container supplies read data actions at a narrow scope. Also confirm the client identity and that the storage network policy allows its connection.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>A direct resource-level Reader assignment was removed and the user still sees the VM. Where can the remaining grant come from?</p>
+<details><summary>Check your reasoning</summary><p>Check group assignments at the resource group, subscription and management group. Azure role contributions can combine. Remove or change an assignment only after identifying the effective path.</p></details></section>
+<h2 id="local-lab">Trace a storage grant through its scope</h2>
+<p>Run the Python 3 exercise. It models additive grants on a single hierarchy with no deny assignments or conditions. Predict which identity can inspect the account and which can read the blob.</p>
+<pre><code>account = (&quot;prod&quot;, &quot;apps&quot;, &quot;sales&quot;)
+blob = account + (&quot;receipts&quot;, &quot;jan.csv&quot;)
+grants = [(&quot;lee&quot;, (&quot;prod&quot;,), &quot;inspect&quot;), (&quot;mei&quot;, account, &quot;inspect&quot;),
+          (&quot;mei&quot;, account + (&quot;receipts&quot;,), &quot;read-blob&quot;)]
+def permits(person, resource, action):
+    return any(user == person and capability == action
+               and resource[:len(scope)] == scope
+               for user, scope, capability in grants)
+for name in [&quot;lee&quot;, &quot;mei&quot;]:
+    print(name, permits(name, account, &quot;inspect&quot;), permits(name, blob, &quot;read-blob&quot;))</code></pre>
+<details><summary>Check your output</summary><pre>lee True False
+mei True True</pre><p>Lee inherits management-plane visibility. Mei also has a data grant at the container. Change receipts to archive in the blob path and neither user has read access in this model.</p></details>
+<p><a href="https://learn.microsoft.com/en-us/azure/role-based-access-control/scope-overview">Azure RBAC scope</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104#manage-azure-identities-and-governance-2025">Official AZ-104 objectives for this domain</a></p>
+<p>Related lesson in Microsoft Certified: Azure Fundamentals. <a href="/courses/microsoft-azure-fundamentals/modules/identity-and-access">Verify identity and limit the blast radius</a>.</p>

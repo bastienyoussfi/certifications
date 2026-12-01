@@ -1,0 +1,11 @@
+<h2 id="task-2-3">Recover and tier blobs and file shares</h2>
+<p>Azure Files exposes file shares and Blob Storage organizes objects into containers. A share snapshot preserves a point-in-time view. Blob versioning tracks prior object versions when supported. Blob soft delete and container soft delete protect different deletion scopes. Define retention before an incident and confirm it covers the expected discovery delay.</p>
+<p>Lifecycle policies can select objects by prefix and age and move eligible data between tiers or delete it. Consider access latency, read charges and minimum storage periods. Archive data typically needs rehydration before use. Verify feature compatibility for the selected account. A tier change reduces a storage cost or changes accessibility. A recovery feature addresses a different requirement.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>An analyst deleted a container rather than a single blob. The incident is discovered within the planned retention period. What should the operator check?</p>
+<details><summary>Check your reasoning</summary><p>Verify that container soft delete was enabled at deletion time and confirm the container is still recoverable. A policy for deleted blobs alone does not establish container recovery.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>A policy archives reports after 30 days, but customer support must reopen them within seconds for 60 days. What should change?</p>
+<details><summary>Check your reasoning</summary><p>Keep active reports in an online tier for the support window. Compare retrieval latency and costs before a later archive transition. Test filters against sample object names.</p></details></section>
+<p><a href="https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview">Blob lifecycle management</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104#implement-and-manage-storage-1520">Official AZ-104 objectives for this domain</a></p>
+<p>Related lesson in Microsoft Certified: Azure Fundamentals. <a href="/courses/microsoft-azure-fundamentals/modules/storage-and-migration">Choose storage and move a dataset</a>.</p>

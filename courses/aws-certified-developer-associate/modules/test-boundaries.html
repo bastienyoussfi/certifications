@@ -1,0 +1,11 @@
+<h2 id="task-3-2">Test the boundary that can fail</h2>
+<p>Use a small deterministic fixture for pure transformations. Test an event’s actual envelope, optional fields and failure cases. A mock API can return chosen statuses, timeouts and malformed responses, helping test retry and validation behavior. A mock cannot establish that the real execution role, service integration and network path work in the target environment.</p>
+<p>Use an isolated stack, alias or test stage when verifying real integrations. Give the fixture a unique suffix and define cleanup. If AI generates tests, supply an independently derived expectation, including boundary values and failure outcomes. Coverage counts lines executed and can rise even when assertions fail to check the business rule.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>All local invoice tests pass, but the deployed test function cannot publish its event. Which next test would distinguish a role issue from a serialization bug?</p>
+<details><summary>Check your reasoning</summary><p>Run a bounded integration test in the isolated environment with the deployment role, known payload and intended destination. Capture validation and authorization results separately.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>A local test confirms a malformed payment was rejected. How would you ensure an unrelated valid payment still succeeds?</p>
+<details><summary>Check your reasoning</summary><p>Include a representative valid fixture with an independently calculated expected result. Distinguish invalid inputs from valid edge cases. Keep each integration fixture isolated so a previous run cannot make the test pass.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.html">Testing serverless applications</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html#dva-03-task3.2">Official DVA-C03 objectives for this domain</a></p>
+<p>Related lesson in GitHub Copilot. <a href="/courses/github-copilot/modules/testing-and-refactoring">Verify tests, refactors and performance claims</a>.</p>

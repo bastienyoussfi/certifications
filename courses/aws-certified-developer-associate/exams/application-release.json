@@ -1,0 +1,874 @@
+[
+  {
+    "q": "Three independent applications want different subsets of order status events. Which routing model fits?",
+    "o": [
+      "Apply bounded backoff with jitter",
+      "Route events with EventBridge rules",
+      "Use a synchronous request and response",
+      "Use a partitioned Kinesis stream"
+    ],
+    "a": 1,
+    "e": "An event bus can filter each subscription by event fields.",
+    "domain": "development",
+    "task": "1.1"
+  },
+  {
+    "q": "All device writes use the same partition value despite thousands of independent devices. What change spreads traffic?",
+    "o": [
+      "Read the base table with strong consistency",
+      "Distribute the partition key",
+      "Query the partition and sort-key range",
+      "Use a conditional write"
+    ],
+    "a": 1,
+    "e": "A higher-cardinality key distributes independent writes.",
+    "domain": "development",
+    "task": "1.3"
+  },
+  {
+    "q": "The service trace spends most of its time waiting on one database call. Where should the developer focus the latency investigation?",
+    "o": [
+      "Check the dependency segment latency",
+      "Trace a single correlated request",
+      "Query structured logs for the error window",
+      "Test the proposed cause with a controlled change"
+    ],
+    "a": 0,
+    "e": "Inspect that downstream segment and its query behavior.",
+    "domain": "operations",
+    "task": "4.1"
+  },
+  {
+    "q": "Two release candidates need independently addressable Lambda test targets. What provides stable references to published versions?",
+    "o": [
+      "Use a revision-specific test alias",
+      "Assert an independently derived expected result",
+      "Use a local unit test",
+      "Clean up the isolated test resources"
+    ],
+    "a": 0,
+    "e": "Aliases can select the versions under test.",
+    "domain": "delivery",
+    "task": "3.2"
+  },
+  {
+    "q": "A service stores a multi-megabyte attachment with a small lookup record. Where should the attachment live?",
+    "o": [
+      "Query the partition and sort-key range",
+      "Distribute the partition key",
+      "Read the base table with strong consistency",
+      "Store the payload in S3"
+    ],
+    "a": 3,
+    "e": "S3 suits large object payloads and the record can hold its object key.",
+    "domain": "development",
+    "task": "1.3"
+  },
+  {
+    "q": "A service encrypts large objects locally and wants to protect their individual encryption keys centrally. Which design fits?",
+    "o": [
+      "Retrieve and rotate the credential in Secrets Manager",
+      "Use an ACM-managed server certificate",
+      "Use a KMS-protected data key",
+      "Require TLS on the connection"
+    ],
+    "a": 2,
+    "e": "Envelope encryption uses a protected data key for each payload or defined scope.",
+    "domain": "security",
+    "task": "2.2"
+  },
+  {
+    "q": "A matching Allow exists and the resource policy explicitly denies this operation. What explains the outcome?",
+    "o": [
+      "Limit the workload role to the required action and resource",
+      "Use a Cognito user pool",
+      "Check for an applicable explicit deny",
+      "Validate the token issuer, audience and signature"
+    ],
+    "a": 2,
+    "e": "An applicable explicit deny overrides an allow.",
+    "domain": "security",
+    "task": "2.1"
+  },
+  {
+    "q": "The team needs a time series of accepted orders per stage. What instrumentation fits?",
+    "o": [
+      "Propagate trace context",
+      "Use a readiness check",
+      "Emit a low-cardinality custom metric",
+      "Write a structured log entry"
+    ],
+    "a": 2,
+    "e": "Emit a numeric count using a bounded stage dimension.",
+    "domain": "operations",
+    "task": "4.2"
+  },
+  {
+    "q": "Only two of ten SQS records failed. How can the consumer return just those identifiers for retry?",
+    "o": [
+      "Enable partial batch response",
+      "Configure an asynchronous failure destination",
+      "Check VPC routing and security groups",
+      "Set an appropriate queue visibility timeout"
+    ],
+    "a": 0,
+    "e": "The event source mapping processes the batch item failure list when the feature is enabled.",
+    "domain": "development",
+    "task": "1.2"
+  },
+  {
+    "q": "An API receives a signed identity token from a client. What must it check before trusting the claims?",
+    "o": [
+      "Limit the workload role to the required action and resource",
+      "Check the target role’s trust policy",
+      "Exchange identity through a Cognito identity pool",
+      "Validate the token issuer, audience and signature"
+    ],
+    "a": 3,
+    "e": "Verification binds the token to its intended issuer and audience.",
+    "domain": "security",
+    "task": "2.1"
+  },
+  {
+    "q": "A caller must receive a current eligibility decision before displaying the next screen. Which interaction fits?",
+    "o": [
+      "Buffer work in an SQS queue",
+      "Route events with EventBridge rules",
+      "Use a partitioned Kinesis stream",
+      "Use a synchronous request and response"
+    ],
+    "a": 3,
+    "e": "The caller cannot proceed until it has the result.",
+    "domain": "development",
+    "task": "1.1"
+  },
+  {
+    "q": "A ZIP deploys but the runtime cannot locate its function handler. What should the packager inspect?",
+    "o": [
+      "Pin the image digest",
+      "Retain artifacts required for rollback",
+      "Verify the deployment package entry point",
+      "Keep an immutable build record"
+    ],
+    "a": 2,
+    "e": "Check the configured handler and its path inside the archive.",
+    "domain": "delivery",
+    "task": "3.1"
+  },
+  {
+    "q": "An inventory display tolerates thirty seconds of staleness and makes repeated identical reads. What optimization fits?",
+    "o": [
+      "Bound connection-pool concurrency",
+      "Cache repeated reads with a freshness limit",
+      "Use provisioned concurrency for startup",
+      "Compare tail latency under the same load"
+    ],
+    "a": 1,
+    "e": "A bounded cache can absorb those reads while respecting freshness.",
+    "domain": "operations",
+    "task": "4.3"
+  },
+  {
+    "q": "Two full environments are available and the release team wants a reversible traffic switch. Which strategy uses them?",
+    "o": [
+      "Update the task definition image reference",
+      "Roll back to the last verified revision",
+      "Use a blue/green target swap",
+      "Shift a canary fraction to a new version"
+    ],
+    "a": 2,
+    "e": "Blue/green shifts traffic between parallel environments.",
+    "domain": "delivery",
+    "task": "3.3"
+  },
+  {
+    "q": "A reader can fetch the ciphertext but KMS denies the operation needed to unwrap the data key. What should be reviewed?",
+    "o": [
+      "Use client-side encryption",
+      "Retrieve and rotate the credential in Secrets Manager",
+      "Use an ACM-managed server certificate",
+      "Review key policy and decrypt authorization"
+    ],
+    "a": 3,
+    "e": "Key policy, caller permissions and grant conditions govern key use.",
+    "domain": "security",
+    "task": "2.2",
+    "unscored": true
+  },
+  {
+    "q": "AssumeRole itself is denied after a workload moved accounts. Which target-side policy names the allowed principal?",
+    "o": [
+      "Check the target role’s trust policy",
+      "Limit the workload role to the required action and resource",
+      "Validate the token issuer, audience and signature",
+      "Exchange identity through a Cognito identity pool"
+    ],
+    "a": 0,
+    "e": "The target role’s trust policy governs this step.",
+    "domain": "security",
+    "task": "2.1",
+    "unscored": true
+  },
+  {
+    "q": "A support bot may invoke only approved models and may only include the caller’s own tickets in context. Which two controls are needed?",
+    "o": [
+      "Use an appropriate VPC endpoint",
+      "Authorize the tool call against the user",
+      "Filter retrieved documents by access rights",
+      "Isolate session state by tenant and user",
+      "Scope the role to approved inference resources"
+    ],
+    "a": [
+      2,
+      4
+    ],
+    "e": "Model-scoped permissions govern inference. Access-filtered retrieval limits which tickets enter the prompt.",
+    "domain": "security",
+    "task": "2.3"
+  },
+  {
+    "q": "Image resizes should wait for available workers and retried deliveries must not publish the same thumbnail twice. Which two design choices fit?",
+    "o": [
+      "Use a synchronous request and response",
+      "Validate the versioned payload schema",
+      "Buffer work in an SQS queue",
+      "Deduplicate by business operation ID",
+      "Follow the SDK pagination token"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Queue the job for workers and guard publication with a durable operation key.",
+    "domain": "development",
+    "task": "1.1"
+  },
+  {
+    "q": "Clients send a JSON amount sometimes as a string and sometimes as an object. What belongs at the API boundary?",
+    "o": [
+      "Buffer work in an SQS queue",
+      "Deduplicate by business operation ID",
+      "Use a synchronous request and response",
+      "Validate the versioned payload schema"
+    ],
+    "a": 3,
+    "e": "A declared schema lets the application reject ambiguous input before processing.",
+    "domain": "development",
+    "task": "1.1"
+  },
+  {
+    "q": "A successful write must be visible to the next base-table read in the same Region. Which read mode fits?",
+    "o": [
+      "Read the base table with strong consistency",
+      "Distribute the partition key",
+      "Use a relational transaction",
+      "Check expiry in the read path"
+    ],
+    "a": 0,
+    "e": "A strongly consistent base-table read reflects prior successful writes.",
+    "domain": "development",
+    "task": "1.3"
+  },
+  {
+    "q": "Errors rise after v18 is introduced alongside healthy v17. What comparison can isolate the release effect?",
+    "o": [
+      "Inspect the first failed deployment event",
+      "Compare healthy and failing revisions",
+      "Trace a single correlated request",
+      "Check the dependency segment latency"
+    ],
+    "a": 1,
+    "e": "Compare the same endpoint and workload on the two revisions.",
+    "domain": "operations",
+    "task": "4.1"
+  },
+  {
+    "q": "Stored objects are encrypted, but a client still connects using plaintext HTTP. Which control protects that transfer?",
+    "o": [
+      "Use an ACM-managed server certificate",
+      "Review key policy and decrypt authorization",
+      "Use client-side encryption",
+      "Require TLS on the connection"
+    ],
+    "a": 3,
+    "e": "Require encrypted transport independently of at-rest encryption.",
+    "domain": "security",
+    "task": "2.2"
+  },
+  {
+    "q": "Clients calling the test URL get a previous API revision although a new deployment exists. What binding should be checked?",
+    "o": [
+      "Lock the dependency versions",
+      "Verify the deployment package entry point",
+      "Pin the image digest",
+      "Check the API Gateway stage mapping"
+    ],
+    "a": 3,
+    "e": "A named stage must point to the intended deployment.",
+    "domain": "delivery",
+    "task": "3.1"
+  },
+  {
+    "q": "A failed infrastructure update emits many rollback messages. Which evidence identifies the initiating resource error?",
+    "o": [
+      "Query structured logs for the error window",
+      "Trace a single correlated request",
+      "Test the proposed cause with a controlled change",
+      "Inspect the first failed deployment event"
+    ],
+    "a": 3,
+    "e": "Inspect the earliest failed update event before dependent rollbacks.",
+    "domain": "operations",
+    "task": "4.1",
+    "unscored": true
+  },
+  {
+    "q": "A deployed service must adopt replacement database passwords without rebuilding its image. Where should the credential be managed?",
+    "o": [
+      "Use client-side encryption",
+      "Use an ACM-managed server certificate",
+      "Retrieve and rotate the credential in Secrets Manager",
+      "Review key policy and decrypt authorization"
+    ],
+    "a": 2,
+    "e": "Use a secrets service and refresh the value in the application.",
+    "domain": "security",
+    "task": "2.2"
+  },
+  {
+    "q": "A compliance policy requires private connectivity from a VPC to a supported inference API. What should the network owner provision?",
+    "o": [
+      "Authorize the tool call against the user",
+      "Use an appropriate VPC endpoint",
+      "Apply a content guardrail",
+      "Require an authorized human approval"
+    ],
+    "a": 1,
+    "e": "A supported VPC endpoint provides a private path.",
+    "domain": "security",
+    "task": "2.3"
+  },
+  {
+    "q": "A database accepts at most ten parallel Lambda calls and is reachable only from approved subnets. Which two controls address those constraints?",
+    "o": [
+      "Check VPC routing and security groups",
+      "Set reserved concurrency",
+      "Enable partial batch response",
+      "Configure an asynchronous failure destination",
+      "Use provisioned concurrency"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Network rules govern the private path and reserved concurrency bounds parallel function executions.",
+    "domain": "development",
+    "task": "1.2"
+  },
+  {
+    "q": "A ledger application already uses an SQL engine and must commit two related updates together. What unit should wrap them?",
+    "o": [
+      "Distribute the partition key",
+      "Use a relational transaction",
+      "Use a conditional write",
+      "Check expiry in the read path"
+    ],
+    "a": 1,
+    "e": "A database transaction makes the related updates atomic.",
+    "domain": "development",
+    "task": "1.3"
+  },
+  {
+    "q": "A mean response time improves after tuning but some customers report slower requests. Which comparison is informative?",
+    "o": [
+      "Bound connection-pool concurrency",
+      "Benchmark memory and duration together",
+      "Use provisioned concurrency for startup",
+      "Compare tail latency under the same load"
+    ],
+    "a": 3,
+    "e": "Compare percentiles such as p95 or p99 at comparable load.",
+    "domain": "operations",
+    "task": "4.3"
+  },
+  {
+    "q": "A search-backed assistant answers across private workspaces. What should happen before selected documents enter its context?",
+    "o": [
+      "Log metadata with sensitive content removed",
+      "Filter retrieved documents by access rights",
+      "Scope the role to approved inference resources",
+      "Isolate session state by tenant and user"
+    ],
+    "a": 1,
+    "e": "Restrict retrieval to the caller’s authorized documents.",
+    "domain": "security",
+    "task": "2.3",
+    "unscored": true
+  },
+  {
+    "q": "An alias shows cold starts every morning at opening time. Which choice preinitializes capacity?",
+    "o": [
+      "Use provisioned concurrency",
+      "Check VPC routing and security groups",
+      "Configure an asynchronous failure destination",
+      "Set an appropriate queue visibility timeout"
+    ],
+    "a": 0,
+    "e": "Provisioned concurrency prepares execution environments for that qualified target.",
+    "domain": "development",
+    "task": "1.2"
+  },
+  {
+    "q": "A profiler shows repeated SDK client construction on warm invocations. What change targets that overhead?",
+    "o": [
+      "Reuse an SDK client across invocations",
+      "Configure an asynchronous failure destination",
+      "Check VPC routing and security groups",
+      "Use provisioned concurrency"
+    ],
+    "a": 0,
+    "e": "Initialize a reusable client outside the handler without retaining user data.",
+    "domain": "development",
+    "task": "1.2",
+    "unscored": true
+  },
+  {
+    "q": "A production release breaches its agreed stop threshold and the old revision remains compatible. What restores service fastest?",
+    "o": [
+      "Update the task definition image reference",
+      "Attach a revision-specific alarm",
+      "Use a blue/green target swap",
+      "Roll back to the last verified revision"
+    ],
+    "a": 3,
+    "e": "Return traffic to the verified revision and investigate the failed candidate.",
+    "domain": "delivery",
+    "task": "3.3",
+    "unscored": true
+  },
+  {
+    "q": "Many clients retry a throttled SDK call simultaneously. How should the retry timing change?",
+    "o": [
+      "Validate the versioned payload schema",
+      "Apply bounded backoff with jitter",
+      "Use a synchronous request and response",
+      "Buffer work in an SQS queue"
+    ],
+    "a": 1,
+    "e": "Increasing delays with randomness spread retry load. Cap attempts at the caller’s deadline.",
+    "domain": "development",
+    "task": "1.1",
+    "unscored": true
+  },
+  {
+    "q": "A proposed refund has passed validation but policy requires a supervisor for high values. What step must precede execution?",
+    "o": [
+      "Require an authorized human approval",
+      "Use an appropriate VPC endpoint",
+      "Filter retrieved documents by access rights",
+      "Apply a content guardrail"
+    ],
+    "a": 0,
+    "e": "Obtain approval from an authorized reviewer associated with the proposed action.",
+    "domain": "security",
+    "task": "2.3",
+    "unscored": true
+  },
+  {
+    "q": "A worker becomes permanently stuck and requires a restart. Which probe should detect that state?",
+    "o": [
+      "Emit a low-cardinality custom metric",
+      "Propagate trace context",
+      "Use a readiness check",
+      "Use a liveness check"
+    ],
+    "a": 3,
+    "e": "Liveness governs restart decisions for an unhealthy process.",
+    "domain": "operations",
+    "task": "4.2"
+  },
+  {
+    "q": "A container knows its task role but its SDK code expects manually supplied keys. What should the developer use?",
+    "o": [
+      "Validate the token issuer, audience and signature",
+      "Check the target role’s trust policy",
+      "Use the SDK credential provider chain",
+      "Exchange identity through a Cognito identity pool"
+    ],
+    "a": 2,
+    "e": "The standard credential chain can obtain and refresh the role credentials.",
+    "domain": "security",
+    "task": "2.1"
+  },
+  {
+    "q": "An application wants managed screening for disallowed content categories in generated responses. What fits?",
+    "o": [
+      "Apply a content guardrail",
+      "Authorize the tool call against the user",
+      "Scope the role to approved inference resources",
+      "Use an appropriate VPC endpoint"
+    ],
+    "a": 0,
+    "e": "A configured guardrail can evaluate selected categories.",
+    "domain": "security",
+    "task": "2.3"
+  },
+  {
+    "q": "An order crosses an API, a queue and a worker. How can the owner connect the three records for one failed order?",
+    "o": [
+      "Trace a single correlated request",
+      "Check the dependency segment latency",
+      "Query structured logs for the error window",
+      "Test the proposed cause with a controlled change"
+    ],
+    "a": 0,
+    "e": "Propagate and query a correlation identifier at each hop.",
+    "domain": "operations",
+    "task": "4.1"
+  },
+  {
+    "q": "A CPU-heavy function might finish faster with more memory. What experiment should precede a permanent change?",
+    "o": [
+      "Compare tail latency under the same load",
+      "Batch supported queue operations",
+      "Cache repeated reads with a freshness limit",
+      "Benchmark memory and duration together"
+    ],
+    "a": 3,
+    "e": "Measure both duration and allocated memory at representative settings to compare cost and latency.",
+    "domain": "operations",
+    "task": "4.3"
+  },
+  {
+    "q": "A database supports at most a fixed number of simultaneous function invocations. What puts an upper bound on this function?",
+    "o": [
+      "Check VPC routing and security groups",
+      "Set reserved concurrency",
+      "Enable partial batch response",
+      "Configure an asynchronous failure destination"
+    ],
+    "a": 1,
+    "e": "Reserved concurrency caps concurrent executions for the function.",
+    "domain": "development",
+    "task": "1.2"
+  },
+  {
+    "q": "Analysts need to reread yesterday’s ordered readings for one device. What should collect them?",
+    "o": [
+      "Use a partitioned Kinesis stream",
+      "Validate the versioned payload schema",
+      "Route events with EventBridge rules",
+      "Buffer work in an SQS queue"
+    ],
+    "a": 0,
+    "e": "Partition by device and retain stream records for the replay window.",
+    "domain": "development",
+    "task": "1.1"
+  },
+  {
+    "q": "A duty engineer needs a page when error rate stays above a threshold. Which configuration connects detection and delivery?",
+    "o": [
+      "Emit a low-cardinality custom metric",
+      "Configure an alarm and notification target",
+      "Use a liveness check",
+      "Use a readiness check"
+    ],
+    "a": 1,
+    "e": "An alarm evaluates the metric and its notification target routes the page.",
+    "domain": "operations",
+    "task": "4.2",
+    "unscored": true
+  },
+  {
+    "q": "A call crosses two services and their trace segments appear unrelated. What must travel with the call?",
+    "o": [
+      "Write a structured log entry",
+      "Use a liveness check",
+      "Propagate trace context",
+      "Configure an alarm and notification target"
+    ],
+    "a": 2,
+    "e": "Trace context links parent and child work across processes.",
+    "domain": "operations",
+    "task": "4.2"
+  },
+  {
+    "q": "A container is in ECR, but ECS still starts the previous digest. Which deployment artifact should be checked?",
+    "o": [
+      "Use a blue/green target swap",
+      "Update the task definition image reference",
+      "Add a pipeline approval stage",
+      "Inspect the infrastructure change set"
+    ],
+    "a": 1,
+    "e": "The deployed task definition controls the image used by new tasks.",
+    "domain": "delivery",
+    "task": "3.3"
+  },
+  {
+    "q": "Only checkout calls with a particular error code failed in a five-minute interval. What efficiently identifies the affected request IDs?",
+    "o": [
+      "Compare healthy and failing revisions",
+      "Test the proposed cause with a controlled change",
+      "Check the dependency segment latency",
+      "Query structured logs for the error window"
+    ],
+    "a": 3,
+    "e": "Filter structured logs by endpoint, error and time.",
+    "domain": "operations",
+    "task": "4.1"
+  },
+  {
+    "q": "The handler expects an SQS envelope but the test sends only the inner body. What should the fixture supply?",
+    "o": [
+      "Use a revision-specific test alias",
+      "Supply a representative wrapper event",
+      "Assert an independently derived expected result",
+      "Use a local unit test"
+    ],
+    "a": 1,
+    "e": "A representative event must include the wrapper and record structure.",
+    "domain": "delivery",
+    "task": "3.2"
+  },
+  {
+    "q": "A signed-in mobile user needs short-lived AWS credentials for scoped calls. What provides the exchange?",
+    "o": [
+      "Check for an applicable explicit deny",
+      "Use a Cognito user pool",
+      "Validate the token issuer, audience and signature",
+      "Exchange identity through a Cognito identity pool"
+    ],
+    "a": 3,
+    "e": "An identity pool can map the authenticated identity to a suitable role.",
+    "domain": "security",
+    "task": "2.1"
+  },
+  {
+    "q": "A team needs latency and request correlation while minimizing stored customer content. What should its inference logging record?",
+    "o": [
+      "Require an authorized human approval",
+      "Apply a content guardrail",
+      "Scope the role to approved inference resources",
+      "Log metadata with sensitive content removed"
+    ],
+    "a": 3,
+    "e": "Store sanitized metadata such as IDs, durations and outcomes.",
+    "domain": "security",
+    "task": "2.3"
+  },
+  {
+    "q": "A customer history is keyed by account and date. Which operation efficiently reads one quarter for one account?",
+    "o": [
+      "Store the payload in S3",
+      "Check expiry in the read path",
+      "Use a relational transaction",
+      "Query the partition and sort-key range"
+    ],
+    "a": 3,
+    "e": "A query restricts the key range before reading unrelated accounts.",
+    "domain": "development",
+    "task": "1.3"
+  },
+  {
+    "q": "Thousands of identical reads hit a slowly changing product profile. How can repeated reads be reduced safely?",
+    "o": [
+      "Use a conditional write",
+      "Use a cache with an invalidation policy",
+      "Use a relational transaction",
+      "Query the partition and sort-key range"
+    ],
+    "a": 1,
+    "e": "Cache the profile and define invalidation or expiry when it changes.",
+    "domain": "development",
+    "task": "1.3",
+    "unscored": true
+  },
+  {
+    "q": "A canary fails frequently yet aggregate errors look acceptable. Which deployment safeguard should be refined?",
+    "o": [
+      "Use a blue/green target swap",
+      "Inspect the infrastructure change set",
+      "Attach a revision-specific alarm",
+      "Shift a canary fraction to a new version"
+    ],
+    "a": 2,
+    "e": "An alarm scoped to the new revision can detect errors hidden by old traffic.",
+    "domain": "delivery",
+    "task": "3.3"
+  },
+  {
+    "q": "A generated inventory function returns only the first 100 objects of a large collection. What must it do?",
+    "o": [
+      "Use a partitioned Kinesis stream",
+      "Route events with EventBridge rules",
+      "Deduplicate by business operation ID",
+      "Follow the SDK pagination token"
+    ],
+    "a": 3,
+    "e": "A successful response can carry a continuation token for the next page.",
+    "domain": "development",
+    "task": "1.1",
+    "unscored": true
+  },
+  {
+    "q": "A pure tax-rounding function depends on no services. What is the cheapest deterministic check for a half-cent boundary?",
+    "o": [
+      "Supply a representative wrapper event",
+      "Use a revision-specific test alias",
+      "Run an isolated cloud integration test",
+      "Use a local unit test"
+    ],
+    "a": 3,
+    "e": "A local unit test exercises the value directly.",
+    "domain": "delivery",
+    "task": "3.2"
+  },
+  {
+    "q": "A receipt function needs to write only into one bucket prefix. Which change implements least privilege?",
+    "o": [
+      "Exchange identity through a Cognito identity pool",
+      "Use a Cognito user pool",
+      "Limit the workload role to the required action and resource",
+      "Validate the token issuer, audience and signature"
+    ],
+    "a": 2,
+    "e": "Limit its execution role to required object actions and the prefix.",
+    "domain": "security",
+    "task": "2.1"
+  },
+  {
+    "q": "Rebuilding from the same commit unexpectedly changes a transitive package. What should the build consume?",
+    "o": [
+      "Lock the dependency versions",
+      "Pin the image digest",
+      "Check the API Gateway stage mapping",
+      "Keep an immutable build record"
+    ],
+    "a": 0,
+    "e": "A resolved dependency lockfile constrains package resolution.",
+    "domain": "delivery",
+    "task": "3.1"
+  },
+  {
+    "q": "Registry cleanup removes the image that a rollback task definition references. What retention rule was missing?",
+    "o": [
+      "Pin the image digest",
+      "Keep an immutable build record",
+      "Retain artifacts required for rollback",
+      "Lock the dependency versions"
+    ],
+    "a": 2,
+    "e": "Deployment and rollback references must remain retrievable.",
+    "domain": "delivery",
+    "task": "3.1",
+    "unscored": true
+  },
+  {
+    "q": "A new Lambda version should receive five percent of traffic before wider promotion. Which strategy fits?",
+    "o": [
+      "Shift a canary fraction to a new version",
+      "Add a pipeline approval stage",
+      "Attach a revision-specific alarm",
+      "Use a blue/green target swap"
+    ],
+    "a": 0,
+    "e": "A canary limits exposure while collecting version-specific evidence.",
+    "domain": "delivery",
+    "task": "3.3"
+  },
+  {
+    "q": "An audit must connect a production binary to a commit and its build inputs. What should be persisted?",
+    "o": [
+      "Read environment-specific configuration at runtime",
+      "Lock the dependency versions",
+      "Keep an immutable build record",
+      "Retain artifacts required for rollback"
+    ],
+    "a": 2,
+    "e": "Provenance records associate the revision and inputs with the resulting artifact identity.",
+    "domain": "delivery",
+    "task": "3.1",
+    "unscored": true
+  },
+  {
+    "q": "Only the first requests to a newly active function version are slow. What targets initialization latency?",
+    "o": [
+      "Use provisioned concurrency for startup",
+      "Cache repeated reads with a freshness limit",
+      "Benchmark memory and duration together",
+      "Batch supported queue operations"
+    ],
+    "a": 0,
+    "e": "Provisioned concurrency prepares execution environments ahead of traffic.",
+    "domain": "operations",
+    "task": "4.3",
+    "unscored": true
+  },
+  {
+    "q": "Queue messages become visible again before the healthy worker finishes its normal batch. Which timer needs review?",
+    "o": [
+      "Configure an asynchronous failure destination",
+      "Set an appropriate queue visibility timeout",
+      "Check VPC routing and security groups",
+      "Adjust the function timeout"
+    ],
+    "a": 1,
+    "e": "Visibility must accommodate handling time and expected retry behavior.",
+    "domain": "development",
+    "task": "1.2",
+    "unscored": true
+  },
+  {
+    "q": "Many tiny queue sends are dominated by per-call overhead. How should a producer reduce API round trips?",
+    "o": [
+      "Use provisioned concurrency for startup",
+      "Batch supported queue operations",
+      "Measure oldest message age",
+      "Bound connection-pool concurrency"
+    ],
+    "a": 1,
+    "e": "Use a supported batch operation and inspect per-entry results.",
+    "domain": "operations",
+    "task": "4.3"
+  },
+  {
+    "q": "The team must establish that an actual deployed role can write to the test queue. What kind of check can show it?",
+    "o": [
+      "Use a local unit test",
+      "Run an isolated cloud integration test",
+      "Supply a representative wrapper event",
+      "Stub the dependency response"
+    ],
+    "a": 1,
+    "e": "A cloud integration test uses the real permissions and target.",
+    "domain": "delivery",
+    "task": "3.2"
+  },
+  {
+    "q": "Policy requires that a file already be ciphertext when it reaches the storage endpoint. What satisfies the boundary?",
+    "o": [
+      "Require TLS on the connection",
+      "Redact the sensitive field before logging",
+      "Use client-side encryption",
+      "Review key policy and decrypt authorization"
+    ],
+    "a": 2,
+    "e": "Encrypt the file within the client before transmission.",
+    "domain": "security",
+    "task": "2.2"
+  },
+  {
+    "q": "An asynchronously invoked function exhausts its retries. Where can the full failed invocation record be routed?",
+    "o": [
+      "Use provisioned concurrency",
+      "Reuse an SDK client across invocations",
+      "Configure an asynchronous failure destination",
+      "Check VPC routing and security groups"
+    ],
+    "a": 2,
+    "e": "An on-failure destination can receive the invocation record.",
+    "domain": "development",
+    "task": "1.2"
+  }
+]

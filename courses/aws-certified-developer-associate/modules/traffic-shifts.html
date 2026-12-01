@@ -1,0 +1,11 @@
+<h2 id="task-3-3">Release with a measurable rollback condition</h2>
+<p>Read the pipeline from source revision to build artifact, test, deployment target and approval. A Lambda alias can shift traffic between published versions. A canary exposes a small cohort first. Blue/green deployment keeps a previous environment available while traffic changes. A rolling deployment replaces tasks gradually, subject to healthy-capacity limits.</p>
+<p>Define an alarm that measures user-visible health of the new revision. Use CodeDeploy or the chosen deployment controller to stop or roll back on a signal. A CloudFormation change set previews resource changes, including replacements, before execution. Inspect an ECS task definition or Kubernetes manifest to locate the actual image, resource limits and health checks.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>Overall error rate is stable, but the new version handles only five percent of requests. Which metric would make a useful promotion decision?</p>
+<details><summary>Check your reasoning</summary><p>Measure errors and latency for the canary version with sufficient request volume. An aggregate across the old and new revisions can conceal a serious regression.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>A pipeline assistant recommends promoting a canary because its health checks passed. What independent evidence should the release owner inspect?</p>
+<details><summary>Check your reasoning</summary><p>Compare canary traffic volume, errors and latency to the release thresholds. Review the artifact and checkpoint recorded for the promotion. An automated recommendation can summarize the evidence but cannot supply missing observations.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html">CodeDeploy deployment configurations</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html#dva-03-task3.3">Official DVA-C03 objectives for this domain</a></p>
+<p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/release-trust">Verify authority and provenance before deployment</a>.</p>

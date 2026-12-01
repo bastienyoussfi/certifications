@@ -1,0 +1,11 @@
+<h2 id="task-3-4">Configure App Service plans, slots and connectivity</h2>
+<p>The App Service plan sets the compute resources available to its applications. Scaling up changes the pricing tier or resources per instance. Scaling out changes instance count on a supported plan. Apps sharing a plan share its resources. A deployment slot lets a team validate a release before swapping it into production. Mark environment-specific settings as slot settings where they must remain with the slot.</p>
+<p>For a custom hostname, verify DNS ownership, map the host and bind a certificate covering that name for HTTPS. VNet integration provides outbound connectivity from an app to a network. A private endpoint provides private inbound connectivity to the app. Check backup support, destination and recovery steps for the selected tier and application data.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>A staged release should become production, but its test database connection string must stay behind. What should be verified before swapping?</p>
+<details><summary>Check your reasoning</summary><p>Mark the environment-specific connection string as a deployment slot setting, verify the production value and warm up the candidate. Validate behavior after the swap.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>A private endpoint enables private inbound access, yet the app cannot reach a database inside a VNet. Why?</p>
+<details><summary>Check your reasoning</summary><p>Inbound and outbound paths are configured separately. Check outbound VNet integration, routes, DNS, access rules and database authorization for the app.</p></details></section>
+<p><a href="https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots">App Service deployment slots</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104#deploy-and-manage-azure-compute-resources-2025">Official AZ-104 objectives for this domain</a></p>
+<p>Related lesson in Microsoft Certified: Azure Fundamentals. <a href="/courses/microsoft-azure-fundamentals/modules/hosting-and-networking">Connect a workload to the right hosting platform</a>.</p>

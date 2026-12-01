@@ -1,0 +1,11 @@
+<h2 id="task-3-1">Package a reproducible release</h2>
+<p>Build once from an identified source revision and locked dependencies. Record the artifact checksum or image digest, dependency versions and build metadata. A tag can move to another image while a digest identifies specific content. Promote the tested artifact through environments. Keep environment differences in configuration and confidential values in a secrets service.</p>
+<p>Verify the handler, architecture and runtime dependencies in the actual deployment package. For API Gateway, a stage is a named reference to a deployment and may have stage-specific settings. AppConfig can validate configuration and roll it out independently of code. Retention policies must preserve artifacts still used by production and rollback procedures.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>Two deployments both say release-17, yet only one contains a fixed library. How would you compare them?</p>
+<details><summary>Check your reasoning</summary><p>Compare immutable artifact digests and recorded source revisions. Rebuilds can resolve different dependencies if the lockfile or base image is mutable. Promote the tested digest and retain its provenance.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>A package runs locally on x86 but its native module fails in an Arm function. What should the build produce?</p>
+<details><summary>Check your reasoning</summary><p>Build or acquire dependencies for the target operating system, architecture and runtime, then test the assembled artifact. A source-only unit test cannot validate a native binary’s compatibility.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-package.html">Lambda deployment packages</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html#dva-03-task3.1">Official DVA-C03 objectives for this domain</a></p>
+<p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/outputs-and-artifacts">Move results between steps, jobs and reviewers</a>.</p>

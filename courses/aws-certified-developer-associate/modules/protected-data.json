@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which service can coordinate the lifecycle of a database application credential?",
+    "o": [
+      "Redact the sensitive field before logging",
+      "Review key policy and decrypt authorization",
+      "Use client-side encryption",
+      "Retrieve and rotate the credential in Secrets Manager"
+    ],
+    "a": 3,
+    "e": "Secrets Manager supports managed retrieval and rotation.",
+    "domain": "security",
+    "task": "2.2"
+  },
+  {
+    "q": "An audit log needs a transaction identifier but currently also includes a customer’s private details. What should change?",
+    "o": [
+      "Use client-side encryption",
+      "Retrieve and rotate the credential in Secrets Manager",
+      "Redact the sensitive field before logging",
+      "Use a KMS-protected data key"
+    ],
+    "a": 2,
+    "e": "Emit only the needed fields and remove sensitive content at the source.",
+    "domain": "security",
+    "task": "2.2"
+  },
+  {
+    "q": "Which measure protects data as it moves from a client to an application endpoint?",
+    "o": [
+      "Require TLS on the connection",
+      "Use client-side encryption",
+      "Review key policy and decrypt authorization",
+      "Use an ACM-managed server certificate"
+    ],
+    "a": 0,
+    "e": "Require encrypted transport and validate the endpoint certificate.",
+    "domain": "security",
+    "task": "2.2"
+  }
+]

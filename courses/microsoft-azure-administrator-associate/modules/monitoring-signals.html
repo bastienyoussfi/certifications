@@ -1,0 +1,12 @@
+<h2 id="task-5-1">Choose a signal and route an alert</h2>
+<p>Metrics summarize numerical observations by time window and dimensions. Logs provide individual records that can be filtered and summarized in KQL. Resource diagnostic settings route supported log categories and metrics to destinations such as a Log Analytics workspace. For guest telemetry, confirm the Azure Monitor Agent and its data collection rule where applicable. A missing record can mean collection was never configured.</p>
+<p>An alert rule defines the condition. An action group defines notification or automation destinations. An alert processing rule can suppress actions for planned maintenance without removing the underlying alert condition. Insights views aggregate workload signals. Network Watcher and Connection Monitor help check reachability across endpoints over time.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>A metric alert fires in the portal but the duty engineer receives no message. Where should the operator investigate?</p>
+<details><summary>Check your reasoning</summary><p>The rule already evaluated. Inspect the linked action group, receiver configuration and any alert processing rule that suppresses actions during that period.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>A site has many more requests in one region. Both regions show the same number of errors. What metric view supports comparison?</p>
+<details><summary>Check your reasoning</summary><p>Compare error rates with the corresponding request counts by region and interval. A small numerator with a small denominator can indicate much worse availability.</p></details></section>
+<p><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/platform/diagnostic-settings">Azure Monitor diagnostic settings</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104#monitor-and-maintain-azure-resources-1015">Official AZ-104 objectives for this domain</a></p>
+<p><a href="https://learn.microsoft.com/en-us/shows/exam-readiness-zone/preparing-for-az-104-monitor-and-maintain-azure-resources-5-of-5">Microsoft Exam Readiness Zone on monitor and maintain azure resources</a></p>
+<p>Related lesson in Microsoft Certified: Azure Fundamentals. <a href="/courses/microsoft-azure-fundamentals/modules/observe-and-diagnose">Choose evidence for an Azure incident</a>.</p>

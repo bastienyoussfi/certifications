@@ -1,0 +1,12 @@
+<h2 id="task-2-1">Authorize storage access on an allowed network</h2>
+<p>A successful request must arrive through an allowed path and satisfy the service’s authorization checks. Check the client’s source network, storage firewall and DNS when using private access. Use Entra-based data roles for supported clients. For Azure Files with identity-based SMB, check share-level permissions and directory or file ACLs.</p>
+<p>A SAS delegates defined operations for a resource within a time window. Prefer a user delegation SAS for supported Blob scenarios using Entra credentials. A service SAS may reference a stored access policy, which can govern permitted resources and time. Stored access policies do not apply to a user delegation SAS. Rotate account keys deliberately so dependent clients can move to the alternate key before regeneration.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>A user has a valid blob data role and succeeds inside the VNet but fails from an unapproved public address. What changed?</p>
+<details><summary>Check your reasoning</summary><p>The principal’s authorization is the same. Compare allowed network paths, firewall and DNS for the two clients before changing any role assignments.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>A storage key is rotated while every client still uses it. What sequence would preserve continuity next time?</p>
+<details><summary>Check your reasoning</summary><p>Inventory clients, switch them to the alternate valid key, verify access, then regenerate the unused key. Where feasible, adopt Entra-based authorization to reduce shared-key dependencies.</p></details></section>
+<p><a href="https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview">Azure Storage shared access signatures</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104#implement-and-manage-storage-1520">Official AZ-104 objectives for this domain</a></p>
+<p><a href="https://learn.microsoft.com/en-us/shows/exam-readiness-zone/preparing-for-az-104-implement-and-manage-storage-2-of-5">Microsoft Exam Readiness Zone on implement and manage storage</a></p>
+<p>Related lesson in Microsoft Certified: Azure Data Fundamentals. <a href="/courses/microsoft-azure-data-fundamentals/modules/azure-storage-interfaces">Distinguish blobs, shares and keyed entities</a>.</p>

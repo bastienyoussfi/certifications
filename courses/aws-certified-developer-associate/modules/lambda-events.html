@@ -1,0 +1,12 @@
+<h2 id="task-1-2">Trace a Lambda invocation</h2>
+<p>For an SQS source, the event source mapping polls the queue and invokes the function with a batch. A partial batch response can identify failed message IDs so successful records can be removed. Set the queue visibility timeout to accommodate processing and retries. For asynchronous invocation by Lambda itself, configure destinations for terminal outcomes. An event source mapping and an asynchronous invocation use different retry mechanisms.</p>
+<p>A Lambda function reaching a private database needs suitable subnet routing and security-group rules as well as application-level authorization. Initialize reusable SDK clients outside the handler, and keep request-specific data inside it. Reserved concurrency bounds usage. Provisioned concurrency prepares execution environments on a version or alias for predictable startup.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>A batch contains ten invoices. Nine succeed, but one malformed invoice keeps returning with the other nine. How can the consumer isolate the failure?</p>
+<details><summary>Check your reasoning</summary><p>Enable partial batch response on the mapping and return the failed message identifier. Successful items can be removed. Keep effects idempotent because delivery can still repeat.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>Five SQS records complete in one invocation and a duplicate arrives later. Did partial batch handling fail?</p>
+<details><summary>Check your reasoning</summary><p>A standard queue provides at-least-once delivery. Partial batch responses isolate failures within a batch. Preserve idempotency even for records already acknowledged.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html">Lambda event source mappings for SQS</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html#dva-03-task1.2">Official DVA-C03 objectives for this domain</a></p>
+<p><a href="https://www.youtube.com/watch?v=4zFJ3zDWgeM">AWS re:Invent session on Lambda event processing</a></p>
+<p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/workflow-events">Select a workflow event and its permissions</a>.</p>

@@ -1,0 +1,133 @@
+{
+  "label": "DVA-C03",
+  "published": "2026-12-01",
+  "summary": "Plan DVA-C03 study around event delivery, runtime access, safe releases and production diagnosis. Use a task map to revisit missed questions.",
+  "introduction": "Start with an order that is accepted twice and charged once. Follow its event through the execution role, test environment, deployment and production trace.",
+  "startingPoint": "Open the objective map and try the first worked case. Write down what evidence would change your decision before opening the solution.",
+  "schedule": "Study one domain per session and complete its lesson quizzes. Take Application release in a single 130-minute sitting. Review missed topics before starting Production review.",
+  "resources": "Use the official skills outline for scope and the provider’s exam page for scheduling and assessment details. The resources tab links the supporting material.",
+  "review": "After the first paper, classify each miss as a delivery-contract, permission, deployment or diagnostic decision. Re-run the matching lab or worked example before the second paper.",
+  "practiceIntro": "Try three DVA-C03 decisions about retry safety, model permissions and release health. Compare the evidence in each case with the worked answer.",
+  "steps": [
+    {
+      "module": "event-contracts",
+      "title": "Trace a retried order",
+      "body": "Draw the boundary between accepting an order and processing it. Replay the local fixture and account for every durable effect."
+    },
+    {
+      "module": "ai-service-controls",
+      "title": "Review the inference path",
+      "body": "List the records allowed into context and the permissions required to execute a suggested action. Record where to check each decision."
+    },
+    {
+      "module": "traffic-shifts",
+      "title": "Set a release threshold",
+      "body": "Choose a metric scoped to the canary, include its sample size and specify which revision receives traffic after rollback."
+    }
+  ],
+  "cases": [
+    {
+      "module": "event-contracts",
+      "topic": "Order identity",
+      "question": "Two messages have different delivery IDs but request the same invoice. What should the service persist?",
+      "options": [
+        "The business invoice key",
+        "The consumer process ID",
+        "The latest receive time"
+      ],
+      "answer": 0,
+      "reason": "The business identifier is stable across deliveries of the same invoice.",
+      "variant": "If the two invoices have the same amount but different IDs, both must be retained.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "ai-service-controls",
+      "topic": "Tool authorization",
+      "question": "A support assistant proposes exporting a private report. What must the service check?",
+      "options": [
+        "The response length",
+        "The caller’s permission for the report and export action",
+        "The inference latency"
+      ],
+      "answer": 1,
+      "reason": "Permission to invoke the model does not establish access to a report.",
+      "variant": "For sensitive exports, record any additional approval required by policy.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "traffic-shifts",
+      "topic": "Release evidence",
+      "question": "Four failures occur in forty canary requests. The dashboard combines all versions. What should govern promotion?",
+      "options": [
+        "The lifetime invocation count",
+        "The artifact size",
+        "Canary-specific health and the agreed sample threshold"
+      ],
+      "answer": 2,
+      "reason": "The older version can dominate a combined rate.",
+      "variant": "If there are too few requests, extend observation before drawing a conclusion.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-01",
+    "reviewed": "2026-12-01",
+    "title": "DVA-C03 exam format, objectives and practice timing",
+    "summary": "Each AWS paper here contains 50 scored questions and 15 unscored practice items. The official exam uses the same item counts and a 130-minute limit. Our results report raw practice scores. AWS reports a scaled result.",
+    "scope": "December 2026 exam. Independent practice papers.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How much time does DVA-C03 allow?",
+        "answer": "Each AWS paper here contains 50 scored questions and 15 unscored practice items. The official exam uses the same item counts and a 130-minute limit. Our results report raw practice scores. AWS reports a scaled result.",
+        "sourceLabel": "Official exam information",
+        "url": "https://aws.amazon.com/certification/certified-developer-associate/"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the DVA-C03 domains weighted?",
+        "answer": "Development accounts for 30% of scored content, security 26%, testing and deployment 22%, and troubleshooting and optimization 22%. Each practice paper assigns 15, 13, 11 and 11 scored items to these domains respectively.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+      }
+    ],
+    "heading": "Rehearse the decisions on the outline",
+    "intro": "Start with an order that is accepted twice and charged once. Follow its event through the execution role, test environment, deployment and production trace.",
+    "steps": [
+      {
+        "module": "event-contracts",
+        "heading": "Trace a retried order",
+        "body": "Draw the boundary between accepting an order and processing it. Replay the local fixture and account for every durable effect."
+      },
+      {
+        "module": "ai-service-controls",
+        "heading": "Review the inference path",
+        "body": "List the records allowed into context and the permissions required to execute a suggested action. Record where to check each decision."
+      },
+      {
+        "module": "traffic-shifts",
+        "heading": "Set a release threshold",
+        "body": "Choose a metric scoped to the canary, include its sample size and specify which revision receives traffic after rollback."
+      }
+    ],
+    "worked": {
+      "title": "Distinguish a working build from a safe release",
+      "prompt": "A build passes and the same artifact enters a canary. Ten of its first hundred requests fail. What should the team compare?",
+      "answer": "Check version-specific errors and healthy traffic on the previous revision. Follow the agreed stop condition and verify the fallback target."
+    }
+  }
+}

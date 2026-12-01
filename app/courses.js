@@ -132,7 +132,7 @@ export function coursePage(ctx, course, progress, tab) {
   ];
   const label = course.preparation?.label ?? course.shortTitle;
   let heading = course.shortTitle;
-  let title = course.title + ' study guide';
+  let title = course.pageTitle ?? course.title + ' study guide';
   let description = course.description;
   let section;
   if (tab === 'curriculum') section = curriculum(course, state);

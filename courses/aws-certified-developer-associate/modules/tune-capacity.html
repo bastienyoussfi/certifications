@@ -1,0 +1,20 @@
+<h2 id="task-4-3">Tune the constrained resource</h2>
+<p>Average utilization can conceal a slow percentile, a hot partition or an exhausted connection pool. Divide waiting time from service time, and relate arrival rate to execution time to estimate concurrent work. Raising parallelism can overwhelm a constrained database. Bound connection counts and let a durable queue absorb bursts when downstream capacity is fixed.</p>
+<p>Benchmark Lambda memory settings with the same representative input. More memory also provisions more CPU, so duration and total compute cost may change in different directions. Cache repeated reads only within the permitted freshness window. Batch operations where the API allows it and measure throughput, errors and tail latency after a change.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>A function is faster with twice the memory. At 1 GB it took one second, and at 2 GB it took 0.6 seconds. Which uses fewer GB-seconds?</p>
+<details><summary>Check your reasoning</summary><p>The first uses 1 GB-second and the second 1.2 GB-seconds. Check the user latency target before choosing. Request fees and other charges are separate.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>A worker fleet responds to an accumulating queue by opening thousands of connections. Throughput drops. Which change would you test?</p>
+<details><summary>Check your reasoning</summary><p>Measure completion rate and downstream saturation. Bound concurrency to what the database sustains, reuse healthy connections, and compare oldest-message age before and after the change.</p></details></section>
+<h2 id="local-lab">Measure the memory and duration trade-off</h2>
+<p>Run this local Python 3 fixture. The three profiles must meet a 650 ms latency budget. Compare GB-seconds among the qualifying profiles.</p>
+<pre><code>profiles = [(0.5, 1100), (1, 620), (2, 440)]
+for memory_gb, duration_ms in profiles:
+    compute = memory_gb * duration_ms / 1000
+    if duration_ms &lt;= 650:
+        print(f&quot;{memory_gb} GB: {compute:.3f} GB-s&quot;)</code></pre>
+<details><summary>Check your output</summary><pre>1 GB: 0.620 GB-s
+2 GB: 0.880 GB-s</pre><p>The 1 GB profile meets the target with less compute consumption. Tighten the target to 500 ms and only the 2 GB profile qualifies. Real benchmarking also needs a representative duration distribution.</p></details>
+<p><a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html">Lambda memory configuration</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html#dva-03-task4.3">Official DVA-C03 objectives for this domain</a></p>
+<p>Related lesson in AWS Certified Solutions Architect – Associate. <a href="/courses/aws-certified-solutions-architect-associate/modules/elastic-compute">Scale compute against a measured bottleneck</a>.</p>

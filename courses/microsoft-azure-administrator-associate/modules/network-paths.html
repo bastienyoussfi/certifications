@@ -1,0 +1,24 @@
+<h2 id="task-4-1">Trace the effective network route</h2>
+<p>Reserve non-overlapping address spaces for networks that must peer. A subnet belongs to one VNet. Check its address range, association to a route table and any required gateway or appliance. VNet peering gives private connectivity between the paired networks. A chain of peerings does not automatically make one spoke a transit network for another.</p>
+<p>First determine the actual destination IP. Inspect the NIC’s effective routes and use the longest matching prefix. For equal prefixes, route source and specific Azure routing rules matter. A user-defined route can send traffic to a virtual appliance. Verify forwarding, appliance behavior and a return path before attributing a problem to an application. A public IP provides addressability subject to other access controls.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>A spoke sends traffic for a partner subnet to a firewall, while traffic to other subnets still uses peering. Why can both paths be correct?</p>
+<details><summary>Check your reasoning</summary><p>A more specific matching route for the partner subnet can select the appliance. Determine the actual destination and effective routes. Inspect the return path as well.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>Spoke A peers with the hub and the hub peers with spoke B. Why might A still be unable to reach B?</p>
+<details><summary>Check your reasoning</summary><p>Peering is nontransitive. Design an explicit supported transit path or direct peering, then check effective routes and security rules at both ends.</p></details></section>
+<h2 id="local-lab">Select the effective route</h2>
+<p>Run the Python 3 exercise for two destination IPs. The table contains matching routes of different lengths. Predict which traffic goes to the virtual appliance.</p>
+<pre><code>from ipaddress import ip_address, ip_network
+
+routes = [(&quot;0.0.0.0/0&quot;, &quot;appliance&quot;), (&quot;10.30.0.0/16&quot;, &quot;peering&quot;),
+          (&quot;10.30.4.0/24&quot;, &quot;inspection&quot;)]
+for destination in [&quot;10.30.4.8&quot;, &quot;10.30.9.8&quot;]:
+    matches = [(ip_network(prefix).prefixlen, hop)
+               for prefix, hop in routes if ip_address(destination) in ip_network(prefix)]
+    print(destination, max(matches)[1])</code></pre>
+<details><summary>Check your output</summary><pre>10.30.4.8 inspection
+10.30.9.8 peering</pre><p>The /24 wins for the first destination and the /16 for the second. Remove the /24 to see both use peering. This fixture uses distinct prefix lengths. Azure route-source precedence also matters for ties.</p></details>
+<p><a href="https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview">Azure virtual network routing</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104#implement-and-manage-virtual-networking-1520">Official AZ-104 objectives for this domain</a></p>
+<p><a href="https://learn.microsoft.com/en-us/shows/exam-readiness-zone/preparing-for-az-104-implement-and-manage-virtual-networking-4-of-5">Microsoft Exam Readiness Zone on implement and manage virtual networking</a></p>
+<p>Related lesson in Microsoft Certified: Azure Fundamentals. <a href="/courses/microsoft-azure-fundamentals/modules/hosting-and-networking">Connect a workload to the right hosting platform</a>.</p>

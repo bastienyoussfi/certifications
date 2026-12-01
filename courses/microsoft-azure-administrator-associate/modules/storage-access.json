@@ -1,0 +1,41 @@
+[
+  {
+    "q": "An SMB user can connect to a share but cannot open one subdirectory. What permissions should be examined?",
+    "o": [
+      "Check SAS start, expiry and allowed operation",
+      "Review the storage firewall and network path",
+      "Review the service SAS stored access policy",
+      "Inspect share permissions and file ACLs"
+    ],
+    "a": 3,
+    "e": "Both share-level permissions and filesystem ACLs affect file access.",
+    "domain": "storage",
+    "task": "2.1"
+  },
+  {
+    "q": "The same identity succeeds from one network only. Which control should be investigated first?",
+    "o": [
+      "Review the service SAS stored access policy",
+      "Check SAS start, expiry and allowed operation",
+      "Use a narrowly scoped user delegation SAS",
+      "Review the storage firewall and network path"
+    ],
+    "a": 3,
+    "e": "Compare the storage network configuration against each source.",
+    "domain": "storage",
+    "task": "2.1"
+  },
+  {
+    "q": "A temporary upload URL allows reads only. Which signed fields should the storage owner review?",
+    "o": [
+      "Review the storage firewall and network path",
+      "Check SAS start, expiry and allowed operation",
+      "Inspect share permissions and file ACLs",
+      "Review the service SAS stored access policy"
+    ],
+    "a": 1,
+    "e": "A SAS must authorize the required operation within its resource and time scope.",
+    "domain": "storage",
+    "task": "2.1"
+  }
+]

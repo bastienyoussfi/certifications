@@ -1,0 +1,11 @@
+<h2 id="task-2-2">Protect data and deliver secrets</h2>
+<p>TLS protects data between endpoints. Encryption at rest protects stored data. With envelope encryption, a data key encrypts the payload and a KMS key protects the data key. Keep plaintext data keys in memory only as long as needed and store the encrypted data key with the ciphertext. An application that must encrypt before upload needs a client-side encryption design.</p>
+<p>Use Secrets Manager when credentials need controlled retrieval and rotation. An application must pick up the replacement credential and handle stale cached values. For server certificates on supported managed endpoints, ACM can manage certificates and renewal when the validation requirements remain satisfied. In logs, redact sensitive fields before emitting records and restrict access to the retained event.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>Encrypted reports can be downloaded but the reader cannot decrypt their data keys. Which permissions matter?</p>
+<details><summary>Check your reasoning</summary><p>Check the effective KMS decrypt permissions and applicable key policy for the reader, as well as the object read permission. Access to encrypted bytes alone does not grant use of the key.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>A certificate protects an HTTPS listener. Does it protect a downloaded file after the client disconnects?</p>
+<details><summary>Check your reasoning</summary><p>TLS ends at the endpoint. Apply appropriate storage or client-side encryption for retained data. Decide who controls the decryption key and audit its use. For internal certificates, check whether a private CA is appropriate.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/kms/latest/developerguide/data-keys.html">AWS KMS data keys</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain2.html#dva-03-task2.2">Official DVA-C03 objectives for this domain</a></p>
+<p>Related lesson in AWS Certified Solutions Architect – Associate. <a href="/courses/aws-certified-solutions-architect-associate/modules/data-protection">Keep data readable, private and recoverable</a>.</p>

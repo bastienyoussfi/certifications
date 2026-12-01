@@ -1,0 +1,11 @@
+<h2 id="task-3-3">Place and scale container workloads</h2>
+<p>Azure Container Registry stores versioned images. Use an immutable digest for repeatable deployments and grant the runtime only the required pull access. Container Instances runs a container group with specified CPU, memory and networking. It suits bounded or straightforward workloads. Check the image architecture, command, restart policy and resource requirements.</p>
+<p>Container Apps provides a managed application environment with revisions, ingress and scaling rules. Set minimum and maximum replicas and choose a trigger appropriate to the workload. A zero minimum can reduce idle usage for suitable triggers, while a positive minimum can reduce cold-start exposure. CPU and memory per replica affect a different dimension from the number of replicas.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>A background worker has no incoming HTTP traffic but its queue grows. Which scaling signal should drive its replicas?</p>
+<details><summary>Check your reasoning</summary><p>Use a supported queue-based scale rule with an appropriate identity to read the queue metrics. An HTTP concurrency rule cannot observe pending queue work.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>A queue worker must respond immediately after long idle periods. What trade-off does a positive minimum replica count introduce?</p>
+<details><summary>Check your reasoning</summary><p>It can reduce startup delay by keeping capacity available and may increase idle cost. Check the scale rule, queue authorization and maximum replicas under realistic load.</p></details></section>
+<p><a href="https://learn.microsoft.com/en-us/azure/container-apps/scale-app">Scaling Azure Container Apps</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104#deploy-and-manage-azure-compute-resources-2025">Official AZ-104 objectives for this domain</a></p>
+<p>Related lesson in Microsoft Certified: Azure Fundamentals. <a href="/courses/microsoft-azure-fundamentals/modules/hosting-and-networking">Connect a workload to the right hosting platform</a>.</p>

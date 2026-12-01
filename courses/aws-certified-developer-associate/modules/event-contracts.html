@@ -1,0 +1,22 @@
+<h2 id="task-1-1">Choose an event contract</h2>
+<p>An order API can return an inventory decision immediately or return a job ID while work continues. Make that promise explicit before choosing a service. A queue absorbs bursts for a worker fleet. An event bus routes facts to independent consumers by content. A stream preserves a sequence within a partition and supports replay during retention. Bound retries and use stable operation IDs when side effects can repeat.</p>
+<p>Validate required fields and schema versions at the boundary. An SDK can sign calls and paginate results, but the application still owns validation, duplicate handling and timeouts. Review AI-generated code with actual sample events and SDK contracts. For a managed AI call, check supported inputs and make an unavailable model a handled dependency failure.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>A checkout accepted an order and sent a receipt, but the customer got two receipts after a retry. What identity should the handler persist?</p>
+<details><summary>Check your reasoning</summary><p>Use a stable order-and-receipt identifier. Record it atomically with the durable work or use an outbox with an idempotent downstream operation. A fresh request ID identifies each delivery separately.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>A stream consumer must notify several handlers when an item changes. Should every handler poll the same standard queue?</p>
+<details><summary>Check your reasoning</summary><p>Consumers on one queue compete for individual messages. For independent handling, fan out a topic or event into separate subscriptions or queues, each with its own retry policy.</p></details></section>
+<h2 id="local-lab">Replay an order without charging it twice</h2>
+<p>Use Python 3 to run the example. Predict how many rows remain when two different orders have the same amount and one delivery repeats.</p>
+<pre><code>import sqlite3
+
+db = sqlite3.connect(&quot;:memory:&quot;)
+db.execute(&quot;create table charges (order_id text primary key, cents integer)&quot;)
+for order_id, cents in [(&quot;A&quot;, 499), (&quot;B&quot;, 499), (&quot;A&quot;, 499)]:
+    db.execute(&quot;insert into charges values (?, ?) on conflict(order_id) do nothing&quot;,
+               (order_id, cents))
+print(db.execute(&quot;select count(*), sum(cents) from charges&quot;).fetchone())</code></pre>
+<details><summary>Check your output</summary><pre>(2, 998)</pre><p>The primary key identifies an order. Summing distinct amounts would lose the second legitimate charge. This example makes the ledger write itself idempotent. An external payment needs its own idempotency or transactional handoff.</p></details>
+<p><a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html">AWS event-driven application patterns</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html#dva-03-task1.1">Official DVA-C03 objectives for this domain</a></p>
+<p>Related lesson in AWS Certified Solutions Architect – Associate. <a href="/courses/aws-certified-solutions-architect-associate/modules/queue-and-workflow">Decouple admission, processing and delivery</a>.</p>

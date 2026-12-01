@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A responder needs the exact sanitized context for an individual failure. Where should it be recorded?",
+    "o": [
+      "Configure an alarm and notification target",
+      "Use a liveness check",
+      "Propagate trace context",
+      "Write a structured log entry"
+    ],
+    "a": 3,
+    "e": "A structured event can retain useful request-level details without creating many metric series.",
+    "domain": "operations",
+    "task": "4.2"
+  },
+  {
+    "q": "A process starts before its dependency connection pool is ready. What should govern traffic admission?",
+    "o": [
+      "Configure an alarm and notification target",
+      "Write a structured log entry",
+      "Use a liveness check",
+      "Use a readiness check"
+    ],
+    "a": 3,
+    "e": "Readiness prevents sending requests before the instance can serve them.",
+    "domain": "operations",
+    "task": "4.2"
+  },
+  {
+    "q": "A metric threshold appears on a dashboard but must trigger an on-call notification. What should complete the path?",
+    "o": [
+      "Configure an alarm and notification target",
+      "Emit a low-cardinality custom metric",
+      "Use a liveness check",
+      "Propagate trace context"
+    ],
+    "a": 0,
+    "e": "An alarm connected to a notification target turns a metric condition into a routed event.",
+    "domain": "operations",
+    "task": "4.2"
+  }
+]

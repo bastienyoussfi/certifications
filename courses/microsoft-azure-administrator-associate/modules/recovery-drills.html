@@ -1,0 +1,11 @@
+<h2 id="task-5-2">Prove a backup restore and a regional failover</h2>
+<p>Choose a Recovery Services vault or Backup vault according to the supported workload and protection model. Configure a backup policy with frequency and retention that meet the organization’s recovery point needs. A successful job says a recovery point exists. Validate restorability by restoring a representative point to an isolated target and checking the application’s records.</p>
+<p>Site Recovery replicates supported workloads for disaster recovery. Define the target region, networking, dependencies, order and validation steps. A test failover can validate readiness in an isolated network while production continues. During a real recovery, choose a recovery point, validate, commit when appropriate and plan reprotection. Replication can copy corruption, so retain backup recovery points for logical recovery.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>A standby region contains the same erroneous customer data as production. What recovery mechanism could still help?</p>
+<details><summary>Check your reasoning</summary><p>Use a backup point from before the error, restore into isolation and validate the records. Measure both the recoverable point and time to resume service.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>Two restore points are available, one before and one after a corrupt release. Which should the owner validate?</p>
+<details><summary>Check your reasoning</summary><p>Identify the last known good business state, restore the candidate point into isolation and compare application records. Record both data loss relative to incident time and elapsed recovery time.</p></details></section>
+<p><a href="https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview">Azure Site Recovery overview</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104#monitor-and-maintain-azure-resources-1015">Official AZ-104 objectives for this domain</a></p>
+<p>Related lesson in Microsoft Certified: Azure Fundamentals. <a href="/courses/microsoft-azure-fundamentals/modules/benefits">Match cloud benefits to failure and demand</a>.</p>

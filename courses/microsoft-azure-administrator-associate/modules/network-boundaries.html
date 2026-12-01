@@ -1,0 +1,11 @@
+<h2 id="task-4-2">Evaluate security rules and private endpoints</h2>
+<p>NSG rules are evaluated in priority order, with smaller numbers first. Check direction, source, destination, port, protocol and any application security group membership. If both subnet and NIC NSGs apply, both must allow the traffic. Effective security rules help explain the combined result. Existing flow state can affect what a test observes, so verify a fresh connection after a configuration change.</p>
+<p>A service endpoint extends a subnet’s identity to a supported service accessed through its public endpoint. A private endpoint creates a private IP for a specific service resource. DNS must resolve clients to the intended endpoint. Azure Bastion provides managed administrative access to supported VMs without assigning each VM its own public IP.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>A NIC rule permits HTTPS but the subnet NSG denies that connection. Which rule wins across the two layers?</p>
+<details><summary>Check your reasoning</summary><p>Traffic must satisfy both layers. An allow on the NIC cannot cancel a matching deny in the subnet NSG. Inspect the effective rules for a fresh connection.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>A service hostname resolves to a public address even though its private endpoint is approved. Where should the operator look?</p>
+<details><summary>Check your reasoning</summary><p>Check the private DNS zone, the client network’s resolution path and the expected record. Endpoint approval alone does not force the client to use that address.</p></details></section>
+<p><a href="https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview">Azure private endpoints</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104#implement-and-manage-virtual-networking-1520">Official AZ-104 objectives for this domain</a></p>
+<p>Related lesson in Microsoft Certified: Azure Fundamentals. <a href="/courses/microsoft-azure-fundamentals/modules/identity-and-access">Verify identity and limit the blast radius</a>.</p>

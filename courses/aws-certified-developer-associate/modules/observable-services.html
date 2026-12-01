@@ -1,0 +1,11 @@
+<h2 id="task-4-2">Instrument the service boundary</h2>
+<p>Use structured logs for detailed events and sanitized correlation fields. Publish numerical metrics with stable, low-cardinality dimensions such as stage and operation. A unique request ID belongs in a log or trace because using it as a metric dimension can create a separate time series per request. Track a rate with its denominator, especially in small traffic slices.</p>
+<p>A trace joins spans across a request and sampled traces need not cover every call. Readiness answers whether an instance should receive traffic now. Liveness answers whether a process should be restarted. Use an alarm plus a notification target for actionable thresholds and test delivery without generating an incident.</p>
+<section class="worked-case"><h3 id="case-1">Worked case</h3>
+<p>An error percentage appears to double during a release. One window had two requests and the other had ten thousand. What should the on-call engineer examine?</p>
+<details><summary>Check your reasoning</summary><p>Read failures and total requests per window, then use an evidence threshold appropriate for low traffic. A percentage alone can magnify a single failure.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Second worked case</h3>
+<p>There are 30 failures in 600 canary requests and 40 in 20,000 stable requests. Which version needs attention?</p>
+<details><summary>Check your reasoning</summary><p>The canary error rate is 5% and stable is 0.2%. Compare like operations and inspect sample sizes, then evaluate the alarm threshold for the canary.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html">Using CloudWatch alarms</a> · <a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html#dva-03-task4.2">Official DVA-C03 objectives for this domain</a></p>
+<p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/run-evidence">Retrieve the correct logs and build artifacts</a>.</p>

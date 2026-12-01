@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A release tag moved overnight. What identifies the exact container bytes originally tested?",
+    "o": [
+      "Lock the dependency versions",
+      "Pin the image digest",
+      "Check the API Gateway stage mapping",
+      "Retain artifacts required for rollback"
+    ],
+    "a": 1,
+    "e": "The digest addresses the image content.",
+    "domain": "delivery",
+    "task": "3.1"
+  },
+  {
+    "q": "Test and production share code but need different approved endpoints. How should the artifact receive that setting?",
+    "o": [
+      "Keep an immutable build record",
+      "Verify the deployment package entry point",
+      "Read environment-specific configuration at runtime",
+      "Retain artifacts required for rollback"
+    ],
+    "a": 2,
+    "e": "Inject environment configuration separately from the immutable artifact.",
+    "domain": "delivery",
+    "task": "3.1"
+  },
+  {
+    "q": "A cleanup proposal would delete the only tested image for the fallback release. Which lifecycle constraint belongs in review?",
+    "o": [
+      "Retain artifacts required for rollback",
+      "Read environment-specific configuration at runtime",
+      "Verify the deployment package entry point",
+      "Keep an immutable build record"
+    ],
+    "a": 0,
+    "e": "Keep deployed and rollback artifacts until the release no longer needs them.",
+    "domain": "delivery",
+    "task": "3.1"
+  }
+]

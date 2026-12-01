@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A deployment summary says cancelled after an earlier resource error. Where should diagnosis begin?",
+    "o": [
+      "Test the proposed cause with a controlled change",
+      "Inspect the first failed deployment event",
+      "Query structured logs for the error window",
+      "Trace a single correlated request"
+    ],
+    "a": 1,
+    "e": "The earliest failing operation gives a specific cause for later cancellation.",
+    "domain": "operations",
+    "task": "4.1"
+  },
+  {
+    "q": "An AI assistant suggests a larger timeout. What should happen before adopting it?",
+    "o": [
+      "Check the dependency segment latency",
+      "Test the proposed cause with a controlled change",
+      "Trace a single correlated request",
+      "Compare healthy and failing revisions"
+    ],
+    "a": 1,
+    "e": "A bounded test can confirm whether the timeout actually causes the observed failure.",
+    "domain": "operations",
+    "task": "4.1"
+  },
+  {
+    "q": "The main span lasts eight seconds and seven seconds appear in a downstream subsegment. What evidence should guide the next investigation?",
+    "o": [
+      "Trace a single correlated request",
+      "Check the dependency segment latency",
+      "Compare healthy and failing revisions",
+      "Query structured logs for the error window"
+    ],
+    "a": 1,
+    "e": "Examine the slow dependency segment for the affected requests.",
+    "domain": "operations",
+    "task": "4.1"
+  }
+]

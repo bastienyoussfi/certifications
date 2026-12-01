@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A mobile app needs a managed directory for user registration and sign-in. What fits?",
+    "o": [
+      "Check the target role’s trust policy",
+      "Check for an applicable explicit deny",
+      "Use a Cognito user pool",
+      "Limit the workload role to the required action and resource"
+    ],
+    "a": 2,
+    "e": "A user pool authenticates users and issues tokens.",
+    "domain": "security",
+    "task": "2.1"
+  },
+  {
+    "q": "A source principal has permission to assume a role but the target account has not listed the principal. What must be inspected?",
+    "o": [
+      "Use the SDK credential provider chain",
+      "Check the target role’s trust policy",
+      "Validate the token issuer, audience and signature",
+      "Use a Cognito user pool"
+    ],
+    "a": 1,
+    "e": "The target trust policy controls who can assume that role.",
+    "domain": "security",
+    "task": "2.1"
+  },
+  {
+    "q": "SDK requests work on a laptop with a profile but need temporary role credentials inside ECS. What discovery mechanism suits both environments?",
+    "o": [
+      "Use the SDK credential provider chain",
+      "Use a Cognito user pool",
+      "Check the target role’s trust policy",
+      "Check for an applicable explicit deny"
+    ],
+    "a": 0,
+    "e": "The SDK provider chain can select environment-appropriate credentials without embedding keys.",
+    "domain": "security",
+    "task": "2.1"
+  }
+]
