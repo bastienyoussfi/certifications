@@ -6,6 +6,9 @@ export const root = fileURLToPath(new URL('../', import.meta.url));
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const readJSON = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const hasText = (value) => typeof value === 'string' && value.trim().length > 0;
+const validImage = (image) =>
+  hasText(image?.path) && /^\/assets\/[a-z0-9-]+\.(?:png|webp|jpe?g)$/.test(image.path) && hasText(image.alt) &&
+  Number.isSafeInteger(image.width) && image.width > 0 && Number.isSafeInteger(image.height) && image.height > 0;
 const webLink = (value) =>
   URL.canParse(value) && ['http:', 'https:'].includes(new URL(value).protocol);
 
@@ -77,10 +80,7 @@ function loadPreparation(folder, course) {
         hasText(brief.scope) && validDate(brief.reviewed), 'Invalid exam brief lead sources in ' + file);
     }
     if (brief.image !== undefined) {
-      const { path, width, height, alt, caption } = brief.image ?? {};
-      assert(/^\/assets\/[a-z0-9-]+\.(?:png|webp|jpe?g)$/.test(path) && hasText(alt) && hasText(caption) &&
-        Number.isSafeInteger(width) && width > 0 && Number.isSafeInteger(height) && height > 0,
-        'Invalid exam brief illustration in ' + file);
+      assert(validImage(brief.image) && hasText(brief.image.caption), 'Invalid exam brief illustration in ' + file);
     }
   }
   if (guide.editionGuide !== undefined) assert(hasText(guide.editionGuide?.label) &&
@@ -109,6 +109,7 @@ function loadCourse(folder, directoryName) {
     'Course metadata missing in ' + folder,
   );
   course.type ??= 'Certification prep';
+  if (course.socialImage !== undefined) assert(validImage(course.socialImage), 'Invalid course social image in ' + folder);
   assert(hasText(course.type), 'Invalid course type in ' + folder);
   const stems = new Set();
   function activities(entries, kind) {

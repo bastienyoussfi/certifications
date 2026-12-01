@@ -1,6 +1,34 @@
 import { expect } from '@playwright/test';
 import { test } from './fixtures.js';
 
+for (const [course, exam] of [['github-foundations', 'GH-900'], ['github-actions', 'GH-200']]) {
+  test(exam + ' exposes its own share image to a signed-out crawler', async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false, userAgent: 'Twitterbot/1.0' });
+    try {
+      const page = await context.newPage();
+      const courseUrl = baseURL + '/courses/' + course;
+      const imageUrl = baseURL + '/assets/' + exam.toLowerCase() + '-social.jpg';
+      expect((await page.goto(courseUrl)).status()).toBe(200);
+      const meta = selector => page.locator('head meta[' + selector + ']');
+      await expect(meta('property="og:url"')).toHaveAttribute('content', courseUrl);
+      await expect(meta('property="og:image"')).toHaveAttribute('content', imageUrl);
+      await expect(meta('name="twitter:image"')).toHaveAttribute('content', imageUrl);
+      await expect(meta('name="twitter:card"')).toHaveAttribute('content', 'summary_large_image');
+      const alt = await meta('property="og:image:alt"').getAttribute('content');
+      expect(alt).toContain(exam);
+      await expect(meta('name="twitter:image:alt"')).toHaveAttribute('content', alt);
+      await expect(meta('property="og:image:width"')).toHaveAttribute('content', '1200');
+      await expect(meta('property="og:image:height"')).toHaveAttribute('content', '630');
+      const image = await page.goto(imageUrl);
+      expect(image.status()).toBe(200);
+      expect(image.headers()['content-type']).toBe('image/jpeg');
+      expect(await page.locator('img').evaluate(img => [img.naturalWidth, img.naturalHeight])).toEqual([1200, 630]);
+    } finally {
+      await context.close();
+    }
+  });
+}
+
 test('sitemap pages have unique metadata, self-canonicals and working cross-page fragments', async ({ request, page, baseURL }) => {
   const sitemap = await request.get(baseURL + '/sitemap.xml');
   expect(sitemap.status()).toBe(200);

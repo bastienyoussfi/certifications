@@ -65,6 +65,7 @@ export function layout(
   { title, description, content, publicPage = false, schema, breadcrumbs, image, active = '' },
 ) {
   const canonical = ctx.origin + ctx.path;
+  const imageUrl = publicPage && image ? esc(ctx.origin + image.path) : '';
   const organization = publisher(ctx.origin);
   const structured = [];
   if (schema) structured.push(schema['@type'] === 'ItemList' ? schema : { ...schema, publisher: organization });
@@ -104,7 +105,8 @@ export function layout(
   return `<!doctype html><html lang="en" data-theme="${ctx.theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="${ctx.theme === 'system' ? 'light dark' : ctx.theme}">
   <title>${esc(title)} · ${brand}</title><meta name="description" content="${esc(description)}">
   ${publicPage ? `<link rel="canonical" href="${esc(canonical)}"><meta property="og:type" content="${schema?.['@type'] === 'Article' ? 'article' : 'website'}"><meta property="og:site_name" content="${brand}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(canonical)}">` : '<meta name="robots" content="noindex,nofollow">'}
-  ${publicPage && image ? `<meta property="og:image" content="${esc(ctx.origin + image.path)}"><meta property="og:image:alt" content="${esc(image.alt)}"><meta property="og:image:width" content="${esc(image.width)}"><meta property="og:image:height" content="${esc(image.height)}"><meta name="twitter:card" content="summary_large_image">` : ''}
+  ${imageUrl ? `<meta property="og:image" content="${imageUrl}"><meta property="og:image:alt" content="${esc(image.alt)}"><meta property="og:image:width" content="${esc(image.width)}"><meta property="og:image:height" content="${esc(image.height)}">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${imageUrl}"><meta name="twitter:image:alt" content="${esc(image.alt)}">` : ''}
   ${structured.map(item => `<script type="application/ld+json">${jsonLd(item)}</script>`).join('')}
   <script>${loadingBootstrap}</script><link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/app.css?v=10"><script src="/assets/study.js?v=7" defer></script>
   ${publicPage && ctx.metricPage ? `<script async src="/assets/learning-metrics.js" referrerpolicy="no-referrer" data-page="${esc(ctx.path)}" data-kind="${esc(ctx.metricPage)}"></script>` : ''}</head>

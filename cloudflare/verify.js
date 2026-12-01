@@ -66,6 +66,8 @@ try {
   assert.match(image.headers()['content-type'], /image\/png/);
   for (const [path, type] of [
     ['/assets/clf-c02-exam-format.png', 'image/png'],
+    ['/assets/gh-900-social.jpg', 'image/jpeg'],
+    ['/assets/gh-200-social.jpg', 'image/jpeg'],
     ['/screenshots/compute-tabs-320.webp', 'image/webp'],
   ]) {
     const response = await visitor.get(origin() + path);

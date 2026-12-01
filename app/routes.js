@@ -13,6 +13,8 @@ const assetTypes = {
   '.svg': 'image/svg+xml',
   '.js': 'text/javascript',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
 };
 const missing = () => {
@@ -99,7 +101,7 @@ export async function handleRequest(req, { store, catalog, publicOrigin, canonic
       return redirect(path.slice(0, -1) + url.search, 308);
     }
     const asset = path.match(
-      /^\/(assets|screenshots)\/([a-zA-Z0-9_-]+(\.(?:css|svg|js|png|webp)))$/,
+      /^\/(assets|screenshots)\/([a-zA-Z0-9_-]+(\.(?:css|svg|js|png|jpe?g|webp)))$/,
     );
     if (asset && !post) {
       const body = await readAsset?.(asset[1], asset[2]);

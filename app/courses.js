@@ -108,6 +108,7 @@ function courseSchema(origin, course) {
     url,
     name: course.title,
     description: course.description,
+    ...(course.socialImage ? { image: origin + course.socialImage.path } : {}),
     provider: publisher(origin),
   };
 }
@@ -157,6 +158,7 @@ export function coursePage(ctx, course, progress, tab) {
     title,
     description,
     breadcrumbs,
+    image: tab === 'curriculum' ? course.socialImage : undefined,
     publicPage: true,
     active: 'library',
     schema:
