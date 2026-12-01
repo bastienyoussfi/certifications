@@ -30,7 +30,12 @@
       "answer": 1,
       "reason": "Each of the two lines matches each payment. The sum is 12 + 12 + 18 + 18. Aggregate line amounts and payments separately at order grain before combining them for a one-row order report.",
       "variant": "With only one payment, the same broken query could appear correct. Include a multi-payment order in the test.",
-      "module": "relational-design"
+      "module": "relational-design",
+      "id": "reconciling-an-order",
+      "lessonSection": {
+        "id": "local-lab",
+        "label": "Run the DP-900 SQLite lab and check the join totals"
+      }
     },
     {
       "topic": "Keeping a legacy scanner working",
@@ -43,7 +48,8 @@
       "answer": 0,
       "reason": "A share exposes compatible file operations. A blob endpoint expects object operations, and a table stores keyed entities. Those are different client contracts even if the data represents the same document.",
       "variant": "A website can separately publish and read an approved copy through Blob Storage.",
-      "module": "azure-storage-interfaces"
+      "module": "azure-storage-interfaces",
+      "id": "keeping-a-legacy-scanner-working"
     },
     {
       "topic": "Calculating a margin for two stores",
@@ -56,7 +62,8 @@
       "answer": 2,
       "reason": "The combined margin is 50 divided by 500. A measure using the sums of profit and sales in the current filter context preserves that business definition when the reader selects different stores.",
       "variant": "If the business explicitly wants each store to have equal weight, label that as a different metric.",
-      "module": "power-bi-modeling"
+      "module": "power-bi-modeling",
+      "id": "calculating-a-margin-for-two-stores"
     }
   ],
   "introduction": "Prepare for DP-900 by tracing a sale from a transaction to an analytical report. Choose how to store the order, decide how it reaches an analytical system, then explain the number on a Power BI visual. That single example connects the four major areas of the course.",
@@ -70,21 +77,24 @@
     "slug": "exam-topics-and-data-service-selection",
     "published": "2026-12-01",
     "title": "DP-900 exam topics and Azure data service selection guide",
-    "summary": "Use the Azure Data Fundamentals skills outline to route one order through a transaction store, a document store and an analytical model. Check the exam timing and local fee.",
+    "summary": "DP-900 covers core data concepts, relational data, non-relational data and analytics workloads. Core concepts and analytics each carry 25–30% of the exam. Microsoft allows 45 minutes of testing.",
     "facts": [
       {
+        "id": "exam-topics",
         "question": "What topics are on DP-900?",
         "answer": "The four ranges are core data concepts (25–30%), relational data (20–25%), non-relational data (15–20%) and analytics workloads (25–30%). You need to recognize the shape of the data and the work people do with it.",
         "sourceLabel": "Microsoft DP-900 skills outline",
         "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
       },
       {
+        "id": "exam-fee-and-timing",
         "question": "Where are the exam cost and timing listed?",
         "answer": "Microsoft allows 45 minutes of testing. Select your proctoring country or region on the credential page to see the applicable exam fee before scheduling.",
         "sourceLabel": "Microsoft DP-900 booking details",
         "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-data-fundamentals/"
       },
       {
+        "id": "interpreting-scores",
         "question": "How should I interpret a practice score?",
         "answer": "Microsoft requires a scaled score of 700. Microsoft adjusts for difficulty, so 70% on a set of independently written questions cannot establish the official result. Inspect the work behind the missed answers.",
         "sourceLabel": "Microsoft scoring and score reports",
@@ -114,6 +124,12 @@
       "title": "Catch a double count before choosing a chart",
       "prompt": "Order 81 has two lines worth 30 and 20. A report joins the order header total of 50 to both rows and sums that column. What revenue will it display, and how should the model change?",
       "answer": "It will display 100. At line grain, sum the line amounts to get 50. For an order-level measure, aggregate from one row per order. Changing the chart type will preserve the error if the measure still adds a repeated header total."
-    }
+    },
+    "reviewed": "2026-12-01",
+    "scope": "English skills outline effective July 21, 2026. Microsoft prices the exam by proctoring country or region.",
+    "leadSources": [
+      "exam-topics",
+      "exam-fee-and-timing"
+    ]
   }
 }

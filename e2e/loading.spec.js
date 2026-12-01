@@ -36,21 +36,29 @@ async function expectStable(page, before) {
   expect(await page.evaluate(() => window.layoutShifts), page.url()).toEqual([]);
 }
 
-async function checkPageSkeleton(page, url) {
+async function checkReadyContent(page, url) {
   const release = Promise.withResolvers();
-  const hold = async route => { await release.promise; await route.continue(); };
+  const reached = Promise.withResolvers();
+  const hold = async route => {
+    const response = await route.fetch();
+    reached.resolve(response.status());
+    await release.promise;
+    await route.fulfill({ response });
+  };
   await page.route(script, hold);
   try {
     if (url === page.url()) await page.reload({ waitUntil: 'commit' });
     else await page.goto(url, { waitUntil: 'commit' });
     await expect(page.locator('footer')).toBeAttached();
+    expect(await reached.promise).toBe(200);
     const title = page.locator('main h1');
-    await expect(page.locator('html')).toHaveAttribute('aria-busy', 'true');
-    await expect(title).toHaveCSS('color', 'rgba(0, 0, 0, 0)');
-    await expect(title).not.toHaveCSS('background-image', 'none');
+    await expect(page.locator('html')).not.toHaveAttribute('aria-busy');
+    await expect(title).not.toHaveCSS('color', 'rgba(0, 0, 0, 0)');
+    await expect(title).toHaveCSS('background-image', 'none');
     await afterPaint(page);
     const before = await geometry(page);
     release.resolve();
+    await page.waitForLoadState('domcontentloaded');
     await expect(page.locator('html')).not.toHaveAttribute('aria-busy');
     await expect(title).not.toHaveCSS('color', 'rgba(0, 0, 0, 0)');
     await expectStable(page, before);
@@ -65,39 +73,39 @@ for (const width of [320, 1440]) {
     test.describe(width + 'px ' + theme, () => {
       test.use({ viewport: { width, height: width === 320 ? 740 : 900 }, colorScheme: theme });
 
-      test('page skeletons reveal every screen without moving content', async ({ page }) => {
+      test('server-rendered screens stay readable while the assessment script loads', async ({ page }) => {
         for (const url of ['/courses', '/courses?provider=Anthropic', '/courses?type=missing',
           '/courses/anthropic-claude-certified-architect-foundations/modules/exam-field-guide',
           '/courses/sql-querying-with-sqlite/modules/select-and-order', course, course + '/exams', course + '/resources', lesson,
           '/guides', '/guides/aws-certified-ai-practitioner/study-plan',
           '/guides/anthropic-claude-certified-architect-professional/december-exam-format-and-pacing',
           '/guides/microsoft-azure-data-fundamentals/practice-questions', '/guides/compare/az-900-vs-dp-900',
-          '/exams', '/progress', '/account/login', '/account/register', '/missing-page']) {
-          await test.step(url, () => checkPageSkeleton(page, url));
+          '/editorial', '/exams', '/progress', '/account/login', '/account/register', '/missing-page']) {
+          await test.step(url, () => checkReadyContent(page, url));
         }
         await page.goto('/account/register');
         await page.getByLabel('Email address').fill('skeleton@example.test');
         await page.getByLabel('Password', { exact: true }).fill('temporary skeleton test');
         await page.getByRole('button', { name: 'Create account' }).click();
-        await checkPageSkeleton(page, '/account');
+        await checkReadyContent(page, '/account');
 
         await page.goto(lesson);
         await page.getByRole('button', { name: 'Start quiz' }).click();
         const quiz = page.url();
-        await checkPageSkeleton(page, quiz);
+        await checkReadyContent(page, quiz);
         await page.locator('label.option').first().click();
         await page.getByRole('button', { name: 'Check answer' }).click();
         await expect(page.getByRole('button', { name: 'Next question' })).toBeVisible();
-        await checkPageSkeleton(page, page.url());
+        await checkReadyContent(page, page.url());
 
         await page.goto('/exams');
         await page.getByRole('button', { name: 'Start exam' }).first().click();
-        await checkPageSkeleton(page, page.url());
+        await checkReadyContent(page, page.url());
         await page.getByRole('button', { name: 'Review and submit' }).click();
-        await checkPageSkeleton(page, page.url());
+        await checkReadyContent(page, page.url());
         await page.getByRole('button', { name: 'Submit exam' }).click();
-        await checkPageSkeleton(page, page.url());
-        await checkPageSkeleton(page, '/progress');
+        await checkReadyContent(page, page.url());
+        await checkReadyContent(page, '/progress');
       });
 
       test('a cancelled filter submission clears its local skeleton without moving the catalog', async ({ page }) => {
@@ -136,13 +144,151 @@ for (const width of [320, 1440]) {
         await expect(page.getByRole('heading', { name: 'SQL querying with SQLite', exact: true })).toHaveCount(0);
       });
 
+      test('a failed page request leaves its source link usable on return', async ({ page }) => {
+        await page.goto('/courses');
+        const link = page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Mock exams' });
+        const release = Promise.withResolvers();
+        const reached = Promise.withResolvers();
+        await page.route('**/exams', async route => {
+          const response = await route.fetch();
+          reached.resolve(response.status());
+          await release.promise;
+          await route.fulfill({ status: 503, contentType: 'text/html', body: '<h1>Temporarily unavailable</h1>' });
+        }, { times: 1 });
+        await link.scrollIntoViewIfNeeded();
+        await afterPaint(page);
+        const before = await geometry(page);
+        const linkBounds = await link.boundingBox();
+        const titleColor = await page.locator('main h1').evaluate(el => getComputedStyle(el).color);
+        const pending = Promise.withResolvers();
+        await page.exposeFunction('reportPendingLink', state => pending.resolve(state));
+        // Playwright waits for a new document when querying a frame in transit.
+        // Snapshot the outgoing document from within it before releasing the response.
+        await link.evaluate(el => {
+          const observer = new MutationObserver(() => {
+            if (!el.hasAttribute('data-navigating')) return;
+            observer.disconnect();
+            requestAnimationFrame(() => {
+              const { x, y, width, height } = el.getBoundingClientRect();
+              window.reportPendingLink({ bounds: { x, y, width, height }, busy: el.getAttribute('aria-busy'),
+                titleColor: getComputedStyle(document.querySelector('main h1')).color, shifts: window.layoutShifts });
+            });
+          });
+          observer.observe(el, { attributes: true });
+        });
+        try {
+          await link.click({ noWaitAfter: true });
+          expect(await reached.promise).toBe(200);
+          expect(await pending.promise).toEqual({ bounds: linkBounds, busy: 'true', titleColor, shifts: [] });
+        } finally { release.resolve(); }
+        await expect(page.getByRole('heading', { name: 'Temporarily unavailable' })).toBeVisible();
+        await page.goBack();
+        await expect(link).not.toHaveAttribute('aria-busy');
+        await expect(link).not.toHaveAttribute('data-navigating');
+        await expectStable(page, before);
+        await link.click();
+        await expect(page).toHaveURL(/\/exams$/);
+      });
+
+      test('a failed or cancelled enhancement script leaves controls usable', async ({ page }) => {
+        for (const reason of ['failed', 'aborted']) {
+          const release = Promise.withResolvers();
+          const hold = async route => { await release.promise; await route.abort(reason); };
+          await page.route(script, hold);
+          try {
+            await page.goto(reason === 'failed' ? lesson : course + '/modules/data-sources', { waitUntil: 'commit' });
+            await expect(page.locator('footer')).toBeAttached();
+            await expect(page.locator('main h1')).not.toHaveCSS('color', 'rgba(0, 0, 0, 0)');
+            const appearance = page.getByLabel('Appearance');
+            await appearance.selectOption(theme);
+            await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+            if (width === 320) {
+              const outline = page.getByRole('button', { name: 'Course outline' });
+              await outline.click();
+              await expect(outline).toHaveAttribute('aria-expanded', 'true');
+              await outline.click();
+            }
+            // Opening the outline was an intentional layout change before the request settles.
+            await afterPaint(page);
+            await page.evaluate(() => { window.layoutShifts.length = 0; });
+            const before = await geometry(page);
+            release.resolve();
+            await page.waitForLoadState('domcontentloaded');
+            await expectStable(page, before);
+            await page.getByRole('button', { name: 'Start quiz' }).click();
+            await expect(page.getByRole('button', { name: 'Check answer' })).toBeVisible();
+          } finally {
+            release.resolve();
+            await page.unroute(script, hold);
+          }
+        }
+      });
+
+      test('responsive lesson media selects a size without shifting its frame', async ({ page }) => {
+        const release = Promise.withResolvers();
+        const reached = Promise.withResolvers();
+        await page.route('**/screenshots/compute-tabs*.webp', async route => {
+          const response = await route.fetch();
+          reached.resolve(new URL(response.url()).pathname);
+          await release.promise;
+          await route.fulfill({ response });
+        });
+        try {
+          await page.goto(course + '/modules/compute', { waitUntil: 'domcontentloaded' });
+          const image = page.getByAltText('Tabs of the Compute page');
+          await image.scrollIntoViewIfNeeded();
+          expect(await reached.promise).toBe(width === 320 ? '/screenshots/compute-tabs-320.webp' : '/screenshots/compute-tabs.webp');
+          await expect(page.getByRole('link', { name: 'Tabs of the Compute page' })).toHaveAttribute('href', '/screenshots/compute-tabs.png');
+          await expect(image).not.toHaveAttribute('data-settled');
+          await afterPaint(page);
+          const before = await geometry(page);
+          release.resolve();
+          await expect(image).toHaveAttribute('data-settled');
+          await expectStable(page, before);
+        } finally { release.resolve(); }
+      });
+
+      test('the exam format illustration reserves space through load, failure and cancellation', async ({ page }) => {
+        const path = '/assets/clf-c02-exam-format.png';
+        for (const outcome of ['success', 'failed', 'aborted']) {
+          const reached = Promise.withResolvers();
+          const release = Promise.withResolvers();
+          const hold = async route => {
+            const response = await route.fetch();
+            reached.resolve(response.status());
+            await release.promise;
+            if (outcome === 'success') await route.fulfill({ response });
+            else await route.abort(outcome);
+          };
+          await page.route('**' + path, hold);
+          try {
+            await page.goto('/guides/aws-certified-cloud-practitioner/exam-price-and-booking', { waitUntil: 'domcontentloaded' });
+            const image = page.locator('figure img[src="' + path + '"]');
+            await image.scrollIntoViewIfNeeded();
+            expect(await reached.promise).toBe(200);
+            await expect(image).not.toHaveAttribute('data-settled');
+            await expect(image).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+            await expect(image).toHaveAccessibleName(/.+/);
+            await afterPaint(page);
+            const before = await geometry(page);
+            release.resolve();
+            await expect(image).toHaveAttribute('data-settled');
+            expect(await image.evaluate(el => el.naturalWidth)).toBe(outcome === 'success' ? 1200 : 0);
+            await expectStable(page, before);
+          } finally {
+            release.resolve();
+            await page.unroute('**' + path, hold);
+          }
+        }
+      });
+
       test('lesson media reserves its final size through success and failure', async ({ page }) => {
         const release = Promise.withResolvers();
-        await page.route('**/screenshots/sidebar.png', async route => {
+        await page.route('**/screenshots/sidebar.webp', async route => {
           await release.promise;
           await route.continue();
         });
-        await page.route('**/screenshots/new-menu.png', async route => {
+        await page.route('**/screenshots/new-menu.webp', async route => {
           await release.promise;
           await route.abort('failed');
         });

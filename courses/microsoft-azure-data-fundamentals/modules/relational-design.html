@@ -1,5 +1,6 @@
 <h2 id="task-2-1">The doubled order total</h2>
 <p>One order has three lines and two payments. A report joins both child tables directly to the order before summing the line amounts. Why does it inflate revenue?</p>
+<p><a href="#local-lab">Run the DP-900 SQLite join lab</a> to check your prediction with five rows of data.</p>
 <h3 id="skill-2-1-1">Keys and relationships</h3>
 <p>A row represents one entity or event at a chosen grain. A primary key identifies it. A foreign key links it to a valid parent. A customer can have many orders. A junction table can represent a many-to-many relationship between orders and products.</p>
 <h3 id="skill-2-1-2">Normalization</h3>
@@ -10,8 +11,8 @@
 <p>Tables store rows. A view stores a query definition and can provide a consistent interface to joined data. An index can accelerate suitable access paths while adding write overhead. Stored procedures encapsulate server-side logic where the engine supports them.</p>
 <section class="worked-case"><h4>Work through the decision</h4><details><summary>Compare your reasoning</summary><p>The join can produce six rows and repeat each line per payment. Aggregate lines and payments separately to order grain before joining. SUM(DISTINCT amount) can remove legitimate equal-priced lines and is not a general repair.</p></details></section>
 <section class="worked-case"><h4>Change one constraint</h4><p>Where would you store the actual unit price paid if next month’s catalog price will change?</p><details><summary>Check your answer</summary><p>Store the agreed unit price on the order line and maintain the current list price in the product catalog. They describe different business facts.</p></details></section>
-<h3 id="local-lab">Reproduce join fan-out locally</h3>
-<p>The example uses Python’s built-in SQLite engine to demonstrate a relational behavior shared by Azure SQL. Predict each total before running these read-only queries against the invented in-memory tables. Run this locally with Python 3 or trace the example on paper.</p>
+<h3 id="local-lab">DP-900 lab · Reproduce SQL join fan-out</h3>
+<p>Version 1.0 · Python 3 with built-in SQLite. Use this five-row exercise to show why a report doubles an order total and how grouping each table by order fixes it. Copy the code into a Python file and run it locally, or trace the rows on paper.</p>
 <pre><code>import sqlite3
 
 db = sqlite3.connect(&#x27;:memory:&#x27;)
@@ -28,7 +29,8 @@ SELECT total, paid FROM lines JOIN payments USING (order_id)&#x27;&#x27;&#x27;
 print(db.execute(bad).fetchone())
 print(db.execute(good).fetchone())
 db.close()</code></pre>
-<details><summary>Check your result</summary><p>The first query reports 100 because each line appears once for each payment. The second returns (50, 50). Summing distinct amounts would incorrectly drop one legitimate line of 10. In T-SQL, express the join condition with ON.</p></details>
+<details><summary>Check your result</summary><p>Expected output, in order:</p><pre><samp>(100,)
+(50, 50)</samp></pre><p>The first query counts each line once per payment. The second groups the lines and payments separately, giving 50 in sales and 50 received. Summing distinct amounts would drop one legitimate line of 10. In T-SQL, express the join condition with ON.</p></details>
 <h3>Revisit the recording</h3>
 <p>The T-SQL section distinguishes defining a table, changing its rows and reading a result. Identify which statement would change the persisted data. <a href="https://www.youtube.com/watch?v=P3qmqUZJ7l0&amp;t=8052s">T-SQL · 2:14:12</a>.</p>
 <p>The SSMS demonstration runs a query against Azure SQL. Verify the target database and read the row grain before aggregating its results. <a href="https://www.youtube.com/watch?v=P3qmqUZJ7l0&amp;t=13460s">Use SSMS to perform a query on Azure SQL · 3:44:20</a>.</p>

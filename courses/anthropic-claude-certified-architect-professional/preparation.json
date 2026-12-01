@@ -30,7 +30,8 @@
       "answer": 1,
       "reason": "A meaningful approval binds the actor to the material details of the action. Changing the recipient breaks that binding. Preserve both versions and obtain approval for the exact proposal that may proceed.",
       "variant": "If only a presentation label changes, check whether any material execution parameter changed before invalidating an approval.",
-      "module": "approval-and-evidence"
+      "module": "approval-and-evidence",
+      "id": "binding-approval-to-a-transaction"
     },
     {
       "topic": "Choosing useful context",
@@ -43,7 +44,8 @@
       "answer": 0,
       "reason": "The application knows the authenticated user's permissions. Apply them before unauthorized passages enter the request. Hiding a citation cannot remove content that was already supplied.",
       "variant": "Record identifiers and access decisions in appropriately controlled evidence so an authorized operator can reconstruct the retrieval.",
-      "module": "identity-and-tools"
+      "module": "identity-and-tools",
+      "id": "choosing-useful-context"
     },
     {
       "topic": "Evaluating a reliability improvement",
@@ -56,11 +58,12 @@
       "answer": 2,
       "reason": "End-to-end percentages can conceal a rare, costly failure. Simulate an ambiguous response, inspect the authoritative system state and verify that recovery preserves one intended action.",
       "variant": "For a read-only tool, the consequence of a retry changes. Choose the release threshold from the action's impact.",
-      "module": "connections-and-recovery"
+      "module": "connections-and-recovery",
+      "id": "evaluating-a-reliability-improvement"
     }
   ],
-  "introduction": "For the CCAR-P blueprint effective December 7, 2026, prepare by auditing a workflow that crosses tools, people and data boundaries. Choose one decision the model may propose, then follow approval, execution, evidence and recovery. The strongest practice cases have a verifiable final state.",
-  "startingPoint": "Start by checking the exam date against the linked Anthropic guide. If you are comfortable with a single tool loop, take an incident involving two systems and list which one owns the durable record. If that distinction is unfamiliar, reconstruct a single action before studying orchestration.",
+  "introduction": "For CCAR-P appointments before December 7, 2026, the November guide specifies 63 items in 120 minutes. From December 7, the guide specifies 70 items in 120 minutes. This study plan and both practice papers follow the December edition.",
+  "startingPoint": "Check the edition for your appointment first. Choose one decision the model may propose, then follow approval, execution, evidence and recovery. If you already use a single tool loop, take an incident involving two systems and identify which one owns the durable record.",
   "review": "When reviewing the first mock, separate faults in model choice from faults in system design. Write one extra trace observation that would distinguish the two. Reserve the second paper for a full sitting using the December blueprint linked on this page.",
   "practiceIntro": "These CCAR-P cases use approval evidence, scoped context and failure evaluation. They follow the December 7, 2026 edition of the course.",
   "schedule": "Build the approval record in one short session and the incident trace in another. In a third, change a material input after approval and test how recovery behaves. Use a separate uninterrupted mock session once you can reconcile state across both systems. Revisit the edition date before scheduling the real exam.",
@@ -69,22 +72,25 @@
   "examBrief": {
     "slug": "december-exam-format-and-pacing",
     "published": "2026-12-01",
-    "title": "Claude Certified Architect Professional exam format before and from December 7",
-    "summary": "Match your CCAR-P appointment to the correct guide, compare the two item counts and rehearse a production incident inside the December exam’s time budget.",
+    "title": "CCAR-P exam format change, Dec 7, 2026",
+    "summary": "The November CCAR-P exam has 63 questions. From December 7, 2026, the exam has 70 questions, including 10 unscored. Both editions allow 120 minutes.",
     "facts": [
       {
+        "id": "exam-before-december-7",
         "question": "What if my appointment is before December 7, 2026?",
         "answer": "The November guide lists 63 items in 120 minutes. Keep that guide with your booking if you sit before December 7. A pacing schedule built around 70 items describes the next edition.",
         "sourceLabel": "Anthropic November Professional guide",
         "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf"
       },
       {
+        "id": "exam-from-december-7",
         "question": "What changes on December 7?",
         "answer": "The guide effective December 7, 2026 specifies 70 items in 120 minutes. Sixty count toward the score and ten are unidentified unscored items. The listed fee is US$175 and the passing scaled score is 720. Foundations knowledge is recommended, with no certification prerequisite.",
         "sourceLabel": "Anthropic December Professional guide",
         "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf"
       },
       {
+        "id": "confirming-the-edition",
         "question": "Where do I confirm the edition at registration?",
         "answer": "Open Architect – Professional in the Partner Academy and check the effective date beside the exam guide. Compare it to your sitting date, especially when rescheduling across the change.",
         "sourceLabel": "Anthropic certification and registration directory",
@@ -114,6 +120,17 @@
       "title": "Spend 90 seconds on the first failing boundary",
       "prompt": "A trace shows retrieval taking 0.3 seconds, model output 0.9 seconds and a required approval lookup 6.8 seconds, all in sequence. An engineer proposes halving model time. Would that reach a five-second target?",
       "answer": "The current path totals eight seconds. Halving model time saves 0.45 seconds and yields 7.55 seconds. Investigate the approval lookup and its dependencies while preserving the approval requirement. Measure the revised end-to-end path before claiming the target."
-    }
+    },
+    "reviewed": "2026-12-01",
+    "scope": "Anthropic’s English exam guides. Fees are quoted in US dollars.",
+    "leadSources": [
+      "exam-before-december-7",
+      "exam-from-december-7"
+    ]
+  },
+  "editionGuide": {
+    "target": "exam-before-december-7",
+    "label": "Compare the November and December CCAR-P exam guides",
+    "paperNote": "These practice papers follow the CCAR-P blueprint effective December 7, 2026. For earlier appointments, the November guide specifies 63 questions in 120 minutes."
   }
 }

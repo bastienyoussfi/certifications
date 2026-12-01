@@ -58,6 +58,28 @@ try {
   const image = await visitor.get(origin() + '/screenshots/compute-tabs.png');
   assert.equal(image.status(), 200);
   assert.match(image.headers()['content-type'], /image\/png/);
+  for (const [path, type] of [
+    ['/assets/clf-c02-exam-format.png', 'image/png'],
+    ['/screenshots/compute-tabs-320.webp', 'image/webp'],
+  ]) {
+    const response = await visitor.get(origin() + path);
+    assert.equal(response.status(), 200, path);
+    assert.equal(response.headers()['content-type'], type, path);
+    assert.ok((await response.body()).length > 1000, path);
+  }
+  for (const method of ['GET', 'HEAD']) {
+    const redirect = await visitor.fetch(origin() + '/exams/?provider=AWS', { method, maxRedirects: 0 });
+    assert.equal(redirect.status(), 308);
+    assert.equal(redirect.headers().location, '/exams?provider=AWS');
+    const empty = await visitor.fetch(origin() + '/courses/sql-querying-with-sqlite/exams', { method });
+    assert.equal(empty.status(), 404);
+    if (method === 'GET') assert.match(await empty.text(), /name="robots" content="noindex/);
+    else assert.equal((await empty.body()).length, 0);
+  }
+  const editorial = await visitor.get(origin() + '/editorial');
+  assert.equal(editorial.status(), 200);
+  assert.equal(editorial.headers()['set-cookie'], undefined);
+  assert.match(await editorial.text(), /AboutPage/);
   for (const path of ['/catalog.json', '/data/strata.sqlite', coursePath(course) + '/modules/' + lesson.id + '.json']) {
     await visit(path, 404, visitor);
   }

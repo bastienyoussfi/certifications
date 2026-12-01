@@ -30,7 +30,8 @@
       "answer": 2,
       "reason": "A policy can evaluate a resource's region during deployment. A budget monitors spending. Removing write access would also prevent the permitted deployments.",
       "variant": "If the requirement changes to deciding who may write a resource, examine Azure role assignments.",
-      "module": "governance"
+      "module": "governance",
+      "id": "limiting-deployment-regions"
     },
     {
       "topic": "Protecting a running application",
@@ -43,7 +44,8 @@
       "answer": 0,
       "reason": "Zones provide separate failure locations within a region. This design still needs a plan for regional loss and for recovering earlier data after an application mistake.",
       "variant": "If the requirement is regional disaster recovery, identify an appropriate second-region design and test failover.",
-      "module": "azure-footprint"
+      "module": "azure-footprint",
+      "id": "protecting-a-running-application"
     },
     {
       "topic": "Choosing a service model",
@@ -56,7 +58,8 @@
       "answer": 1,
       "reason": "The managed platform can take on host operations. The customer retains responsibility for its code, identities and configuration choices. These duties matter even when there is no guest OS to patch.",
       "variant": "A VM would add guest operating-system management to the team's duties.",
-      "module": "service-boundaries"
+      "module": "service-boundaries",
+      "id": "choosing-a-service-model"
     }
   ],
   "introduction": "Start AZ-900 with one Azure subscription and three questions. Who can make a change, what rules apply to the resource, and who sees the bill? Once those answers are clear, study the geography and service choices that determine how a workload runs.",
@@ -70,21 +73,24 @@
     "slug": "exam-cost-scheduling-and-objectives",
     "published": "2026-12-01",
     "title": "AZ-900 exam cost, scheduling and objectives",
-    "summary": "Check the regional Azure Fundamentals price and the time to reserve. Use one subscription, two teams and a regional restriction to rehearse three AZ-900 objectives.",
+    "summary": "Microsoft lists AZ-900 at US$99 in the United States. The exam allows 45 minutes of testing in a 65-minute seat period. Select your proctoring country or region to see the local fee.",
     "facts": [
       {
+        "id": "exam-fee",
         "question": "Where do I find my AZ-900 exam fee?",
         "answer": "Microsoft lists US$99 for the US. In the scheduling section, select the country or region where the exam will be proctored. Check its local fee and choose the scheduling link. Microsoft recommends a personal Microsoft account so you keep access to your record when you change employers.",
         "sourceLabel": "Microsoft booking and regional pricing",
         "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/"
       },
       {
+        "id": "exam-timing",
         "question": "Is 45 minutes enough time to block on my calendar?",
         "answer": "Microsoft gives Fundamentals candidates 45 minutes of exam time and schedules a 65-minute seat period that includes instructions and other exam screens. Allow separately for check-in. The live question count can vary.",
         "sourceLabel": "Microsoft exam duration and seat time",
         "url": "https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience"
       },
       {
+        "id": "topic-weights",
         "question": "Which objectives should I cover?",
         "answer": "The published ranges are 25–30% cloud concepts, 35–40% architecture and services, and 30–35% management and governance. Use these ranges when allocating practice time.",
         "sourceLabel": "AZ-900 skills measured",
@@ -114,6 +120,12 @@
       "title": "Check whether a failed deployment is a permissions problem",
       "prompt": "A contributor can deploy a resource in the approved region. The same deployment in another region fails with a policy denial. Would granting that person broader deployment rights meet the requirement?",
       "answer": "The policy already enforces the location restriction. Check the policy assignment and allowed locations, then select an approved region. Broader role permissions do not remove the deny decision and would give the user unnecessary access."
-    }
+    },
+    "reviewed": "2026-12-01",
+    "scope": "US list price and English skills outline effective July 20, 2026.",
+    "leadSources": [
+      "exam-fee",
+      "exam-timing"
+    ]
   }
 }

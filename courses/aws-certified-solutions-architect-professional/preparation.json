@@ -21,16 +21,17 @@
   "cases": [
     {
       "topic": "Rolling back a write cutover",
-      "question": "A migration wave has switched writes to the new database. Ten minutes later, the team wants to route clients back to the old writer. What must it resolve first?",
+      "question": "During a database migration, the new writer has acknowledged ten minutes of orders. Clients are starting to time out. The team can still reach both databases. What should the rollback lead verify before allowing the old writer to accept orders?",
       "options": [
-        "Whether the DNS label sorts before the old one",
-        "Whether the old writer contains the newly committed changes and can safely regain ownership",
-        "Whether the read-only dashboard has refreshed"
+        "The old database passes health checks, and client connections can reach it after the DNS change.",
+        "New writes have been fenced and all orders acknowledged by the new writer have been reconciled on the old database.",
+        "The new database has a recent snapshot, and the original source-to-target replication reports zero lag."
       ],
       "answer": 1,
-      "reason": "A traffic rollback can lose acknowledged writes or create two authorities. Identify the authoritative writer, reconcile changes and fence competing writes before switching traffic.",
-      "variant": "A rollback before any new writes were accepted has a different reconciliation burden.",
-      "module": "migration-waves"
+      "reason": "Fencing new writes gives the team a stable cutoff. Reconcile acknowledged orders against the old database through that cutoff before promoting it. A healthy endpoint says nothing about its data. A snapshot of the new database protects a recovery copy, and zero lag in the original replication direction only shows that changes on the old database reached the new one.",
+      "variant": "If no orders had been acknowledged after the cutover, the reconciliation set could be empty. Confirm that from transaction records, fence the new writer and test a single write after restoring traffic.",
+      "module": "migration-waves",
+      "id": "rolling-back-a-write-cutover"
     },
     {
       "topic": "Measuring recovery end to end",
@@ -43,7 +44,8 @@
       "answer": 0,
       "reason": "Measure the business operation that defines recovery. A successful promotion is a component milestone. A required identity dependency can keep the service unavailable after the database is writable.",
       "variant": "If the business also has a data-loss objective, compare recovered transactions with acknowledged writes separately.",
-      "module": "continuity-drills"
+      "module": "continuity-drills",
+      "id": "measuring-recovery-end-to-end"
     },
     {
       "topic": "Overriding an organizational guardrail",
@@ -56,7 +58,8 @@
       "answer": 2,
       "reason": "A service control policy limits what member-account principals can do. An identity permission cannot override an applicable explicit Deny. Any policy change belongs with the owners of the organizational control.",
       "variant": "If the organization permits the action, the principal still needs the required service permissions.",
-      "module": "organization-governance"
+      "module": "organization-governance",
+      "id": "overriding-an-organizational-guardrail"
     }
   ],
   "introduction": "Prepare for SAP-C03 with a design you can defend during a migration, an incident and a finance review. Start with a multi-account system from work or draw a fictional retailer. Record who controls identity, where data may move and what the business can lose during a rollback.",
@@ -70,27 +73,31 @@
     "slug": "sap-c03-vs-sap-c02",
     "published": "2026-12-01",
     "title": "SAP-C03 vs SAP-C02 — what changed in AWS Solutions Architect Professional?",
-    "summary": "Find the cutover date and new domain weights, then audit an older SAP-C02 course for the architecture decisions it still teaches and the SAP-C03 gaps to fill.",
+    "summary": "AWS replaced SAP-C02 with SAP-C03 on November 17, 2026. The new blueprint has five domains, including separate domains for cost optimization and for operations and automation.",
     "facts": [
       {
+        "id": "exam-edition",
         "question": "Which exam can I take?",
         "answer": "SAP-C02 ran through November 16, 2026. AWS began using SAP-C03 on November 17, 2026. Use C03 when choosing a guide, a set of objectives or a new appointment.",
         "sourceLabel": "AWS version comparison",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/sap-03-comparison.html"
       },
       {
+        "id": "exam-fee",
         "question": "What does the current Professional exam cost?",
         "answer": "AWS lists US$300 and allows 180 minutes for 75 questions. Confirm your local price at registration. Use SAP-C03 when checking that a practice paper matches the current exam.",
         "sourceLabel": "AWS Professional exam fee and format",
         "url": "https://aws.amazon.com/certification/certified-solutions-architect-professional/"
       },
       {
+        "id": "domain-changes",
         "question": "How did the blueprint change?",
         "answer": "C02 grouped work into four domains. C03 uses five: cloud architecture and implementation (25%), security and governance (25%), cost (15%), resilience and migration (15%), and operations and automation (20%). These are weights for scored content.",
         "sourceLabel": "AWS side-by-side domain table",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/sap-03-comparison.html"
       },
       {
+        "id": "reusing-c02-material",
         "question": "Can I reuse an older course?",
         "answer": "AWS identifies additions, removals and regrouped tasks. Its additions include generative AI integration, agent tools and inference design. Match each older demonstration to a current task before counting it as covered.",
         "sourceLabel": "AWS task-level change list",
@@ -120,6 +127,12 @@
       "title": "Give an old diagram a C03 cost review",
       "prompt": "A design review compares two inference deployments using only hourly compute price. The cheaper deployment handles fewer requests and more of its answers fail validation. What should the updated review measure?",
       "answer": "Count completed, validated requests over the same workload and time window. Divide all relevant costs, including retries, by that count. Compare latency and quality against the same requirements before recommending the cheaper design."
-    }
+    },
+    "reviewed": "2026-12-01",
+    "scope": "AWS exam blueprint and US list price. Check your local registration fee.",
+    "leadSources": [
+      "exam-edition",
+      "domain-changes"
+    ]
   }
 }

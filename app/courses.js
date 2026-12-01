@@ -1,4 +1,4 @@
-import { examBriefPath, guideRoot, practicePath, studyPlanPath } from './guides.js';
+import { examBriefPath, guideRoot, practiceCaseId, practicePath, studyPlanPath } from './guides.js';
 import { courseLabel, courseMark } from './course-logos.js';
 import { coursePath, modulePath, startPath } from './course-paths.js';
 import {
@@ -17,6 +17,7 @@ import {
   icon,
   layout,
   number,
+  publisher,
   submitButton,
 } from './ui.js';
 
@@ -31,14 +32,33 @@ export function startControl(ctx, course, kind, entry, attempts, style = 'primar
       );
 }
 
+function examFormat(exam) {
+  const total = exam.questions.length;
+  const scored = exam.questions.filter(question => !question.unscored).length;
+  const scoring = scored === total ? scored + ' scored' : `${scored} scored, ${total - scored} unscored`;
+  const questions = total === 1 ? '1 question' : total + ' questions';
+  const duration = exam.minutes === 1 ? '1 minute' : exam.minutes + ' minutes';
+  return { questions, duration, scoring, summary: `${questions} in ${duration} (${scoring})` };
+}
+
+function practiceExample(course, item) {
+  return `<a href="${practicePath(course)}#${esc(practiceCaseId(course, item))}">Worked example · ${esc(item.topic)}</a>`;
+}
+
 function mockList(ctx, course, attempts) {
-  return `<div class="exam-list">${course.exams
+  const examples = course.preparation?.cases ?? [];
+  const editionGuide = course.preparation?.editionGuide;
+  const edition = editionGuide?.paperNote ? `<p class="section-intro">${esc(editionGuide.paperNote)}
+    <a href="${examBriefPath(course)}#${esc(editionGuide.target)}">${esc(editionGuide.label)}</a>.</p>` : '';
+  return `${edition}<div class="exam-list">${course.exams
     .map((exam, i) => {
       const { latest } = activityRows(attempts, 'exam', exam.id);
+      const example = examples[i] ?? examples[0];
+      const { questions, duration, scoring } = examFormat(exam);
       return `<article class="exam-card"><div class="small-icon">${icon('flag')}</div><div>
   ${eyebrow('Mock exam ' + number(i + 1))}<h3>${esc(exam.title)}</h3><p>${esc(exam.description)}</p>
-  <div class="inline-meta"><span>${icon('quiz', 15)} ${exam.questions.length} questions</span><span>${icon('clock', 15)} ${exam.minutes} minutes</span></div>
-  <div class="actions">${startControl(ctx, course, 'exam', exam, attempts, 'outline')}${latest ? `<a href="${attemptPath(latest.id)}">Last result</a>` : ''}</div></div></article>`;
+  <div class="inline-meta"><span>${icon('quiz', 15)} ${esc(questions)}</span><span>${icon('clock', 15)} ${esc(duration)}</span><span>${esc(scoring)}</span></div>
+  <div class="actions">${startControl(ctx, course, 'exam', exam, attempts, 'outline')}${latest ? `<a href="${attemptPath(latest.id)}">Last result</a>` : ''}${example ? practiceExample(course, example) : ''}</div></div></article>`;
     })
     .join('')}</div>`;
 }
@@ -88,7 +108,7 @@ function courseSchema(origin, course) {
     url,
     name: course.title,
     description: course.description,
-    provider: { '@type': 'Organization', '@id': origin + '/#publisher', name: brand, url: origin + '/' },
+    provider: publisher(origin),
   };
 }
 
@@ -109,26 +129,33 @@ export function coursePage(ctx, course, progress, tab) {
     course.exams.length ? ['clock', course.exams.length, 'Mock exams'] : ['quiz', course.modules.length, 'Module quizzes'],
     ['layers', Object.keys(course.domains).length, course.exams.length ? 'Exam domains' : 'Study topics'],
   ];
+  const label = course.preparation?.label ?? course.shortTitle;
+  let heading = course.shortTitle;
+  let title = course.title + ' study guide';
+  let description = course.description;
   let section;
   if (tab === 'curriculum') section = curriculum(course, state);
-  if (tab === 'exams')
-    section = !course.exams.length ? '<h2>Mock exams</h2><p>This course has a quiz in each module.</p>' : `${eyebrow('Exam practice', 'flag')}<h2>Mock exams</h2><p class="section-intro">Work through a timed paper, then review your answers by exam objective. Unanswered questions score zero.</p>${mockList(ctx, course, state.attempts)}`;
-  if (tab === 'resources')
+  if (tab === 'exams') {
+    heading = title = label + ' practice exams';
+    const formats = [...new Set(course.exams.map(exam => examFormat(exam).summary))];
+    const timing = formats.length === 1 ? 'Each paper has ' + formats[0] + '.' : 'Compare the timing and scoring for each paper below.';
+    const papers = course.exams.length === 1 ? 'one free timed paper' : course.exams.length + ' free timed papers';
+    description = `Take ${papers} for ${label} as a guest. ${timing}`;
+    const orientation = course.modules.find(mod => ['exam-field-guide', 'exam-orientation'].includes(mod.id));
+    const map = orientation && modulePath(course, orientation) + (orientation.body.includes('id="objective-map"') ? '#objective-map' : '');
+    section = `<h2>Choose a practice paper</h2><p class="section-intro">Each correct answer to a scored question earns one point. Review your answers by objective after the timer ends or you submit.${map ? ` <a href="${map}">See the ${esc(label)} objective map</a>.` : ''}</p>${mockList(ctx, course, state.attempts)}`;
+  }
+  if (tab === 'resources') {
+    heading = title = label + ' study resources';
+    description = `Find the sources used in the ${label} course, including ${course.sources[0].title}. Sources checked ${day(course.reviewed)}.`;
     section = `${eyebrow('Reference library', 'link')}<h2>Course resources</h2>${sourceList(course)}`;
-  const title =
-    tab === 'curriculum'
-      ? course.title + ' study guide'
-      : course.shortTitle + ' ' + (tab === 'exams' ? 'mock exams' : 'resources');
-  const descriptions = {
-    curriculum: course.description,
-    exams: course.exams.length
-      ? `Practice for ${course.title} with ${course.exams.length} timed mock exams. Review explanations and results by objective.`
-      : `Practice ${course.title} with a quiz in each module.`,
-    resources: `Find the sources for the ${course.title} study guide, including ${course.sources[0].title}. References reviewed ${day(course.reviewed)}.`,
-  };
+  }
+  const primaryAction = tab === 'exams' ? button('Choose a practice paper', '#study', 'primary', 'arrow')
+    : button(state.next ? (state.done.size ? 'Continue learning' : 'Start learning') : 'Review course',
+      modulePath(course, state.next ?? course.modules[0]), 'primary', 'arrow');
   return layout(ctx, {
     title,
-    description: descriptions[tab],
+    description,
     breadcrumbs,
     publicPage: true,
     active: 'library',
@@ -169,8 +196,8 @@ export function coursePage(ctx, course, progress, tab) {
           },
     content: `<section class="hero"><img class="hero-art" src="/assets/ribbon.svg" alt="" width="570" height="403"><div class="hero-inner">${crumbs(breadcrumbs)}
     <div class="course-kicker">${courseMark(course)}${esc(course.provider)} · ${esc(course.type)} <span class="guide-edition">${esc(course.version)}</span></div>
-    <h1>${esc(course.shortTitle)}</h1><p class="hero-copy">${esc(course.description)}</p>
-    <div class="actions">${button(state.next ? (state.done.size ? 'Continue learning' : 'Start learning') : 'Review course', modulePath(course, state.next ?? course.modules[0]), 'primary', 'arrow')}${course.exams.length ? button('View mock exams', url + '/exams#study', 'secondary', 'flag') : ''}</div>
+    <h1>${esc(heading)}</h1><p class="hero-copy">${esc(description)}</p>
+    <div class="actions">${primaryAction}${course.exams.length && tab !== 'exams' ? button('View mock exams', url + '/exams#study', 'secondary', 'flag') : ''}</div>
     ${official ? `<p class="official-reference"><a href="${esc(official.url)}">${course.exams.length ? 'Official exam guide' : 'Official documentation'} ${icon('external', 14)}</a></p>` : ''}
     </div></section>
     <div class="metrics">${stats.map(([glyph, value, label]) => `<div class="metric"><span class="metric-icon">${icon(glyph, 19)}</span><div><strong>${value}</strong><span>${label}</span></div></div>`).join('')}</div>
@@ -187,8 +214,11 @@ export function lessonPage(ctx, course, mod, progress) {
   const url = modulePath(course, mod);
   const breadcrumbs = [...courseCrumbs(course), [mod.title]];
   const official = course.sources.find(source => source.official);
+  const label = course.preparation?.label ?? course.shortTitle;
+  const examples = course.preparation?.cases.filter(item => item.module === mod.id) ?? [];
+  const firstFact = mod.index === 0 && course.preparation?.examBrief?.facts[0];
   return layout(ctx, {
-    title: mod.title + ' · ' + course.shortTitle,
+    title: mod.title.includes(label) ? mod.title : mod.title + ' · ' + label,
     description: mod.description,
     breadcrumbs,
     publicPage: true,
@@ -209,12 +239,14 @@ export function lessonPage(ctx, course, mod, progress) {
     <div class="lesson-grid"><article class="reader">${eyebrow('Module ' + number(mod.index + 1) + ' / ' + number(course.modules.length) + ' · ' + mod.group, 'book')}<h1>${esc(mod.title)}</h1><p class="lead">${esc(mod.description)}</p>
     <div class="lesson-links"><a href="#practice">${icon('quiz', 15)} Module quiz</a>${mod.videoUrl ? `<a href="${esc(mod.videoUrl)}">${icon('play', 14)} Watch this chapter</a>` : ''}</div>
     <div class="prose">${mod.body}</div><section class="practice-box" id="practice">${eyebrow('Knowledge check', 'quiz')}<h2>${esc(mod.title)} quiz</h2><p>Answer ${mod.questions.length} questions. Check each answer for an explanation.</p>
+    ${examples.length ? `<p>${examples.map(item => practiceExample(course, item)).join(' · ')}</p>` : ''}
     <div class="actions completion">${startControl(ctx, course, 'quiz', mod, state.attempts)}${complete ? `<strong>${icon('check', 18)} Module completed</strong>` : form(url + '/complete', ctx, submitButton('Mark module complete', 'outline', 'check'))}</div></section>
     <nav class="reader-pagination">${previous ? button('Previous module', modulePath(course, previous), 'quiet') : ''}${button(next ? 'Next module' : course.exams.length ? 'Go to mock exams' : 'Return to course', next ? modulePath(course, next) : coursePath(course) + (course.exams.length ? '/exams#study' : ''), 'outline', 'arrow')}</nav></article>
     <aside class="lesson-side"><nav class="contents" aria-label="Course outline"><h2 class="outline-heading">Course outline</h2><button class="outline-toggle" type="button" aria-controls="course-outline" aria-expanded="false">Course outline ${icon('down', 16)}</button><ol id="course-outline">${course.modules.map((m) => `<li><a href="${modulePath(course, m)}" ${m.id === mod.id ? 'aria-current="page"' : ''}><span>${state.done.has(m.id) ? icon('check', 14) : number(m.index + 1)}</span>${esc(m.title)}</a></li>`).join('')}</ol></nav>
     <p class="section-intro">${esc(course.version)}. Course sources checked <time datetime="${esc(course.reviewed)}">${day(course.reviewed)}</time>.</p>
     ${official ? `<a class="text-link" href="${esc(official.url)}">${icon('external', 15)} ${course.exams.length ? 'Official exam guide' : 'Official documentation'}</a>` : ''}
     ${course.preparation && mod.index === 0 ? `<a class="text-link" href="${studyPlanPath(course)}">${icon('compass', 15)} ${esc(course.preparation.label)} preparation plan</a>` : ''}
+    ${firstFact ? `<a class="text-link" href="${examBriefPath(course)}#${esc(firstFact.id)}">${icon('link', 15)} ${esc(firstFact.question)}</a>` : ''}
     <a class="text-link" href="${coursePath(course)}/resources#study">${icon('link', 15)} Course sources</a></aside></div></div>`,
   });
 }

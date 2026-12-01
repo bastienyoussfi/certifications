@@ -2,9 +2,11 @@ import { loadingScriptHash } from './loading.js';
 import { coursePath, modulePath, entriesFor } from './course-paths.js';
 import { encodePassword, passwordMatches, Problem } from './learning-store.js';
 import { guideEntries, guidePage, guideRoot, guidesDirectory } from './guides.js';
+import { editorialPage } from './editorial.js';
+import { learningMetrics } from './metrics.js';
 import { coursePage, lessonPage, library } from './courses.js';
 import { accountPage, assessmentPage, dashboard } from './learner.js';
-import { attemptPath, brand, button, esc, layout } from './ui.js';
+import { attemptPath, brand, button, editorialPath, esc, layout } from './ui.js';
 
 const assetTypes = {
   '.css': 'text/css',
@@ -28,20 +30,20 @@ function readCookie(req, name) {
     .find((part) => part.startsWith(name + '='))
     ?.slice(name.length + 1);
 }
-async function readForm(req) {
+async function readForm(req, maximum = 16384) {
   if (req.headers.get('content-type')?.split(';')[0] !== 'application/x-www-form-urlencoded')
     throw new Problem(415, 'Submit this form from the study app.');
   const chunks = [];
   let length = 0;
   for await (const chunk of req.body ?? []) {
     length += chunk.length;
-    if (length > 16384) throw new Problem(413, 'This form is too large.');
+    if (length > maximum) throw new Problem(413, 'This form is too large.');
     chunks.push(chunk);
   }
   return new URLSearchParams(Buffer.concat(chunks).toString('utf8'));
 }
 
-export async function handleRequest(req, { store, catalog, publicOrigin, canonicalOrigin, address, readAsset }) {
+export async function handleRequest(req, { store, catalog, publicOrigin, canonicalOrigin, address, readAsset, recordMetric }) {
   const headers = new Headers();
   const secure = publicOrigin?.startsWith('https://');
   const cookieName = secure ? '__Host-strata' : 'strata';
@@ -84,7 +86,16 @@ export async function handleRequest(req, { store, catalog, publicOrigin, canonic
     const url = new URL(req.url, requestOrigin);
     const path = (ctx.path = url.pathname);
     const post = req.method === 'POST';
-    if (!post && /^\/(?:courses|guides)(?:\/[a-z0-9-]+)*\/$/.test(path)) {
+    const metrics = learningMetrics(catalog, recordMetric, req.headers);
+    if (path === '/learning-metrics') {
+      if (!metrics || !post) return send(404, '', 'text/plain');
+      if (req.headers.get('X-Learning-Metric') !== '1' || req.headers.get('Origin') !== requestOrigin)
+        return send(403, '', 'text/plain');
+      metrics.interaction(await readForm(req, 1024));
+      return send(204, '', 'text/plain');
+    }
+    if (req.method === 'GET') ctx.metricPage = metrics?.page(path);
+    if (!post && (['/exams/', editorialPath + '/'].includes(path) || /^\/(?:courses|guides)(?:\/[a-z0-9-]+)*\/$/.test(path))) {
       return redirect(path.slice(0, -1) + url.search, 308);
     }
     const asset = path.match(
@@ -106,7 +117,7 @@ export async function handleRequest(req, { store, catalog, publicOrigin, canonic
     if (!post && path === '/robots.txt')
       return send(
         200,
-        `User-agent: *\nAllow: /\nDisallow: /account\nDisallow: /attempts\nDisallow: /progress\nSitemap: ${ctx.origin}/sitemap.xml\n`,
+        `User-agent: *\nDisallow: /account\nDisallow: /attempts\nDisallow: /progress\nSitemap: ${ctx.origin}/sitemap.xml\n`,
         'text/plain; charset=utf-8',
       );
     if (!post && path === '/llms.txt') {
@@ -124,13 +135,13 @@ export async function handleRequest(req, { store, catalog, publicOrigin, canonic
         lines.push('', '## Certification preparation', '', `- [All preparation guides](${ctx.origin}${guideRoot})`);
         for (const guide of guides) lines.push(`- [${guide.title}](${ctx.origin}${guide.path})`);
       }
-      lines.push('', '## Directories', '', `- [Course library](${ctx.origin}/courses)`,
+      lines.push('', '## Directories', '', `- [Editorial policy and corrections](${ctx.origin}${editorialPath})`, `- [Course library](${ctx.origin}/courses)`,
         `- [Mock exams](${ctx.origin}/exams)`, `- [All public study pages](${ctx.origin}/sitemap.xml)`, '');
       return send(200, lines.join('\n'), 'text/plain; charset=utf-8');
     }
     if (!post && path === '/sitemap.xml') {
       const guides = guideEntries(catalog);
-      const pages = ['/courses', '/exams'];
+      const pages = ['/courses', '/exams', editorialPath];
       if (guides.length) pages.push(guideRoot, ...guides.map(guide => guide.path));
       for (const c of catalog.values())
         pages.push(
@@ -148,6 +159,7 @@ export async function handleRequest(req, { store, catalog, publicOrigin, canonic
     store.cleanup();
     let secret = readCookie(req, cookieName);
     ctx.session = store.getSession(secret);
+    if (!post && path === editorialPath) return send(200, editorialPage(ctx, catalog));
     if (!post && (path === guideRoot || path.startsWith(guideRoot + '/'))) {
       const guides = guideEntries(catalog);
       if (!guides.length) return missing();
@@ -257,13 +269,15 @@ export async function handleRequest(req, { store, catalog, publicOrigin, canonic
     if (!route) return missing();
     const course = catalog.get(route[1]) ?? missing();
     const rest = route[2] ?? '';
+    if (!post && rest === 'exams' && !course.exams.length) return missing();
     if (!post && ['', 'exams', 'resources'].includes(rest))
       return send(200, coursePage(ctx, course, store.progress(who), rest || 'curriculum'));
     const lesson = rest.match(/^modules\/([a-z0-9-]+)(\/complete)?$/);
     if (lesson) {
       const mod = course.modules.find((m) => m.id === lesson[1]) ?? missing();
       if (lesson[2] && post) {
-        store.complete(who, course.id, mod.id);
+        const firstCompletion = metrics?.conversion('first_lesson_complete', fields, modulePath(course, mod));
+        store.complete(who, course.id, mod.id, firstCompletion);
         return redirect(modulePath(course, mod) + '#practice');
       }
       if (!lesson[2] && !post)
@@ -272,7 +286,8 @@ export async function handleRequest(req, { store, catalog, publicOrigin, canonic
     const start = rest.match(/^(quiz|exam)\/([a-z0-9-]+)\/start$/);
     if (start && post) {
       const entry = entriesFor(course, start[1]).find((e) => e.id === start[2]) ?? missing();
-      return redirect(attemptPath(store.start(who, course, start[1], entry)));
+      const newExam = start[1] === 'exam' ? metrics?.conversion('mock_start', fields, coursePath(course) + '/exams') : undefined;
+      return redirect(attemptPath(store.start(who, course, start[1], entry, newExam)));
     }
     missing();
   } catch (error) {

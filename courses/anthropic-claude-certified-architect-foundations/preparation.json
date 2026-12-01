@@ -30,7 +30,8 @@
       "answer": 2,
       "reason": "A timeout leaves the record's existence unknown. Returning a typed failure supports a bounded retry or escalation. A confirmed missing record can justify asking for a different invoice ID.",
       "variant": "Test this separately from a successful lookup that returns an empty list.",
-      "module": "tool-contracts"
+      "module": "tool-contracts",
+      "id": "a-lookup-times-out"
     },
     {
       "topic": "Handing off an unresolved case",
@@ -43,7 +44,8 @@
       "answer": 0,
       "reason": "The reviewer needs both what is known and what to reconcile before another payment action. Record the source of each material fact. A transcript fragment or an unsupported success claim can cause duplicate work.",
       "variant": "A later confirmed payment record changes the status of the unresolved action and should be included in the handoff.",
-      "module": "case-management"
+      "module": "case-management",
+      "id": "handing-off-an-unresolved-case"
     },
     {
       "topic": "Designing a code-review rubric",
@@ -56,7 +58,8 @@
       "answer": 1,
       "reason": "A useful criterion ties a triggering input to an observable contradiction. Test both true issues and benign examples to see whether the change reduces noise while retaining meaningful findings.",
       "variant": "If the evidence is correct but the severity is wrong, tune the severity rule separately.",
-      "module": "prompt-contracts"
+      "module": "prompt-contracts",
+      "id": "designing-a-code-review-rubric"
     }
   ],
   "introduction": "Study for Claude Certified Architect – Foundations by tracing what happens after Claude proposes a tool call. Use a single customer support workflow: identify the customer, select a permitted tool, read its result and decide whether the task is complete. Then change one assumption at a time.",
@@ -70,15 +73,17 @@
     "slug": "exam-cost-registration-and-scenarios",
     "published": "2026-12-01",
     "title": "Claude Certified Architect Foundations exam cost, registration and scenarios",
-    "summary": "Find the CCAR-F fee and booking steps, then practice keeping actor, permission and evidence straight across the multiple questions that share an exam scenario.",
+    "summary": "Anthropic lists a US$125 fee for CCAR-F. The November 2026 Foundations exam has 60 items in 120 minutes, drawn from four of six scenario families. Register through the Anthropic Partner Academy.",
     "facts": [
       {
+        "id": "exam-fee-and-booking",
         "question": "What does the Foundations exam cost and where do I register?",
         "answer": "The guide lists US$125. Start from Architect – Foundations in the Anthropic Partner Academy, confirm the exam profile, and continue to Pearson for the appointment and checkout. Check the amount shown for your account.",
         "sourceLabel": "Anthropic Foundations guide and registration instructions",
         "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf"
       },
       {
+        "id": "scenario-format",
         "question": "What is the scenario format?",
         "answer": "The November 2026 CCAR-F guide specifies 60 items in 120 minutes, with four scenario families selected from six. Each item tells you how many responses to select. The passing scaled score is 720 on a 100–1,000 scale.",
         "sourceLabel": "Anthropic Foundations exam details",
@@ -108,6 +113,12 @@
       "title": "Change one fact and decide what survives",
       "prompt": "The supervisor approved a replacement for order A. During the conversation the customer corrects the order number to B. The delivery address matches. What may the agent carry forward?",
       "answer": "The customer’s request and the conversation history remain useful. Look up B, verify the item and obtain approval bound to B before submitting a replacement. A matching address does not transfer authorization from one order to another."
-    }
+    },
+    "reviewed": "2026-12-01",
+    "scope": "Fee in US dollars. Confirm the price for your account and testing location at checkout.",
+    "leadSources": [
+      "exam-fee-and-booking",
+      "scenario-format"
+    ]
   }
 }

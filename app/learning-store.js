@@ -193,8 +193,15 @@ export function createLearningStore({ run, one, all, transaction }) {
       );
       if (row.count > 30) throw new Problem(429, 'Too many attempts. Try again in 15 minutes.');
     },
-    complete(learner, course, mod) {
-      run('INSERT OR IGNORE INTO completions VALUES (?,?,?)', learner, course, mod);
+    complete(learner, course, mod, onFirst) {
+      const insert = () => run('INSERT OR IGNORE INTO completions VALUES (?,?,?)', learner, course, mod);
+      if (!onFirst) { insert(); return; }
+      const first = transaction(() => {
+        const previous = one('SELECT 1 FROM completions WHERE learner=? AND course=? LIMIT 1', learner, course);
+        insert();
+        return !previous;
+      });
+      if (first) onFirst();
     },
     progress(learner) {
       return transaction(() => {
@@ -208,8 +215,9 @@ export function createLearningStore({ run, one, all, transaction }) {
         return { completions, attempts };
       });
     },
-    start(learner, course, kind, entry) {
-      return transaction(() => {
+    start(learner, course, kind, entry, onCreate) {
+      let created = false;
+      const attemptId = transaction(() => {
         const now = Date.now();
         expire(learner, now);
         const ongoing = one(
@@ -246,8 +254,11 @@ export function createLearningStore({ run, one, all, transaction }) {
           kind === 'exam' ? now + entry.minutes * 60000 : null,
           questions.filter(question => !question.unscored).length,
         );
+        created = true;
         return id;
       });
+      if (created) onCreate?.();
+      return attemptId;
     },
     attempt(id, learner, change) {
       return transaction(() => {

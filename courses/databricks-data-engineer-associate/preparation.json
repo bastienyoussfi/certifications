@@ -30,7 +30,8 @@
       "answer": 0,
       "reason": "Discovery can correctly identify both files as new while their contents describe the same business event. Decide how late corrections and duplicates should update the target, then enforce that rule using the event key.",
       "variant": "If two equal-valued events have different genuine IDs, keep both. Deduplicating on amount alone would lose valid facts.",
-      "module": "incremental-ingestion"
+      "module": "incremental-ingestion",
+      "id": "distinguishing-files-from-business-events"
     },
     {
       "topic": "Recovering a failed task",
@@ -43,7 +44,8 @@
       "answer": 1,
       "reason": "Find the failed task and its dependencies, verify the input it will read, then choose the smallest safe repair. Re-running successful writes unnecessarily can add work or duplicate effects in a poorly designed target.",
       "variant": "If upstream output was incorrect, repairing only the downstream transformation would propagate that error.",
-      "module": "lakeflow-jobs"
+      "module": "lakeflow-jobs",
+      "id": "recovering-a-failed-task"
     },
     {
       "topic": "A job cannot read one table",
@@ -56,7 +58,8 @@
       "answer": 2,
       "reason": "The evidence points to authorization for that identity and object. Verify its existing USE privileges and grant the missing read privilege. A larger cluster does not confer access.",
       "variant": "If the identity already had the required privileges, confirm the fully qualified object and the identity actually used by the scheduled run.",
-      "module": "access-control"
+      "module": "access-control",
+      "id": "a-job-cannot-read-one-table"
     }
   ],
   "introduction": "Prepare for the Databricks Data Engineer Associate exam by following one dataset from arriving files to a governed table. Build a small repeatable pipeline, run it twice, and explain what changed on the second run. Then introduce a late file or a failed task and practice recovery.",
@@ -70,21 +73,24 @@
     "slug": "exam-cost-passing-score-and-timing",
     "published": "2026-12-01",
     "title": "Databricks Data Engineer Associate exam cost, passing score and timing",
-    "summary": "Check the Databricks fee and published scoring policy, budget time for unscored items and use a small incremental-load exercise to find your weakest pipeline decision.",
+    "summary": "Databricks lists US$200 plus applicable tax for Data Engineer Associate. The exam allows 90 minutes for 45 scored questions and up to 10 extra unscored items. Databricks does not publish a passing score.",
     "facts": [
       {
+        "id": "exam-fee-and-format",
         "question": "What is the exam fee and how many questions are there?",
         "answer": "The guide lists US$200 plus applicable taxes, 90 minutes, 45 scored multiple-choice questions and up to 10 additional unidentified unscored items. The time limit already accounts for those extra items.",
         "sourceLabel": "Databricks exam guide",
         "url": "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Engineer-Associate-Exam-Guide-August-2026.pdf"
       },
       {
+        "id": "passing-score",
         "question": "What percentage do I need to pass?",
         "answer": "Databricks does not publish a passing score for this exam. It sets the threshold statistically and may change it as the exam is updated. Use the provider’s current FAQ when checking a percentage quoted by a practice site.",
         "sourceLabel": "Databricks passing-score FAQ",
         "url": "https://www.databricks.com/learn/certification/data-engineer-associate"
       },
       {
+        "id": "pipeline-objectives",
         "question": "Which pipeline skills should I rehearse together?",
         "answer": "The guide assigns 21% to ingestion and loading and 22% to transformation and modeling. Use the same input files for both tasks so you can explain where duplicate handling belongs.",
         "sourceLabel": "Databricks skills outline",
@@ -114,6 +120,12 @@
       "title": "Set a timing checkpoint when the total varies",
       "prompt": "You reserve ten of the 90 minutes for review. How should the first-pass pace change if your practice paper shows 55 items instead of 45?",
       "answer": "You have 80 minutes for the first pass. That is about 1 minute 27 seconds per item for 55 items, or 1 minute 47 seconds for 45. Use the displayed total to set your pace and treat every item as scored while answering."
-    }
+    },
+    "reviewed": "2026-12-01",
+    "scope": "Databricks fee in US dollars, before applicable local taxes.",
+    "leadSources": [
+      "exam-fee-and-format",
+      "passing-score"
+    ]
   }
 }

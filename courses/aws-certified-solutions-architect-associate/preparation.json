@@ -30,7 +30,8 @@
       "answer": 1,
       "reason": "A consumer can fail after committing the charge. The payment operation must recognize the same logical order and return the earlier result or prevent another commit. Longer timeouts reduce some overlaps but cannot eliminate this failure.",
       "variant": "If the first call's outcome is uncertain, reconcile against the payment record before issuing a new operation.",
-      "module": "queue-and-workflow"
+      "module": "queue-and-workflow",
+      "id": "the-lost-acknowledgment"
     },
     {
       "topic": "Recovering a deleted row",
@@ -43,7 +44,8 @@
       "answer": 2,
       "reason": "Replication can copy the deletion to the standby. A historical recovery point lets the operator recover the earlier rows and reconcile subsequent legitimate changes.",
       "variant": "If the only failure were loss of the active instance, the availability design would address a different requirement.",
-      "module": "recovery-design"
+      "module": "recovery-design",
+      "id": "recovering-a-deleted-row"
     },
     {
       "topic": "Offloading read traffic",
@@ -56,7 +58,8 @@
       "answer": 0,
       "reason": "A read replica can offload suitable reads. Monitor replication lag against the application's tolerance. The premise gives no reason to split write ownership or put active database storage in an archive.",
       "variant": "A read immediately following a purchase may still need the primary if it must reflect that write.",
-      "module": "database-performance"
+      "module": "database-performance",
+      "id": "offloading-read-traffic"
     }
   ],
   "introduction": "For SAA-C03, practice changing one constraint in a working AWS design. A queue helps when work can wait. A second Availability Zone helps when a zone fails. Neither choice alone proves you can restore yesterday's records. Explaining those differences is a better diagnostic than reciting an architecture diagram.",
@@ -70,15 +73,17 @@
     "slug": "exam-cost-time-and-passing-score",
     "published": "2026-12-01",
     "title": "SAA-C03 exam cost, time limit and passing score",
-    "summary": "Check the AWS Solutions Architect Associate fee and scoring, then rehearse a 130-minute paper with checkpoints and a recovery-design decision you can time yourself.",
+    "summary": "The AWS Solutions Architect Associate exam costs US$150 at the US list price and allows 130 minutes for 65 questions. The passing scaled score is 720 on a scale of 100 to 1,000.",
     "facts": [
       {
+        "id": "exam-cost-and-time",
         "question": "How much does the SAA-C03 exam cost?",
         "answer": "AWS lists US$150 for the Associate exam. Check your testing currency at registration. The exam allows 130 minutes for 65 questions.",
         "sourceLabel": "AWS Associate price and format",
         "url": "https://aws.amazon.com/certification/certified-solutions-architect-associate/"
       },
       {
+        "id": "passing-score",
         "question": "What score do I need to pass?",
         "answer": "AWS sets the passing scaled score at 720 on a scale of 100–1,000. Of the 65 questions, 50 are scored and 15 are unscored. The provider does not identify the unscored questions during the exam.",
         "sourceLabel": "AWS Associate scoring guide",
@@ -108,6 +113,12 @@
       "title": "Time one recovery decision",
       "prompt": "A batch runs every hour and takes 15 minutes. Its last completed checkpoint is at 09:00 and the system fails at 09:52. The owner permits ten minutes of lost work. Does a faster restore solve the requirement?",
       "answer": "The checkpoint is 52 minutes old. Faster restoration can shorten the outage but cannot recover the missing writes. Look for a design that captures changes frequently enough, then test restore time separately against the downtime target."
-    }
+    },
+    "reviewed": "2026-12-01",
+    "scope": "US list price. Check your local currency and taxes when booking.",
+    "leadSources": [
+      "exam-cost-and-time",
+      "passing-score"
+    ]
   }
 }

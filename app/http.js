@@ -22,6 +22,7 @@ export function createApp({
   publicOrigin,
   trustedProxy,
   catalog = loadCatalog(),
+  recordMetric,
 } = {}) {
   const configured = publicOrigin ? new URL(publicOrigin) : null;
   if (
@@ -42,7 +43,7 @@ export function createApp({
       peer === trustedProxy && typeof forwarded === 'string' && isIP(forwarded) ? forwarded : peer;
     const response = await handleRequest(
       { method: req.method, url: req.url, headers: new Headers(req.headers), body: req },
-      { store, catalog, publicOrigin: configured?.origin, address, readAsset },
+      { store, catalog, publicOrigin: configured?.origin, address, readAsset, recordMetric },
     );
     res.writeHead(response.status, Object.fromEntries(response.headers));
     res.end(Buffer.from(await response.arrayBuffer()));

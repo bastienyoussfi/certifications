@@ -13,6 +13,24 @@ function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+// Reserve editorial IDs first so a legacy entry cannot take an existing link.
+function assignGuideIds(rows, fallback, file, reserved = []) {
+  const taken = new Set(reserved);
+  for (const row of rows.filter(row => row.id !== undefined)) {
+    assert(typeof row.id === 'string' && slug.test(row.id) && !taken.has(row.id),
+      'Invalid or duplicate guide section ID in ' + file + ': ' + row.id);
+    taken.add(row.id);
+  }
+  for (const [index, row] of rows.entries()) {
+    if (row.id !== undefined) continue;
+    const base = fallback(row, index);
+    let id = base;
+    for (let n = 2; taken.has(id); n++) id = base + '-' + n;
+    row.id = id;
+    taken.add(id);
+  }
+}
+
 function loadPreparation(folder, course) {
   const file = join(folder, 'preparation.json');
   if (!existsSync(file)) return undefined;
@@ -32,6 +50,15 @@ function loadPreparation(folder, course) {
       Number.isInteger(item.answer) && item.answer >= 0 && item.answer < item.options.length),
     'Invalid certification guide in ' + file);
   const brief = guide.examBrief;
+  assignGuideIds(guide.steps, step => step.module, file);
+  assignGuideIds(guide.cases, item => item.module, file);
+  for (const item of guide.cases) {
+    if (item.lessonSection === undefined) continue;
+    const lesson = course.modules.find(mod => mod.id === item.module);
+    const anchor = item.lessonSection;
+    assert(anchor && hasText(anchor.label) && slug.test(anchor.id) &&
+      new RegExp(`\\bid=(["'])${anchor.id}\\1`).test(lesson.body), 'Unknown worked example lesson section in ' + file);
+  }
   if (brief !== undefined) {
     assert(hasFields(brief, ['title', 'summary', 'slug', 'heading', 'intro']) &&
       slug.test(brief.slug) && !['study-plan', 'practice-questions'].includes(brief.slug) && validDate(brief.published) &&
@@ -40,7 +67,25 @@ function loadPreparation(folder, course) {
       Array.isArray(brief.steps) && brief.steps.length && brief.steps.every(step =>
         hasFields(step, ['heading', 'body']) && modules.has(step.module)) &&
       hasFields(brief.worked, ['title', 'prompt', 'answer']), 'Invalid exam brief in ' + file);
+    assignGuideIds(brief.steps, step => step.module, file);
+    const reserved = ['main', 'guide-title', 'related-guides', 'course-sources', 'study-exercise',
+      'worked-example', ...brief.steps.map(step => 'step-' + step.id)];
+    assignGuideIds(brief.facts, (_, i) => 'fact-' + (i + 1), file, reserved);
+    if (brief.leadSources !== undefined) {
+      assert(Array.isArray(brief.leadSources) && brief.leadSources.length &&
+        brief.leadSources.every(id => brief.facts.some(fact => fact.id === id)) &&
+        hasText(brief.scope) && validDate(brief.reviewed), 'Invalid exam brief lead sources in ' + file);
+    }
+    if (brief.image !== undefined) {
+      const { path, width, height, alt, caption } = brief.image ?? {};
+      assert(/^\/assets\/[a-z0-9-]+\.(?:png|webp|jpe?g)$/.test(path) && hasText(alt) && hasText(caption) &&
+        Number.isSafeInteger(width) && width > 0 && Number.isSafeInteger(height) && height > 0,
+        'Invalid exam brief illustration in ' + file);
+    }
   }
+  if (guide.editionGuide !== undefined) assert(hasText(guide.editionGuide?.label) &&
+    (guide.editionGuide.paperNote === undefined || hasText(guide.editionGuide.paperNote)) &&
+    brief?.facts.some(fact => fact.id === guide.editionGuide.target), 'Unknown edition guide section in ' + file);
   return guide;
 }
 

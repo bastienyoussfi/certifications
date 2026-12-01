@@ -30,7 +30,8 @@
       "answer": 0,
       "reason": "AWS operates the underlying infrastructure. The customer manages the guest OS on EC2, including arranging and verifying its patches even when an automation tool performs the work.",
       "variant": "Reconsider the division of work if the application runs in a managed compute service.",
-      "module": "responsibility"
+      "module": "responsibility",
+      "id": "patching-an-application-server"
     },
     {
       "topic": "Choosing a shared filesystem",
@@ -43,7 +44,8 @@
       "answer": 1,
       "reason": "EFS offers a shared file interface. An object API changes how the application accesses data. Giving different disks identical names does not synchronize their contents.",
       "variant": "If each consumer could retrieve immutable objects by key, evaluate S3 instead.",
-      "module": "storage"
+      "module": "storage",
+      "id": "choosing-a-shared-filesystem"
     },
     {
       "topic": "Finding a cost increase",
@@ -56,7 +58,8 @@
       "answer": 2,
       "reason": "A grouped historical view can isolate which service accounts for the change. A budget warns that a chosen threshold was reached. It does not by itself explain the increase.",
       "variant": "After identifying the affected service, decide whether a budget alert would help the owner catch a recurrence.",
-      "module": "billing-and-budgets"
+      "module": "billing-and-budgets",
+      "id": "finding-a-cost-increase"
     }
   ],
   "introduction": "Prepare for CLF-C02 by taking one small workload through a customer decision, an AWS service choice and a bill. A checkout site is enough. Ask who patches each layer, how demand changes over the day, and what evidence you would need to explain a cost increase.",
@@ -69,22 +72,25 @@
   "examBrief": {
     "slug": "exam-price-and-booking",
     "published": "2026-12-01",
-    "title": "AWS Cloud Practitioner CLF-C02 exam price and booking guide",
-    "summary": "Find the Cloud Practitioner fee, work out a first-attempt budget and use a short billing exercise to decide which CLF-C02 lessons to revisit before booking.",
+    "title": "CLF-C02 exam cost, timing and booking",
+    "summary": "AWS lists US$100 per CLF-C02 attempt, with 65 questions in 90 minutes. Check local pricing and compare the exam fee with optional study costs.",
     "facts": [
       {
+        "id": "exam-fee",
         "question": "What is the CLF-C02 exam price?",
         "answer": "AWS lists US$100 for one attempt. On the AWS credential page, choose “Schedule an exam,” sign in to your certification account and select CLF-C02. Choose a Pearson VUE test center or online proctoring. Check the testing currency and total before you pay.",
         "sourceLabel": "AWS Cloud Practitioner exam details",
         "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/"
       },
       {
+        "id": "exam-timing",
         "question": "How many questions fit into the appointment?",
         "answer": "The testing time is 90 minutes for 65 questions. If you set aside 12 minutes for review in a practice run, the remaining 78 minutes give you about 72 seconds per question.",
         "sourceLabel": "AWS timing and item count",
         "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/"
       },
       {
+        "id": "passing-score",
         "question": "What counts toward a pass?",
         "answer": "AWS scores 50 questions and includes 15 unidentified unscored ones. The passing standard is 700 on its scaled score. A raw mock percentage tells you which topics to revisit.",
         "sourceLabel": "AWS Cloud Practitioner scoring",
@@ -114,6 +120,18 @@
       "title": "Calculate a first-attempt budget",
       "prompt": "You have US$120 before local taxes, no voucher, and an optional US$35 practice subscription. Can you book a US$100 attempt and buy the subscription within that budget?",
       "answer": "The combined amount is US$135 before tax, US$15 above the budget. The exam alone leaves US$20 before tax. Take a free timed paper and use the missed objectives to decide whether that subscription would solve a particular gap."
+    },
+    "reviewed": "2026-12-01",
+    "scope": "US list price. Your testing location determines the currency and applicable taxes.",
+    "leadSources": [
+      "exam-fee"
+    ],
+    "image": {
+      "path": "/assets/clf-c02-exam-format.png",
+      "width": 1200,
+      "height": 630,
+      "alt": "An example CLF-C02 practice timeline gives 78 minutes for a first pass through 65 questions and 12 minutes for review.",
+      "caption": "With 12 minutes set aside for review, the first pass averages 72 seconds per question. Adjust the split after your first timed mock."
     }
   }
 }

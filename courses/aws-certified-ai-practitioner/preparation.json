@@ -30,7 +30,8 @@
       "answer": 1,
       "reason": "The defect is a stale fact. Verify which version was ingested, whether the right passage reached the prompt, and whether the answer is supported by it. A larger response budget and a new style leave the stale evidence in place.",
       "variant": "If the retrieved facts are current but the answer consistently uses the wrong format, test a prompt template and schema validation.",
-      "module": "foundation-model-design"
+      "module": "foundation-model-design",
+      "id": "updating-a-help-desk-assistant"
     },
     {
       "topic": "Measuring missed defects",
@@ -43,7 +44,8 @@
       "answer": 0,
       "reason": "The denominator for recall is every actual defect, so the result is 75%. The five false alarms affect precision and review workload. Accuracy additionally needs a count of the good parts correctly left alone.",
       "variant": "If reviewers ask how many flagged parts actually needed inspection, use the number of alerts as the denominator.",
-      "module": "ml-lifecycle"
+      "module": "ml-lifecycle",
+      "id": "measuring-missed-defects"
     },
     {
       "topic": "Approving a tool action",
@@ -56,7 +58,8 @@
       "answer": 2,
       "reason": "A good recommendation and permission to commit money are different facts. Check the traveler, itinerary and permitted action at execution time. Repeating the suggestion changes none of those facts.",
       "variant": "A read-only availability lookup can use its own narrowly scoped permission without granting purchase rights.",
-      "module": "generative-building-blocks"
+      "module": "generative-building-blocks",
+      "id": "approving-a-tool-action"
     }
   ],
   "introduction": "Start AIF-C01 by deciding which problems need a model at all. Then trace one generative application from input to verified output. That sequence gives Bedrock, evaluation metrics and governance a place in a design you can explain. It also exposes gaps that a list of AWS service names can hide.",
@@ -70,21 +73,24 @@
     "slug": "exam-cost-format-and-syllabus",
     "published": "2026-12-01",
     "title": "AWS AI Practitioner AIF-C01 exam cost, format and syllabus",
-    "summary": "Budget for the AWS AI Practitioner exam, see how its five domains are weighted and use a support-ticket example to distinguish retrieval, tuning and evaluation.",
+    "summary": "The AWS Certified AI Practitioner exam costs US$100 at the US list price and has 65 questions in 90 minutes. AWS scores 50 questions and sets the passing scaled score at 700.",
     "facts": [
       {
+        "id": "exam-cost",
         "question": "How much does AIF-C01 cost?",
         "answer": "AWS lists the exam at US$100. The appointment is 90 minutes of testing for 65 questions. Check the checkout amount in your testing currency.",
         "sourceLabel": "AWS exam price and format",
         "url": "https://aws.amazon.com/certification/certified-ai-practitioner/"
       },
       {
+        "id": "exam-scoring",
         "question": "How is the exam scored?",
         "answer": "AWS scores 50 items and mixes in 15 unscored items. The passing scaled score is 700 on a 100–1,000 scale. Answer each item, since the exam does not identify which ones count.",
         "sourceLabel": "AWS scoring guide",
         "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
       },
       {
+        "id": "topic-weights",
         "question": "Which topics carry the most weight?",
         "answer": "Foundation model applications account for 28% of scored content, generative AI fundamentals 24%, and AI and ML fundamentals 20%. Responsible AI and security, compliance and governance each account for 14%.",
         "sourceLabel": "AWS domain weights",
@@ -114,6 +120,12 @@
       "title": "Work out what a headline accuracy number hides",
       "prompt": "In a practice review, the assistant answers 85 of 90 English tickets and 5 of 10 Spanish tickets correctly. What would you show the owner before expanding the rollout?",
       "answer": "Overall accuracy is 90 out of 100. The two slices are about 94% and 50%. Show the sample sizes, review the Spanish failures for retrieval and language quality, and collect more examples before drawing a conclusion about that group."
-    }
+    },
+    "reviewed": "2026-12-01",
+    "scope": "US list price. Check your local currency and taxes when booking.",
+    "leadSources": [
+      "exam-cost",
+      "exam-scoring"
+    ]
   }
 }

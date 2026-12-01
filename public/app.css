@@ -873,6 +873,10 @@ progress::-moz-progress-bar {
   color: var(--violet);
   border-color: var(--violet);
 }
+.contents a[aria-current] span,
+.contents a:hover span {
+  color: var(--accent-ink);
+}
 .prose {
   line-height: 1.72;
   color: var(--body);
@@ -1002,7 +1006,13 @@ progress::-moz-progress-bar {
   border-radius: 6px;
   overflow: hidden;
 }
+.shot picture {
+  display: block;
+}
 .shot img {
+  /* Keep the original frame for candidates rounded to a whole pixel. */
+  aspect-ratio: attr(width type(<number>)) / attr(height type(<number>));
+  object-fit: contain;
   height: auto;
   display: block;
   max-width: 100%;
@@ -1689,30 +1699,7 @@ progress::-moz-progress-bar {
   cursor: default;
 }
 
-/* Paint placeholders on the elements that own the final layout. */
-[data-page-loading] main,
-[data-page-loading] main * {
-  color: transparent !important;
-  text-decoration-color: transparent !important;
-}
-[data-page-loading] main svg {
-  opacity: 0;
-}
-[data-page-loading] main :is(h1, h2, h3, h4, p, legend, li, th, td, figcaption,
-    pre, .catalog-filters label span, .eyebrow, .course-kicker, .crumbs span, .count-note, .metric div > *,
-    .group-label, .module-list a > span, .progress-label, .plan-body span,
-    .inline-meta, .source-list strong, .source-list small, .source-list b,
-    .breakdown span, .breakdown b, .score-panel > strong, .review summary > span,
-    .feedback, .guest-note span, .auth-form label, .auth-form small, .completion strong,
-    a:not(:has(strong, small, img)), .option > span, .plan-body small) {
-  background-image: linear-gradient(to bottom,
-    transparent 18%, var(--skeleton) 18% 80%, transparent 80%);
-  background-size: min(100%, 52ch) 1lh;
-  background-repeat: repeat-y;
-  background-origin: content-box;
-  background-clip: content-box;
-}
-[data-page-loading] main :is(.button, button, input, select, .timer, progress),
+/* Each pending control or image keeps its dimensions and its accessible name. */
 [data-navigating],
 [data-navigating]:hover {
   background: var(--skeleton) !important;

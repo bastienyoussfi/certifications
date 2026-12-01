@@ -11,6 +11,9 @@ export class StrataStorage extends DurableObject {
     super(ctx, env);
     const { sql } = ctx.storage;
     sql.exec(schema);
+    if (env.LEARNING_METRICS) this.recordMetric = ({ event, source, target, referral }) =>
+      // Analytics Engine limits the sampling index to 96 bytes. Catalog paths are ASCII.
+      env.LEARNING_METRICS.writeDataPoint({ indexes: [source.slice(0, 96)], blobs: [event, source, target, referral ?? 'unattributed'] });
     this.store = createLearningStore({
       run: (statement, ...params) => sql.exec(statement, ...params),
       one: (statement, ...params) => sql.exec(statement, ...params).toArray()[0],
@@ -24,6 +27,7 @@ export class StrataStorage extends DurableObject {
     return handleRequest(request, {
       store: this.store,
       catalog,
+      recordMetric: this.recordMetric,
       publicOrigin: url.origin,
       canonicalOrigin: url.hostname === 'strata.bastienyoussfi.workers.dev' ? 'https://' + primaryDomain : undefined,
       address: request.headers.get('CF-Connecting-IP') ?? 'unknown',

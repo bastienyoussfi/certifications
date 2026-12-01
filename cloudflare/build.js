@@ -12,7 +12,7 @@ mkdirSync(join(assets, 'screenshots'), { recursive: true });
 
 // Wrangler bundles this into the server module. Only the public subdirectory is served.
 writeFileSync(join(output, 'catalog.json'), JSON.stringify([...catalog]));
-for (const name of ['app.css', 'mark.svg', 'study.js']) {
+for (const name of ['app.css', 'mark.svg', 'study.js', 'learning-metrics.js', 'clf-c02-exam-format.png']) {
   copyFileSync(join(root, 'public', name), join(assets, 'assets', name));
 }
 writeFileSync(join(assets, 'assets/ribbon.svg'), ribbon);
@@ -21,7 +21,8 @@ copyFileSync(join(root, 'cloudflare/_headers'), join(assets, '_headers'));
 const images = new Set();
 for (const course of catalog.values()) {
   for (const lesson of course.modules) {
-    for (const [, name] of lesson.body.matchAll(/["']\/screenshots\/([\w-]+\.(?:png|webp))["']/g)) {
+    // Include both ordinary image URLs and width-described srcset candidates.
+    for (const [, name] of lesson.body.matchAll(/\/screenshots\/([\w-]+\.(?:png|webp))(?=["'\s,])/g)) {
       images.add(name);
     }
   }
