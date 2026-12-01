@@ -1,0 +1,31 @@
+<h2 id="task-3-1">Connect release inventory to an advisory</h2>
+<p>The dependency graph draws on supported manifests, lockfiles and submitted build-time dependencies. A manifest can declare a range while a lockfile records a resolved version. A transitive package arrives through another package. To locate its owner, follow the path from the application through its direct dependency. An exported SPDX SBOM describes the inventory at a revision. Preserve its relationship to the built and deployed artifact.</p>
+<p>Dependabot alerts match known advisories to the graph. Security updates can propose a fixed version for an alert. Version updates keep configured dependencies current on a schedule. Dependency review evaluates the change introduced by a pull request, including applicable vulnerabilities or license restrictions. Decide which check to require on the target branch. Group related updates where they can be tested and rolled back together.</p>
+<p>When update automation cannot reach a private registry, verify its scoped registry access. Review advisory severity and EPSS together with runtime impact. Security integrations can notify an owning team through a webhook. Use its alert identifier to reconcile current state before opening another ticket. Audit auto-dismiss rules for scope and sample their decisions.</p>
+<h2>Set a release criterion</h2>
+<p>Suppose the team requires review of newly introduced high or critical vulnerabilities. Set the dependency review action’s fail-on-severity threshold to high and require its check on the target branch. A pull request that updates only documentation should have no new dependency finding. Use the default-branch alerts to investigate packages already present before that pull request.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>An SBOM lists an affected library, but the service owner remembers upgrading it. How could both observations be true?</p>
+<details><summary>Check your reasoning</summary><p>Compare the inventory’s revision with the release currently deployed. Inspect the resolved graph for other parents that still require an affected version.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>An internal build resolves packages that the checked-in manifest does not describe. How can reviewers gain reliable visibility?</p>
+<details><summary>Check your reasoning</summary><p>Submit dependency snapshots from the trusted build, verify the expected versions and relationships appear in the graph and tie the record to the correct revision.</p></details></section>
+<h2 id="local-lab">Trace a package in a release inventory</h2>
+<p>Save the following as inventory.py and run python3 inventory.py. The abbreviated SPDX records contain synthetic packages. The advisory names one specific affected version. Predict which relationship leads to the match.</p>
+<pre><code>packages = {
+    &quot;SPDXRef-Store&quot;: (&quot;store&quot;, &quot;1.0&quot;),
+    &quot;SPDXRef-Receipt&quot;: (&quot;receipt&quot;, &quot;2.3&quot;),
+    &quot;SPDXRef-Format&quot;: (&quot;format&quot;, &quot;1.4&quot;),
+}
+relationships = [
+    (&quot;SPDXRef-Store&quot;, &quot;DEPENDS_ON&quot;, &quot;SPDXRef-Receipt&quot;),
+    (&quot;SPDXRef-Receipt&quot;, &quot;DEPENDS_ON&quot;, &quot;SPDXRef-Format&quot;),
+]
+affected = {(&quot;format&quot;, &quot;1.4&quot;)}
+for parent, relation, child in relationships:
+    if relation == &quot;DEPENDS_ON&quot; and packages[child] in affected:
+        name, version = packages[child]
+        print(f&quot;{packages[parent][0]} depends on affected {name} {version}&quot;)</code></pre>
+<details><summary>Check your output</summary><p>Expected output: receipt depends on affected format 1.4. The store depends on format through receipt. Change format to version 1.5 and rerun. The empty result addresses this single advisory match. Establish which inventory belongs to the deployed release before closing its ticket.</p></details>
+<p><a href="https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-graph">GitHub dependency graph</a> · <a href="https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-dependency-review-action">Configure dependency review</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500">GH-500 skills outline</a></p>
+<p>Related lesson in GitHub Actions. <a href="/courses/github-actions/modules/release-trust">Verify authority and provenance before deployment</a>.</p>

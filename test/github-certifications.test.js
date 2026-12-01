@@ -5,6 +5,7 @@ import { loadCatalog } from '../app/catalog.js';
 const catalog = loadCatalog();
 
 for (const [id, domainCounts] of [
+  ['github-advanced-security', [9, 9, 9, 7, 9, 7]],
   ['github-copilot', [8, 14, 7, 7, 7, 7]],
   ['github-administration', [9, 7, 15, 12, 7]],
 ]) {

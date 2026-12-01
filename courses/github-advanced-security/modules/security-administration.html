@@ -1,0 +1,31 @@
+<h2 id="task-6-1">Measure rollout intent and analysis health separately</h2>
+<p>Inventory the repositories in scope by owner, visibility, GitHub deployment and eligibility. Check licensing and version support for private code and GitHub Enterprise Server. Pilot the configuration across representative languages and build systems, including one difficult build. Review actual analysis results before expanding. A default for new repositories and an enforced configuration for an existing estate address different rollout problems.</p>
+<p>Use security managers or scoped roles for delegated oversight and apply least privilege to alert access and integrations. Define who approves exceptions and how they expire. Keep audit evidence for configuration changes. For automation, inventory with pagination, apply the intended configuration to eligible repositories, record failures and re-read resulting settings. Check the latest successful scan separately.</p>
+<p>Compare billing reports for the relevant security product and eligible active committers with your repository inventory. Counting enabled repositories shows how broadly a feature is enabled. Use the billing report to estimate cost. Reconcile policy exceptions, unsupported environments and actual usage with the organization owner.</p>
+<h2>Plan a staged change</h2>
+<p>Select one public service, one eligible private service and one multi-language build for a pilot. Record each repository’s current settings and last successful analysis. Apply the configuration, check the per-repository attachment result, then compare the next scan against the baseline. Before widening the rollout, record which failures require a configuration change and which require the build owner.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>Eight repositories are configured, six have a recent successful scan and two failed yesterday. How should a rollout owner report coverage?</p>
+<details><summary>Check your reasoning</summary><p>Report eight configured and six with verified current analysis out of eight in scope. Assign the two failed scans to their owners. Keep them in the denominator while they are repaired.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A new private repository received the expected default, but an older repository did not. What should the administrator do?</p>
+<details><summary>Check your reasoning</summary><p>Inspect configuration attachment and eligibility for the older repository. Apply the approved configuration to the existing scope and confirm the resulting feature status and scan health.</p></details></section>
+<h2 id="local-lab">Reconcile scan coverage</h2>
+<p>Save this as coverage.py and run python3 coverage.py. Each row represents an in-scope repository. The final field records the status for the expected revision. Predict both coverage fractions before you run it.</p>
+<pre><code>repositories = [
+    (&quot;store&quot;, True, &quot;success&quot;),
+    (&quot;ledger&quot;, True, &quot;failed&quot;),
+    (&quot;reports&quot;, False, &quot;missing&quot;),
+    (&quot;mobile&quot;, True, &quot;stale&quot;),
+]
+configured = sum(enabled for _, enabled, _ in repositories)
+current = sum(enabled and status == &quot;success&quot;
+              for _, enabled, status in repositories)
+print(f&quot;Configured: {configured}/{len(repositories)}&quot;)
+print(f&quot;Current successful scan: {current}/{len(repositories)}&quot;)
+for name, enabled, status in repositories:
+    if not enabled or status != &quot;success&quot;:
+        print(name, status)</code></pre>
+<details><summary>Check your output</summary><p>Expected lines: Configured: 3/4, Current successful scan: 1/4, ledger failed, reports missing, mobile stale. Repairing ledger’s failed analysis moves current coverage to 2/4 while configured coverage stays at 3/4. The stale result does not cover the expected revision.</p></details>
+<p><a href="https://docs.github.com/en/code-security/concepts/security-at-scale/organization-security">GitHub security configurations</a> · <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500">GH-500 skills outline</a></p>
+<p>Related lesson in GitHub Administration. <a href="/courses/github-administration/modules/enterprise-usage">Explain a bill and assemble an audit trail</a>.</p>

@@ -1,0 +1,140 @@
+{
+  "label": "GH-500",
+  "published": "2026-12-01",
+  "summary": "Prepare for GH-500 with a six-domain study map. Trace credentials, dependency alerts and scan results from first detection to verified remediation.",
+  "introduction": "Start with a change to an application you maintain. Follow it from a developer push to a pull request, a default-branch scan and the security team’s weekly review. At each step, identify who sees the evidence and who can act on it.",
+  "startingPoint": "Begin with the objective map, then try the first case in the security ecosystem lesson. Write down what evidence would change your answer before you open the worked solution.",
+  "schedule": "In your first two sessions, trace the controls and work through the inventory lab. In the next two, investigate code analysis, alert ownership and coverage. Take Release readiness under the 100-minute limit. Revisit the lessons behind your missed items before sitting Portfolio review.",
+  "resources": "Use the dated Microsoft Learn outline for exam scope and GitHub documentation for product behavior. The resources page also links to the provider’s exam page and two official learning paths.",
+  "review": "For each missed decision, write down the evidence available, the person who can act and the observation that would confirm the fix. On the second paper, check whether you still confuse a successful configuration change with a successful scan.",
+  "practiceIntro": "Work through three GH-500 decisions about credential revocation, release inventory and scan coverage. Check your reasoning and try each follow-up.",
+  "steps": [
+    {
+      "module": "secret-protection",
+      "title": "Respond to a credential alert",
+      "body": "Write the handoff from the repository owner to the credential issuer. Keep the token value out of tickets and name the evidence you expect back."
+    },
+    {
+      "module": "dependency-review",
+      "title": "Trace an affected component",
+      "body": "Run the inventory exercise. Record the version and dependency path, then identify the additional evidence needed to connect the inventory to a deployment."
+    },
+    {
+      "module": "security-administration",
+      "title": "Measure scan coverage",
+      "body": "Run the coverage exercise. Explain the denominator and assign a different follow-up to a failed scan and a disabled configuration."
+    }
+  ],
+  "cases": [
+    {
+      "module": "secret-protection",
+      "topic": "Credential response",
+      "question": "An on-call engineer removes a credential from a file and asks you to resolve the alert. Which evidence would support that decision?",
+      "options": [
+        "A smaller diff in the corrected file",
+        "Confirmation from the issuer that the exposed credential has been revoked, with the replacement stored safely",
+        "An empty list of open pull requests"
+      ],
+      "answer": 1,
+      "reason": "Removing the current reference leaves earlier copies and the credential’s authority to address. The issuer controls that authority.",
+      "variant": "If the issuer cannot determine validity, investigate promptly and keep the status open until you can document the outcome.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "dependency-review",
+      "topic": "Dependency evidence",
+      "question": "Last week’s SBOM includes an affected library. What should the deployment owner check first?",
+      "options": [
+        "Which release produced that inventory and which release is deployed",
+        "How many packages the organization uses",
+        "Whether the main branch has a protection rule"
+      ],
+      "answer": 0,
+      "reason": "An inventory is tied to a revision. The link to the deployed artifact determines whether that inventory describes the running service.",
+      "variant": "If the affected package is transitive, trace the parent dependency and evaluate a compatible upgrade.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "security-administration",
+      "topic": "Analysis coverage",
+      "question": "All eight repositories have a configuration attached. Only six have current successful scans. What should you report?",
+      "options": [
+        "Eight successful analyses",
+        "Two clean repositories",
+        "Eight configured and six with current successful analysis"
+      ],
+      "answer": 2,
+      "reason": "Configuration and observed analysis answer different questions. Investigate the two gaps before interpreting alert counts.",
+      "variant": "If a ninth repository enters the program, include it in the denominator even while onboarding is pending.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-01",
+    "reviewed": "2026-12-01",
+    "title": "GH-500 exam format, objectives and practice timing",
+    "summary": "GitHub Advanced Security gives candidates 100 minutes for the official assessment. Each independent practice paper here has 50 scored items and a 100-minute limit.",
+    "scope": "English July 2026 skills outline. The practice question count is specific to this course.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How much time does GH-500 allow?",
+        "answer": "Microsoft Learn lists 100 minutes for the assessment. Use the credential page for the current proctoring and scheduling options in your region.",
+        "sourceLabel": "Official credential page",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-advanced-security/"
+      },
+      {
+        "id": "exam-scope",
+        "question": "What does the current skills outline cover?",
+        "answer": "The July 2026 outline assigns 15–20% each to the security ecosystem, Secret Protection, supply chain security and security operations. Code Security and security administration each account for 10–15%. Each practice paper assigns nine questions to each of the four larger domains and seven to each of the other two.",
+        "sourceLabel": "Official skills outline",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500"
+      },
+      {
+        "id": "study-focus",
+        "question": "How should I practice triage across security products?",
+        "answer": "For each case, identify the detection source, the owner of the affected asset and the evidence required to close the alert. Practice this for a credential, a dependency and a code finding.",
+        "sourceLabel": "Exam objectives",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500"
+      }
+    ],
+    "heading": "Rehearse the decisions on the outline",
+    "intro": "Start with a change to an application you maintain. Follow it from a developer push to a pull request, a default-branch scan and the security team’s weekly review. At each step, identify who sees the evidence and who can act on it.",
+    "steps": [
+      {
+        "module": "secret-protection",
+        "heading": "Respond to a credential alert",
+        "body": "Write the handoff from the repository owner to the credential issuer. Keep the token value out of tickets and name the evidence you expect back."
+      },
+      {
+        "module": "dependency-review",
+        "heading": "Trace an affected component",
+        "body": "Run the inventory exercise. Record the version and dependency path, then identify the additional evidence needed to connect the inventory to a deployment."
+      },
+      {
+        "module": "security-administration",
+        "heading": "Measure scan coverage",
+        "body": "Run the coverage exercise. Explain the denominator and assign a different follow-up to a failed scan and a disabled configuration."
+      }
+    ],
+    "worked": {
+      "title": "Challenge a coverage claim",
+      "prompt": "A dashboard lists no open findings in a service that moved its build to a new runner. What do you check before reporting a clean scan?",
+      "answer": "Check the latest successful analysis for the expected language, tool, revision and branch. Verify the report reached GitHub. Resolve any coverage gap before interpreting the count."
+    }
+  }
+}

@@ -1,0 +1,626 @@
+[
+  {
+    "q": "A team wants feedback when a supported credential is about to enter the remote repository. Which control fits?",
+    "o": [
+      "A merge-time dependency check",
+      "Push protection",
+      "A default-branch scan scheduled after the push"
+    ],
+    "a": 1,
+    "e": "Push protection evaluates supported patterns during a push.",
+    "task": "1.1",
+    "domain": "security-overview"
+  },
+  {
+    "q": "An alert points to an old commit. The referenced service still uses the credential. What should the service owner coordinate?",
+    "o": [
+      "Wait for the next scheduled code scan to invalidate the credential",
+      "Replace the credential in consumers and invalidate the exposed one promptly",
+      "Resolve the alert after removing the old reference"
+    ],
+    "a": 1,
+    "e": "A response must address both exposure and service continuity.",
+    "task": "2.1",
+    "domain": "secret-protection"
+  },
+  {
+    "q": "A reseller asks for a machine-readable list of components in a particular release. What should the maintainer supply?",
+    "o": [
+      "A release-linked SPDX SBOM",
+      "An organization-wide list of current dependency alerts",
+      "A manifest from the latest default branch regardless of release"
+    ],
+    "a": 0,
+    "e": "An SBOM inventories components and needs an identifiable release.",
+    "task": "3.1",
+    "domain": "dependency-review"
+  },
+  {
+    "q": "A compiled service needs a specific build in order to analyze generated source. Which setup offers explicit build control?",
+    "o": [
+      "A dependency graph submission for the generated files",
+      "An advanced CodeQL workflow",
+      "A default setup with an unrelated target language"
+    ],
+    "a": 1,
+    "e": "Advanced workflows let maintainers supply build steps relevant to extraction.",
+    "task": "4.1",
+    "domain": "code-analysis"
+  },
+  {
+    "q": "A GHSA lists an affected range and a patched release. What should the service owner compare them with?",
+    "o": [
+      "The package and resolved version in the affected release",
+      "The latest patch recommended for a different ecosystem",
+      "The version range in a manifest without checking what shipped"
+    ],
+    "a": 0,
+    "e": "Applicability depends on the component identity and the version that runs.",
+    "task": "5.1",
+    "domain": "remediation-operations"
+  },
+  {
+    "q": "A pilot spans Enterprise Cloud and Enterprise Server. What must be checked before promising identical features?",
+    "o": [
+      "Feature availability for the product, entitlement and installed server version",
+      "Whether the same repository template is installed on both",
+      "Whether the Cloud pilot completed without a workflow failure"
+    ],
+    "a": 0,
+    "e": "Deployment model and release can affect support and rollout options.",
+    "task": "6.1",
+    "domain": "security-administration"
+  },
+  {
+    "q": "Which organization view helps a security manager find repositories missing a feature?",
+    "o": [
+      "The list of repositories enrolled in a remediation campaign",
+      "Security overview coverage",
+      "The alert list filtered to critical findings"
+    ],
+    "a": 1,
+    "e": "Coverage aggregates feature adoption across repositories the viewer can access.",
+    "task": "1.1",
+    "domain": "security-overview"
+  },
+  {
+    "q": "A validity check returns unknown for an important credential. What disposition fits?",
+    "o": [
+      "Treat it as inactive until an active status appears",
+      "Record it as a false positive without contacting the owner",
+      "Keep investigating with the issuer and owner"
+    ],
+    "a": 2,
+    "e": "Unknown validity leaves the exposure unresolved.",
+    "task": "2.1",
+    "domain": "secret-protection"
+  },
+  {
+    "q": "The graph omits dependencies resolved only during a trusted build. What should the build owner provide?",
+    "o": [
+      "A repository topic identifying its package manager",
+      "A dependency snapshot submitted for that revision",
+      "Only the build’s exit status"
+    ],
+    "a": 1,
+    "e": "Dependency submission can add resolved dependencies absent from supported checked-in inputs.",
+    "task": "3.1",
+    "domain": "dependency-review"
+  },
+  {
+    "q": "A third-party analyzer is already required in external CI. How can its findings enter GitHub code scanning?",
+    "o": [
+      "Upload compatible SARIF for the intended revision and ref using authorized access",
+      "Upload the build’s console log as a code scanning result",
+      "Publish an SBOM under the same release tag"
+    ],
+    "a": 0,
+    "e": "SARIF conveys results and their context to GitHub code scanning.",
+    "task": "4.1",
+    "domain": "code-analysis"
+  },
+  {
+    "q": "A high-likelihood advisory affects a reachable customer-facing component. Which action is appropriate?",
+    "o": [
+      "Defer until the package’s author gives it a new severity rating",
+      "Order all findings strictly by disclosure date",
+      "Prioritize with its owner using likelihood, impact and deployment evidence"
+    ],
+    "a": 2,
+    "e": "Likelihood and confirmed exposure strengthen the case for urgent remediation.",
+    "task": "5.1",
+    "domain": "remediation-operations"
+  },
+  {
+    "q": "Security managers need organization-wide oversight but do not administer billing. What is the preferred starting point?",
+    "o": [
+      "A role granting the required security responsibilities",
+      "An organization owner grant for the entire incident team",
+      "A billing-manager role for every alert responder"
+    ],
+    "a": 0,
+    "e": "Delegated security roles support least privilege and accountability.",
+    "task": "6.1",
+    "domain": "security-administration"
+  },
+  {
+    "q": "A library advisory appears after the last merge. Which signal can reveal the existing affected component?",
+    "o": [
+      "The previous release’s passing analysis summary",
+      "A Dependabot alert against the current dependency graph",
+      "A dependency review of a PR with no package changes"
+    ],
+    "a": 1,
+    "e": "New advisory data can match a dependency already present in the graph.",
+    "task": "1.1",
+    "domain": "security-overview"
+  },
+  {
+    "q": "During a custom-pattern pilot, most matches are synthetic order identifiers. What should the team do before publication?",
+    "o": [
+      "Exclude the whole pilot project from future detection",
+      "Refine the pattern and rerun it against representative samples",
+      "Publish the pattern and route all matches as incidents"
+    ],
+    "a": 1,
+    "e": "Tuning based on reviewed examples improves signal quality.",
+    "task": "2.1",
+    "domain": "secret-protection"
+  },
+  {
+    "q": "A new package is acceptable for vulnerabilities but carries a license prohibited by policy. Where can the change be checked?",
+    "o": [
+      "Dependency review configured with license criteria",
+      "A scheduled version update after the merge",
+      "A security alert filter limited to critical advisories"
+    ],
+    "a": 0,
+    "e": "Dependency review can evaluate licenses in proposed dependency changes.",
+    "task": "3.1",
+    "domain": "dependency-review"
+  },
+  {
+    "q": "A repository contains two supported languages with different build requirements. How can its owner diagnose failures separately?",
+    "o": [
+      "Run identical extraction steps regardless of language support",
+      "Combine results without recording the language that failed",
+      "Run language-specific matrix jobs with suitable build steps"
+    ],
+    "a": 2,
+    "e": "Per-language jobs expose which extraction or build failed.",
+    "task": "4.1",
+    "domain": "code-analysis"
+  },
+  {
+    "q": "A campaign spans four teams and a shared deadline. Which measure best reflects progress?",
+    "o": [
+      "Verified fixes against the originally selected alert scope, with dispositions visible",
+      "The count of PRs opened during the campaign",
+      "The organization’s total closed alerts across all campaigns"
+    ],
+    "a": 0,
+    "e": "Progress needs a stable scope and evidence of resolution.",
+    "task": "5.1",
+    "domain": "remediation-operations"
+  },
+  {
+    "q": "An enforced security configuration is attached, yet a compiled service has no successful scan. What should the rollout owner record?",
+    "o": [
+      "Exempt from reporting until a new alert arrives",
+      "Configured with a scan-health gap requiring investigation",
+      "Covered because the repository accepted the configuration"
+    ],
+    "a": 1,
+    "e": "Policy state and operational evidence are distinct.",
+    "task": "6.1",
+    "domain": "security-administration"
+  },
+  {
+    "q": "A team needs to investigate a particular reported source-code path. Where should it start?",
+    "o": [
+      "The repository code scanning alert",
+      "The organization-wide count for that rule",
+      "A dependency snapshot of the same revision"
+    ],
+    "a": 0,
+    "e": "The alert contains rule, location and available analysis evidence.",
+    "task": "1.1",
+    "domain": "security-overview"
+  },
+  {
+    "q": "A provider notifies an owner about a supported token found in a public project. Which mechanism can explain direct provider involvement?",
+    "o": [
+      "Code scanning alert assignment",
+      "Dependabot ecosystem notifications",
+      "Secret scanning partner alerts"
+    ],
+    "a": 2,
+    "e": "GitHub can notify participating providers directly about supported secrets.",
+    "task": "2.1",
+    "domain": "secret-protection"
+  },
+  {
+    "q": "A security update cannot resolve a fixed transitive library because its immediate parent pins an old version. What should the owner investigate?",
+    "o": [
+      "A compatible parent update that permits the patched child",
+      "A shorter update schedule with the same constraints",
+      "A campaign that dismisses indirect dependencies"
+    ],
+    "a": 0,
+    "e": "The parent constraint can determine which child versions are installable.",
+    "task": "3.1",
+    "domain": "dependency-review"
+  },
+  {
+    "q": "A finding persists after a suggested patch. Which check should the reviewer make first?",
+    "o": [
+      "Verify the updated revision was analyzed and inspect the remaining rule evidence",
+      "Reopen the original suggestion without inspecting its target revision",
+      "Mark it resolved when the patch enters the merge queue"
+    ],
+    "a": 0,
+    "e": "The new revision and current finding reveal whether the change addressed the issue.",
+    "task": "4.1",
+    "domain": "code-analysis"
+  },
+  {
+    "q": "An exception reaches its expiry date and the affected dependency is still deployed. What should the owner do?",
+    "o": [
+      "Leave it dismissed until another scanner raises the alert",
+      "Close it because the review period has ended",
+      "Reassess risk and obtain a fresh authorized decision or remediate"
+    ],
+    "a": 2,
+    "e": "Expiry triggers review of current exposure and the outstanding obligation.",
+    "task": "5.1",
+    "domain": "remediation-operations"
+  },
+  {
+    "q": "A bulk configuration job processed only the first page of repositories. What correction supports a complete rollout?",
+    "o": [
+      "Compare only the count of successful API responses",
+      "Follow pagination and reconcile results with the intended inventory",
+      "Retry the same first-page request for each business unit"
+    ],
+    "a": 1,
+    "e": "An inventory operation must enumerate the whole scope.",
+    "task": "6.1",
+    "domain": "security-administration"
+  },
+  {
+    "q": "Which two observations describe different stages of prevention? Select two.",
+    "o": [
+      "An inventory export at the last production tag",
+      "A credential check during a push",
+      "A required dependency check before merge",
+      "A credential rotation audit after release"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "Each chosen control can intervene before the change proceeds to its next stage.",
+    "task": "1.1",
+    "domain": "security-overview"
+  },
+  {
+    "q": "A new private service should inherit the organization’s Secret Protection settings. What should the owner verify after onboarding?",
+    "o": [
+      "Successful public-repository onboarding in another organization",
+      "Eligibility, applied configuration and actual feature status",
+      "Presence of a configuration with the expected name"
+    ],
+    "a": 1,
+    "e": "A planned default is only part of evidence for actual enablement.",
+    "task": "2.1",
+    "domain": "secret-protection"
+  },
+  {
+    "q": "A team wants monthly maintenance updates even when no advisory exists. What should it configure?",
+    "o": [
+      "A weekly refresh of the SBOM",
+      "Only Dependabot security updates",
+      "Dependabot version updates with an appropriate schedule"
+    ],
+    "a": 2,
+    "e": "Version updates track new releases on the configured schedule.",
+    "task": "3.1",
+    "domain": "dependency-review"
+  },
+  {
+    "q": "A policy lead proposes extending a query suite organization-wide. Which pilot result informs the decision?",
+    "o": [
+      "One successful scan on a repository with no code in the target language",
+      "Added actionable findings, false positives and run-time cost on representative projects",
+      "The number of queries in the suite alone"
+    ],
+    "a": 1,
+    "e": "A suite change can improve detection while increasing triage and analysis cost.",
+    "task": "4.1",
+    "domain": "code-analysis"
+  },
+  {
+    "q": "A CVE and a CWE appear in the same report. How should the analyst interpret them?",
+    "o": [
+      "The CWE identifies the affected release and the CVE its fix",
+      "The two identifiers are alternate names for the same advisory",
+      "The CVE identifies a vulnerability and the CWE classifies the weakness"
+    ],
+    "a": 2,
+    "e": "A specific vulnerability and a weakness class serve different purposes.",
+    "task": "5.1",
+    "domain": "remediation-operations"
+  },
+  {
+    "q": "A team wants an exception to a central security rule for one legacy service. What belongs in its approval?",
+    "o": [
+      "A recurring calendar reminder without an accountable approver",
+      "Specific scope, responsible owner, compensating controls and an expiry",
+      "The team’s name without the affected rule or scope"
+    ],
+    "a": 1,
+    "e": "A bounded exception can be reviewed and withdrawn.",
+    "task": "6.1",
+    "domain": "security-administration"
+  },
+  {
+    "q": "An organization wants 12 teams to resolve a selected set of existing alerts by quarter end. What fits?",
+    "o": [
+      "A saved dashboard filter without issue owners",
+      "A security campaign with owners and a due date",
+      "An enterprise ruleset with no alert scope"
+    ],
+    "a": 1,
+    "e": "Campaigns coordinate remediation work across teams.",
+    "task": "1.1",
+    "domain": "security-overview"
+  },
+  {
+    "q": "A reviewer investigates an authorized exception request. Which details belong in the decision record? Select two.",
+    "o": [
+      "The business reason and bounded scope",
+      "The authorized reviewer and decision time",
+      "A copy of the value in the shared change log",
+      "The organization’s overall false-positive rate"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Scope and attribution make reviewed exceptions auditable without spreading secrets.",
+    "task": "2.1",
+    "domain": "secret-protection"
+  },
+  {
+    "q": "Two dependency findings have similar severity. Which evidence can refine triage? Select two.",
+    "o": [
+      "The order in which the advisories first appeared",
+      "Whether the affected component is deployed in a reachable service",
+      "EPSS where available for the relevant CVE",
+      "How long the repository has had dependency review enabled"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "Exposure and estimated exploitation likelihood add context to severity.",
+    "task": "3.1",
+    "domain": "dependency-review"
+  },
+  {
+    "q": "A code scanning report names a rule but provides no dataflow path. What is a sound next step?",
+    "o": [
+      "Treat a missing path as proof the configured rule cannot apply",
+      "Read the rule documentation and inspect the reported location",
+      "Require a dependency graph before reviewing any result"
+    ],
+    "a": 1,
+    "e": "Available evidence varies with the tool and rule.",
+    "task": "4.1",
+    "domain": "code-analysis"
+  },
+  {
+    "q": "A patch is merged into a release branch, but the service still runs an older artifact. Which status is accurate?",
+    "o": [
+      "The source fix exists and deployment verification remains open",
+      "Production remediation completed at the time of merge",
+      "The service no longer needs inventory tracking"
+    ],
+    "a": 0,
+    "e": "A source change and a deployed change are different pieces of evidence.",
+    "task": "5.1",
+    "domain": "remediation-operations"
+  },
+  {
+    "q": "An administrator is forecasting a security product’s license use. What source is most useful?",
+    "o": [
+      "The repository count multiplied by the number of teams",
+      "The product’s billing and active-committer usage reports for the relevant scope",
+      "The total number of available security checks"
+    ],
+    "a": 1,
+    "e": "Security licensing metrics and repository coverage count different things.",
+    "task": "6.1",
+    "domain": "security-administration"
+  },
+  {
+    "q": "An engineer can see alerts in a public project but cannot see the same tools in a private one. What should the owner check first?",
+    "o": [
+      "Product availability, repository configuration and the engineer’s access",
+      "Whether they run the same CI runner image",
+      "Whether they both use protected default branches"
+    ],
+    "a": 0,
+    "e": "Visibility, entitlement and permissions all affect the observed experience.",
+    "task": "1.1",
+    "domain": "security-overview"
+  },
+  {
+    "q": "Which information can an incident ticket safely use to coordinate work on an exposed credential?",
+    "o": [
+      "Alert link with restricted access, owner and revocation status",
+      "The complete value in a restricted ticket title",
+      "An example request containing the live authorization header"
+    ],
+    "a": 0,
+    "e": "A restricted reference and state support handoff without creating another exposure.",
+    "task": "2.1",
+    "domain": "secret-protection"
+  },
+  {
+    "q": "The same alert webhook is delivered twice. What should a ticket integration do?",
+    "o": [
+      "Create a fresh incident with every redelivery",
+      "Mark the alert resolved when the first event is acknowledged",
+      "Reconcile the stable alert identity and update the existing ticket"
+    ],
+    "a": 2,
+    "e": "Repeated delivery should preserve a single consistent work record.",
+    "task": "3.1",
+    "domain": "dependency-review"
+  },
+  {
+    "q": "Which two checks help diagnose a missing external scan? Select two.",
+    "o": [
+      "Whether the analyzer produced a valid report for the expected code",
+      "Whether the source branch has a successful unit-test run",
+      "Whether the service account can read a different repository",
+      "Whether the upload was accepted for the intended revision"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "Both report generation and ingestion must succeed.",
+    "task": "4.1",
+    "domain": "code-analysis"
+  },
+  {
+    "q": "What should an analyst sample after a new automatic dismissal rule is enabled?",
+    "o": [
+      "Dismissed findings and the evidence that each meets the policy",
+      "The aggregate decline in the open backlog",
+      "Only alerts retained by the rule"
+    ],
+    "a": 0,
+    "e": "Sampling dispositions checks whether the rule hides relevant findings.",
+    "task": "5.1",
+    "domain": "remediation-operations"
+  },
+  {
+    "q": "Which two checks belong in the acceptance criteria of a pilot rollout? Select two.",
+    "o": [
+      "The intended settings are attached to eligible repositories",
+      "The expected analysis succeeds on representative build types",
+      "The administrative API acknowledged the batch request",
+      "The rollout document lists every intended feature"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Effective configuration and working analysis establish different requirements.",
+    "task": "6.1",
+    "domain": "security-administration"
+  },
+  {
+    "q": "The team expects a credential scanner to find unsafe source-code flows. What should the maintainer configure for that goal?",
+    "o": [
+      "Secret validity checks for historically detected strings",
+      "A dependency manifest submission",
+      "Code scanning with a supported analyzer"
+    ],
+    "a": 2,
+    "e": "Static code analysis evaluates relevant source patterns and flows.",
+    "task": "1.1",
+    "domain": "security-overview"
+  },
+  {
+    "q": "A rule proposal would exclude an entire directory holding samples and live configuration. What evidence should guide the decision?",
+    "o": [
+      "Whether maintainers have excluded similar directory names elsewhere",
+      "Whether a narrower scope covers confirmed fixtures while retaining genuine detections",
+      "Whether the path produced the most alerts last week"
+    ],
+    "a": 1,
+    "e": "Exclusions affect future visibility and need a reviewed, justified scope.",
+    "task": "2.1",
+    "domain": "secret-protection"
+  },
+  {
+    "q": "An update bot can read public packages but fails to resolve an approved private dependency. What should its owner check?",
+    "o": [
+      "The developer’s own local package cache",
+      "The list of security campaign assignees",
+      "Scoped registry access for the update process"
+    ],
+    "a": 2,
+    "e": "Access to a private dependency source is a prerequisite for resolving the update.",
+    "task": "3.1",
+    "domain": "dependency-review"
+  },
+  {
+    "q": "Which two signals should an incident lead consider alongside advisory severity? Select two.",
+    "o": [
+      "Whether the affected path is reachable in production",
+      "The business impact on the affected service",
+      "The number of teams subscribed to notifications",
+      "The date the repository joined a campaign"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Exposure and impact help translate severity into an operational priority.",
+    "task": "5.1",
+    "domain": "remediation-operations"
+  },
+  {
+    "q": "A dashboard shows fewer alerts after three repositories left the reporting scope. What supports a valid comparison?",
+    "o": [
+      "Compare a consistent repository population and its scan coverage",
+      "Compare the latest totals grouped only by severity",
+      "Use the number of enabled rules as the denominator"
+    ],
+    "a": 0,
+    "e": "Scope and analysis coverage affect the count independently of remediation.",
+    "task": "1.1",
+    "domain": "security-overview"
+  },
+  {
+    "q": "The former on-call engineer still gets alert mail after a team change. What needs reviewing?",
+    "o": [
+      "The organization’s package registry credentials",
+      "The expiry policy for security campaigns",
+      "Alert access, subscriptions and the intended routing integration"
+    ],
+    "a": 2,
+    "e": "Recipients depend on access and notification routing.",
+    "task": "2.1",
+    "domain": "secret-protection"
+  },
+  {
+    "q": "An auto-dismiss rule was applied to a low-risk category. How should the policy owner check its continued fitness?",
+    "o": [
+      "Count every dismissal as a fixed deployment",
+      "Validate only by the drop in open alert volume",
+      "Sample its dispositions and revisit scope when dependency use changes"
+    ],
+    "a": 2,
+    "e": "A scoped policy can become inappropriate as runtime exposure changes.",
+    "task": "3.1",
+    "domain": "dependency-review"
+  },
+  {
+    "q": "The same prohibited dependency repeatedly enters through approved PRs. Which prevention change addresses the point of introduction?",
+    "o": [
+      "A broader scan after every quarterly release",
+      "An auto-dismiss rule for repeated advisories",
+      "Require a suitably configured dependency review check before merge"
+    ],
+    "a": 2,
+    "e": "A merge-time check can stop a recurring dependency change.",
+    "task": "5.1",
+    "domain": "remediation-operations"
+  }
+]

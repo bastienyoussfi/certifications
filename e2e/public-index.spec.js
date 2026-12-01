@@ -3,6 +3,7 @@ import { test } from './fixtures.js';
 
 for (const [course, exam] of [
   ['github-foundations', 'GH-900'], ['github-actions', 'GH-200'],
+  ['github-advanced-security', 'GH-500'],
   ['github-copilot', 'GH-300'], ['github-administration', 'GH-100'],
 ]) {
   test(exam + ' exposes its own share image to a signed-out crawler', async ({ browser, baseURL }) => {
