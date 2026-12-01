@@ -32,7 +32,7 @@ Open [the local app](http://127.0.0.1:3000). Use `npm run dev` for server-code c
 
 ## Host on Cloudflare
 
-Let’s Get Certified runs as a Worker named `strata`. Its `StrataStorage` Durable Object owns one SQLite database for accounts, sessions, completions, and attempts. The Worker builds the validated course catalog into its server bundle. Cloudflare serves the styles, client script, artwork, and lesson screenshots as static assets.
+Let’s Get Certified runs as a Worker named `strata`. Its `StrataStorage` Durable Object owns one SQLite database for accounts, sessions, completions, and attempts. The Worker builds the validated course catalog into its server bundle. Cloudflare serves the styles, client script, artwork, and lesson screenshots as static assets. A separate D1 database stores daily anonymous learner counts. [Measurement rules and reporting queries](docs/learning-metrics.md)
 
 ### Test the Cloudflare build locally
 
@@ -41,6 +41,7 @@ Use Node.js 24 or later. Run these commands in the project directory.
 ```sh
 npm ci
 npm run test:cloudflare
+npx wrangler d1 migrations apply LEARNING_METRICS --local
 npm run dev:cloudflare
 ```
 
@@ -52,6 +53,7 @@ Publish from the same directory.
 
 ```sh
 npx wrangler login
+npx wrangler d1 migrations apply LEARNING_METRICS --remote
 npm run deploy:cloudflare
 ```
 

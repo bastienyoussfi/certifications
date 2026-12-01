@@ -29,7 +29,7 @@ export function learningMetrics(catalog, sink, headers) {
     const point = { event, source, target };
     if (referral) point.referral = referral;
     try {
-      // Analytics Engine writes in the background. An optional Node sink may be asynchronous.
+      // An optional measurement sink can fail independently of the learner action.
       Promise.resolve(sink(point)).catch(() => {});
     } catch { /* Measurement must not interrupt a study session. */ }
   }

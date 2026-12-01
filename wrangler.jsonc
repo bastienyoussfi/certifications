@@ -9,8 +9,13 @@
     { "pattern": "www.letsgetcertified.com", "custom_domain": true }
   ],
   "preview_urls": false,
-  "analytics_engine_datasets": [
-    { "binding": "LEARNING_METRICS", "dataset": "learning_funnel" }
+  "d1_databases": [
+    {
+      "binding": "LEARNING_METRICS",
+      "database_name": "letsgetcertified-learning-metrics",
+      "database_id": "a493037c-6fff-4364-87e5-94c22d3a0d04",
+      "migrations_dir": "cloudflare/migrations/learning-metrics"
+    }
   ],
   "build": {
     "command": "node cloudflare/build.js",

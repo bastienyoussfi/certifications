@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -7,6 +8,10 @@ import { unstable_dev } from 'wrangler';
 import { loadCatalog, coursePath, modulePath, startPath } from '../app/catalog.js';
 
 const directory = await mkdtemp(join(tmpdir(), 'strata-cloudflare-'));
+const wrangler = join(import.meta.dirname, '../node_modules/wrangler/bin/wrangler.js');
+const localD1 = (...args) => execFileSync(process.execPath, [
+  wrangler, 'd1', ...args, '--local', '--persist-to', directory,
+], { encoding: 'utf8' });
 const catalog = loadCatalog();
 const course = catalog.get('databricks-data-engineer-associate');
 const architect = catalog.get('anthropic-claude-certified-architect-foundations');
@@ -49,6 +54,7 @@ async function post(path, fields, status = 303, formOrigin = origin()) {
 }
 
 try {
+  localD1('migrations', 'apply', 'LEARNING_METRICS', '--force');
   worker = await start();
   const css = await visitor.get(origin() + '/assets/app.css');
   assert.equal(css.status(), 200);
@@ -85,6 +91,19 @@ try {
   }
   assert.ok((await visit('/sitemap.xml')).includes(origin() + modulePath(course, lesson)));
   const filtered = await visit('/courses?provider=Anthropic&type=Certification+prep');
+  assert.match(filtered, /\/assets\/learning-metrics\.js/);
+  const source = '/courses';
+  const report = (form, headers = {}) => visitor.post(origin() + '/learning-metrics', {
+    headers: { origin: origin(), 'X-Learning-Metric': '1', ...headers }, form,
+  });
+  const entrance = { event: 'entrance', source, target: source };
+  const arrivals = await Promise.all(Array.from({ length: 5 }, () => report(entrance)));
+  assert.ok(arrivals.every(result => result.status() === 204));
+  assert.equal((await report(entrance, { DNT: '1' })).status(), 404);
+  assert.equal((await report(entrance, { 'Sec-GPC': '1' })).status(), 404);
+  assert.equal((await report({ ...entrance, referral: 'microsoftlearning_pages' })).status(), 204);
+  await report({ ...entrance, source: '/account' });
+  await report({ ...entrance, referral: 'https://other.example/private' });
   assert.ok(filtered.includes(coursePath(architect)) && !filtered.includes(coursePath(course)));
   assert.ok((await visit(modulePath(architect, architect.modules[0]))).includes('CCAR-F'));
   await visit('/account/register');
@@ -94,7 +113,9 @@ try {
   await post('/account/register', { email, password }, 403, 'https://other.example');
   await post('/account/register', { email, password });
   await visit(modulePath(course, lesson));
-  await post(modulePath(course, lesson) + '/complete', {});
+  const attribution = { learning_source: source };
+  await post(modulePath(course, lesson) + '/complete', attribution);
+  await post(modulePath(course, lesson) + '/complete', attribution);
   const quiz = await post(startPath(course, 'quiz', lesson), {});
   await visit(quiz, 404, visitor);
   for (const index of lesson.questions.keys()) {
@@ -103,7 +124,8 @@ try {
   }
   assert.match(await visit(quiz), /Answer review/);
 
-  const attempt = await post(startPath(course, 'exam', exam), {});
+  const attempt = await post(startPath(course, 'exam', exam), attribution);
+  assert.equal(await post(startPath(course, 'exam', exam), attribution), attempt);
   await post(attempt, { index: 0, answer: 1, go: 'save' }, 204);
   await worker.stop();
   worker = undefined;
@@ -125,6 +147,17 @@ try {
   await post('/account/login', { email, password });
   const progress = await visit('/progress');
   assert.ok(progress.includes(attempt) && progress.includes(quiz));
+  await worker.stop();
+  worker = undefined;
+  const [counts] = JSON.parse(localD1('execute', 'LEARNING_METRICS', '--json', '--command',
+    'SELECT event, landing_path, destination_path, referral, SUM(event_count) AS total FROM daily_learning_counts GROUP BY 1, 2, 3, 4 ORDER BY event, referral'));
+  assert.deepEqual(counts.results.map(row => [row.event, row.landing_path, row.destination_path, row.referral, row.total]), [
+    ['entrance', source, source, 'microsoftlearning_pages', 1],
+    ['entrance', source, source, 'unattributed', 5],
+    ['first_lesson_complete', source, modulePath(course, lesson), 'unattributed', 1],
+    ['mock_start', source, coursePath(course) + '/exams', 'unattributed', 1],
+  ]);
+  console.log('Verified D1 daily counters, concurrent writes, privacy opt-outs and deduplicated conversions.');
   console.log('Worker verified over HTTPS. Sessions, lesson completion, quiz results and the autosaved exam survived a runtime restart. Completed all ' + exam.questions.length + ' exam questions.');
 } finally {
   await learner.dispose();
