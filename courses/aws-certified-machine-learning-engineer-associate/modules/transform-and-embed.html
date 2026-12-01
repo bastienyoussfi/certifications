@@ -1,0 +1,34 @@
+<h2 id="task-1-2">Build features that training and serving interpret the same way</h2>
+<p>A catalog accepts photographs and short descriptions. Their vectors need a shared meaning for cross-modal search. The team must also encode numerical fields consistently, strip private material and retain source pointers for retrieved passages.</p>
+<p>At 25:27 the speaker explains why image and text vectors must be comparable and when a vector index alongside relational data can help.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>After a model change, the new query encoder is compared against old document vectors. Both outputs have the same length. Why does recall drop?</p>
+<details><summary>Check your reasoning</summary><p>The models may place similar ideas in different parts of their spaces. Version the encoder, rebuild or migrate the index with a compatible model, and compare retrieval on the same labeled queries before switching.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=1527s">MLA-C02 recording · 25:27</a></p></section>
+<p>Continue in the recording · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=1074s">17:54</a> · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=1490s">24:50</a>.</p>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Shared multimodal embedding space</dt><dd>Use a compatible model for the query and indexed representation. Equal vector dimensions alone do not guarantee comparable meaning.</dd>
+<dt>Fit transforms on training data</dt><dd>Fit statistics and vocabularies after splitting, then persist them for validation and serving.</dd>
+<dt>Versioned feature definition</dt><dd>Use one versioned transformation specification and verify equivalent online and training outputs for the same event.</dd>
+<dt>Document chunking with source metadata</dt><dd>Keep coherent passages and traceable identifiers. Chunk boundaries, overlap and metadata affect recall and attribution.</dd>
+<dt>Redaction before indexing</dt><dd>Remove or mask sensitive material before generating persistent searchable representations, following data policy.</dd>
+<dt>Windowed stream transformation</dt><dd>Use a defined event-time window, lateness handling and a consistent feature key for changing aggregates.</dd>
+<dt>Task-specific instruction examples</dt><dd>Training pairs should represent the response behavior, quality and formatting expected during inference.</dd>
+<dt>Teacher-generated targets</dt><dd>Distillation uses a teacher’s outputs as learning targets for a smaller student, with a separate validation set.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>The numbers below follow the AWS task and skill identifiers.</p>
+<ol>
+<li id="skill-1-2-1">Design a Glue or SageMaker processing job to turn raw records into a schema-checked training partition.</li>
+<li id="skill-1-2-2">Publish a reusable feature definition and compare an offline value with the online result for the same entity and event.</li>
+<li id="skill-1-2-3">Window a stream by event time. Specify what a late arrival changes and how the revised feature is published.</li>
+<li id="skill-1-2-4">Encode categorical values and scale numeric features with statistics learned on the training partition. Handle an unseen category.</li>
+<li id="skill-1-2-5">Embed an image and a caption with compatible encoders. Compare positive and unrelated pairs before indexing the collection.</li>
+<li id="skill-1-2-6">Compare tokenization and normalization choices on accented product names, abbreviations and domain vocabulary. Keep a test set.</li>
+<li id="skill-1-2-7">Split a policy at semantic boundaries, attach its source version, then measure whether both sides of an exception remain retrievable.</li>
+<li id="skill-1-2-8">Redact private fields before indexing and check representative text and metadata for accidental retention.</li>
+<li id="skill-1-2-9">Prepare instruction pairs for supervised adaptation, licensed raw domain text for continued pretraining and teacher outputs for a smaller student.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain1.html#machine-learning-engineer-associate-02-domain1-task2">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/transform-records">Choose a transformation for the data shape</a></p>

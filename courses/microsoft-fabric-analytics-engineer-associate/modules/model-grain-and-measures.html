@@ -1,0 +1,36 @@
+<h2 id="task-3-1">Model shared ownership and reusable calculations</h2>
+<p>A bank needs balances by customer, but two customers can hold the same account. A report that allocates the full balance to each owner can have valid customer rows and an incorrect grand total. Decide what the total represents before writing the measure.</p>
+<p>At 1:13:10 the speaker uses a bridge between customers and accounts. Draw the filter path, then decide whether a total represents distinct assets or allocated shares.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An account with a balance of 90 has two owners. The customer rows each show 90. What should the bank display as total exposure?</p>
+<details><summary>Check your reasoning</summary><p>Count each account’s balance once for exposure, so the total is 90. If the business wants attributed exposure, store an agreed allocation per association and validate its weights sum to one per account.</p></details>
+<p><a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=4390s">DP-600 recording · 1:13:10</a></p></section>
+<p>Continue in the recording · <a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=3983s">1:06:23</a> · <a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=4655s">1:17:35</a> · <a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=4858s">1:20:58</a>.</p>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Bridge with accountable filter direction</dt><dd>Store one row per customer-account pair and verify that the intended filter path reaches accounts without creating an ambiguous second path.</dd>
+<dt>Composite model</dt><dd>A composite model can combine a supported remote semantic model with additional local data.</dd>
+<dt>Import storage mode</dt><dd>Import keeps a compressed local copy whose visible state depends on successful refresh.</dd>
+<dt>SUMX over order lines</dt><dd>An iterator computes the quantity-price product for each visible line before summing the products.</dd>
+<dt>Calculation group</dt><dd>Centralize reusable variations such as prior-year and year-to-date across compatible measures.</dd>
+<dt>Dynamic format string</dt><dd>A dynamic format string changes presentation according to context while retaining the measure’s numeric type.</dd>
+<dt>Field parameter</dt><dd>A field parameter lets the report reader switch the field or measure used by a visual.</dd>
+</dl>
+<h3 id="worked-calculation">Calculate a total at line grain</h3>
+<p>Two lines sell 2 units at 9 and 5 units at 4. Evaluate the expression at line grain before summing.</p>
+<pre><code>Sales amount =
+    SUMX(Sales, Sales[Quantity] * Sales[UnitPrice])</code></pre>
+<p>The correct total is 38. Multiplying aggregate quantity by the unweighted average price gives 45.5. Filtering to a single price can hide this mistake.</p>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Use these prompts in the order of the published guide. Microsoft bullet numbers here are local references.</p>
+<ol>
+<li id="skill-3-1-1">For the same fact choose among Import, DirectQuery and Direct Lake using freshness, capacity and source constraints.</li>
+<li id="skill-3-1-2">Set the fact grain and connect a unique product dimension. Prove a blank product does not silently drop revenue.</li>
+<li id="skill-3-1-3">Make a joint-account bridge. Test a single holder, both holders and the grand total.</li>
+<li id="skill-3-1-4">Use VAR to retain a subtotal, SUMX for line revenue and a window over ordered dates. Check ISINSCOPE at the subtotal.</li>
+<li id="skill-3-1-5">Create a time-intelligence calculation group, a currency format expression and a field parameter. Explain which changes the number, its display or its grouping.</li>
+<li id="skill-3-1-6">Evaluate a growing import model against capacity limits and enable large semantic model storage format where supported.</li>
+<li id="skill-3-1-7">Extend a governed remote model with local targets. Test relationship granularity and source-group behavior.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600#design-and-build-semantic-models">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/batch-shapes">Choose a batch ingestion and transformation path</a></p>

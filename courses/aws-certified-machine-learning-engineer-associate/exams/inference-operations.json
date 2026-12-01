@@ -1,0 +1,1115 @@
+[
+  {
+    "q": "A rollback requires the exact container that passed acceptance. How should the deployment identify it?",
+    "o": [
+      "Provisioned throughput",
+      "VPC interface endpoint",
+      "Versioned container image digest",
+      "Workload-sensitive autoscaling metric"
+    ],
+    "a": 2,
+    "e": "Pin a tested immutable image so the same runtime can be rebuilt and promoted.",
+    "task": "3.2",
+    "domain": "deployment"
+  },
+  {
+    "q": "Two encoders emit 768 dimensions but text-to-image retrieval is random. What compatibility should the team establish?",
+    "o": [
+      "Redaction before indexing",
+      "Document chunking with source metadata",
+      "Windowed stream transformation",
+      "Shared multimodal embedding space"
+    ],
+    "a": 3,
+    "e": "Use a compatible model for the query and indexed representation. Equal vector dimensions alone do not guarantee comparable meaning.",
+    "task": "1.2",
+    "domain": "data"
+  },
+  {
+    "q": "Which SageMaker inference target should be evaluated when warm capacity and a synchronous reply are required?",
+    "o": [
+      "Serverless inference",
+      "Real-time endpoint",
+      "Bedrock custom model import",
+      "Custom SageMaker inference container"
+    ],
+    "a": 1,
+    "e": "Persistent capacity and synchronous responses suit sustained interactive traffic with predictable latency requirements.",
+    "task": "3.1",
+    "domain": "deployment"
+  },
+  {
+    "q": "Lowering a threshold increases correct fraud flags from 12 to 16 of 20 frauds, and total flags from 20 to 40. How do precision and recall change?",
+    "o": [
+      "Both rise",
+      "Both fall",
+      "Precision falls from 60% to 40% and recall rises from 60% to 80%",
+      "Precision rises from 60% to 80% and recall falls to 40%"
+    ],
+    "a": 2,
+    "e": "Precision divides correct flags by all flags; recall divides by actual frauds. The threshold trades review capacity for more recovered positives.",
+    "task": "1.3",
+    "domain": "data"
+  },
+  {
+    "q": "A new model looks better after a vocabulary is derived from all splits. What procedure produces an honest evaluation?",
+    "o": [
+      "Fit transforms on training data",
+      "Document chunking with source metadata",
+      "Redaction before indexing",
+      "Shared multimodal embedding space"
+    ],
+    "a": 0,
+    "e": "Fit statistics and vocabularies after splitting, then persist them for validation and serving.",
+    "task": "1.2",
+    "domain": "data"
+  },
+  {
+    "q": "An application needs managed document extraction with minimal custom training. Which build-versus-buy choice belongs in the comparison?",
+    "o": [
+      "Supervised fine-tuning for behavior",
+      "Hybrid retrieval",
+      "Task-specific Bedrock model evaluation",
+      "Managed task-specific AI service"
+    ],
+    "a": 3,
+    "e": "A supported managed service can meet the task without training and operating a custom model.",
+    "task": "2.1",
+    "domain": "development"
+  },
+  {
+    "q": "Two workloads each receive 100 questions. A averages one call per question, B averages three. Each call uses the same model and token counts. How does B’s model-token charge compare?",
+    "o": [
+      "One third of A",
+      "The same as A",
+      "Twice A",
+      "Three times A"
+    ],
+    "a": 3,
+    "e": "At unchanged per-call token use and prices, 300 invocations consume three times the tokens of 100. Inspect B’s traces for avoidable calls.",
+    "task": "4.2",
+    "domain": "operations"
+  },
+  {
+    "q": "The team wants an email when recorded costs exceed its warning level. Which mechanism should it configure?",
+    "o": [
+      "Token-level cost breakdown",
+      "Spot training with checkpoints",
+      "Budget alert",
+      "Benchmark instance price per successful prediction"
+    ],
+    "a": 2,
+    "e": "A billing threshold triggers notifications or configured actions after usage reporting. It does not impose an instantaneous spending cutoff.",
+    "task": "4.2",
+    "domain": "operations"
+  },
+  {
+    "q": "A team cuts prompt length but its bill does not fall as expected. What usage breakdown should it examine?",
+    "o": [
+      "Application request and token limits",
+      "Budget alert",
+      "Tagged application inference profile",
+      "Token-level cost breakdown"
+    ],
+    "a": 3,
+    "e": "Track input and output tokens separately using the model’s actual rates and request patterns.",
+    "task": "4.2",
+    "domain": "operations"
+  },
+  {
+    "q": "A knowledge base returns correct words with no source link. Which ingestion design preserves provenance?",
+    "o": [
+      "Task-specific instruction examples",
+      "Teacher-generated targets",
+      "Versioned feature definition",
+      "Document chunking with source metadata"
+    ],
+    "a": 3,
+    "e": "Keep coherent passages and traceable identifiers. Chunk boundaries, overlap and metadata affect recall and attribution.",
+    "task": "1.2",
+    "domain": "data"
+  },
+  {
+    "q": "The team has approved prompts but needs supervision for a student model. What can the teacher supply?",
+    "o": [
+      "Teacher-generated targets",
+      "Versioned feature definition",
+      "Task-specific instruction examples",
+      "Document chunking with source metadata"
+    ],
+    "a": 0,
+    "e": "Distillation uses a teacher’s outputs as learning targets for a smaller student, with a separate validation set.",
+    "task": "1.2",
+    "domain": "data"
+  },
+  {
+    "q": "A median learned from all time periods has been used to repair missing observations. Which replacement fits the split?",
+    "o": [
+      "Slice-aware collection",
+      "Provenance and content hashes",
+      "Precision and recall",
+      "Train-fitted imputation"
+    ],
+    "a": 3,
+    "e": "Fit fill values on training data and preserve indicators when missingness itself may carry information.",
+    "task": "1.3",
+    "domain": "data"
+  },
+  {
+    "q": "A multilingual assistant misses local terms. How should a team compare candidate Bedrock models for its own audience?",
+    "o": [
+      "Hybrid retrieval",
+      "Task-specific Bedrock model evaluation",
+      "Supervised fine-tuning for behavior",
+      "Managed task-specific AI service"
+    ],
+    "a": 1,
+    "e": "Compare candidate models on representative prompts, quality, latency, limits and total cost.",
+    "task": "2.1",
+    "domain": "development"
+  },
+  {
+    "q": "Version A is stable. Version B meets its recall gate but has p95 latency 310 ms against a hard canary limit of 250 ms after an adequate observation window. What should the deployment controller do?",
+    "o": [
+      "Promote B because recall passed",
+      "Route back to A and inspect B’s latency",
+      "Increase the accepted latency to 310 ms automatically",
+      "Retrain A immediately"
+    ],
+    "a": 1,
+    "e": "A release must pass all required gates. Routing back to the known serving version limits exposure while latency is investigated.",
+    "task": "3.3",
+    "domain": "deployment"
+  },
+  {
+    "q": "A training job reads one approved S3 prefix but should not manage endpoints. What access design matches the task?",
+    "o": [
+      "Restricted logging and redaction",
+      "Private network path",
+      "Image and dependency scanning gate",
+      "Scoped execution role"
+    ],
+    "a": 3,
+    "e": "Limit each workload identity to its necessary actions, model resources and data locations.",
+    "task": "4.3",
+    "domain": "operations"
+  },
+  {
+    "q": "An updated classifier can handle the new categories but fails on old ones. Which training safeguard addresses the regression?",
+    "o": [
+      "Parallel random search",
+      "Bayesian hyperparameter search",
+      "Replay representative prior tasks",
+      "Regularization and holdout checks"
+    ],
+    "a": 2,
+    "e": "Evaluate prior skills and include suitable representative data during adaptation when old capabilities regress.",
+    "task": "2.2",
+    "domain": "development"
+  },
+  {
+    "q": "There are twenty spare workers and a short deadline for exploring unrelated parameter combinations. What search scales readily?",
+    "o": [
+      "Bayesian hyperparameter search",
+      "Parallel random search",
+      "Mixed precision with validation",
+      "Early stopping"
+    ],
+    "a": 1,
+    "e": "Independent draws can cover a wide search space in parallel when trials do not need to wait for each other.",
+    "task": "2.2",
+    "domain": "development"
+  },
+  {
+    "q": "On 50 labeled requests a retriever returns the required passage 40 times. The model gives a faithful answer on 32 of those 40. How many requests failed despite receiving the right passage?",
+    "o": [
+      "8",
+      "10",
+      "18",
+      "32"
+    ],
+    "a": 0,
+    "e": "There were 40 successful retrievals and 32 faithful answers among them, so 8 failures occurred after retrieval. The other 10 lacked the required passage.",
+    "task": "2.3",
+    "domain": "development"
+  },
+  {
+    "q": "How can an owner measure a new endpoint’s latency on production-shaped requests before switching responses?",
+    "o": [
+      "Groundedness evaluation",
+      "Versioned experiment manifest",
+      "Recall at k",
+      "Shadow comparison"
+    ],
+    "a": 3,
+    "e": "Send a copy of live traffic to a candidate while the production model continues answering users.",
+    "task": "2.3",
+    "domain": "development"
+  },
+  {
+    "q": "Two pipelines compute tenure with different time zones. What should be shared and regression-tested?",
+    "o": [
+      "Document chunking with source metadata",
+      "Shared multimodal embedding space",
+      "Teacher-generated targets",
+      "Versioned feature definition"
+    ],
+    "a": 3,
+    "e": "Use one versioned transformation specification and verify equivalent online and training outputs for the same event.",
+    "task": "1.2",
+    "domain": "data"
+  },
+  {
+    "q": "An entity has two recorded versions. Their event times are Monday and Thursday. A prediction was made Wednesday and the training table is built Friday. Which version belongs in the feature row?",
+    "o": [
+      "Thursday, because it is newest at training time",
+      "Both versions averaged",
+      "Monday, assuming it was available by Wednesday",
+      "The version with the highest feature value"
+    ],
+    "a": 2,
+    "e": "Use feature availability at the decision boundary. An observation after Wednesday cannot have informed that prediction.",
+    "task": "1.1",
+    "domain": "data"
+  },
+  {
+    "q": "How should an evaluator score the retriever independently of the generated wording when expected passage IDs are known?",
+    "o": [
+      "Recall at k",
+      "Shadow comparison",
+      "Feature attribution",
+      "Blind human rubric"
+    ],
+    "a": 0,
+    "e": "Count labeled queries whose expected evidence appears among the retrieved top k results, or the proportion of relevant documents retrieved when several are relevant.",
+    "task": "2.3",
+    "domain": "development"
+  },
+  {
+    "q": "How can reviewers prove the corpus bytes match the version that passed the data gate?",
+    "o": [
+      "Train-fitted imputation",
+      "Precision and recall",
+      "Training-only resampling",
+      "Provenance and content hashes"
+    ],
+    "a": 3,
+    "e": "Record trusted versions and verify integrity before training so unexpected changes can be traced.",
+    "task": "1.3",
+    "domain": "data"
+  },
+  {
+    "q": "GPU utilization alone hides a rising waiting queue. Which scaling signal should be selected?",
+    "o": [
+      "Provisioned throughput",
+      "Workload-sensitive autoscaling metric",
+      "Versioned container image digest",
+      "Infrastructure as code with stack outputs"
+    ],
+    "a": 1,
+    "e": "Choose a leading signal such as backlog per instance or appropriate concurrent requests and test it against the service target.",
+    "task": "3.2",
+    "domain": "deployment"
+  },
+  {
+    "q": "Every request resends a large unchanging preamble. What change should the team benchmark before accepting lower model quality?",
+    "o": [
+      "Tagged application inference profile",
+      "Bounded context and cached repeated prefixes",
+      "Token-level cost breakdown",
+      "Benchmark instance price per successful prediction"
+    ],
+    "a": 1,
+    "e": "Limit irrelevant context and use supported prompt caching for repeated stable prefixes, then measure quality and cache behavior.",
+    "task": "4.2",
+    "domain": "operations"
+  },
+  {
+    "q": "A team will trade precision in supported operations for throughput if convergence holds. Which optimization should it benchmark?",
+    "o": [
+      "Bayesian hyperparameter search",
+      "Parallel random search",
+      "Mixed precision with validation",
+      "SageMaker framework script mode"
+    ],
+    "a": 2,
+    "e": "Suitable hardware and numerically safe mixed precision may reduce training time. Compare convergence and quality before adopting it.",
+    "task": "2.2",
+    "domain": "development"
+  },
+  {
+    "q": "A service has a fixed budget per thousand accepted answers. Which analysis captures quality alongside latency and spend?",
+    "o": [
+      "Quality–latency–cost frontier",
+      "Managed task-specific AI service",
+      "Task-specific Bedrock model evaluation",
+      "Tabular supervised baseline"
+    ],
+    "a": 0,
+    "e": "Measure tradeoffs on equivalent inputs and retain options that satisfy the actual workload targets.",
+    "task": "2.1",
+    "domain": "development"
+  },
+  {
+    "q": "An inference caller in a VPC cannot use an internet gateway for SageMaker Runtime. Which private connection should it configure?",
+    "o": [
+      "VPC interface endpoint",
+      "Index metadata and retrieval filters",
+      "Provisioned throughput",
+      "Infrastructure as code with stack outputs"
+    ],
+    "a": 0,
+    "e": "Private connectivity to a supported AWS API can avoid public internet egress. Check endpoint policy, DNS and security groups.",
+    "task": "3.2",
+    "domain": "deployment"
+  },
+  {
+    "q": "A user should never consume more than the configured maximum output tokens per invocation. What can directly bound the request?",
+    "o": [
+      "Application request and token limits",
+      "Bounded context and cached repeated prefixes",
+      "Benchmark instance price per successful prediction",
+      "Tagged application inference profile"
+    ],
+    "a": 0,
+    "e": "Enforce request, step or token ceilings in the workload when execution must stop within a defined budget.",
+    "task": "4.2",
+    "domain": "operations"
+  },
+  {
+    "q": "A reviewer requires customer-managed key controls on supported model artifacts. Which mechanism covers this requirement?",
+    "o": [
+      "KMS key permissions and encryption",
+      "Bedrock Guardrails with independent authorization",
+      "CloudTrail audit events",
+      "Restricted logging and redaction"
+    ],
+    "a": 0,
+    "e": "Encrypt artifacts with approved keys and grant the necessary decrypt or encrypt permissions to the intended service identities.",
+    "task": "4.3",
+    "domain": "operations"
+  },
+  {
+    "q": "A service has valid IAM permissions but policy requires private transport to its runtime API. What should the team configure?",
+    "o": [
+      "Scoped execution role",
+      "Private network path",
+      "CloudTrail audit events",
+      "Bedrock Guardrails with independent authorization"
+    ],
+    "a": 1,
+    "e": "Configure appropriate VPC endpoints, DNS, policies and security groups when a service must keep supported traffic off public routes.",
+    "task": "4.3",
+    "domain": "operations"
+  },
+  {
+    "q": "A small fraction of streaming sessions misses its first-response target. What latency distribution should the operator inspect?",
+    "o": [
+      "Tail latency by operation",
+      "Grounded response evaluation",
+      "Per-session tool trace",
+      "Controlled online A/B test"
+    ],
+    "a": 0,
+    "e": "Percentiles broken down by stage reveal slow requests hidden by an unchanged mean.",
+    "task": "4.1",
+    "domain": "operations"
+  },
+  {
+    "q": "A source connection succeeds but the build produces no inference image. Which diagnostic distinguishes build failure from deploy failure?",
+    "o": [
+      "Triggered retraining with approval",
+      "Knowledge base sync and retrieval gate",
+      "Canary traffic shift",
+      "Stage-specific build logs and artifacts"
+    ],
+    "a": 3,
+    "e": "Locate the first failed build, test or deployment stage and inspect its exact revision, permissions and artifacts.",
+    "task": "3.3",
+    "domain": "deployment"
+  },
+  {
+    "q": "An engineer proposes an expensive language model for a clean labeled churn table. What should the team benchmark first?",
+    "o": [
+      "Quality–latency–cost frontier",
+      "Hybrid retrieval",
+      "Supervised fine-tuning for behavior",
+      "Tabular supervised baseline"
+    ],
+    "a": 3,
+    "e": "A conventional classifier or regressor gives a measurable starting point for labeled structured inputs.",
+    "task": "2.1",
+    "domain": "development"
+  },
+  {
+    "q": "A release approval was changed unexpectedly. Which audit source can identify the AWS API caller?",
+    "o": [
+      "Restricted logging and redaction",
+      "CloudTrail audit events",
+      "Bedrock Guardrails with independent authorization",
+      "Scoped execution role"
+    ],
+    "a": 1,
+    "e": "Inspect configured AWS API audit events to identify the principal, time and action on supported resources.",
+    "task": "4.3",
+    "domain": "operations"
+  },
+  {
+    "q": "Which store should a team query to recreate a week of historical feature values for a backtest?",
+    "o": [
+      "Feature Store offline store",
+      "Vector index with metadata",
+      "Feature Store online store",
+      "Amazon Data Firehose"
+    ],
+    "a": 0,
+    "e": "Historical event-time features support reproducible training sets and replay analysis.",
+    "task": "1.1",
+    "domain": "data"
+  },
+  {
+    "q": "A document assistant should apply configured content policies during inference. What safeguard complements its resource permissions?",
+    "o": [
+      "Restricted logging and redaction",
+      "Scoped execution role",
+      "CloudTrail audit events",
+      "Bedrock Guardrails with independent authorization"
+    ],
+    "a": 3,
+    "e": "Apply configured input and output safeguards alongside application authorization and approved tool scopes.",
+    "task": "4.3",
+    "domain": "operations"
+  },
+  {
+    "q": "A team wants its assistant to answer in a consistent form using labeled request-response pairs. What should it prepare?",
+    "o": [
+      "Task-specific instruction examples",
+      "Versioned feature definition",
+      "Redaction before indexing",
+      "Teacher-generated targets"
+    ],
+    "a": 0,
+    "e": "Training pairs should represent the response behavior, quality and formatting expected during inference.",
+    "task": "1.2",
+    "domain": "data"
+  },
+  {
+    "q": "A support assistant retrieves passages by semantic proximity and tenant labels. Which index should it query?",
+    "o": [
+      "Kinesis Data Streams",
+      "Amazon Data Firehose",
+      "Partitioned Parquet in S3",
+      "Vector index with metadata"
+    ],
+    "a": 3,
+    "e": "A vector store supports similarity search over embeddings and can restrict candidates by metadata when configured.",
+    "task": "1.1",
+    "domain": "data"
+  },
+  {
+    "q": "Manual resource IDs break repeatable test environments. Which provisioning design keeps dependencies explicit?",
+    "o": [
+      "Infrastructure as code with stack outputs",
+      "Session-scoped state store",
+      "Versioned container image digest",
+      "Provisioned throughput"
+    ],
+    "a": 0,
+    "e": "Declare resources and pass documented identifiers across stacks to make provisioning repeatable across environments.",
+    "task": "3.2",
+    "domain": "deployment"
+  },
+  {
+    "q": "A corpus changed without model retraining. Which pipeline action tests whether the new rules can be retrieved?",
+    "o": [
+      "Stage-specific build logs and artifacts",
+      "Triggered retraining with approval",
+      "Versioned prompt regression suite",
+      "Knowledge base sync and retrieval gate"
+    ],
+    "a": 3,
+    "e": "Refresh the index after approved document changes and verify retrieval on known cases before advancing its version.",
+    "task": "3.3",
+    "domain": "deployment"
+  },
+  {
+    "q": "Accuracy stays high when a classifier predicts no defect. Which pair of metrics exposes the failure?",
+    "o": [
+      "Training-only resampling",
+      "Representative held-out slices",
+      "Precision and recall",
+      "Train-fitted imputation"
+    ],
+    "a": 2,
+    "e": "Precision measures the fraction of positive predictions that are correct; recall measures the fraction of actual positives found.",
+    "task": "1.3",
+    "domain": "data"
+  },
+  {
+    "q": "A team has thousands of reviewed examples of its desired answer format. What customization targets that behavior?",
+    "o": [
+      "Task-specific Bedrock model evaluation",
+      "Supervised fine-tuning for behavior",
+      "Tabular supervised baseline",
+      "Hybrid retrieval"
+    ],
+    "a": 1,
+    "e": "Curated input-output examples can adapt style or task behavior when prompting alone falls short.",
+    "task": "2.1",
+    "domain": "development"
+  },
+  {
+    "q": "The release owner wants a reproducible rollback target and a small first cohort. Which two controls meet those requirements?",
+    "o": [
+      "Stage-specific build logs and artifacts",
+      "Canary traffic shift",
+      "Immutable registered model version",
+      "Knowledge base sync and retrieval gate",
+      "Triggered retraining with approval"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "An approved version identifies a reproducible artifact and provides a stable target for audit and rollback. Start with a small served cohort, evaluate a defined health window and route back on breach.",
+    "task": "3.3",
+    "domain": "deployment"
+  },
+  {
+    "q": "CPU and accelerator candidates meet different throughput levels. Which unit of comparison supports an inference deployment choice?",
+    "o": [
+      "Token-level cost breakdown",
+      "Benchmark instance price per successful prediction",
+      "Budget alert",
+      "Bounded context and cached repeated prefixes"
+    ],
+    "a": 1,
+    "e": "Use representative batches, concurrency and latency requirements to compare instance families and accelerator utilization.",
+    "task": "4.2",
+    "domain": "operations"
+  },
+  {
+    "q": "Per-device rolling temperature must update continuously across out-of-order messages. What processing pattern applies?",
+    "o": [
+      "Redaction before indexing",
+      "Windowed stream transformation",
+      "Shared multimodal embedding space",
+      "Task-specific instruction examples"
+    ],
+    "a": 1,
+    "e": "Use a defined event-time window, lateness handling and a consistent feature key for changing aggregates.",
+    "task": "1.2",
+    "domain": "data"
+  },
+  {
+    "q": "A response sounds fluent and contradicts its cited context. Which quality dimension failed?",
+    "o": [
+      "Blind human rubric",
+      "Recall at k",
+      "Feature attribution",
+      "Groundedness evaluation"
+    ],
+    "a": 3,
+    "e": "Compare generated claims with the evidence actually supplied to the model.",
+    "task": "2.3",
+    "domain": "development"
+  },
+  {
+    "q": "The model lacks examples of an underrepresented lighting condition. How should the next collection effort be directed?",
+    "o": [
+      "Representative held-out slices",
+      "Independent annotation review",
+      "Slice-aware collection",
+      "Precision and recall"
+    ],
+    "a": 2,
+    "e": "Collect sufficiently varied examples for the underrepresented operating condition and verify performance on an independent slice.",
+    "task": "1.3",
+    "domain": "data"
+  },
+  {
+    "q": "An overnight experiment can resume from durable checkpoints without an immediate deadline. Which lower-cost capacity should be considered?",
+    "o": [
+      "Application request and token limits",
+      "Spot training with checkpoints",
+      "Benchmark instance price per successful prediction",
+      "Bounded context and cached repeated prefixes"
+    ],
+    "a": 1,
+    "e": "Interruptible capacity can reduce training costs if the workload checkpoints and can resume.",
+    "task": "4.2",
+    "domain": "operations"
+  },
+  {
+    "q": "An engineer wants later tuning trials to learn from earlier objective metrics. Which optimizer fits?",
+    "o": [
+      "Bayesian hyperparameter search",
+      "Mixed precision with validation",
+      "Regularization and holdout checks",
+      "Parallel random search"
+    ],
+    "a": 0,
+    "e": "Use results from prior trials to choose promising regions when each evaluation is expensive.",
+    "task": "2.2",
+    "domain": "development"
+  },
+  {
+    "q": "Two risks affect an image classifier: noisy human annotations and an unrepresentative evaluation split. Which two checks directly address them?",
+    "o": [
+      "Precision and recall",
+      "Provenance and content hashes",
+      "Independent annotation review",
+      "Representative held-out slices",
+      "Training-only resampling"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Compare independent labels or adjudicate conflicts against a rubric to distinguish label noise from model error. Preserve production-like prevalence in evaluation and report metrics by meaningful operating condition.",
+    "task": "1.3",
+    "domain": "data"
+  },
+  {
+    "q": "An end-to-end alarm fires but inference latency is stable. What finer measurement should the team inspect?",
+    "o": [
+      "Per-session tool trace",
+      "Grounded response evaluation",
+      "Tail latency by operation",
+      "Stage-level workflow alarms"
+    ],
+    "a": 3,
+    "e": "Track error rate and latency by preprocessing, retrieval, model invocation and postprocessing to localize failures.",
+    "task": "4.1",
+    "domain": "operations"
+  },
+  {
+    "q": "A fleet has one lightly used endpoint per model. Which hosting pattern should be benchmarked for consolidating them?",
+    "o": [
+      "Multi-model endpoint",
+      "Custom SageMaker inference container",
+      "Asynchronous inference",
+      "Bedrock custom model import"
+    ],
+    "a": 0,
+    "e": "Compatible models can share hosting infrastructure when their traffic and loading behavior justify the tradeoff.",
+    "task": "3.1",
+    "domain": "deployment"
+  },
+  {
+    "q": "A team wants production accuracy for outcomes reported a week late. What data flow is required?",
+    "o": [
+      "Per-session tool trace",
+      "Delayed-label quality metric",
+      "Stage-level workflow alarms",
+      "Grounded response evaluation"
+    ],
+    "a": 1,
+    "e": "Join ground truth to prior predictions using stable identifiers and the right observation window.",
+    "task": "4.1",
+    "domain": "operations"
+  },
+  {
+    "q": "A busy customer key lags while others stay current. Which measurement reveals a hot ingestion partition?",
+    "o": [
+      "Amazon Data Firehose",
+      "Shard-level ingestion metrics",
+      "Point-in-time join",
+      "Partitioned Parquet in S3"
+    ],
+    "a": 1,
+    "e": "Compare per-shard throughput and key distribution when aggregate capacity appears adequate.",
+    "task": "1.1",
+    "domain": "data"
+  },
+  {
+    "q": "A safety-sensitive interface needs independent reviewers who cannot see the candidate model name. What review design fits?",
+    "o": [
+      "Feature attribution",
+      "Shadow comparison",
+      "Versioned experiment manifest",
+      "Blind human rubric"
+    ],
+    "a": 3,
+    "e": "Use sampled cases, explicit criteria and independent reviewers to judge qualities that automatic metrics miss.",
+    "task": "2.3",
+    "domain": "development"
+  },
+  {
+    "q": "Semantic-only retrieval misses a rare SKU while literal-only search misses synonyms. Which pattern addresses both?",
+    "o": [
+      "Hybrid retrieval",
+      "Task-specific Bedrock model evaluation",
+      "Retrieval with cited current records",
+      "Quality–latency–cost frontier"
+    ],
+    "a": 0,
+    "e": "Combine lexical and semantic signals when exact product identifiers and paraphrases both matter.",
+    "task": "2.1",
+    "domain": "development"
+  },
+  {
+    "q": "A handbook changes weekly and answers must link to the current passage. What pattern fits?",
+    "o": [
+      "Supervised fine-tuning for behavior",
+      "Retrieval with cited current records",
+      "Task-specific Bedrock model evaluation",
+      "Tabular supervised baseline"
+    ],
+    "a": 1,
+    "e": "Retrieve authorized, versioned information when answers must track changing knowledge and point to a source.",
+    "task": "2.1",
+    "domain": "development"
+  },
+  {
+    "q": "A new system message produces inconsistent required fields. Which test belongs in delivery?",
+    "o": [
+      "Versioned prompt regression suite",
+      "Canary traffic shift",
+      "Triggered retraining with approval",
+      "Knowledge base sync and retrieval gate"
+    ],
+    "a": 0,
+    "e": "Test prompt versions on fixed representative inputs and expected policy or quality outcomes before promotion.",
+    "task": "3.3",
+    "domain": "deployment"
+  },
+  {
+    "q": "A trial is clearly deteriorating and further epochs are expensive. Which rule can end it automatically?",
+    "o": [
+      "Replay representative prior tasks",
+      "Bayesian hyperparameter search",
+      "Mixed precision with validation",
+      "Early stopping"
+    ],
+    "a": 3,
+    "e": "Stop unpromising trials using a validation metric and a patience rule so resources can move to other candidates.",
+    "task": "2.2",
+    "domain": "development"
+  },
+  {
+    "q": "A training job currently includes maintenance records written after the prediction. What alignment fixes the leak?",
+    "o": [
+      "Shard-level ingestion metrics",
+      "Amazon Data Firehose",
+      "Vector index with metadata",
+      "Point-in-time join"
+    ],
+    "a": 3,
+    "e": "Join on the entity and the most recent event time at or before prediction. Later observations leak information.",
+    "task": "1.1",
+    "domain": "data"
+  },
+  {
+    "q": "A feature source begins sending impossible ages and empty mandatory keys. Which checks would catch this?",
+    "o": [
+      "Precision and recall",
+      "Provenance and content hashes",
+      "Schema and range validation",
+      "Training-only resampling"
+    ],
+    "a": 2,
+    "e": "Enforce types, permissible ranges and required fields at ingestion, retaining failures for review.",
+    "task": "1.3",
+    "domain": "data"
+  },
+  {
+    "q": "The goal is to land streaming records into a supported destination with managed batching. Which ingestion path matches?",
+    "o": [
+      "Partitioned Parquet in S3",
+      "Kinesis Data Streams",
+      "Shard-level ingestion metrics",
+      "Amazon Data Firehose"
+    ],
+    "a": 3,
+    "e": "Firehose buffers and delivers streaming data to supported destinations with managed delivery.",
+    "task": "1.1",
+    "domain": "data"
+  },
+  {
+    "q": "A corpus must remain searchable after restricted fields have been removed. Which processing step belongs before embedding?",
+    "o": [
+      "Shared multimodal embedding space",
+      "Task-specific instruction examples",
+      "Fit transforms on training data",
+      "Redaction before indexing"
+    ],
+    "a": 3,
+    "e": "Remove or mask sensitive material before generating persistent searchable representations, following data policy.",
+    "task": "1.2",
+    "domain": "data"
+  },
+  {
+    "q": "Agent workers scale horizontally and must resume one user’s approved context. Where should session state live?",
+    "o": [
+      "Infrastructure as code with stack outputs",
+      "Index metadata and retrieval filters",
+      "Session-scoped state store",
+      "Versioned container image digest"
+    ],
+    "a": 2,
+    "e": "Use a stable session key, expiry and authorization boundary appropriate to short-lived conversation state.",
+    "task": "3.2",
+    "domain": "deployment"
+  },
+  {
+    "q": "A team wants to balance class exposure without changing the distribution used to score generalization. What should it change?",
+    "o": [
+      "Schema and range validation",
+      "Training-only resampling",
+      "Provenance and content hashes",
+      "Train-fitted imputation"
+    ],
+    "a": 1,
+    "e": "Apply resampling exclusively to the training split after partitioning by entity or time as appropriate.",
+    "task": "1.3",
+    "domain": "data"
+  },
+  {
+    "q": "On-demand limits repeatedly constrain a forecastable base load. What capacity option merits benchmarking for the supported model?",
+    "o": [
+      "Workload-sensitive autoscaling metric",
+      "Index metadata and retrieval filters",
+      "Provisioned throughput",
+      "VPC interface endpoint"
+    ],
+    "a": 2,
+    "e": "Committed capacity can suit sustained predictable load once measured demand and applicable support justify the commitment.",
+    "task": "3.2",
+    "domain": "deployment"
+  },
+  {
+    "q": "Only a small percentage of real users should receive the new predictions initially. Which deployment strategy fits?",
+    "o": [
+      "Canary traffic shift",
+      "Triggered retraining with approval",
+      "Versioned prompt regression suite",
+      "Immutable registered model version"
+    ],
+    "a": 0,
+    "e": "Start with a small served cohort, evaluate a defined health window and route back on breach.",
+    "task": "3.3",
+    "domain": "deployment"
+  },
+  {
+    "q": "A debug log would persist every raw model input indefinitely. Which change reduces disclosure while retaining useful telemetry?",
+    "o": [
+      "Scoped execution role",
+      "KMS key permissions and encryption",
+      "Restricted logging and redaction",
+      "Image and dependency scanning gate"
+    ],
+    "a": 2,
+    "e": "Keep sensitive request content out of routine logs and limit access, encryption and retention for approved audit data.",
+    "task": "4.3",
+    "domain": "operations"
+  },
+  {
+    "q": "An endpoint sits idle most of the day and has no GPU requirement. Which managed serving mode can scale from zero?",
+    "o": [
+      "Custom SageMaker inference container",
+      "Batch Transform",
+      "Serverless inference",
+      "Bedrock custom model import"
+    ],
+    "a": 2,
+    "e": "Supported lightweight workloads with intermittent synchronous demand can trade cold-start risk for reduced idle capacity.",
+    "task": "3.1",
+    "domain": "deployment"
+  },
+  {
+    "q": "Training error is near zero but validation error climbs. Which design change addresses excessive variance?",
+    "o": [
+      "Regularization and holdout checks",
+      "Mixed precision with validation",
+      "Bayesian hyperparameter search",
+      "SageMaker framework script mode"
+    ],
+    "a": 0,
+    "e": "Reduce excess flexibility or apply regularization when training improves while held-out performance degrades.",
+    "task": "2.2",
+    "domain": "development"
+  },
+  {
+    "q": "The build must supply evidence of image inspection at release time. Which pipeline control fits?",
+    "o": [
+      "KMS key permissions and encryption",
+      "Scoped execution role",
+      "Image and dependency scanning gate",
+      "Bedrock Guardrails with independent authorization"
+    ],
+    "a": 2,
+    "e": "Inspect build artifacts for known vulnerabilities and block policy violations before promotion.",
+    "task": "4.3",
+    "domain": "operations"
+  },
+  {
+    "q": "A weekly campaign needs predictions for a fixed list before morning. Which inference path avoids a standing endpoint?",
+    "o": [
+      "Real-time endpoint",
+      "Asynchronous inference",
+      "Batch Transform",
+      "Custom SageMaker inference container"
+    ],
+    "a": 2,
+    "e": "Run offline predictions over a known dataset without maintaining an interactive endpoint.",
+    "task": "3.1",
+    "domain": "deployment"
+  },
+  {
+    "q": "Which quality check catches a factual response unsupported by the context sent to the model?",
+    "o": [
+      "Grounded response evaluation",
+      "Tail latency by operation",
+      "Per-session tool trace",
+      "Delayed-label quality metric"
+    ],
+    "a": 0,
+    "e": "Sample model outputs with their supplied contexts and assess whether claims are supported.",
+    "task": "4.1",
+    "domain": "operations"
+  },
+  {
+    "q": "Only approved regional documents should be candidates for each query. Which retrieval configuration enforces this selection?",
+    "o": [
+      "Infrastructure as code with stack outputs",
+      "Index metadata and retrieval filters",
+      "Session-scoped state store",
+      "Provisioned throughput"
+    ],
+    "a": 1,
+    "e": "Persist attributes with the chunks and pass authorized filter values into supported retrieval requests.",
+    "task": "3.2",
+    "domain": "deployment"
+  },
+  {
+    "q": "A business outcome may differ from the offline metric. Which design measures causal impact under comparable traffic?",
+    "o": [
+      "Delayed-label quality metric",
+      "Grounded response evaluation",
+      "Controlled online A/B test",
+      "Data drift monitoring"
+    ],
+    "a": 2,
+    "e": "Randomly allocate comparable traffic and evaluate a prespecified outcome with sufficient observations.",
+    "task": "4.1",
+    "domain": "operations"
+  },
+  {
+    "q": "A team repeatedly scans all CSV fields for one day’s features. Which lake storage change best fits the access pattern?",
+    "o": [
+      "Partitioned Parquet in S3",
+      "Amazon Data Firehose",
+      "Shard-level ingestion metrics",
+      "Vector index with metadata"
+    ],
+    "a": 0,
+    "e": "Column projection and selective partitions reduce analytical scan work for structured history.",
+    "task": "1.1",
+    "domain": "data"
+  },
+  {
+    "q": "The team can satisfy Bedrock’s import requirements and wants AWS to operate serving. How should it onboard the model?",
+    "o": [
+      "Serverless inference",
+      "Bedrock custom model import",
+      "Asynchronous inference",
+      "Multi-model endpoint"
+    ],
+    "a": 1,
+    "e": "A supported external architecture can be imported for managed inference subject to artifact and region requirements.",
+    "task": "3.1",
+    "domain": "deployment"
+  },
+  {
+    "q": "A team wants AWS to supply the framework container while it owns its entry point. Which training mode fits?",
+    "o": [
+      "SageMaker framework script mode",
+      "Parallel random search",
+      "Replay representative prior tasks",
+      "Mixed precision with validation"
+    ],
+    "a": 0,
+    "e": "Use a supported framework container with a training entry point and explicit data channels.",
+    "task": "2.2",
+    "domain": "development"
+  },
+  {
+    "q": "A team needs model explanation across a sample of decisions. What can show how features influence outputs?",
+    "o": [
+      "Recall at k",
+      "Shadow comparison",
+      "Feature attribution",
+      "Blind human rubric"
+    ],
+    "a": 2,
+    "e": "Use tools such as SageMaker Clarify to estimate how features contributed to predictions, with checks on the baseline and interpretation.",
+    "task": "2.3",
+    "domain": "development"
+  },
+  {
+    "q": "An externally trained model uses bespoke preprocessing inside the serving process. What hosting design allows that dependency?",
+    "o": [
+      "Serverless inference",
+      "Bedrock custom model import",
+      "Custom SageMaker inference container",
+      "Asynchronous inference"
+    ],
+    "a": 2,
+    "e": "A compatible custom image lets the owner supply the runtime for an architecture outside the managed model import path.",
+    "task": "3.1",
+    "domain": "deployment"
+  },
+  {
+    "q": "Requests arrive individually, exceed a short synchronous timeout and can wait in a queue. Which inference option fits?",
+    "o": [
+      "Serverless inference",
+      "Asynchronous inference",
+      "Bedrock custom model import",
+      "Batch Transform"
+    ],
+    "a": 1,
+    "e": "A queued request can reference a larger input and return results later through a configured output location.",
+    "task": "3.1",
+    "domain": "deployment"
+  },
+  {
+    "q": "A real-time application needs independent checkpoints on a retained sequence of events. Which service fits?",
+    "o": [
+      "Kinesis Data Streams",
+      "Partitioned Parquet in S3",
+      "Shard-level ingestion metrics",
+      "Feature Store offline store"
+    ],
+    "a": 0,
+    "e": "Retained stream data supports independent consumers and replay within the retention window.",
+    "task": "1.1",
+    "domain": "data"
+  },
+  {
+    "q": "A new region changes feature histograms. Which signal can be reported immediately?",
+    "o": [
+      "Delayed-label quality metric",
+      "Data drift monitoring",
+      "Tail latency by operation",
+      "Controlled online A/B test"
+    ],
+    "a": 1,
+    "e": "Compare current feature distributions with a reference baseline, then seek labels to determine the effect on quality.",
+    "task": "4.1",
+    "domain": "operations"
+  },
+  {
+    "q": "Overall traffic is unchanged but costs spike during a few conversations. Which evidence can identify repeated internal work?",
+    "o": [
+      "Stage-level workflow alarms",
+      "Grounded response evaluation",
+      "Controlled online A/B test",
+      "Per-session tool trace"
+    ],
+    "a": 3,
+    "e": "Group calls by session and inspect repeated tool names, argument changes, durations and exit conditions.",
+    "task": "4.1",
+    "domain": "operations"
+  }
+]

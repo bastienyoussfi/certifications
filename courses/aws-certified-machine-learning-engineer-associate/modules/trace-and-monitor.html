@@ -1,0 +1,48 @@
+<h2 id="task-4-1">Trace latency, drift and repeated calls back to their cause</h2>
+<p>A service sends more tokens per request while user traffic stays flat. An average across endpoints cannot reveal a repeated tool call within a single session. Correlate requests, model invocations, retrieval spans and outcome labels before assigning a cause.</p>
+<p>At 3:14:03 the instructor explains a rise in token use through repeated tool calls. Inspect the trace for each session before attributing the increase to response length.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Requests doubled their token use while the model version and price stayed fixed. What would distinguish a looping tool from an overly long answer?</p>
+<details><summary>Check your reasoning</summary><p>Inspect per-session tool spans and input/output tokens per invocation. Several near-identical retrieval spans implicate orchestration; one normal call with a long completion points toward output behavior.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=11643s">MLA-C02 recording · 3:14:03</a></p></section>
+<p>Continue in the recording · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=9487s">2:38:07</a> · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=9862s">2:44:22</a>.</p>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Per-session tool trace</dt><dd>Group calls by session and inspect repeated tool names, argument changes, durations and exit conditions.</dd>
+<dt>Data drift monitoring</dt><dd>Compare current feature distributions with a reference baseline, then seek labels to determine the effect on quality.</dd>
+<dt>Delayed-label quality metric</dt><dd>Join ground truth to prior predictions using stable identifiers and the right observation window.</dd>
+<dt>Stage-level workflow alarms</dt><dd>Track error rate and latency by preprocessing, retrieval, model invocation and postprocessing to localize failures.</dd>
+<dt>Controlled online A/B test</dt><dd>Randomly allocate comparable traffic and evaluate a prespecified outcome with sufficient observations.</dd>
+<dt>Grounded response evaluation</dt><dd>Sample model outputs with their supplied contexts and assess whether claims are supported.</dd>
+<dt>Tail latency by operation</dt><dd>Percentiles broken down by stage reveal slow requests hidden by an unchanged mean.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>The numbers below follow the AWS task and skill identifiers.</p>
+<ol>
+<li id="skill-4-1-1">Connect production observations to CloudWatch and periodic evaluations; compare quality and drift with the reference period.</li>
+<li id="skill-4-1-2">Break a workflow into ingest, retrieval, model and output spans, then locate the first stage breaching its error or latency target.</li>
+<li id="skill-4-1-3">Compare feature histograms with baseline and collect fresh labels before concluding that predictive quality has declined.</li>
+<li id="skill-4-1-4">Serve comparable randomized cohorts and evaluate the predetermined outcome after enough observations have accumulated.</li>
+<li id="skill-4-1-5">Trace a conversation across model and tool spans. Count repeated calls, record timeouts and bound retries.</li>
+<li id="skill-4-1-6">Sample FM outputs against explicit criteria and compare them by model, prompt version, task and time period.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain4.html#machine-learning-engineer-associate-02-domain4-task1">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Follow request traces back to the failing stage</h2>
+<p>These synthetic traces contain retrieved document IDs, the required source and whether the answer was faithful. Count repeated calls and attribute failures before changing the model. Run with Python 3 and its standard library.</p>
+<pre><code>traces = [
+    (&quot;a&quot;, [&quot;search&quot;], [&quot;book&quot;], &quot;book&quot;, True, 110),
+    (&quot;b&quot;, [&quot;search&quot;, &quot;search&quot;, &quot;search&quot;], [&quot;menu&quot;], &quot;book&quot;, False, 610),
+    (&quot;c&quot;, [&quot;search&quot;], [&quot;book&quot;], &quot;book&quot;, False, 160),
+]
+total = 0
+for session, calls, docs, expected, faithful, tokens in traces:
+    total += tokens
+    stage = &quot;retrieval&quot; if expected not in docs else &quot;ok&quot; if faithful else &quot;generation&quot;
+    repeats = len(calls) - len(set(calls))
+    print(session, stage, &quot;repeat calls:&quot;, repeats)
+print(&quot;observed tokens:&quot;, total)</code></pre>
+<details><summary>Check the result</summary><pre>a ok repeat calls: 0
+b retrieval repeat calls: 2
+c generation repeat calls: 0
+observed tokens: 880</pre><p>In this fixture the desired source is known. Trace b spends the most tokens while missing it; trace c receives the source but fails grounding. Repeated calls warrant inspecting tool inputs. Apply workload limits for enforcement and billing alerts for notification.</p></details>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/diagnose-lag">Trace a delay to the responsible stage</a></p>

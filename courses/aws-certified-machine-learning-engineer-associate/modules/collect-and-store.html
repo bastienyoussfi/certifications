@@ -1,0 +1,34 @@
+<h2 id="task-1-1">Choose a store that matches the training and serving reads</h2>
+<p>A dispatch team joins trips with vehicle measurements. It needs a reproducible training snapshot, a fresh lookup for scoring and a way to replay late events. First decide what a record meant at prediction time and which consumers need historical access.</p>
+<p>At 14:49 the instructor aligns vehicle and trip records by time and checks the resulting row count. The exercise below turns those checks into a point-in-time contract.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A plain vehicle-ID join doubles trip rows and assigns tomorrow’s reading to yesterday’s departure. Which two checks expose the problem?</p>
+<details><summary>Check your reasoning</summary><p>Compare trip counts before and after the join, then assert that the selected feature timestamp never exceeds the trip timestamp. Choose a deterministic tie-breaker for equal timestamps.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=889s">MLA-C02 recording · 14:49</a></p></section>
+<p>Continue in the recording · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=279s">4:39</a> · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=698s">11:38</a>.</p>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Point-in-time join</dt><dd>Join on the entity and the most recent event time at or before prediction. Later observations leak information.</dd>
+<dt>Feature Store online store</dt><dd>Low-latency serving needs the latest feature record by identifier. The offline store retains history for analytical workloads.</dd>
+<dt>Feature Store offline store</dt><dd>Historical event-time features support reproducible training sets and replay analysis.</dd>
+<dt>Kinesis Data Streams</dt><dd>Retained stream data supports independent consumers and replay within the retention window.</dd>
+<dt>Amazon Data Firehose</dt><dd>Firehose buffers and delivers streaming data to supported destinations with managed delivery.</dd>
+<dt>Partitioned Parquet in S3</dt><dd>Column projection and selective partitions reduce analytical scan work for structured history.</dd>
+<dt>Vector index with metadata</dt><dd>A vector store supports similarity search over embeddings and can restrict candidates by metadata when configured.</dd>
+<dt>Shard-level ingestion metrics</dt><dd>Compare per-shard throughput and key distribution when aggregate capacity appears adequate.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>The numbers below follow the AWS task and skill identifiers.</p>
+<ol>
+<li id="skill-1-1-1">Extract a reproducible snapshot from a database, event stream or object store. Preserve the source version and observation time.</li>
+<li id="skill-1-1-2">Select a low-latency key store for serving and an economical historical store for repeated training reads. Document retention and access limits.</li>
+<li id="skill-1-1-3">A single partition throttles. Compare incoming bytes per key, consumer lag and available capacity before scaling the entire stream.</li>
+<li id="skill-1-1-4">Choose Data Streams for independent readers and replay or Firehose for buffered delivery into a supported destination.</li>
+<li id="skill-1-1-5">Compare CSV with Parquet on a projected analytical read. Preserve raw images or audio with a catalog of their metadata.</li>
+<li id="skill-1-1-6">For a prediction at noon, join to the last eligible measurement before noon. Check row counts and timestamp boundaries.</li>
+<li id="skill-1-1-7">Choose vector dimensions, similarity measure, metadata filters and an indexing strategy. Benchmark recall and query time as the corpus grows.</li>
+<li id="skill-1-1-8">Store binary objects with stable locators and consent metadata while retaining the structured attributes needed for training.</li>
+<li id="skill-1-1-9">Write a record with its feature-group identifier and event time. Explain how historical training and latest-value serving use it differently.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain1.html#machine-learning-engineer-associate-02-domain1-task1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/capture-events">Capture a feed you can replay</a></p>

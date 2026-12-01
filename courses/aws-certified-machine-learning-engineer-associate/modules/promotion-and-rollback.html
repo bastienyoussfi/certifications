@@ -1,0 +1,51 @@
+<h2 id="task-3-3">Gate model releases and preserve a rollback target</h2>
+<p>An approved training artifact is ready, but the live route still needs a controlled rollout. Save exact artifact, image, prompt and index versions. A canary limits exposure while a gate checks whether the candidate should continue serving.</p>
+<p>At 2:04:21 the instructor pins a served agent version and describes how to move the route back. The local lab applies a release gate to a model using labeled slices.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A drift event starts training and a candidate clears aggregate recall, but recall falls sharply for rare returns. Should the pipeline promote?</p>
+<details><summary>Check your reasoning</summary><p>Evaluate predeclared per-slice gates and minimum sample sizes. Hold or roll back the candidate if a required slice fails. Retain the previous registered model, image and endpoint configuration.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=7461s">MLA-C02 recording · 2:04:21</a></p></section>
+<p>Continue in the recording · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=7630s">2:07:10</a> · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=8064s">2:14:24</a> · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=8467s">2:21:07</a>.</p>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Immutable registered model version</dt><dd>An approved version identifies a reproducible artifact and provides a stable target for audit and rollback.</dd>
+<dt>Canary traffic shift</dt><dd>Start with a small served cohort, evaluate a defined health window and route back on breach.</dd>
+<dt>Versioned prompt regression suite</dt><dd>Test prompt versions on fixed representative inputs and expected policy or quality outcomes before promotion.</dd>
+<dt>Knowledge base sync and retrieval gate</dt><dd>Refresh the index after approved document changes and verify retrieval on known cases before advancing its version.</dd>
+<dt>Triggered retraining with approval</dt><dd>A drift or schedule event can start training while evaluation and approval control production promotion.</dd>
+<dt>Stage-specific build logs and artifacts</dt><dd>Locate the first failed build, test or deployment stage and inspect its exact revision, permissions and artifacts.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>The numbers below follow the AWS task and skill identifiers.</p>
+<ol>
+<li id="skill-3-3-1">Define a canary fraction, observation window and rollback rule. Prove the previous route can still be served.</li>
+<li id="skill-3-3-2">Trace a source revision through connection, build, artifact publication, pipeline approval and deployment. Inspect the first failed stage.</li>
+<li id="skill-3-3-3">Specify data channels, compute and artifacts for a managed training job; define input and output contracts for inference.</li>
+<li id="skill-3-3-4">Use unit tests for transformations, contract tests for the endpoint and slice-based quality gates before promotion.</li>
+<li id="skill-3-3-5">Trigger retraining from new approved labels or a drift signal. Keep production approval distinct from starting the job.</li>
+<li id="skill-3-3-6">Associate each registry version with training data, code and environment so the prior production result is reproducible.</li>
+<li id="skill-3-3-7">Version the prompt and evaluation inputs beside the release. Preserve the previous prompt for rollback.</li>
+<li id="skill-3-3-8">Pin an immutable agent runtime version and change the served version only after task, permissions and tool checks pass.</li>
+<li id="skill-3-3-9">Test representative prompts, required response fields and allowed actions under controlled fixtures; inspect individual failures.</li>
+<li id="skill-3-3-10">Reference the exact customized model version in deployment automation. Compare with the last approved model before shifting traffic.</li>
+<li id="skill-3-3-11">Trigger knowledge-base synchronization after approved source changes. Gate promotion on document counts, known passage hits and freshness.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain3.html#machine-learning-engineer-associate-02-domain3-task3">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Gate a model release and exercise rollback</h2>
+<p>An approved candidate clears the overall recall target. Simulate a canary, calculate recall on each labeled slice, and change the served version only if every slice passes. Run with Python 3 and its standard library.</p>
+<pre><code>versions = {&quot;stable&quot;: &quot;model-v7&quot;, &quot;candidate&quot;: &quot;model-v8&quot;}
+route = versions[&quot;candidate&quot;]
+true_positives = {&quot;usual&quot;: (96, 100), &quot;rare&quot;: (7, 10)}
+recall = {s: found / total for s, (found, total) in true_positives.items()}
+overall = sum(x for x, _ in true_positives.values()) / sum(n for _, n in true_positives.values())
+print(f&quot;overall recall: {overall:.2f}&quot;)
+for name, score in recall.items():
+    print(f&quot;{name}: {score:.2f}&quot;)
+if min(recall.values()) &lt; 0.80:
+    route = versions[&quot;stable&quot;]
+print(&quot;served:&quot;, route)</code></pre>
+<details><summary>Check the result</summary><pre>overall recall: 0.94
+usual: 0.96
+rare: 0.70
+served: model-v7</pre><p>The candidate passes the aggregate check but misses the rare-slice threshold. An actual rollout also needs a time window, enough labeled examples, alarms and a tested previous deployment target.</p></details>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/package-pipelines">Ship pipeline code against a repeatable contract</a></p>

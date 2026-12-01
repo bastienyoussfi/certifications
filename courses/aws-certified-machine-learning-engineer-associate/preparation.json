@@ -1,0 +1,133 @@
+{
+  "label": "MLA-C02",
+  "published": "2026-12-01",
+  "summary": "Plan an MLA-C02 study cycle around evaluation, canary promotion and diagnosing expensive inference sessions.",
+  "introduction": "Follow a model from its training snapshot into a limited rollout. Inspect retrieval, slice-level quality and per-session costs before making it the default.",
+  "startingPoint": "Use the objective map to find a task you have not performed. Try its case before revealing the reasoning.",
+  "schedule": "The English MLA-C02 beta has 85 questions in 170 minutes. Both practice papers match that length and score all 85 items locally. AWS does not publish a beta scored-item split on the registration page.",
+  "resources": "Open the recording at the indicated minute and compare the example with the linked guide skill.",
+  "review": "After the first paper, group misses by task and write down which constraint changed the choice. Retry that task on the second paper.",
+  "practiceIntro": "Decide how to evaluate a retrieval failure, limit a rollout and diagnose an expensive tool loop.",
+  "steps": [
+    {
+      "module": "evaluate-retrieval-and-answers",
+      "title": "Separate retrieval failure from generation failure",
+      "body": "Use a labeled passage to separate retrieval success from answer quality."
+    },
+    {
+      "module": "promotion-and-rollback",
+      "title": "Gate model releases and preserve a rollback target",
+      "body": "Change the release threshold and identify which version the canary should serve."
+    },
+    {
+      "module": "trace-and-monitor",
+      "title": "Trace latency, drift and repeated calls back to their cause",
+      "body": "Group tool traces and bills by session before assigning the incident to a team."
+    }
+  ],
+  "cases": [
+    {
+      "module": "evaluate-retrieval-and-answers",
+      "topic": "Separate retrieval failure from generation failure",
+      "question": "A query returns the correct source passage but the answer omits a critical restriction. What should the evaluator inspect first?",
+      "options": [
+        "Expand storage capacity",
+        "Review the generated claims against the supplied passage",
+        "Increase the retrieval result count immediately"
+      ],
+      "answer": 1,
+      "reason": "The known supporting passage reached the generator. Inspect its actual context and evaluate whether the answer is faithful to it.",
+      "variant": "If the passage is absent from the returned IDs, check the index, retrieval filters and ranking first.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "promotion-and-rollback",
+      "topic": "Gate model releases and preserve a rollback target",
+      "question": "Candidate v8 meets overall recall but fails a required rare-category gate during canary. Which release action is appropriate?",
+      "options": [
+        "Keep v7 serving and investigate the slice before re-promoting",
+        "Replace the per-slice gate with overall accuracy",
+        "Increase exposure so more users see the release"
+      ],
+      "answer": 0,
+      "reason": "A predefined slice threshold protects a population hidden by the aggregate. Use the stable version while collecting enough evidence for another decision.",
+      "variant": "If the slice sample is too small, hold the decision and collect adequate labeled observations.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "trace-and-monitor",
+      "topic": "Trace latency, drift and repeated calls back to their cause",
+      "question": "One session consumed 900 tokens across six nearly identical searches. Another consumed 900 in one long response. Which observation distinguishes the first incident?",
+      "options": [
+        "The invoice total for the team",
+        "The number of application users",
+        "The ordered tool spans and their repeated inputs"
+      ],
+      "answer": 2,
+      "reason": "The trace reveals repeated orchestration work. Aggregate token use is identical in both sessions.",
+      "variant": "If there is just one model span, examine its prompt and completion lengths before changing the tool policy.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-01",
+    "reviewed": "2026-12-01",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "MLA-C02 exam format and domain weights",
+    "summary": "The English MLA-C02 beta has 85 questions in 170 minutes. Both practice papers match that length and score all 85 items locally. AWS does not publish a beta scored-item split on the registration page.",
+    "heading": "Apply the MLA-C02 objectives",
+    "intro": "Follow a model from its training snapshot into a limited rollout. Inspect retrieval, slice-level quality and per-session costs before making it the default.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is the MLA-C02 assessment?",
+        "answer": "The English MLA-C02 beta has 85 questions in 170 minutes. Both practice papers match that length and score all 85 items locally. AWS does not publish a beta scored-item split on the registration page.",
+        "sourceLabel": "Provider exam details",
+        "url": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the MLA-C02 domains weighted?",
+        "answer": "Data preparation 28%, model development 24%, deployment and orchestration 24%, and operations, monitoring and security 24%.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html"
+      }
+    ],
+    "steps": [
+      {
+        "module": "evaluate-retrieval-and-answers",
+        "heading": "Separate retrieval failure from generation failure",
+        "body": "Use a labeled passage to separate retrieval success from answer quality."
+      },
+      {
+        "module": "promotion-and-rollback",
+        "heading": "Gate model releases and preserve a rollback target",
+        "body": "Change the release threshold and identify which version the canary should serve."
+      },
+      {
+        "module": "trace-and-monitor",
+        "heading": "Trace latency, drift and repeated calls back to their cause",
+        "body": "Group tool traces and bills by session before assigning the incident to a team."
+      }
+    ],
+    "worked": {
+      "title": "Separate retrieval failure from generation failure",
+      "prompt": "A query returns the correct source passage but the answer omits a critical restriction. What should the evaluator inspect first?",
+      "answer": "The known supporting passage reached the generator. Inspect its actual context and evaluate whether the answer is faithful to it."
+    }
+  }
+}

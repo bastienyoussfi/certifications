@@ -1,0 +1,47 @@
+<h2 id="task-1-2">Promote a Fabric change without breaking its consumers</h2>
+<p>A retail team is promoting an amended margin model. The change passes in development, but production must bind to a different warehouse. Treat source review, environment binding and downstream validation as separate release decisions.</p>
+<p>At 13:20 the recording changes a deployment binding for the target stage. At 24:12 the speaker follows downstream lineage. The local lab extends that decision to indirect dataflow consumers.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A warehouse rename reaches a semantic model through a dataflow. Only the dataflow owner received the change notice. Who else needs to test?</p>
+<details><summary>Check your reasoning</summary><p>Trace transitive consumers, coordinate changes with model and report owners, and exercise an existing visual against the production binding before closing the release.</p></details>
+<p><a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=800s">DP-600 recording · 13:20</a></p></section>
+<p>Continue in the recording · <a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=597s">9:57</a> · <a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=892s">14:52</a> · <a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=1452s">24:12</a>.</p>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Workspace Git integration</dt><dd>Connect the workspace to the correct branch and synchronize reviewed definitions before promoting them.</dd>
+<dt>Power BI project (.pbip)</dt><dd>A project saves report and semantic model definitions in source-friendly files.</dd>
+<dt>Deployment rule for the target stage</dt><dd>Set the target stage’s supported data source or parameter rule and validate its resolved connection after deployment.</dd>
+<dt>Downstream impact analysis</dt><dd>Walk the lineage from the changed item through dependent models to reports, including indirect consumers.</dd>
+<dt>XMLA read/write endpoint</dt><dd>Compatible management tools can deploy model metadata when XMLA writes, permissions and capacity settings allow it.</dd>
+<dt>Power BI template (.pbit)</dt><dd>A template carries a reusable report and model structure without imported rows.</dd>
+<dt>Power BI data source file (.pbids)</dt><dd>A PBIDS file supplies a connection starting point. Each author authenticates and constructs their own report.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Use these prompts in the order of the published guide. Microsoft bullet numbers here are local references.</p>
+<ol>
+<li id="skill-1-2-1">Make a small branch change and review the workspace synchronization direction before committing.</li>
+<li id="skill-1-2-2">Save a .pbip project and identify the report and semantic model changes in a diff.</li>
+<li id="skill-1-2-3">Promote from test with a target-stage rule. Verify the resolved connection in production.</li>
+<li id="skill-1-2-4">Trace a dataflow to a warehouse, a model and a report. Repeat from each intermediate item.</li>
+<li id="skill-1-2-5">Check capacity configuration and write rights before using XMLA to deploy model metadata.</li>
+<li id="skill-1-2-6">Choose a .pbit for layout, a .pbids for connection details, or a shared model for governed measures.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600#maintain-the-analytics-development-lifecycle">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Trace a dataflow change through release dependencies</h2>
+<p>Assume each key feeds its listed consumers. Predict which artifacts need validation when the input dataflow changes. Run with Python 3 and its standard library.</p>
+<pre><code>edges = {
+    &quot;customer-flow&quot;: [&quot;warehouse&quot;, &quot;quality-report&quot;],
+    &quot;warehouse&quot;: [&quot;margin-model&quot;],
+    &quot;margin-model&quot;: [&quot;board-report&quot;, &quot;quality-report&quot;],
+    &quot;other-flow&quot;: [&quot;staff-report&quot;],
+}
+pending = list(edges[&quot;customer-flow&quot;])
+affected = set()
+while pending:
+    item = pending.pop()
+    if item not in affected:
+        affected.add(item)
+        pending.extend(edges.get(item, []))
+print(&quot;, &quot;.join(sorted(affected)))</code></pre>
+<details><summary>Check the result</summary><pre>board-report, margin-model, quality-report, warehouse</pre><p>The visited set avoids duplicate checks for the quality report. Removing the warehouse edge also removes the model and board report from the impact set. In Fabric, inspect lineage and validate each real consumer with its own identity.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/promote-items">Promote a reviewed Fabric change</a></p>

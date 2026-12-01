@@ -1,0 +1,48 @@
+<h2 id="task-3-2">Measure report latency and refresh only the required history</h2>
+<p>A model retains five years but only recent orders change routinely. Scan enough history to handle corrections and schedule explicit processing for older repairs. Independently time slow visuals so a refresh change is judged against the problem it actually solves.</p>
+<p>At 1:34:41 the speaker retains five years but processes a recent window. The local lab adds an older restatement to show exactly which work the routine window leaves out.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A page takes eight seconds, seven of which are spent drawing marks. Will tuning the measure necessarily remove seven seconds?</p>
+<details><summary>Check your reasoning</summary><p>Use the breakdown to reduce visual density or the number of marks. Repeat the same interaction and compare display and query durations separately.</p></details>
+<p><a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=5681s">DP-600 recording · 1:34:41</a></p></section>
+<p>Continue in the recording · <a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=5205s">1:26:45</a> · <a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=5486s">1:31:26</a> · <a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=5606s">1:33:26</a>.</p>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Performance Analyzer</dt><dd>Separate DAX query time, visual display and other delays in a recorded interaction.</dd>
+<dt>Selective incremental refresh</dt><dd>Partition by a date predicate that can reach the source. Refresh the recent mutable period while retaining older history.</dd>
+<dt>Targeted historical partition processing</dt><dd>A correction outside the rolling window requires explicit processing of its historical partition or a deliberate expansion of the window.</dd>
+<dt>Frame Direct Lake after the load</dt><dd>Coordinate refresh or framing with a completed Delta load when consumers must see a consistent published batch.</dd>
+<dt>Inspect SQL endpoint fallback</dt><dd>Direct Lake on SQL endpoints can fall back to DirectQuery under supported conditions. A SQL view or security configuration can affect the path.</dd>
+<dt>Direct Lake on OneLake</dt><dd>This variant reads eligible Delta tables in OneLake and does not provide the SQL endpoint DirectQuery fallback path.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Use these prompts in the order of the published guide. Microsoft bullet numbers here are local references.</p>
+<ol>
+<li id="skill-3-2-1">Record the same interaction twice in Performance Analyzer and compare visual display with DAX query time.</li>
+<li id="skill-3-2-2">Compare an iterator across an entire fact with a measure over a filtered narrow set. Validate the value and measure timings.</li>
+<li id="skill-3-2-3">Identify whether the SQL endpoint variant can fall back. Coordinate framing with completed upstream changes.</li>
+<li id="skill-3-2-4">Check data location, supported tables, security and fallback requirements before selecting the OneLake or SQL endpoint variant.</li>
+<li id="skill-3-2-5">Apply half-open RangeStart and RangeEnd filters; choose retention and refresh horizons and arrange older restatements separately.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600#optimize-enterprise-scale-semantic-models">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Measure the partition work for a late correction</h2>
+<p>Run this small simulation and compare the number of records read under a full and a rolling refresh. Day 2 is restated after it leaves the routine window. Run with Python 3 and its standard library.</p>
+<pre><code>source = {day: [day, day + 1] for day in range(1, 11)}
+model = {day: sum(rows) for day, rows in source.items()}
+source[2][0] += 5
+source[10][1] += 3
+
+def process(days):
+    reads = 0
+    for day in days:
+        model[day] = sum(source[day])
+        reads += len(source[day])
+    return reads
+
+print(&quot;rolling reads:&quot;, process([9, 10]), &quot;total:&quot;, sum(model.values()))
+print(&quot;repair reads:&quot;, process([2]), &quot;total:&quot;, sum(model.values()))
+print(&quot;full reads:&quot;, process(sorted(source)), &quot;total:&quot;, sum(model.values()))</code></pre>
+<details><summary>Check the result</summary><pre>rolling reads: 4 total: 123
+repair reads: 2 total: 128
+full reads: 20 total: 128</pre><p>The recent refresh captured only the three-unit change. After processing the older partition, six combined reads reach the same result as twenty full reads. These counts model source work; actual folding and refresh metrics need a Fabric workspace.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/tune-bottleneck">Optimize the measured bottleneck</a></p>

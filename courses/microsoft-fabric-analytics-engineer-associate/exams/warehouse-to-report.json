@@ -1,0 +1,660 @@
+[
+  {
+    "q": "Sales lines of 30 and 45 share customer 7. The dimension has two rows for customer 7. What will an unqualified inner join and sum return?",
+    "o": [
+      "75",
+      "90",
+      "150",
+      "45"
+    ],
+    "a": 2,
+    "e": "Both lines match both dimension rows. The joined sum is 2 × (30 + 45) = 150. Repair the dimension join at the declared grain.",
+    "task": "2.2",
+    "domain": "preparation"
+  },
+  {
+    "q": "A sales query must exclude cancelled lines and keep only stores above a total-sales threshold. Which two SQL clauses filter at the proper stages?",
+    "o": [
+      "SQL WHERE",
+      "SQL HAVING",
+      "Visual query editor",
+      "DAX SUMMARIZECOLUMNS",
+      "KQL where before summarize"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "HAVING filters aggregate groups after grouping. Filter individual rows before the aggregation when the condition describes a source record.",
+    "task": "2.3",
+    "domain": "preparation"
+  },
+  {
+    "q": "Analysts each repeat the same current-product projection. Which object can expose the query under one name?",
+    "o": [
+      "Parameterized SQL function",
+      "Explicit type conversion and quarantine",
+      "Reusable SQL view",
+      "Deduplicate on a normalized business key"
+    ],
+    "a": 2,
+    "e": "A view names a reusable SELECT without storing a separate copy of the returned rows.",
+    "task": "2.2",
+    "domain": "preparation"
+  },
+  {
+    "q": "Store A has posted refunds of 110 and 95. Store B has one posted refund of 190. Which result follows GROUP BY Store HAVING SUM(Amount) > 200?",
+    "o": [
+      "A only",
+      "B only",
+      "Both stores",
+      "Neither store"
+    ],
+    "a": 0,
+    "e": "The threshold applies after grouping. A totals 205 and B totals 190.",
+    "task": "2.3",
+    "domain": "preparation"
+  },
+  {
+    "q": "Authors need a diff of a one-measure change before approving a pull request. Which authoring format helps?",
+    "o": [
+      "XMLA read/write endpoint",
+      "Deployment rule for the target stage",
+      "Power BI project (.pbip)",
+      "Power BI data source file (.pbids)"
+    ],
+    "a": 2,
+    "e": "A project saves report and semantic model definitions in source-friendly files.",
+    "task": "1.2",
+    "domain": "maintenance"
+  },
+  {
+    "q": "Engineers need supported imported model tables available to another engine as Delta data. Which setting applies?",
+    "o": [
+      "OneLake shortcut",
+      "Real-Time hub",
+      "Semantic model OneLake integration",
+      "Configured connection"
+    ],
+    "a": 2,
+    "e": "For supported import tables, integration makes model data available in Delta format to OneLake consumers.",
+    "task": "2.1",
+    "domain": "preparation"
+  },
+  {
+    "q": "A team uses T-SQL to maintain dimensional facts and needs a managed relational store. Which Fabric item fits?",
+    "o": [
+      "Eventhouse with OneLake availability",
+      "Configured connection",
+      "Semantic model OneLake integration",
+      "Fabric Warehouse"
+    ],
+    "a": 3,
+    "e": "A SQL-first team can manage dimensional tables, transactions and reporting through a relational warehouse.",
+    "task": "2.1",
+    "domain": "preparation"
+  },
+  {
+    "q": "A joint account holds 90 and an individually owned account holds 40. Two holders each see the full joint balance. What is the bank’s total distinct-account exposure?",
+    "o": [
+      "220",
+      "85",
+      "130",
+      "90"
+    ],
+    "a": 2,
+    "e": "Count the joint balance once and add the individual account. Summing customer subtotals would double count the joint balance.",
+    "task": "3.1",
+    "domain": "modeling"
+  },
+  {
+    "q": "A workbook exported from a sensitive report needs its classification carried forward. Which feature applies?",
+    "o": [
+      "ReadData on the warehouse",
+      "Row-level security",
+      "Sensitivity label",
+      "Column permissions"
+    ],
+    "a": 2,
+    "e": "A classification travels with supported exported content and signals how it should be handled.",
+    "task": "1.1",
+    "domain": "maintenance"
+  },
+  {
+    "q": "How can a DAX query return model revenue by brand while keeping its measure semantics?",
+    "o": [
+      "DAX SUMMARIZECOLUMNS",
+      "Visual query editor",
+      "KQL where before summarize",
+      "KQL summarize with bin"
+    ],
+    "a": 0,
+    "e": "Group by model attributes and evaluate measures in each resulting filter context.",
+    "task": "2.3",
+    "domain": "preparation"
+  },
+  {
+    "q": "Which discovery surface helps locate a live stream of equipment readings?",
+    "o": [
+      "Eventhouse with OneLake availability",
+      "Real-Time hub",
+      "Managed ingestion",
+      "Configured connection"
+    ],
+    "a": 1,
+    "e": "Use the hub to discover streaming sources and events and connect them to real-time processing.",
+    "task": "2.1",
+    "domain": "preparation"
+  },
+  {
+    "q": "The source is unavailable during the business day and yesterday’s certified snapshot is sufficient. Which mode fits?",
+    "o": [
+      "Composite model",
+      "Import storage mode",
+      "Field parameter",
+      "SUMX over order lines"
+    ],
+    "a": 1,
+    "e": "Import keeps a compressed local copy whose visible state depends on successful refresh.",
+    "task": "3.1",
+    "domain": "modeling"
+  },
+  {
+    "q": "A nightly job must validate staged rows, record exceptions and update a target. Which SQL object organizes the steps?",
+    "o": [
+      "Stored procedure",
+      "Parameterized SQL function",
+      "Explicit type conversion and quarantine",
+      "Denormalize a dimension"
+    ],
+    "a": 0,
+    "e": "A procedure can coordinate multiple SQL statements and control the sequence of writes.",
+    "task": "2.2",
+    "domain": "preparation"
+  },
+  {
+    "q": "A report must reproduce the supplier feed as received each Monday. How should the team retain that input?",
+    "o": [
+      "Managed ingestion",
+      "OneLake shortcut",
+      "Configured connection",
+      "Semantic model OneLake integration"
+    ],
+    "a": 0,
+    "e": "Persist a controlled copy when downstream users need snapshots, isolation or transformations independent of source availability.",
+    "task": "2.1",
+    "domain": "preparation"
+  },
+  {
+    "q": "Several copies of the revenue model exist. Which marker identifies the centrally validated one?",
+    "o": [
+      "Certified endorsement",
+      "Sensitivity label",
+      "ReadData on the warehouse",
+      "Column permissions"
+    ],
+    "a": 0,
+    "e": "An authorized reviewer can certify a trusted item for discovery and reuse. Readers still need access.",
+    "task": "1.1",
+    "domain": "maintenance"
+  },
+  {
+    "q": "Only error events from the last day should contribute to a KQL hourly series. What should precede aggregation?",
+    "o": [
+      "Visual query editor",
+      "DAX SUMMARIZECOLUMNS",
+      "KQL where before summarize",
+      "DAX query-scoped measure"
+    ],
+    "a": 2,
+    "e": "Reduce the input by time or event type before aggregating when only those events count.",
+    "task": "2.3",
+    "domain": "preparation"
+  },
+  {
+    "q": "Cancelled purchases should never enter the revenue groups. Where should SQL exclude them?",
+    "o": [
+      "DAX query-scoped measure",
+      "Visual query editor",
+      "SQL WHERE",
+      "KQL where before summarize"
+    ],
+    "a": 2,
+    "e": "Filter individual rows before the aggregation when the condition describes a source record.",
+    "task": "2.3",
+    "domain": "preparation"
+  },
+  {
+    "q": "The model refreshes days 21–30 nightly. An amount of 60 on day 8 is corrected to 48. Nothing else changes. What does the scheduled refresh do to the current model total?",
+    "o": [
+      "Decreases it by 12",
+      "Leaves it unchanged",
+      "Increases it by 48",
+      "Removes all day 8 rows"
+    ],
+    "a": 1,
+    "e": "Day 8 falls outside the processed partitions. The correction becomes visible only after a refresh that includes that historical partition.",
+    "task": "3.2",
+    "domain": "modeling"
+  },
+  {
+    "q": "A model consumer must not even discover a restricted table among the model fields. Which control applies?",
+    "o": [
+      "Row-level security",
+      "Sensitivity label",
+      "Object-level security in the semantic model",
+      "Certified endorsement"
+    ],
+    "a": 2,
+    "e": "OLS can conceal a model table or column and its metadata for affected roles.",
+    "task": "1.1",
+    "domain": "maintenance"
+  },
+  {
+    "q": "Which join identifies invoice lines whose customer key is missing from the dimension?",
+    "o": [
+      "Reusable SQL view",
+      "Left anti join",
+      "Denormalize a dimension",
+      "Parameterized SQL function"
+    ],
+    "a": 1,
+    "e": "An anti join returns left-side keys that have no matching dimension entry.",
+    "task": "2.2",
+    "domain": "preparation"
+  },
+  {
+    "q": "Five teams need the same server connection but different report designs. Which lightweight artifact helps?",
+    "o": [
+      "Power BI template (.pbit)",
+      "Deployment rule for the target stage",
+      "XMLA read/write endpoint",
+      "Power BI data source file (.pbids)"
+    ],
+    "a": 3,
+    "e": "A PBIDS file supplies a connection starting point. Each author authenticates and constructs their own report.",
+    "task": "1.2",
+    "domain": "maintenance"
+  },
+  {
+    "q": "An authorized client can inspect a model but cannot deploy its revised metadata through XMLA. What capability should be checked?",
+    "o": [
+      "Power BI project (.pbip)",
+      "XMLA read/write endpoint",
+      "Downstream impact analysis",
+      "Power BI data source file (.pbids)"
+    ],
+    "a": 1,
+    "e": "Compatible management tools can deploy model metadata when XMLA writes, permissions and capacity settings allow it.",
+    "task": "1.2",
+    "domain": "maintenance"
+  },
+  {
+    "q": "The test report reads production data after promotion. Where should the environment binding be set?",
+    "o": [
+      "Power BI data source file (.pbids)",
+      "Deployment rule for the target stage",
+      "Power BI template (.pbit)",
+      "Power BI project (.pbip)"
+    ],
+    "a": 1,
+    "e": "Set the target stage’s supported data source or parameter rule and validate its resolved connection after deployment.",
+    "task": "1.2",
+    "domain": "maintenance"
+  },
+  {
+    "q": "Each report needs the same join logic for a caller-supplied cutoff date inside a SELECT. What is suitable?",
+    "o": [
+      "Pre-aggregate at the requested grain",
+      "Explicit type conversion and quarantine",
+      "Reusable SQL view",
+      "Parameterized SQL function"
+    ],
+    "a": 3,
+    "e": "A table-valued function can accept inputs and return a relation for another query to compose.",
+    "task": "2.2",
+    "domain": "preparation"
+  },
+  {
+    "q": "An external Delta dataset already has a steward and consumers should access it in place. Which option avoids a scheduled copy?",
+    "o": [
+      "Semantic model OneLake integration",
+      "OneLake catalog",
+      "OneLake shortcut",
+      "Real-Time hub"
+    ],
+    "a": 2,
+    "e": "A shortcut references externally held data when supported access and freshness are sufficient.",
+    "task": "2.1",
+    "domain": "preparation"
+  },
+  {
+    "q": "An analyst wants to try a different gross-margin formula in a DAX query without publishing it. What fits?",
+    "o": [
+      "Visual query editor",
+      "DAX SUMMARIZECOLUMNS",
+      "SQL HAVING",
+      "DAX query-scoped measure"
+    ],
+    "a": 3,
+    "e": "DEFINE MEASURE can introduce a temporary metric in a DAX query without modifying the shared model.",
+    "task": "2.3",
+    "domain": "preparation"
+  },
+  {
+    "q": "Which expression groups equipment faults into fixed five-minute intervals in Eventhouse?",
+    "o": [
+      "SQL WHERE",
+      "DAX query-scoped measure",
+      "KQL summarize with bin",
+      "Visual query editor"
+    ],
+    "a": 2,
+    "e": "Bin the event timestamp at the required interval and aggregate events in each bucket.",
+    "task": "2.3",
+    "domain": "preparation"
+  },
+  {
+    "q": "Regional teams need a reusable report skeleton that prompts for their own source. Which file fits?",
+    "o": [
+      "Power BI data source file (.pbids)",
+      "XMLA read/write endpoint",
+      "Power BI template (.pbit)",
+      "Workspace Git integration"
+    ],
+    "a": 2,
+    "e": "A template carries a reusable report and model structure without imported rows.",
+    "task": "1.2",
+    "domain": "maintenance"
+  },
+  {
+    "q": "Which two controls show the changed model files and identify reports affected by their release?",
+    "o": [
+      "Workspace Git integration",
+      "Downstream impact analysis",
+      "Power BI data source file (.pbids)",
+      "Power BI project (.pbip)",
+      "Deployment rule for the target stage"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "A project saves report and semantic model definitions in source-friendly files. Walk the lineage from the changed item through dependent models to reports, including indirect consumers.",
+    "task": "1.2",
+    "domain": "maintenance"
+  },
+  {
+    "q": "A design must access eligible Delta tables directly without relying on SQL endpoint fallback. Which Direct Lake variant matches?",
+    "o": [
+      "Inspect SQL endpoint fallback",
+      "Targeted historical partition processing",
+      "Performance Analyzer",
+      "Direct Lake on OneLake"
+    ],
+    "a": 3,
+    "e": "This variant reads eligible Delta tables in OneLake and does not provide the SQL endpoint DirectQuery fallback path.",
+    "task": "3.2",
+    "domain": "modeling"
+  },
+  {
+    "q": "A SQL-endpoint-backed Direct Lake report unexpectedly issues DirectQuery calls. What behavior should be investigated?",
+    "o": [
+      "Performance Analyzer",
+      "Inspect SQL endpoint fallback",
+      "Frame Direct Lake after the load",
+      "Selective incremental refresh"
+    ],
+    "a": 1,
+    "e": "Direct Lake on SQL endpoints can fall back to DirectQuery under supported conditions. A SQL view or security configuration can affect the path.",
+    "task": "3.2",
+    "domain": "modeling"
+  },
+  {
+    "q": "Only the last ten days normally change in a five-year import model. Which refresh design fits?",
+    "o": [
+      "Performance Analyzer",
+      "Frame Direct Lake after the load",
+      "Direct Lake on OneLake",
+      "Selective incremental refresh"
+    ],
+    "a": 3,
+    "e": "Partition by a date predicate that can reach the source. Refresh the recent mutable period while retaining older history.",
+    "task": "3.2",
+    "domain": "modeling"
+  },
+  {
+    "q": "A designer wants the existing approved customer model. Where should they look first?",
+    "o": [
+      "Configured connection",
+      "OneLake catalog",
+      "OneLake shortcut",
+      "Real-Time hub"
+    ],
+    "a": 1,
+    "e": "Search for a governed Fabric item by owner, type or endorsement before creating another copy.",
+    "task": "2.1",
+    "domain": "preparation"
+  },
+  {
+    "q": "The same chart should toggle its axis between brand and region. Which model-backed selector is suitable?",
+    "o": [
+      "Field parameter",
+      "Calculation group",
+      "SUMX over order lines",
+      "Dynamic format string"
+    ],
+    "a": 0,
+    "e": "A field parameter lets the report reader switch the field or measure used by a visual.",
+    "task": "3.1",
+    "domain": "modeling"
+  },
+  {
+    "q": "An author cannot tell whether a slow chart is waiting on a query or on rendering. What should they capture first?",
+    "o": [
+      "Performance Analyzer",
+      "Frame Direct Lake after the load",
+      "Direct Lake on OneLake",
+      "Targeted historical partition processing"
+    ],
+    "a": 0,
+    "e": "Separate DAX query time, visual display and other delays in a recorded interaction.",
+    "task": "3.2",
+    "domain": "modeling"
+  },
+  {
+    "q": "Auditors may see each sale but must never read the cost field over SQL. Which control targets that field?",
+    "o": [
+      "Column permissions",
+      "Sensitivity label",
+      "Certified endorsement",
+      "ReadData on the warehouse"
+    ],
+    "a": 0,
+    "e": "Column grants can expose selected SQL fields to a reader that lacks broader permissions.",
+    "task": "1.1",
+    "domain": "maintenance"
+  },
+  {
+    "q": "How should a product dimension expose brand and category with fewer report-time joins?",
+    "o": [
+      "Parameterized SQL function",
+      "Stored procedure",
+      "Denormalize a dimension",
+      "Pre-aggregate at the requested grain"
+    ],
+    "a": 2,
+    "e": "Fold descriptive hierarchy levels into one row per dimension key when attributes share that grain.",
+    "task": "2.2",
+    "domain": "preparation"
+  },
+  {
+    "q": "Telemetry already lands in Eventhouse. How should the team expose it for a lake-based consumer?",
+    "o": [
+      "Managed ingestion",
+      "Fabric Warehouse",
+      "Eventhouse with OneLake availability",
+      "OneLake catalog"
+    ],
+    "a": 2,
+    "e": "Enable OneLake availability for suitable Eventhouse data that other Fabric engines need to read in Delta form.",
+    "task": "2.1",
+    "domain": "preparation"
+  },
+  {
+    "q": "A team must add local targets to governed remote revenue measures. Which model design is appropriate?",
+    "o": [
+      "Dynamic format string",
+      "Composite model",
+      "Calculation group",
+      "Import storage mode"
+    ],
+    "a": 1,
+    "e": "A composite model can combine a supported remote semantic model with additional local data.",
+    "task": "3.1",
+    "domain": "modeling"
+  },
+  {
+    "q": "A dataflow output column will disappear. How can the owner identify affected reports before publishing?",
+    "o": [
+      "Power BI project (.pbip)",
+      "XMLA read/write endpoint",
+      "Power BI data source file (.pbids)",
+      "Downstream impact analysis"
+    ],
+    "a": 3,
+    "e": "Walk the lineage from the changed item through dependent models to reports, including indirect consumers.",
+    "task": "1.2",
+    "domain": "maintenance"
+  },
+  {
+    "q": "Prices vary by row. How should revenue be calculated from quantity and unit price?",
+    "o": [
+      "Dynamic format string",
+      "Bridge with accountable filter direction",
+      "SUMX over order lines",
+      "Composite model"
+    ],
+    "a": 2,
+    "e": "An iterator computes the quantity-price product for each visible line before summing the products.",
+    "task": "3.1",
+    "domain": "modeling"
+  },
+  {
+    "q": "A refresh can resolve a private SQL host only through the corporate gateway. What should the owner configure first?",
+    "o": [
+      "Semantic model OneLake integration",
+      "Eventhouse with OneLake availability",
+      "Configured connection",
+      "Fabric Warehouse"
+    ],
+    "a": 2,
+    "e": "Bind the source with the supported authentication and gateway where needed. Validate connectivity under the runtime identity.",
+    "task": "2.1",
+    "domain": "preparation"
+  },
+  {
+    "q": "Currency symbols depend on the selected market. Which feature preserves numeric sorting?",
+    "o": [
+      "Dynamic format string",
+      "Composite model",
+      "SUMX over order lines",
+      "Import storage mode"
+    ],
+    "a": 0,
+    "e": "A dynamic format string changes presentation according to context while retaining the measure’s numeric type.",
+    "task": "3.1",
+    "domain": "modeling"
+  },
+  {
+    "q": "Each regional manager should see the same columns for only the stores they supervise. Which control fits?",
+    "o": [
+      "Object-level security in the semantic model",
+      "Item sharing",
+      "Row-level security",
+      "Column permissions"
+    ],
+    "a": 2,
+    "e": "A filter evaluated for the reader can restrict visible records while retaining a common schema.",
+    "task": "1.1",
+    "domain": "maintenance"
+  },
+  {
+    "q": "A reviewer may query all warehouse tables via T-SQL without using Spark. Which item permission fits?",
+    "o": [
+      "Object-level security in the semantic model",
+      "Item sharing",
+      "Row-level security",
+      "ReadData on the warehouse"
+    ],
+    "a": 3,
+    "e": "ReadData permits SQL reads across warehouse data. For a restricted subset use granular SQL permissions instead.",
+    "task": "1.1",
+    "domain": "maintenance"
+  },
+  {
+    "q": "How can the publisher reduce a line-level extract to one daily revenue row per store?",
+    "o": [
+      "Pre-aggregate at the requested grain",
+      "Stored procedure",
+      "Deduplicate on a normalized business key",
+      "Left anti join"
+    ],
+    "a": 0,
+    "e": "Group only after choosing the reporting grain and aggregation behavior for each measure.",
+    "task": "2.2",
+    "domain": "preparation"
+  },
+  {
+    "q": "A correction arrives 90 days late and the model refreshes only the last week. How should the model receive the repair?",
+    "o": [
+      "Frame Direct Lake after the load",
+      "Targeted historical partition processing",
+      "Direct Lake on OneLake",
+      "Inspect SQL endpoint fallback"
+    ],
+    "a": 1,
+    "e": "A correction outside the rolling window requires explicit processing of its historical partition or a deliberate expansion of the window.",
+    "task": "3.2",
+    "domain": "modeling"
+  },
+  {
+    "q": "A contractor needs one report in a workspace containing payroll. What is the narrowest place to grant access?",
+    "o": [
+      "Item sharing",
+      "Certified endorsement",
+      "Row-level security",
+      "Sensitivity label"
+    ],
+    "a": 0,
+    "e": "Share only the required item when a consumer has no role in maintaining the workspace.",
+    "task": "1.1",
+    "domain": "maintenance"
+  },
+  {
+    "q": "Two customer keys differ only in case and have different update dates. How should the dimension choose a survivor?",
+    "o": [
+      "Deduplicate on a normalized business key",
+      "Parameterized SQL function",
+      "Denormalize a dimension",
+      "Explicit type conversion and quarantine"
+    ],
+    "a": 0,
+    "e": "Standardize the key first and choose the surviving record by an explicit ordering rule.",
+    "task": "2.2",
+    "domain": "preparation"
+  },
+  {
+    "q": "Which model structure represents accounts with several holders without copying the balance fact for every holder?",
+    "o": [
+      "Dynamic format string",
+      "Bridge with accountable filter direction",
+      "SUMX over order lines",
+      "Composite model"
+    ],
+    "a": 1,
+    "e": "Store one row per customer-account pair and verify that the intended filter path reaches accounts without creating an ambiguous second path.",
+    "task": "3.1",
+    "domain": "modeling"
+  }
+]

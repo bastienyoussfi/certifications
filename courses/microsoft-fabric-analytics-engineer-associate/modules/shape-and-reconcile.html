@@ -1,0 +1,34 @@
+<h2 id="task-2-2">Build a sales fact table at a stable grain</h2>
+<p>Finance receives one order line per product and a separate customer extract with mixed-case keys. Joining before cleaning can inflate revenue or lose orders. Declare the grain, normalize keys, and count both matches and exceptions before publishing.</p>
+<p>At 44:41 the instructor identifies records absent from a lookup with an anti join. Compare that missing-key case with the duplicate-key example below.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Two invoice lines worth 18 and 22 join to two identical customer entries. Does a sum of 80 validate the load?</p>
+<details><summary>Check your reasoning</summary><p>The source total was 40. Prove the dimension key is unique, correct its survivor rule and repeat the join. Keep unmatched lines visible as exceptions.</p></details>
+<p><a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=2681s">DP-600 recording · 44:41</a></p></section>
+<p>Continue in the recording · <a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=2476s">41:16</a> · <a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=2562s">42:42</a>.</p>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Left anti join</dt><dd>An anti join returns left-side keys that have no matching dimension entry.</dd>
+<dt>Deduplicate on a normalized business key</dt><dd>Standardize the key first and choose the surviving record by an explicit ordering rule.</dd>
+<dt>Denormalize a dimension</dt><dd>Fold descriptive hierarchy levels into one row per dimension key when attributes share that grain.</dd>
+<dt>Pre-aggregate at the requested grain</dt><dd>Group only after choosing the reporting grain and aggregation behavior for each measure.</dd>
+<dt>Explicit type conversion and quarantine</dt><dd>Parse keys, dates and amounts using the intended locale and precision. Preserve failed conversions for investigation.</dd>
+<dt>Reusable SQL view</dt><dd>A view names a reusable SELECT without storing a separate copy of the returned rows.</dd>
+<dt>Parameterized SQL function</dt><dd>A table-valued function can accept inputs and return a relation for another query to compose.</dd>
+<dt>Stored procedure</dt><dd>A procedure can coordinate multiple SQL statements and control the sequence of writes.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Use these prompts in the order of the published guide. Microsoft bullet numbers here are local references.</p>
+<ol>
+<li id="skill-2-2-1">Choose a view for a named projection, a function for an argument-dependent query and a procedure for staged writes.</li>
+<li id="skill-2-2-2">Add net amount from quantity, price and discount. Reconcile against a trusted invoice.</li>
+<li id="skill-2-2-3">Use one fact row per order line and unique dimension keys. Test a new customer without sales.</li>
+<li id="skill-2-2-4">Flatten product hierarchy attributes to a single product row and test uniqueness.</li>
+<li id="skill-2-2-5">Build a daily rollup and reconcile its monthly sum to the line facts.</li>
+<li id="skill-2-2-6">Compare an inner join, left join and left anti join on a missing customer.</li>
+<li id="skill-2-2-7">Normalize keys before deduplication and separate missing references from genuinely optional values.</li>
+<li id="skill-2-2-8">Parse a localized price and reject an invalid date without silently replacing it with zero.</li>
+<li id="skill-2-2-9">Remove cancelled lines before grouping and compare the retained count against source statuses.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600#transform-data">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/batch-shapes">Choose a batch ingestion and transformation path</a></p>

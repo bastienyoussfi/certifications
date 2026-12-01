@@ -366,5 +366,51 @@
       }
     ],
     "published": "2026-12-01"
+  },
+  {
+    "slug": "dp-600-vs-dp-700",
+    "title": "DP-600 vs DP-700 for a Microsoft Fabric project",
+    "description": "Choose between Fabric analytics engineering and data engineering by following a correction from ingestion to the report.",
+    "overlap": "Both use OneLake, permissions and deployment practices. DP-700 centers on reliably ingesting and processing data. DP-600 follows the resulting tables into analysis, measures and report performance.",
+    "scenario": "A revised invoice lands in the lakehouse. The pipeline owner needs to merge it once and survive a replay. The report owner needs to identify the affected partition and make sure the margin measure reflects the change.",
+    "nextStep": "Run the incremental-load exercise if you own the write path. Run the model-refresh exercise if you own the reported total.",
+    "paths": [
+      {
+        "course": "microsoft-fabric-data-engineer-associate",
+        "module": "incremental-loads",
+        "title": "Replay a revised invoice",
+        "body": "Inspect the final row after an old revision arrives twice."
+      },
+      {
+        "course": "microsoft-fabric-analytics-engineer-associate",
+        "module": "measure-and-refresh",
+        "title": "Reconcile the reported total",
+        "body": "Trace a historical correction outside the rolling refresh window and measure the work needed to repair it."
+      }
+    ],
+    "published": "2026-12-01"
+  },
+  {
+    "slug": "dea-c01-vs-mla-c02",
+    "title": "DEA-C01 vs MLA-C02 for an AWS data team",
+    "description": "Choose the AWS data engineering or machine learning engineering path by identifying the output your team must validate.",
+    "overlap": "Both courses address collection, transformation and monitoring. DEA-C01 evaluates the reliability of the data product. MLA-C02 adds feature alignment, training, model evaluation and inference operations.",
+    "scenario": "A dispatch service predicts delays from trip events. A data engineer checks replay, event counts and storage. A machine learning engineer checks which features existed at prediction time, then evaluates the model on routes it will actually serve.",
+    "nextStep": "Start with the event replay if a duplicated trip breaks the dataset. Start with the point-in-time join if the training score is suspiciously high.",
+    "paths": [
+      {
+        "course": "aws-certified-data-engineer-associate",
+        "module": "capture-events",
+        "title": "Inspect the ingestion contract",
+        "body": "Check when a delivered event is safe to acknowledge and how repeated writes affect the ledger."
+      },
+      {
+        "course": "aws-certified-machine-learning-engineer-associate",
+        "module": "collect-and-store",
+        "title": "Build the feature contract",
+        "body": "Test row counts and confirm that no lookup uses information from after the prediction."
+      }
+    ],
+    "published": "2026-12-01"
   }
 ]

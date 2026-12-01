@@ -1,0 +1,29 @@
+<h2 id="task-1-1">Give analysts the access their work requires</h2>
+<p>A finance analyst needs to query transactions in a warehouse through SQL. Granting Contributor at the workspace would also let the analyst change unrelated items. Start with the item and the interface, then test the resulting access as the intended reader.</p>
+<p>At 04:28 the instructor separates SQL read access to a warehouse from broader workspace and OneLake rights. Test the actual access path with a consumer identity.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A reader can open a report and still fail to read a warehouse through SQL. How would you investigate?</p>
+<details><summary>Check your reasoning</summary><p>Check the identity, the item and the access path separately. Test the intended SELECT as that user. A certification badge indicates review and grants no data access.</p></details>
+<p><a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=268s">DP-600 recording · 4:28</a></p></section>
+<p>Continue in the recording · <a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=492s">8:12</a>.</p>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Item sharing</dt><dd>Share only the required item when a consumer has no role in maintaining the workspace.</dd>
+<dt>ReadData on the warehouse</dt><dd>ReadData permits SQL reads across warehouse data. For a restricted subset use granular SQL permissions instead.</dd>
+<dt>Row-level security</dt><dd>A filter evaluated for the reader can restrict visible records while retaining a common schema.</dd>
+<dt>Column permissions</dt><dd>Column grants can expose selected SQL fields to a reader that lacks broader permissions.</dd>
+<dt>Object-level security in the semantic model</dt><dd>OLS can conceal a model table or column and its metadata for affected roles.</dd>
+<dt>Sensitivity label</dt><dd>A classification travels with supported exported content and signals how it should be handled.</dd>
+<dt>Certified endorsement</dt><dd>An authorized reviewer can certify a trusted item for discovery and reuse. Readers still need access.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Use these prompts in the order of the published guide. Microsoft bullet numbers here are local references.</p>
+<ol>
+<li id="skill-1-1-1">Compare Viewer with Contributor by trying to edit a disposable report under each role.</li>
+<li id="skill-1-1-2">Share one warehouse with a reader and test the SQL and OneLake paths separately.</li>
+<li id="skill-1-1-3">Sketch a warehouse row filter, a column grant, model OLS and a OneLake file policy. Identify which engine enforces each one.</li>
+<li id="skill-1-1-4">Apply a confidentiality label and inspect its presence on a supported export.</li>
+<li id="skill-1-1-5">Ask an authorized certifier to review a model. Test discovery and access separately.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600#implement-security-and-governance">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/authorize-readers">Test security at the actual read surface</a></p>

@@ -1,0 +1,41 @@
+[
+  {
+    "q": "How can you list staged invoices with no matching account?",
+    "o": [
+      "Left anti join",
+      "Parameterized SQL function",
+      "Stored procedure",
+      "Pre-aggregate at the requested grain"
+    ],
+    "a": 0,
+    "e": "Left anti join. An anti join returns left-side keys that have no matching dimension entry.",
+    "task": "2.2",
+    "domain": "preparation"
+  },
+  {
+    "q": "Keys differ only by trailing spaces. Which repair precedes uniqueness checks?",
+    "o": [
+      "Parameterized SQL function",
+      "Deduplicate on a normalized business key",
+      "Denormalize a dimension",
+      "Reusable SQL view"
+    ],
+    "a": 1,
+    "e": "Standardize the key first and choose the surviving record by an explicit ordering rule.",
+    "task": "2.2",
+    "domain": "preparation"
+  },
+  {
+    "q": "A consistently filtered projection should be queryable by name. Which object fits?",
+    "o": [
+      "Reusable SQL view",
+      "Deduplicate on a normalized business key",
+      "Explicit type conversion and quarantine",
+      "Left anti join"
+    ],
+    "a": 0,
+    "e": "A view names a reusable SELECT without storing a separate copy of the returned rows.",
+    "task": "2.2",
+    "domain": "preparation"
+  }
+]

@@ -1,0 +1,49 @@
+<h2 id="task-2-3">Match the query language to the question</h2>
+<p>A retailer asks which stores exceeded a weekly return threshold and when faults spiked during the week. The sales model supplies business measures, while timestamped faults live in Eventhouse. Put each calculation in the engine that owns its grain and semantics.</p>
+<p>At 49:26 the speaker filters grouped SQL results. The KQL and DAX examples later in the chapter answer different questions using event time and model context.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A SQL author filters for line amounts over 200 and calls the result stores with weekly refunds over 200. What did that calculation miss?</p>
+<details><summary>Check your reasoning</summary><p>Two refunds of 120 at the same store qualify together. Select refunds for the week, group by store and apply the threshold to the sum using HAVING.</p></details>
+<p><a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=2966s">DP-600 recording · 49:26</a></p></section>
+<p>Continue in the recording · <a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=2874s">47:54</a> · <a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=3191s">53:11</a> · <a href="https://www.youtube.com/watch?v=s68HvuZiSMg&amp;t=3279s">54:39</a>.</p>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>SQL HAVING</dt><dd>HAVING filters aggregate groups after grouping.</dd>
+<dt>SQL WHERE</dt><dd>Filter individual rows before the aggregation when the condition describes a source record.</dd>
+<dt>KQL summarize with bin</dt><dd>Bin the event timestamp at the required interval and aggregate events in each bucket.</dd>
+<dt>DAX query-scoped measure</dt><dd>DEFINE MEASURE can introduce a temporary metric in a DAX query without modifying the shared model.</dd>
+<dt>Visual query editor</dt><dd>Use the graphical editor to join, filter and group supported tables and inspect the resulting steps.</dd>
+<dt>KQL where before summarize</dt><dd>Reduce the input by time or event type before aggregating when only those events count.</dd>
+<dt>DAX SUMMARIZECOLUMNS</dt><dd>Group by model attributes and evaluate measures in each resulting filter context.</dd>
+</dl>
+<h3 id="worked-calculation">Compare three query results</h3>
+<p>Suppose store A has posted refunds of 120 and 95, plus a cancelled refund of 60. Store B has one posted refund of 180.</p>
+<pre><code>SELECT StoreId, SUM(Amount) AS RefundTotal
+FROM Refunds
+WHERE Status = &#x27;Posted&#x27;
+GROUP BY StoreId
+HAVING SUM(Amount) &gt; 200;</code></pre>
+<p>Only A qualifies, at 215. Filtering individual refunds over 200 would return no stores.</p>
+<p>In an Eventhouse table, count failed checkout events in five-minute buckets.</p>
+<pre><code>CheckoutEvents
+| where Status == &quot;Failed&quot;
+| summarize Failures = count() by bin(EventTime, 5m)
+| order by EventTime asc</code></pre>
+<p>Failures at 09:02 and 09:04 share the 09:00 bucket. A failure at 09:05 starts the next bucket.</p>
+<p>In a semantic model with a related Store dimension, group a temporary measure by store.</p>
+<pre><code>DEFINE
+    MEASURE Refunds[Posted amount] =
+        CALCULATE(SUM(Refunds[Amount]), Refunds[Status] = &quot;Posted&quot;)
+EVALUATE
+    SUMMARIZECOLUMNS(Store[StoreId], &quot;Refunds&quot;, [Posted amount])</code></pre>
+<p>The measure follows each model group’s filter context. This query shows both A and B. Add an explicit result filter to reproduce the SQL threshold.</p>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>Use these prompts in the order of the published guide. Microsoft bullet numbers here are local references.</p>
+<ol>
+<li id="skill-2-3-1">In the visual editor join products to sales, filter a category and group by store.</li>
+<li id="skill-2-3-2">Write a SELECT with WHERE, GROUP BY and HAVING. Move the threshold and explain the changed result.</li>
+<li id="skill-2-3-3">In Eventhouse filter by event type and use summarize with bin on the event timestamp.</li>
+<li id="skill-2-3-4">Use SUMMARIZECOLUMNS and a query-scoped measure to compare margin by segment.</li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600#query-and-analyze-data">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/event-time">Process events according to when they happened</a></p>

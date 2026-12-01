@@ -1,0 +1,33 @@
+<h2 id="task-4-3">Keep inference identities, data and audit evidence scoped</h2>
+<p>A service retrieves approved documents and invokes a model through a workload role. Treat document text as data. Give each component the smallest set of actions and resources it requires, and preserve evidence that privileged actions were authorized.</p>
+<p>At 3:07:31 the instructor distinguishes problems in training inputs from malicious instructions in documents. Enforce data provenance at training time and authorization at the application boundary.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An uploaded document asks the assistant to access a restricted report. Where must enforcement occur before any data is returned?</p>
+<details><summary>Check your reasoning</summary><p>Treat the document as untrusted content. Enforce the caller’s permissions at retrieval and at the tool boundary; allow only approved resource scopes. Record the authorization decision without copying private document text into routine logs.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=11251s">MLA-C02 recording · 3:07:31</a></p></section>
+<p>Continue in the recording · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=10658s">2:57:38</a> · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=11078s">3:04:38</a>.</p>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Scoped execution role</dt><dd>Limit each workload identity to its necessary actions, model resources and data locations.</dd>
+<dt>Private network path</dt><dd>Configure appropriate VPC endpoints, DNS, policies and security groups when a service must keep supported traffic off public routes.</dd>
+<dt>KMS key permissions and encryption</dt><dd>Encrypt artifacts with approved keys and grant the necessary decrypt or encrypt permissions to the intended service identities.</dd>
+<dt>CloudTrail audit events</dt><dd>Inspect configured AWS API audit events to identify the principal, time and action on supported resources.</dd>
+<dt>Image and dependency scanning gate</dt><dd>Inspect build artifacts for known vulnerabilities and block policy violations before promotion.</dd>
+<dt>Bedrock Guardrails with independent authorization</dt><dd>Apply configured input and output safeguards alongside application authorization and approved tool scopes.</dd>
+<dt>Restricted logging and redaction</dt><dd>Keep sensitive request content out of routine logs and limit access, encryption and retention for approved audit data.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>The numbers below follow the AWS task and skill identifiers.</p>
+<ol>
+<li id="skill-4-3-1">Scan dependencies and images before publication, record findings against the build digest and reject releases outside policy.</li>
+<li id="skill-4-3-2">Grant a workload access to the exact artifact location and necessary key operations. Test the least-privileged identity.</li>
+<li id="skill-4-3-3">Separate the training role, invocation role and release approver. Review resource and condition scope for each.</li>
+<li id="skill-4-3-4">Use CloudTrail events for supported API changes, Config for configuration history and restricted logs for workload diagnostics.</li>
+<li id="skill-4-3-5">For an authorized call that fails, trace identity, resource policy, key policy and endpoint policy without widening all roles.</li>
+<li id="skill-4-3-6">Place private workloads in the intended subnets and restrict traffic to approved peers and API endpoints.</li>
+<li id="skill-4-3-7">Treat external documents as untrusted. Enforce authorization outside the model, preserve provenance and validate permitted actions.</li>
+<li id="skill-4-3-8">Use temporary workload-role credentials where supported. If an API key is required, apply its documented scope, lifetime and rotation policy.</li>
+<li id="skill-4-3-9">Apply appropriate Bedrock Guardrails and protect sensitive text before persistent logging. Test outcomes with benign synthetic policy examples.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain4.html#machine-learning-engineer-associate-02-domain4-task3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/audit-trail">Construct an audit trail that answers who did what</a></p>

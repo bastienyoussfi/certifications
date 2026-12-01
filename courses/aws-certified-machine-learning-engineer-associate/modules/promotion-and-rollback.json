@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What gives a release team an exact model artifact to restore?",
+    "o": [
+      "Knowledge base sync and retrieval gate",
+      "Immutable registered model version",
+      "Stage-specific build logs and artifacts",
+      "Canary traffic shift"
+    ],
+    "a": 1,
+    "e": "Immutable registered model version. An approved version identifies a reproducible artifact and provides a stable target for audit and rollback.",
+    "task": "3.3",
+    "domain": "deployment"
+  },
+  {
+    "q": "A policy file has changed in storage. Which release step validates the searchable copy?",
+    "o": [
+      "Immutable registered model version",
+      "Canary traffic shift",
+      "Versioned prompt regression suite",
+      "Knowledge base sync and retrieval gate"
+    ],
+    "a": 3,
+    "e": "Refresh the index after approved document changes and verify retrieval on known cases before advancing its version.",
+    "task": "3.3",
+    "domain": "deployment"
+  },
+  {
+    "q": "What workflow automates model creation without granting automatic production approval?",
+    "o": [
+      "Immutable registered model version",
+      "Versioned prompt regression suite",
+      "Canary traffic shift",
+      "Triggered retraining with approval"
+    ],
+    "a": 3,
+    "e": "A drift or schedule event can start training while evaluation and approval control production promotion.",
+    "task": "3.3",
+    "domain": "deployment"
+  }
+]

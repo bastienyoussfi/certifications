@@ -1,0 +1,41 @@
+[
+  {
+    "q": "How should a model capture shared ownership without duplicating monetary facts?",
+    "o": [
+      "Dynamic format string",
+      "Bridge with accountable filter direction",
+      "Field parameter",
+      "SUMX over order lines"
+    ],
+    "a": 1,
+    "e": "Bridge with accountable filter direction. Store one row per customer-account pair and verify that the intended filter path reaches accounts without creating an ambiguous second path.",
+    "task": "3.1",
+    "domain": "modeling"
+  },
+  {
+    "q": "A line contains different quantities and prices. Which calculation respects that grain?",
+    "o": [
+      "SUMX over order lines",
+      "Calculation group",
+      "Composite model",
+      "Field parameter"
+    ],
+    "a": 0,
+    "e": "An iterator computes the quantity-price product for each visible line before summing the products.",
+    "task": "3.1",
+    "domain": "modeling"
+  },
+  {
+    "q": "A reader must change the grouping field shown on an axis. What should the designer add?",
+    "o": [
+      "Field parameter",
+      "Dynamic format string",
+      "SUMX over order lines",
+      "Composite model"
+    ],
+    "a": 0,
+    "e": "A field parameter lets the report reader switch the field or measure used by a visual.",
+    "task": "3.1",
+    "domain": "modeling"
+  }
+]

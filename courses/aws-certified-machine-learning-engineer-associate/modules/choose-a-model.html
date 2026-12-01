@@ -1,0 +1,32 @@
+<h2 id="task-2-1">Choose retrieval, customization or a simpler model</h2>
+<p>A travel assistant quotes changing fares and must produce a consistent response structure. Fresh facts and learned response behavior have different update cycles. Define a held-out task, a latency budget and a cost target before picking the architecture.</p>
+<p>At 1:02:44 the instructor distinguishes frequently changing prices from a response format the model can learn. Give each requirement its own test.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A support lead proposes weekly fine-tuning to update fluctuating prices and to learn a house tone. How would you separate the experiments?</p>
+<details><summary>Check your reasoning</summary><p>Retrieve the latest prices from the approved store. Evaluate tone with prompting, then supervised examples if required. Test freshness and stylistic adherence as separate outcomes.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=3764s">MLA-C02 recording · 1:02:44</a></p></section>
+<p>Continue in the recording · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=3291s">54:51</a> · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=3715s">1:01:55</a>.</p>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Retrieval with cited current records</dt><dd>Retrieve authorized, versioned information when answers must track changing knowledge and point to a source.</dd>
+<dt>Supervised fine-tuning for behavior</dt><dd>Curated input-output examples can adapt style or task behavior when prompting alone falls short.</dd>
+<dt>Tabular supervised baseline</dt><dd>A conventional classifier or regressor gives a measurable starting point for labeled structured inputs.</dd>
+<dt>Task-specific Bedrock model evaluation</dt><dd>Compare candidate models on representative prompts, quality, latency, limits and total cost.</dd>
+<dt>Managed task-specific AI service</dt><dd>A supported managed service can meet the task without training and operating a custom model.</dd>
+<dt>Quality–latency–cost frontier</dt><dd>Measure tradeoffs on equivalent inputs and retain options that satisfy the actual workload targets.</dd>
+<dt>Hybrid retrieval</dt><dd>Combine lexical and semantic signals when exact product identifiers and paraphrases both matter.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>The numbers below follow the AWS task and skill identifiers.</p>
+<ol>
+<li id="skill-2-1-1">Evaluate candidate Bedrock models with representative requests, quality criteria, latency and per-task cost.</li>
+<li id="skill-2-1-2">Try a prompting baseline, then select suitable fine-tuning data or adapters if response behavior still misses the target.</li>
+<li id="skill-2-1-3">Compare a tabular classifier, a time-series model and an FM on the actual task. Record why a generative response is or is not needed.</li>
+<li id="skill-2-1-4">Compare a managed document extraction service with a custom model using labels available, maintenance effort and required accuracy.</li>
+<li id="skill-2-1-5">Use retrieval for changing facts. Compare semantic and hybrid search when users supply part numbers and descriptions.</li>
+<li id="skill-2-1-6">Plot validation score against training hours for a small and a large model and choose one within the training budget.</li>
+<li id="skill-2-1-7">Compare p95 latency and cost per accepted answer across model sizes at expected concurrency.</li>
+<li id="skill-2-1-8">Match an OCR workload to Textract and speech transcription to Transcribe. Test the managed output before deciding to train.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain2.html#machine-learning-engineer-associate-02-domain2-task1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/analyze-grain">Choose the grain before aggregating</a></p>

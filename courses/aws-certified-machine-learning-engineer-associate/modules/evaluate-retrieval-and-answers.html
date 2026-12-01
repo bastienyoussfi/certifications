@@ -1,0 +1,33 @@
+<h2 id="task-2-3">Separate retrieval failure from generation failure</h2>
+<p>A benefits assistant gives a wrong policy answer. Inspect the retrieved passage IDs before changing the prompt. A missing correct passage points upstream, while a correct passage paired with an unsupported answer calls for a different investigation.</p>
+<p>At 1:26:55 the speaker evaluates retrieval separately from generation. Keep the IDs of returned passages alongside the answers in an evaluation set.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Eight of ten questions retrieve the right passage. Only five of those eight answers are faithful. Which stages deserve investigation?</p>
+<details><summary>Check your reasoning</summary><p>Two questions failed retrieval. Three more failed generation despite receiving the expected passage. Track retrieval hit rate (8/10) and conditional faithfulness (5/8) so improvements can be attributed.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=5215s">MLA-C02 recording · 1:26:55</a></p></section>
+<p>Continue in the recording · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=4900s">1:21:40</a>.</p>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Recall at k</dt><dd>Count labeled queries whose expected evidence appears among the retrieved top k results, or the proportion of relevant documents retrieved when several are relevant.</dd>
+<dt>Groundedness evaluation</dt><dd>Compare generated claims with the evidence actually supplied to the model.</dd>
+<dt>Blind human rubric</dt><dd>Use sampled cases, explicit criteria and independent reviewers to judge qualities that automatic metrics miss.</dd>
+<dt>Shadow comparison</dt><dd>Send a copy of live traffic to a candidate while the production model continues answering users.</dd>
+<dt>Versioned experiment manifest</dt><dd>Record data, code, environment, parameters, evaluation inputs and seeds where applicable to reproduce an experiment.</dd>
+<dt>Feature attribution</dt><dd>Use tools such as SageMaker Clarify to estimate how features contributed to predictions, with checks on the baseline and interpretation.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>The numbers below follow the AWS task and skill identifiers.</p>
+<ol>
+<li id="skill-2-3-1">Record dataset digest, container digest, hyperparameters and evaluation inputs for a reproducible comparison.</li>
+<li id="skill-2-3-2">Establish a reference distribution and quality threshold using a representative period. Document when labels become available.</li>
+<li id="skill-2-3-3">Mirror production requests to a shadow endpoint and compare predictions and p95 without exposing the candidate response.</li>
+<li id="skill-2-3-4">Review feature attribution against a sensible baseline and test whether the interpretation holds for several examples.</li>
+<li id="skill-2-3-5">Inspect learning curves, input scaling and learning rate before declaring a training algorithm unsuitable.</li>
+<li id="skill-2-3-6">Compare a binary classifier using precision and recall; compare an assistant on groundedness and task completion.</li>
+<li id="skill-2-3-7">Collect blinded human ratings using an explicit rubric; inspect disagreement before combining ratings.</li>
+<li id="skill-2-3-8">Choose ROUGE for reference overlap or another suitable language metric, then check whether the result reflects the actual task.</li>
+<li id="skill-2-3-9">Score representative FM responses for correctness, grounding and policy adherence; retain examples of each failure type.</li>
+<li id="skill-2-3-10">Measure expected passage recall separately from the answer’s support in retrieved context. Record both for known queries.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain2.html#machine-learning-engineer-associate-02-domain2-task3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/quality-gates">Keep bad records from quietly reaching consumers</a></p>

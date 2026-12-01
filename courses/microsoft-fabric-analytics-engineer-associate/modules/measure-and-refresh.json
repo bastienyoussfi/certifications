@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A visual stalls but the author has not isolated rendering time. Which measurement comes first?",
+    "o": [
+      "Selective incremental refresh",
+      "Targeted historical partition processing",
+      "Performance Analyzer",
+      "Inspect SQL endpoint fallback"
+    ],
+    "a": 2,
+    "e": "Performance Analyzer. Separate DAX query time, visual display and other delays in a recorded interaction.",
+    "task": "3.2",
+    "domain": "modeling"
+  },
+  {
+    "q": "How can normal refresh address a small mutable date range?",
+    "o": [
+      "Direct Lake on OneLake",
+      "Selective incremental refresh",
+      "Performance Analyzer",
+      "Inspect SQL endpoint fallback"
+    ],
+    "a": 1,
+    "e": "Partition by a date predicate that can reach the source. Refresh the recent mutable period while retaining older history.",
+    "task": "3.2",
+    "domain": "modeling"
+  },
+  {
+    "q": "A restatement predates every scheduled refresh partition. Which intervention targets it?",
+    "o": [
+      "Inspect SQL endpoint fallback",
+      "Selective incremental refresh",
+      "Targeted historical partition processing",
+      "Direct Lake on OneLake"
+    ],
+    "a": 2,
+    "e": "A correction outside the rolling window requires explicit processing of its historical partition or a deliberate expansion of the window.",
+    "task": "3.2",
+    "domain": "modeling"
+  }
+]

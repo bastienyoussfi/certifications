@@ -1,0 +1,35 @@
+<h2 id="task-3-2">Provision a retrieval system with the right boundaries</h2>
+<p>A travel knowledge base serves several cities from the same collection. The retriever must limit its candidate set to authorized locations. Carry metadata from ingestion to query, then evaluate recall, access boundaries and capacity separately.</p>
+<p>At 1:54:13 the instructor follows a city attribute from ingestion into filtered retrieval. Verify the attribute survives chunking and appears in stored index records.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A team filters citations after generating the answer. Does that keep out-of-region content out of the model context?</p>
+<details><summary>Check your reasoning</summary><p>Enforce authorization before retrieval, preserve access metadata on indexed chunks and test the actual returned IDs. Removing citations afterward does not remove material already seen by the model.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=6853s">MLA-C02 recording · 1:54:13</a></p></section>
+<p>Continue in the recording · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=6820s">1:53:40</a> · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=7630s">2:07:10</a>.</p>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Index metadata and retrieval filters</dt><dd>Persist attributes with the chunks and pass authorized filter values into supported retrieval requests.</dd>
+<dt>Versioned container image digest</dt><dd>Pin a tested immutable image so the same runtime can be rebuilt and promoted.</dd>
+<dt>VPC interface endpoint</dt><dd>Private connectivity to a supported AWS API can avoid public internet egress. Check endpoint policy, DNS and security groups.</dd>
+<dt>Workload-sensitive autoscaling metric</dt><dd>Choose a leading signal such as backlog per instance or appropriate concurrent requests and test it against the service target.</dd>
+<dt>Infrastructure as code with stack outputs</dt><dd>Declare resources and pass documented identifiers across stacks to make provisioning repeatable across environments.</dd>
+<dt>Session-scoped state store</dt><dd>Use a stable session key, expiry and authorization boundary appropriate to short-lived conversation state.</dd>
+<dt>Provisioned throughput</dt><dd>Committed capacity can suit sustained predictable load once measured demand and applicable support justify the commitment.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>The numbers below follow the AWS task and skill identifiers.</p>
+<ol>
+<li id="skill-3-2-1">Estimate sustained and burst demand before choosing on-demand capacity or a commitment. Include idle time in the calculation.</li>
+<li id="skill-3-2-2">Publish network outputs from the infrastructure stack and resolve them in the serving stack. Confirm environment-specific values.</li>
+<li id="skill-3-2-3">Build an inference image from a pinned base, test its serving contract, and retain its digest in the release manifest.</li>
+<li id="skill-3-2-4">Validate private endpoint DNS, subnet routes, endpoint policies and security groups for the calling and serving identities.</li>
+<li id="skill-3-2-5">Identify the model artifact, serving container and endpoint configuration required by a programmatic SageMaker deployment.</li>
+<li id="skill-3-2-6">Select a signal tied to waiting work or concurrency. Load-test the scaling policy for both growth and scale-in.</li>
+<li id="skill-3-2-7">Create a knowledge base with a compatible vector store and consistent embedding dimensions. Check indexing completion and metadata.</li>
+<li id="skill-3-2-8">Filter to authorized documents before retrieval; compare top-k and reranking on a labeled query set.</li>
+<li id="skill-3-2-9">Choose session keys, retention and authorization checks for ephemeral conversation state and longer-lived memory.</li>
+<li id="skill-3-2-10">Size GPU resources using memory, batching and queue time. Test cold load and scaling delays against the latency target.</li>
+<li id="skill-3-2-11">Separate the agent runtime, permitted tools, identity, state and tracing resources. Check each integration under its assigned role.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain3.html#machine-learning-engineer-associate-02-domain3-task2">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/workload-identity">Establish a workload identity and network path</a></p>

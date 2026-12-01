@@ -4,6 +4,8 @@ import { test } from './fixtures.js';
 
 const catalog = loadCatalog();
 for (const [id, lab] of [
+  ['microsoft-fabric-analytics-engineer-associate', 'release-and-lineage'],
+  ['aws-certified-machine-learning-engineer-associate', 'promotion-and-rollback'],
   ['aws-certified-data-engineer-associate', 'capture-events'],
   ['microsoft-fabric-data-engineer-associate', 'incremental-loads'],
 ]) {

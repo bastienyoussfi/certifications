@@ -1,0 +1,38 @@
+<h2 id="task-1-3">Keep quality, bias and prevalence visible in validation</h2>
+<p>A parcel classifier works in daylight and fails on low-light images. Its aggregate score hides the issue because most deliveries happen by day. Separate label reliability, representation and the cost of each decision error.</p>
+<p>At 41:17 the speaker separates rare-class training treatment from the evaluation distribution. The worked case keeps the production prevalence visible.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A validation set has 10,000 payments and 20 confirmed frauds. A model flags none. What do its accuracy and recall tell you?</p>
+<details><summary>Check your reasoning</summary><p>Accuracy is 99.8%, yet recall for confirmed fraud is zero. Keep a representative held-out set and compare precision and recall at a threshold that fits the review team’s capacity.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=2477s">MLA-C02 recording · 41:17</a></p></section>
+<p>Continue in the recording · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=1931s">32:11</a> · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=2339s">38:59</a>.</p>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Independent annotation review</dt><dd>Compare independent labels or adjudicate conflicts against a rubric to distinguish label noise from model error.</dd>
+<dt>Representative held-out slices</dt><dd>Preserve production-like prevalence in evaluation and report metrics by meaningful operating condition.</dd>
+<dt>Training-only resampling</dt><dd>Apply resampling exclusively to the training split after partitioning by entity or time as appropriate.</dd>
+<dt>Precision and recall</dt><dd>Precision measures the fraction of positive predictions that are correct; recall measures the fraction of actual positives found.</dd>
+<dt>Schema and range validation</dt><dd>Enforce types, permissible ranges and required fields at ingestion, retaining failures for review.</dd>
+<dt>Provenance and content hashes</dt><dd>Record trusted versions and verify integrity before training so unexpected changes can be traced.</dd>
+<dt>Slice-aware collection</dt><dd>Collect sufficiently varied examples for the underrepresented operating condition and verify performance on an independent slice.</dd>
+<dt>Train-fitted imputation</dt><dd>Fit fill values on training data and preserve indicators when missingness itself may carry information.</dd>
+</dl>
+<h3 id="worked-calculation">Set a threshold with the review team</h3>
+<p>At threshold A, 12 of 20 actual frauds are flagged, with 8 false alarms. Lowering the threshold to B catches 16 but adds enough false alarms that 40 payments are now flagged.</p>
+<pre><code>Threshold   Recall   Precision   Reviews
+A           12/20    12/20       20
+B           16/20    16/40       40</code></pre>
+<p>Threshold B raises recall from 60% to 80% and reduces precision from 60% to 40%. A daily capacity of 25 reviews changes which threshold is usable. Estimate both at production prevalence.</p>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>The numbers below follow the AWS task and skill identifiers.</p>
+<ol>
+<li id="skill-1-3-1">Validate a new batch for missing keys, type changes, unrealistic ranges and duplicate IDs before admitting it to training.</li>
+<li id="skill-1-3-2">Label a sample twice under a shared rubric and adjudicate disagreements. Version the corrected set.</li>
+<li id="skill-1-3-3">Measure representation and errors by relevant groups, investigate sourcing or annotation bias and evaluate mitigations with SageMaker Clarify where applicable.</li>
+<li id="skill-1-3-4">Compare the mix of languages, lighting conditions and numeric ranges. Measure each underrepresented slice separately.</li>
+<li id="skill-1-3-5">Apply training-only weighting or resampling and preserve natural prevalence in validation. Report precision and recall at a useful threshold.</li>
+<li id="skill-1-3-6">Verify checksums, approved source versions and labeling lineage. Hold an unexplained revision for review.</li>
+<li id="skill-1-3-7">Treat corrupt records, missing optional values and repeated observations differently. Fit imputations without observing validation statistics.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain1.html#machine-learning-engineer-associate-02-domain1-task3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/quality-gates">Keep bad records from quietly reaching consumers</a></p>

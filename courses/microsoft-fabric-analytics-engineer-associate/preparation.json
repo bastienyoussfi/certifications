@@ -1,0 +1,133 @@
+{
+  "label": "DP-600",
+  "published": "2026-12-01",
+  "summary": "Plan your DP-600 study around a dataflow release, a fact-table reconciliation and a late correction to a partitioned model.",
+  "introduction": "Follow a store transaction into a governed semantic model, then trace who can change it, which queries use it and how to verify its refresh.",
+  "startingPoint": "Use the objective map to find a task you have not performed. Try its case before revealing the reasoning.",
+  "schedule": "Microsoft allows 100 minutes for DP-600. Each practice paper here uses 50 locally scored questions. Microsoft’s delivered item count can vary.",
+  "resources": "Open the recording at the indicated minute and compare the example with the linked guide skill.",
+  "review": "After the first paper, group misses by task and write down which constraint changed the choice. Retry that task on the second paper.",
+  "practiceIntro": "Decide how to release a changed dataflow, reconcile a duplicated sale and measure a slow report.",
+  "steps": [
+    {
+      "module": "release-and-lineage",
+      "title": "Promote a Fabric change without breaking its consumers",
+      "body": "Trace a schema change beyond its first consumer, then verify the target connection."
+    },
+    {
+      "module": "shape-and-reconcile",
+      "title": "Build a sales fact table at a stable grain",
+      "body": "Reconcile an order total before and after the customer lookup. Account for orphan keys."
+    },
+    {
+      "module": "measure-and-refresh",
+      "title": "Measure report latency and refresh only the required history",
+      "body": "Run the partition exercise and predict which historical correction routine refresh will miss."
+    }
+  ],
+  "cases": [
+    {
+      "module": "release-and-lineage",
+      "topic": "Promote a Fabric change without breaking its consumers",
+      "question": "A changed dataflow feeds a warehouse, a semantic model and a board report. The first dependency still refreshes. Which check is needed before release?",
+      "options": [
+        "Validate the warehouse only",
+        "Trace through the model to the board report and test the changed field",
+        "Refresh the dataflow twice and promote immediately"
+      ],
+      "answer": 1,
+      "reason": "A successful first hop only verifies the immediate consumer. Later artifacts may still depend on the old column.",
+      "variant": "If the change adds an optional column and no consumer selects it, check compatibility and document the smaller impact.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "shape-and-reconcile",
+      "topic": "Build a sales fact table at a stable grain",
+      "question": "Three invoice lines total 75 before a customer join and 125 afterward. What should the owner investigate first?",
+      "options": [
+        "Check the lookup for several matches per fact key",
+        "Replace the sum with an average",
+        "Treat the larger total as late-arriving revenue"
+      ],
+      "answer": 0,
+      "reason": "A lookup with several rows for one key multiplies its matching facts. Inspect cardinality and reconcile again at line grain.",
+      "variant": "If the total drops after an inner join, use an anti join to find unmatched keys.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "measure-and-refresh",
+      "topic": "Measure report latency and refresh only the required history",
+      "question": "A historical correction is outside the rolling refresh window. Which action brings the model back into agreement with the source?",
+      "options": [
+        "Refresh the most recent window twice",
+        "Optimize the report visual",
+        "Process the affected historical partition and reconcile the corrected amount"
+      ],
+      "answer": 2,
+      "reason": "The old partition is excluded from normal processing. Reading it explicitly brings the correction into the model.",
+      "variant": "If the correction falls inside the window, confirm the normal refresh applied it before scheduling extra work.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-01",
+    "reviewed": "2026-12-01",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "DP-600 exam format and domain weights",
+    "summary": "Microsoft allows 100 minutes for DP-600. Each practice paper here uses 50 locally scored questions. Microsoft’s delivered item count can vary.",
+    "heading": "Apply the DP-600 objectives",
+    "intro": "Follow a store transaction into a governed semantic model, then trace who can change it, which queries use it and how to verify its refresh.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is the DP-600 assessment?",
+        "answer": "Microsoft allows 100 minutes for DP-600. Each practice paper here uses 50 locally scored questions. Microsoft’s delivered item count can vary.",
+        "sourceLabel": "Provider exam details",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/fabric-analytics-engineer-associate/"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the DP-600 domains weighted?",
+        "answer": "Maintain a data analytics solution 25–30%, prepare data 45–50%, and implement and manage semantic models 25–30%.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600"
+      }
+    ],
+    "steps": [
+      {
+        "module": "release-and-lineage",
+        "heading": "Promote a Fabric change without breaking its consumers",
+        "body": "Trace a schema change beyond its first consumer, then verify the target connection."
+      },
+      {
+        "module": "shape-and-reconcile",
+        "heading": "Build a sales fact table at a stable grain",
+        "body": "Reconcile an order total before and after the customer lookup. Account for orphan keys."
+      },
+      {
+        "module": "measure-and-refresh",
+        "heading": "Measure report latency and refresh only the required history",
+        "body": "Run the partition exercise and predict which historical correction routine refresh will miss."
+      }
+    ],
+    "worked": {
+      "title": "Promote a Fabric change without breaking its consumers",
+      "prompt": "A changed dataflow feeds a warehouse, a semantic model and a board report. The first dependency still refreshes. Which check is needed before release?",
+      "answer": "A successful first hop only verifies the immediate consumer. Later artifacts may still depend on the old column."
+    }
+  }
+}

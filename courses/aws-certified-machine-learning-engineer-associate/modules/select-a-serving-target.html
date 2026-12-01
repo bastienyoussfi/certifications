@@ -1,0 +1,32 @@
+<h2 id="task-3-1">Select an inference target from the request contract</h2>
+<p>A document service has interactive requests, long-running files and a nightly backlog. They have different deadlines and payload sizes. Separate the user-visible contract from the model artifact before choosing the endpoint and its capacity.</p>
+<p>At 1:48:30 the speaker compares importing compatible external models into Bedrock with owning an inference runtime in SageMaker. The latter requires a capacity decision.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>One unsupported external model needs a specialized runtime and a p95 deadline. Will choosing SageMaker alone establish that it meets the deadline?</p>
+<details><summary>Check your reasoning</summary><p>Package the inference contract, choose suitable hardware and benchmark representative payloads at peak concurrency. Validate response codes, latency and resource usage before publishing the endpoint.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=6510s">MLA-C02 recording · 1:48:30</a></p></section>
+<p>Continue in the recording · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=5951s">1:39:11</a> · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=6381s">1:46:21</a>.</p>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Real-time endpoint</dt><dd>Persistent capacity and synchronous responses suit sustained interactive traffic with predictable latency requirements.</dd>
+<dt>Asynchronous inference</dt><dd>A queued request can reference a larger input and return results later through a configured output location.</dd>
+<dt>Batch Transform</dt><dd>Run offline predictions over a known dataset without maintaining an interactive endpoint.</dd>
+<dt>Serverless inference</dt><dd>Supported lightweight workloads with intermittent synchronous demand can trade cold-start risk for reduced idle capacity.</dd>
+<dt>Bedrock custom model import</dt><dd>A supported external architecture can be imported for managed inference subject to artifact and region requirements.</dd>
+<dt>Custom SageMaker inference container</dt><dd>A compatible custom image lets the owner supply the runtime for an architecture outside the managed model import path.</dd>
+<dt>Multi-model endpoint</dt><dd>Compatible models can share hosting infrastructure when their traffic and loading behavior justify the tradeoff.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>The numbers below follow the AWS task and skill identifiers.</p>
+<ol>
+<li id="skill-3-1-1">Select compute for a time-bounded offline job and a latency-sensitive online service. Benchmark cold and warm behavior where relevant.</li>
+<li id="skill-3-1-2">Compare multiplexing compatible models on one endpoint with separate containers that require isolation or different runtimes.</li>
+<li id="skill-3-1-3">Map one synchronous request, one large queued file and a nightly export to real-time, asynchronous and batch inference.</li>
+<li id="skill-3-1-4">Evaluate Bedrock managed invocation versus SageMaker hosting using model support, operational ownership and latency constraints.</li>
+<li id="skill-3-1-5">Validate the imported architecture and artifact format. If the managed import path is unsuitable, test a custom inference container.</li>
+<li id="skill-3-1-6">Define a bounded assistant task and allow only the approved tools. Validate identity propagation and the expected message contract.</li>
+<li id="skill-3-1-7">Measure memory, throughput and tail latency before choosing model size, hosting target and capacity.</li>
+<li id="skill-3-1-8">Configure a retriever and compare indexed evidence, filter results and generated claims on known source documents.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain3.html#machine-learning-engineer-associate-02-domain3-task1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/choose-storage">Match storage to the query and update pattern</a></p>

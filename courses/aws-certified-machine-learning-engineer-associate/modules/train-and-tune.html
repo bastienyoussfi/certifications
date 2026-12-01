@@ -1,0 +1,33 @@
+<h2 id="task-2-2">Spend training trials where they change the outcome</h2>
+<p>A training job costs enough that six weak trials matter. Choose the search strategy from the budget, parallelism and objective, then inspect learning curves for convergence. Use a held-out split for model selection and retain a final independent test.</p>
+<p>At 1:10:22 the speaker compares trial strategies for expensive continuous hyperparameters. Evaluate the metric under an identical split before comparing search outcomes.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Two tuning jobs report different validation losses, but they use different validation splits. Can the cheaper run be promoted from these scores?</p>
+<details><summary>Check your reasoning</summary><p>Hold data version, split and objective fixed, then compare cost and quality under the same trial budget. Keep the final test set untouched until selection is complete.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=4222s">MLA-C02 recording · 1:10:22</a></p></section>
+<p>Continue in the recording · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=4118s">1:08:38</a> · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=4517s">1:15:17</a>.</p>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Bayesian hyperparameter search</dt><dd>Use results from prior trials to choose promising regions when each evaluation is expensive.</dd>
+<dt>Parallel random search</dt><dd>Independent draws can cover a wide search space in parallel when trials do not need to wait for each other.</dd>
+<dt>Early stopping</dt><dd>Stop unpromising trials using a validation metric and a patience rule so resources can move to other candidates.</dd>
+<dt>SageMaker framework script mode</dt><dd>Use a supported framework container with a training entry point and explicit data channels.</dd>
+<dt>Regularization and holdout checks</dt><dd>Reduce excess flexibility or apply regularization when training improves while held-out performance degrades.</dd>
+<dt>Mixed precision with validation</dt><dd>Suitable hardware and numerically safe mixed precision may reduce training time. Compare convergence and quality before adopting it.</dd>
+<dt>Replay representative prior tasks</dt><dd>Evaluate prior skills and include suitable representative data during adaptation when old capabilities regress.</dd>
+</dl>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>The numbers below follow the AWS task and skill identifiers.</p>
+<ol>
+<li id="skill-2-2-1">Benchmark a built-in estimator against a supported library using the same split and objective.</li>
+<li id="skill-2-2-2">Package a training entry point for script mode. Specify framework version, channels and artifact output location.</li>
+<li id="skill-2-2-3">Choose a search range and objective. Compare random trials with sequential Bayesian trials under a fixed budget.</li>
+<li id="skill-2-2-4">Benchmark mixed precision or distributed training on appropriate hardware. Keep data loading and final quality in the measurement.</li>
+<li id="skill-2-2-5">Read training and validation curves for underfit or overfit. Re-test old capabilities after adaptation to detect forgetting.</li>
+<li id="skill-2-2-6">Compare a simple ensemble with one model on a fixed test set; include the serving cost of every estimator.</li>
+<li id="skill-2-2-7">Change learning rate, batch size and epoch limit one at a time against validation stability and wall time.</li>
+<li id="skill-2-2-8">Choose prompt changes, supervised adaptation or distillation according to the behavior and deployment budget.</li>
+<li id="skill-2-2-9">Change chunk size, retriever settings or embedding version in a controlled experiment. Rebuild stale vectors and compare recall.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain2.html#machine-learning-engineer-associate-02-domain2-task2">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/operate-jobs">Automate a recoverable processing run</a></p>

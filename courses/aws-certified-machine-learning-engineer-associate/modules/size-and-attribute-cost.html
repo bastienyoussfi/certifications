@@ -1,0 +1,40 @@
+<h2 id="task-4-2">Measure useful inference per unit of spend</h2>
+<p>Two teams invoke the same foundation model, but their traffic differs in prompt length, repeats and output size. Allocate usage before choosing a cheaper model or a capacity commitment. Compare cost per accepted answer under a measured latency and quality target.</p>
+<p>At 2:54:07 the recording attributes Bedrock usage to teams with application inference profiles. In practice, budget alerts depend on billing updates. A hard operational limit needs enforcement in the application.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>If a budget alert is set for 100 dollars, can an engineer promise the service will stop at exactly 100 dollars?</p>
+<details><summary>Check your reasoning</summary><p>Billing observations and notifications can lag. For operational limits, cap requests, tokens and tool steps in the workload. Use budgets and allocation tags for reporting and escalation.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=10447s">MLA-C02 recording · 2:54:07</a></p></section>
+<p>Continue in the recording · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=10201s">2:50:01</a> · <a href="https://www.youtube.com/watch?v=mqUvv8LJgf0&amp;t=10409s">2:53:29</a>.</p>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Tagged application inference profile</dt><dd>Use supported Bedrock application inference profiles and activated cost allocation tags to attribute invocation costs.</dd>
+<dt>Token-level cost breakdown</dt><dd>Track input and output tokens separately using the model’s actual rates and request patterns.</dd>
+<dt>Budget alert</dt><dd>A billing threshold triggers notifications or configured actions after usage reporting. It does not impose an instantaneous spending cutoff.</dd>
+<dt>Application request and token limits</dt><dd>Enforce request, step or token ceilings in the workload when execution must stop within a defined budget.</dd>
+<dt>Spot training with checkpoints</dt><dd>Interruptible capacity can reduce training costs if the workload checkpoints and can resume.</dd>
+<dt>Benchmark instance price per successful prediction</dt><dd>Use representative batches, concurrency and latency requirements to compare instance families and accelerator utilization.</dd>
+<dt>Bounded context and cached repeated prefixes</dt><dd>Limit irrelevant context and use supported prompt caching for repeated stable prefixes, then measure quality and cache behavior.</dd>
+</dl>
+<h3 id="worked-calculation">Calculate the cost of a completed answer</h3>
+<p>Use illustrative rates of 2 currency units per million input tokens and 8 per million output tokens. A batch uses 500,000 input and 100,000 output tokens for 900 accepted answers.</p>
+<pre><code>input cost   = 0.5 × 2 = 1.00
+output cost  = 0.1 × 8 = 0.80
+unit cost    = 1.80 / 900 = 0.002</code></pre>
+<p>The rates are exercise inputs. For a live estimate, use the actual model, region and inference mode. Count retries and report the fraction of outputs that met your quality requirement.</p>
+<h3 id="guide-skills">Practice each guide skill</h3>
+<p>The numbers below follow the AWS task and skill identifiers.</p>
+<ol>
+<li id="skill-4-2-1">Compare CPU and accelerator candidates at representative concurrency using cost per successful response within the target latency.</li>
+<li id="skill-4-2-2">Use CloudWatch metrics and a profiler where applicable to separate memory pressure, compute saturation and waiting for input.</li>
+<li id="skill-4-2-3">Build a dashboard with request volume, errors, p95, queue depth and unit cost. Distinguish workload changes from service regressions.</li>
+<li id="skill-4-2-4">Separate the stable baseline from bursts and rehearse the capacity response to a peak or a failed instance.</li>
+<li id="skill-4-2-5">Configure budget notifications for financial oversight. Add workload limits if calls must stop immediately at a threshold.</li>
+<li id="skill-4-2-6">Compare on-demand, eligible discounts and interruptible training. Include restart cost and checkpoint overhead.</li>
+<li id="skill-4-2-7">Estimate input and output token charges separately using a measured request mix. Include retries and non-model service costs.</li>
+<li id="skill-4-2-8">Group tool calls, durations and tokens by trace or session. Examine the outliers before raising capacity.</li>
+<li id="skill-4-2-9">Test shorter context, supported prompt caching or smaller models under a minimum answer-quality threshold.</li>
+<li id="skill-4-2-10">Attribute cost to an application inference profile and activated tags. Review weekly cost per completed task for each owner.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain4.html#machine-learning-engineer-associate-02-domain4-task2">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-data-engineer-associate/modules/operate-jobs">Automate a recoverable processing run</a></p>

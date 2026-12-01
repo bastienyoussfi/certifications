@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A training example has snapshots from both before and after the prediction. Which join is appropriate?",
+    "o": [
+      "Shard-level ingestion metrics",
+      "Point-in-time join",
+      "Partitioned Parquet in S3",
+      "Kinesis Data Streams"
+    ],
+    "a": 1,
+    "e": "Point-in-time join. Join on the entity and the most recent event time at or before prediction. Later observations leak information.",
+    "task": "1.1",
+    "domain": "data"
+  },
+  {
+    "q": "What serves the latest feature value to a synchronous application?",
+    "o": [
+      "Feature Store online store",
+      "Feature Store offline store",
+      "Kinesis Data Streams",
+      "Vector index with metadata"
+    ],
+    "a": 0,
+    "e": "Low-latency serving needs the latest feature record by identifier. The offline store retains history for analytical workloads.",
+    "task": "1.1",
+    "domain": "data"
+  },
+  {
+    "q": "How should a team diagnose throttling isolated to one producer key?",
+    "o": [
+      "Point-in-time join",
+      "Shard-level ingestion metrics",
+      "Amazon Data Firehose",
+      "Feature Store offline store"
+    ],
+    "a": 1,
+    "e": "Compare per-shard throughput and key distribution when aggregate capacity appears adequate.",
+    "task": "1.1",
+    "domain": "data"
+  }
+]
