@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Staging tested a container digest, but production resolves a movable tag. Which change preserves the test evidence?",
+    "o": [
+      "Correct the target role trust and assume-role permissions",
+      "Retrieve the build secret at runtime with the build role",
+      "Grant the authorized target role access to the artifact encryption key",
+      "Promote the tested artifact by digest"
+    ],
+    "a": 3,
+    "e": "The digest binds release approval to a particular set of bytes.",
+    "task": "1.1",
+    "domain": "delivery"
+  },
+  {
+    "q": "The deploy role reads the S3 object but KMS denies Decrypt. Which change addresses the failing boundary?",
+    "o": [
+      "Retrieve the build secret at runtime with the build role",
+      "Grant the authorized target role access to the artifact encryption key",
+      "Correct the target role trust and assume-role permissions",
+      "Serialize changes to the shared deployment target"
+    ],
+    "a": 1,
+    "e": "An encrypted pipeline artifact requires key authorization in addition to object access.",
+    "task": "1.1",
+    "domain": "delivery"
+  },
+  {
+    "q": "A pipeline needs an expiring vendor credential. Where should the build obtain it?",
+    "o": [
+      "Retrieve the build secret at runtime with the build role",
+      "Bind the production approval to the specific execution",
+      "Serialize changes to the shared deployment target",
+      "Promote the tested artifact by digest"
+    ],
+    "a": 0,
+    "e": "A scoped runtime lookup avoids embedding credentials in source or build artifacts.",
+    "task": "1.1",
+    "domain": "delivery"
+  }
+]

@@ -1,0 +1,12 @@
+<h2 id="task-2-2">Design object and document storage</h2>
+<p>Use Blob Storage for objects retrieved by key over HTTP. Choose an access tier from read frequency, retention, retrieval delay and early deletion charges. Archive can require rehydration before reads. Azure Files supports shared filesystem protocols when clients require a mounted share. Avoid redesigning a legacy file application as an object client without validating its path and locking behavior.</p>
+<p>For interactive JSON records, Cosmos DB partition keys determine placement and the cost of queries that cross partitions. Choose a stable, sufficiently distributed key that supports frequent access paths. Model hot tenants and large logical partitions, then test throughput and latency. Treat redundancy, soft delete or versioning, and backup as separate protections against infrastructure failures and logical mistakes.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>A team wants archive pricing for images users must retrieve in seconds. Which requirement rules it out?</p>
+<details><summary>Check your reasoning</summary><p>Online access latency conflicts with rehydration. Compare online tiers using measured read frequency, minimum retention and retrieval costs.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>One tenant produces most writes in a document store partitioned solely by tenant. What should be tested?</p>
+<details><summary>Check your reasoning</summary><p>Model partition distribution and common query predicates and test a more distributed key or hierarchical design. Buying more aggregate capacity may leave the hot partition constrained.</p></details></section>
+<p><a href="https://learn.microsoft.com/en-us/azure/cosmos-db/partitioning-overview">Partitioning in Azure Cosmos DB</a></p>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305#design-data-storage-solutions-for-semi-structured-and-unstructured-data">Official AZ-305 skills for this topic</a></p>
+<p>Related lesson in Microsoft Certified: Azure Data Fundamentals. <a href="/courses/microsoft-azure-data-fundamentals/modules/cosmos-db">Choose a Cosmos DB API and partition key</a>.</p>

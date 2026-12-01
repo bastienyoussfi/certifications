@@ -1,0 +1,41 @@
+[
+  {
+    "q": "The service must be reached through a private IP from on-premises clients using its usual hostname. What design is needed?",
+    "o": [
+      "Use Application Gateway for regional layer-seven routing",
+      "Use a private endpoint with validated hybrid DNS",
+      "Use Azure Load Balancer for regional TCP or UDP flows",
+      "Use a site-to-site VPN gateway"
+    ],
+    "a": 1,
+    "e": "Private Link connectivity depends on reaching the private address returned to each client.",
+    "task": "4.4",
+    "domain": "infrastructure"
+  },
+  {
+    "q": "A global web application wants edge routing across Regions. Which service fits?",
+    "o": [
+      "Use ExpressRoute for private dedicated hybrid connectivity",
+      "Use Azure Front Door for global HTTP routing",
+      "Use Application Gateway for regional layer-seven routing",
+      "Use a private endpoint with validated hybrid DNS"
+    ],
+    "a": 1,
+    "e": "Front Door routes web traffic at the global edge and can select healthy origins.",
+    "task": "4.4",
+    "domain": "infrastructure"
+  },
+  {
+    "q": "A regional UDP service needs balancing without HTTP interpretation. Which design fits?",
+    "o": [
+      "Use Application Gateway for regional layer-seven routing",
+      "Use Azure Front Door for global HTTP routing",
+      "Use Azure Load Balancer for regional TCP or UDP flows",
+      "Use a private endpoint with validated hybrid DNS"
+    ],
+    "a": 2,
+    "e": "A layer-four load balancer handles supported transport flows without HTTP routing.",
+    "task": "4.4",
+    "domain": "infrastructure"
+  }
+]

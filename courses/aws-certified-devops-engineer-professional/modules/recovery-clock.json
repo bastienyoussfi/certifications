@@ -1,0 +1,41 @@
+[
+  {
+    "q": "The database is restored but customers still cannot submit transactions. When should the RTO clock stop?",
+    "o": [
+      "Measure interruption through the first correct transaction",
+      "Exercise restoration with the actual recovery role and keys",
+      "Measure the committed-data gap against the RPO",
+      "Record phase timings and automate the dominant delay"
+    ],
+    "a": 0,
+    "e": "Restored infrastructure can still be unusable until validation and cutover finish.",
+    "task": "3.3",
+    "domain": "resilience"
+  },
+  {
+    "q": "An erroneous change is already present on the latest replica. Which recovery source should be selected?",
+    "o": [
+      "Keep a reduced working deployment as warm standby",
+      "Measure the committed-data gap against the RPO",
+      "Choose the latest validated clean point before corruption",
+      "Exercise restoration with the actual recovery role and keys"
+    ],
+    "a": 2,
+    "e": "Recency is useful only when the selected point contains valid data.",
+    "task": "3.3",
+    "domain": "resilience"
+  },
+  {
+    "q": "The business will pay for a reduced, functioning regional copy that can scale on failover. Which pattern fits?",
+    "o": [
+      "Measure interruption through the first correct transaction",
+      "Keep a reduced working deployment as warm standby",
+      "Choose the latest validated clean point before corruption",
+      "Record phase timings and automate the dominant delay"
+    ],
+    "a": 1,
+    "e": "Warm standby maintains a functioning environment that scales up on failover.",
+    "task": "3.3",
+    "domain": "resilience"
+  }
+]

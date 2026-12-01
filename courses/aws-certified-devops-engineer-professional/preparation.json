@@ -1,0 +1,133 @@
+{
+  "label": "DOP-C02",
+  "published": "2026-12-01",
+  "summary": "Plan DOP-C02 preparation with a task map, two decision labs and six-domain practice covering pipelines, resilient operations and audit evidence.",
+  "introduction": "Start with a release that passed its build but failed for a small group of customers. Identify the revision, compare candidate and baseline health, then decide when to stop traffic. Carry the same evidence through a recovery drill.",
+  "startingPoint": "Open the objective map, select a topic and work the first case before revealing its answer.",
+  "schedule": "Take the lesson quizzes and both local exercises. Reserve 180 minutes for Release watch. Review missed objectives before attempting Platform handover.",
+  "resources": "Open the official exam outline for scope and the credential page for requirements. Use the linked videos alongside the current outline.",
+  "review": "Classify each missed item by the boundary it tests. Separate permission to assume a role from permission to use a key, and a successful deployment from a recovered user transaction.",
+  "practiceIntro": "Test three DOP-C02 decisions. Choose an answer, examine the evidence and reconsider the decision when the constraint changes.",
+  "steps": [
+    {
+      "module": "progressive-delivery",
+      "title": "Decide whether to increase traffic",
+      "body": "Calculate candidate and baseline error rates over matching windows. Try changing the sample size before promoting the release."
+    },
+    {
+      "module": "recovery-clock",
+      "title": "Measure a real recovery",
+      "body": "Separate the data gap from elapsed time to a correct transaction. Compare both results with the stated objectives."
+    },
+    {
+      "module": "safe-remediation",
+      "title": "Trace a repeated event",
+      "body": "Record what survives a timeout and what evidence prevents a duplicate action."
+    }
+  ],
+  "cases": [
+    {
+      "module": "progressive-delivery",
+      "topic": "Release decision",
+      "question": "A new version fails 12 of 200 calls after the minimum sample of 100. Its stop threshold is 2%. What should happen?",
+      "options": [
+        "Promote on the fleet average",
+        "Stop expansion and return traffic to healthy capacity",
+        "Reset the candidate request count"
+      ],
+      "answer": 1,
+      "reason": "The candidate fails 6% of calls, above its gate. Verify the healthy release after traffic returns.",
+      "variant": "If the sample were too small, hold the decision and collect more evidence.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "recovery-clock",
+      "topic": "Recovery objective",
+      "question": "Restoring storage took 30 minutes. Users could transact 18 minutes later. Which result belongs in a 40-minute RTO report?",
+      "options": [
+        "30 minutes, passed",
+        "18 minutes, passed",
+        "48 minutes, missed"
+      ],
+      "answer": 2,
+      "reason": "Recovery ended when the transaction worked. The service missed its target by eight minutes.",
+      "variant": "If validation can run earlier, retime the entire drill.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "safe-remediation",
+      "topic": "Event age",
+      "question": "A delayed incident event requests a repair after the configuration has already recovered. What should the workflow check?",
+      "options": [
+        "Current resource state",
+        "Only the original timestamp",
+        "Only the delivery attempt count"
+      ],
+      "answer": 0,
+      "reason": "Reread state before issuing a write and record why the change was skipped.",
+      "variant": "If the condition persists, verify the approved operation key and scope.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-01",
+    "reviewed": "2026-12-01",
+    "title": "DOP-C02 exam format, objectives and practice timing",
+    "summary": "AWS allows 180 minutes for 75 questions, including 65 scored and 10 unscored. Both independent practice papers use that format and report raw practice scores. AWS reports a scaled result.",
+    "scope": "Six-domain exam guide. Independent practice papers.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long are the DOP-C02 papers?",
+        "answer": "AWS allows 180 minutes for 75 questions, including 65 scored and 10 unscored. Both independent practice papers use that format and report raw practice scores. AWS reports a scaled result.",
+        "sourceLabel": "Official exam information",
+        "url": "https://aws.amazon.com/certification/certified-devops-engineer-professional/"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the DOP-C02 domains weighted?",
+        "answer": "AWS assigns 22%, 17%, 15%, 15%, 14% and 17% of scored content to the six domains in order. Our two papers round these weights to 14, 11, 10, 10, 9 and 11 scored items.",
+        "sourceLabel": "Official skills outline",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html"
+      }
+    ],
+    "heading": "Practice an exam decision",
+    "intro": "Start with a release that passed its build but failed for a small group of customers. Identify the revision, compare candidate and baseline health, then decide when to stop traffic. Carry the same evidence through a recovery drill.",
+    "steps": [
+      {
+        "module": "progressive-delivery",
+        "heading": "Decide whether to increase traffic",
+        "body": "Calculate candidate and baseline error rates over matching windows. Try changing the sample size before promoting the release."
+      },
+      {
+        "module": "recovery-clock",
+        "heading": "Measure a real recovery",
+        "body": "Separate the data gap from elapsed time to a correct transaction. Compare both results with the stated objectives."
+      },
+      {
+        "module": "safe-remediation",
+        "heading": "Trace a repeated event",
+        "body": "Record what survives a timeout and what evidence prevents a duplicate action."
+      }
+    ],
+    "worked": {
+      "title": "Recovery objective",
+      "prompt": "Restoring storage took 30 minutes. Users could transact 18 minutes later. Which result belongs in a 40-minute RTO report?",
+      "answer": "Recovery ended when the transaction worked. The service missed its target by eight minutes."
+    }
+  }
+}

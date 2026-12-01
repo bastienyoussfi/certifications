@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A web operation is slow because of an unknown dependency. What should the design instrument?",
+    "o": [
+      "Instrument the transaction with Application Insights",
+      "Archive the required records to a storage account",
+      "Use a metric alert with an appropriate evaluation window",
+      "Route resource logs to a Log Analytics workspace"
+    ],
+    "a": 0,
+    "e": "Application telemetry links requests to dependencies and exceptions.",
+    "task": "1.1",
+    "domain": "governance"
+  },
+  {
+    "q": "A third-party consumer requires a continuous feed of selected Azure resource logs. What destination fits?",
+    "o": [
+      "Stream selected categories to an Event Hub",
+      "Instrument the transaction with Application Insights",
+      "Split collection at the required residency and access boundary",
+      "Route resource logs to a Log Analytics workspace"
+    ],
+    "a": 0,
+    "e": "Event Hubs provides an ingestion stream for an external or custom consumer.",
+    "task": "1.1",
+    "domain": "governance"
+  },
+  {
+    "q": "A numeric saturation signal needs a short evaluation interval and a defined threshold. Which alert design fits?",
+    "o": [
+      "Stream selected categories to an Event Hub",
+      "Split collection at the required residency and access boundary",
+      "Route resource logs to a Log Analytics workspace",
+      "Use a metric alert with an appropriate evaluation window"
+    ],
+    "a": 3,
+    "e": "A numeric time series can trigger a low-latency alert without a broad log search.",
+    "task": "1.1",
+    "domain": "governance"
+  }
+]

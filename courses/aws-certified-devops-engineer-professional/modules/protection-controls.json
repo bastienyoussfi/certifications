@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A role reads unencrypted objects but fails on a new SSE-KMS backup. Which authorization paths matter?",
+    "o": [
+      "Verify the listener’s certificate names and renewal state",
+      "Enforce the required transport or encryption condition in the resource policy",
+      "Verify permission on both the encrypted object and its KMS key",
+      "Check client refresh of the current secret version"
+    ],
+    "a": 2,
+    "e": "Data access and key use are distinct authorization checks.",
+    "task": "6.2",
+    "domain": "security"
+  },
+  {
+    "q": "A client reports an expired certificate despite healthy servers. Where should the operator inspect?",
+    "o": [
+      "Check client refresh of the current secret version",
+      "Verify the listener’s certificate names and renewal state",
+      "Enforce the required transport or encryption condition in the resource policy",
+      "Test the candidate credential before promoting its version"
+    ],
+    "a": 1,
+    "e": "The presented certificate must cover the hostname and remain valid.",
+    "task": "6.2",
+    "domain": "security"
+  },
+  {
+    "q": "A rotation workflow created a pending password. What should happen before promotion?",
+    "o": [
+      "Check client refresh of the current secret version",
+      "Verify the listener’s certificate names and renewal state",
+      "Verify permission on both the encrypted object and its KMS key",
+      "Test the candidate credential before promoting its version"
+    ],
+    "a": 3,
+    "e": "Rotation needs a working credential at the target before clients switch.",
+    "task": "6.2",
+    "domain": "security"
+  }
+]

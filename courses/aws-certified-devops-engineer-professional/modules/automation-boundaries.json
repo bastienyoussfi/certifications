@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A workflow must wait for an external callback for hours and resume where it stopped. What fits?",
+    "o": [
+      "Model the sequence in a durable state machine",
+      "Limit concurrent targets and define a stop threshold",
+      "Run a scoped Systems Manager command",
+      "Inspect each invocation and retry the failed subset"
+    ],
+    "a": 0,
+    "e": "A state machine persists progress across waits, callbacks, retries and service calls.",
+    "task": "2.3",
+    "domain": "configuration"
+  },
+  {
+    "q": "A network timeout can lead to sending a second invoice. Which durable safeguard is needed?",
+    "o": [
+      "Use a maintenance window for disruptive tasks",
+      "Limit concurrent targets and define a stop threshold",
+      "Model the sequence in a durable state machine",
+      "Claim a stable operation key before repeating a side effect"
+    ],
+    "a": 3,
+    "e": "A durable claim keyed to the business operation can prevent duplicate work after redelivery.",
+    "task": "2.3",
+    "domain": "configuration"
+  },
+  {
+    "q": "A team must collect a diagnostic once from ten managed instances. Which action fits?",
+    "o": [
+      "Inspect each invocation and retry the failed subset",
+      "Claim a stable operation key before repeating a side effect",
+      "Run a scoped Systems Manager command",
+      "Limit concurrent targets and define a stop threshold"
+    ],
+    "a": 2,
+    "e": "Run Command is appropriate for a one-time instruction on registered managed nodes.",
+    "task": "2.3",
+    "domain": "configuration"
+  }
+]

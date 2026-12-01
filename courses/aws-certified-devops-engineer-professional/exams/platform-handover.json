@@ -1,0 +1,1003 @@
+[
+  {
+    "q": "A patch run is technically safe but can interrupt trading. Which control enforces the permitted operating interval?",
+    "o": [
+      "Run a scoped Systems Manager command",
+      "Use a maintenance window for disruptive tasks",
+      "Limit concurrent targets and define a stop threshold",
+      "Model the sequence in a durable state machine"
+    ],
+    "a": 1,
+    "e": "The window constrains when scheduled work can run.",
+    "task": "2.3",
+    "domain": "configuration",
+    "unscored": true
+  },
+  {
+    "q": "An outage starts at 10:00. The last clean point is 09:54, the restore finishes at 10:23 and the first correct order completes at 10:41. The objectives are a 10-minute RPO and a 40-minute RTO. Which result is correct?",
+    "o": [
+      "Both objectives pass because the restore finished after 23 minutes.",
+      "Both objectives fail because the clean point predates the outage.",
+      "RPO fails by six minutes and RTO passes.",
+      "The data gap meets RPO, but usable service misses RTO by one minute."
+    ],
+    "a": 3,
+    "e": "Six minutes of data loss fits the ten-minute limit. The complete interruption is 41 minutes.",
+    "task": "3.3",
+    "domain": "resilience"
+  },
+  {
+    "q": "A one-minute heartbeat must page when any three of the last five observations are missing. A sparse application error series should remain quiet when errors do not occur. What should the monitoring template do?",
+    "o": [
+      "Configure an M-of-N heartbeat alarm that treats missing data as breaching, and give the error series its own missing-data policy.",
+      "Require five consecutive explicit error samples on the heartbeat.",
+      "Turn both series into one average and page on aggregate volume.",
+      "Apply a single missing-is-healthy rule to both series."
+    ],
+    "a": 0,
+    "e": "Missing regular observations can signal heartbeat failure. Silence on an occasional error series has a different meaning.",
+    "task": "4.3",
+    "domain": "monitoring"
+  },
+  {
+    "q": "Two versions run concurrently and only a subset of calls fails. How can the team associate the failure with a dependency and version?",
+    "o": [
+      "Read the first failed resource event in the stack",
+      "Correlate the failing request with its release and dependency trace",
+      "Read scaling activity for the unfulfilled launch",
+      "Repeat the originally failing workflow and compare health"
+    ],
+    "a": 1,
+    "e": "A request-level timeline helps locate the first failing call and its deployment context.",
+    "task": "5.3",
+    "domain": "response"
+  },
+  {
+    "q": "Frequent development builds aged the last approved production artifact out of retention. What requirement was missed?",
+    "o": [
+      "Enable S3 versioning for deployment bundles",
+      "Protect the deployed and rollback digests from cleanup",
+      "Verify the signature against the approved signer",
+      "Store the OCI image in ECR"
+    ],
+    "a": 1,
+    "e": "A release remains recoverable only while all referenced bytes remain retrievable.",
+    "task": "1.3",
+    "domain": "delivery"
+  },
+  {
+    "q": "A cross-account deployment must assume its target role and decrypt a bucket artifact. Bucket access is already in place. Which two permissions paths need attention?",
+    "o": [
+      "Promote the tested artifact by digest",
+      "Grant the authorized target role access to the artifact encryption key",
+      "Bind the production approval to the specific execution",
+      "Correct the target role trust and assume-role permissions",
+      "Serialize changes to the shared deployment target"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "Cross-account execution needs both the caller’s authority and the target role’s trust. An encrypted pipeline artifact requires key authorization in addition to object access.",
+    "task": "1.1",
+    "domain": "delivery"
+  },
+  {
+    "q": "A central security report drops from 90 findings to 20 after 12 new accounts move into another OU. Before claiming remediation, which evidence should the security owner request?",
+    "o": [
+      "The covered account and Region inventory, detector status and last successful delivery for both periods.",
+      "Only the latest aggregate finding count.",
+      "Proof that one unchanged account still produces events.",
+      "Only the closed ticket count for the central security team."
+    ],
+    "a": 0,
+    "e": "A change in the observed population can lower counts independently of real remediation. Confirm comparable coverage before interpreting the trend.",
+    "task": "6.3",
+    "domain": "security"
+  },
+  {
+    "q": "A daily export is too late for a near-real-time downstream processor. Which ingestion path should replace it?",
+    "o": [
+      "Include the account, Region, release and correlation fields",
+      "Apply retention by data class and verify archive delivery",
+      "Stream selected logs with a subscription filter",
+      "Publish guest telemetry through the CloudWatch agent"
+    ],
+    "a": 2,
+    "e": "A subscription delivers matching events continuously to a supported downstream destination.",
+    "task": "4.1",
+    "domain": "monitoring"
+  },
+  {
+    "q": "A central console shows a source account that will be closed. What protects the required historical records?",
+    "o": [
+      "Use bounded dimensions and put request IDs in logs",
+      "Publish guest telemetry through the CloudWatch agent",
+      "Apply retention by data class and verify archive delivery",
+      "Include the account, Region, release and correlation fields"
+    ],
+    "a": 2,
+    "e": "Retention settings and evidence of delivery determine whether required history will be available.",
+    "task": "4.1",
+    "domain": "monitoring"
+  },
+  {
+    "q": "An automated response can interrupt a regulated production workload and must be reviewed by its owner. What step belongs in the runbook?",
+    "o": [
+      "Require approval before the high-impact step",
+      "Verify compliance and application health after the change",
+      "Read current state and check the remediation precondition",
+      "Scope the automation role to the approved change"
+    ],
+    "a": 0,
+    "e": "An approval gate allows an authorized owner to assess a consequential change.",
+    "task": "5.2",
+    "domain": "response",
+    "unscored": true
+  },
+  {
+    "q": "The incident team must follow a specific binary back to the exact CI run. What metadata should be captured?",
+    "o": [
+      "Enable S3 versioning for deployment bundles",
+      "Protect the deployed and rollback digests from cleanup",
+      "Store the OCI image in ECR",
+      "Record source revision and build identity with the output digest"
+    ],
+    "a": 3,
+    "e": "This record links deployed bytes to their origin and builder.",
+    "task": "1.3",
+    "domain": "delivery"
+  },
+  {
+    "q": "A deployment job references an OCI manifest and its image layers. Which AWS repository understands that format?",
+    "o": [
+      "Protect the deployed and rollback digests from cleanup",
+      "Record source revision and build identity with the output digest",
+      "Enable S3 versioning for deployment bundles",
+      "Store the OCI image in ECR"
+    ],
+    "a": 3,
+    "e": "ECR manages image manifests and layers with digest-addressable retrieval.",
+    "task": "1.3",
+    "domain": "delivery",
+    "unscored": true
+  },
+  {
+    "q": "A rollout added a new hostname and TLS validation fails for that name alone. What should the release owner verify?",
+    "o": [
+      "Test the candidate credential before promoting its version",
+      "Enforce the required transport or encryption condition in the resource policy",
+      "Check client refresh of the current secret version",
+      "Verify the listener’s certificate names and renewal state"
+    ],
+    "a": 3,
+    "e": "The presented certificate must cover the hostname and remain valid.",
+    "task": "6.2",
+    "domain": "security"
+  },
+  {
+    "q": "An EventBridge rule matched 40 events yesterday. Five target deliveries exhausted their retries and are on the target DLQ. The other 35 completed successfully. Permissions are now fixed. What recovery is most selective?",
+    "o": [
+      "Change the pattern until it matches all 40 a second time.",
+      "Replay every organization event from the previous day without filtering.",
+      "Purge the dead-letter queue because matched events always completed.",
+      "Inspect and redrive the five failed events through the repaired path with duplicate-safe handling."
+    ],
+    "a": 3,
+    "e": "The DLQ identifies the known failed deliveries. Scoped replay reduces duplicate work and downstream idempotency covers uncertain delivery.",
+    "task": "5.1",
+    "domain": "response"
+  },
+  {
+    "q": "A build log shows 138 passed and two failed tests. The build remains green because a report uploader runs after the test runner. The team must preserve diagnostics and block the release. Which change meets both goals?",
+    "o": [
+      "Keep the uploader as the final command and rely on the report color.",
+      "Remove report publication and return success when any test passed.",
+      "Move the same test to a notification stage after production promotion.",
+      "Capture the test status, publish the report, then fail the build when the captured status is nonzero."
+    ],
+    "a": 3,
+    "e": "Publishing results and enforcing a gate are separate operations. Preserving the failing status across the report upload allows both.",
+    "task": "1.2",
+    "domain": "delivery"
+  },
+  {
+    "q": "A maintenance workflow claims a key, requests a snapshot and crashes before recording its ID. Recovery can look up snapshots by a unique operation tag. Which retry design handles both lost and completed requests?",
+    "o": [
+      "Create another snapshot with a fresh operation identifier on every retry.",
+      "Mark the snapshot as successful as soon as the workflow holds the claim.",
+      "Reconcile the claimed operation against the destination before retrying or recording the existing snapshot.",
+      "Skip every previously claimed operation forever."
+    ],
+    "a": 2,
+    "e": "A claim alone cannot distinguish a crash before the service call from a crash after it. The destination lookup resolves the uncertain outcome.",
+    "task": "2.3",
+    "domain": "configuration"
+  },
+  {
+    "q": "A sudden cost increase follows addition of unique session IDs to metric dimensions. How should the team preserve lookup capability?",
+    "o": [
+      "Stream selected logs with a subscription filter",
+      "Apply retention by data class and verify archive delivery",
+      "Include the account, Region, release and correlation fields",
+      "Use bounded dimensions and put request IDs in logs"
+    ],
+    "a": 3,
+    "e": "High-cardinality identifiers belong in searchable events, while bounded dimensions keep metric series manageable.",
+    "task": "4.1",
+    "domain": "monitoring"
+  },
+  {
+    "q": "The next release must exactly reproduce a binary that passed integration tests two days ago. What should enter production?",
+    "o": [
+      "Promote the tested artifact by digest",
+      "Correct the target role trust and assume-role permissions",
+      "Retrieve the build secret at runtime with the build role",
+      "Serialize changes to the shared deployment target"
+    ],
+    "a": 0,
+    "e": "The digest binds release approval to a particular set of bytes.",
+    "task": "1.1",
+    "domain": "delivery"
+  },
+  {
+    "q": "A build log showed a literal service token copied from its configuration. Which retrieval design should be used for future builds?",
+    "o": [
+      "Retrieve the build secret at runtime with the build role",
+      "Correct the target role trust and assume-role permissions",
+      "Serialize changes to the shared deployment target",
+      "Promote the tested artifact by digest"
+    ],
+    "a": 0,
+    "e": "A scoped runtime lookup avoids embedding credentials in source or build artifacts.",
+    "task": "1.1",
+    "domain": "delivery",
+    "unscored": true
+  },
+  {
+    "q": "Separate alarms for frontend timeouts and backend failures repeatedly wake the same team. How can paging be consolidated?",
+    "o": [
+      "Test the full notification delivery route",
+      "Choose missing-data behavior for the signal’s semantics",
+      "Combine related alarm states into a composite",
+      "Run an external synthetic transaction"
+    ],
+    "a": 2,
+    "e": "An incident-level composite can reduce duplicate notifications for correlated conditions.",
+    "task": "4.3",
+    "domain": "monitoring"
+  },
+  {
+    "q": "A configuration rule is compliant again but users report errors after remediation. What should the workflow verify?",
+    "o": [
+      "Verify compliance and application health after the change",
+      "Use a durable operation key and reconcile uncertain results",
+      "Read current state and check the remediation precondition",
+      "Scope the automation role to the approved change"
+    ],
+    "a": 0,
+    "e": "A successful API response alone cannot establish that the issue cleared without harming service.",
+    "task": "5.2",
+    "domain": "response"
+  },
+  {
+    "q": "The organization wants one access policy to select records for hundreds of projects using attributes. Which design keeps that decision trustworthy?",
+    "o": [
+      "Inspect inherited SCPs and their conditions",
+      "Federate workforce access through IAM Identity Center",
+      "Use a workload role with temporary credentials",
+      "Protect the authorization tags and match principal to resource attributes"
+    ],
+    "a": 3,
+    "e": "ABAC depends on trustworthy attributes on both sides of the comparison.",
+    "task": "6.1",
+    "domain": "security"
+  },
+  {
+    "q": "An entire Region disappears from an aggregated compliance report. What evidence should be checked first?",
+    "o": [
+      "Enable the required CloudTrail data event selectors",
+      "Validate the remediation on the actual affected asset",
+      "Validate archive delivery and restrict modification of retained logs",
+      "Verify source enrollment, Region and freshness"
+    ],
+    "a": 3,
+    "e": "An empty central view may reflect missing coverage or delayed data.",
+    "task": "6.3",
+    "domain": "security"
+  },
+  {
+    "q": "A compliance function needs only one tag update operation on managed resources. How should its role be designed?",
+    "o": [
+      "Use a durable operation key and reconcile uncertain results",
+      "Require approval before the high-impact step",
+      "Read current state and check the remediation precondition",
+      "Scope the automation role to the approved change"
+    ],
+    "a": 3,
+    "e": "Least privilege constrains the resources and actions available to automation.",
+    "task": "5.2",
+    "domain": "response"
+  },
+  {
+    "q": "An automated rotation is about to update the current secret label before connecting to the database. What check belongs first?",
+    "o": [
+      "Check client refresh of the current secret version",
+      "Verify permission on both the encrypted object and its KMS key",
+      "Test the candidate credential before promoting its version",
+      "Verify the listener’s certificate names and renewal state"
+    ],
+    "a": 2,
+    "e": "Rotation needs a working credential at the target before clients switch.",
+    "task": "6.2",
+    "domain": "security"
+  },
+  {
+    "q": "After customer mix changed, raw checkout errors doubled. What comparison can establish whether reliability actually fell?",
+    "o": [
+      "Inspect tail percentiles by operation",
+      "Compare failures per request in matched cohorts",
+      "Correlate the CloudTrail change event with the incident",
+      "Query the recorded Config timeline"
+    ],
+    "a": 1,
+    "e": "Rates with aligned denominators avoid misleading comparisons as traffic volume or mix changes.",
+    "task": "4.2",
+    "domain": "monitoring"
+  },
+  {
+    "q": "Teams want pip clients to resolve private versioned dependencies from a managed repository. What should be used?",
+    "o": [
+      "Verify the signature against the approved signer",
+      "Store the OCI image in ECR",
+      "Publish the versioned language package in CodeArtifact",
+      "Protect the deployed and rollback digests from cleanup"
+    ],
+    "a": 2,
+    "e": "Package consumers need compatible package metadata, versions and dependency resolution.",
+    "task": "1.3",
+    "domain": "delivery"
+  },
+  {
+    "q": "A developer believes adding an allow to the SCP grants the task role access. Where should effective application permissions be assigned?",
+    "o": [
+      "Provision the account through the governed account factory",
+      "Separate central log archive access from workload administration",
+      "Assign workload permissions to the intended role",
+      "Verify stack-instance status in each target account and Region"
+    ],
+    "a": 2,
+    "e": "An application needs an effective grant after organizational guardrails are evaluated.",
+    "task": "2.2",
+    "domain": "configuration"
+  },
+  {
+    "q": "The shell runs a report uploader after a failed test, and the final command returns zero. Which fix prevents accidental promotion?",
+    "o": [
+      "Test the contract against a representative dependency",
+      "Propagate a nonzero test exit status",
+      "Run a synthetic user transaction after deployment",
+      "Publish the structured test report for the failed build"
+    ],
+    "a": 1,
+    "e": "A failing assertion must reach the build gate through the process status.",
+    "task": "1.2",
+    "domain": "delivery"
+  },
+  {
+    "q": "A regional failover was fast but several acknowledged orders are absent. Which measurement determines whether the design met its data objective?",
+    "o": [
+      "Keep a reduced working deployment as warm standby",
+      "Measure interruption through the first correct transaction",
+      "Measure the committed-data gap against the RPO",
+      "Exercise restoration with the actual recovery role and keys"
+    ],
+    "a": 2,
+    "e": "RPO expresses tolerable data loss as an interval.",
+    "task": "3.3",
+    "domain": "resilience"
+  },
+  {
+    "q": "A platform team delegates creation of application roles and wants a reusable per-role maximum. What should it enforce?",
+    "o": [
+      "Use a workload role with temporary credentials",
+      "Require a permissions boundary on delegated roles",
+      "Protect the authorization tags and match principal to resource attributes",
+      "Inspect inherited SCPs and their conditions"
+    ],
+    "a": 1,
+    "e": "The boundary sets a maximum for grants made by the role’s identity policies.",
+    "task": "6.1",
+    "domain": "security",
+    "unscored": true
+  },
+  {
+    "q": "An ECS service fails its rollout and replacement tasks disappear immediately. Which information persists long enough to explain why?",
+    "o": [
+      "Inspect ECS stopped-task details and service events",
+      "Repeat the originally failing workflow and compare health",
+      "Read scaling activity for the unfulfilled launch",
+      "Read the first failed resource event in the stack"
+    ],
+    "a": 0,
+    "e": "These identify initialization, placement or runtime failure even before normal traffic reaches the task.",
+    "task": "5.3",
+    "domain": "response"
+  },
+  {
+    "q": "The bus accepted an event from a member account but the destination refuses invocation. Which permission path should be inspected?",
+    "o": [
+      "Compare the rule pattern with the real event envelope",
+      "Correct the target invocation permissions",
+      "Replay the bounded interval from an event archive",
+      "Send exhausted target deliveries to a dead-letter queue"
+    ],
+    "a": 1,
+    "e": "A matched event still requires authorization to invoke its destination.",
+    "task": "5.1",
+    "domain": "response"
+  },
+  {
+    "q": "A release claims it fixed processing delays after adding workers. What user-oriented evidence should be compared?",
+    "o": [
+      "Model startup delay and provision capacity before the known peak",
+      "Check downstream limits and bound consumer concurrency",
+      "Check oldest-job age and completed work rate",
+      "Scale on backlog per active worker"
+    ],
+    "a": 2,
+    "e": "These measures show whether waiting users are recovering after a scaling change.",
+    "task": "3.2",
+    "domain": "resilience"
+  },
+  {
+    "q": "An auditor asks when an encryption rule became noncompliant on a tracked resource. Which history is relevant?",
+    "o": [
+      "Verify source enrollment, Region and freshness",
+      "Use Config history and rule evaluations",
+      "Aggregate and assign findings through Security Hub",
+      "Validate archive delivery and restrict modification of retained logs"
+    ],
+    "a": 1,
+    "e": "Recorded configuration and compliance history answer questions about resource state.",
+    "task": "6.3",
+    "domain": "security"
+  },
+  {
+    "q": "A fleet’s declared stack settings and effective settings may no longer agree. Where should the operator begin?",
+    "o": [
+      "Inspect a change set against the current stack",
+      "Use a recurring State Manager association",
+      "Run drift detection on the supported stack resources",
+      "Test retention, restoration and cutover before replacement"
+    ],
+    "a": 2,
+    "e": "Drift comparison reveals supported properties that have diverged from the template.",
+    "task": "2.1",
+    "domain": "configuration"
+  },
+  {
+    "q": "A failback test currently ends when DNS changes. Which validation should close the exercise?",
+    "o": [
+      "Trace every dependency to its failure boundary",
+      "Verify a real transaction through the standby",
+      "Provision capacity for the remaining healthy zones",
+      "Allow for DNS caching and connection reuse"
+    ],
+    "a": 1,
+    "e": "A functional check validates the application and its downstream dependencies after failover.",
+    "task": "3.1",
+    "domain": "resilience"
+  },
+  {
+    "q": "A fleet’s desired count increased but activity reports an instance launch rejection. Which source should be inspected in detail?",
+    "o": [
+      "Inspect ECS stopped-task details and service events",
+      "Read the first failed resource event in the stack",
+      "Repeat the originally failing workflow and compare health",
+      "Read scaling activity for the unfulfilled launch"
+    ],
+    "a": 3,
+    "e": "Scaling activity explains why desired capacity did not translate into running hosts.",
+    "task": "5.3",
+    "domain": "response"
+  },
+  {
+    "q": "A candidate handled two calls and failed one. The gate requires 100 observations to draw a rate conclusion. Which policy captures that requirement?",
+    "o": [
+      "Use an expand-and-contract schema change",
+      "Shift a Lambda alias between published versions",
+      "Evaluate candidate-specific errors with a minimum sample",
+      "Validate the replacement ECS task set before switching traffic"
+    ],
+    "a": 2,
+    "e": "A regional aggregate can hide a regression in the small canary cohort.",
+    "task": "1.4",
+    "domain": "delivery"
+  },
+  {
+    "q": "Increasing consumer count worsened a third-party throttle. Which action protects completion rate?",
+    "o": [
+      "Check oldest-job age and completed work rate",
+      "Inspect quota and placement failures in scaling activity",
+      "Scale on backlog per active worker",
+      "Check downstream limits and bound consumer concurrency"
+    ],
+    "a": 3,
+    "e": "More workers cannot safely increase throughput past a saturated dependency.",
+    "task": "3.2",
+    "domain": "resilience"
+  },
+  {
+    "q": "A switchover works for new clients before existing clients recover. What should be included in the observed transition?",
+    "o": [
+      "Pre-provision the required regional keys and configuration",
+      "Provision capacity for the remaining healthy zones",
+      "Verify a real transaction through the standby",
+      "Allow for DNS caching and connection reuse"
+    ],
+    "a": 3,
+    "e": "Clients can continue using an earlier answer or connection until they refresh.",
+    "task": "3.1",
+    "domain": "resilience"
+  },
+  {
+    "q": "A CDK library update changed a generated resource name. What artifact should be inspected before deployment?",
+    "o": [
+      "Use a recurring State Manager association",
+      "Synthesize the CDK application and review the template",
+      "Inspect a change set against the current stack",
+      "Publish a versioned Service Catalog product"
+    ],
+    "a": 1,
+    "e": "Synthesis exposes the CloudFormation resources represented by the constructs.",
+    "task": "2.1",
+    "domain": "configuration",
+    "unscored": true
+  },
+  {
+    "q": "An EC2 pool has no spare parallel environment but can tolerate one of twelve hosts offline. How should the deployment preserve capacity?",
+    "o": [
+      "Reduce the in-place deployment batch size",
+      "Use an expand-and-contract schema change",
+      "Evaluate candidate-specific errors with a minimum sample",
+      "Shift a Lambda alias between published versions"
+    ],
+    "a": 0,
+    "e": "A smaller batch keeps more existing instances available to serve requests.",
+    "task": "1.4",
+    "domain": "delivery"
+  },
+  {
+    "q": "Recovery from empty infrastructure takes too long. A smaller running copy can meet the budget. Which recovery mode is appropriate?",
+    "o": [
+      "Measure the committed-data gap against the RPO",
+      "Keep a reduced working deployment as warm standby",
+      "Measure interruption through the first correct transaction",
+      "Choose the latest validated clean point before corruption"
+    ],
+    "a": 1,
+    "e": "Warm standby maintains a functioning environment that scales up on failover.",
+    "task": "3.3",
+    "domain": "resilience"
+  },
+  {
+    "q": "A manual correction was made while a runbook waited for capacity. What should the runbook check on resumption?",
+    "o": [
+      "Verify compliance and application health after the change",
+      "Read current state and check the remediation precondition",
+      "Require approval before the high-impact step",
+      "Use a durable operation key and reconcile uncertain results"
+    ],
+    "a": 1,
+    "e": "A delayed event may describe a condition that has already cleared.",
+    "task": "5.2",
+    "domain": "response"
+  },
+  {
+    "q": "A container needs to access one queue and credentials should rotate automatically. Which identity design fits?",
+    "o": [
+      "Use a workload role with temporary credentials",
+      "Federate workforce access through IAM Identity Center",
+      "Inspect inherited SCPs and their conditions",
+      "Require a permissions boundary on delegated roles"
+    ],
+    "a": 0,
+    "e": "A service role avoids distributing long-lived application access keys.",
+    "task": "6.1",
+    "domain": "security"
+  },
+  {
+    "q": "Three zones run at full capacity in steady state. What must change to tolerate losing one at peak?",
+    "o": [
+      "Trace every dependency to its failure boundary",
+      "Allow for DNS caching and connection reuse",
+      "Pre-provision the required regional keys and configuration",
+      "Provision capacity for the remaining healthy zones"
+    ],
+    "a": 3,
+    "e": "A multi-zone design must handle the expected load after the loss of one zone.",
+    "task": "3.1",
+    "domain": "resilience"
+  },
+  {
+    "q": "A release audit needs named failures and durations from an integration run last week. What should the build publish?",
+    "o": [
+      "Run fast isolated unit tests on the pull request",
+      "Test the contract against a representative dependency",
+      "Propagate a nonzero test exit status",
+      "Publish the structured test report for the failed build"
+    ],
+    "a": 3,
+    "e": "Retained per-test results allow diagnosis after an ephemeral build worker exits.",
+    "task": "1.2",
+    "domain": "delivery"
+  },
+  {
+    "q": "Managed hosts must repeatedly enforce a configuration between infrastructure releases. Which mechanism should own that task?",
+    "o": [
+      "Use a recurring State Manager association",
+      "Synthesize the CDK application and review the template",
+      "Publish a versioned Service Catalog product",
+      "Inspect a change set against the current stack"
+    ],
+    "a": 0,
+    "e": "An association periodically applies a desired configuration to managed nodes.",
+    "task": "2.1",
+    "domain": "configuration"
+  },
+  {
+    "q": "The team needs a resource’s configuration before a failed policy evaluation yesterday. Which history is relevant?",
+    "o": [
+      "Query the recorded Config timeline",
+      "Inspect a slow distributed trace and its dependency spans",
+      "Correlate the CloudTrail change event with the incident",
+      "Compare failures per request in matched cohorts"
+    ],
+    "a": 0,
+    "e": "Configuration history shows how a tracked resource’s settings evolved.",
+    "task": "4.2",
+    "domain": "monitoring"
+  },
+  {
+    "q": "A reviewer must tie an infrastructure update to an assumed role session. Which event source should they correlate?",
+    "o": [
+      "Query the recorded Config timeline",
+      "Correlate the CloudTrail change event with the incident",
+      "Inspect a slow distributed trace and its dependency spans",
+      "Compare failures per request in matched cohorts"
+    ],
+    "a": 1,
+    "e": "CloudTrail identifies the caller and time of a supported management API change.",
+    "task": "4.2",
+    "domain": "monitoring",
+    "unscored": true
+  },
+  {
+    "q": "Teams need launch constraints and approved versions when provisioning a common stack. Which distribution method fits?",
+    "o": [
+      "Publish a versioned Service Catalog product",
+      "Run drift detection on the supported stack resources",
+      "Synthesize the CDK application and review the template",
+      "Use a recurring State Manager association"
+    ],
+    "a": 0,
+    "e": "A portfolio can expose approved infrastructure products and constrained choices.",
+    "task": "2.1",
+    "domain": "configuration"
+  },
+  {
+    "q": "The organization wants one region-use ceiling inherited throughout an OU. Which control should carry it?",
+    "o": [
+      "Provision the account through the governed account factory",
+      "Target the OU and Regions with an automatically deployed StackSet",
+      "Apply an inherited service control policy",
+      "Separate central log archive access from workload administration"
+    ],
+    "a": 2,
+    "e": "An SCP bounds available member-account permissions across an OU.",
+    "task": "2.2",
+    "domain": "configuration"
+  },
+  {
+    "q": "A remediation ticket is marked complete but reports still identify the same asset. What should the responder confirm?",
+    "o": [
+      "Aggregate and assign findings through Security Hub",
+      "Validate the remediation on the actual affected asset",
+      "Verify source enrollment, Region and freshness",
+      "Use Config history and rule evaluations"
+    ],
+    "a": 1,
+    "e": "A new image or ticket closure is insufficient evidence that the affected running resource was fixed.",
+    "task": "6.3",
+    "domain": "security",
+    "unscored": true
+  },
+  {
+    "q": "An identity allow and boundary both permit the operation, yet the error identifies an explicit organization policy deny. Which layer matters?",
+    "o": [
+      "Use a workload role with temporary credentials",
+      "Inspect inherited SCPs and their conditions",
+      "Federate workforce access through IAM Identity Center",
+      "Review caller authorization and target role trust"
+    ],
+    "a": 1,
+    "e": "An inherited organizational deny can restrict otherwise authorized member-account actions.",
+    "task": "6.1",
+    "domain": "security"
+  },
+  {
+    "q": "The mean masks delays on the export endpoint. How should latency be aggregated for investigation?",
+    "o": [
+      "Inspect tail percentiles by operation",
+      "Correlate the CloudTrail change event with the incident",
+      "Inspect a slow distributed trace and its dependency spans",
+      "Compare failures per request in matched cohorts"
+    ],
+    "a": 0,
+    "e": "High percentiles expose a minority of slow requests hidden by central tendency.",
+    "task": "4.2",
+    "domain": "monitoring"
+  },
+  {
+    "q": "A secret rotation passed its service-side test but long-lived workers still fail on fresh connections. Which two observations identify the boundary at fault?",
+    "o": [
+      "Verify the promoted secret version actually authenticates to the target.",
+      "Treat a successful vault lookup as proof of a successful database connection.",
+      "Increase the credential lifetime without inspecting the client.",
+      "Print the secret in deployment logs so every operator can compare it.",
+      "Check the version and cache refresh behavior on an affected worker."
+    ],
+    "a": [
+      0,
+      4
+    ],
+    "e": "Testing the current version at the target distinguishes a bad rotation from a stale client. Observing the worker’s version and refresh behavior checks the other side.",
+    "task": "6.2",
+    "domain": "security"
+  },
+  {
+    "q": "A team reports a 20-minute RTO solely from the snapshot restore time. Which metric represents business recovery?",
+    "o": [
+      "Keep a reduced working deployment as warm standby",
+      "Measure interruption through the first correct transaction",
+      "Choose the latest validated clean point before corruption",
+      "Exercise restoration with the actual recovery role and keys"
+    ],
+    "a": 1,
+    "e": "Restored infrastructure can still be unusable until validation and cutover finish.",
+    "task": "3.3",
+    "domain": "resilience"
+  },
+  {
+    "q": "Operations can reverse routing in seconds, but the release drops a column the old service still queries. Which design preserves rollback?",
+    "o": [
+      "Validate the replacement ECS task set before switching traffic",
+      "Reduce the in-place deployment batch size",
+      "Use an expand-and-contract schema change",
+      "Restore traffic to the last verified healthy release"
+    ],
+    "a": 2,
+    "e": "Both application versions must remain compatible during a traffic shift and any reversal.",
+    "task": "1.4",
+    "domain": "delivery"
+  },
+  {
+    "q": "Twenty new accounts join a governed OU. Each must receive regional alarms and the board needs proof that every intended instance exists. Which two actions meet those requirements?",
+    "o": [
+      "Treat a tolerated failure as a successful stack instance.",
+      "Check only that one existing account already has an alarm.",
+      "Add an allow-only SCP to create the alarms.",
+      "Compare per-account, per-Region stack-instance status with the target inventory.",
+      "Enable automatic StackSet deployment for the OU and intended Regions."
+    ],
+    "a": [
+      3,
+      4
+    ],
+    "e": "Targeting drives resource creation. Per-instance status compared with inventory reveals missing coverage that one overall operation status can hide.",
+    "task": "2.2",
+    "domain": "configuration"
+  },
+  {
+    "q": "A new event schema moved an identifying field, and the delivery metric remains zero. What should be compared?",
+    "o": [
+      "Send exhausted target deliveries to a dead-letter queue",
+      "Compare the rule pattern with the real event envelope",
+      "Replay the bounded interval from an event archive",
+      "Correct the target invocation permissions"
+    ],
+    "a": 1,
+    "e": "Incorrect fields prevent matching before any target is invoked.",
+    "task": "5.1",
+    "domain": "response"
+  },
+  {
+    "q": "A batch opens at a known time and capacity takes longer to warm than the allowed queue delay. What should the team change?",
+    "o": [
+      "Scale on backlog per active worker",
+      "Check downstream limits and bound consumer concurrency",
+      "Inspect quota and placement failures in scaling activity",
+      "Model startup delay and provision capacity before the known peak"
+    ],
+    "a": 3,
+    "e": "Capacity added after a predictable short surge may arrive too late.",
+    "task": "3.2",
+    "domain": "resilience",
+    "unscored": true
+  },
+  {
+    "q": "A snapshot will be retained but the application has never used a restored database. What evidence should the change owner obtain?",
+    "o": [
+      "Inspect a change set against the current stack",
+      "Publish a versioned Service Catalog product",
+      "Run drift detection on the supported stack resources",
+      "Test retention, restoration and cutover before replacement"
+    ],
+    "a": 3,
+    "e": "Keeping old data alone does not demonstrate that the replacement can serve it.",
+    "task": "2.1",
+    "domain": "configuration"
+  },
+  {
+    "q": "Total queue length looks identical for two fleets with very different worker counts. Which signal is more useful for target tracking?",
+    "o": [
+      "Inspect quota and placement failures in scaling activity",
+      "Model startup delay and provision capacity before the known peak",
+      "Check oldest-job age and completed work rate",
+      "Scale on backlog per active worker"
+    ],
+    "a": 3,
+    "e": "A normalized backlog can track queue pressure as fleet size changes.",
+    "task": "3.2",
+    "domain": "resilience"
+  },
+  {
+    "q": "A fleet task is expanding too rapidly before early errors are reviewed. What would bound its exposure?",
+    "o": [
+      "Claim a stable operation key before repeating a side effect",
+      "Use a maintenance window for disruptive tasks",
+      "Limit concurrent targets and define a stop threshold",
+      "Inspect each invocation and retry the failed subset"
+    ],
+    "a": 2,
+    "e": "Concurrency and error controls bound the effect of a bad fleet action.",
+    "task": "2.3",
+    "domain": "configuration"
+  },
+  {
+    "q": "A team wants low-cost service-level error trends and enough detail to investigate a single failing request. Which two telemetry choices support both needs?",
+    "o": [
+      "Add every request ID as a separate metric dimension.",
+      "Aggregate all errors into one lifetime counter without a time window.",
+      "Retain structured logs with correlation IDs and release identifiers.",
+      "Publish metrics with bounded service and operation dimensions.",
+      "Discard structured events immediately after counting them."
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Bounded metrics support affordable trends. Correlation and release fields enable specific requests to be investigated.",
+    "task": "4.1",
+    "domain": "monitoring"
+  },
+  {
+    "q": "The team wants an alarm that reflects a real checkout even without live customers. Which observation fits?",
+    "o": [
+      "Use an M-of-N evaluation window",
+      "Choose missing-data behavior for the signal’s semantics",
+      "Define alarms in versioned infrastructure templates",
+      "Run an external synthetic transaction"
+    ],
+    "a": 3,
+    "e": "A transaction exercises the whole user-facing path even when component metrics appear healthy.",
+    "task": "4.3",
+    "domain": "monitoring"
+  },
+  {
+    "q": "A reviewer approved revision A, but revision B is about to reuse the decision. What should the pipeline enforce?",
+    "o": [
+      "Grant the authorized target role access to the artifact encryption key",
+      "Serialize changes to the shared deployment target",
+      "Bind the production approval to the specific execution",
+      "Retrieve the build secret at runtime with the build role"
+    ],
+    "a": 2,
+    "e": "A release decision must identify which revision and artifact the reviewer approved.",
+    "task": "1.1",
+    "domain": "delivery"
+  },
+  {
+    "q": "One hundred targets were selected and four returned nonzero exit codes. Which follow-up uses that evidence?",
+    "o": [
+      "Model the sequence in a durable state machine",
+      "Use a maintenance window for disruptive tasks",
+      "Inspect each invocation and retry the failed subset",
+      "Limit concurrent targets and define a stop threshold"
+    ],
+    "a": 2,
+    "e": "Per-target evidence distinguishes unfinished work from hosts that completed successfully.",
+    "task": "2.3",
+    "domain": "configuration"
+  },
+  {
+    "q": "Two published Lambda revisions should share a stable invocation endpoint during a gradual shift. What should carry the weights?",
+    "o": [
+      "Validate the replacement ECS task set before switching traffic",
+      "Reduce the in-place deployment batch size",
+      "Use an expand-and-contract schema change",
+      "Shift a Lambda alias between published versions"
+    ],
+    "a": 3,
+    "e": "Weighted aliases send a controlled fraction of invocations to a candidate version.",
+    "task": "1.4",
+    "domain": "delivery"
+  },
+  {
+    "q": "Two infrastructure deploys are both approved but target the same mutable stack. Which measure prevents overlapping updates?",
+    "o": [
+      "Correct the target role trust and assume-role permissions",
+      "Serialize changes to the shared deployment target",
+      "Promote the tested artifact by digest",
+      "Bind the production approval to the specific execution"
+    ],
+    "a": 1,
+    "e": "Concurrent executions can overwrite one another when a target accepts releases out of order.",
+    "task": "1.1",
+    "domain": "delivery"
+  },
+  {
+    "q": "An event was acknowledged late after it had already queued a business job. What should the consumer check durably?",
+    "o": [
+      "Use a maintenance window for disruptive tasks",
+      "Inspect each invocation and retry the failed subset",
+      "Limit concurrent targets and define a stop threshold",
+      "Claim a stable operation key before repeating a side effect"
+    ],
+    "a": 3,
+    "e": "A durable claim keyed to the business operation can prevent duplicate work after redelivery.",
+    "task": "2.3",
+    "domain": "configuration"
+  },
+  {
+    "q": "A target role’s policies permit deployment after assumption but the assumption call itself fails. What should be reviewed?",
+    "o": [
+      "Federate workforce access through IAM Identity Center",
+      "Protect the authorization tags and match principal to resource attributes",
+      "Review caller authorization and target role trust",
+      "Use a workload role with temporary credentials"
+    ],
+    "a": 2,
+    "e": "Cross-account role assumption requires both sides to permit the intended relationship.",
+    "task": "6.1",
+    "domain": "security"
+  },
+  {
+    "q": "An otherwise successful recovery spent most of its time waiting for manual endpoint configuration. How should the team prioritize improvement?",
+    "o": [
+      "Keep a reduced working deployment as warm standby",
+      "Choose the latest validated clean point before corruption",
+      "Record phase timings and automate the dominant delay",
+      "Measure the committed-data gap against the RPO"
+    ],
+    "a": 2,
+    "e": "Timing each phase directs improvement to the step consuming the recovery budget.",
+    "task": "3.3",
+    "domain": "resilience",
+    "unscored": true
+  },
+  {
+    "q": "A security team wants a common workflow for supported GuardDuty and Inspector findings. Which facility fits?",
+    "o": [
+      "Validate the remediation on the actual affected asset",
+      "Enable the required CloudTrail data event selectors",
+      "Aggregate and assign findings through Security Hub",
+      "Validate archive delivery and restrict modification of retained logs"
+    ],
+    "a": 2,
+    "e": "Central finding workflow tracks owner and status across supported products.",
+    "task": "6.3",
+    "domain": "security"
+  }
+]

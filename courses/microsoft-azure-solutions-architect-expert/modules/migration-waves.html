@@ -1,0 +1,34 @@
+<h2 id="task-4-3">Sequence a migration around dependencies</h2>
+<p>Start with an inventory of applications, servers, databases, data volume, owner and service objectives. Use Azure Migrate discovery and assessments plus actual utilization to size targets and identify readiness issues. In the Cloud Adoption Framework, prepare a landing zone with identity, network, governance and monitoring before moving a production dependency. Confirm the application owner can test acceptance and authorize rollback.</p>
+<p>Rehost a compatible machine when time is short and platform change is deferred. Replatform a database only after checking feature compatibility and measuring the copy and final synchronization. For object or file migration, estimate throughput from real network performance and file counts. If the network cannot carry the initial volume in time, evaluate offline seeding and an incremental transfer. Cut over after validation, including a plan for writes made after switching.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>An application needs both the identity service and its database after cutover. How should the migration wave be ordered?</p>
+<details><summary>Check your reasoning</summary><p>Discover and test dependencies first. Either maintain validated connectivity across waves or move coupled services together. Define a verification and rollback point for the application.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>The initial file transfer will take longer than the cutover window. Does the entire copy need to happen during downtime?</p>
+<details><summary>Check your reasoning</summary><p>Seed data ahead of time, run incremental copies and measure the final delta after quiescing writes. Validate counts and integrity before redirecting clients.</p></details></section>
+<h2 id="local-lab">Order a migration wave by dependency</h2>
+<p>Each entry names the services a component needs. Predict which components can move together and identify the new dependency that prevents the second plan from proceeding. Run this locally with Python 3.</p>
+<pre><code>def waves(dependencies):
+    moved = set()
+    while len(moved) &lt; len(dependencies):
+        ready = sorted(k for k, required in dependencies.items()
+                       if k not in moved and required &lt;= moved)
+        if not ready:
+            return &quot;blocked: &quot; + &quot;, &quot;.join(sorted(set(dependencies) - moved))
+        print(&quot;wave:&quot;, &quot;, &quot;.join(ready))
+        moved.update(ready)
+    return &quot;all services scheduled&quot;
+
+deps = {&quot;identity&quot;: set(), &quot;orders-db&quot;: set(), &quot;api&quot;: {&quot;identity&quot;, &quot;orders-db&quot;}, &quot;portal&quot;: {&quot;api&quot;}}
+print(waves(deps))
+print(waves({**deps, &quot;api&quot;: deps[&quot;api&quot;] | {&quot;portal&quot;}}))</code></pre>
+<details><summary>Check your output</summary><pre>wave: identity, orders-db
+wave: api
+wave: portal
+all services scheduled
+wave: identity, orders-db
+blocked: api, portal</pre><p>The second graph contains a cycle. Validate whether a temporary cross-environment route is safe, decouple the services or migrate them as one coordinated unit.</p></details>
+<p><a href="https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview">Azure Migrate overview</a></p>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305#design-migrations">Official AZ-305 skills for this topic</a></p>
+<p>Related lesson in Azure Administrator Associate. <a href="/courses/microsoft-azure-administrator-associate/modules/vm-estates">Place, size and protect virtual machines</a>.</p>

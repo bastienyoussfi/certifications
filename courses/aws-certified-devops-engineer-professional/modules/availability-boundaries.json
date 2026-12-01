@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Redundant front ends fail together when one shared dependency disappears. Which analysis exposes the risk?",
+    "o": [
+      "Trace every dependency to its failure boundary",
+      "Pre-provision the required regional keys and configuration",
+      "Verify a real transaction through the standby",
+      "Provision capacity for the remaining healthy zones"
+    ],
+    "a": 0,
+    "e": "Shared dependencies can collapse several apparently independent serving paths.",
+    "task": "3.1",
+    "domain": "resilience"
+  },
+  {
+    "q": "DNS now points to the standby but established clients still call the old host. What behavior matters?",
+    "o": [
+      "Verify a real transaction through the standby",
+      "Pre-provision the required regional keys and configuration",
+      "Trace every dependency to its failure boundary",
+      "Allow for DNS caching and connection reuse"
+    ],
+    "a": 3,
+    "e": "Clients can continue using an earlier answer or connection until they refresh.",
+    "task": "3.1",
+    "domain": "resilience"
+  },
+  {
+    "q": "Healthy zones saturate when one zone goes down. What should the availability design include?",
+    "o": [
+      "Allow for DNS caching and connection reuse",
+      "Verify a real transaction through the standby",
+      "Pre-provision the required regional keys and configuration",
+      "Provision capacity for the remaining healthy zones"
+    ],
+    "a": 3,
+    "e": "A multi-zone design must handle the expected load after the loss of one zone.",
+    "task": "3.1",
+    "domain": "resilience"
+  }
+]

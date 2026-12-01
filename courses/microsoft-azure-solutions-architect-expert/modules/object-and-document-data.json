@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A legacy Windows application requires a mounted SMB share. Which storage interface fits?",
+    "o": [
+      "Use a managed file share with the required protocol",
+      "Choose zone or geo redundancy for the required failure boundary",
+      "Design a distributed Cosmos DB partition key around access patterns",
+      "Evaluate archive with its retrieval time and retention costs"
+    ],
+    "a": 0,
+    "e": "Azure Files serves supported mounted-share semantics such as SMB or NFS.",
+    "task": "2.2",
+    "domain": "storage"
+  },
+  {
+    "q": "Interactive JSON writes are limited by one busy logical partition. Which design should be revisited?",
+    "o": [
+      "Use a managed file share with the required protocol",
+      "Enable an appropriate recovery mechanism for deleted or overwritten data",
+      "Choose zone or geo redundancy for the required failure boundary",
+      "Design a distributed Cosmos DB partition key around access patterns"
+    ],
+    "a": 3,
+    "e": "A suitable key distributes work while avoiding unnecessary cross-partition queries.",
+    "task": "2.2",
+    "domain": "storage"
+  },
+  {
+    "q": "Rarely accessed records can take hours to retrieve. What tier economics and behavior should be evaluated?",
+    "o": [
+      "Store binary objects in an online Blob Storage tier",
+      "Choose zone or geo redundancy for the required failure boundary",
+      "Evaluate archive with its retrieval time and retention costs",
+      "Design a distributed Cosmos DB partition key around access patterns"
+    ],
+    "a": 2,
+    "e": "Archive suits sufficiently cold data whose users can wait for rehydration.",
+    "task": "2.2",
+    "domain": "storage"
+  }
+]

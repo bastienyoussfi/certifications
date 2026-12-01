@@ -1,0 +1,12 @@
+<h2 id="task-2-3">Coordinate long-running fleet changes</h2>
+<p>A multi-step change needs an owner for retries, timeouts and the recovery path. Step Functions can maintain workflow state across service calls and waits. Systems Manager Automation runbooks can coordinate AWS API calls, approvals and managed-node actions. Choose Run Command for a discrete instruction on managed nodes and a maintenance window when disruptive work is time-constrained.</p>
+<p>Before sending a fleet task, resolve the intended target set and establish a useful concurrency limit. Store a durable operation key when a retried step has a side effect. Bound transient retries with backoff and route exhausted work to an owner. Check individual results and service health before declaring a batch complete.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>A workflow retries after a timeout and creates a second work order. What should survive a retry?</p>
+<details><summary>Check your reasoning</summary><p>Persist the business operation key atomically with the claimed work or use the destination’s idempotent API. A fresh delivery identifier can describe the same request.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A maintenance task succeeded on seven hosts and timed out on three. Should the entire fleet be replayed?</p>
+<details><summary>Check your reasoning</summary><p>Read per-target status, confirm the operation is safe to repeat and retry the failed subset within the approved maintenance window.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html">Systems Manager Automation</a></p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain2.html#dop-02-task-2-3">Official DOP-C02 skills for this topic</a></p>
+<p>Related lesson in AWS Certified CloudOps Engineer – Associate. <a href="/courses/aws-certified-cloudops-engineer-associate/modules/fleet-automation">Choose and verify fleet automation</a>.</p>

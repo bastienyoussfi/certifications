@@ -1,0 +1,12 @@
+<h2 id="task-2-3">Separate ingestion from analytical serving</h2>
+<p>Map source, arrival pattern, change tracking, transformation and destination. Data Factory pipelines can orchestrate scheduled copies and transformations across systems, using a self-hosted integration runtime where private on-premises data access requires it. Track a watermark or source change feed so a repeat run can resume safely. Commit the watermark only after writing and validating the destination batch.</p>
+<p>A streaming design may accept events through Event Hubs and compute windowed aggregates with Stream Analytics. Specify event time, late data policy and replay behavior. For analytical serving, preserve raw inputs where permitted and store curated columnar data for large scan-heavy workloads. A Power BI semantic model can standardize business measures across reports.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>An overnight copy fails after writing half a batch but has already advanced its watermark. What can go wrong?</p>
+<details><summary>Check your reasoning</summary><p>The next run can skip rows that were never committed. Persist checkpoints after successful destination validation and make repeated writes idempotent.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A dashboard needs totals by the time a sale occurred, even when some events arrive late. What must be designed?</p>
+<details><summary>Check your reasoning</summary><p>Use event-time windows and explicit late-arrival handling. Test replay and report when incomplete windows become final.</p></details></section>
+<p><a href="https://learn.microsoft.com/en-us/azure/data-factory/tutorial-incremental-copy-overview">Incrementally load data with Azure Data Factory</a></p>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305#design-data-integration">Official AZ-305 skills for this topic</a></p>
+<p>Related lesson in Microsoft Certified: Azure Data Fundamentals. <a href="/courses/microsoft-azure-data-fundamentals/modules/analytical-pipelines">Move records into an analytical store you can trust</a>.</p>

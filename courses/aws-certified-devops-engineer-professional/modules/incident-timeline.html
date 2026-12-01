@@ -1,0 +1,12 @@
+<h2 id="task-5-3">Reconstruct a failed change</h2>
+<p>Start with impact, first failure time, release identity and the last known successful request. Stack events, pipeline action details, ECS service events and Auto Scaling activity expose different stages of change. Later cancellation messages often follow an earlier failed operation. Capture its resource identity and exact reason.</p>
+<p>A build can succeed while the new task exits at startup. Inspect the stopped-task reason, application logs, execution role, image pull path and target health. Follow a slow or failed transaction through the affected dependency and compare it with a healthy peer. After repair, repeat the operation that originally failed.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>A failed infrastructure update generated dozens of cancellation events during rollback. Which event matters first?</p>
+<details><summary>Check your reasoning</summary><p>Locate the first resource that actually failed and read its reason. Dependent cancellations identify impact but rarely identify the original error.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>New tasks stop before they become healthy, and there are no application logs. What evidence is available?</p>
+<details><summary>Check your reasoning</summary><p>Inspect stopped-task details and service events for image pull or initialization failures. Verify execution-role access and network reachability before debugging application logic.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/stopped-task-errors.html">Diagnose stopped ECS tasks</a></p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html#dop-02-task-5-3">Official DOP-C02 skills for this topic</a></p>
+<p>Related lesson in AWS Certified CloudOps Engineer – Associate. <a href="/courses/aws-certified-cloudops-engineer-associate/modules/network-diagnostics">Diagnose the failing network layer</a>.</p>

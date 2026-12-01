@@ -1,0 +1,12 @@
+<h2 id="task-3-2">Design for a specific failure boundary</h2>
+<p>Separate availability during component loss from recovery after an incident. An application spread across zones still depends on the placement and configuration of its database, storage, ingress and network egress. Choose supported zone-redundant service options for the actual Region and tier. Reserve enough remaining capacity to serve peak load after a zone is lost.</p>
+<p>For regional continuity, configure a secondary data location with the consistency and failover properties the application requires. Asynchronous replication introduces a possible data gap. A readable secondary is not necessarily a writable primary. Ensure clients use supported failover endpoints, handle connection resets and rerun the business operation safely. Define health probes that reflect readiness to serve, not merely process existence.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>Two application zones share a single-zone data service and require it on every request. Can the application survive the loss of that zone?</p>
+<details><summary>Check your reasoning</summary><p>The shared service remains a failure point. Choose and test a suitable zone-resilient data option alongside the distributed compute.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A reader can access replicated objects in a secondary Region. Does that prove the application can continue new writes there?</p>
+<details><summary>Check your reasoning</summary><p>Check the service’s write-failover behavior, consistency, client endpoint and possible data gap. Perform a supported failover drill before claiming writable continuity.</p></details></section>
+<p><a href="https://learn.microsoft.com/en-us/azure/well-architected/reliability/redundancy">Design for redundancy</a></p>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305#design-for-high-availability">Official AZ-305 skills for this topic</a></p>
+<p>Related lesson in Azure Administrator Associate. <a href="/courses/microsoft-azure-administrator-associate/modules/dns-and-balancing">Resolve a service name and probe its backends</a>.</p>

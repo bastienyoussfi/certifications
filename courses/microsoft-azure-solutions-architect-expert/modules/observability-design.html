@@ -1,0 +1,13 @@
+<h2 id="task-1-1">Design a monitoring path for each audience</h2>
+<p>A platform owner may need a near-real-time metric alarm, an engineer a request trace, and an auditor retained resource logs. Application Insights can trace application requests and dependencies. Azure Monitor metrics aggregate numeric time series. Log Analytics supports queries across ingested records. Start with the question and expected response time before centralizing every record in one destination.</p>
+<p>Diagnostic settings can route supported resource logs to a workspace for query, an Event Hub for a downstream consumer or a storage account for archival. Check the categories supported by the resource and destination restrictions. Select a workspace boundary based on residency, access, retention and operational ownership. Estimate ingestion from representative workloads, then verify delivery with a known event.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>Security operations needs continuous log delivery to its existing external analytics platform, while engineers need searchable operational logs. Which two destinations fit?</p>
+<details><summary>Check your reasoning</summary><p>Use an Event Hub for streaming and a Log Analytics workspace for queries. Configure supported diagnostic categories and validate each destination independently.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>CPU alerts are green while checkout latency rises. What diagnostic evidence should the design provide?</p>
+<details><summary>Check your reasoning</summary><p>Instrument the checkout request and its dependencies with Application Insights. Review duration by operation and dependency to find where the extra time is spent.</p></details></section>
+<p><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/platform/diagnostic-settings">Diagnostic settings in Azure Monitor</a></p>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305#design-solutions-for-logging-and-monitoring">Official AZ-305 skills for this topic</a></p>
+<p><a href="https://learn.microsoft.com/en-us/shows/exam-readiness-zone/preparing-for-az-305-01-fy25">Microsoft Exam Readiness Zone — identity, governance and monitoring</a></p>
+<p>Related lesson in Azure Administrator Associate. <a href="/courses/microsoft-azure-administrator-associate/modules/monitoring-signals">Choose a signal and route an alert</a>.</p>

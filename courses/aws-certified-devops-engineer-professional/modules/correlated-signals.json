@@ -1,0 +1,41 @@
+[
+  {
+    "q": "The team needs the caller who changed an IAM role before an outage. Which evidence fits?",
+    "o": [
+      "Inspect tail percentiles by operation",
+      "Query the recorded Config timeline",
+      "Correlate the CloudTrail change event with the incident",
+      "Inspect a slow distributed trace and its dependency spans"
+    ],
+    "a": 2,
+    "e": "CloudTrail identifies the caller and time of a supported management API change.",
+    "task": "4.2",
+    "domain": "monitoring"
+  },
+  {
+    "q": "A request spends seconds in one of four dependencies. Which evidence can isolate its delay?",
+    "o": [
+      "Compare failures per request in matched cohorts",
+      "Inspect a slow distributed trace and its dependency spans",
+      "Correlate the CloudTrail change event with the incident",
+      "Query the recorded Config timeline"
+    ],
+    "a": 1,
+    "e": "A trace attributes end-to-end delay to individual calls and waits.",
+    "task": "4.2",
+    "domain": "monitoring"
+  },
+  {
+    "q": "An auditor asks when a recorded resource setting changed values. Where should they look?",
+    "o": [
+      "Inspect a slow distributed trace and its dependency spans",
+      "Query the recorded Config timeline",
+      "Inspect tail percentiles by operation",
+      "Compare failures per request in matched cohorts"
+    ],
+    "a": 1,
+    "e": "Configuration history shows how a tracked resource’s settings evolved.",
+    "task": "4.2",
+    "domain": "monitoring"
+  }
+]

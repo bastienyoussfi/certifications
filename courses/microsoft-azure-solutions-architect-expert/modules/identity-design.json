@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A compute resource will be recreated often but peers need a stable authorized principal. What fits?",
+    "o": [
+      "Assign a scoped Azure data-plane role",
+      "Use a user-assigned managed identity",
+      "Use Conditional Access for the specified sign-in conditions",
+      "Store the secret or certificate in Key Vault with scoped access"
+    ],
+    "a": 1,
+    "e": "Its identity lifecycle can be managed independently of an individual compute resource.",
+    "task": "1.2",
+    "domain": "governance"
+  },
+  {
+    "q": "A signed-in user can inspect a storage account but cannot read its blobs. What authorization is required?",
+    "o": [
+      "Assign a scoped Azure data-plane role",
+      "Publish the supported internal web app through Entra Application Proxy",
+      "Synchronize the required workforce identities and choose a sign-in method",
+      "Use Conditional Access for the specified sign-in conditions"
+    ],
+    "a": 0,
+    "e": "Authentication and management-plane visibility do not themselves authorize access to stored data.",
+    "task": "1.2",
+    "domain": "governance"
+  },
+  {
+    "q": "A service must retrieve its TLS certificate through an auditable, scoped interface. Where should the material live?",
+    "o": [
+      "Store the secret or certificate in Key Vault with scoped access",
+      "Synchronize the required workforce identities and choose a sign-in method",
+      "Assign a scoped Azure data-plane role",
+      "Publish the supported internal web app through Entra Application Proxy"
+    ],
+    "a": 0,
+    "e": "Key Vault controls retrieval and lifecycle of keys, certificates and secrets.",
+    "task": "1.2",
+    "domain": "governance"
+  }
+]

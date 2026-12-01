@@ -1,0 +1,12 @@
+<h2 id="task-4-2">Choose messaging, caching and configuration contracts</h2>
+<p>A command assigns work and may need durable queues, competing consumers, dead-letter handling or per-session ordering. Service Bus supports these brokered messaging patterns. Event Grid distributes notifications to subscribers that react to events. Event Hubs ingests partitioned streams and enables independent consumers to replay retained events from offsets. Design consumers for duplicate delivery and identify which operations require ordering.</p>
+<p>API Management provides an API facade with policies and versioning. Externalize non-secret runtime settings or feature flags in App Configuration, and keep secret material under Key Vault controls. Cache data only when its allowed staleness and invalidation strategy are understood. For automated deployment, promote the tested build, shift a bounded portion of traffic and verify user-facing health before expansion.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>A warehouse worker must process order commands, recover failed messages and preserve order for each customer. Which broker behavior matters?</p>
+<details><summary>Check your reasoning</summary><p>Evaluate Service Bus queues with sessions for related commands, dead-letter handling and idempotent consumers. A notification alone does not establish ordered work processing.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>Two analytical consumers need to read the same sensor stream independently and replay yesterday’s retained events. What should the producer expose?</p>
+<details><summary>Check your reasoning</summary><p>Use a partitioned ingestion stream with independent consumer groups and checkpoints. Verify retention and partition key choices against the replay requirement.</p></details></section>
+<p><a href="https://learn.microsoft.com/en-us/azure/service-bus-messaging/compare-messaging-services">Compare Azure messaging services</a></p>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305#design-an-application-architecture">Official AZ-305 skills for this topic</a></p>
+<p>Related lesson in Azure Administrator Associate. <a href="/courses/microsoft-azure-administrator-associate/modules/app-services">Configure App Service plans, slots and connectivity</a>.</p>

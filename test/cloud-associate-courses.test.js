@@ -4,6 +4,10 @@ import { loadCatalog } from '../app/catalog.js';
 
 const catalog = loadCatalog();
 const courses = [
+  { id: 'aws-certified-devops-engineer-professional', minutes: 180, unscored: 10,
+    topics: [4, 3, 3, 3, 3, 3], scored: [14, 11, 10, 10, 9, 11] },
+  { id: 'microsoft-azure-solutions-architect-expert', minutes: 100, unscored: 0,
+    topics: [3, 3, 2, 4], scored: [14, 12, 8, 16] },
   { id: 'hashicorp-terraform-associate', minutes: 60, unscored: 0,
     topics: [1, 1, 1, 1, 1, 1, 1, 1], scored: [4, 6, 7, 9, 6, 7, 5, 6] },
   { id: 'aws-certified-cloudops-engineer-associate', minutes: 130, unscored: 15,

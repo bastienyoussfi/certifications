@@ -1,0 +1,24 @@
+<h2 id="task-3-1">Choose a recovery design inside hard limits</h2>
+<p>Start with maximum tolerable loss of committed data (RPO) and maximum interruption until users can work (RTO). State which incident each limit applies to. A zone failure, a regional loss and an accidental data mutation need different mechanisms. Compare backup and restore, replicated recovery, and a warm secondary using observed durations and application validation.</p>
+<p>Azure Backup can protect supported compute and data sources. Azure Site Recovery can replicate supported machines for orchestrated failover. For databases, evaluate service-native backups, point-in-time restore and regional replication. For objects, evaluate versioning and deletion protection alongside redundancy. Include identities, keys, DNS and dependencies in the recovery test. Filter out designs outside either objective before comparing cost.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>A backup costs less than a warm secondary but takes two hours to restore. The business permits 30 minutes. Is the backup design viable?</p>
+<details><summary>Check your reasoning</summary><p>For this outage scenario the measured restore exceeds the hard limit. Evaluate viable options and test their first usable transaction under the same conditions.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A regional copy contains the same invalid updates as the primary. Which mechanism should be exercised?</p>
+<details><summary>Check your reasoning</summary><p>Restore a validated point preceding the change. Verify the records and data gap in isolation before planning a production cutover.</p></details></section>
+<h2 id="local-lab">Compare recovery options under a budget</h2>
+<p>These are illustrative results from a fictional recovery drill, not Azure service guarantees or prices. Select the least expensive design meeting the given RPO, RTO and monthly budget. Run this locally with Python 3.</p>
+<pre><code>options = [(&quot;backup&quot;, 15, 120, 80), (&quot;warm&quot;, 5, 25, 410), (&quot;active&quot;, 1, 8, 970)]
+for rpo, rto, budget in [(10, 30, 500), (20, 150, 500), (2, 10, 500)]:
+    viable = [(cost, name) for name, loss, downtime, cost in options
+              if loss &lt;= rpo and downtime &lt;= rto and cost &lt;= budget]
+    chosen = min(viable)[1] if viable else &quot;no feasible design&quot;
+    print(f&quot;RPO {rpo}, RTO {rto}, budget {budget}: {chosen}&quot;)</code></pre>
+<details><summary>Check your output</summary><pre>RPO 10, RTO 30, budget 500: warm
+RPO 20, RTO 150, budget 500: backup
+RPO 2, RTO 10, budget 500: no feasible design</pre><p>A cheaper design is viable only when it satisfies every hard limit. The tightest scenario needs a new option or a negotiated constraint.</p></details>
+<p><a href="https://learn.microsoft.com/en-us/azure/well-architected/reliability/disaster-recovery">Disaster recovery strategies for Azure workloads</a></p>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305#design-solutions-for-backup-and-disaster-recovery">Official AZ-305 skills for this topic</a></p>
+<p><a href="https://learn.microsoft.com/en-us/shows/exam-readiness-zone/preparing-for-az-305-03-fy25">Microsoft Exam Readiness Zone — business continuity</a></p>
+<p>Related lesson in Azure Administrator Associate. <a href="/courses/microsoft-azure-administrator-associate/modules/recovery-drills">Prove a backup restore and a regional failover</a>.</p>

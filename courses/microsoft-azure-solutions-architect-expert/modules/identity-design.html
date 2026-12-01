@@ -1,0 +1,12 @@
+<h2 id="task-1-2">Choose an identity and its authorization boundary</h2>
+<p>Use Microsoft Entra ID to authenticate users, and Azure RBAC to authorize management or supported data-plane actions at a defined scope. An authenticated user with management Reader on a storage account does not automatically have blob-data access. For workloads, evaluate a managed identity before introducing stored credentials. A user-assigned identity has a lifecycle independent from one compute instance.</p>
+<p>For a hybrid application, identify where credentials are verified and which protocol the application supports. Entra Application Proxy can publish a supported internal web application through an outbound connector and Entra preauthentication. Hybrid identity synchronization and an authentication method such as password hash synchronization address different parts of a workforce design. Store keys, certificates and secrets in Key Vault and grant access only to their consumers.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>One application instance is replaced every day, but downstream permissions must keep referring to one principal. Which managed identity fits?</p>
+<details><summary>Check your reasoning</summary><p>Attach a user-assigned managed identity managed separately from the instance. Grant the appropriate data role to that identity and verify access after replacement.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>An engineer can inspect a storage account in the portal but must also read specific blobs. Does management Reader cover the task?</p>
+<details><summary>Check your reasoning</summary><p>Assign an appropriate blob data-plane role at the narrowest suitable scope. Verify the operation with the intended identity.</p></details></section>
+<p><a href="https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview">Managed identities for Azure resources</a></p>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305#design-authentication-and-authorization-solutions">Official AZ-305 skills for this topic</a></p>
+<p>Related lesson in Azure Administrator Associate. <a href="/courses/microsoft-azure-administrator-associate/modules/role-scopes">Explain effective resource access</a>.</p>

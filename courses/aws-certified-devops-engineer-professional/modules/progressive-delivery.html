@@ -1,0 +1,29 @@
+<h2 id="task-1-4">Limit exposure during a deployment</h2>
+<p>A Lambda alias can shift a fraction of traffic between published versions. An ECS blue/green deployment keeps distinct task sets and validates the replacement before transferring traffic. In-place EC2 updates conserve capacity but require enough healthy instances to serve while a batch is unavailable.</p>
+<p>Define a minimum sample, observation interval and error or latency threshold for the candidate version. If it receives 100 calls and fails 10, a regional error rate over 100,000 calls can hide the regression. Keep the prior version ready. When releases change a database schema, stage compatible changes so both old and new binaries can serve during rollout and rollback.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>A candidate fails 12 of 200 calls while stable fails 3 of 10,000. The fleet alarm is green. Should rollout continue?</p>
+<details><summary>Check your reasoning</summary><p>Inspect error rates by version. The candidate is at 6% and stable at 0.03%. Stop or roll back under a 2% gate once the sample requirement is met.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>Routing went back to blue but blue can no longer read the database. What was missing?</p>
+<details><summary>Check your reasoning</summary><p>A compatible schema transition. Add and populate new fields first, support both application versions and remove old fields only after rollback is no longer needed.</p></details></section>
+<h2 id="local-lab">Run a local canary gate</h2>
+<p>Predict which candidate should wait, proceed or return traffic to stable. The policy requires 100 observations, an absolute failure rate below 2%, and at most one percentage point above stable. Run this locally with Python 3.</p>
+<pre><code>stable_failures, stable_calls = 3, 10000
+stable = stable_failures / stable_calls
+for name, failures, calls in [(&quot;early&quot;, 0, 40), (&quot;normal&quot;, 1, 200), (&quot;regression&quot;, 12, 200)]:
+    rate = failures / calls
+    if calls &lt; 100:
+        action = &quot;HOLD&quot;
+    elif rate &gt;= 0.02 or rate - stable &gt; 0.01:
+        action = &quot;ROLL BACK&quot;
+    else:
+        action = &quot;PROMOTE&quot;
+    print(f&quot;{name}: {failures}/{calls} ({rate:.1%}) -&gt; {action}&quot;)</code></pre>
+<details><summary>Check your output</summary><pre>early: 0/40 (0.0%) -&gt; HOLD
+normal: 1/200 (0.5%) -&gt; PROMOTE
+regression: 12/200 (6.0%) -&gt; ROLL BACK</pre><p>The first cohort lacks sufficient evidence. Normal traffic stays within both limits. The regression exceeds both. Set normal failures to 3 to see the relative guardrail fail even below the absolute limit.</p></details>
+<p><a href="https://aws.amazon.com/builders-library/automating-safe-hands-off-deployments/">Automating safe deployments at Amazon</a></p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html#dop-02-task-1-4">Official DOP-C02 skills for this topic</a></p>
+<p><a href="https://www.youtube.com/watch?v=ngnMj1zbMPY">AWS re:Invent — Hands-off automated delivery pipelines</a></p>
+<p>Related lesson in AWS Certified Developer – Associate. <a href="/courses/aws-certified-developer-associate/modules/traffic-shifts">Release with a measurable rollback condition</a>.</p>

@@ -1,0 +1,664 @@
+[
+  {
+    "q": "Permanent assignment of a powerful administrative role exceeds policy, but eligible operators need brief approved access. What fits?",
+    "o": [
+      "Use privileged identity management for eligible activation",
+      "Use agreed cost-allocation tags and enforce required keys",
+      "Schedule an Entra access review",
+      "Assign the guardrail at the shared management group"
+    ],
+    "a": 0,
+    "e": "PIM supports time-bound activation of eligible privileged access.",
+    "task": "1.3",
+    "domain": "governance"
+  },
+  {
+    "q": "Teams want to join resource log records across services using KQL. Where should the selected records go?",
+    "o": [
+      "Split collection at the required residency and access boundary",
+      "Archive the required records to a storage account",
+      "Route resource logs to a Log Analytics workspace",
+      "Instrument the transaction with Application Insights"
+    ],
+    "a": 2,
+    "e": "A workspace supports structured queries and correlation across collected resource logs.",
+    "task": "1.1",
+    "domain": "governance"
+  },
+  {
+    "q": "Compliance records are retained for years and rarely retrieved, with overnight access acceptable. What cost and retrieval tradeoff fits?",
+    "o": [
+      "Design a distributed Cosmos DB partition key around access patterns",
+      "Evaluate archive with its retrieval time and retention costs",
+      "Use a managed file share with the required protocol",
+      "Enable an appropriate recovery mechanism for deleted or overwritten data"
+    ],
+    "a": 1,
+    "e": "Archive suits sufficiently cold data whose users can wait for rehydration.",
+    "task": "2.2",
+    "domain": "storage"
+  },
+  {
+    "q": "The workload already ships a Kubernetes controller that watches custom resources. What compute platform supports that dependency?",
+    "o": [
+      "Use a VM or scale set with customer-managed OS configuration",
+      "Schedule independent work on Azure Batch pools",
+      "Use AKS for the required Kubernetes APIs",
+      "Host the web application on App Service"
+    ],
+    "a": 2,
+    "e": "Custom controllers and cluster-level Kubernetes operations require an exposed Kubernetes environment.",
+    "task": "4.1",
+    "domain": "infrastructure"
+  },
+  {
+    "q": "A private endpoint works from an Azure VM. On-premises clients resolve the service name to a public IP; the private network route already works by address. What should change first?",
+    "o": [
+      "Add a second ExpressRoute circuit without changing name resolution.",
+      "Configure and verify forwarding to the appropriate private DNS resolution path from the on-premises resolver.",
+      "Publish the service publicly to avoid using private DNS.",
+      "Replace the private endpoint with regional UDP load balancing."
+    ],
+    "a": 1,
+    "e": "The two clients select different destination addresses. Fix name resolution, then verify the same service request by hostname from the affected clients.",
+    "task": "4.4",
+    "domain": "infrastructure"
+  },
+  {
+    "q": "The business needs evidence it can recover before an accidental update without overwriting production. Which drill fits?",
+    "o": [
+      "Use SQL Server on an Azure VM",
+      "Evaluate a supported serverless SQL Database tier",
+      "Test point-in-time restore into an isolated database",
+      "Evaluate Azure SQL Managed Instance"
+    ],
+    "a": 2,
+    "e": "A verified restore protects against logical mistakes that replication can also propagate.",
+    "task": "2.1",
+    "domain": "storage"
+  },
+  {
+    "q": "A first workload wave needs governed subscriptions, identity resolution and network reachability. What prerequisite should the architect validate?",
+    "o": [
+      "Rehost the compatible VM and validate the application",
+      "Seed bulk data and transfer a measured final delta",
+      "Assess database compatibility and synchronize before a short cutover",
+      "Prepare and validate the landing zone"
+    ],
+    "a": 3,
+    "e": "Identity, connectivity, policies and monitoring must be ready before a production workload depends on them.",
+    "task": "4.3",
+    "domain": "infrastructure"
+  },
+  {
+    "q": "A containerized API should scale according to events while the team avoids Kubernetes administration. Which managed environment fits?",
+    "o": [
+      "Schedule independent work on Azure Batch pools",
+      "Evaluate an Azure Functions hosting plan against the event workload",
+      "Use Azure Container Apps for the containerized service",
+      "Use AKS for the required Kubernetes APIs"
+    ],
+    "a": 2,
+    "e": "Container Apps supports managed container execution and scaling without requiring cluster administration.",
+    "task": "4.1",
+    "domain": "infrastructure"
+  },
+  {
+    "q": "A unified workspace would violate a customer’s telemetry location requirement. How should collection be partitioned?",
+    "o": [
+      "Archive the required records to a storage account",
+      "Stream selected categories to an Event Hub",
+      "Split collection at the required residency and access boundary",
+      "Use a metric alert with an appropriate evaluation window"
+    ],
+    "a": 2,
+    "e": "Workspace placement and access must satisfy the data owner’s legal and operational constraints.",
+    "task": "1.1",
+    "domain": "governance"
+  },
+  {
+    "q": "Analytical lookups may use a lagging copy while transactional writes must remain on the primary. What design supports that split?",
+    "o": [
+      "Evaluate a supported serverless SQL Database tier",
+      "Offload eligible read-only queries to a readable replica",
+      "Evaluate Azure SQL Managed Instance",
+      "Use SQL Server on an Azure VM"
+    ],
+    "a": 1,
+    "e": "Read scale-out can relieve read contention when replica freshness fits the workload.",
+    "task": "2.1",
+    "domain": "storage"
+  },
+  {
+    "q": "Three designs have documented, measured RTO and RPO. After removing the ones outside policy, what should distinguish the remaining candidates under a cost objective?",
+    "o": [
+      "Protect object history with versioning or deletion recovery",
+      "Evaluate Site Recovery for supported machine replication and failover",
+      "Compare recurring cost among the feasible options",
+      "Use tested point-in-time recovery for logical corruption"
+    ],
+    "a": 2,
+    "e": "Cost ranks designs after they meet the mandatory recovery and functional constraints.",
+    "task": "3.1",
+    "domain": "continuity"
+  },
+  {
+    "q": "Resource groups cross cost centers and finance wants a common allocation field. Which governance design supports reporting?",
+    "o": [
+      "Assign the guardrail at the shared management group",
+      "Use privileged identity management for eligible activation",
+      "Use an initiative with a documented scoped exemption",
+      "Use agreed cost-allocation tags and enforce required keys"
+    ],
+    "a": 3,
+    "e": "Tags organize and report resource ownership or cost without defining an authorization boundary.",
+    "task": "1.3",
+    "domain": "governance"
+  },
+  {
+    "q": "An incremental pipeline finished rows 1–600 of a 1,000-row source batch before failing. The sink supports idempotent upserts by source key. Which checkpoint policy avoids data loss on retry?",
+    "o": [
+      "Append the entire batch with new random keys on every retry.",
+      "Keep the previous completed watermark, replay the batch using upserts, and advance only after validation.",
+      "Commit the 1,000-row upper watermark as soon as the source is read.",
+      "Advance past the batch and rely on nightly reporting to find missing rows."
+    ],
+    "a": 1,
+    "e": "Retaining the previous checkpoint includes rows 601–1,000 on replay. Stable upsert keys prevent already written rows from being double counted.",
+    "task": "2.3",
+    "domain": "storage"
+  },
+  {
+    "q": "A worker VM will be rebuilt weekly. Its identity must be authorized on storage before a replacement VM exists. What design makes that possible?",
+    "o": [
+      "Assign storage Reader to the new VM after every rebuild and assume that grants blob reads.",
+      "Create a user-assigned managed identity, grant its blob data role at the required scope, and attach it to the replacement.",
+      "Pre-authorize a system-assigned identity for a VM that has not been created.",
+      "Keep an account key in the VM image and rotate the image on replacement."
+    ],
+    "a": 1,
+    "e": "A user-assigned identity exists independently of compute and can receive scoped data-plane permissions before attachment.",
+    "task": "1.2",
+    "domain": "governance"
+  },
+  {
+    "q": "A database replica is healthy but already contains accidental bulk changes. How can the architect recover a valid earlier dataset?",
+    "o": [
+      "Eliminate options that miss either recovery objective",
+      "Use tested point-in-time recovery for logical corruption",
+      "Run an isolated application-level recovery drill",
+      "Compare recurring cost among the feasible options"
+    ],
+    "a": 1,
+    "e": "A point before the incorrect writes can restore a clean business state.",
+    "task": "3.1",
+    "domain": "continuity"
+  },
+  {
+    "q": "An existing backend must expose a managed API contract and gateway policies to partners. What belongs in front of it?",
+    "o": [
+      "Publish the API through API Management",
+      "Distribute change notifications with Event Grid",
+      "Queue commands in Service Bus with the required delivery semantics",
+      "Ingest retained partitioned events with Event Hubs"
+    ],
+    "a": 0,
+    "e": "A gateway can apply consistent access policies, throttling and versioned API exposure.",
+    "task": "4.2",
+    "domain": "infrastructure"
+  },
+  {
+    "q": "A SQL migration passes a bulk copy test but has not assessed unsupported features or ongoing writes. Which preparation is needed?",
+    "o": [
+      "Group tightly coupled services or validate a temporary path",
+      "Assess database compatibility and synchronize before a short cutover",
+      "Seed bulk data and transfer a measured final delta",
+      "Discover dependencies and assess target readiness"
+    ],
+    "a": 1,
+    "e": "Managed database migration must satisfy feature support and final write consistency.",
+    "task": "4.3",
+    "domain": "infrastructure"
+  },
+  {
+    "q": "A zonal outage removes one of three equal application zones at peak demand of 600 requests/second. The database survives, and each remaining zone can currently serve 240 requests/second. What change should the design justify?",
+    "o": [
+      "Raise or pre-provision each surviving zone to at least 300 requests/second before adding operational headroom.",
+      "Add a readable secondary in the lost zone to carry writes.",
+      "Set the traffic manager’s DNS TTL to zero to provide the missing capacity.",
+      "Keep the policy because total normal capacity is 720 requests/second."
+    ],
+    "a": 0,
+    "e": "Two surviving zones currently supply 480 requests/second. Each must support at least half the 600-request peak after a single-zone loss.",
+    "task": "3.2",
+    "domain": "continuity"
+  },
+  {
+    "q": "A checkout request fails after calling a payment API. Which design can associate the dependency failure with the initiating request?",
+    "o": [
+      "Archive the required records to a storage account",
+      "Stream selected categories to an Event Hub",
+      "Split collection at the required residency and access boundary",
+      "Instrument the transaction with Application Insights"
+    ],
+    "a": 3,
+    "e": "Application telemetry links requests to dependencies and exceptions.",
+    "task": "1.1",
+    "domain": "governance"
+  },
+  {
+    "q": "A watermark was persisted before the destination finished writing, causing missing rows. What execution rule should replace that sequence?",
+    "o": [
+      "Advance a durable watermark only after a validated write",
+      "Serve scan-heavy analytics from curated columnar data",
+      "Publish shared measures in a semantic model",
+      "Use event-time windows with an explicit late-data policy"
+    ],
+    "a": 0,
+    "e": "Checkpoint order prevents silently skipping uncommitted data and supports replay.",
+    "task": "2.3",
+    "domain": "storage"
+  },
+  {
+    "q": "Separate paths on one regional web hostname must route to different backend pools. What layer-seven service fits?",
+    "o": [
+      "Use Azure Front Door for global HTTP routing",
+      "Use Application Gateway for regional layer-seven routing",
+      "Use a site-to-site VPN gateway",
+      "Use ExpressRoute for private dedicated hybrid connectivity"
+    ],
+    "a": 1,
+    "e": "Application Gateway handles regional HTTP routing with options such as path rules and WAF.",
+    "task": "4.4",
+    "domain": "infrastructure"
+  },
+  {
+    "q": "Two teams need separate checkpoints on the same retained device-event stream. Which service should the architect choose?",
+    "o": [
+      "Publish the API through API Management",
+      "Distribute change notifications with Event Grid",
+      "Queue commands in Service Bus with the required delivery semantics",
+      "Ingest retained partitioned events with Event Hubs"
+    ],
+    "a": 3,
+    "e": "Consumer groups can process the same event stream independently and replay within retention.",
+    "task": "4.2",
+    "domain": "infrastructure"
+  },
+  {
+    "q": "A company is moving to hybrid identity and needs existing directory users represented in its cloud tenant. What should it plan?",
+    "o": [
+      "Store the secret or certificate in Key Vault with scoped access",
+      "Use Conditional Access for the specified sign-in conditions",
+      "Assign a scoped Azure data-plane role",
+      "Synchronize the required workforce identities and choose a sign-in method"
+    ],
+    "a": 3,
+    "e": "Directory synchronization and the chosen authentication method support hybrid workforce sign-in.",
+    "task": "1.2",
+    "domain": "governance"
+  },
+  {
+    "q": "An allowed-location rule is present but an engineer still lacks permission to create a VM. What permission mechanism should be considered?",
+    "o": [
+      "Use agreed cost-allocation tags and enforce required keys",
+      "Use privileged identity management for eligible activation",
+      "Schedule an Entra access review",
+      "Grant a narrowly scoped Azure RBAC role"
+    ],
+    "a": 3,
+    "e": "Role assignments define who can perform permitted actions at the relevant resource scope.",
+    "task": "1.3",
+    "domain": "governance"
+  },
+  {
+    "q": "A geo-secondary endpoint accepts reads but the service contract requires order submissions. Which capability is still unproven?",
+    "o": [
+      "Use supported zone-redundant database placement",
+      "Use a readiness probe that reflects usable service",
+      "Validate the service’s regional write failover and replication lag",
+      "Size healthy zones for the post-failure load"
+    ],
+    "a": 2,
+    "e": "Secondary readability does not prove write availability or zero loss during regional failover.",
+    "task": "3.2",
+    "domain": "continuity"
+  },
+  {
+    "q": "The vendor requires file locking and UNC paths. Which service interface should the architect examine?",
+    "o": [
+      "Use a managed file share with the required protocol",
+      "Store binary objects in an online Blob Storage tier",
+      "Choose zone or geo redundancy for the required failure boundary",
+      "Design a distributed Cosmos DB partition key around access patterns"
+    ],
+    "a": 0,
+    "e": "Azure Files serves supported mounted-share semantics such as SMB or NFS.",
+    "task": "2.2",
+    "domain": "storage"
+  },
+  {
+    "q": "Two services call each other and cannot tolerate an untested network boundary. How should their wave be designed?",
+    "o": [
+      "Assess database compatibility and synchronize before a short cutover",
+      "Prepare and validate the landing zone",
+      "Rehost the compatible VM and validate the application",
+      "Group tightly coupled services or validate a temporary path"
+    ],
+    "a": 3,
+    "e": "Dependencies must remain reachable through every stage of a migration.",
+    "task": "4.3",
+    "domain": "infrastructure"
+  },
+  {
+    "q": "A requirement depends on user sign-in risk and MFA. Where should that decision be made?",
+    "o": [
+      "Synchronize the required workforce identities and choose a sign-in method",
+      "Store the secret or certificate in Key Vault with scoped access",
+      "Assign a scoped Azure data-plane role",
+      "Use Conditional Access for the specified sign-in conditions"
+    ],
+    "a": 3,
+    "e": "Conditional Access can apply requirements such as MFA based on sign-in context.",
+    "task": "1.2",
+    "domain": "governance"
+  },
+  {
+    "q": "A dataset is infrequently read but its first read must complete without rehydration. Which tier family should be compared?",
+    "o": [
+      "Choose zone or geo redundancy for the required failure boundary",
+      "Enable an appropriate recovery mechanism for deleted or overwritten data",
+      "Store binary objects in an online Blob Storage tier",
+      "Design a distributed Cosmos DB partition key around access patterns"
+    ],
+    "a": 2,
+    "e": "Online blob tiers support object reads without an archive rehydration step.",
+    "task": "2.2",
+    "domain": "storage"
+  },
+  {
+    "q": "Thirty independently deployed customer databases rarely peak at the same time. What design should be benchmarked for cost and isolation?",
+    "o": [
+      "Evaluate a supported serverless SQL Database tier",
+      "Use SQL Server on an Azure VM",
+      "Pool database compute in an elastic pool",
+      "Test point-in-time restore into an isolated database"
+    ],
+    "a": 2,
+    "e": "An elastic pool can share capacity across databases whose peaks do not fully coincide.",
+    "task": "2.1",
+    "domain": "storage"
+  },
+  {
+    "q": "All application replicas use one zonal appliance for every database call. What architectural correction addresses that shared risk?",
+    "o": [
+      "Use supported zone-redundant database placement",
+      "Remove the shared single-zone dependency",
+      "Size healthy zones for the post-failure load",
+      "Validate the service’s regional write failover and replication lag"
+    ],
+    "a": 1,
+    "e": "An application cannot outlive a dependency required for every successful request.",
+    "task": "3.2",
+    "domain": "continuity"
+  },
+  {
+    "q": "Owners have a good VM count but no picture of inter-application dependencies or actual utilization. What planning step is missing?",
+    "o": [
+      "Group tightly coupled services or validate a temporary path",
+      "Assess database compatibility and synchronize before a short cutover",
+      "Discover dependencies and assess target readiness",
+      "Rehost the compatible VM and validate the application"
+    ],
+    "a": 2,
+    "e": "Inventory, compatibility and measured usage are inputs to a credible migration wave.",
+    "task": "4.3",
+    "domain": "infrastructure"
+  },
+  {
+    "q": "A team needs centrally scheduled extraction with execution monitoring and dependent transformations. What should orchestrate it?",
+    "o": [
+      "Place a self-hosted integration runtime on the reachable private network",
+      "Advance a durable watermark only after a validated write",
+      "Orchestrate the scheduled copy with Data Factory",
+      "Publish shared measures in a semantic model"
+    ],
+    "a": 2,
+    "e": "Data Factory coordinates repeatable movement and transformation across sources and destinations.",
+    "task": "2.3",
+    "domain": "storage"
+  },
+  {
+    "q": "A legacy intranet portal supports web proxy publication. Remote users need an Entra sign-in before traffic reaches it. Which architecture fits?",
+    "o": [
+      "Use a user-assigned managed identity",
+      "Store the secret or certificate in Key Vault with scoped access",
+      "Publish the supported internal web app through Entra Application Proxy",
+      "Use Conditional Access for the specified sign-in conditions"
+    ],
+    "a": 2,
+    "e": "A connector can give remote users Entra preauthentication for supported on-premises web apps.",
+    "task": "1.2",
+    "domain": "governance"
+  },
+  {
+    "q": "A team wants to retire VM patching while retaining supported instance-scoped SQL features. Which service is the candidate?",
+    "o": [
+      "Evaluate a supported serverless SQL Database tier",
+      "Pool database compute in an elastic pool",
+      "Evaluate Azure SQL Managed Instance",
+      "Use SQL Server on an Azure VM"
+    ],
+    "a": 2,
+    "e": "Managed Instance can retain supported instance-level capabilities while Azure manages the underlying platform.",
+    "task": "2.1",
+    "domain": "storage"
+  },
+  {
+    "q": "A vendor requires administrators to install and maintain a host agent using OS privileges. Which hosting boundary fits?",
+    "o": [
+      "Schedule independent work on Azure Batch pools",
+      "Use a VM or scale set with customer-managed OS configuration",
+      "Host the web application on App Service",
+      "Evaluate an Azure Functions hosting plan against the event workload"
+    ],
+    "a": 1,
+    "e": "A VM exposes the operating system for supported agents, drivers and custom installation.",
+    "task": "4.1",
+    "domain": "infrastructure"
+  },
+  {
+    "q": "A compliance pipeline needs both a continuous external stream and an independently retained archive. Which two routes should be designed?",
+    "o": [
+      "Stream selected categories to an Event Hub",
+      "Route resource logs to a Log Analytics workspace",
+      "Use a metric alert with an appropriate evaluation window",
+      "Instrument the transaction with Application Insights",
+      "Archive the required records to a storage account"
+    ],
+    "a": [
+      0,
+      4
+    ],
+    "e": "Event Hubs provides an ingestion stream for an external or custom consumer. An archive can retain records for later retrieval under appropriate lifecycle and immutability controls.",
+    "task": "1.1",
+    "domain": "governance"
+  },
+  {
+    "q": "A design relies on redundant copies but must also reverse user deletions. Which additional protection is required?",
+    "o": [
+      "Design a distributed Cosmos DB partition key around access patterns",
+      "Choose zone or geo redundancy for the required failure boundary",
+      "Store binary objects in an online Blob Storage tier",
+      "Enable an appropriate recovery mechanism for deleted or overwritten data"
+    ],
+    "a": 3,
+    "e": "Soft delete, versions or backup protect against logical changes beyond infrastructure redundancy.",
+    "task": "2.2",
+    "domain": "storage"
+  },
+  {
+    "q": "Version-independent configuration must be centrally maintained and deployed separately from the service binary. What should the architect use?",
+    "o": [
+      "Queue commands in Service Bus with the required delivery semantics",
+      "Publish the API through API Management",
+      "Use App Configuration for runtime settings and feature flags",
+      "Ingest retained partitioned events with Event Hubs"
+    ],
+    "a": 2,
+    "e": "External settings allow controlled behavior changes without rebuilding the application.",
+    "task": "4.2",
+    "domain": "infrastructure"
+  },
+  {
+    "q": "Web clients distributed across continents need one global edge entry point with health-based origin selection. Which service fits?",
+    "o": [
+      "Use Azure Load Balancer for regional TCP or UDP flows",
+      "Use a site-to-site VPN gateway",
+      "Use a private endpoint with validated hybrid DNS",
+      "Use Azure Front Door for global HTTP routing"
+    ],
+    "a": 3,
+    "e": "Front Door routes web traffic at the global edge and can select healthy origins.",
+    "task": "4.4",
+    "domain": "infrastructure"
+  },
+  {
+    "q": "The cloud-managed execution environment cannot connect to a private source, but an approved internal network host can. What deployment solves the access requirement?",
+    "o": [
+      "Serve scan-heavy analytics from curated columnar data",
+      "Place a self-hosted integration runtime on the reachable private network",
+      "Use event-time windows with an explicit late-data policy",
+      "Publish shared measures in a semantic model"
+    ],
+    "a": 1,
+    "e": "The runtime enables supported pipeline access to privately reachable data sources.",
+    "task": "2.3",
+    "domain": "storage"
+  },
+  {
+    "q": "A load balancer’s probe succeeds before an application is ready to serve requests. Which check should the architect redesign?",
+    "o": [
+      "Validate the service’s regional write failover and replication lag",
+      "Remove the shared single-zone dependency",
+      "Use a readiness probe that reflects usable service",
+      "Size healthy zones for the post-failure load"
+    ],
+    "a": 2,
+    "e": "A process can respond while a dependency required for real requests is unavailable.",
+    "task": "3.2",
+    "domain": "continuity"
+  },
+  {
+    "q": "The restore runbook reports success before configuration and credentials are validated. Which exercise closes the evidence gap?",
+    "o": [
+      "Protect object history with versioning or deletion recovery",
+      "Evaluate Site Recovery for supported machine replication and failover",
+      "Run an isolated application-level recovery drill",
+      "Compare recurring cost among the feasible options"
+    ],
+    "a": 2,
+    "e": "Testing keys, DNS, roles, data and a user transaction establishes usable recovery.",
+    "task": "3.1",
+    "domain": "continuity"
+  },
+  {
+    "q": "Operators need to act on sustained queue depth before anyone opens a dashboard. Which design should trigger notification?",
+    "o": [
+      "Split collection at the required residency and access boundary",
+      "Archive the required records to a storage account",
+      "Use a metric alert with an appropriate evaluation window",
+      "Instrument the transaction with Application Insights"
+    ],
+    "a": 2,
+    "e": "A numeric time series can trigger a low-latency alert without a broad log search.",
+    "task": "1.1",
+    "domain": "governance"
+  },
+  {
+    "q": "A compliance standard should reach all current and future subscriptions under one organizational branch. At what scope should the guardrail be assigned?",
+    "o": [
+      "Schedule an Entra access review",
+      "Grant a narrowly scoped Azure RBAC role",
+      "Use an initiative with a documented scoped exemption",
+      "Assign the guardrail at the shared management group"
+    ],
+    "a": 3,
+    "e": "Management-group policy assignments can apply to subscriptions beneath that scope.",
+    "task": "1.3",
+    "domain": "governance"
+  },
+  {
+    "q": "A bursty timer-driven function has an execution-duration requirement. Which choice must be validated against hosting-plan limits?",
+    "o": [
+      "Use a VM or scale set with customer-managed OS configuration",
+      "Evaluate an Azure Functions hosting plan against the event workload",
+      "Schedule independent work on Azure Batch pools",
+      "Host the web application on App Service"
+    ],
+    "a": 1,
+    "e": "Event-triggered functions must fit the chosen plan’s execution and scaling characteristics.",
+    "task": "4.1",
+    "domain": "infrastructure"
+  },
+  {
+    "q": "A system handles ordered per-customer commands and independently replayable sensor telemetry. Which two services most directly meet the respective requirements?",
+    "o": [
+      "Use an API throttling policy as the retained event log.",
+      "Route both through an HTTP cache with no persistence.",
+      "Use Service Bus sessions for related commands.",
+      "Store only the latest sensor value and rely on DNS for replay.",
+      "Use Event Hubs with independent consumer groups for telemetry."
+    ],
+    "a": [
+      2,
+      4
+    ],
+    "e": "Service Bus sessions preserve related-message ordering when configured correctly. Event Hubs provides retained partitioned streams and independent checkpoints.",
+    "task": "4.2",
+    "domain": "infrastructure"
+  },
+  {
+    "q": "A regional TCP service requires layer-four distribution with an internal frontend. What should be evaluated?",
+    "o": [
+      "Use ExpressRoute for private dedicated hybrid connectivity",
+      "Use Application Gateway for regional layer-seven routing",
+      "Use Azure Load Balancer for regional TCP or UDP flows",
+      "Use a private endpoint with validated hybrid DNS"
+    ],
+    "a": 2,
+    "e": "A layer-four load balancer handles supported transport flows without HTTP routing.",
+    "task": "4.4",
+    "domain": "infrastructure"
+  },
+  {
+    "q": "An Azure recovery proposal claims to meet both a 15-minute RPO and a 45-minute RTO. Which two measurements should the acceptance drill record?",
+    "o": [
+      "The time required only to start the first recovered VM.",
+      "The time gap between the last recoverable committed data and the incident reference time.",
+      "The time from interruption to the first validated business transaction.",
+      "The time between creating the subscription and enabling backups.",
+      "The number of available backups without checking their contents."
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "The committed-data gap evaluates RPO. Completion of a validated transaction measures the full RTO, including dependencies and cutover.",
+    "task": "3.1",
+    "domain": "continuity"
+  },
+  {
+    "q": "An identity must exist before compute is deployed so data access can be preassigned. Which identity design fits?",
+    "o": [
+      "Use a user-assigned managed identity",
+      "Publish the supported internal web app through Entra Application Proxy",
+      "Assign a scoped Azure data-plane role",
+      "Use Conditional Access for the specified sign-in conditions"
+    ],
+    "a": 0,
+    "e": "Its identity lifecycle can be managed independently of an individual compute resource.",
+    "task": "1.2",
+    "domain": "governance"
+  }
+]

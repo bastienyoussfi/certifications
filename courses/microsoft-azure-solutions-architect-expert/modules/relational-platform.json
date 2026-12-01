@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A vendor requires a custom agent on the database host. Which managed boundary leaves OS access with the customer?",
+    "o": [
+      "Evaluate a supported serverless SQL Database tier",
+      "Use SQL Server on an Azure VM",
+      "Offload eligible read-only queries to a readable replica",
+      "Pool database compute in an elastic pool"
+    ],
+    "a": 1,
+    "e": "A VM supplies OS access and control over dependencies that a managed database cannot expose.",
+    "task": "2.1",
+    "domain": "storage"
+  },
+  {
+    "q": "Many tenant databases have staggered peaks and should share provisioned capacity. Which model fits?",
+    "o": [
+      "Test point-in-time restore into an isolated database",
+      "Evaluate Azure SQL Managed Instance",
+      "Offload eligible read-only queries to a readable replica",
+      "Pool database compute in an elastic pool"
+    ],
+    "a": 3,
+    "e": "An elastic pool can share capacity across databases whose peaks do not fully coincide.",
+    "task": "2.1",
+    "domain": "storage"
+  },
+  {
+    "q": "A deletion was copied to every replica. Which operation tests recovery of yesterday’s valid data?",
+    "o": [
+      "Evaluate Azure SQL Managed Instance",
+      "Evaluate a supported serverless SQL Database tier",
+      "Pool database compute in an elastic pool",
+      "Test point-in-time restore into an isolated database"
+    ],
+    "a": 3,
+    "e": "A verified restore protects against logical mistakes that replication can also propagate.",
+    "task": "2.1",
+    "domain": "storage"
+  }
+]

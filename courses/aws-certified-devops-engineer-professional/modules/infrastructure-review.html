@@ -1,0 +1,12 @@
+<h2 id="task-2-1">Review infrastructure as a versioned product</h2>
+<p>A CDK construct synthesizes a CloudFormation template. A change set previews proposed changes to an existing stack, including replacements. Read the logical resource affected, its data lifecycle and the dependencies that still reference it. Retention and snapshot policy influence what survives a replacement. They do not reconnect an application to the new resource.</p>
+<p>Publish a versioned module or construct for teams that maintain code and use Service Catalog to offer curated products to authorized consumers. Track routine operating-system configuration separately through State Manager associations. Drift detection compares supported deployed properties with the stack’s expected state and provides a starting point for reconciling an authorized manual change.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>The change set replaces a stateful resource. Does approval of the template establish data continuity?</p>
+<details><summary>Check your reasoning</summary><p>Review snapshots, retention, data transfer, client cutover and recovery testing before approving replacement.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>Twenty teams need a centrally approved database pattern with a small set of inputs. How should they consume it?</p>
+<details><summary>Check your reasoning</summary><p>Publish a versioned Service Catalog product with constraints and permissions. Test upgrading a provisioned product before promoting a new version.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html">Review CloudFormation change sets</a></p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain2.html#dop-02-task-2-1">Official DOP-C02 skills for this topic</a></p>
+<p>Related lesson in Terraform Associate (004). <a href="/courses/hashicorp-terraform-associate/modules/plan-and-apply">Read the plan and promote the reviewed change</a>.</p>

@@ -1,0 +1,41 @@
+[
+  {
+    "q": "The build wrapper logs a failed test and exits successfully. What must it do?",
+    "o": [
+      "Compare tail latency under the expected traffic mix",
+      "Run fast isolated unit tests on the pull request",
+      "Run a synthetic user transaction after deployment",
+      "Propagate a nonzero test exit status"
+    ],
+    "a": 3,
+    "e": "A failing assertion must reach the build gate through the process status.",
+    "task": "1.2",
+    "domain": "delivery"
+  },
+  {
+    "q": "A small set of checkout requests is slow only under peak traffic. Which test provides evidence?",
+    "o": [
+      "Compare tail latency under the expected traffic mix",
+      "Test the contract against a representative dependency",
+      "Run a synthetic user transaction after deployment",
+      "Run fast isolated unit tests on the pull request"
+    ],
+    "a": 0,
+    "e": "A representative load profile and percentile expose user delays hidden by an average.",
+    "task": "1.2",
+    "domain": "delivery"
+  },
+  {
+    "q": "Developers see a failed build but cannot identify which assertion failed after the worker exits. What should be retained?",
+    "o": [
+      "Propagate a nonzero test exit status",
+      "Test the contract against a representative dependency",
+      "Publish the structured test report for the failed build",
+      "Compare tail latency under the expected traffic mix"
+    ],
+    "a": 2,
+    "e": "Retained per-test results allow diagnosis after an ephemeral build worker exits.",
+    "task": "1.2",
+    "domain": "delivery"
+  }
+]

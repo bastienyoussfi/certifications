@@ -1,0 +1,12 @@
+<h2 id="task-1-2">Gate changes on meaningful test evidence</h2>
+<p>A pull request can run deterministic unit tests without a live environment. At integration time, provision a disposable dependency with the same interface and permissions as the target and test its failure cases. A passing mock can conceal a changed response schema. For load tests, record traffic mix, warmup and the latency percentile that matters to users.</p>
+<p>CodeBuild can publish structured test reports alongside the build result. Make the test runner return a failing exit status when a required assertion fails. Preserve reports when a build fails so the owner can identify the first broken test. Include a user-visible transaction after deployment to catch failures that a process readiness probe will miss.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>The test report contains failed assertions but the pipeline advanced. What do you fix?</p>
+<details><summary>Check your reasoning</summary><p>Trace the shell command’s exit status through wrappers and pipes. Ensure the build reports failure and still uploads the diagnostic report.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>The mock returns a string but the updated service now returns a nested object. What test belongs before promotion?</p>
+<details><summary>Check your reasoning</summary><p>Exercise the consumer against the versioned service interface in isolation and validate the shape of the response.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/codebuild/latest/userguide/test-reporting.html">CodeBuild test reports</a></p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html#dop-02-task-1-2">Official DOP-C02 skills for this topic</a></p>
+<p>Related lesson in AWS Certified Developer – Associate. <a href="/courses/aws-certified-developer-associate/modules/test-boundaries">Test the boundary that can fail</a>.</p>

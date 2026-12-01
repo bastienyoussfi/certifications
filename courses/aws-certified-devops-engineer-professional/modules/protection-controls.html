@@ -1,0 +1,12 @@
+<h2 id="task-6-2">Apply and verify data protection controls</h2>
+<p>Classify the data and trace each storage and transport path, including copies, archives and cross-account consumers. SSE-KMS can require both object permissions and key authorization. Enforce required encryption settings at the appropriate boundary and test an approved caller’s read and write operation. Logging encryption context should never reveal a secret value.</p>
+<p>Rotate secrets with a workflow that creates a candidate, updates the target system, tests the new credential and promotes it. Check client refresh behavior and fresh connections afterward. For TLS, inventory the endpoint listener, certificate coverage and renewal settings. Roll network and data controls through test accounts and verify the required legitimate path still works.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>A backup restore can read the object but fails at decryption after moving to a recovery account. What should be investigated?</p>
+<details><summary>Check your reasoning</summary><p>Verify the recovery role’s effective KMS permissions and the key policy or grant for the relevant key. Confirm the role can restore a non-sensitive test backup.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>Rotation succeeds but existing workers fail when reconnecting. How should the operator validate the change?</p>
+<details><summary>Check your reasoning</summary><p>Check which version the workers fetch, how long they cache it and whether a fresh connection using the promoted credential succeeds.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html">Secrets Manager rotation</a></p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html#dop-02-task-6-2">Official DOP-C02 skills for this topic</a></p>
+<p>Related lesson in AWS Certified CloudOps Engineer – Associate. <a href="/courses/aws-certified-cloudops-engineer-associate/modules/protecting-information">Protect data and verify security findings</a>.</p>

@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A rollback ends with ten canceled resource creations. Where is the most actionable error?",
+    "o": [
+      "Correlate the failing request with its release and dependency trace",
+      "Repeat the originally failing workflow and compare health",
+      "Read scaling activity for the unfulfilled launch",
+      "Read the first failed resource event in the stack"
+    ],
+    "a": 3,
+    "e": "The original failure often precedes a cascade of dependent cancellations.",
+    "task": "5.3",
+    "domain": "response"
+  },
+  {
+    "q": "A task stops before its first application log line. Which records should the owner inspect?",
+    "o": [
+      "Correlate the failing request with its release and dependency trace",
+      "Repeat the originally failing workflow and compare health",
+      "Inspect ECS stopped-task details and service events",
+      "Read scaling activity for the unfulfilled launch"
+    ],
+    "a": 2,
+    "e": "These identify initialization, placement or runtime failure even before normal traffic reaches the task.",
+    "task": "5.3",
+    "domain": "response"
+  },
+  {
+    "q": "An Auto Scaling group requested five more instances and received none. Which log explains launch attempts?",
+    "o": [
+      "Correlate the failing request with its release and dependency trace",
+      "Read scaling activity for the unfulfilled launch",
+      "Repeat the originally failing workflow and compare health",
+      "Inspect ECS stopped-task details and service events"
+    ],
+    "a": 1,
+    "e": "Scaling activity explains why desired capacity did not translate into running hosts.",
+    "task": "5.3",
+    "domain": "response"
+  }
+]

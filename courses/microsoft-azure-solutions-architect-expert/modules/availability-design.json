@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A multi-zone compute fleet depends on one zonal storage endpoint. What should the design fix?",
+    "o": [
+      "Size healthy zones for the post-failure load",
+      "Validate the service’s regional write failover and replication lag",
+      "Remove the shared single-zone dependency",
+      "Use supported zone-redundant database placement"
+    ],
+    "a": 2,
+    "e": "An application cannot outlive a dependency required for every successful request.",
+    "task": "3.2",
+    "domain": "continuity"
+  },
+  {
+    "q": "The surviving zone becomes overloaded during a zone drill. What capacity requirement was missed?",
+    "o": [
+      "Use a readiness probe that reflects usable service",
+      "Size healthy zones for the post-failure load",
+      "Remove the shared single-zone dependency",
+      "Use supported zone-redundant database placement"
+    ],
+    "a": 1,
+    "e": "Remaining capacity must support traffic after a zone is removed.",
+    "task": "3.2",
+    "domain": "continuity"
+  },
+  {
+    "q": "The business needs writes during regional failure, but the prototype demonstrated only secondary reads. What should be tested?",
+    "o": [
+      "Size healthy zones for the post-failure load",
+      "Use supported zone-redundant database placement",
+      "Validate the service’s regional write failover and replication lag",
+      "Remove the shared single-zone dependency"
+    ],
+    "a": 2,
+    "e": "Secondary readability does not prove write availability or zero loss during regional failover.",
+    "task": "3.2",
+    "domain": "continuity"
+  }
+]

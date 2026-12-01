@@ -1,0 +1,13 @@
+<h2 id="task-2-1">Choose the relational service boundary</h2>
+<p>Start with instance-level features, engine and operating-system dependencies, workload peaks and operational ownership. Azure SQL Database suits database-scoped workloads that can use its supported features. SQL Managed Instance supports many SQL Server instance-level features with managed infrastructure. SQL Server on an Azure VM gives OS-level control while retaining patching, availability and backup responsibilities for the team.</p>
+<p>An elastic pool shares provisioned resources across databases with complementary peaks. Serverless compute can suit intermittent workloads when the supported tier, resume behavior and latency requirements align. Use representative load tests to select compute and storage, and distinguish read scaling from write throughput. Design data encryption, access and a tested point-in-time restore together.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>A vendor requires operating-system agents installed alongside SQL Server and will support no other configuration. Which hosting boundary fits?</p>
+<details><summary>Check your reasoning</summary><p>Use a VM with the required OS control, then assign owners for patches, backup testing and availability. Validate licensing and support before migration.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>Forty customer databases have staggered busy periods. Each is expensive when sized for its own peak. Which design should be evaluated?</p>
+<details><summary>Check your reasoning</summary><p>Model an elastic pool against combined concurrency and per-database limits. Test that a noisy tenant cannot starve the others.</p></details></section>
+<p><a href="https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview?view=azuresql">Compare Azure SQL deployment options</a></p>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305#design-data-storage-solutions-for-relational-data">Official AZ-305 skills for this topic</a></p>
+<p><a href="https://learn.microsoft.com/en-us/shows/exam-readiness-zone/preparing-for-az-305-02-fy25">Microsoft Exam Readiness Zone — data storage design</a></p>
+<p>Related lesson in Microsoft Certified: Azure Data Fundamentals. <a href="/courses/microsoft-azure-data-fundamentals/modules/azure-relational-services">Place a relational workload on Azure</a>.</p>

@@ -1,0 +1,12 @@
+<h2 id="task-4-3">Automate alarms without losing the user signal</h2>
+<p>Define alarms in the same versioned deployment process as the workload. Specify a metric, relevant dimensions, statistic, evaluation periods and missing-data behavior. An M-of-N rule distinguishes a sustained problem from a single noisy observation. Treat silence differently for a regular heartbeat and for an infrequent error counter.</p>
+<p>Group related alarms with a composite when one incident generates many pages. A synthetic transaction observes an external user journey. Test the alarm transition, route, subscription and recipient with a controlled event. Keep ownership and response instructions on the alarm so a triggered page has a destination.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>A heartbeat metric goes silent when its publisher fails, but the alarm treats missing samples as healthy. How should it change?</p>
+<details><summary>Check your reasoning</summary><p>Define silence as a failure for this regular heartbeat or monitor freshness independently. Test actual publisher loss and confirm the page reaches its owner.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>Twenty correlated component alarms page for the same outage. How can the team reduce interruptions?</p>
+<details><summary>Check your reasoning</summary><p>Define an incident-level composite or correlation rule, retain individual metrics for diagnosis and test how recovery clears the incident.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html">CloudWatch alarm evaluation</a></p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html#dop-02-task-4-3">Official DOP-C02 skills for this topic</a></p>
+<p>Related lesson in AWS Certified CloudOps Engineer – Associate. <a href="/courses/aws-certified-cloudops-engineer-associate/modules/alarm-evidence">Measure availability where customers experience it</a>.</p>

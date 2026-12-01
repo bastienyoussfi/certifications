@@ -1,0 +1,12 @@
+<h2 id="task-5-1">Route operational events to the right owner</h2>
+<p>Capture a real authorized event and identify its source, detail type, account and resource fields. An EventBridge rule filters on the event structure. Target permissions and the bus policy determine whether a matched event can reach its destination. Use SNS for fan-out and SQS for buffering when a consumer needs to absorb bursts.</p>
+<p>Measure matches, invocations and delivery failures independently. Configure retries and a dead-letter queue for exhausted target deliveries. An archive can support replay after a consumer is fixed. Ensure downstream processing is idempotent and control replay scope before attempting recovery.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>The bus received the event but the rule recorded zero matches. Where should the owner look?</p>
+<details><summary>Check your reasoning</summary><p>Compare the actual envelope with the rule’s event pattern, including source, detail type and nested fields. Target retries cannot fix a rule that never matched.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A rule matched but its target denied invocation. Where is the boundary?</p>
+<details><summary>Check your reasoning</summary><p>Inspect the target resource policy or execution role required by that target and the delivery error. Confirm a subsequent controlled event reaches the consumer.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-dlq.html">EventBridge dead-letter queues</a></p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html#dop-02-task-5-1">Official DOP-C02 skills for this topic</a></p>
+<p>Related lesson in AWS Certified Developer – Associate. <a href="/courses/aws-certified-developer-associate/modules/event-contracts">Choose an event contract</a>.</p>

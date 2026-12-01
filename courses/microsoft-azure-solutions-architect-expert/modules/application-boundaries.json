@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A work dispatcher requires competing consumers and a dead-letter queue. Which messaging design fits?",
+    "o": [
+      "Ingest retained partitioned events with Event Hubs",
+      "Queue commands in Service Bus with the required delivery semantics",
+      "Distribute change notifications with Event Grid",
+      "Publish the API through API Management"
+    ],
+    "a": 1,
+    "e": "A durable broker supports work distribution, dead letters and optional sessions for related messages.",
+    "task": "4.2",
+    "domain": "infrastructure"
+  },
+  {
+    "q": "A telemetry system needs independent readers and replay from checkpoints. Which ingestion design fits?",
+    "o": [
+      "Ingest retained partitioned events with Event Hubs",
+      "Distribute change notifications with Event Grid",
+      "Use App Configuration for runtime settings and feature flags",
+      "Cache read results with an explicit expiry and invalidation policy"
+    ],
+    "a": 0,
+    "e": "Consumer groups can process the same event stream independently and replay within retention.",
+    "task": "4.2",
+    "domain": "infrastructure"
+  },
+  {
+    "q": "Multiple client APIs need uniform throttling and versioned exposure. Which layer should own those policies?",
+    "o": [
+      "Publish the API through API Management",
+      "Use App Configuration for runtime settings and feature flags",
+      "Distribute change notifications with Event Grid",
+      "Ingest retained partitioned events with Event Hubs"
+    ],
+    "a": 0,
+    "e": "A gateway can apply consistent access policies, throttling and versioned API exposure.",
+    "task": "4.2",
+    "domain": "infrastructure"
+  }
+]

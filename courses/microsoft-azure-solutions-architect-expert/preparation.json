@@ -1,0 +1,133 @@
+{
+  "label": "AZ-305",
+  "published": "2026-12-01",
+  "summary": "Plan AZ-305 preparation around architecture decisions, recovery budgets and migration waves. Azure Administrator Associate is also required for the Expert credential.",
+  "introduction": "Start by translating a workload brief into hard constraints: maximum data loss, acceptable interruption, identity boundary, data model and monthly cost. Eliminate designs that violate a hard constraint before ranking the feasible choices.",
+  "startingPoint": "Open the objective map, select a topic and work the first case before revealing its answer.",
+  "schedule": "Take the lesson quizzes and both local exercises. Reserve 100 minutes for Architecture board. Review missed objectives before attempting Regional expansion.",
+  "resources": "Open the official exam outline for scope and the credential page for requirements. Use the linked videos alongside the current outline.",
+  "review": "For each missed decision, write the one requirement that rules out the nearest alternative. Revisit the worked case, change that requirement and explain how the design would change.",
+  "practiceIntro": "Test three AZ-305 decisions. Choose an answer, examine the evidence and reconsider the decision when the constraint changes.",
+  "steps": [
+    {
+      "module": "recovery-options",
+      "title": "Filter recovery designs",
+      "body": "Use the recovery exercise to eliminate candidates by RTO and RPO before comparing the monthly cost."
+    },
+    {
+      "module": "migration-waves",
+      "title": "Order a migration wave",
+      "body": "Use the dependency exercise to determine what must move together and what can be tested independently."
+    },
+    {
+      "module": "network-design",
+      "title": "Trace a hybrid request",
+      "body": "Map name resolution, private connectivity and application-layer routing for the selected client."
+    }
+  ],
+  "cases": [
+    {
+      "module": "recovery-options",
+      "topic": "Recovery budget",
+      "question": "A cheaper backup design takes two hours to restore. The business permits 30 minutes. Which decision is defensible?",
+      "options": [
+        "Select the cheapest design",
+        "Exclude it and test the remaining feasible designs",
+        "Average the two durations"
+      ],
+      "answer": 1,
+      "reason": "A hard RTO rules out the two-hour option even if its backup is recent.",
+      "variant": "With a longer RTO, recalculate which design meets both objectives at lowest cost.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "migration-waves",
+      "topic": "Dependency order",
+      "question": "An application needs its identity service and database after cutover. What belongs in the migration plan?",
+      "options": [
+        "A dependency-aware wave with verified connectivity",
+        "A migration ordered only by VM size",
+        "A cutover before dependency discovery"
+      ],
+      "answer": 0,
+      "reason": "Identify shared prerequisites and validate access across any temporary boundary.",
+      "variant": "A cyclic dependency can require moving components together or decoupling them first.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    },
+    {
+      "module": "governance-design",
+      "topic": "Inherited controls",
+      "question": "Teams in several subscriptions need one inherited location policy and separately delegated operators. What is the appropriate design?",
+      "options": [
+        "Use tags as an authorization system",
+        "Grant every operator tenant administration",
+        "Assign Azure Policy at their shared management group and scope RBAC separately"
+      ],
+      "answer": 2,
+      "reason": "Policy inheritance establishes the guardrail. RBAC controls who may act within the permitted design.",
+      "variant": "If a workload needs an exception, give it a documented, scoped exemption.",
+      "lessonSection": {
+        "id": "case-1",
+        "label": "Worked lesson case"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-01",
+    "reviewed": "2026-12-01",
+    "title": "AZ-305 exam format, objectives and practice timing",
+    "summary": "These independent AZ-305 papers use 50 questions in 100 minutes. Microsoft lists 100 minutes for role-based exams without labs and 120 for exams that may include labs. Check your booking for your actual duration.",
+    "scope": "Skills measured April 17, 2026. Independent practice papers.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long are the AZ-305 papers?",
+        "answer": "These independent AZ-305 papers use 50 questions in 100 minutes. Microsoft lists 100 minutes for role-based exams without labs and 120 for exams that may include labs. Check your booking for your actual duration.",
+        "sourceLabel": "Official exam information",
+        "url": "https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the AZ-305 domains weighted?",
+        "answer": "Microsoft publishes domain ranges of 25–30%, 20–25%, 15–20% and 30–35% in outline order. Our papers use 14, 12, 8 and 16 of 50 questions, respectively, within those ranges.",
+        "sourceLabel": "Official skills outline",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305"
+      }
+    ],
+    "heading": "Practice an exam decision",
+    "intro": "Start by translating a workload brief into hard constraints: maximum data loss, acceptable interruption, identity boundary, data model and monthly cost. Eliminate designs that violate a hard constraint before ranking the feasible choices.",
+    "steps": [
+      {
+        "module": "recovery-options",
+        "heading": "Filter recovery designs",
+        "body": "Use the recovery exercise to eliminate candidates by RTO and RPO before comparing the monthly cost."
+      },
+      {
+        "module": "migration-waves",
+        "heading": "Order a migration wave",
+        "body": "Use the dependency exercise to determine what must move together and what can be tested independently."
+      },
+      {
+        "module": "network-design",
+        "heading": "Trace a hybrid request",
+        "body": "Map name resolution, private connectivity and application-layer routing for the selected client."
+      }
+    ],
+    "worked": {
+      "title": "Recovery budget",
+      "prompt": "A cheaper backup design takes two hours to restore. The business permits 30 minutes. Which decision is defensible?",
+      "answer": "A hard RTO rules out the two-hour option even if its backup is recent."
+    }
+  }
+}

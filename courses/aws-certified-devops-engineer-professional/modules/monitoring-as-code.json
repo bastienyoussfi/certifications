@@ -1,0 +1,41 @@
+[
+  {
+    "q": "An hourly heartbeat stops publishing entirely. Which alarm setting needs explicit review?",
+    "o": [
+      "Combine related alarm states into a composite",
+      "Use an M-of-N evaluation window",
+      "Choose missing-data behavior for the signal’s semantics",
+      "Test the full notification delivery route"
+    ],
+    "a": 2,
+    "e": "A missing regular heartbeat means something different from no occasional error datapoint.",
+    "task": "4.3",
+    "domain": "monitoring"
+  },
+  {
+    "q": "A single dependency failure causes twenty overlapping alarm pages. What can reduce duplicates?",
+    "o": [
+      "Combine related alarm states into a composite",
+      "Choose missing-data behavior for the signal’s semantics",
+      "Use an M-of-N evaluation window",
+      "Define alarms in versioned infrastructure templates"
+    ],
+    "a": 0,
+    "e": "An incident-level composite can reduce duplicate notifications for correlated conditions.",
+    "task": "4.3",
+    "domain": "monitoring"
+  },
+  {
+    "q": "Component dashboards are green but sign-in is broken. What independent signal detects this?",
+    "o": [
+      "Combine related alarm states into a composite",
+      "Run an external synthetic transaction",
+      "Choose missing-data behavior for the signal’s semantics",
+      "Define alarms in versioned infrastructure templates"
+    ],
+    "a": 1,
+    "e": "A transaction exercises the whole user-facing path even when component metrics appear healthy.",
+    "task": "4.3",
+    "domain": "monitoring"
+  }
+]

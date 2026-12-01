@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A low-cost recovery option meets RPO but takes too long to restore. What should happen during selection?",
+    "o": [
+      "Run an isolated application-level recovery drill",
+      "Use tested point-in-time recovery for logical corruption",
+      "Eliminate options that miss either recovery objective",
+      "Compare recurring cost among the feasible options"
+    ],
+    "a": 2,
+    "e": "Data loss and outage duration are independent hard limits that must both be satisfied.",
+    "task": "3.1",
+    "domain": "continuity"
+  },
+  {
+    "q": "A bad application update overwrote database records in both Regions. Which recovery source should be tested?",
+    "o": [
+      "Evaluate Site Recovery for supported machine replication and failover",
+      "Protect object history with versioning or deletion recovery",
+      "Use tested point-in-time recovery for logical corruption",
+      "Run an isolated application-level recovery drill"
+    ],
+    "a": 2,
+    "e": "A point before the incorrect writes can restore a clean business state.",
+    "task": "3.1",
+    "domain": "continuity"
+  },
+  {
+    "q": "Restored VMs start successfully but clients have never used the secondary site. What establishes usable recovery?",
+    "o": [
+      "Protect object history with versioning or deletion recovery",
+      "Run an isolated application-level recovery drill",
+      "Evaluate Site Recovery for supported machine replication and failover",
+      "Use tested point-in-time recovery for logical corruption"
+    ],
+    "a": 1,
+    "e": "Testing keys, DNS, roles, data and a user transaction establishes usable recovery.",
+    "task": "3.1",
+    "domain": "continuity"
+  }
+]

@@ -1,0 +1,12 @@
+<h2 id="task-4-2">Explain a failure with aligned evidence</h2>
+<p>Compare windows with the same duration, aggregation and population. A count of 50 failures needs a denominator, while percentiles expose slow tails hidden by a mean. Break down by release, zone and request type. Track a request through structured logs or traces to distinguish time waiting on a downstream dependency from time spent in the caller.</p>
+<p>CloudTrail records management activity. Config tracks recorded resource state and rule evaluation. Application logs describe the business operation. Correlate timestamps and principals before attributing an incident to a deployment. An anomaly detector can highlight unusual behavior but still requires context about expected seasonality and business impact.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>The error dashboard rose after a deployment while traffic doubled. Does that establish a regression?</p>
+<details><summary>Check your reasoning</summary><p>Compute the failure rate per release over aligned intervals. Compare the candidate and stable populations, including their sample sizes, before assigning cause.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>Median latency is constant but a small cohort times out. Where should analysis start?</p>
+<details><summary>Check your reasoning</summary><p>Inspect high percentiles by operation and use a representative slow trace to locate the dependency segment consuming the time.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html">CloudTrail event history</a></p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html#dop-02-task-4-2">Official DOP-C02 skills for this topic</a></p>
+<p>Related lesson in AWS Certified Developer – Associate. <a href="/courses/aws-certified-developer-associate/modules/failure-evidence">Locate the first failing boundary</a>.</p>

@@ -1,0 +1,12 @@
+<h2 id="task-4-1">Keep telemetry usable across accounts</h2>
+<p>A service emits application logs, request metrics and administrative events for different questions. Collect guest memory and custom log files with the CloudWatch agent or a supported integration. Give the collector scoped publishing permissions. Include revision, account, Region and correlation ID in structured records while excluding secrets. Avoid unique request IDs as metric dimensions because each dimension combination creates another time series.</p>
+<p>Use subscriptions to stream matching log events for downstream processing. Set retention by log group and keep required long-lived records in a controlled archive. Validate delivery from a known event through the central destination. Cross-account visibility into telemetry and a durable central copy solve different requirements.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>An engineer adds individual order IDs as metric dimensions to find one failed order. What should change?</p>
+<details><summary>Check your reasoning</summary><p>Put the order correlation field in structured logs and use bounded dimensions such as service and operation on the metric.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A central dashboard displays metrics, but audit staff need retained original events. What should be verified?</p>
+<details><summary>Check your reasoning</summary><p>Trace delivery to the archive, its retention and access controls. Visibility in a dashboard alone does not establish a retained copy.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html">CloudWatch Logs subscriptions</a></p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html#dop-02-task-4-1">Official DOP-C02 skills for this topic</a></p>
+<p>Related lesson in AWS Certified Developer – Associate. <a href="/courses/aws-certified-developer-associate/modules/observable-services">Instrument the service boundary</a>.</p>

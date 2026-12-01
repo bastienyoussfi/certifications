@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which metric normalizes a comparable-job backlog for the number of active consumers?",
+    "o": [
+      "Scale on backlog per active worker",
+      "Check downstream limits and bound consumer concurrency",
+      "Inspect quota and placement failures in scaling activity",
+      "Check oldest-job age and completed work rate"
+    ],
+    "a": 0,
+    "e": "A normalized backlog can track queue pressure as fleet size changes.",
+    "task": "3.2",
+    "domain": "resilience"
+  },
+  {
+    "q": "Desired capacity doubled but the fleet never launched the requested hosts. Which evidence should be examined?",
+    "o": [
+      "Model startup delay and provision capacity before the known peak",
+      "Scale on backlog per active worker",
+      "Inspect quota and placement failures in scaling activity",
+      "Check downstream limits and bound consumer concurrency"
+    ],
+    "a": 2,
+    "e": "Desired capacity can exceed what the account or subnets can actually launch.",
+    "task": "3.2",
+    "domain": "resilience"
+  },
+  {
+    "q": "The scaling graph rose after a change. What proves the customer queue is recovering?",
+    "o": [
+      "Inspect quota and placement failures in scaling activity",
+      "Scale on backlog per active worker",
+      "Check downstream limits and bound consumer concurrency",
+      "Check oldest-job age and completed work rate"
+    ],
+    "a": 3,
+    "e": "These measures show whether waiting users are recovering after a scaling change.",
+    "task": "3.2",
+    "domain": "resilience"
+  }
+]

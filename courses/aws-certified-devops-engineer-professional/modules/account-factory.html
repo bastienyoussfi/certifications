@@ -1,0 +1,12 @@
+<h2 id="task-2-2">Onboard accounts with consistent controls</h2>
+<p>An account factory provisions a new member account into an appropriate organizational unit. Control Tower can apply governance controls as part of enrollment. An SCP constrains the maximum permissions available in member accounts. Applications and administrators still require identity or resource policies that authorize their actions.</p>
+<p>Use service-managed StackSets to deploy regional baseline resources to target OUs. Automatic deployment enrolls eligible new accounts, and concurrency and failure tolerances limit rollout impact. Keep the audit and log archive responsibilities separate from workload teams. Verify enrollment, actual stack instances and log delivery in every required Region.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>An account joins a governed OU, but the expected regional alarm is missing. Where should the operator look?</p>
+<details><summary>Check your reasoning</summary><p>Check the StackSet’s OU and Region targets, automatic deployment and stack-instance status. Applying an SCP does not create an alarm.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>An SCP allows a service but an application role cannot call it. What authorizes the operation?</p>
+<details><summary>Check your reasoning</summary><p>Examine the workload role and applicable resource policy. An SCP sets a permission ceiling and does not grant application access.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/what-is-cfnstacksets.html">CloudFormation StackSets</a></p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain2.html#dop-02-task-2-2">Official DOP-C02 skills for this topic</a></p>
+<p>Related lesson in AWS Certified CloudOps Engineer – Associate. <a href="/courses/aws-certified-cloudops-engineer-associate/modules/fleet-provisioning">Roll out repeatable infrastructure</a>.</p>

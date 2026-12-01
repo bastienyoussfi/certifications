@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Internal npm consumers need dependency resolution for a shared library. Where should the build publish it?",
+    "o": [
+      "Publish the versioned language package in CodeArtifact",
+      "Verify the signature against the approved signer",
+      "Store the OCI image in ECR",
+      "Record source revision and build identity with the output digest"
+    ],
+    "a": 0,
+    "e": "Package consumers need compatible package metadata, versions and dependency resolution.",
+    "task": "1.3",
+    "domain": "delivery"
+  },
+  {
+    "q": "A cleanup preview includes the image required by the rollback procedure. What should change?",
+    "o": [
+      "Enable S3 versioning for deployment bundles",
+      "Publish the versioned language package in CodeArtifact",
+      "Protect the deployed and rollback digests from cleanup",
+      "Store the OCI image in ECR"
+    ],
+    "a": 2,
+    "e": "A release remains recoverable only while all referenced bytes remain retrievable.",
+    "task": "1.3",
+    "domain": "delivery"
+  },
+  {
+    "q": "A newly received digest is intact but the publisher’s identity is unknown. What check resolves that question?",
+    "o": [
+      "Enable S3 versioning for deployment bundles",
+      "Publish the versioned language package in CodeArtifact",
+      "Protect the deployed and rollback digests from cleanup",
+      "Verify the signature against the approved signer"
+    ],
+    "a": 3,
+    "e": "A digest identifies content while a trusted signature authenticates its source.",
+    "task": "1.3",
+    "domain": "delivery"
+  }
+]

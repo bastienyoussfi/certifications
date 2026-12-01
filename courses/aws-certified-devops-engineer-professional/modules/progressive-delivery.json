@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A Lambda team needs five percent exposure to a published version. Which action fits?",
+    "o": [
+      "Restore traffic to the last verified healthy release",
+      "Evaluate candidate-specific errors with a minimum sample",
+      "Use an expand-and-contract schema change",
+      "Shift a Lambda alias between published versions"
+    ],
+    "a": 3,
+    "e": "Weighted aliases send a controlled fraction of invocations to a candidate version.",
+    "task": "1.4",
+    "domain": "delivery"
+  },
+  {
+    "q": "A container service must pass a test listener before production switches. What should the team validate?",
+    "o": [
+      "Validate the replacement ECS task set before switching traffic",
+      "Use an expand-and-contract schema change",
+      "Reduce the in-place deployment batch size",
+      "Evaluate candidate-specific errors with a minimum sample"
+    ],
+    "a": 0,
+    "e": "Blue/green deployment provides a separate task set for pre-traffic checks.",
+    "task": "1.4",
+    "domain": "delivery"
+  },
+  {
+    "q": "The old binary must continue to run throughout a column rename. Which migration approach allows that?",
+    "o": [
+      "Use an expand-and-contract schema change",
+      "Restore traffic to the last verified healthy release",
+      "Validate the replacement ECS task set before switching traffic",
+      "Evaluate candidate-specific errors with a minimum sample"
+    ],
+    "a": 0,
+    "e": "Both application versions must remain compatible during a traffic shift and any reversal.",
+    "task": "1.4",
+    "domain": "delivery"
+  }
+]

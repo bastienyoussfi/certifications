@@ -1,0 +1,12 @@
+<h2 id="task-3-2">Scale the constrained stage of a system</h2>
+<p>A queue containing 5,000 jobs could be healthy or distressed. Inspect arrival rate, processing rate, oldest-message age and active workers. Backlog per active worker can be a suitable target when jobs have comparable cost. Include startup time and verify that the fleet can reach the needed size under quotas and placement constraints.</p>
+<p>Extra consumers can amplify a bottleneck in a database or external API. Use bounded concurrency or buffering to protect the dependency and consider a cache for repeated reads where freshness permits. Separate steady-state and peak measurements. Judge the change by completed work at the required latency.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>Ten workers finish 20 jobs per minute while 30 arrive. How will backlog behave?</p>
+<details><summary>Check your reasoning</summary><p>Backlog grows by ten per minute until throughput rises or arrivals fall. Check downstream capacity before adding workers and watch oldest-job age after the change.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>More workers increased database connection errors and reduced completed work. What should the operator adjust?</p>
+<details><summary>Check your reasoning</summary><p>Bound concurrency or pool connections within the database’s capacity. Inspect wait and completion metrics before another scale-out.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html">Scale an EC2 fleet from an SQS backlog</a></p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html#dop-02-task-3-2">Official DOP-C02 skills for this topic</a></p>
+<p>Related lesson in AWS Certified CloudOps Engineer – Associate. <a href="/courses/aws-certified-cloudops-engineer-associate/modules/capacity-signals">Scale on demand that the fleet can serve</a>.</p>

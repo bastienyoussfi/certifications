@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which control can limit service use across accounts under an OU?",
+    "o": [
+      "Apply an inherited service control policy",
+      "Provision the account through the governed account factory",
+      "Target the OU and Regions with an automatically deployed StackSet",
+      "Verify stack-instance status in each target account and Region"
+    ],
+    "a": 0,
+    "e": "An SCP bounds available member-account permissions across an OU.",
+    "task": "2.2",
+    "domain": "configuration"
+  },
+  {
+    "q": "New OU members need the same regional alarm resources. How should those resources be deployed?",
+    "o": [
+      "Assign workload permissions to the intended role",
+      "Target the OU and Regions with an automatically deployed StackSet",
+      "Provision the account through the governed account factory",
+      "Verify stack-instance status in each target account and Region"
+    ],
+    "a": 1,
+    "e": "StackSets create baseline resources and can reach new member accounts automatically.",
+    "task": "2.2",
+    "domain": "configuration"
+  },
+  {
+    "q": "A guardrail permits S3 but the workload has no grant. Which action supplies access?",
+    "o": [
+      "Target the OU and Regions with an automatically deployed StackSet",
+      "Separate central log archive access from workload administration",
+      "Assign workload permissions to the intended role",
+      "Apply an inherited service control policy"
+    ],
+    "a": 2,
+    "e": "An application needs an effective grant after organizational guardrails are evaluated.",
+    "task": "2.2",
+    "domain": "configuration"
+  }
+]

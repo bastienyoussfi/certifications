@@ -1,0 +1,12 @@
+<h2 id="task-1-1">Promote a revision across accounts</h2>
+<p>A pipeline execution should carry a source revision, the digest of its output and the destination account and Region. Release the tested bytes to each stage. If production builds the source again, an upstream package can change even when the Git commit is identical.</p>
+<p>For cross-account promotion, identify the pipeline role, the target deployment role, the artifact bucket and its encryption key. The target must trust the intended caller and be authorized to read and decrypt the artifact. Use a distinct approval for the exact revision entering production. Retrieve credentials at runtime using the build role and keep them out of build output.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>Two successful builds of one commit produced different binaries. Which one should the release use?</p>
+<details><summary>Check your reasoning</summary><p>Identify the build whose digest passed testing. Promote that exact artifact and pin changing build dependencies before the next release.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>The target role can read the artifact object but the deployment fails with a decrypt error. What is missing?</p>
+<details><summary>Check your reasoning</summary><p>Trace the target role’s access to the customer-managed KMS key as well as bucket access. Confirm the request uses the intended artifact and Region.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-create-cross-account.html">Cross-account pipelines</a></p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html#dop-02-task-1-1">Official DOP-C02 skills for this topic</a></p>
+<p>Related lesson in AWS Certified Developer – Associate. <a href="/courses/aws-certified-developer-associate/modules/release-artifacts">Package a reproducible release</a>.</p>

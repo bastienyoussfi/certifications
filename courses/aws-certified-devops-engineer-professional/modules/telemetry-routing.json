@@ -1,0 +1,41 @@
+[
+  {
+    "q": "EC2 CPU is visible but the guest memory trend is missing. What collection should the owner configure?",
+    "o": [
+      "Stream selected logs with a subscription filter",
+      "Apply retention by data class and verify archive delivery",
+      "Publish guest telemetry through the CloudWatch agent",
+      "Include the account, Region, release and correlation fields"
+    ],
+    "a": 2,
+    "e": "Host memory and application files require a collection path beyond default EC2 metrics.",
+    "task": "4.1",
+    "domain": "monitoring"
+  },
+  {
+    "q": "A metric creates one series per checkout ID. How should the telemetry schema change?",
+    "o": [
+      "Include the account, Region, release and correlation fields",
+      "Apply retention by data class and verify archive delivery",
+      "Stream selected logs with a subscription filter",
+      "Use bounded dimensions and put request IDs in logs"
+    ],
+    "a": 3,
+    "e": "High-cardinality identifiers belong in searchable events, while bounded dimensions keep metric series manageable.",
+    "task": "4.1",
+    "domain": "monitoring"
+  },
+  {
+    "q": "Matching log messages must reach a consumer continuously. Which collection mechanism fits?",
+    "o": [
+      "Stream selected logs with a subscription filter",
+      "Use bounded dimensions and put request IDs in logs",
+      "Publish guest telemetry through the CloudWatch agent",
+      "Include the account, Region, release and correlation fields"
+    ],
+    "a": 0,
+    "e": "A subscription delivers matching events continuously to a supported downstream destination.",
+    "task": "4.1",
+    "domain": "monitoring"
+  }
+]

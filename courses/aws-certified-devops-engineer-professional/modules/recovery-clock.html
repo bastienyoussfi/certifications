@@ -1,0 +1,23 @@
+<h2 id="task-3-3">Prove recovery time and data loss</h2>
+<p>Recovery time starts when usable service is interrupted and ends when the business operation works again. Include detection, restoration, validation and cutover. For the recovery point, compare the last usable committed data with the incident reference time. A recent replica may already contain the erroneous writes.</p>
+<p>Choose a recovery pattern whose ongoing cost and readiness meet the objectives. Backup and restore trades longer recovery for lower idle capacity. A pilot light maintains core data services, while warm standby keeps a reduced working deployment. Rehearse the full process and capture any missing keys, roles or regional dependencies.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>Restore finished after 30 minutes and validation and cutover used another 18. Did the service meet a 40-minute RTO?</p>
+<details><summary>Check your reasoning</summary><p>The interruption lasted 48 minutes, missing the target by eight. Measure the first usable transaction, then investigate which phase consumed the budget.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>Replication lag was low when an incorrect bulk update spread. Which recovery point matters?</p>
+<details><summary>Check your reasoning</summary><p>Find a verified clean point preceding the bad writes and test its data loss against the RPO. Replication freshness alone cannot reverse logical corruption.</p></details></section>
+<h2 id="local-lab">Reconstruct a recovery drill</h2>
+<p>Times are minutes after midnight. An outage began at 600. Only validated points before the bad write at 597 are usable. The RPO is ten minutes and the RTO is forty. Run this locally with Python 3.</p>
+<pre><code>outage, bad_write = 600, 597
+points = [(585, True), (594, True), (598, False)]
+last_good = max(t for t, valid in points if valid and t &lt; bad_write)
+for drill, restored, cutover, verified in [(&quot;manual&quot;, 622, 635, 648), (&quot;automated&quot;, 619, 627, 633)]:
+    assert outage &lt;= restored &lt;= cutover &lt;= verified
+    loss, recovery = outage - last_good, verified - outage
+    print(f&quot;{drill}: gap {loss} min, outage {recovery} min, meets both {loss &lt;= 10 and recovery &lt;= 40}&quot;)</code></pre>
+<details><summary>Check your output</summary><pre>manual: gap 6 min, outage 48 min, meets both False
+automated: gap 6 min, outage 33 min, meets both True</pre><p>Both drills use the same clean point. Cutting validation and routing time changes the RTO outcome without changing data loss.</p></details>
+<p><a href="https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html">Disaster recovery options in the cloud</a></p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html#dop-02-task-3-3">Official DOP-C02 skills for this topic</a></p>
+<p>Related lesson in AWS Certified CloudOps Engineer – Associate. <a href="/courses/aws-certified-cloudops-engineer-associate/modules/restore-objectives">Prove a recovery point and a recovery time</a>.</p>

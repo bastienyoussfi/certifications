@@ -1,0 +1,41 @@
+[
+  {
+    "q": "An event exists but the rule has zero matches. Which check comes first?",
+    "o": [
+      "Replay the bounded interval from an event archive",
+      "Correct the target invocation permissions",
+      "Compare the rule pattern with the real event envelope",
+      "Buffer work in SQS and track queue age"
+    ],
+    "a": 2,
+    "e": "Incorrect fields prevent matching before any target is invoked.",
+    "task": "5.1",
+    "domain": "response"
+  },
+  {
+    "q": "Retries are exhausted and support must inspect undelivered events. Which destination fits?",
+    "o": [
+      "Send exhausted target deliveries to a dead-letter queue",
+      "Compare the rule pattern with the real event envelope",
+      "Replay the bounded interval from an event archive",
+      "Correct the target invocation permissions"
+    ],
+    "a": 0,
+    "e": "A DLQ preserves failed delivery records for investigation and controlled recovery.",
+    "task": "5.1",
+    "domain": "response"
+  },
+  {
+    "q": "A downstream service can handle a burst only gradually. How should the event workflow absorb it?",
+    "o": [
+      "Replay the bounded interval from an event archive",
+      "Buffer work in SQS and track queue age",
+      "Send exhausted target deliveries to a dead-letter queue",
+      "Compare the rule pattern with the real event envelope"
+    ],
+    "a": 1,
+    "e": "A queue decouples a bursty producer from a slower consumer.",
+    "task": "5.1",
+    "domain": "response"
+  }
+]

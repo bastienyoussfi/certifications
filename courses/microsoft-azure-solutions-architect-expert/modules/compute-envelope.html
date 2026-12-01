@@ -1,0 +1,13 @@
+<h2 id="task-4-1">Choose how much compute to manage</h2>
+<p>Record OS dependencies, state, startup time, request duration, concurrency, scaling trigger and network requirements. A VM or scale set fits when the team must own the OS or run a custom agent. App Service hosts supported web runtimes with managed platform operations. Container Apps can run containerized services or jobs without exposing the Kubernetes control plane. Choose AKS when the workload explicitly requires Kubernetes APIs, custom controllers or cluster-level control.</p>
+<p>Functions can suit event-triggered execution when the selected hosting plan supports the duration, concurrency and latency requirements. Azure Batch schedules finite parallel jobs on pools of compute nodes. Benchmark cold starts, memory, execution time and state persistence before committing to an option. Include operational ownership and idle capacity in the cost model.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>A container is portable, but its operator depends on a custom Kubernetes controller and cluster API permissions. Is any container host sufficient?</p>
+<details><summary>Check your reasoning</summary><p>Choose a platform that exposes the required Kubernetes APIs, such as AKS, and budget for cluster operations. Packaging alone does not establish compatibility.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>An overnight renderer runs thousands of independent frames and can release its nodes afterward. What should the design compare?</p>
+<details><summary>Check your reasoning</summary><p>Evaluate Azure Batch jobs and pools sized to the deadline and VM capabilities. Test queueing and startup as well as rendering time.</p></details></section>
+<p><a href="https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree">Choose an Azure compute service</a></p>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305#design-compute-solutions">Official AZ-305 skills for this topic</a></p>
+<p><a href="https://learn.microsoft.com/en-us/shows/exam-readiness-zone/preparing-for-az-305-04-fy25">Microsoft Exam Readiness Zone — infrastructure design</a></p>
+<p>Related lesson in Azure Administrator Associate. <a href="/courses/microsoft-azure-administrator-associate/modules/container-platforms">Place and scale container workloads</a>.</p>

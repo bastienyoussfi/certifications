@@ -1,0 +1,12 @@
+<h2 id="task-5-2">Make automatic remediation safe to repeat</h2>
+<p>An incident event describes the resource when the event occurred. Re-read its current configuration before making a change. Limit the automation role to the approved action and resource scope. Add approval for consequential changes. Test in a small target set before enabling a fleet-wide policy.</p>
+<p>A redelivered event can repeat a side effect. Use a durable operation key plus a conditional claim, track progress and design for a crash after the external action but before confirmation. Prefer idempotent destination APIs and reconciliation of uncertain outcomes. Verify the original violation cleared and the application remains healthy.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>The alarm recovered before a delayed event reached the remediation runbook. What should the runbook do?</p>
+<details><summary>Check your reasoning</summary><p>Read the resource again and exit when the remediation precondition no longer holds. Record the decision so an operator can explain the skipped change.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A function applies a change, times out and receives the same event again. How can the second attempt avoid applying the change twice?</p>
+<details><summary>Check your reasoning</summary><p>Check current state and a durable operation record, using destination idempotency where supported. Reconcile an unknown result before issuing another change.</p></details></section>
+<p><a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Make retries safe with idempotent APIs</a></p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html#dop-02-task-5-2">Official DOP-C02 skills for this topic</a></p>
+<p>Related lesson in AWS Certified CloudOps Engineer – Associate. <a href="/courses/aws-certified-cloudops-engineer-associate/modules/operational-remediation">Turn a signal into a controlled recovery action</a>.</p>

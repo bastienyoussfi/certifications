@@ -1,0 +1,12 @@
+<h2 id="task-6-1">Delegate access within enforceable limits</h2>
+<p>For human access across member accounts, federate a workforce identity through IAM Identity Center and manage permission sets and assignments centrally. Give workloads role credentials with a short lifetime. Cross-account assumption requires a trusting target and an authorized caller. Use session context and conditions to limit where a role can be assumed.</p>
+<p>Delegate role creation behind a required permissions boundary. The boundary limits permissions an identity policy can supply, while an SCP constrains member-account permissions. Neither supplies the application’s grant. Attribute-based access can match principal and resource tags, provided separate controls protect who can change the authorization tags.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>A workload’s role has an allow but its approved boundary omits the action. Which layer should the platform owner inspect?</p>
+<details><summary>Check your reasoning</summary><p>Compare the identity grant with the boundary. The effective identity-based permission cannot exceed the boundary. Avoid globally broadening access to fix one workload.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A tenant-isolation design uses team tags for access, but application owners can change those tags on arbitrary resources. What must be protected?</p>
+<details><summary>Check your reasoning</summary><p>Restrict who may set or change the authorization attributes and enforce the required tags during provisioning. Test with two distinct tenant identities.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html">IAM policy evaluation</a></p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html#dop-02-task-6-1">Official DOP-C02 skills for this topic</a></p>
+<p>Related lesson in AWS Certified CloudOps Engineer – Associate. <a href="/courses/aws-certified-cloudops-engineer-associate/modules/access-governance">Trace effective access and audit configuration</a>.</p>

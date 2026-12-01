@@ -1,0 +1,12 @@
+<h2 id="task-3-1">Find shared dependencies in a failover design</h2>
+<p>Draw the request path from DNS through the serving fleet to its data and identity dependencies. Assign a failure boundary to each dependency. A standby application in another zone still fails if it relies on a database, NAT device or filesystem limited to the failed zone. A standby Region also needs keys, configuration and working data access there.</p>
+<p>Use health checks that represent the service a client needs. A low-level health response can be green while writes fail. Test failover and failback with the same client and credentials, recording detection time, transition time and the first correct transaction. Account for cached DNS answers and connection reuse.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>A regional standby serves its status page but cannot accept an order during failover. What should a drill verify?</p>
+<details><summary>Check your reasoning</summary><p>Exercise an end-to-end write through the standby, including independent access to its writable data store, secrets and dependencies.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A capacity review assumes four equal zones but all workers use a shared service in one. What needs changing?</p>
+<details><summary>Check your reasoning</summary><p>Eliminate the common failure point or provide a tested alternate path before treating the workers as independent.</p></details></section>
+<p><a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html">AWS reliability design principles</a></p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html#dop-02-task-3-1">Official DOP-C02 skills for this topic</a></p>
+<p>Related lesson in AWS Certified CloudOps Engineer – Associate. <a href="/courses/aws-certified-cloudops-engineer-associate/modules/healthy-failover">Keep traffic on healthy capacity</a>.</p>

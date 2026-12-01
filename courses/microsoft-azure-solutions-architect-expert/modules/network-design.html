@@ -1,0 +1,12 @@
+<h2 id="task-4-4">Trace a hybrid request from name to backend</h2>
+<p>For hybrid connectivity, compare site-to-site VPN over public transport with ExpressRoute private connectivity, considering bandwidth, latency, encryption requirements and backup paths. A private endpoint gives a supported Azure service a private address in the consumer VNet. Private DNS must resolve that address for clients on both sides of the hybrid network. Inspect the return route and intended filters as well as the forward path.</p>
+<p>For global HTTP traffic, Front Door can route at the edge to healthy origins. Application Gateway is a regional layer-seven reverse proxy and can apply WAF policies, while Azure Load Balancer serves regional layer-four TCP or UDP needs. Use Azure Firewall for supported centralized network filtering with deliberate route-table association. Test failover, application responses and actual client resolution from each required location.</p>
+<section class="worked-case"><h3 id="case-1">Worked case 1</h3>
+<p>An on-premises caller reaches a public service address even after a private endpoint was created. What should the architect verify?</p>
+<details><summary>Check your reasoning</summary><p>Resolve the hostname through the on-premises resolver, inspect its forwarding path to the Azure private zone and verify that the returned private IP has a network route.</p></details></section>
+<section class="worked-case"><h3 id="case-2">Worked case 2</h3>
+<p>A global web application requires edge HTTP routing, while an internal UDP workload needs regional balancing. Should both use the same service?</p>
+<details><summary>Check your reasoning</summary><p>Choose Front Door for global HTTP delivery and a suitable regional Azure Load Balancer for the UDP workload. Validate probes and protocol behavior for each.</p></details></section>
+<p><a href="https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/load-balancing-overview">Choose an Azure load-balancing service</a></p>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305#design-network-solutions">Official AZ-305 skills for this topic</a></p>
+<p>Related lesson in Azure Administrator Associate. <a href="/courses/microsoft-azure-administrator-associate/modules/network-paths">Trace the effective network route</a>.</p>
