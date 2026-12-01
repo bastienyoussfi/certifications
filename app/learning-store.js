@@ -12,6 +12,9 @@ const hashPassword = promisify(scrypt);
 const token = () => randomBytes(32).toString('hex');
 const digest = (value) => createHash('sha256').update(value).digest('hex');
 const month = 30 * 24 * 60 * 60 * 1000;
+const cleanupInterval = 60 * 60 * 1000;
+const cleanupBatchSize = 200;
+const backlogInterval = 60 * 1000;
 
 export class Problem extends Error {
   constructor(status, message) {
@@ -78,6 +81,7 @@ CREATE TABLE IF NOT EXISTS sessions (
   key TEXT PRIMARY KEY, learner INTEGER NOT NULL REFERENCES learners ON DELETE CASCADE, expires INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS session_learner ON sessions(learner);
+CREATE INDEX IF NOT EXISTS session_expiry ON sessions(expires);
 CREATE TABLE IF NOT EXISTS completions (
   learner INTEGER REFERENCES learners ON DELETE CASCADE, course TEXT, module TEXT, PRIMARY KEY(learner,course,module)
 );
@@ -89,6 +93,13 @@ CREATE TABLE IF NOT EXISTS attempts (
 );
 CREATE INDEX IF NOT EXISTS attempt_owner ON attempts(learner,course,kind,activity,started);
 CREATE TABLE IF NOT EXISTS auth_limits (key TEXT PRIMARY KEY, count INTEGER NOT NULL, expires INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS auth_limit_expiry ON auth_limits(expires);
+CREATE TABLE IF NOT EXISTS session_cleanup (id INTEGER PRIMARY KEY CHECK(id=1), next_run INTEGER NOT NULL);
+CREATE TRIGGER IF NOT EXISTS remove_guest_after_last_session AFTER DELETE ON sessions
+BEGIN
+  DELETE FROM learners WHERE id=OLD.learner AND email IS NULL
+    AND NOT EXISTS (SELECT 1 FROM sessions WHERE learner=OLD.learner);
+END;
 `;
 
 export function createLearningStore({ run, one, all, transaction }) {
@@ -128,19 +139,29 @@ export function createLearningStore({ run, one, all, transaction }) {
       finish(attempt, attempt.deadline);
     }
   }
-  let lastCleanup = 0;
+  let nextCleanup = 0;
   return {
     cleanup() {
       const now = Date.now();
-      if (now - lastCleanup < 3600000) return;
-      transaction(() => {
-        run('DELETE FROM sessions WHERE expires<=?', now);
-        run(
-          'DELETE FROM learners WHERE email IS NULL AND NOT EXISTS (SELECT 1 FROM sessions WHERE learner=learners.id)',
-        );
-        run('DELETE FROM auth_limits WHERE expires<=?', now);
+      if (now < nextCleanup) return;
+      nextCleanup = transaction(() => {
+        const schedule = one('SELECT next_run FROM session_cleanup WHERE id=1');
+        if (schedule && now < schedule.next_run) return schedule.next_run;
+        if (!schedule) {
+          // Reconcile guests orphaned before the session-deletion trigger was installed.
+          run(`DELETE FROM learners WHERE email IS NULL
+            AND NOT EXISTS (SELECT 1 FROM sessions WHERE learner=learners.id)`);
+        }
+        const sessions = all(`DELETE FROM sessions WHERE rowid IN
+          (SELECT rowid FROM sessions WHERE expires<=? ORDER BY expires LIMIT ?) RETURNING 1`, now, cleanupBatchSize);
+        const limits = all(`DELETE FROM auth_limits WHERE rowid IN
+          (SELECT rowid FROM auth_limits WHERE expires<=? ORDER BY expires LIMIT ?) RETURNING 1`, now, cleanupBatchSize);
+        const fullBatch = sessions.length === cleanupBatchSize || limits.length === cleanupBatchSize;
+        const nextRun = now + (fullBatch ? backlogInterval : cleanupInterval);
+        run(`INSERT INTO session_cleanup (id,next_run) VALUES (1,?)
+          ON CONFLICT(id) DO UPDATE SET next_run=excluded.next_run`, nextRun);
+        return nextRun;
       });
-      lastCleanup = now;
     },
     guest: () =>
       transaction(() => issue(one('INSERT INTO learners DEFAULT VALUES RETURNING id').id)),
