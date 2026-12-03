@@ -27,7 +27,7 @@
 <p>A team changes the query encoder from E1 to E2 and leaves the corpus vectors on E1. Both return 384 numbers. Exact part-number searches still pass, but paraphrases start returning unrelated parts. The identical vector length satisfies a storage constraint. It provides no evidence that two encoders assign the same meaning to each coordinate.</p>
 <p>Replay a labeled slice with the matching E1 query encoder and E1 index. Build a separate E2 index with its matching query configuration and compare recall, access filters, revision freshness and latency before switching traffic. Keep the index and query encoder as one versioned deployment pair. A bounded lexical fallback can preserve exact-ID lookups while semantic retrieval is degraded.</p>
 <p>Further study · <a href="https://www.youtube.com/watch?v=I7_WXKhyGms&amp;t=2153s">freeCodeCamp at 0:35:53 · indexing and querying a vector collection</a></p>
-<h3>Replay three retrieval failures</h3>
+<h3 id="local-lab">Replay three retrieval failures</h3>
 <p>Use this Python 3 fixture to inspect the stage between retrieval and generation. Each row is an already-ranked candidate with its tenant, revision, unit type and inspection interval in cycles. The authorized customer is Pine, its current manual is revision 8 and its unit is outdoors. Predict what a first-hit policy would return, then run the fixture locally.</p>
 <pre><code># Synthetic candidate list, highest retrieval score first.
 rows = [

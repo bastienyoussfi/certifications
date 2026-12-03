@@ -32,7 +32,7 @@
 <p>You have 180 model calls, two candidate prompts and 30 independent customer cases. Outputs vary between runs. One proposal gives A 90 easy cases and B 90 difficult cases. A second proposal runs each prompt once on all 30 cases and spends the balance on the most promising prompt. Design a comparison whose result can be interpreted.</p>
 <details><summary>Set up paired trials</summary><p>Use three trials per prompt per case, giving 30 × 2 × 3 = 180 calls. Randomize or interleave execution order to reduce time-related effects. Freeze source snapshots, tool results, model version, grader and sampling settings. Record the per-case difference in mean score as well as instability across repetitions.</p><p>Compare the paired case differences and estimate uncertainty by resampling cases as whole units. Treating 180 calls as independent customers makes the result look more certain than it is. Decide in advance how to handle a tie or a gain accompanied by a severe regression. Use a separate development set for any prompt revision suggested by these results.</p></details>
 </section>
-<h3>Replay a judge with the order reversed</h3>
+<h3 id="local-lab">Replay a judge with the order reversed</h3>
 <p>Two blinded answers, A and B, appeared in both orders for each case. The judge log records only the slot selected. Use Python 3 to recover its preferred candidate in each order. Predict which cases need adjudication before counting wins.</p>
 <pre><code># (case, chosen slot with A first, chosen slot with B first)
 observations = [

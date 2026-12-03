@@ -27,7 +27,7 @@ export function guideEntries(catalog) {
     );
     if (prep.examBrief) {
       const { title, summary, published } = prep.examBrief;
-      entries.push({ kind: 'brief', path: examBriefPath(course), title, description: summary, courses: [course], date: published });
+      entries.push({ kind: 'brief', path: examBriefPath(course), title, description: summary, courses: [course], date: published, modified: prep.examBrief.revision?.modified });
     }
   }
   for (const comparison of comparisons) {
@@ -47,12 +47,12 @@ function guideLinks(entries) {
 
 export function guidesDirectory(ctx, entries) {
   const breadcrumbs = [['Course library', '/courses'], [directoryTitle]];
-  const description = 'Compare certifications, check exam fees and formats, build a study plan and try original practice questions for AWS, Azure, GitHub, Anthropic and Databricks.';
+  const description = 'Compare certification paths across providers, check the exam edition and format, and find a study plan or original practice questions with worked answers.';
   const plans = entries.filter(entry => entry.kind === 'plan');
   const compare = entries.filter(entry => entry.kind === 'comparison');
   const providers = Map.groupBy(plans, entry => entry.courses[0].provider);
   return layout(ctx, {
-    title: directoryTitle, description, publicPage: true, active: 'library', breadcrumbs,
+    title: directoryTitle, description, publicPage: true, active: 'guides', breadcrumbs,
     schema: {
       '@context': 'https://schema.org', '@type': 'CollectionPage', name: directoryTitle,
       url: ctx.origin + guideRoot, description, mainEntity: {
@@ -111,7 +111,12 @@ function practiceWalkthrough(course) {
 function examBrief(course) {
   const brief = course.preparation.examBrief;
   const { worked, image } = brief;
-  return `${brief.facts.map(fact =>
+  const revision = brief.revision;
+  const source = revision && brief.facts.find(fact => fact.id === revision.sourceFact);
+  const change = revision ? `<section><h2 id="edition-change">What changed in this exam edition?</h2>
+    <p>Effective <time datetime="${esc(revision.effective)}">${day(revision.effective)}</time>. ${esc(revision.summary)}
+    ${link(source.url, source.sourceLabel)}.</p></section>` : '';
+  return `${change}${brief.facts.map(fact =>
     `<section><h2 id="${esc(fact.id)}">${esc(fact.question)}</h2><p>${esc(fact.answer)} ${link(fact.url, fact.sourceLabel)}.</p></section>`).join('')}
     ${image ? `<figure class="shot"><img src="${esc(image.path)}" alt="${esc(image.alt)}" width="${image.width}" height="${image.height}" loading="lazy"><figcaption>${esc(image.caption)}</figcaption></figure>` : ''}
     <h2 id="study-exercise">${esc(brief.heading)}</h2><p>${esc(brief.intro)}</p>
@@ -126,7 +131,7 @@ function comparePaths(entry) {
   return `<h2 id="exam-overlap">Where do the exams overlap?</h2><p>${esc(comparison.overlap)}</p>
     <h2 id="worked-scenario">One scenario, two decisions</h2><p>${esc(comparison.scenario)}</p>
     ${comparison.paths.map((path, i) => `<section><h3 id="path-${esc(path.course)}">${esc(path.title)}</h3><p>${esc(path.body)}</p>
-      <p>${lessonLink(courses[i], path.module)} · ${link(studyPlanPath(courses[i]), courses[i].preparation.label + ' study plan')}.</p></section>`).join('')}
+      <p>${lessonLink(courses[i], path.module, path.anchor && { id: path.anchor, label: 'Try the ' + courses[i].preparation.label + ' lab' })} · ${link(studyPlanPath(courses[i]), courses[i].preparation.label + ' study plan')}.</p></section>`).join('')}
     <h2 id="choosing-a-path">How should I choose my starting point?</h2><p>${esc(comparison.nextStep)}</p>`;
 }
 
@@ -153,11 +158,11 @@ export function guidePage(ctx, entry, entries) {
   const image = brief?.image;
   const url = ctx.origin + path;
   return layout(ctx, {
-    title, description, publicPage: true, active: 'library', breadcrumbs, image,
+    title, description, publicPage: true, active: 'guides', breadcrumbs, image,
     schema: {
       '@context': 'https://schema.org', '@type': 'Article', '@id': url + '#article',
       url, mainEntityOfPage: url, headline: title, description, inLanguage: 'en', isAccessibleForFree: true,
-      datePublished: date, author: publisher(ctx.origin),
+      datePublished: date, ...(entry.modified ? { dateModified: entry.modified } : {}), author: publisher(ctx.origin),
       ...(image ? { image: { '@type': 'ImageObject', url: ctx.origin + image.path,
         width: image.width, height: image.height, caption: image.caption } } : {}),
       citation: [...citations],
@@ -166,7 +171,7 @@ export function guidePage(ctx, entry, entries) {
     content: `<div class="inner">${crumbs(breadcrumbs)}<div class="lesson-grid"><article class="reader">
       <h1 id="guide-title">${esc(title)}</h1><p class="lead">${esc(entry.introduction ?? description)}</p>
       ${leadSources.size ? `<p class="section-intro">Sources checked <time datetime="${esc(brief.reviewed)}">${day(brief.reviewed)}</time>. ${esc(brief.scope)} ${[...leadSources].map(([href, label]) => link(href, label)).join(' · ')}.</p>` : ''}
-      <p class="section-intro">By ${link(editorialPath, brand)} · Published <time datetime="${esc(date)}">${day(date)}</time></p>
+      <p class="section-intro">By ${link(editorialPath, brand)} · Published <time datetime="${esc(date)}">${day(date)}</time>${entry.modified ? ' · Updated <time datetime="' + esc(entry.modified) + '">' + day(entry.modified) + '</time>' : ''}</p>
       <div class="prose"><p>${courses.map((c, i) => link(sources[i].url, 'Official guide · ' + c.version)).join(' · ')}</p>
       ${body}</div></article><aside class="guide-related prose"><h2 id="related-guides">Related guides</h2>${guideLinks(related)}
       <h2 id="course-sources">Courses and sources</h2><ul>${courses.map(c => `<li>${link(coursePath(c), c.title)}</li><li>${link(coursePath(c) + '/resources#study', c.preparation.label + ' resources')}</li>`).join('')}</ul></aside></div></div>`,

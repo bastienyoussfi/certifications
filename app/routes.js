@@ -2,6 +2,7 @@ import { loadingScriptHash } from './loading.js';
 import { coursePath, modulePath, entriesFor } from './course-paths.js';
 import { encodePassword, passwordMatches, Problem } from './learning-store.js';
 import { guideEntries, guidePage, guideRoot, guidesDirectory } from './guides.js';
+import { labsPage } from './discovery.js';
 import { editorialPage } from './editorial.js';
 import { learningMetrics } from './metrics.js';
 import { coursePage, lessonPage, library } from './courses.js';
@@ -87,6 +88,7 @@ export async function handleRequest(req, { store, catalog, publicOrigin, canonic
     const requestOrigin = publicOrigin ?? ctx.origin;
     const url = new URL(req.url, requestOrigin);
     const path = (ctx.path = url.pathname);
+    ctx.hasGuides = [...catalog.values()].some(course => course.preparation);
     const post = req.method === 'POST';
     const metrics = learningMetrics(catalog, recordMetric, req.headers);
     if (path === '/learning-metrics') {
@@ -97,7 +99,7 @@ export async function handleRequest(req, { store, catalog, publicOrigin, canonic
       return send(204, '', 'text/plain');
     }
     if (req.method === 'GET') ctx.metricPage = metrics?.page(path);
-    if (!post && (['/exams/', editorialPath + '/'].includes(path) || /^\/(?:courses|guides)(?:\/[a-z0-9-]+)*\/$/.test(path))) {
+    if (!post && (['/exams/', '/labs/', editorialPath + '/'].includes(path) || /^\/(?:courses|guides)(?:\/[a-z0-9-]+)*\/$/.test(path))) {
       return redirect(path.slice(0, -1) + url.search, 308);
     }
     const asset = path.match(
@@ -138,29 +140,31 @@ export async function handleRequest(req, { store, catalog, publicOrigin, canonic
         for (const guide of guides) lines.push(`- [${guide.title}](${ctx.origin}${guide.path})`);
       }
       lines.push('', '## Directories', '', `- [Editorial policy and corrections](${ctx.origin}${editorialPath})`, `- [Course library](${ctx.origin}/courses)`,
-        `- [Mock exams](${ctx.origin}/exams)`, `- [All public study pages](${ctx.origin}/sitemap.xml)`, '');
+        `- [Mock exams](${ctx.origin}/exams)`, `- [Hands-on labs](${ctx.origin}/labs)`, `- [All public study pages](${ctx.origin}/sitemap.xml)`, '');
       return send(200, lines.join('\n'), 'text/plain; charset=utf-8');
     }
     if (!post && path === '/sitemap.xml') {
       const guides = guideEntries(catalog);
-      const pages = ['/courses', '/exams', editorialPath];
-      if (guides.length) pages.push(guideRoot, ...guides.map(guide => guide.path));
-      for (const c of catalog.values())
-        pages.push(
-          coursePath(c),
-          ...(c.exams.length ? [coursePath(c) + '/exams'] : []),
-          coursePath(c) + '/resources',
-          ...c.modules.map((m) => modulePath(c, m)),
-        );
+      const pages = new Map(['/courses', '/exams', '/labs', editorialPath].map(path => [path, null]));
+      if (guides.length) pages.set(guideRoot, null);
+      for (const guide of guides) pages.set(guide.path, guide.modified);
+      for (const course of catalog.values()) {
+        const base = coursePath(course);
+        pages.set(base, null);
+        if (course.exams.length) pages.set(base + '/exams', null);
+        pages.set(base + '/resources', null);
+        for (const lesson of course.modules) pages.set(modulePath(course, lesson), lesson.modified);
+      }
       return send(
         200,
-        `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((p) => `<url><loc>${esc(ctx.origin + p)}</loc></url>`).join('')}</urlset>`,
+        `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...pages].map(([path, modified]) => `<url><loc>${esc(ctx.origin + path)}</loc>${modified ? `<lastmod>${esc(modified)}</lastmod>` : ''}</url>`).join('')}</urlset>`,
         'application/xml; charset=utf-8',
       );
     }
     store.cleanup();
     let secret = readCookie(req, cookieName);
     ctx.session = store.getSession(secret);
+    if (!post && path === '/labs') return send(200, labsPage(ctx, catalog));
     if (!post && path === editorialPath) return send(200, editorialPage(ctx, catalog));
     if (!post && (path === guideRoot || path.startsWith(guideRoot + '/'))) {
       const guides = guideEntries(catalog);

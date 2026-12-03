@@ -4,7 +4,7 @@
   const path = script.dataset.page;
   const key = 'lgc-learning-source-v1';
   const timeout = 30 * 60 * 1000;
-  const publicPath = /^\/(?:courses|guides|exams)(?:\/[a-z0-9-]+){0,3}$/;
+  const publicPath = /^\/(?:courses|guides|exams|labs)(?:\/[a-z0-9-]+){0,3}$/;
   const educators = new Map([
     ['https://microsoftlearning.github.io', 'microsoftlearning_pages'],
     ['https://swcarpentry.github.io', 'software_carpentry_pages'],

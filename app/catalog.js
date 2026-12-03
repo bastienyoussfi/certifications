@@ -6,6 +6,8 @@ export const root = fileURLToPath(new URL('../', import.meta.url));
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const readJSON = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const hasText = (value) => typeof value === 'string' && value.trim().length > 0;
+const validDate = date => typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+  Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date;
 const validImage = (image) =>
   hasText(image?.path) && /^\/assets\/[a-z0-9-]+\.(?:png|webp|jpe?g)$/.test(image.path) && hasText(image.alt) &&
   Number.isSafeInteger(image.width) && image.width > 0 && Number.isSafeInteger(image.height) && image.height > 0;
@@ -40,7 +42,6 @@ function loadPreparation(folder, course) {
   const guide = readJSON(file);
   const modules = new Set(course.modules.map(mod => mod.id));
   const hasFields = (row, keys) => keys.every(key => hasText(row?.[key]));
-  const validDate = date => /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date));
   assert(course.type === 'Certification prep' && course.exams.length &&
     hasFields(guide, ['label', 'summary', 'introduction', 'startingPoint', 'schedule', 'resources', 'review', 'practiceIntro']) &&
     validDate(guide.published) &&
@@ -72,12 +73,18 @@ function loadPreparation(folder, course) {
       hasFields(brief.worked, ['title', 'prompt', 'answer']), 'Invalid exam brief in ' + file);
     assignGuideIds(brief.steps, step => step.module, file);
     const reserved = ['main', 'guide-title', 'related-guides', 'course-sources', 'study-exercise',
-      'worked-example', ...brief.steps.map(step => 'step-' + step.id)];
+      'worked-example', 'edition-change', ...brief.steps.map(step => 'step-' + step.id)];
     assignGuideIds(brief.facts, (_, i) => 'fact-' + (i + 1), file, reserved);
     if (brief.leadSources !== undefined) {
       assert(Array.isArray(brief.leadSources) && brief.leadSources.length &&
         brief.leadSources.every(id => brief.facts.some(fact => fact.id === id)) &&
         hasText(brief.scope) && validDate(brief.reviewed), 'Invalid exam brief lead sources in ' + file);
+    }
+    if (brief.revision !== undefined) {
+      const revision = brief.revision;
+      assert(validDate(revision?.modified) && revision.modified >= brief.published && validDate(revision.effective) &&
+        hasText(revision.summary) && brief.facts.some(fact => fact.id === revision.sourceFact),
+        'Invalid exam brief revision in ' + file);
     }
     if (brief.image !== undefined) {
       assert(validImage(brief.image) && hasText(brief.image.caption), 'Invalid exam brief illustration in ' + file);
@@ -152,6 +159,7 @@ function loadCourse(folder, directoryName) {
         assert(
           Object.hasOwn(course.domains, entry.domain) &&
             hasText(entry.group) &&
+            (entry.modified === undefined || validDate(entry.modified)) &&
             (!entry.videoUrl || webLink(entry.videoUrl)),
           'Invalid module metadata at ' + prefix,
         );

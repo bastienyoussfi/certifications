@@ -676,7 +676,8 @@ test('public preparation guides resolve from the catalog, with crawlable links a
   const published = new Set(list.itemListElement.map(item => item.url));
   assert.equal(list.numberOfItems, published.size);
   for (const comparison of comparisons) {
-    assert.ok(published.has(origin + '/guides/compare/' + comparison.slug), comparison.slug);
+    const available = comparison.paths.every(path => catalog.get(path.course)?.preparation);
+    assert.equal(published.has(origin + '/guides/compare/' + comparison.slug), Boolean(available), comparison.slug);
   }
   const links = html => [...new Set([...html.matchAll(/href="(\/[^"#?]+)(?:#[^"]*)?"/g)].map(m => m[1]))];
   const targets = new Set();

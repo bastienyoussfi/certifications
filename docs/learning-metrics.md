@@ -47,3 +47,16 @@ WHERE day_utc >= date('now', '-28 days') AND day_utc < date('now')
 GROUP BY referral
 ORDER BY qualified_lesson_opens DESC;
 ```
+
+## Lab discovery and lesson-title pilot
+
+The pilot keeps the existing lesson URLs. Compare the first 28 complete UTC days after release with the previous 28 complete days and record the actual days each page was published and measured. For a December 3 release the first full window runs December 4–31 inclusive. The new lab directory and Network+ comparison start with their release date. PL-300 is also newly published, so its early impressions can reflect initial indexing.
+
+| Course | Updated lessons | Same-course comparison lessons with unchanged titles |
+| --- | --- | --- |
+| PL-300 | `connect-to-source`, `shape-tables`, `test-viewer-access` | `publish-and-refresh`, `profile-and-repair`, `navigation-and-accessibility` |
+| DP-900 | `relational-design`, `streaming-data` | `azure-relational-services`, `analytical-pipelines` |
+
+For each lesson, divide qualified opens with that lesson as both landing and destination by entrances to the lesson. For `/labs`, divide all qualified lesson opens attributed to that landing path by its entrances. One visit can reach several lessons. A zero denominator has no rate. The DP-900 relational-design lesson joined the intervention on December 3, ending its period as an unchanged control for the earlier editorial pilot.
+
+Record non-branded web impressions and clicks by page in Search Console, and cited lesson URLs and citation counts in Bing AI Performance. Keep Google’s generative AI impressions in their own column. Record withheld rows and report lag explicitly. A change in one of these measures alone cannot establish that the lesson rewrite caused it.

@@ -6,7 +6,7 @@ const inventories = new WeakMap();
 const educatorReferrals = new Set(['microsoftlearning_pages', 'software_carpentry_pages']);
 function metricPages(catalog) {
   if (inventories.has(catalog)) return inventories.get(catalog);
-  const pages = new Map([['/courses', 'directory'], ['/exams', 'directory']]);
+  const pages = new Map([['/courses', 'directory'], ['/exams', 'directory'], ['/labs', 'directory']]);
   const guides = guideEntries(catalog);
   if (guides.length) pages.set(guideRoot, 'directory');
   for (const guide of guides) pages.set(guide.path, guide.kind === 'practice' ? 'sample' : 'guide');

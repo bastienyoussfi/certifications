@@ -1,4 +1,4 @@
-<h2>Return the latest ticket for each team</h2><p>Use the four tickets from the <a href="./select-and-order">setup exercise</a>. North has two tickets on April 2. The reporting rule selects the larger ticket ID when dates tie. Keep each ticket intact while computing its position within the team.</p>
+<h2 id="local-lab">Return the latest ticket for each team</h2><p>Use the four tickets from the <a href="./select-and-order">setup exercise</a>. North has two tickets on April 2. The reporting rule selects the larger ticket ID when dates tie. Keep each ticket intact while computing its position within the team.</p>
 <pre><code>WITH ranked AS (
   SELECT id, team_id, opened,
          ROW_NUMBER() OVER (

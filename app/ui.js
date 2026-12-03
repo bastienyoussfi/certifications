@@ -82,6 +82,8 @@ export function layout(
   const next = ctx.path.startsWith('/account/') ? '/progress' : ctx.path;
   const links = [
     ['Course library', '/courses', 'library'],
+    ...(ctx.hasGuides ? [['Guides', '/guides', 'guides']] : []),
+    ['Labs', '/labs', 'labs'],
     ['Mock exams', '/exams', 'exams'],
     ['My progress', '/progress', 'progress'],
   ];
@@ -108,7 +110,7 @@ export function layout(
   ${imageUrl ? `<meta property="og:image" content="${imageUrl}"><meta property="og:image:alt" content="${esc(image.alt)}"><meta property="og:image:width" content="${esc(image.width)}"><meta property="og:image:height" content="${esc(image.height)}">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${imageUrl}"><meta name="twitter:image:alt" content="${esc(image.alt)}">` : ''}
   ${structured.map(item => `<script type="application/ld+json">${jsonLd(item)}</script>`).join('')}
-  <script>${loadingBootstrap}</script><link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/app.css?v=10"><script src="/assets/study.js?v=7" defer></script>
+  <script>${loadingBootstrap}</script><link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/app.css?v=11"><script src="/assets/study.js?v=7" defer></script>
   ${publicPage && ctx.metricPage ? `<script async src="/assets/learning-metrics.js" referrerpolicy="no-referrer" data-page="${esc(ctx.path)}" data-kind="${esc(ctx.metricPage)}"></script>` : ''}</head>
   <body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="head-inner">${brandmark()}
   <nav aria-label="Main navigation">${nav(active)}</nav>
