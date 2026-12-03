@@ -1,0 +1,895 @@
+[
+  {
+    "q": "Which strategy lets a single policy follow changing resource ownership through governed tags?",
+    "o": [
+      "Trust policy",
+      "IAM Access Analyzer",
+      "Permissions boundary",
+      "Explicit deny",
+      "Attribute-based access control"
+    ],
+    "a": 4,
+    "e": "Attribute-based access control. Conditions can compare trusted principal attributes with resource tags. Control who can change the attributes.",
+    "domain": "identity",
+    "task": "4.2",
+    "unscored": true
+  },
+  {
+    "q": "Which service reports member accounts that are missing an organization-wide perimeter policy?",
+    "o": [
+      "CloudFront Origin Access Control",
+      "AWS Shield Advanced",
+      "AWS WAF web ACL",
+      "Firewall Manager"
+    ],
+    "a": 3,
+    "e": "Firewall Manager. Distributes supported security policies across accounts and tracks compliance from a delegated administrator.",
+    "domain": "infrastructure",
+    "task": "3.1",
+    "unscored": true
+  },
+  {
+    "q": "A state machine resumes after a transient delivery failure. What should it consult before repeating a resource change?",
+    "o": [
+      "Prepared access path",
+      "Tabletop exercise",
+      "Idempotency check",
+      "Response runbook"
+    ],
+    "a": 2,
+    "e": "Idempotency check. A stable key and recorded state prevent replayed notifications from repeating a completed side effect.",
+    "domain": "response",
+    "task": "2.1"
+  },
+  {
+    "q": "What should a long-running process refresh after the duration of its assumed role elapses?",
+    "o": [
+      "STS role session",
+      "IAM Roles Anywhere",
+      "Web identity federation",
+      "IAM Identity Center",
+      "Amazon Cognito user pool"
+    ],
+    "a": 0,
+    "e": "STS role session. Temporary role credentials carry an expiration time. Refresh via the intended credential provider before expiry.",
+    "domain": "identity",
+    "task": "4.1"
+  },
+  {
+    "q": "Which log-group feature can limit ordinary readers’ view of sensitive identifiers?",
+    "o": [
+      "Secrets Manager rotation",
+      "Multi-Region KMS keys",
+      "Imported key material",
+      "Log data protection policy"
+    ],
+    "a": 3,
+    "e": "Log data protection policy. Can identify and mask supported sensitive fields for viewers without unmask permission. Protect the original log and restrict privileged access.",
+    "domain": "protection",
+    "task": "5.3"
+  },
+  {
+    "q": "A pipeline should obtain credentials without storing an access key and can present a trusted JWT. What should it use?",
+    "o": [
+      "Amazon Cognito user pool",
+      "IAM Identity Center",
+      "Web identity federation",
+      "STS role session",
+      "IAM Roles Anywhere"
+    ],
+    "a": 2,
+    "e": "Web identity federation. A trusted OIDC token can be exchanged for short-lived role credentials under constrained trust conditions.",
+    "domain": "identity",
+    "task": "4.1",
+    "unscored": true
+  },
+  {
+    "q": "An automatic remediation finished successfully, but the next Config evaluation still fails. What should the owner do?",
+    "o": [
+      "Use workflow completion as proof and close the finding",
+      "Stop recording the resource to achieve a passing control",
+      "Inspect the evaluated resource, rule condition and timing, then verify the effective change",
+      "Delete prior evaluations before the audit"
+    ],
+    "a": 2,
+    "e": "A run result and the resource’s compliance state describe different things. Reconcile them before closing the issue.",
+    "domain": "governance",
+    "task": "6.3"
+  },
+  {
+    "q": "A private workload’s HTTPS requests to the logging endpoint time out before authentication. Which layer should be checked?",
+    "o": [
+      "Agent source configuration",
+      "Network reachability",
+      "Alarm evaluation",
+      "Writer permissions"
+    ],
+    "a": 1,
+    "e": "Network reachability. A writer in a private subnet needs an allowed route and, when used, a correctly configured service endpoint and DNS.",
+    "domain": "detection",
+    "task": "1.3"
+  },
+  {
+    "q": "An archive needs immutable object versions and recoverability if the production account loses access. Which two checks address these separate requirements?",
+    "o": [
+      "Test restoring a separately controlled backup with usable keys and permissions",
+      "Record only the archive’s object count",
+      "Verify that a single copy is in an inexpensive storage class",
+      "Keep the sole recovery role in the inaccessible production account",
+      "Verify the retention mode and retain-until date on protected versions"
+    ],
+    "a": [
+      0,
+      4
+    ],
+    "e": "Version-level enforcement addresses early deletion. A successful independent restore demonstrates access and recovery under the failure condition.",
+    "domain": "protection",
+    "task": "5.2"
+  },
+  {
+    "q": "A central team must carry out supported privileged member-account tasks with short-lived access. Which capability enables this?",
+    "o": [
+      "Delegated administrator",
+      "Service control policy",
+      "Centralized root access",
+      "Resource control policy"
+    ],
+    "a": 2,
+    "e": "Centralized root access. Organizations can centrally manage member root credentials and enable tightly scoped privileged tasks through temporary root sessions.",
+    "domain": "governance",
+    "task": "6.1"
+  },
+  {
+    "q": "The question is which user changed a role, at what time, and from which session. Which evidence should an investigator query first?",
+    "o": [
+      "CloudTrail management events for the IAM action",
+      "S3 storage inventory grouped by class",
+      "VPC Flow Logs sorted by destination port",
+      "DNS query logs grouped by answer TTL"
+    ],
+    "a": 0,
+    "e": "The control-plane audit event records the API action and identity context. Network and inventory records cannot establish which principal changed the role.",
+    "domain": "detection",
+    "task": "1.2"
+  },
+  {
+    "q": "The same role operates in two accounts. Which investigation step establishes where it actually acted?",
+    "o": [
+      "Scope validation",
+      "Controlled recovery",
+      "Event-time correlation",
+      "Evidence manifest"
+    ],
+    "a": 0,
+    "e": "Scope validation. Check which identities, accounts, Regions and resources share the indicator before choosing a containment boundary.",
+    "domain": "response",
+    "task": "2.2",
+    "unscored": true
+  },
+  {
+    "q": "Which activity tests decisions against a timed scenario and produces runbook improvements?",
+    "o": [
+      "Tabletop exercise",
+      "Prepared access path",
+      "Response runbook",
+      "Idempotency check"
+    ],
+    "a": 0,
+    "e": "Tabletop exercise. A facilitated scenario can test escalation, decisions and communications and expose missing contacts without changing live systems.",
+    "domain": "response",
+    "task": "2.1"
+  },
+  {
+    "q": "Which IAM control sets a ceiling on permissions granted by identity-based policies for a user?",
+    "o": [
+      "Permissions boundary",
+      "Explicit deny",
+      "Attribute-based access control",
+      "IAM Access Analyzer",
+      "Trust policy"
+    ],
+    "a": 0,
+    "e": "Permissions boundary. Limits the identity permissions that can be effective for a principal. It does not supply the underlying identity grant.",
+    "domain": "identity",
+    "task": "4.2"
+  },
+  {
+    "q": "A front-end connection negotiates a prohibited TLS version. Which listener setting is relevant?",
+    "o": [
+      "TLS security policy",
+      "Mutual TLS",
+      "HTTPS target group",
+      "Interface VPC endpoint"
+    ],
+    "a": 0,
+    "e": "TLS security policy. Determines supported protocol versions and ciphers on an eligible TLS listener.",
+    "domain": "protection",
+    "task": "5.1"
+  },
+  {
+    "q": "A datacenter workload uses certificates from an approved trust anchor. What can exchange that identity for AWS credentials?",
+    "o": [
+      "Web identity federation",
+      "STS role session",
+      "IAM Roles Anywhere",
+      "IAM Identity Center",
+      "Amazon Cognito user pool"
+    ],
+    "a": 2,
+    "e": "IAM Roles Anywhere. Uses an eligible X.509 certificate and trust anchor to obtain temporary credentials for workloads outside AWS.",
+    "domain": "identity",
+    "task": "4.1"
+  },
+  {
+    "q": "A destination policy changed and delivery now fails with a permission error. Which dependency needs review?",
+    "o": [
+      "Agent source configuration",
+      "Alarm evaluation",
+      "Network reachability",
+      "Writer permissions"
+    ],
+    "a": 3,
+    "e": "Writer permissions. A log producer requires the relevant stream operations on the correct destination. Scope any repair to that producer.",
+    "domain": "detection",
+    "task": "1.3",
+    "unscored": true
+  },
+  {
+    "q": "Which mechanism signs authorized distribution-to-S3 origin requests?",
+    "o": [
+      "AWS WAF web ACL",
+      "CloudFront Origin Access Control",
+      "Firewall Manager",
+      "AWS Shield Advanced"
+    ],
+    "a": 1,
+    "e": "CloudFront Origin Access Control. Signs supported origin requests. Restrict the bucket policy to the intended distribution and service principal.",
+    "domain": "infrastructure",
+    "task": "3.1"
+  },
+  {
+    "q": "What organization-level policy applies a ceiling on access to supported resources owned by member accounts?",
+    "o": [
+      "Centralized root access",
+      "Resource control policy",
+      "Delegated administrator",
+      "Service control policy"
+    ],
+    "a": 1,
+    "e": "Resource control policy. Sets a resource-side permissions ceiling for supported resources within the organization, including requests by external principals where applicable.",
+    "domain": "governance",
+    "task": "6.1",
+    "unscored": true
+  },
+  {
+    "q": "A records owner requires control over key permissions and auditable key use. What fits?",
+    "o": [
+      "Customer managed KMS key",
+      "Integrity digest",
+      "Backup restore test",
+      "S3 Object Lock compliance mode"
+    ],
+    "a": 0,
+    "e": "Customer managed KMS key. Gives the organization control over the key policy, usage permissions and lifecycle. Availability and permissions affect recovery.",
+    "domain": "protection",
+    "task": "5.2"
+  },
+  {
+    "q": "A Bedrock assistant passes its text screening tests but its invoice tool can read records for all customers. Which change directly addresses the access risk?",
+    "o": [
+      "Increase the model’s maximum response length",
+      "Use a different dashboard to display screening metrics",
+      "Add another content topic to the output filter",
+      "Authorize each tool request against the caller and intended invoice"
+    ],
+    "a": 3,
+    "e": "Screening applies to content. The tool boundary must enforce access to customer data independently of generated text.",
+    "domain": "infrastructure",
+    "task": "3.2"
+  },
+  {
+    "q": "Which subnet control evaluates each direction independently?",
+    "o": [
+      "Security group",
+      "Site-to-Site VPN",
+      "Reachability Analyzer",
+      "Network ACL"
+    ],
+    "a": 3,
+    "e": "Network ACL. Stateless subnet filtering requires appropriate rules for both request and return traffic.",
+    "domain": "infrastructure",
+    "task": "3.3"
+  },
+  {
+    "q": "Which S3 feature can enforce a minimum retention period even against privileged deletion requests in compliance mode?",
+    "o": [
+      "Customer managed KMS key",
+      "S3 Object Lock compliance mode",
+      "Integrity digest",
+      "Backup restore test"
+    ],
+    "a": 1,
+    "e": "S3 Object Lock compliance mode. Prevents a protected object version from being deleted or having its retention shortened during the retention period.",
+    "domain": "protection",
+    "task": "5.2"
+  },
+  {
+    "q": "A workload has been isolated and rebuilt. Which phase validates its return to service?",
+    "o": [
+      "Evidence manifest",
+      "Event-time correlation",
+      "Controlled recovery",
+      "Scope validation"
+    ],
+    "a": 2,
+    "e": "Controlled recovery. Restore from a trusted source, validate behavior and monitor before reconnecting the workload to normal service.",
+    "domain": "response",
+    "task": "2.2"
+  },
+  {
+    "q": "A hybrid design uses Direct Connect. Compliance specifically requires encryption in transit. What should the reviewer verify?",
+    "o": [
+      "Only that both VPCs use private address ranges",
+      "That the subnet uses at least one private IPv4 address",
+      "The actual encryption mechanism and the portions of the path it covers",
+      "Only that the circuit is privately provisioned"
+    ],
+    "a": 2,
+    "e": "A private dedicated path alone does not establish encryption. Confirm an appropriate design such as supported MACsec for its link scope or an IPsec overlay as required.",
+    "domain": "infrastructure",
+    "task": "3.3"
+  },
+  {
+    "q": "A service fails over to a Region containing a related KMS multi-Region key. It gets an authorization denial on decrypt. What is the best first check?",
+    "o": [
+      "Whether the application’s plaintext size changed between Regions",
+      "The replica key policy, local grants and the recovery role’s permissions",
+      "Whether the primary key’s friendly alias appears in the source account",
+      "Whether the recovery bucket’s lifecycle policy changes the storage class"
+    ],
+    "a": 1,
+    "e": "Related keys share key ID and material but regional permissions and configuration must allow the recovery workload to use its local key.",
+    "domain": "protection",
+    "task": "5.3"
+  },
+  {
+    "q": "Which CloudTrail selection would add S3 object-write operations for a particular bucket?",
+    "o": [
+      "Route 53 Resolver query logging",
+      "Amazon Security Lake",
+      "VPC Flow Logs",
+      "CloudTrail data events"
+    ],
+    "a": 3,
+    "e": "CloudTrail data events. Enable supported resource-level operations such as S3 object reads on the selected resources and account for volume.",
+    "domain": "detection",
+    "task": "1.2",
+    "unscored": true
+  },
+  {
+    "q": "A new WAF managed rule reports matches on 2% of legitimate checkouts in count mode. What is the most appropriate next step?",
+    "o": [
+      "Treat every match as a confirmed incident and block globally",
+      "Disable origin access control so the count decreases",
+      "Attribute the rate to packet loss without examining the requests",
+      "Investigate the matching requests, tune the rule scope and retest before blocking"
+    ],
+    "a": 3,
+    "e": "Count-mode matches measure what a rule would affect. Known legitimate traffic warrants investigation and a narrowly tested adjustment before enforcement.",
+    "domain": "infrastructure",
+    "task": "3.1"
+  },
+  {
+    "q": "Which artifact can show whether a copied evidence file has the same bytes as its trusted original?",
+    "o": [
+      "S3 Object Lock compliance mode",
+      "Integrity digest",
+      "Backup restore test",
+      "Customer managed KMS key"
+    ],
+    "a": 1,
+    "e": "Integrity digest. Comparing a retrieved artifact to a trusted digest detects changes to its bytes. Preserve the reference independently.",
+    "domain": "protection",
+    "task": "5.2",
+    "unscored": true
+  },
+  {
+    "q": "Two workflow workers see the same unresolved finding simultaneously. What prevents both from executing an approved one-time action?",
+    "o": [
+      "Sleeping a fixed number of seconds before each action",
+      "A conditional write that allows one worker to claim the finding/action pair",
+      "Sorting the event messages by severity",
+      "Relying on each worker’s local variable"
+    ],
+    "a": 1,
+    "e": "A shared conditional claim coordinates concurrent workers. Record durable state and design recovery for interruptions after a claim or side effect.",
+    "domain": "response",
+    "task": "2.1"
+  },
+  {
+    "q": "A centrally defined WAF policy targets resources labeled Environment=prod. An unlabeled production endpoint has no policy. Which evidence is missing?",
+    "o": [
+      "An additional policy copy with the same tag selector",
+      "An inventory comparison between actual production endpoints and in-scope tags",
+      "The number of samples in a single healthy endpoint’s request log",
+      "A longer retention period for existing WAF logs"
+    ],
+    "a": 1,
+    "e": "A correctly enforced tag-based policy can still miss a misclassified resource. Validate tag governance and target completeness.",
+    "domain": "governance",
+    "task": "6.2"
+  },
+  {
+    "q": "Which type of KMS key can have related regional replicas while retaining separate regional key policies?",
+    "o": [
+      "Log data protection policy",
+      "Multi-Region KMS keys",
+      "Imported key material",
+      "Secrets Manager rotation"
+    ],
+    "a": 1,
+    "e": "Multi-Region KMS keys. Related regional keys share key ID and material, while each Region has its own policy and operational configuration.",
+    "domain": "protection",
+    "task": "5.3",
+    "unscored": true
+  },
+  {
+    "q": "An auditor wants the hash, source ID and collector of the archived evidence. Which artifact answers this?",
+    "o": [
+      "Scope validation",
+      "Evidence manifest",
+      "Controlled recovery",
+      "Event-time correlation"
+    ],
+    "a": 1,
+    "e": "Evidence manifest. Record source identifiers, capture times, custody and hashes of preserved artifacts so later analysis can be verified.",
+    "domain": "response",
+    "task": "2.2"
+  },
+  {
+    "q": "Which policy should name the OIDC provider and allowable subject when the role is assumed?",
+    "o": [
+      "Trust policy",
+      "Permissions boundary",
+      "Attribute-based access control",
+      "IAM Access Analyzer",
+      "Explicit deny"
+    ],
+    "a": 0,
+    "e": "Trust policy. Defines which principals and conditions may assume a role. It governs entry into the role.",
+    "domain": "identity",
+    "task": "4.2"
+  },
+  {
+    "q": "One instance stops logging after a path change, yet a second log source on the same host still delivers. Which two checks best isolate the first source?",
+    "o": [
+      "The agent configuration follows the new path",
+      "The destination log group’s long-term retention period",
+      "The agent’s local process can read the new file",
+      "The error dashboard’s aggregation interval",
+      "The incident notification subscriber confirmed its subscription"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "Delivery from the second source narrows the issue. A mismatched path and missing local read permission can both affect only the changed file.",
+    "domain": "detection",
+    "task": "1.3"
+  },
+  {
+    "q": "An ABAC design compares a trusted employee department with a resource tag. Employees can freely edit the tag on any resource. Which two changes protect the intended boundary?",
+    "o": [
+      "Restrict who may update the access-controlling resource tag",
+      "Grant every employee permission to choose any department at sign-in",
+      "Rely on resource naming conventions without restricting tag writes",
+      "Turn off logging of tag changes",
+      "Control the source and mapping of the principal’s department attribute"
+    ],
+    "a": [
+      0,
+      4
+    ],
+    "e": "Both sides of the comparison must come from governed sources. Otherwise an edit can change the authorization decision without a legitimate entitlement.",
+    "domain": "identity",
+    "task": "4.2"
+  },
+  {
+    "q": "What should filter finding-change events by account and severity before delivery to a target?",
+    "o": [
+      "EventBridge rule",
+      "Security Hub CSPM aggregation",
+      "GuardDuty",
+      "CloudWatch metric filter"
+    ],
+    "a": 0,
+    "e": "EventBridge rule. Matches an event pattern and routes matching events to a target. Monitor failures and use retries appropriate to the target.",
+    "domain": "detection",
+    "task": "1.1",
+    "unscored": true
+  },
+  {
+    "q": "A user authenticates to the workforce portal and sees an assigned account but a write inside that account returns AccessDenied. Which conclusion follows?",
+    "o": [
+      "Initial authentication succeeded, so inspect the session’s effective permissions for the action",
+      "No account assignment could have occurred",
+      "The identity provider’s signing certificate necessarily expired",
+      "The user’s password must be incorrect"
+    ],
+    "a": 0,
+    "e": "A working account session separates identity establishment from the subsequent authorization decision.",
+    "domain": "identity",
+    "task": "4.1"
+  },
+  {
+    "q": "A team needs a tested AMI produced from versioned build steps. Which service is designed for that?",
+    "o": [
+      "EC2 Image Builder",
+      "Task role",
+      "Systems Manager Patch Manager",
+      "Amazon Inspector",
+      "Bedrock Guardrails"
+    ],
+    "a": 0,
+    "e": "EC2 Image Builder. Produces versioned image builds with components and tests. Deploy the validated output and retain a way to roll back.",
+    "domain": "infrastructure",
+    "task": "3.2"
+  },
+  {
+    "q": "Which hybrid connectivity option supplies IPsec tunnels to an on-premises gateway?",
+    "o": [
+      "Network ACL",
+      "Security group",
+      "Reachability Analyzer",
+      "Site-to-Site VPN"
+    ],
+    "a": 3,
+    "e": "Site-to-Site VPN. Uses IPsec to protect hybrid traffic in transit. Plan redundant tunnels and verify the actual path and route advertisements.",
+    "domain": "infrastructure",
+    "task": "3.3",
+    "unscored": true
+  },
+  {
+    "q": "Three records contain the same event ID and account. A fourth has a different event ID for the same role. Which conclusion is justified before attribution?",
+    "o": [
+      "Keep the originals and count two distinct event IDs in this scoped view",
+      "Count four independent changes solely from the record count",
+      "Discard all four because the role repeats",
+      "Treat the nearest timestamp as proof that the role caused the incident"
+    ],
+    "a": 0,
+    "e": "A deduplicated view may link repeated deliveries by stable source event identity. Attribution and impact still require the contents, covered resources and corroborating evidence.",
+    "domain": "response",
+    "task": "2.2"
+  },
+  {
+    "q": "Where should an operator check whether a workload-specific managed threat detection plan is enabled?",
+    "o": [
+      "Security Hub CSPM aggregation",
+      "GuardDuty",
+      "CloudWatch metric filter",
+      "EventBridge rule"
+    ],
+    "a": 1,
+    "e": "GuardDuty. Analyzes supported sources to surface managed threat findings. Check detector, Region and protection-plan coverage for the workload.",
+    "domain": "detection",
+    "task": "1.1"
+  },
+  {
+    "q": "A network account owns subnets that service accounts need to consume. Which service should manage the share?",
+    "o": [
+      "CloudFormation StackSets",
+      "AWS Firewall Manager",
+      "AWS Resource Access Manager",
+      "Tag-based grouping"
+    ],
+    "a": 2,
+    "e": "AWS Resource Access Manager. Shares supported resources with authorized accounts or organizations without copying each resource.",
+    "domain": "governance",
+    "task": "6.2",
+    "unscored": true
+  },
+  {
+    "q": "A client connects to an interface endpoint over private IP. What two properties still require their own checks?",
+    "o": [
+      "Whether the client has a globally routable public IPv4 address",
+      "Authorization for the actual service request",
+      "Transport encryption and endpoint identity verification",
+      "Whether a public listener accepts unsolicited inbound traffic",
+      "Whether a NAT gateway also provides a path to the public service address"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "Private routing determines the network path. TLS and policy evaluation establish separate properties.",
+    "domain": "protection",
+    "task": "5.1"
+  },
+  {
+    "q": "Which log can help relate an application’s resolver requests to a later connection?",
+    "o": [
+      "CloudTrail data events",
+      "Amazon Security Lake",
+      "Route 53 Resolver query logging",
+      "VPC Flow Logs"
+    ],
+    "a": 2,
+    "e": "Route 53 Resolver query logging. Records DNS queries handled by configured VPC resolvers, subject to caching and service behavior.",
+    "domain": "detection",
+    "task": "1.2"
+  },
+  {
+    "q": "Which policy effect takes priority over an identity allow for a matching request?",
+    "o": [
+      "IAM Access Analyzer",
+      "Trust policy",
+      "Attribute-based access control",
+      "Permissions boundary",
+      "Explicit deny"
+    ],
+    "a": 4,
+    "e": "Explicit deny. An applicable explicit deny overrides an allow for the same action and resource.",
+    "domain": "identity",
+    "task": "4.2"
+  },
+  {
+    "q": "Two Regions are linked for finding aggregation. One linked Region has no detector enabled. What does an empty central view establish about that Region?",
+    "o": [
+      "The central view confirms there was no suspicious activity",
+      "The event archive is necessarily missing its encryption key",
+      "Linking a Region enables every relevant detector",
+      "Coverage is incomplete until local detection and delivery are verified"
+    ],
+    "a": 3,
+    "e": "Aggregation moves available findings. Confirm detector enrollment and a known benign delivery before interpreting silence.",
+    "domain": "detection",
+    "task": "1.1"
+  },
+  {
+    "q": "Which system maps an external employee group to permission sets in named AWS accounts?",
+    "o": [
+      "Amazon Cognito user pool",
+      "STS role session",
+      "Web identity federation",
+      "IAM Identity Center",
+      "IAM Roles Anywhere"
+    ],
+    "a": 3,
+    "e": "IAM Identity Center. Connects workforce identities to account assignments and permission sets for centrally managed access.",
+    "domain": "identity",
+    "task": "4.1"
+  },
+  {
+    "q": "What workflow should verify a pending credential against the database before making it current?",
+    "o": [
+      "Multi-Region KMS keys",
+      "Secrets Manager rotation",
+      "Imported key material",
+      "Log data protection policy"
+    ],
+    "a": 1,
+    "e": "Secrets Manager rotation. Coordinates updating a secret and its target. A successful rotation includes verifying the pending credential before promotion.",
+    "domain": "protection",
+    "task": "5.3"
+  },
+  {
+    "q": "Two services must verify each other’s certificate identities. Which authentication design fits?",
+    "o": [
+      "HTTPS target group",
+      "Interface VPC endpoint",
+      "Mutual TLS",
+      "TLS security policy"
+    ],
+    "a": 2,
+    "e": "Mutual TLS. Both sides authenticate using certificates under the configured trust relationships.",
+    "domain": "protection",
+    "task": "5.1",
+    "unscored": true
+  },
+  {
+    "q": "Which resource-level filter tracks an established connection?",
+    "o": [
+      "Security group",
+      "Site-to-Site VPN",
+      "Network ACL",
+      "Reachability Analyzer"
+    ],
+    "a": 0,
+    "e": "Security group. Stateful resource-level filtering permits return traffic for an allowed connection. Match the rules on the actual interfaces.",
+    "domain": "infrastructure",
+    "task": "3.3"
+  },
+  {
+    "q": "Which artifact should link recovery approval to the affected service owner?",
+    "o": [
+      "Idempotency check",
+      "Tabletop exercise",
+      "Prepared access path",
+      "Response runbook"
+    ],
+    "a": 3,
+    "e": "Response runbook. Assign authority, scope, decision conditions, evidence steps, communications and recovery ownership before an incident.",
+    "domain": "response",
+    "task": "2.1"
+  },
+  {
+    "q": "Which service helps investigate a resource policy that exposes access outside the organization?",
+    "o": [
+      "Trust policy",
+      "IAM Access Analyzer",
+      "Permissions boundary",
+      "Attribute-based access control",
+      "Explicit deny"
+    ],
+    "a": 1,
+    "e": "IAM Access Analyzer. External-access findings highlight resource policies allowing access beyond a chosen trust zone. Unused-access analysis helps review excess privileges.",
+    "domain": "identity",
+    "task": "4.2"
+  },
+  {
+    "q": "A business needs access to AWS’s specialist DDoS support under its protection plan. Which offering is appropriate?",
+    "o": [
+      "Firewall Manager",
+      "CloudFront Origin Access Control",
+      "AWS Shield Advanced",
+      "AWS WAF web ACL"
+    ],
+    "a": 2,
+    "e": "AWS Shield Advanced. Adds managed DDoS protection capabilities for enrolled resources with specialized response features and visibility.",
+    "domain": "infrastructure",
+    "task": "3.1"
+  },
+  {
+    "q": "Which target configuration encrypts traffic after an ALB terminates the client session?",
+    "o": [
+      "HTTPS target group",
+      "Interface VPC endpoint",
+      "Mutual TLS",
+      "TLS security policy"
+    ],
+    "a": 0,
+    "e": "HTTPS target group. Uses TLS for the load-balancer-to-target connection. Validate the design separately against any peer authentication requirements.",
+    "domain": "protection",
+    "task": "5.1"
+  },
+  {
+    "q": "A forensic account has been created but its responder role has never been exercised. Which preparation gap should be closed?",
+    "o": [
+      "Idempotency check",
+      "Response runbook",
+      "Tabletop exercise",
+      "Prepared access path"
+    ],
+    "a": 3,
+    "e": "Prepared access path. Provision and test tightly scoped emergency access and evidence destinations before the ordinary identity path becomes unavailable.",
+    "domain": "response",
+    "task": "2.1",
+    "unscored": true
+  },
+  {
+    "q": "A new member account has joined an OU but its security service is absent from the delegated administrator’s inventory. Which two dependencies should the reviewer check?",
+    "o": [
+      "Regional enrollment and automatic enablement for new accounts",
+      "The service’s trusted access and delegated administrator configuration",
+      "The number of findings last week in a different enrolled Region",
+      "The retention period of an existing security dashboard",
+      "The frequency of cost allocation exports"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Organization membership alone does not guarantee that each integrated service and Region has been enabled and delegated.",
+    "domain": "governance",
+    "task": "6.1"
+  },
+  {
+    "q": "Pulling a container image works but the running application lacks its required data access. Which role should be reviewed?",
+    "o": [
+      "Task role",
+      "Systems Manager Patch Manager",
+      "Amazon Inspector",
+      "Bedrock Guardrails",
+      "EC2 Image Builder"
+    ],
+    "a": 0,
+    "e": "Task role. Supplies credentials for application code running in an ECS task. Limit it to the application’s resource needs.",
+    "domain": "infrastructure",
+    "task": "3.2",
+    "unscored": true
+  },
+  {
+    "q": "Which tool records security-pillar review answers and a workload improvement plan?",
+    "o": [
+      "AWS Config rule",
+      "AWS Audit Manager",
+      "AWS Well-Architected Tool",
+      "Remediation verification"
+    ],
+    "a": 2,
+    "e": "AWS Well-Architected Tool. Records workload review answers and improvement items, including gaps in security design.",
+    "domain": "governance",
+    "task": "6.3"
+  },
+  {
+    "q": "Which CloudWatch Logs feature converts matching denial records into metric observations?",
+    "o": [
+      "EventBridge rule",
+      "CloudWatch metric filter",
+      "GuardDuty",
+      "Security Hub CSPM aggregation"
+    ],
+    "a": 1,
+    "e": "CloudWatch metric filter. A matching event in a log group can increment a metric. An alarm evaluates metric periods and thresholds.",
+    "domain": "detection",
+    "task": "1.1"
+  },
+  {
+    "q": "Which role in an integrated service shifts supported central administration from the management account to a member security account?",
+    "o": [
+      "Delegated administrator",
+      "Centralized root access",
+      "Resource control policy",
+      "Service control policy"
+    ],
+    "a": 0,
+    "e": "Delegated administrator. A member account can manage an integrated security service for the organization within that service’s supported scope.",
+    "domain": "governance",
+    "task": "6.1"
+  },
+  {
+    "q": "An analyst wants source, destination and action for traffic at a network interface. Which source fits?",
+    "o": [
+      "Route 53 Resolver query logging",
+      "VPC Flow Logs",
+      "CloudTrail data events",
+      "Amazon Security Lake"
+    ],
+    "a": 1,
+    "e": "VPC Flow Logs. Capture network flow metadata such as endpoints and accept/reject decisions. Payloads and IAM identity are outside that record.",
+    "domain": "detection",
+    "task": "1.2"
+  },
+  {
+    "q": "The same template must install a role and alarm in 20 account–Region pairs. Which service can report success per target?",
+    "o": [
+      "AWS Firewall Manager",
+      "CloudFormation StackSets",
+      "Tag-based grouping",
+      "AWS Resource Access Manager"
+    ],
+    "a": 1,
+    "e": "CloudFormation StackSets. Deploys the same versioned infrastructure template to selected accounts and Regions and reports each target’s result.",
+    "domain": "governance",
+    "task": "6.2"
+  },
+  {
+    "q": "Which managed capability schedules fleet patching against an approved baseline?",
+    "o": [
+      "Task role",
+      "Bedrock Guardrails",
+      "EC2 Image Builder",
+      "Amazon Inspector",
+      "Systems Manager Patch Manager"
+    ],
+    "a": 4,
+    "e": "Systems Manager Patch Manager. Applies patch baselines to managed nodes and reports compliance. Stage work and validate service health.",
+    "domain": "infrastructure",
+    "task": "3.2"
+  },
+  {
+    "q": "Which identity store issues customer application tokens after sign-in?",
+    "o": [
+      "STS role session",
+      "Amazon Cognito user pool",
+      "IAM Identity Center",
+      "IAM Roles Anywhere",
+      "Web identity federation"
+    ],
+    "a": 1,
+    "e": "Amazon Cognito user pool. Provides customer sign-up and sign-in and issues identity tokens for applications.",
+    "domain": "identity",
+    "task": "4.1"
+  }
+]

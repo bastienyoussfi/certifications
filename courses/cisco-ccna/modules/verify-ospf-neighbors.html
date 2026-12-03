@@ -1,0 +1,28 @@
+<h2 id="task-3-4">Verify OSPFv2 neighbors and elections</h2>
+<p>The OSPF lecture examines designated and backup designated roles on broadcast segments.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Two fresh routers share an Ethernet segment in area 0. R1 has priority 10 and R2 priority 20. Both enter an election together. Which should become DR, and what if an existing DR was already present?</p>
+<details><summary>Check your reasoning</summary><p>On a broadcast network the highest eligible priority wins a fresh DR election, with router ID as the tie-breaker. OSPF does not preempt a healthy existing DR just because a higher-priority router joins.</p></details>
+<p><a href="https://www.youtube.com/watch?v=3ew26ujkiDI&amp;t=376s">Jeremy’s IT Lab · 6:16</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/56">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Area mismatch</dt><dd>Neighbors must agree on the area for the shared link. Check configuration and hello details on each end.</dd>
+<dt>Hello/dead timer mismatch</dt><dd>Neighbors on a common link must use compatible hello and dead intervals.</dd>
+<dt>OSPF priority</dt><dd>On a broadcast link, priority determines eligibility and preference in a new DR/BDR election. Zero makes the interface ineligible.</dd>
+<dt>Router ID</dt><dd>The 32-bit process identifier must be unique; it breaks fresh election ties between otherwise equally eligible candidates.</dd>
+<dt>Point-to-point network type</dt><dd>An OSPF point-to-point link does not require DR or BDR election.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-4-1">Compare network type, area, timers, router IDs and neighbor state with show ip ospf interface and show ip ospf neighbor.</li>
+<li id="skill-3-4-2">On an Ethernet segment, predict a fresh DR/BDR election including a priority-zero participant. Compare with a point-to-point link and with a router joining after election.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=3">Official objectives for this lesson</a></p>
+<h3>Enable single-area OSPF on a practice link</h3>
+<p>Two routers share an addressed Ethernet link. Use a unique router ID for each and configure both interfaces in the same area.</p>
+<pre><code>router ospf 10
+ router-id 192.0.2.1
+interface GigabitEthernet0/0
+ ip ospf 10 area 0</code></pre>
+<p>Use show ip ospf neighbor and show ip ospf interface on each router. The process number is locally significant. The area and hello parameters on the shared link must agree.</p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/choose-a-next-hop">Read the most specific matching route before comparing metrics</a></p>

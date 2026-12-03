@@ -1,0 +1,55 @@
+<h2 id="task-3-2">Choose an ingestion path with Snowflake Openflow</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A business system exposes changes through a supported Openflow connector. Another producer drops an hourly file. A third team wants a derived balance table refreshed within a target lag. Which part of the design should each service own?</p>
+<details><summary>Check your reasoning</summary><p>Use Openflow to connect the supported business system and move or transform data through a flow. Confirm source access, destination privileges, runtime reachability and connector-specific delivery behavior. Use Snowpipe for arriving staged files. Define a dynamic table for the derived balance when the query and refresh strategy support the requirement.</p></details>
+<p><a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=7361s">Watch the source lesson at 2:02:41</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Snowflake Openflow</dt><dd>Use a supported connector and flow runtime for integration with an external source or destination. Check deployment and connector requirements separately.</dd>
+<dt>Snowpipe</dt><dd>Load arriving staged files through a pipe using supported notification or submission mechanisms.</dd>
+<dt>Snowpipe Streaming</dt><dd>Send rows through a supported streaming interface without staging each batch as files.</dd>
+<dt>Stream</dt><dd>Expose changes relative to a tracked offset on a supported source. Transactional consumption determines offset advancement.</dd>
+<dt>Task</dt><dd>Run SQL or procedures on a defined schedule or supported trigger and structure dependent steps into a graph.</dd>
+<dt>Dynamic table</dt><dd>Declare the desired result with SQL and a target lag, and let Snowflake manage supported refreshes.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Openflow is built on Apache NiFi. Snowflake-hosted deployments run in Snowflake’s managed environment. Bring Your Own Cloud deployments use supported customer infrastructure and have different prerequisites. For a database change feed, verify snapshot boundaries, source position and behavior on replay. The lab models downstream reconciliation using these concepts.</p>
+<h3 id="openflow">Trace an Openflow deployment</h3>
+<p>Start with a source that has a supported connector and identify the initial snapshot and continuing changes it delivers. Choose a deployment model supported for the connector and cloud. Check network reachability from the runtime, authenticate the source and grant the destination identity only its required writes. Reconcile a small set of source keys with their destination rows before scheduling the full feed.</p>
+<p>To verify recovery, pause a test feed after one update, restart it from its documented position and compare inserts, updates and deletes. Inspect runtime and component status, errors and back pressure. Retain the source positions and affected keys with the acceptance record. Connector semantics determine which duplicates or ordering differences the destination must handle.</p>
+<p><a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=7622s">Openflow in the full recording at 2:07:02</a> · <a href="https://docs.snowflake.com/en/user-guide/data-integration/openflow/about">Current Snowflake Openflow availability</a></p>
+<p>The July guide lists Openflow under automated ingestion, conditional on global general availability. Snowflake documents general availability for commercial AWS, Azure and Google Cloud accounts. Include Openflow in exam preparation and verify connector-specific deployment support in the product documentation.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-2-1">Trace a staged file from arrival event to Snowpipe load history. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=7361s">Watch 2:02:41</a></li>
+<li id="skill-3-2-2">Choose Snowpipe Streaming for a compatible producer sending rows through channels. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=7584s">Watch 2:06:24</a></li>
+<li id="skill-3-2-3">Design a Snowflake Openflow connection from a supported source through a runtime to a governed destination. Verify permissions, source position and replay behavior. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=7622s">Watch 2:07:02</a></li>
+<li id="skill-3-2-4">Describe a dynamic table&#x27;s defining query, refresh compute and target lag. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=7971s">Watch 2:12:51</a></li>
+<li id="skill-3-2-5">Use a stream to select table changes for downstream transactional consumption. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=7759s">Watch 2:09:19</a></li>
+<li id="skill-3-2-6">Choose a scheduled or triggered task for a MERGE and inspect its execution history. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=7893s">Watch 2:11:33</a></li>
+</ol>
+<p><a href="https://publish-p93462-e887935.adobeaemcloud.com/content/dam/snowpro-sg/SnowProCoreStudyGuideC03.pdf#page=9">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Reconcile an Openflow change feed</h2>
+<p>An Openflow connector has delivered these fictional change events to a landing area. This Python exercise models the destination reconciliation step. The source contract supplies a strictly increasing version per key and a delete operation. Predict the outcome of replaying the delivery.</p>
+<pre><code>batch = [
+    (&quot;K1&quot;, 1, &quot;upsert&quot;, 12), (&quot;K2&quot;, 1, &quot;upsert&quot;, 7),
+    (&quot;K1&quot;, 2, &quot;upsert&quot;, 15), (&quot;K2&quot;, 3, &quot;delete&quot;, None),
+    (&quot;K2&quot;, 2, &quot;upsert&quot;, 8),
+]
+versions = {}
+balances = {}
+for delivery in (&quot;first&quot;, &quot;replay&quot;):
+    applied = 0
+    for key, version, operation, value in batch:
+        if version &lt;= versions.get(key, 0):
+            continue
+        if operation == &quot;delete&quot;:
+            balances.pop(key, None)
+        else:
+            balances[key] = value
+        versions[key] = version
+        applied += 1
+    print(delivery, &quot;applied&quot;, applied, &quot;balances&quot;, sorted(balances.items()))</code></pre>
+<details><summary>Check the result</summary><pre>first applied 4 balances [(&#x27;K1&#x27;, 15)]
+replay applied 0 balances [(&#x27;K1&#x27;, 15)]</pre><p>K2 retains version 3 after its deletion, which prevents version 2 from restoring an obsolete value. Append a legitimate K2 version 4 and rerun. A real implementation must persist the change and version together. Verify the selected Openflow connector’s source offsets, snapshot behavior, delete representation and restart procedure before choosing destination keys.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/incremental-loads">Load new and changed records safely</a></p>

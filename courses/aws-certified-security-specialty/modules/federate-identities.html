@@ -1,0 +1,29 @@
+<h2 id="task-4-1">Choose a temporary identity for each caller</h2>
+<p>Federate an employee directory, obtain temporary credentials for a customer application and investigate failed sign-in events.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A deployment job runs outside AWS and has an OIDC identity from its build system. A developer also needs console access through the corporate directory. Should they share a long-lived IAM user?</p>
+<details><summary>Check your reasoning</summary><p>Federate the job to a role that trusts its issuer and approved claims. Give the developer workforce access through IAM Identity Center and assigned permission sets. Log the resulting session identity so a reviewer can trace each action.</p></details>
+<p><a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=7441s">Cert Espresso · 2:04:01</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>IAM Identity Center</dt><dd>Connects workforce identities to account assignments and permission sets for centrally managed access.</dd>
+<dt>Web identity federation</dt><dd>A trusted OIDC token can be exchanged for short-lived role credentials under constrained trust conditions.</dd>
+<dt>Amazon Cognito user pool</dt><dd>Provides customer sign-up and sign-in and issues identity tokens for applications.</dd>
+<dt>IAM Roles Anywhere</dt><dd>Uses an eligible X.509 certificate and trust anchor to obtain temporary credentials for workloads outside AWS.</dd>
+<dt>STS role session</dt><dd>Temporary role credentials carry an expiration time. Refresh via the intended credential provider before expiry.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-1-1">Choose identities for a corporate employee, a customer and a workload outside AWS. Identify who verifies each identity and what is presented to AWS. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=7441s">Watch 2:04:01</a></li>
+<li id="skill-4-1-2">Map the external assertion or certificate to temporary credentials. Record the approved issuer, identity conditions, audience where applicable and maximum session duration. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=7572s">Watch 2:06:12</a></li>
+<li id="skill-4-1-3">Separate a failed sign-in, a rejected assume-role trust condition, an expired session and an authorization denial. Choose the appropriate identity or audit records for each. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=7711s">Watch 2:08:31</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain4.html">Official objectives for this lesson</a></p>
+<h3>Read an OIDC trust decision</h3>
+<p>A deployment role expects one issuer, an AWS STS audience and the release branch. Compare its conditions with the signed assertion.</p>
+<pre><code>Expected subject   repo:example/ledger:ref:refs/heads/release
+Observed subject   repo:example/ledger:ref:refs/heads/test
+Expected audience  sts.amazonaws.com
+Observed audience  sts.amazonaws.com</code></pre>
+<p>The subject mismatch explains a trust denial even when signature and audience checks pass. Use the intended branch or revise a legitimately changed trust design after review. Evaluate the session’s resource permissions only once assumption succeeds.</p>
+<p>Related lesson · <a href="/courses/aws-certified-devops-engineer-professional/modules/delegated-identity">Delegate access within enforceable limits</a></p>

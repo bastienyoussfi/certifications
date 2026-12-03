@@ -1,0 +1,27 @@
+<h2 id="task-1-2">Connect spend to the right billing account</h2>
+<p>Configure thresholds on actual or forecast spend and send a notification to email or Pub/Sub. A budget leaves services running.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A budget is $4,000. Recorded spend is $3,300 and the forecast is $4,500. Does crossing a 100% forecast threshold stop VMs?</p>
+<details><summary>Check your reasoning</summary><p>A forecast alert can notify the budget’s recipients while VMs keep running. Check the filter, threshold type and delivery channel before using the message in an operational response.</p></details>
+<p><a href="https://www.youtube.com/watch?v=UQ1NsnDG9Mk&amp;t=934s">Part 2 · 15:34</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Billing account link</dt><dd>A project charges usage to its linked billing account. Changing the link changes the destination of future charges.</dd>
+<dt>Actual-spend threshold</dt><dd>Actual thresholds compare accumulated cost with a fraction of the configured budget.</dd>
+<dt>Forecast threshold</dt><dd>A forecast threshold uses predicted period-end spending, so an alert can arrive before actual charges cross the threshold.</dd>
+<dt>BigQuery billing export</dt><dd>Export line items for historical analysis by project, SKU or label. Enable the export early and account for reporting latency.</dd>
+<dt>Pub/Sub budget notifications</dt><dd>Send budget updates to a topic for a subscriber to process. Implement changes separately and verify input and scope.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-2-1">Design billing accounts around payer responsibilities. Identify who can link a new project to the intended account.</li>
+<li id="skill-1-2-2">Calculate forecast and actual thresholds for a $2,400 budget and explain who receives each notification.</li>
+<li id="skill-1-2-3">Specify a billing export dataset, access policy and query grouped by project and service.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf#page=1">Official objectives for this lesson</a></p>
+<h3>Read a billing notification</h3>
+<p>A monthly budget is $2,500. An actual threshold is set to 80 percent and a forecast threshold to 100 percent.</p>
+<pre><code>Recorded cost       $1,950
+Period-end forecast $2,700</code></pre>
+<p>Actual spend is 78 percent. The forecast is 108 percent. The forecast condition can notify while the actual condition is below threshold. Billing ingestion and delivery have latency.</p>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/warehouse-grain">Keep order lines and returns at a declared grain</a></p>

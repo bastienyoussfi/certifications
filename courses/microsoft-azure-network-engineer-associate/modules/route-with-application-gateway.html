@@ -1,0 +1,29 @@
+<h2 id="task-3-2">Route web requests with Application Gateway</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A regional application sends /tickets to one service and /images to another. Users reach the TLS listener, but /tickets returns a gateway error after a backend certificate rotation. Which checks distinguish routing from backend health?</p>
+<details><summary>Check your reasoning</summary><p>Start at the listener and verify the host, port, frontend certificate and request-routing rule. Follow the path map into the selected backend pool and HTTP settings. Inspect backend health and probe status. With backend TLS, check trust, hostname and the endpoint’s certificate chain. A successful frontend handshake only validates the client-facing leg.</p></details>
+<p><a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6684s">Watch the source lesson at 1:51:24</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Listener</dt><dd>Bind a frontend address, port, protocol and applicable host or certificate information to receive a request. Separate listeners can serve distinct sites.</dd>
+<dt>Path-based routing rule</dt><dd>Connect a listener and path map to the correct backend pool and settings. Test default and explicit paths with representative hosts.</dd>
+<dt>Backend HTTP settings</dt><dd>Set the backend protocol, port and applicable host or TLS behavior for forwarded requests. Match the actual server’s expectations.</dd>
+<dt>Custom health probe</dt><dd>Specify a representative host, path and acceptable response conditions. Ensure the probe measures real readiness and matches the backend’s configuration.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>If /images remains healthy, compare the affected pool’s path, port and host header with its known health endpoint. Use rewrites only when the application expects changed paths or headers. For variable demand, configure a suitable v2 deployment with scale bounds and observe capacity during representative peaks.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-2-1">Extract hostnames, TLS requirements and regional backend paths from a web application brief. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6684s">Watch 1:51:24</a></li>
+<li id="skill-3-2-2">Choose the regional application that needs cookie affinity or path-based routing. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6684s">Watch 1:51:24</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6793s">Continue at 1:53:13</a></li>
+<li id="skill-3-2-3">Pick capacity limits for autoscaling and explain the minimum instances needed at steady load. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6702s">Watch 1:51:42</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6714s">Continue at 1:51:54</a></li>
+<li id="skill-3-2-4">Set a backend address type and membership for two application replicas. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6834s">Watch 1:53:54</a></li>
+<li id="skill-3-2-5">Specify a probe path, host header and accepted status range that represent readiness. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6861s">Watch 1:54:21</a></li>
+<li id="skill-3-2-6">Match listener hostname, frontend port and certificate to the public request. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6742s">Watch 1:52:22</a></li>
+<li id="skill-3-2-7">Draw the listener-to-backend mapping for a basic rule and a path-based rule. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6766s">Watch 1:52:46</a></li>
+<li id="skill-3-2-8">Set backend protocol, timeout, host header and affinity to match the origin. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6846s">Watch 1:54:06</a></li>
+<li id="skill-3-2-9">Verify the frontend certificate and the backend certificate chain and hostname independently. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6923s">Watch 1:55:23</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6935s">Continue at 1:55:35</a></li>
+<li id="skill-3-2-10">Choose a header or path rewrite and trace the request received by the backend. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6961s">Watch 1:56:01</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700#design-and-implement-azure-application-gateway">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/app-services">Configure App Service plans, slots and connectivity</a></p>

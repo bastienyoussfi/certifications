@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A web ACL filters CloudFront requests, yet the bucket is still public. What risk remains for the design owner to correct?",
+    "o": [
+      "All requests now require a short-lived root session",
+      "S3 is incapable of evaluating a bucket policy",
+      "The origin can serve objects outside the intended distribution path",
+      "CloudFront cannot use HTTPS with a web ACL"
+    ],
+    "a": 2,
+    "e": "Scope the origin policy and distribution identity independently from viewer-request filtering.",
+    "domain": "infrastructure",
+    "task": "3.1"
+  },
+  {
+    "q": "Which control can inspect HTTP request attributes at a supported regional or edge service?",
+    "o": [
+      "AWS WAF web ACL",
+      "AWS Shield Advanced",
+      "CloudFront Origin Access Control",
+      "Firewall Manager"
+    ],
+    "a": 0,
+    "e": "AWS WAF web ACL. Applies request-level rules to supported resources. Count mode and sampled requests help assess false positives before blocking.",
+    "domain": "infrastructure",
+    "task": "3.1"
+  },
+  {
+    "q": "Which subscription fits a requirement for advanced DDoS response support on eligible resources?",
+    "o": [
+      "AWS Shield Advanced",
+      "AWS WAF web ACL",
+      "CloudFront Origin Access Control",
+      "Firewall Manager"
+    ],
+    "a": 0,
+    "e": "AWS Shield Advanced. Adds managed DDoS protection capabilities for enrolled resources with specialized response features and visibility.",
+    "domain": "infrastructure",
+    "task": "3.1"
+  }
+]

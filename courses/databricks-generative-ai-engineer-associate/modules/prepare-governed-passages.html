@@ -1,0 +1,23 @@
+<h2 id="task-2-1">Prepare traceable passages from source documents</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A retrieval index contains hundreds of nearly identical pages titled “Operations Manual.” Search finds the footer repeatedly while the exception clause appears on a separate page. What should change before choosing a larger model?</p>
+<details><summary>Check your reasoning</summary><p>Compare the parser’s output with the rendered PDF. Separate repeated headers and footers from meaningful labels, preserve heading hierarchy and table units, and keep each exception linked to its rule. Preserve document, revision, location and access metadata in the governed chunk table.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=1297s">Watch the source lesson at 21:37</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Format-aware parsing</dt><dd>Choose a parser or OCR approach appropriate to source format and validate reading order, tables and lost characters.</dd>
+<dt>Boilerplate filtering</dt><dd>Remove repeated noninformative material after confirming it carries no meaningful conditions. Preserve source offsets or other citation metadata.</dd>
+<dt>Structure-aware chunking</dt><dd>Split at meaningful headings, clauses or units while respecting token budgets. Keep closely related exceptions and context together.</dd>
+<dt>Governed Delta chunk table</dt><dd>Persist stable keys, text, document revision, provenance and access metadata. Support refresh, deletion and reproducible evaluation.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Use a held-out question with an exception and a question whose answer appears in a table. Inspect the text and citations both after parsing and after chunking. If the evidence is absent at either stage, prompt tuning cannot restore it.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-1-1">Choose document chunk boundaries for manuals with conditional exceptions. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=1297s">Watch 21:37</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=1365s">Continue at 22:45</a><details><summary>Check your answer</summary><p>Preserve headings, clauses, neighboring exceptions and source IDs. Check the embedding model’s token limit and the generation context budget, then measure retrieval on questions that span a boundary.</p></details></li>
+<li id="skill-2-1-2">Repeated headers dominate search results. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=1083s">Watch 18:03</a><details><summary>Check your answer</summary><p>Remove verified boilerplate and navigation after parsing, while retaining headings, units and qualifying conditions. Recheck both the cleaned text and the cited source offsets.</p></details></li>
+<li id="skill-2-1-3">Select a Python parser for selectable PDFs, scans and HTML pages. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=1029s">Watch 17:09</a><details><summary>Check your answer</summary><p>Use a text-capable PDF parser such as pypdf for embedded text, an OCR pipeline for image-only pages and an HTML parser for structured pages. Verify tables, reading order and encoding on samples.</p></details></li>
+<li id="skill-2-1-4">Keep chunks traceable across document revisions. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=1509s">Watch 25:09</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=1534s">Continue at 25:34</a><details><summary>Check your answer</summary><p>Land originals, parse and normalize, split into stable chunk IDs, then persist text, document ID, version, location and access metadata in a governed Delta table. Plan how updates and deleted passages reach the index.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-gen-ai-associate-exam-guide-august-2026.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/data-sources">Data sources</a></p>

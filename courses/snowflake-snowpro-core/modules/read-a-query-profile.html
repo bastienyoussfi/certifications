@@ -1,0 +1,45 @@
+<h2 id="task-4-1">Use query evidence to explain a slowdown</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A dashboard now takes 80 seconds. History shows 50 seconds in an overload queue and 30 seconds executing. A different query has no queue time but generates millions more join rows than expected. Would the same adjustment solve both?</p>
+<details><summary>Check your reasoning</summary><p>For the first query, inspect concurrent workloads and whether to isolate or scale them. For the second, inspect join keys, uniqueness and operator row counts. Use Query Profile or Query Insights for evidence. Query attribution associates eligible compute with statements, while warehouse metering also reflects idle time.</p></details>
+<p><a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=9136s">Watch the source lesson at 2:32:16</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Overload queue time</dt><dd>Distinguish time spent waiting for execution capacity from time spent in query operators.</dd>
+<dt>Spill metrics</dt><dd>Inspect bytes spilled locally or remotely to identify operators under memory pressure.</dd>
+<dt>Partitions scanned</dt><dd>Compare scanned partitions with total partitions and the selectivity of the filter.</dd>
+<dt>Join output cardinality</dt><dd>Examine input and output row counts to find multiplication from duplicate keys or incomplete join conditions.</dd>
+<dt>Query attribution history</dt><dd>Examine compute attributed to individual queries and separate this from total warehouse spend.</dd>
+<dt>Query Insights</dt><dd>Use platform-generated observations about a statement as leads, then validate them against profile evidence.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Suppose 1,000 order lines join to a dimension with three rows per order key. The 3,000 output rows may overstate totals. Correct the data grain or join condition and rerun before increasing compute. Compare like-for-like query samples and retain the query IDs.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-1-1">Use Query Profile to match the largest operator cost to the intended work. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=9136s">Watch 2:32:16</a></li>
+<li id="skill-4-1-2">Treat a Query Insight as a hypothesis and identify the profile evidence that would confirm it. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=9160s">Watch 2:32:40</a></li>
+<li id="skill-4-1-3">Locate local and remote spill bytes and compare input size across runs. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=9169s">Watch 2:32:49</a></li>
+<li id="skill-4-1-4">Compare partitions scanned with total partitions for a representative selective predicate. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=9185s">Watch 2:33:05</a></li>
+<li id="skill-4-1-5">Explain a join whose output greatly exceeds the expected input grain and check key uniqueness. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=9237s">Watch 2:33:57</a></li>
+<li id="skill-4-1-6">Separate time spent queued from execution time using query history. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=9282s">Watch 2:34:42</a></li>
+<li id="skill-4-1-7">Use query attribution to assign eligible compute to query IDs while keeping idle warehouse cost separate. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=9346s">Watch 2:35:46</a></li>
+<li id="skill-4-1-8">Group workloads by concurrency, latency target and owner before assigning warehouses. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=9370s">Watch 2:36:10</a></li>
+</ol>
+<p><a href="https://publish-p93462-e887935.adobeaemcloud.com/content/dam/snowpro-sg/SnowProCoreStudyGuideC03.pdf#page=10">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Find which query lost time and why</h2>
+<p>Use synthetic query history and operator measurements. Calculate the queue share, partitions scanned and join expansion to choose a different next test for each query.</p>
+<pre><code>runs = [
+    (&quot;dashboard&quot;, 60, 15, 8, 200, 400, 400),
+    (&quot;date-filter&quot;, 0, 60, 180, 200, 320, 320),
+    (&quot;lookup-join&quot;, 1, 49, 15, 200, 300, 2400),
+]
+for name, queued, execution, scanned, total, expected, actual in runs:
+    queue_share = 100 * queued / (queued + execution)
+    scan_share = 100 * scanned / total
+    join_ratio = actual / expected
+    print(f&quot;{name}: queue {queue_share:.0f}%, scan {scan_share:.0f}%, &quot;
+          f&quot;join {join_ratio:.1f}x&quot;)</code></pre>
+<details><summary>Check the result</summary><pre>dashboard: queue 80%, scan 4%, join 1.0x
+date-filter: queue 0%, scan 90%, join 1.0x
+lookup-join: queue 2%, scan 8%, join 8.0x</pre><p>Inspect concurrency for dashboard. Check predicate selectivity and clustering for date-filter. For lookup-join, verify key uniqueness before resizing compute. Change expected output to reflect a documented one-to-many relationship and rerun. High expansion only signals a defect when it conflicts with the intended grain.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/tune-bottleneck">Optimize the measured bottleneck</a></p>

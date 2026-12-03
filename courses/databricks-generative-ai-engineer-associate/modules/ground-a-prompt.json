@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What should resolve an ambiguous product name before retrieving evidence?",
+    "o": [
+      "Application guardrails",
+      "Citation validation",
+      "Prompt specification",
+      "Context enrichment"
+    ],
+    "a": 3,
+    "e": "Context enrichment. Resolve trusted product, edition and intent fields and supply them to retrieval and prompt assembly. Handle missing fields explicitly.",
+    "domain": "development",
+    "task": "3.2"
+  },
+  {
+    "q": "Where should a user’s tool permissions be enforced?",
+    "o": [
+      "Context enrichment",
+      "Prompt specification",
+      "Citation validation",
+      "Application guardrails"
+    ],
+    "a": 3,
+    "e": "Application guardrails. Check scope, permissions, tool arguments and prohibited outputs in application logic. Use approved fallback behavior on failure.",
+    "domain": "development",
+    "task": "3.2"
+  },
+  {
+    "q": "What catches unsupported source identifiers in an otherwise valid JSON response?",
+    "o": [
+      "Application guardrails",
+      "Citation validation",
+      "Prompt specification",
+      "Context enrichment"
+    ],
+    "a": 1,
+    "e": "Citation validation. Check returned references against the allowed retrieved evidence and whether the passage supports the claim. Treat unresolved references as failures.",
+    "domain": "development",
+    "task": "3.2"
+  }
+]

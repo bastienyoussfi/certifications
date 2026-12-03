@@ -1,0 +1,26 @@
+<h2 id="task-5-3">Stage and verify a web application firewall policy</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A regional passenger portal is moving behind Application Gateway. A separate global portal enters through Front Door. The regional owner wants evidence of legitimate requests affected by a new managed rule. How should the policy be tested?</p>
+<details><summary>Check your reasoning</summary><p>Select the WAF offering and tier appropriate to the entry point. Associate a policy with the relevant gateway, listener, path or Front Door security policy and domains as supported. Begin with detection for a representative test window, capture rule IDs and affected legitimate transactions, and review the current managed rule set and any custom rules.</p></details>
+<p><a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9603s">Watch the source lesson at 2:40:03</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Detection mode</dt><dd>Evaluate and log matches without blocking solely because of WAF detection. Use this evidence to assess normal application behavior before enforcement.</dd>
+<dt>Prevention mode</dt><dd>Enforce applicable WAF rule actions on requests within the policy scope. Validate mode, rule action, priority and association before assuming a block.</dd>
+<dt>Policy association</dt><dd>Attach the policy to the supported gateway or Front Door scope that actually receives the request. Confirm the hostname and path are in scope.</dd>
+<dt>Scoped exclusion</dt><dd>Narrow a justified exception to the affected attribute and rules where supported. Retest the legitimate request and verify continued coverage for neighboring traffic.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Use the smallest justified exclusion or adjustment and rerun the normal transaction suite. After verifying the result, choose prevention where enforcement is intended and check the same requests again. An unassociated policy protects no entry point. Validate each hostname and path independently.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-3-1">List application endpoints and decide which WAF features each needs. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9603s">Watch 2:40:03</a></li>
+<li id="skill-5-3-2">Place the policy at the regional gateway or global edge according to the incoming request path. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9610s">Watch 2:40:10</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9637s">Continue at 2:40:37</a></li>
+<li id="skill-5-3-3">Interpret detection telemetry before deciding whether a rule is ready for prevention. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9652s">Watch 2:40:52</a></li>
+<li id="skill-5-3-4">Check which Front Door tier supports the intended managed and custom protections. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9629s">Watch 2:40:29</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9735s">Continue at 2:42:15</a></li>
+<li id="skill-5-3-5">Choose an Application Gateway managed ruleset and a narrow custom rule for an application-specific requirement. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9610s">Watch 2:40:10</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9735s">Continue at 2:42:15</a></li>
+<li id="skill-5-3-6">Specify mode, rule sets and the smallest justified exclusion using a known valid request. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9820s">Watch 2:43:40</a></li>
+<li id="skill-5-3-7">Identify the listener, gateway or Front Door security-policy association that makes the policy effective. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9828s">Watch 2:43:48</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9841s">Continue at 2:44:01</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700#design-and-implement-a-web-application-firewall-waf-deployment">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/monitoring-signals">Choose a signal and route an alert</a></p>

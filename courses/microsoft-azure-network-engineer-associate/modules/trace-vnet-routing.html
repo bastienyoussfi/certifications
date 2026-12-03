@@ -1,0 +1,64 @@
+<h2 id="task-1-3">Trace a packet through peering and routes</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Two spokes are separately peered to a hub. A team assumes that this makes the spokes mutually reachable through the hub. It also has a route to an inspection appliance on the wrong subnet. How would you test the design?</p>
+<details><summary>Check your reasoning</summary><p>Peering connects its two endpoints and is nontransitive. Identify the source NIC and inspect its effective routes for the destination. For a routed inspection design, associate the intended route table with the workload subnet, permit the required forwarded traffic and verify appliance forwarding. Follow the return decision separately. A route on the appliance subnet alone cannot tell the source which next hop to use.</p></details>
+<p><a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=1526s">Watch the source lesson at 25:26</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>User-defined route</dt><dd>Use a subnet-associated route table to direct matching destinations to an appropriate next hop. Verify effective routes on a source NIC and inspect return routing.</dd>
+<dt>Gateway transit</dt><dd>Advertise the hub gateway to a peered spoke and configure that spoke to use the remote gateway. Verify the supported topology and effective routes.</dd>
+<dt>Azure Route Server</dt><dd>Use BGP to exchange routes between supported virtual appliances and Azure’s routing infrastructure. The route server participates in the control plane.</dd>
+<dt>Azure NAT Gateway</dt><dd>Associate the NAT gateway with source subnets and public IP capacity to provide explicit outbound translation for supported traffic. Track SNAT use and available ports.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Gateway transit lets a spoke use a hub gateway with complementary peering settings. Azure Route Server exchanges BGP routes with compatible virtual appliances. NAT Gateway supplies outbound SNAT for an associated subnet when applicable. It does not create spoke-to-spoke transit.</p>
+<h3>Verify the chosen next hop in Azure</h3>
+<p>Open the source VM’s network interface and its effective routes. Record the destination prefix, route source, state and next hop. In Network Watcher, test the next hop for the same source and destination IP. An appliance next hop still needs forwarding, a suitable security policy and a working reverse path. Repeat from the destination side before changing any route.</p>
+<p><a href="https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview">Microsoft Learn · Azure route selection</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-3-1">Draw the two peering directions and mark where forwarded traffic, gateway transit and remote gateway use are required. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=1526s">Watch 25:26</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=1546s">Continue at 25:46</a></li>
+<li id="skill-1-3-2">Check both peering states and address spaces before testing a cross-VNet private IP. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=1483s">Watch 24:43</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=1531s">Continue at 25:31</a></li>
+<li id="skill-1-3-3">Create a proposed network group, connectivity configuration and regional deployment scope for three spokes. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=1604s">Watch 26:44</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=1690s">Continue at 28:10</a></li>
+<li id="skill-1-3-4">Compare two matching route prefixes and state the next hop selected for a sample destination. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=1847s">Watch 30:47</a></li>
+<li id="skill-1-3-5">Trace the source NIC to its subnet and the subnet’s route table association. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=1882s">Watch 31:22</a></li>
+<li id="skill-1-3-6">Identify the default route that would direct eligible internet-bound traffic through the branch and plan the return path. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=1906s">Watch 31:46</a></li>
+<li id="skill-1-3-7">Compare the NIC’s effective routes with Network Watcher’s next hop result for one address. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=1978s">Watch 32:58</a></li>
+<li id="skill-1-3-8">Sketch the BGP sessions between a network appliance and Route Server and record an expected advertised prefix. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=2066s">Watch 34:26</a></li>
+<li id="skill-1-3-9">Decide which workload subnets require a predictable outbound IP and which paths would bypass NAT Gateway. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=894s">Watch 14:54</a></li>
+<li id="skill-1-3-10">Estimate concurrent outbound connections, plan public IP capacity and list each subnet association. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=900s">Watch 15:00</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=946s">Continue at 15:46</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700#design-and-implement-vnet-connectivity-and-routing">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Predict the effective next hop</h2>
+<p>Use Python 3 to compare candidate routes from a workload subnet to a depot. Predict each result before running the script. The example uses ordinary unicast prefixes and supplied route states. Azure also has platform-preferred routes, including service endpoint routes, outside this exercise.</p>
+<pre><code>from ipaddress import ip_address, ip_network
+
+# Prefix, source, next hop, available
+routes = [
+    (&quot;0.0.0.0/0&quot;, &quot;system&quot;, &quot;Internet&quot;, True),
+    (&quot;10.40.0.0/16&quot;, &quot;BGP&quot;, &quot;branch gateway&quot;, True),
+    (&quot;10.40.0.0/16&quot;, &quot;user&quot;, &quot;hub appliance&quot;, True),
+    (&quot;10.40.8.0/24&quot;, &quot;BGP&quot;, &quot;branch gateway&quot;, True),
+    (&quot;10.40.8.64/26&quot;, &quot;user&quot;, &quot;retired appliance&quot;, False),
+]
+preference = {&quot;system&quot;: 0, &quot;BGP&quot;: 1, &quot;user&quot;: 2}
+
+def next_hop(destination, candidates):
+    address = ip_address(destination)
+    matches = []
+    for prefix, source, hop, available in candidates:
+        network = ip_network(prefix)
+        if available and address in network:
+            matches.append((network.prefixlen, preference[source], hop))
+    return max(matches)[2] if matches else &quot;no matching route&quot;
+
+for destination in [&quot;10.40.7.7&quot;, &quot;10.40.8.90&quot;, &quot;203.0.113.8&quot;]:
+    print(destination, next_hop(destination, routes))
+
+without_user = [route for route in routes if route[1] != &quot;user&quot;]
+print(&quot;without user routes:&quot;, next_hop(&quot;10.40.7.7&quot;, without_user))</code></pre>
+<details><summary>Check the result</summary><pre>10.40.7.7 hub appliance
+10.40.8.90 branch gateway
+203.0.113.8 Internet
+without user routes: branch gateway</pre><p>An equal-length user route wins for 10.40.7.7. The longer available /24 wins for 10.40.8.90. The inactive /26 cannot carry traffic. In Azure, compare the effective routes and next hop on the source NIC, then check the return path separately. Change the /24 availability to False and predict the second line.</p></details>
+<p>Related lesson · <a href="/courses/cisco-ccna/modules/select-forwarding-path">Select the longest matching route</a></p>

@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A verified dealer requests a different dealer’s invoice. What check must the lookup apply?",
+    "o": [
+      "Dedicated agent user",
+      "Flow execution context",
+      "Logged-in user",
+      "Verified customer record filter"
+    ],
+    "a": 3,
+    "e": "Verified customer record filter. Bind a trusted verified identity to an ownership check in the record operation. Reject missing identities and records belonging to another customer.",
+    "domain": "agents",
+    "task": "3.3"
+  },
+  {
+    "q": "On an unauthenticated service channel, which configured identity needs permission to invoke the lookup?",
+    "o": [
+      "Verified customer record filter",
+      "Channel connection and routing",
+      "Dedicated agent user",
+      "Logged-in user"
+    ],
+    "a": 2,
+    "e": "Dedicated agent user. On an unauthenticated service channel the configured agent user needs minimum necessary object, field and action access. Also scope individual customer requests to their verified records.",
+    "domain": "agents",
+    "task": "3.3"
+  },
+  {
+    "q": "What should be inspected if the called automation appears to have different record access from its caller?",
+    "o": [
+      "Logged-in user",
+      "Flow execution context",
+      "Channel connection and routing",
+      "Verified customer record filter"
+    ],
+    "a": 1,
+    "e": "Flow execution context. Inspect the run mode and record and field checks in the invoked automation. A flow can have different effective privileges from its caller.",
+    "domain": "agents",
+    "task": "3.3"
+  }
+]

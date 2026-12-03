@@ -1,0 +1,133 @@
+{
+  "label": "Professional ML Engineer",
+  "published": "2026-12-03",
+  "summary": "Prepare for Professional ML Engineer through three worked decisions, offline practice and a timed review.",
+  "introduction": "Follow a grocery delivery team from a demand forecast in BigQuery to online delivery estimates. Trace which data each prediction could use, what it costs to serve and when a production alert justifies a new model.",
+  "startingPoint": "Try a decision in an unfamiliar domain. Check the worked case, then use its timestamp to investigate the deciding constraint.",
+  "schedule": "Google lists 50–60 multiple-choice questions and two hours for the standard certification exam. Each local practice paper has 55 original single-answer questions and a 120-minute timer. All 55 count toward the practice result.",
+  "resources": "The publisher’s complete English caption track contains 2,458 timed passages in the 2:40:35 recording. The chapter index runs through the closing practice session. Each skill exercise links to its spoken explanation. Cases, lab data and assessment questions are original.",
+  "review": "Group missed items by objective. Rework the decision under a changed constraint before attempting the second paper.",
+  "practiceIntro": "Work through these Professional ML Engineer scenarios, then change one assumption and check whether your decision still holds.",
+  "steps": [
+    {
+      "module": "build-point-in-time-features",
+      "title": "Build point-in-time features that teams can share",
+      "body": "Write down the prediction time and the first time each source value was available."
+    },
+    {
+      "module": "release-a-model-version",
+      "title": "Release a model version safely",
+      "body": "Compare the candidate with the champion on the same traffic and label window."
+    },
+    {
+      "module": "diagnose-model-drift",
+      "title": "Diagnose drift and evaluate generated answers",
+      "body": "Distinguish observations available immediately from quality measurements that require mature labels."
+    }
+  ],
+  "cases": [
+    {
+      "module": "build-point-in-time-features",
+      "topic": "Build point-in-time features that teams can share",
+      "question": "A replacement value for Monday sales arrived on Wednesday. Which value may a Tuesday training example use?",
+      "options": [
+        "The Wednesday correction",
+        "The latest value available as of Tuesday",
+        "The largest value seen that week"
+      ],
+      "answer": 1,
+      "reason": "A training row should use only information the service could access when it made that prediction.",
+      "variant": "If the correction was already available Monday night, the eligible value changes.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "release-a-model-version",
+      "topic": "Release a model version safely",
+      "question": "The candidate wins offline. How can the team limit exposure while measuring live tail latency?",
+      "options": [
+        "Send all requests to the candidate",
+        "Delete the current model",
+        "Route a small traffic share to a versioned candidate"
+      ],
+      "answer": 2,
+      "reason": "A canary limits exposure and keeps a known version ready while latency and error rates are observed.",
+      "variant": "A long-term experiment on customer outcomes also needs consistent random assignment.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "diagnose-model-drift",
+      "topic": "Diagnose drift and evaluate generated answers",
+      "question": "Demand forecasts are stable but product mix is changing. Which comparison can be made before actual sales arrive?",
+      "options": [
+        "Serving feature distributions over successive windows",
+        "Forecast errors on the new predictions",
+        "Quarterly revenue impact caused by the model"
+      ],
+      "answer": 0,
+      "reason": "Feature distributions use serving inputs alone. Forecast errors require actuals joined to the original predictions.",
+      "variant": "When actuals arrive, compare errors by store and promotion status over matched windows.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-03",
+    "reviewed": "2026-12-03",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "Professional ML Engineer exam format and domain weights",
+    "summary": "Google lists 50–60 multiple-choice questions and two hours for the standard certification exam. Each local practice paper has 55 original single-answer questions and a 120-minute timer. All 55 count toward the practice result.",
+    "heading": "Apply the Professional ML Engineer objectives",
+    "intro": "Follow a grocery delivery team from a demand forecast in BigQuery to online delivery estimates. Trace which data each prediction could use, what it costs to serve and when a production alert justifies a new model.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is a Professional ML Engineer practice exam?",
+        "answer": "Google lists 50–60 multiple-choice questions and two hours for the standard certification exam. Each local practice paper has 55 original single-answer questions and a 120-minute timer. All 55 count toward the practice result.",
+        "sourceLabel": "Provider credential",
+        "url": "https://cloud.google.com/learn/certification/machine-learning-engineer"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the Professional ML Engineer domains weighted?",
+        "answer": "Google gives approximate weights of Architect low-code AI solutions 13%, Manage data and models across teams 16%, Scale prototypes into ML models 21%, Serve and scale models 20%, Automate and orchestrate ML pipelines 18%, Monitor AI solutions 13%. Each local paper allocates 7, 9, 11, 11, 10, 7 scored questions across these domains in that order.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf"
+      }
+    ],
+    "steps": [
+      {
+        "module": "build-point-in-time-features",
+        "heading": "Build point-in-time features that teams can share",
+        "body": "Write down the prediction time and the first time each source value was available."
+      },
+      {
+        "module": "release-a-model-version",
+        "heading": "Release a model version safely",
+        "body": "Compare the candidate with the champion on the same traffic and label window."
+      },
+      {
+        "module": "diagnose-model-drift",
+        "heading": "Diagnose drift and evaluate generated answers",
+        "body": "Distinguish observations available immediately from quality measurements that require mature labels."
+      }
+    ],
+    "worked": {
+      "title": "Build point-in-time features that teams can share",
+      "prompt": "A replacement value for Monday sales arrived on Wednesday. Which value may a Tuesday training example use?",
+      "answer": "A training row should use only information the service could access when it made that prediction."
+    }
+  }
+}

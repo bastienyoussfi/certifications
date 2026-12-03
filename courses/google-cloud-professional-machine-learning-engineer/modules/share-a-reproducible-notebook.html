@@ -1,0 +1,22 @@
+<h2 id="task-2-2">Share a reproducible notebook</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Two analysts open the same notebook. One cannot read the training table and the other imports a different framework version. What must be made reproducible?</p>
+<details><summary>Check your reasoning</summary><p>Write down which principal runs the code and grant its service account the minimum access to the approved dataset. Check network reachability separately. Pin the runtime image, framework versions and accelerator requirements. Restart with a fresh kernel and run all cells before sharing the result.</p></details>
+<p><a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=2672s">Watch the source lesson at 44:32</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Execution identity</dt><dd>Audit the service account used by the runtime. Grant narrow permissions on required data and endpoints and control who can act as that identity.</dd>
+<dt>Pinned runtime</dt><dd>Record the image, framework and dependency versions, then replay from a clean kernel. A saved output cell does not establish reproducibility.</dd>
+<dt>Private connectivity</dt><dd>Constrain runtime network paths and configure access to required Google APIs or private endpoints. IAM and connectivity are separate checks.</dd>
+<dt>Matched prototype inputs</dt><dd>Compare hosted and self-deployed candidates on the same representative prompts, output rubric and latency measurements.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>In Workbench or Colab Enterprise, workspace sharing and the execution identity have different effects. Test with a second analyst using their intended permissions. Prototype a hosted Gemini call and a Model Garden candidate with the same evaluation inputs and record the serving mode each requires.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-2-1">List notebook authors, runtime service accounts, dataset permissions and network paths separately. Test read access under the identity the code uses. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=2672s">Watch 44:32</a></li>
+<li id="skill-2-2-2">Pin a runtime image, Python framework version and accelerator requirement, restart a clean notebook and rerun the model prototype. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=2589s">Watch 43:09</a></li>
+<li id="skill-2-2-3">Run the same input set through a hosted Gemini prototype and a compatible open Model Garden model. Record cost, latency, output and deployment assumptions. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=2749s">Watch 45:49</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf#page=2">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/scope-data-access">Separate the right to run a query from the right to read data</a></p>

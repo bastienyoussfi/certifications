@@ -1,0 +1,26 @@
+<h2 id="task-3-2">Debug and tune a training job</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A managed training run fails after the first large group of videos is decoded. A separate completed run overfits. Would hyperparameter tuning solve both problems?</p>
+<details><summary>Check your reasoning</summary><p>Inspect job and worker logs and resource metrics around the failure. Check object availability, decoding, batch size and memory on the failing worker. Use versioned Cloud Storage manifests or BigQuery snapshots with a known split. For the completed run, compare training and validation curves before choosing regularization or tuning.</p></details>
+<p><a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=4061s">Watch the source lesson at 1:07:41</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Versioned ingestion manifest</dt><dd>Record exact source objects or snapshots, checksums or generations, schemas and split assignment. Validate the manifest before training.</dd>
+<dt>Custom training container</dt><dd>Package runtime dependencies and the training entry point, then configure the job to save model artifacts to durable storage.</dd>
+<dt>Failure diagnosis from logs</dt><dd>Find the first failing worker and correlate its error with resource use, permissions and input records. Reproduce on a small shard.</dd>
+<dt>Hyperparameter search</dt><dd>Define the validation objective, ranges and trial budget. Compare completed trials on the same split and reserve a final holdout.</dd>
+<dt>Supervised foundation-model tuning</dt><dd>Use representative curated input/output pairs for stable task behavior where prompting falls short. Evaluate on unseen cases and monitor regression.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Use managed AutoML or Tabular Workflows for supported structured problems. Use a custom container for a specialized training environment, or Kubeflow on GKE when team-operated infrastructure is required. Test supervised foundation-model tuning on consistent examples after establishing a prompt baseline. Keep final evaluation data out of tuning.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-2-1">Store versioned tables, text, speech, image and video assets with a stable manifest. Verify the split keeps repeated observations of one entity together when needed. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=4061s">Watch 1:07:41</a></li>
+<li id="skill-3-2-2">Plan ingestion from an external order database and a media object store. Check retries, keys, freshness and the reconciliation count before training. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=4095s">Watch 1:08:15</a></li>
+<li id="skill-3-2-3">Compare a custom SDK job or container, managed AutoML or Tabular Workflows and Kubeflow on GKE. Choose based on training code, infrastructure ownership and integration needs. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=4174s">Watch 1:09:34</a> · <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=4269s">Continue at 1:11:09</a></li>
+<li id="skill-3-2-4">Trace the earliest worker error in a failed training run. Distinguish a missing object, denied read and out-of-memory process using logs and measurements. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=4406s">Watch 1:13:26</a></li>
+<li id="skill-3-2-5">Define an objective, parameter ranges, trial budget, validation split and stopping rule. Keep the final test set separate from trial selection. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=4450s">Watch 1:14:10</a></li>
+<li id="skill-3-2-6">Test a prompt baseline before supervised tuning. Identify the paired examples, held-out behaviors and regression checks needed to justify a tuned foundation model. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=4530s">Watch 1:15:30</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/plan-sources-and-sinks">Start pipeline design with the consumer’s deadline</a></p>

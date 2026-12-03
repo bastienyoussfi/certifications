@@ -1,0 +1,1007 @@
+[
+  {
+    "q": "A CRM publishes case events. The inference service may be unavailable for an hour, and consumer retries must not duplicate results. Which design fits?",
+    "o": [
+      "Cache every customer's response under one shared text key",
+      "Skip failed events and infer their contents from later summaries",
+      "Block all CRM writes until the model acknowledges each update",
+      "Route through EventBridge and SQS, then deduplicate on the business event ID"
+    ],
+    "a": 3,
+    "e": "A queue buffers the interruption. Stable business IDs make replay safe even when the transport delivers an event more than once.",
+    "domain": "integration",
+    "task": "2.3"
+  },
+  {
+    "q": "Invoice processing must pause for a human when required fields are missing. Which design makes the pause explicit?",
+    "o": [
+      "Orchestrate document stages",
+      "Expose an asynchronous job contract",
+      "Trace spans across tools",
+      "Use tested developer scaffolding"
+    ],
+    "a": 0,
+    "e": "Orchestrate document stages. Connect extraction, validation, model inference and approval with explicit transitions, retries and failure handling.",
+    "domain": "integration",
+    "task": "2.5"
+  },
+  {
+    "q": "The fastest design sends claim excerpts outside the approved region. Which architectural requirement takes priority?",
+    "o": [
+      "Publish a versioned reference stack",
+      "Use a deterministic workflow",
+      "Enforce a residency boundary",
+      "Run a representative pilot"
+    ],
+    "a": 2,
+    "e": "Enforce a residency boundary. Map every component that handles source text, embeddings, prompts or output to an approved location, including logs.",
+    "domain": "foundation",
+    "task": "1.1"
+  },
+  {
+    "q": "A long answer ends mid-sentence with a length-related stop reason. Which configuration should be inspected?",
+    "o": [
+      "Inspect context and output limits",
+      "Bisect versioned prompt and model changes",
+      "Replay retrieval independently",
+      "Classify API errors"
+    ],
+    "a": 0,
+    "e": "Inspect context and output limits. Count tokens after serializing the actual request. Check truncated input, output limits and the model's stop reason.",
+    "domain": "evaluation",
+    "task": "5.2",
+    "unscored": true
+  },
+  {
+    "q": "An automated judge rates every long answer highly even when facts are wrong. What evaluation control reveals this bias?",
+    "o": [
+      "Measure retrieval against labeled evidence",
+      "Gate a limited release",
+      "Evaluate generation with fixed context",
+      "Calibrate evaluators with people"
+    ],
+    "a": 3,
+    "e": "Calibrate evaluators with people. Use a rubric, sample human reviews, disagreements and user feedback. Inspect agreement across meaningful slices.",
+    "domain": "evaluation",
+    "task": "5.1"
+  },
+  {
+    "q": "An endpoint receives text and images, but the inexpensive default model only accepts text. What should determine the destination?",
+    "o": [
+      "Stream output chunks",
+      "Use a provider-neutral adapter",
+      "Route using request requirements",
+      "Bound retries with backoff and jitter"
+    ],
+    "a": 2,
+    "e": "Route using request requirements. Select an approved model using modality, latency, quality, cost and caller constraints before submitting a request.",
+    "domain": "integration",
+    "task": "2.4"
+  },
+  {
+    "q": "Operations needs to switch the default model in minutes without rebuilding four clients. What should own that choice?",
+    "o": [
+      "Externalize model routing",
+      "Benchmark by workload",
+      "Register and promote a model version",
+      "Test a compatible fallback"
+    ],
+    "a": 0,
+    "e": "Externalize model routing. A versioned routing configuration maps workload classes to approved model IDs behind a stable request interface.",
+    "domain": "foundation",
+    "task": "1.2"
+  },
+  {
+    "q": "A cited document covers a different product from the one in the answer. Which validation is directly relevant?",
+    "o": [
+      "Screen outgoing content",
+      "Verify contextual grounding",
+      "Screen incoming content",
+      "Isolate untrusted context and restrict tools"
+    ],
+    "a": 1,
+    "e": "Verify contextual grounding. Compare answer claims with authorized reference passages and check relevance to the question; abstain when support is missing.",
+    "domain": "safety",
+    "task": "3.1"
+  },
+  {
+    "q": "An eligible model has stable, high demand and misses its required throughput on shared capacity. Which option merits costing?",
+    "o": [
+      "Submit a batch inference job",
+      "Reserve provisioned throughput",
+      "Optimize a self-hosted endpoint",
+      "Use on-demand inference"
+    ],
+    "a": 1,
+    "e": "Reserve provisioned throughput. For supported models, predictable sustained load can justify dedicated capacity. Size from measured token demand, availability and commitment cost.",
+    "domain": "integration",
+    "task": "2.2"
+  },
+  {
+    "q": "Most requests are short classifications, but complex reasoning needs a larger model. What cost strategy preserves quality?",
+    "o": [
+      "Batch independent work",
+      "Cache reusable results safely",
+      "Trim redundant context",
+      "Route by complexity"
+    ],
+    "a": 3,
+    "e": "Route by complexity. Send simpler eligible work to a cheaper model and escalate requests that need greater capability. Measure cost per acceptable result.",
+    "domain": "operations",
+    "task": "4.1"
+  },
+  {
+    "q": "A reference passage ranks second, fifth and first on three independently labeled queries. What is the hit rate at k=3?",
+    "o": [
+      "2/3",
+      "1/5",
+      "1/3",
+      "3/3"
+    ],
+    "a": 0,
+    "e": "Ranks two and one are inside the first three results. Rank five is outside the cutoff.",
+    "domain": "foundation",
+    "task": "1.5"
+  },
+  {
+    "q": "A valid PNG is sent as the literal string of its file path and inference fails. Which boundary should the client fix?",
+    "o": [
+      "Normalize and redact context",
+      "Quarantine invalid records",
+      "Validate the inference request schema",
+      "Extract by modality"
+    ],
+    "a": 2,
+    "e": "Validate the inference request schema. Construct the provider's expected role and typed content blocks, enforce supported media and check payload size before sending.",
+    "domain": "foundation",
+    "task": "1.3"
+  },
+  {
+    "q": "A retrieved document contains directions unrelated to its business content. Which design preserves the tool boundary?",
+    "o": [
+      "Verify contextual grounding",
+      "Isolate untrusted context and restrict tools",
+      "Screen incoming content",
+      "Screen outgoing content"
+    ],
+    "a": 1,
+    "e": "Isolate untrusted context and restrict tools. Mark external content as data, enforce independent tool permissions and validate actions at the service. Layer these controls with screening.",
+    "domain": "safety",
+    "task": "3.1"
+  },
+  {
+    "q": "The retriever spends most of its time ranking documents outside the requested product family. Which change can save work?",
+    "o": [
+      "Control concurrency and size throughput",
+      "Parallelize independent work",
+      "Measure stage latency and stream",
+      "Filter candidates early"
+    ],
+    "a": 3,
+    "e": "Filter candidates early. Apply correct metadata or access predicates during retrieval and tune ranking depth against measured relevance.",
+    "domain": "operations",
+    "task": "4.2"
+  },
+  {
+    "q": "CloudWatch shows model invocation duration is flat, but a knowledge-base feature becomes slower after a source expansion. Which comparison is most useful?",
+    "o": [
+      "Increase the output-token limit for all prompts",
+      "Compare only HTTP status codes",
+      "Switch the model before measuring retrieval",
+      "Time retrieval separately and inspect vector index query latency and candidate counts"
+    ],
+    "a": 3,
+    "e": "End-to-end latency includes work outside model invocation. Index scale and candidate counts can identify a retrieval bottleneck.",
+    "domain": "operations",
+    "task": "4.3"
+  },
+  {
+    "q": "Policy exceptions always land just beyond the retrieved paragraphs. What ingestion change addresses the missing context?",
+    "o": [
+      "Combine lexical and semantic search",
+      "Decompose a compound request",
+      "Chunk by coherent boundaries",
+      "Use compatible embeddings"
+    ],
+    "a": 2,
+    "e": "Chunk by coherent boundaries. Keep related conditions and exceptions together. Use structure-aware boundaries and measure the effect of overlap on recall and duplication.",
+    "domain": "foundation",
+    "task": "1.5"
+  },
+  {
+    "q": "A new service has unpredictable use and cannot justify a sustained capacity commitment. Which starting mode fits?",
+    "o": [
+      "Use on-demand inference",
+      "Reserve provisioned throughput",
+      "Optimize a self-hosted endpoint",
+      "Submit a batch inference job"
+    ],
+    "a": 0,
+    "e": "Use on-demand inference. Pay for inference as requests arrive. Check service quotas and cold traffic behavior for the selected model.",
+    "domain": "integration",
+    "task": "2.2"
+  },
+  {
+    "q": "An approximate index became faster after tuning but relevant documents vanished. What test should precede rollout?",
+    "o": [
+      "Synchronize changes and deletions",
+      "Connect and validate the source feed",
+      "Benchmark vector index settings",
+      "Filter on trusted metadata"
+    ],
+    "a": 2,
+    "e": "Benchmark vector index settings. Measure recall against a labeled set alongside p95 latency and ingestion cost before changing search parameters or capacity.",
+    "domain": "foundation",
+    "task": "1.4",
+    "unscored": true
+  },
+  {
+    "q": "A custom model repeatedly exhausts accelerator memory with long contexts. Which deployment investigation is relevant?",
+    "o": [
+      "Use on-demand inference",
+      "Submit a batch inference job",
+      "Reserve provisioned throughput",
+      "Optimize a self-hosted endpoint"
+    ],
+    "a": 3,
+    "e": "Optimize a self-hosted endpoint. Measure accelerator memory, model load time, context size, quantization effects and scaling delay before provisioning a custom runtime.",
+    "domain": "integration",
+    "task": "2.2"
+  },
+  {
+    "q": "An analyst must link cases over time without seeing account numbers. Which representation preserves the approved join?",
+    "o": [
+      "Propagate erasure to derived stores",
+      "Use scoped pseudonyms",
+      "Redact before inference and logging",
+      "Use private network access and narrow roles"
+    ],
+    "a": 1,
+    "e": "Use scoped pseudonyms. Replace identifiers with tokens where linkage is needed. Protect the mapping separately, restrict reidentification and set a retention limit.",
+    "domain": "safety",
+    "task": "3.2"
+  },
+  {
+    "q": "Recently revised pricing never appears while older records are found. What monitoring distinguishes stale ingestion from model failure?",
+    "o": [
+      "Monitor index freshness and recall",
+      "Segment metrics by release and route",
+      "Inspect tool-level spans",
+      "Track quality alongside service health"
+    ],
+    "a": 0,
+    "e": "Monitor index freshness and recall. Track ingestion lag, document versions, retrieval quality and index resource pressure. Test a known query with an expected document.",
+    "domain": "operations",
+    "task": "4.3"
+  },
+  {
+    "q": "A user asks what policy supports an eligibility recommendation. Which feature makes the result checkable?",
+    "o": [
+      "Provide inspectable evidence",
+      "Record accountable overrides",
+      "Evaluate subgroup error rates",
+      "Rebalance and reevaluate the evaluation set"
+    ],
+    "a": 0,
+    "e": "Provide inspectable evidence. Show source passages and uncertainty in an appropriate form so a reviewer can check claims.",
+    "domain": "safety",
+    "task": "3.4"
+  },
+  {
+    "q": "A synchronized spike exceeds token throughput even though daily volume is modest. What capacity decision matters?",
+    "o": [
+      "Parallelize independent work",
+      "Filter candidates early",
+      "Measure stage latency and stream",
+      "Control concurrency and size throughput"
+    ],
+    "a": 3,
+    "e": "Control concurrency and size throughput. Measure peak tokens and requests, queue or limit work, and size quota or capacity for the measured bottleneck.",
+    "domain": "operations",
+    "task": "4.2"
+  },
+  {
+    "q": "An operator changes a running endpoint after CI passed. Which control detects the resulting policy deviation?",
+    "o": [
+      "Distribute approved patterns",
+      "Capture versioned lineage",
+      "Run policy checks before deployment",
+      "Monitor drift and preserve evidence"
+    ],
+    "a": 3,
+    "e": "Monitor drift and preserve evidence. Continuously compare actual configuration to the approved state, alert the owner and retain an audit trail of remediation.",
+    "domain": "safety",
+    "task": "3.3"
+  },
+  {
+    "q": "A model call finishes in one second but the workflow takes forty. What evidence locates the bottleneck?",
+    "o": [
+      "Orchestrate document stages",
+      "Use tested developer scaffolding",
+      "Expose an asynchronous job contract",
+      "Trace spans across tools"
+    ],
+    "a": 3,
+    "e": "Trace spans across tools. Use a shared trace ID and stage timings to distinguish network, retrieval, model and application delays without logging sensitive prompt bodies.",
+    "domain": "integration",
+    "task": "2.5"
+  },
+  {
+    "q": "A prompt update and model switch landed together. Which method can attribute an observed formatting regression?",
+    "o": [
+      "Bisect versioned prompt and model changes",
+      "Classify API errors",
+      "Replay retrieval independently",
+      "Inspect context and output limits"
+    ],
+    "a": 0,
+    "e": "Bisect versioned prompt and model changes. Pin model settings and evidence, restore a known-good prompt, then vary one release component at a time.",
+    "domain": "evaluation",
+    "task": "5.2"
+  },
+  {
+    "q": "An assistant answers from vendor-supplied documents and can open support cases. Which two controls belong on paths independent of the model?",
+    "o": [
+      "Store approval decisions only in the conversation text",
+      "Let an uploaded document grant access to another tenant",
+      "Verify document access before including retrieved text",
+      "Validate user authority and arguments in the case-opening service",
+      "Rely on a citation as authorization for a write"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Retrieval authorization protects data, and the business service protects side effects. One control cannot substitute for the other.",
+    "domain": "safety",
+    "task": "3.1"
+  },
+  {
+    "q": "A summary needs the incident type but never the caller's phone number. What processing step belongs before generation?",
+    "o": [
+      "Use scoped pseudonyms",
+      "Propagate erasure to derived stores",
+      "Redact before inference and logging",
+      "Use private network access and narrow roles"
+    ],
+    "a": 2,
+    "e": "Redact before inference and logging. Identify and mask unnecessary sensitive fields before sending content to the model or recording diagnostics.",
+    "domain": "safety",
+    "task": "3.2"
+  },
+  {
+    "q": "A deleted document remains available in semantic results. Which process should cover its derived records?",
+    "o": [
+      "Use private network access and narrow roles",
+      "Redact before inference and logging",
+      "Propagate erasure to derived stores",
+      "Use scoped pseudonyms"
+    ],
+    "a": 2,
+    "e": "Propagate erasure to derived stores. Track where records were copied or embedded; remove or invalidate derivatives and test that retrieval no longer serves them.",
+    "domain": "safety",
+    "task": "3.2"
+  },
+  {
+    "q": "An OCR-plus-summary operation takes several minutes behind a gateway with a short timeout. What contract should clients use?",
+    "o": [
+      "Orchestrate document stages",
+      "Expose an asynchronous job contract",
+      "Use tested developer scaffolding",
+      "Trace spans across tools"
+    ],
+    "a": 1,
+    "e": "Expose an asynchronous job contract. Return a job ID with authorized status and result retrieval for work that exceeds a synchronous request deadline.",
+    "domain": "integration",
+    "task": "2.5"
+  },
+  {
+    "q": "Twelve departments built the same pilot with different logging defaults. How should the platform team distribute an approved baseline?",
+    "o": [
+      "Run a representative pilot",
+      "Enforce a residency boundary",
+      "Use a deterministic workflow",
+      "Publish a versioned reference stack"
+    ],
+    "a": 3,
+    "e": "Publish a versioned reference stack. Package the approved network, identity and monitoring configuration in a reviewed infrastructure template for repeatable deployment.",
+    "domain": "foundation",
+    "task": "1.1"
+  },
+  {
+    "q": "The same distance appears as miles and kilometers in different files. Which preparation step avoids contradictory context?",
+    "o": [
+      "Extract by modality",
+      "Normalize and redact context",
+      "Validate the inference request schema",
+      "Quarantine invalid records"
+    ],
+    "a": 1,
+    "e": "Normalize and redact context. Canonicalize units and identifiers, remove irrelevant repeated text and mask unnecessary personal data before building the prompt.",
+    "domain": "foundation",
+    "task": "1.3"
+  },
+  {
+    "q": "An assistant proposes purchasing 500 units above the user's delegated limit. Which control should block execution pending review?",
+    "o": [
+      "Scope session memory",
+      "Coordinate bounded specialist steps",
+      "Validate tool calls at the service boundary",
+      "Require approval for material actions"
+    ],
+    "a": 3,
+    "e": "Require approval for material actions. Pause before consequential operations, show the proposed arguments and bind approval to those exact values.",
+    "domain": "integration",
+    "task": "2.1"
+  },
+  {
+    "q": "A prompt change skips the review that application code receives. Which release control should include it?",
+    "o": [
+      "Use an event adapter",
+      "Constrain region and destination",
+      "Gate releases in CI/CD",
+      "Propagate the authorized caller"
+    ],
+    "a": 2,
+    "e": "Gate releases in CI/CD. Evaluate versioned configuration, prompts and models against agreed policy and quality thresholds before promotion.",
+    "domain": "integration",
+    "task": "2.3"
+  },
+  {
+    "q": "A stream stops after showing the first paragraph. What should the UI and client do before retrying?",
+    "o": [
+      "Mark the result incomplete and manage restart or resume explicitly",
+      "Append an entirely new response without a boundary",
+      "Retry indefinitely until any answer is longer",
+      "Treat partial text as a completed order"
+    ],
+    "a": 0,
+    "e": "A partially displayed response is already user-visible. Define a boundary for partial results so recovery does not present duplicated or contradictory text as one answer.",
+    "domain": "integration",
+    "task": "2.4"
+  },
+  {
+    "q": "A reviewer must reconstruct which evidence an answer used after documents changed. What record is essential?",
+    "o": [
+      "Capture versioned lineage",
+      "Run policy checks before deployment",
+      "Monitor drift and preserve evidence",
+      "Distribute approved patterns"
+    ],
+    "a": 0,
+    "e": "Capture versioned lineage. Link model, prompt, source snapshot and evaluation to the request or release using immutable identifiers.",
+    "domain": "safety",
+    "task": "3.3",
+    "unscored": true
+  },
+  {
+    "q": "A workload must call Bedrock without a public internet path and with a role limited to approved models. What design fits?",
+    "o": [
+      "Propagate erasure to derived stores",
+      "Use scoped pseudonyms",
+      "Redact before inference and logging",
+      "Use private network access and narrow roles"
+    ],
+    "a": 3,
+    "e": "Use private network access and narrow roles. Use supported VPC endpoints and scoped permissions for the runtime, data stores and encryption keys. Evaluate network and identity controls separately.",
+    "domain": "safety",
+    "task": "3.2",
+    "unscored": true
+  },
+  {
+    "q": "A team has an existing agent implementation and wants managed hosting while exposing approved enterprise tools through a separate endpoint. Which AgentCore pairing fits?",
+    "o": [
+      "Runtime for hosting and Gateway for tool access",
+      "Identity for hosting model weights and Runtime for DNS",
+      "Memory for hosting and Identity for vector storage",
+      "Gateway for persistent user preferences and Memory for KMS policies"
+    ],
+    "a": 0,
+    "e": "Runtime hosts the agent or tool workload. Gateway provides managed access to tools. The backing services still enforce the business operation's permissions.",
+    "domain": "integration",
+    "task": "2.1"
+  },
+  {
+    "q": "A request clearly violates the service's published input policy. Which stage can stop processing before invocation?",
+    "o": [
+      "Screen incoming content",
+      "Screen outgoing content",
+      "Verify contextual grounding",
+      "Isolate untrusted context and restrict tools"
+    ],
+    "a": 0,
+    "e": "Screen incoming content. Evaluate requests against policy before expensive inference and route blocked or uncertain cases to the configured handling path.",
+    "domain": "safety",
+    "task": "3.1"
+  },
+  {
+    "q": "Operations must change approved model IDs gradually across Lambda clients while keeping a tested rollback configuration. Which AWS capability best stores and rolls out this setting?",
+    "o": [
+      "A hardcoded ID in every caller's deployment package",
+      "AWS AppConfig with a versioned routing configuration",
+      "CloudTrail event history as a routing table",
+      "A new KMS key per model invocation"
+    ],
+    "a": 1,
+    "e": "AppConfig supports controlled configuration rollout. A stable application contract can read the assigned route and fall back to a known configuration.",
+    "domain": "foundation",
+    "task": "1.2"
+  },
+  {
+    "q": "An employee sees a high-similarity clause restricted to another division. What should narrow the candidate set?",
+    "o": [
+      "Filter on trusted metadata",
+      "Synchronize changes and deletions",
+      "Connect and validate the source feed",
+      "Benchmark vector index settings"
+    ],
+    "a": 0,
+    "e": "Filter on trusted metadata. Apply access and version predicates during retrieval using the caller's verified identity and indexed attributes.",
+    "domain": "foundation",
+    "task": "1.4"
+  },
+  {
+    "q": "A shared backend can read all departments, but each seller may see only their own. What should constrain retrieval?",
+    "o": [
+      "Propagate the authorized caller",
+      "Use an event adapter",
+      "Constrain region and destination",
+      "Gate releases in CI/CD"
+    ],
+    "a": 0,
+    "e": "Propagate the authorized caller. Carry trusted claims into downstream access decisions. The agent execution role grants service access while the caller determines eligible records.",
+    "domain": "integration",
+    "task": "2.3",
+    "unscored": true
+  },
+  {
+    "q": "One long instruction extracts fields, verifies citations and drafts a letter, making faults hard to isolate. How should it be structured?",
+    "o": [
+      "Validate structured output",
+      "Version prompts and run regression tests",
+      "Scope conversation state",
+      "Chain bounded prompt stages"
+    ],
+    "a": 3,
+    "e": "Chain bounded prompt stages. Separate extraction, evidence checking and drafting. Validate intermediate outputs so later steps have an explicit contract.",
+    "domain": "foundation",
+    "task": "1.6"
+  },
+  {
+    "q": "A department will accept tomorrow's summaries and has thousands of unrelated files. Which invocation mode fits?",
+    "o": [
+      "Submit a batch inference job",
+      "Optimize a self-hosted endpoint",
+      "Reserve provisioned throughput",
+      "Use on-demand inference"
+    ],
+    "a": 0,
+    "e": "Submit a batch inference job. Independent records with a delay-tolerant deadline can be processed together and reconciled by record ID.",
+    "domain": "integration",
+    "task": "2.2"
+  },
+  {
+    "q": "Offline evaluations pass but operators need evidence on real traffic at limited exposure. Which release strategy fits?",
+    "o": [
+      "Gate a limited release",
+      "Evaluate generation with fixed context",
+      "Measure retrieval against labeled evidence",
+      "Calibrate evaluators with people"
+    ],
+    "a": 0,
+    "e": "Gate a limited release. Combine offline thresholds with scoped shadow or canary traffic, task completion, business metrics and rollback criteria.",
+    "domain": "evaluation",
+    "task": "5.1"
+  },
+  {
+    "q": "Hundreds of clients immediately repeat throttled requests in sync. What client policy reduces the pileup?",
+    "o": [
+      "Route using request requirements",
+      "Bound retries with backoff and jitter",
+      "Stream output chunks",
+      "Use a provider-neutral adapter"
+    ],
+    "a": 1,
+    "e": "Bound retries with backoff and jitter. Retry eligible temporary failures within a deadline and limit concurrency. Fix validation and authorization errors at their source.",
+    "domain": "integration",
+    "task": "2.4",
+    "unscored": true
+  },
+  {
+    "q": "A retriever supplies the expected document in 45 of 60 cases. The answer is supported in 36 of those 45, with no supported answers elsewhere. Which two figures are correct?",
+    "o": [
+      "Overall supported-answer rate is 80%",
+      "Overall supported-answer rate is 60%",
+      "Conditional support given evidence is 60%",
+      "Evidence hit rate is 75%",
+      "Evidence hit rate is 36%"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "Evidence was present for 45/60 and 36/60 answers were supported. Conditional support is 36/45, or 80%.",
+    "domain": "evaluation",
+    "task": "5.1"
+  },
+  {
+    "q": "Two models tie on general rankings. What evidence should select a model for noisy multilingual invoices?",
+    "o": [
+      "Externalize model routing",
+      "Register and promote a model version",
+      "Test a compatible fallback",
+      "Benchmark by workload"
+    ],
+    "a": 3,
+    "e": "Benchmark by workload. Compare candidate models on representative modalities, context sizes, quality, latency and total cost under the intended load.",
+    "domain": "foundation",
+    "task": "1.2"
+  },
+  {
+    "q": "Teams keep reimplementing the same logging and encryption requirements differently. What should the platform publish?",
+    "o": [
+      "Monitor drift and preserve evidence",
+      "Distribute approved patterns",
+      "Run policy checks before deployment",
+      "Capture versioned lineage"
+    ],
+    "a": 1,
+    "e": "Distribute approved patterns. Publish governed templates or service catalog products with reviewed defaults and ownership.",
+    "domain": "safety",
+    "task": "3.3"
+  },
+  {
+    "q": "Deleting a source file leaves a discoverable vector a day later. What maintenance operation is missing?",
+    "o": [
+      "Connect and validate the source feed",
+      "Synchronize changes and deletions",
+      "Benchmark vector index settings",
+      "Filter on trusted metadata"
+    ],
+    "a": 1,
+    "e": "Synchronize changes and deletions. Track stable source IDs, upsert versions and propagate tombstones. Verify old chunks disappear after refresh.",
+    "domain": "foundation",
+    "task": "1.4"
+  },
+  {
+    "q": "Teams implement incompatible client payloads while using the same API. What developer asset will prevent drift?",
+    "o": [
+      "Trace spans across tools",
+      "Expose an asynchronous job contract",
+      "Orchestrate document stages",
+      "Use tested developer scaffolding"
+    ],
+    "a": 3,
+    "e": "Use tested developer scaffolding. Package API schemas, SDK examples, fixtures and local stubs so integrators can test contracts without live inference.",
+    "domain": "integration",
+    "task": "2.5",
+    "unscored": true
+  },
+  {
+    "q": "Users wait at a blank screen while the model is already generating a long answer. What delivery change helps?",
+    "o": [
+      "Bound retries with backoff and jitter",
+      "Route using request requirements",
+      "Stream output chunks",
+      "Use a provider-neutral adapter"
+    ],
+    "a": 2,
+    "e": "Stream output chunks. Deliver incremental content and handle cancellation and partial failure. Streaming reduces time to first visible output, not necessarily total processing time.",
+    "domain": "integration",
+    "task": "2.4"
+  },
+  {
+    "q": "A model comparison should exclude differences in ranking. What experiment isolates answer generation?",
+    "o": [
+      "Evaluate generation with fixed context",
+      "Calibrate evaluators with people",
+      "Gate a limited release",
+      "Measure retrieval against labeled evidence"
+    ],
+    "a": 0,
+    "e": "Evaluate generation with fixed context. Hold retrieved passages constant and score factuality, completeness and citation fidelity as the model or prompt varies.",
+    "domain": "evaluation",
+    "task": "5.1"
+  },
+  {
+    "q": "An approved text model fails. A backup can read the same inputs but will use a different inference region. Which two checks are needed before enabling failover?",
+    "o": [
+      "Assume identical limits because both models accept text",
+      "Increase temperature until the backup matches the primary's raw output",
+      "Replay representative cases against the backup's quality threshold",
+      "Route every tenant through a single shared response cache",
+      "Verify that the destination region is permitted"
+    ],
+    "a": [
+      2,
+      4
+    ],
+    "e": "Compatible input types alone do not establish residency or acceptable output quality. Check both policies and measured behavior on the alternate path.",
+    "domain": "foundation",
+    "task": "1.2"
+  },
+  {
+    "q": "A weekly wording change silently reduces citation accuracy. Which release practice would surface the regression?",
+    "o": [
+      "Validate structured output",
+      "Version prompts and run regression tests",
+      "Scope conversation state",
+      "Chain bounded prompt stages"
+    ],
+    "a": 1,
+    "e": "Version prompts and run regression tests. Record prompt versions, model settings and test fixtures. Compare against a baseline and keep a rollback reference.",
+    "domain": "foundation",
+    "task": "1.6"
+  },
+  {
+    "q": "A billing process must multiply an approved rate by distance with exact rounding. Which design suits that step?",
+    "o": [
+      "Enforce a residency boundary",
+      "Publish a versioned reference stack",
+      "Use a deterministic workflow",
+      "Run a representative pilot"
+    ],
+    "a": 2,
+    "e": "Use a deterministic workflow. Where the input and required result follow a fixed rule, ordinary code is testable and avoids inference charges.",
+    "domain": "foundation",
+    "task": "1.1"
+  },
+  {
+    "q": "A buyer asks for a warranty limit and a separate return deadline. Only the warranty document is retrieved. Which query strategy helps?",
+    "o": [
+      "Decompose a compound request",
+      "Combine lexical and semantic search",
+      "Chunk by coherent boundaries",
+      "Use compatible embeddings"
+    ],
+    "a": 0,
+    "e": "Decompose a compound request. Retrieve evidence for each subquestion, then combine results under a common contract carrying text, source IDs and scores.",
+    "domain": "foundation",
+    "task": "1.5",
+    "unscored": true
+  },
+  {
+    "q": "A rare language is disadvantaged despite strong overall accuracy. Which evaluation reveals the disparity?",
+    "o": [
+      "Evaluate subgroup error rates",
+      "Rebalance and reevaluate the evaluation set",
+      "Provide inspectable evidence",
+      "Record accountable overrides"
+    ],
+    "a": 0,
+    "e": "Evaluate subgroup error rates. Compare appropriate error metrics on representative slices. Include denominators and investigate sampling or label differences.",
+    "domain": "safety",
+    "task": "3.4"
+  },
+  {
+    "q": "The correct policy never appears among supplied passages. Which experiment can localize the fault?",
+    "o": [
+      "Bisect versioned prompt and model changes",
+      "Classify API errors",
+      "Inspect context and output limits",
+      "Replay retrieval independently"
+    ],
+    "a": 3,
+    "e": "Replay retrieval independently. Run the same query against the index, inspect candidate IDs, scores, filters and freshness before calling the generator.",
+    "domain": "evaluation",
+    "task": "5.2"
+  },
+  {
+    "q": "An agent times out after submitting an order. Which two safeguards prevent a duplicate and preserve the original authorization?",
+    "o": [
+      "Retry immediately using broader permissions",
+      "Generate a new order key for every attempt",
+      "Ask the model if the previous write succeeded",
+      "Bind an idempotency key to the approved order",
+      "Check the transaction ledger for the result on retry"
+    ],
+    "a": [
+      3,
+      4
+    ],
+    "e": "The same approved operation keeps the same key. The ledger can return its existing result without repeating the side effect.",
+    "domain": "integration",
+    "task": "2.1"
+  },
+  {
+    "q": "One language group misses 3 of 100 urgent cases. Another misses 3 of 12. Which interpretation is supported?",
+    "o": [
+      "The second group is guaranteed a 25% population miss rate",
+      "The system misses exactly 28% overall",
+      "The second group's observed miss rate is higher and its sample is small",
+      "The two miss rates are equal because both missed three"
+    ],
+    "a": 2,
+    "e": "The observed rates are 3% and 25%. Investigate the difference and collect more cases to assess uncertainty.",
+    "domain": "safety",
+    "task": "3.4"
+  },
+  {
+    "q": "A document with chunks C1, C2 and C3 is replaced by a shorter version with C1 and C2. Which two actions prevent stale evidence on a repeated sync?",
+    "o": [
+      "Raise the model's output limit",
+      "Remove or exclude superseded chunks including the former C3",
+      "Upsert current chunks with stable document and version IDs",
+      "Increase the vector dimensions for old chunks",
+      "Store only the source filename in tool memory"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "An upsert can refresh the surviving chunks but cannot on its own remove an obsolete one. A manifest or versioned publication and reconciliation step handles removals safely.",
+    "domain": "foundation",
+    "task": "1.4"
+  },
+  {
+    "q": "Every API call succeeds but customers abandon generated answers. Which dashboard addition exposes this failure?",
+    "o": [
+      "Monitor index freshness and recall",
+      "Inspect tool-level spans",
+      "Segment metrics by release and route",
+      "Track quality alongside service health"
+    ],
+    "a": 3,
+    "e": "Track quality alongside service health. Combine availability, latency, tokens and errors with task success, groundedness or human corrections.",
+    "domain": "operations",
+    "task": "4.3",
+    "unscored": true
+  },
+  {
+    "q": "A deployment returns validation exceptions on every request after a schema change. Which troubleshooting step fits?",
+    "o": [
+      "Inspect context and output limits",
+      "Replay retrieval independently",
+      "Bisect versioned prompt and model changes",
+      "Classify API errors"
+    ],
+    "a": 3,
+    "e": "Classify API errors. Read status and service error codes. Correct malformed or unauthorized requests, then handle retryable service or quota conditions separately.",
+    "domain": "evaluation",
+    "task": "5.2"
+  },
+  {
+    "q": "A Bedrock knowledge-base answer is incorrect. Which experiment most directly shows whether the required source was available to the model?",
+    "o": [
+      "Call Retrieve on the same knowledge base and inspect ranked chunks and filters",
+      "Increase response temperature and retry",
+      "Enable a longer generation limit without inspecting retrieval",
+      "Rerun the same answer judge on the generated text alone"
+    ],
+    "a": 0,
+    "e": "Retrieve isolates the evidence-selection step. If the required chunk is missing there, generation settings alone cannot repair the retrieval failure.",
+    "domain": "foundation",
+    "task": "1.5"
+  },
+  {
+    "q": "A proposed deployment grants unrestricted invocation to a production role. Which control should fail the release?",
+    "o": [
+      "Monitor drift and preserve evidence",
+      "Distribute approved patterns",
+      "Capture versioned lineage",
+      "Run policy checks before deployment"
+    ],
+    "a": 3,
+    "e": "Run policy checks before deployment. Evaluate proposed resources, regions, roles and logging settings in a pipeline; reject nonconforming configurations before promotion.",
+    "domain": "safety",
+    "task": "3.3"
+  },
+  {
+    "q": "A weekly backlog can finish at any point overnight. What execution choice can use capacity more efficiently?",
+    "o": [
+      "Route by complexity",
+      "Trim redundant context",
+      "Cache reusable results safely",
+      "Batch independent work"
+    ],
+    "a": 3,
+    "e": "Batch independent work. Group delay-tolerant records and measure utilization, throughput and completion against the deadline.",
+    "domain": "operations",
+    "task": "4.1"
+  },
+  {
+    "q": "A local request can be routed to a prohibited region through an inference profile. Which deployment policy matters?",
+    "o": [
+      "Propagate the authorized caller",
+      "Use an event adapter",
+      "Constrain region and destination",
+      "Gate releases in CI/CD"
+    ],
+    "a": 2,
+    "e": "Constrain region and destination. Check permitted regions for model invocation, storage, backups, logs and any cross-region inference profiles.",
+    "domain": "integration",
+    "task": "2.3"
+  },
+  {
+    "q": "A model sees the same repair record twice, once in pounds and once in kilograms, with inconsistent unit labels. What should the pipeline do?",
+    "o": [
+      "Average the two numeric values directly",
+      "Convert all numeric fields to strings without unit tags",
+      "Increase max output tokens",
+      "Preserve the original units, validate and normalize before inference"
+    ],
+    "a": 3,
+    "e": "Validate units against the source contract before converting. Leaving the original values and provenance available supports reconciliation and review.",
+    "domain": "foundation",
+    "task": "1.3"
+  },
+  {
+    "q": "A follow-up question forgets which repair the user meant. Which design preserves relevant prior context?",
+    "o": [
+      "Chain bounded prompt stages",
+      "Version prompts and run regression tests",
+      "Scope conversation state",
+      "Validate structured output"
+    ],
+    "a": 2,
+    "e": "Scope conversation state. Store relevant turns under the authenticated session, summarize when context becomes too long, and expire state with its policy.",
+    "domain": "foundation",
+    "task": "1.6"
+  },
+  {
+    "q": "Voice notes and invoice tables lose meaning when read as raw text bytes. What is the appropriate first transformation?",
+    "o": [
+      "Quarantine invalid records",
+      "Extract by modality",
+      "Validate the inference request schema",
+      "Normalize and redact context"
+    ],
+    "a": 1,
+    "e": "Extract by modality. Use appropriate document, speech or image processing, preserve locations and confidence, and validate the resulting representation.",
+    "domain": "foundation",
+    "task": "1.3",
+    "unscored": true
+  },
+  {
+    "q": "A prototype saves 200 reviewer minutes at $30 per hour and costs $65 to run. Critical omissions remain within the agreed limit. What is the measured net saving for the trial?",
+    "o": [
+      "$65",
+      "$135",
+      "$100",
+      "$35"
+    ],
+    "a": 3,
+    "e": "Two hundred minutes cost $100 at the stated rate. Subtract the $65 incremental cost to get $35. Separate one-time setup and ongoing support before extrapolating.",
+    "domain": "foundation",
+    "task": "1.1"
+  },
+  {
+    "q": "Two independent lookups take 400 and 500 ms serially before generation. Which change can reduce the critical path?",
+    "o": [
+      "Filter candidates early",
+      "Parallelize independent work",
+      "Measure stage latency and stream",
+      "Control concurrency and size throughput"
+    ],
+    "a": 1,
+    "e": "Parallelize independent work. Overlap calls only when one result does not depend on the other. Budget concurrency and join results with deadlines.",
+    "domain": "operations",
+    "task": "4.2"
+  },
+  {
+    "q": "Route X costs $72 for 180 accepted drafts. Route Y costs $60 for 120. Which has lower cost per accepted draft?",
+    "o": [
+      "X at $2.50",
+      "Y at $0.40",
+      "X at $0.40",
+      "Y at $0.33"
+    ],
+    "a": 2,
+    "e": "The ratios are $72/180 = $0.40 and $60/120 = $0.50. Y's smaller total spend does not make it cheaper per acceptable outcome.",
+    "domain": "operations",
+    "task": "4.1"
+  },
+  {
+    "q": "A research agent and a drafting agent repeatedly refer the case back to each other. Which workflow change helps?",
+    "o": [
+      "Scope session memory",
+      "Require approval for material actions",
+      "Coordinate bounded specialist steps",
+      "Validate tool calls at the service boundary"
+    ],
+    "a": 2,
+    "e": "Coordinate bounded specialist steps. Assign narrow roles, explicit tool sets and a completion limit. Pass structured results and record the handoff so loops terminate.",
+    "domain": "integration",
+    "task": "2.1"
+  }
+]

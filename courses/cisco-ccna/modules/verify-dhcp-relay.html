@@ -1,0 +1,26 @@
+<h2 id="task-4-6">Trace a DHCP exchange across a relay</h2>
+<p>The DHCP lab configures the helper on the interface facing the requesting clients.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Clients in VLAN 30 never receive offers. A DHCP server in VLAN 90 has a scope for VLAN 30. What should the technician check on the VLAN 30 gateway?</p>
+<details><summary>Check your reasoning</summary><p>Check for the helper address on the client-facing Layer 3 interface, an IP route to the server and a return path. The relay forwards the request and identifies the client subnet so the server can choose the right scope.</p></details>
+<p><a href="https://www.youtube.com/watch?v=cgMsoIQB9Wk&amp;t=394s">Jeremy’s IT Lab · 6:34</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/79">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>DHCP relay</dt><dd>Receives the local client broadcast and forwards it toward a configured server on a routed network.</dd>
+<dt>Relay gateway address</dt><dd>The giaddr field identifies the relay’s client-side subnet for server pool selection.</dd>
+<dt>DHCP client mode</dt><dd>A router interface configured for DHCP requests its own address from a server.</dd>
+<dt>Client-facing helper</dt><dd>On IOS, ip helper-address belongs on the Layer 3 interface receiving the client broadcasts.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-6-1">Specify how an IOS interface can act as a DHCP client. Then place a helper on a different router’s client-facing interface for a remote server.</li>
+<li id="skill-4-6-2">Trace discover and offer across the relay, checking the relay address, pool selection, return route and client lease.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4">Official objectives for this lesson</a></p>
+<h3>Place the helper on the client interface</h3>
+<p>The gateway for client VLAN 30 is 192.0.2.1/26. The server at 198.51.100.10 is reached over a routed link.</p>
+<pre><code>interface Vlan30
+ ip address 192.0.2.1 255.255.255.192
+ ip helper-address 198.51.100.10</code></pre>
+<p>The relay identifies the client segment toward the server. Check that the server has a matching 192.0.2.0/26 pool and can return traffic to the relay.</p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/deliver-address-name-time">Distinguish an addressing problem from a naming or clock problem</a></p>

@@ -1,0 +1,29 @@
+<h2 id="task-5-2">Combine retention, integrity and recovery controls</h2>
+<p>Select key custody, enforce retention on object versions and plan backups with immutable vaults.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A company stores seven-year audit records and must restore its application within four hours. Would a locked archive prove both requirements?</p>
+<details><summary>Check your reasoning</summary><p>A retention control protects specified versions from early removal. A timed restore tests the application’s recovery objective. Preserve the archive under the correct lock and permissions, then restore a separate representative backup and validate data, keys and dependencies before measuring service readiness.</p></details>
+<p><a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=9802s">Cert Espresso · 2:43:22</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Customer managed KMS key</dt><dd>Gives the organization control over the key policy, usage permissions and lifecycle. Availability and permissions affect recovery.</dd>
+<dt>S3 Object Lock compliance mode</dt><dd>Prevents a protected object version from being deleted or having its retention shortened during the retention period.</dd>
+<dt>Integrity digest</dt><dd>Comparing a retrieved artifact to a trusted digest detects changes to its bytes. Preserve the reference independently.</dd>
+<dt>Backup restore test</dt><dd>An actual restore checks availability of keys, permissions, backup contents and service recovery timing.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-2-1">Choose an encryption and key-custody model for a bucket, a database and their backups. List the roles that need encrypt, decrypt and key administration. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=9802s">Watch 2:43:22</a></li>
+<li id="skill-5-2-2">Verify object bytes against a separately protected digest. Distinguish change detection from preventing deletion or unauthorized writing. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=9835s">Watch 2:43:55</a></li>
+<li id="skill-5-2-3">Select retention, lifecycle transitions, versioning and Object Lock mode for dated evidence. Calculate when a protected version becomes eligible for lifecycle expiration. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=9929s">Watch 2:45:29</a></li>
+<li id="skill-5-2-4">Restore a representative cross-account backup with its required keys and roles. Verify record counts, known transactions and elapsed recovery time. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=10025s">Watch 2:47:05</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain5.html">Official objectives for this lesson</a></p>
+<h3>Read the recovery clock and the data clock</h3>
+<p>An approved exercise starts when an application becomes unavailable. Record timestamps in UTC.</p>
+<pre><code>Service unavailable                 10:00
+Latest restored business record     09:53
+Database restore complete           10:42
+Application validated and serving   11:08</code></pre>
+<p>The observed recovery time is 68 minutes and the data-loss interval is seven minutes. Compare those measures separately with the service’s RTO and RPO. Backup completion timestamps alone establish neither.</p>
+<p>Related lesson · <a href="/courses/aws-certified-devops-engineer-professional/modules/recovery-clock">Prove recovery time and data loss</a></p>

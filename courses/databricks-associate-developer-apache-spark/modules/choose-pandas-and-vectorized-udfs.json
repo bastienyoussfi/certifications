@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which approach keeps supported pandas-style work on Spark executors?",
+    "o": [
+      "Bounded local conversion",
+      "Scalar pandas UDF",
+      "Built-in column expression",
+      "pandas API on Spark"
+    ],
+    "a": 3,
+    "e": "pandas API on Spark. Use distributed Spark-backed pandas-style DataFrames for supported operations. Check semantics, index costs and partition movement when porting code.",
+    "domain": "pandas",
+    "task": "7.1"
+  },
+  {
+    "q": "Which mechanism receives and returns a pandas Series for a typed scalar transformation?",
+    "o": [
+      "Scalar pandas UDF",
+      "Bounded local conversion",
+      "pandas API on Spark",
+      "Built-in column expression"
+    ],
+    "a": 0,
+    "e": "Scalar pandas UDF. Declare a column function operating on batches of values using pandas and Arrow, with a matching return type and output length for the scalar form.",
+    "domain": "pandas",
+    "task": "7.1"
+  },
+  {
+    "q": "Which strategy fits sending only a small completed summary into a local plotting library?",
+    "o": [
+      "pandas API on Spark",
+      "Bounded local conversion",
+      "Scalar pandas UDF",
+      "Built-in column expression"
+    ],
+    "a": 1,
+    "e": "Bounded local conversion. Convert only a bounded result known to fit in memory when a local pandas consumer is required. toPandas collects the selected output locally.",
+    "domain": "pandas",
+    "task": "7.1"
+  }
+]

@@ -1,0 +1,25 @@
+<h2 id="task-1-2">Trace a partner sign-in from identity to permission</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A contractor signs in with an account from a partner organization. The portal recognizes the account but refuses access to a payroll report. How can both outcomes be correct?</p>
+<details><summary>Check your reasoning</summary><p>A trusted identity provider supplied evidence about the contractor. The payroll application still has to evaluate permissions to the report. Trace the sign-in separately from group membership and authorization at the resource. A trust relationship alone should never grant access to payroll.</p></details>
+<p><a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=665s">Watch the source lesson at 11:05</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Authentication</dt><dd>Establish who a person or workload is using a supported credential or trusted assertion.</dd>
+<dt>Authorization</dt><dd>Decide which action an identified principal may take on a resource within a defined scope.</dd>
+<dt>Directory service</dt><dd>Maintain identity and group records that applications can reference. Active Directory Domain Services also supports domain join and policy for traditional domains.</dd>
+<dt>Federation</dt><dd>One system accepts identity assertions from another trusted identity provider. The relying application still controls its resources.</dd>
+</dl>
+<h3>Read the two decisions in a sign-in trace</h3>
+<p>A partner identity provider authenticates Lee at 09:00. The application accepts the token at 09:01 and denies payroll.read at 09:02. Both identity checks succeeded. Changing Lee&#x27;s password will not grant payroll.read. Ask the resource owner whether the entitlement is warranted.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-2-1">Trace a user or workload from a verified identity to a protected application. Identify a case where being on the internal network is insufficient. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=665s">Watch 11:05</a></li>
+<li id="skill-1-2-2">Identify the credential or assertion that proves the caller&#x27;s identity. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=701s">Watch 11:41</a></li>
+<li id="skill-1-2-3">Identify the permission that allows the verified caller to read a report but prevents approval of an expense. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=706s">Watch 11:46</a></li>
+<li id="skill-1-2-4">Name the identity provider that authenticates a user and issues evidence trusted by the relying application. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=788s">Watch 13:08</a></li>
+<li id="skill-1-2-5">Compare a directory&#x27;s users and groups with the traditional domain services supplied by AD DS for domain-joined workloads. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=886s">Watch 14:46</a></li>
+<li id="skill-1-2-6">Trace a partner-issued assertion to a relying application, then identify the separate resource authorization decision. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=927s">Watch 15:27</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-900#define-identity-concepts">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-fundamentals/modules/identity-and-access">Verify identity and limit the blast radius</a></p>

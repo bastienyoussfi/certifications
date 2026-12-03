@@ -1,0 +1,25 @@
+<h2 id="task-2-2">Choose protections by trust boundary</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>The security team specifies two requirements. Someone who obtains a database backup must not read its data, and an operator with engine access should not see a customer field in plaintext. Will one encryption setting satisfy both?</p>
+<details><summary>Check your reasoning</summary><p>Use TDE for the database files and backups, with an appropriate key and recovery plan. Evaluate Always Encrypted for the sensitive column, a supported client driver and keys outside the engine’s ordinary reach. Test permitted query operations before rollout. Protect the client connection with validated TLS.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=4402s">Watch the source lesson at 1:13:22</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Transparent data encryption</dt><dd>Encrypt database storage transparently to normal database queries. Retain the protector and test recovery of encrypted backups.</dd>
+<dt>Always Encrypted</dt><dd>Encrypt selected values using a capable client and separately managed keys. Design queries around supported encrypted operations.</dd>
+<dt>Secure enclave</dt><dd>Allow supported confidential operations on Always Encrypted columns inside a protected environment, subject to configuration and attestation requirements.</dd>
+<dt>Private endpoint</dt><dd>Reach a service through a private IP with appropriate DNS, routing and service configuration. Confirm any remaining public access independently.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>A private endpoint changes how the client reaches SQL. Check DNS, routing, public network access and firewall rules, then confirm the connected database identity. Network reachability and permission to read the column are separate decisions.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-2-1">A backup copy leaves the primary disk. Which encryption helps protect the database files and backups? <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=4402s">Watch 1:13:22</a><details><summary>Check your answer</summary><p>TDE encrypts database pages at rest and covers backups of that encrypted database. Retain the necessary protector or key and test an authorized restore.</p></details></li>
+<li id="skill-2-2-2">A stored procedure definition or a specific set of stored values needs separate protection. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=4465s">Watch 1:14:25</a><details><summary>Check your answer</summary><p>Identify the precise object and threat model. Column-level encryption with explicit keys protects selected values. An obfuscated module definition is a different control with limited protection.</p></details></li>
+<li id="skill-2-2-3">Limit public SQL access to one approved source network. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=4608s">Watch 1:16:48</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=4619s">Continue at 1:16:59</a><details><summary>Check your answer</summary><p>Evaluate server-level versus database-level firewall scope, remove unnecessary broad allowances, and verify authenticated TLS connectivity from authorized clients. Firewalls do not grant SQL privileges.</p></details></li>
+<li id="skill-2-2-4">The DBA operates the engine but should not see a sensitive plaintext field. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=4488s">Watch 1:14:48</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=4536s">Continue at 1:15:36</a><details><summary>Check your answer</summary><p>Use Always Encrypted with a capable client driver and client-accessible keys protected outside the engine. Check allowed comparisons and client compatibility.</p></details></li>
+<li id="skill-2-2-5">An encrypted column requires a supported richer comparison. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=4572s">Watch 1:16:12</a><details><summary>Check your answer</summary><p>Evaluate Always Encrypted with secure enclaves, including supported query operations, enclave configuration, attestation requirements and driver settings.</p></details></li>
+<li id="skill-2-2-6">A workload must reach SQL through a private IP. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=4700s">Watch 1:18:20</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=4720s">Continue at 1:18:40</a><details><summary>Check your answer</summary><p>Use a private endpoint with correct private DNS and public-access policy. A service endpoint associates a subnet identity with service access and retains the service’s public endpoint.</p></details></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-300#implement-security-for-data-at-rest-and-data-in-transit">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/network-boundaries">Evaluate security rules and private endpoints</a></p>

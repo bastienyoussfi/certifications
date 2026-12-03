@@ -1,0 +1,20 @@
+<h2 id="task-4-8">Verify encrypted IOS management access</h2>
+<p>The SSH lesson configures accepted VTY transports for remote administration.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A management VRF reaches a switch and its SSH server is enabled, yet remote CLI access is rejected. What should a reviewer verify before changing the firewall?</p>
+<details><summary>Check your reasoning</summary><p>Check the VTY transport and login method, the authorized account or AAA service, management reachability and any access-class restrictions. Use show ip ssh to confirm server state and an authorized management client to validate the entire path.</p></details>
+<p><a href="https://www.youtube.com/watch?v=AvgYqI2qSD4&amp;t=654s">Jeremy’s IT Lab · 10:54</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/84">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>VTY transport</dt><dd>The virtual terminal lines control which remote terminal protocols are accepted.</dd>
+<dt>Server host key</dt><dd>The SSH server uses a key pair to establish its server identity. Clients should validate it.</dd>
+<dt>Login authentication</dt><dd>The configured local or AAA method verifies the connecting user.</dd>
+<dt>SSH version and status</dt><dd>The output of show ip ssh indicates whether the server is enabled and its protocol settings.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-8-1">List prerequisites for an authorized management client: reachable address, server identity keys, SSH service, line transport and an authentication method.</li>
+<li id="skill-4-8-2">Check show ip ssh, VTY configuration and access policy; verify an authorized login without exposing credentials.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/separate-management-paths">Reach the management plane when the production route fails</a></p>

@@ -1,0 +1,41 @@
+<h2 id="task-4-1">Separate proving identity from granting network access</h2>
+<p>Follow a login from credential verification to the role, allowed network flows and audit event. Encryption protects different risks at rest and in transit. An authenticated identity can still receive excessive permission, especially where guest, personal and industrial devices share infrastructure.</p>
+<h3>In the transcript</h3>
+<p>The authentication walkthrough follows a remote user through a VPN concentrator to centralized authentication, including the role of RADIUS.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A contractor signs in successfully and reaches a control-system VLAN that was never approved. Was authentication the failed control?</p>
+<details><summary>Check your reasoning</summary><p>The identity provider may have identified the contractor correctly. Inspect role mapping, authorization and inter-zone enforcement. Validate allowed flows under that identity and repeat the test with an explicitly unassigned role.</p></details>
+<p><a href="https://www.youtube.com/watch?v=enyRd-8m8SI&amp;t=0s">Authentication · video start</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/authentication-n10-009/">Read the instructor’s transcript</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Authentication</dt><dd>Verify a claimed identity, for example through a certificate and an authentication service.</dd>
+<dt>Authorization</dt><dd>Apply policy to determine which resources and actions the authenticated identity may use.</dd>
+<dt>Accounting</dt><dd>Retain attributable records of sessions, actions and times to support audit and investigations.</dd>
+<dt>Segmentation</dt><dd>Separate devices and workloads into zones, then enforce permitted flows at their boundaries.</dd>
+</dl>
+<h3>Choose the control that produces the required evidence</h3>
+<div class="tbl"><table><thead><tr><th>Requirement</th><th>An appropriate control</th></tr></thead><tbody>
+<tr><td>Centralize wired or wireless admission</td><td>802.1X can pass authentication to a RADIUS service. A successful login still needs a role or VLAN policy.</td></tr>
+<tr><td>Separate network-device administration privileges</td><td>TACACS+ can apply administrative authorization and record device-management activity.</td></tr>
+<tr><td>Use a directory or federate a sign-in</td><td>LDAP supports directory lookups. SAML can carry identity assertions to a relying service. MFA adds an independent authentication factor.</td></tr>
+<tr><td>Protect an industrial controller from a visitor network</td><td>Segment operational technology, enforce necessary flows and validate access from an actual guest client.</td></tr>
+<tr><td>Preserve confidentiality, integrity and availability</td><td>Choose controls for disclosure, unauthorized change and service loss separately. A backup can support recovery, while access policy governs who may read it.</td></tr>
+</tbody></table></div>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-1-1">Distinguish encryption at rest and in transit, certificate trust and key custody.</li>
+<li id="skill-4-1-2">Map authentication, authorization and accounting across MFA, SSO, RADIUS, directory services and TACACS+.</li>
+<li id="skill-4-1-3">Evaluate locks, cameras and monitored decoys in a facility design.</li>
+<li id="skill-4-1-4">Relate threats, vulnerabilities and business risk to confidentiality, integrity and availability.</li>
+<li id="skill-4-1-5">For a regulated dataset identify the rule, evidence and owner.</li>
+<li id="skill-4-1-6">Design separate zones for guests, personal devices and industrial equipment.</li>
+</ol>
+<p><a href="https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652#page=12">Official objectives for this lesson</a></p>
+<details><summary>Videos and transcripts for objective 4.1</summary><ul>
+<li><a href="https://www.youtube.com/watch?v=51W4Fhds7DQ&amp;t=0s">Security Concepts</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/security-concepts-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=enyRd-8m8SI&amp;t=0s">Authentication</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/authentication-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=qIQQKCv6P_s&amp;t=0s">Security Technologies</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/security-technologies-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=5KjXu7SvU6E&amp;t=0s">Regulatory Compliance</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/regulatory-compliance-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=DsOzQLX5cg4&amp;t=0s">Segmentation Enforcement</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/segmentation-enforcement-n10-009/">Read transcript</a></li>
+</ul></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/role-scopes">Explain effective resource access</a></p>

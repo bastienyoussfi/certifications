@@ -1,0 +1,25 @@
+<h2 id="task-6-7">Read JSON arrays, objects and scalar values</h2>
+<p>The serialization lesson distinguishes JSON’s scalar values from objects and arrays.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An API returns {&quot;ports&quot;:[{&quot;name&quot;:&quot;Gi1&quot;,&quot;up&quot;:false},{&quot;name&quot;:&quot;Gi2&quot;,&quot;up&quot;:true}]}. Which value describes the operational flag of the second port?</p>
+<details><summary>Check your reasoning</summary><p>Read the ports array at index 1 and then the up property. Its value is the Boolean true. The quoted text &quot;true&quot; would be a string with a different type, and the index would change if the array order changed.</p></details>
+<p><a href="https://www.youtube.com/watch?v=nohde2-QNJ4&amp;t=332s">Jeremy’s IT Lab · 5:32</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/119">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Array</dt><dd>An ordered sequence is written in square brackets; an index selects an element.</dd>
+<dt>Object</dt><dd>An object uses braces and maps string member names to values.</dd>
+<dt>Boolean</dt><dd>The unquoted literals true and false represent logical values.</dd>
+<dt>String</dt><dd>A quoted sequence of characters remains a string even when it looks numeric.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-6-7-1">Read an interface name from an object nested in an array. Distinguish quoted numeric strings, numbers, Boolean values and null.</li>
+<li id="skill-6-7-2">Compare an empty collection with a missing property, then identify the effect of reordering the array on an index-based lookup.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4">Official objectives for this lesson</a></p>
+<h3>Distinguish a missing value from an empty collection</h3>
+<p>These are two different API responses to an inventory read.</p>
+<pre><code>{&quot;device&quot;:&quot;edge-1&quot;,&quot;neighbors&quot;:[]}
+{&quot;device&quot;:&quot;edge-2&quot;}</code></pre>
+<p>The first payload explicitly supplies an empty neighbor list. The second omits the field. Check the API contract before concluding the second device has no neighbors.</p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/choose-diagnostic-tools">Choose a measurement that can settle the diagnosis</a></p>

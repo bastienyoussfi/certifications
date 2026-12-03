@@ -1,0 +1,21 @@
+<h2 id="task-3-1">Decode an IOS routing table entry</h2>
+<p>The routing lecture distinguishes the left and right values in an IOS route’s bracketed distance and metric fields.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>IOS displays O 10.44.0.0/16 [110/30] via 192.0.2.9. What information describes route origin, preference and forwarding?</p>
+<details><summary>Check your reasoning</summary><p>O identifies an OSPF route. The prefix is the destination range, 110 is administrative distance and 30 is the OSPF metric. The next hop is 192.0.2.9. Check that the next hop itself resolves to an outgoing interface.</p></details>
+<p><a href="https://www.youtube.com/watch?v=xSTgb8JLkvs&amp;t=1237s">Jeremy’s IT Lab · 20:37</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/48">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Administrative distance</dt><dd>The first bracketed value gives local preference between route sources for the same prefix; lower is preferred.</dd>
+<dt>Routing metric</dt><dd>The second bracketed value is the protocol-specific cost, such as OSPF cost.</dd>
+<dt>Next hop</dt><dd>The address after via identifies the immediate Layer 3 forwarding target for the selected route.</dd>
+<dt>Protocol code</dt><dd>A leading symbol such as O, S or C identifies the source of the route.</dd>
+<dt>Default route</dt><dd>A gateway of last resort can supply a path for destinations without a more specific matching entry.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-1-1">Annotate the source code, network address, length, next hop, distance and metric in an OSPF route.</li>
+<li id="skill-3-1-2">Locate the gateway of last resort and explain what happens to an unmatched packet with and without that default.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/choose-a-next-hop">Read the most specific matching route before comparing metrics</a></p>

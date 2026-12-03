@@ -1,0 +1,133 @@
+{
+  "label": "Associate Cloud Engineer",
+  "published": "2026-12-02",
+  "summary": "Build an Associate Cloud Engineer study plan around resource placement, address allocation and inherited permissions.",
+  "introduction": "Follow a platform team as it provisions a project, chooses a compute and data platform, changes a subnet and investigates who can read a bucket.",
+  "startingPoint": "Try a worked decision in an unfamiliar domain before opening its answer. Compare the explanation with the linked recording.",
+  "schedule": "The Google Cloud standard exam allows 120 minutes for 50–60 multiple-choice and multiple-select questions. Each independent practice paper here has 50 scored questions and a 120-minute timer.",
+  "resources": "The ten English automatic caption tracks contain 8,880 timed cues across 6:16:14. Every lesson below links to a passage for its objective, including secure tags, Agent Runtime and workload impersonation. The exercises and assessment questions use original scenarios.",
+  "review": "Group missed items by objective, rework the case under a changed constraint, and use the second paper to check progress.",
+  "practiceIntro": "Predict a revision’s error rate, detect an overlapping subnet and trace an access grant to the scope that created it.",
+  "steps": [
+    {
+      "module": "operate-networks",
+      "title": "Resize subnets and maintain outbound connectivity",
+      "body": "Expand a subnet on paper and test the adjacent range in the lab before deciding whether the resize is possible."
+    },
+    {
+      "module": "evaluate-iam",
+      "title": "Determine effective IAM access through the hierarchy",
+      "body": "Trace a principal through group membership, the resource hierarchy and a bucket’s direct bindings."
+    },
+    {
+      "module": "operate-compute",
+      "title": "Operate revisions, clusters and agent deployments",
+      "body": "Compare metrics for an old and a candidate revision before changing the traffic split."
+    }
+  ],
+  "cases": [
+    {
+      "module": "operate-networks",
+      "topic": "Resize subnets and maintain outbound connectivity",
+      "question": "The network owns 10.40.8.0/24 and 10.40.9.128/25. What prevents expanding the first subnet to 10.40.8.0/23?",
+      "options": [
+        "Its new range includes the existing /25",
+        "A /23 has fewer addresses than a /24",
+        "The original /24 falls outside the new range"
+      ],
+      "answer": 0,
+      "reason": "The /23 ends at 10.40.9.255 and covers the neighboring allocation.",
+      "variant": "Move the neighbor to 10.40.10.0/25 and check the intersection again.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "evaluate-iam",
+      "topic": "Determine effective IAM access through the hierarchy",
+      "question": "An analyst receives read access through both a folder group and a project grant. After the project grant is removed, which path still applies?",
+      "options": [
+        "The deleted binding",
+        "The folder group binding",
+        "The billing account link"
+      ],
+      "answer": 1,
+      "reason": "Allow grants on ancestors apply to descendants, including through a group of which the analyst is a member.",
+      "variant": "Remove the analyst from the group and retest after policy propagation.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "operate-compute",
+      "topic": "Operate revisions, clusters and agent deployments",
+      "question": "In a canary, 8 of 40 requests to the candidate fail. Across both revisions there were 800 requests. What is the candidate error rate?",
+      "options": [
+        "1%",
+        "5%",
+        "20%"
+      ],
+      "answer": 2,
+      "reason": "Use the candidate’s own denominator. Eight divided by forty is 20 percent.",
+      "variant": "If only the aggregate error rate is visible, add a revision label before widening the rollout.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-02",
+    "reviewed": "2026-12-02",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "Associate Cloud Engineer exam format and domain weights",
+    "summary": "The Google Cloud standard exam allows 120 minutes for 50–60 multiple-choice and multiple-select questions. Each independent practice paper here has 50 scored questions and a 120-minute timer.",
+    "heading": "Apply the Associate Cloud Engineer objectives",
+    "intro": "Follow a platform team as it provisions a project, chooses a compute and data platform, changes a subnet and investigates who can read a bucket.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "What is the Associate Cloud Engineer exam format?",
+        "answer": "The Google Cloud standard exam allows 120 minutes for 50–60 multiple-choice and multiple-select questions. Each independent practice paper here has 50 scored questions and a 120-minute timer.",
+        "sourceLabel": "Provider exam details",
+        "url": "https://cloud.google.com/learn/certification/cloud-engineer"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the Associate Cloud Engineer domains weighted?",
+        "answer": "Google assigns approximately 20% to environment setup, 30% to implementation, 30% to operations and 20% to access and security. Each practice paper contains 10, 15, 15 and 10 scored questions in those domains.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf"
+      }
+    ],
+    "steps": [
+      {
+        "module": "operate-networks",
+        "heading": "Resize subnets and maintain outbound connectivity",
+        "body": "Expand a subnet on paper and test the adjacent range in the lab before deciding whether the resize is possible."
+      },
+      {
+        "module": "evaluate-iam",
+        "heading": "Determine effective IAM access through the hierarchy",
+        "body": "Trace a principal through group membership, the resource hierarchy and a bucket’s direct bindings."
+      },
+      {
+        "module": "operate-compute",
+        "heading": "Operate revisions, clusters and agent deployments",
+        "body": "Compare metrics for an old and a candidate revision before changing the traffic split."
+      }
+    ],
+    "worked": {
+      "title": "Resize subnets and maintain outbound connectivity",
+      "prompt": "The network owns 10.40.8.0/24 and 10.40.9.128/25. What prevents expanding the first subnet to 10.40.8.0/23?",
+      "answer": "The /23 ends at 10.40.9.255 and covers the neighboring allocation."
+    }
+  }
+}

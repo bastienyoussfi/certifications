@@ -1,0 +1,41 @@
+[
+  {
+    "q": "How can clients keep their contract while operations changes the underlying model ID?",
+    "o": [
+      "Test a compatible fallback",
+      "Register and promote a model version",
+      "Benchmark by workload",
+      "Externalize model routing"
+    ],
+    "a": 3,
+    "e": "Externalize model routing. A versioned routing configuration maps workload classes to approved model IDs behind a stable request interface.",
+    "domain": "foundation",
+    "task": "1.2"
+  },
+  {
+    "q": "Which comparison accounts for both image inputs and latency targets?",
+    "o": [
+      "Benchmark by workload",
+      "Externalize model routing",
+      "Test a compatible fallback",
+      "Register and promote a model version"
+    ],
+    "a": 0,
+    "e": "Benchmark by workload. Compare candidate models on representative modalities, context sizes, quality, latency and total cost under the intended load.",
+    "domain": "foundation",
+    "task": "1.2"
+  },
+  {
+    "q": "What should a failover drill test besides endpoint availability?",
+    "o": [
+      "Externalize model routing",
+      "Register and promote a model version",
+      "Benchmark by workload",
+      "Test a compatible fallback"
+    ],
+    "a": 3,
+    "e": "Test a compatible fallback. Exercise loss of the preferred endpoint and check capabilities, data location, timeouts and quality on the recovery route.",
+    "domain": "foundation",
+    "task": "1.2"
+  }
+]

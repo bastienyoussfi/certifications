@@ -1,0 +1,27 @@
+<h2 id="task-4-1">Decide what to migrate and what to change</h2>
+<p>Moving a self-managed database to Cloud SQL illustrates replatforming. Rehosting involves minimal change.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A lease ends in eight weeks. One legacy application has a supported guest operating system and no release window for code changes. A second workload has no users. Should both be moved?</p>
+<details><summary>Check your reasoning</summary><p>Verify dependencies and evidence of use first. Rehosting can meet the first application’s deadline with limited changes. Retire the unused workload only after owners confirm dependencies, retention and recovery obligations. Record follow-up modernization opportunities.</p></details>
+<p><a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=5954s">Cert Espresso · 1:39:14</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Rehost</dt><dd>Moves a workload with minimal change, often preserving its VM and application stack.</dd>
+<dt>Replatform</dt><dd>Moves a workload onto a managed or improved platform with limited application changes.</dd>
+<dt>Refactor</dt><dd>Changes application design or code to exploit capabilities such as independent scaling or event-driven execution.</dd>
+<dt>Retire</dt><dd>Decommissions a workload after checking usage, dependencies, data retention and ownership.</dd>
+<dt>Retain</dt><dd>Leaves a workload in place for a documented reason and review date.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-1-1">Build a workload inventory and decide which items to retain, retire, rehost, replatform, refactor or reimagine. Record dependencies, deadline, rollback and a business owner. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=5954s">Watch 1:39:14</a></li>
+<li id="skill-4-1-2">Compare a VM, container, managed Kubernetes cluster, function and interruptible Spot worker. Distinguish distributing requests with a load balancer from changing capacity with autoscaling. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=6076s">Watch 1:41:16</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf#page=4">Official objectives for this lesson</a></p>
+<h3>Check who still depends on the workload</h3>
+<p>A migration inventory marks a server inactive because nobody signed in for 60 days.</p>
+<pre><code>Interactive users in 60 days       0
+Month-end finance jobs             1
+Last successful month-end export   5 days ago</code></pre>
+<p>Confirm the batch dependency with finance. Retain the workload or migrate that job and verify its replacement before accepting retirement. Include infrequent business cycles in discovery.</p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-cloud-engineer/modules/select-compute">Select compute and failure boundaries</a></p>

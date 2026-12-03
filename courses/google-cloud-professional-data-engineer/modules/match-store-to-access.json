@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which store fits a scan that groups billions of trips by hour?",
+    "o": [
+      "Cloud Storage",
+      "BigQuery",
+      "Spanner",
+      "Bigtable"
+    ],
+    "a": 1,
+    "e": "BigQuery. A columnar analytical warehouse supports large scans and aggregations. Partition filters and column selection can reduce bytes read.",
+    "task": "3.1",
+    "domain": "store"
+  },
+  {
+    "q": "Device readings arrive continuously and the application needs a range for one device key. Which service is designed for that access pattern?",
+    "o": [
+      "Spanner",
+      "BigQuery",
+      "Cloud Storage",
+      "Bigtable"
+    ],
+    "a": 3,
+    "e": "Bigtable. A wide-column store supports high-throughput, low-latency key or key-range access. Design keys to distribute activity and support the required reads.",
+    "task": "3.1",
+    "domain": "store"
+  },
+  {
+    "q": "A legal archive consists of large immutable media objects. Which storage abstraction fits?",
+    "o": [
+      "Spanner",
+      "BigQuery",
+      "Bigtable",
+      "Cloud Storage"
+    ],
+    "a": 3,
+    "e": "Cloud Storage. Object storage holds durable files with lifecycle policies. Choose a storage class with retrieval frequency and minimum durations in mind.",
+    "task": "3.1",
+    "domain": "store"
+  }
+]

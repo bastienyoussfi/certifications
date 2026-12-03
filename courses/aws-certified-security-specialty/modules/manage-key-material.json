@@ -1,0 +1,41 @@
+[
+  {
+    "q": "The recovery Region can access a related key’s material, but the application lacks permission to use its replica. What must be fixed?",
+    "o": [
+      "The effective authorization on the recovery key",
+      "The retry window of the application’s unrelated secret rotation",
+      "The number of primary-Region key aliases alone",
+      "The plaintext format of every stored object"
+    ],
+    "a": 0,
+    "e": "Cryptographic compatibility does not grant use of the local regional key.",
+    "domain": "protection",
+    "task": "5.3"
+  },
+  {
+    "q": "What model requires the customer to preserve an external copy for potential reimport?",
+    "o": [
+      "Multi-Region KMS keys",
+      "Imported key material",
+      "Secrets Manager rotation",
+      "Log data protection policy"
+    ],
+    "a": 1,
+    "e": "Imported key material. The customer supplies cryptographic material to KMS and must plan for expiration and reimport when applicable.",
+    "domain": "protection",
+    "task": "5.3"
+  },
+  {
+    "q": "Which feature supports decrypting compatible ciphertext in another Region with a related key?",
+    "o": [
+      "Multi-Region KMS keys",
+      "Imported key material",
+      "Log data protection policy",
+      "Secrets Manager rotation"
+    ],
+    "a": 0,
+    "e": "Multi-Region KMS keys. Related regional keys share key ID and material, while each Region has its own policy and operational configuration.",
+    "domain": "protection",
+    "task": "5.3"
+  }
+]

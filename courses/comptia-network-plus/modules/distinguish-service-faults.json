@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Local traffic works, and this one host lists a gateway IP different from the correct router. What is the likely fault?",
+    "o": [
+      "Default gateway error",
+      "Duplicate address",
+      "VLAN assignment error",
+      "DHCP pool exhaustion"
+    ],
+    "a": 0,
+    "e": "Default gateway error. A host may reach same-subnet peers while remote traffic fails if its configured gateway is absent or points to the wrong router.",
+    "task": "5.3",
+    "domain": "troubleshooting"
+  },
+  {
+    "q": "All available leases are in use and new hosts receive no offer. Which fault fits?",
+    "o": [
+      "VLAN assignment error",
+      "Default gateway error",
+      "DHCP pool exhaustion",
+      "Duplicate address"
+    ],
+    "a": 2,
+    "e": "DHCP pool exhaustion. Existing leases may work while new clients fail to get addresses. Check available leases in the correct scope.",
+    "task": "5.3",
+    "domain": "troubleshooting"
+  },
+  {
+    "q": "After a move a workstation receives an address from the guest subnet. Which access-port issue is likely?",
+    "o": [
+      "VLAN assignment error",
+      "Default gateway error",
+      "DHCP pool exhaustion",
+      "Duplicate address"
+    ],
+    "a": 0,
+    "e": "VLAN assignment error. A port in the wrong VLAN joins a different broadcast domain. Compare the learned network and expected access-port configuration.",
+    "task": "5.3",
+    "domain": "troubleshooting"
+  }
+]

@@ -1,0 +1,33 @@
+<h2 id="task-2-1">Trace authentication and effective object access</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A partner signs in successfully but a SELECT fails. An unattended reporting job must also authenticate without a human password. Which evidence belongs to each investigation?</p>
+<details><summary>Check your reasoning</summary><p>For the partner, inspect active roles and inherited grants, warehouse USAGE, database and schema USAGE, and table SELECT. Establish whether the job can use supported key-pair or OAuth authentication and grant its role only the required operations. A network policy restricts where a connection can originate.</p></details>
+<p><a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=4088s">Watch the source lesson at 1:08:08</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Role privilege chain</dt><dd>Authorize access through an active role and applicable inherited privileges on parent containers and the object.</dd>
+<dt>Database role</dt><dd>Group privileges scoped to one database, then grant the database role to a suitable account role.</dd>
+<dt>Federated sign-in</dt><dd>Trust a configured identity provider for human sign-in and apply the appropriate MFA and session policies.</dd>
+<dt>Key-pair authentication</dt><dd>Use a registered public key and keep the private key in an approved secret store with a rotation procedure.</dd>
+<dt>OAuth</dt><dd>Authorize a compatible client with a scoped token and a configured security integration.</dd>
+<dt>Network policy</dt><dd>Restrict eligible connection origins using supported network controls. A permitted origin still needs valid credentials and authorization.</dd>
+<dt>Event table</dt><dd>Collect supported logs and traces emitted by instrumented code when telemetry is enabled.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>A support session selected a different primary role from the working worksheet. Reproduce the account identifier, active roles and target object before altering grants. Event tables capture supported application logs and traces when configured. Use the appropriate login and query history for authentication and SQL execution evidence.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-1-1">Trace ownership and explicit grants before deciding which role may authorize access. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=4088s">Watch 1:08:08</a></li>
+<li id="skill-2-1-2">Trace role inheritance in the correct direction and verify the privileges needed on parent containers. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=4113s">Watch 1:08:33</a></li>
+<li id="skill-2-1-3">Design a custom role for the job and minimize use of elevated built-in roles. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=4249s">Watch 1:10:49</a></li>
+<li id="skill-2-1-4">Package privileges for one database in a database role and grant it to the relevant account role. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=4299s">Watch 1:11:39</a></li>
+<li id="skill-2-1-5">Compare the active primary role with secondary roles when diagnosing effective access. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=4316s">Watch 1:11:56</a></li>
+<li id="skill-2-1-6">Match federated sign-in and MFA to a human identity and supported authentication policy. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=4459s">Watch 1:14:19</a></li>
+<li id="skill-2-1-7">Identify issuer, token and audience for a supported OAuth client. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=4559s">Watch 1:15:59</a></li>
+<li id="skill-2-1-8">Plan a key-pair registration and rotation using a protected private key for automation. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=4599s">Watch 1:16:39</a></li>
+<li id="skill-2-1-9">Check the applicable network policy and permitted origin before reviewing object privileges. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=4666s">Watch 1:17:46</a></li>
+<li id="skill-2-1-10">Verify organization and account identifiers for two sessions that appear to use the same credentials. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=4699s">Watch 1:18:19</a></li>
+<li id="skill-2-1-11">Locate instrumented logs and traces in an event table and distinguish them from query history. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=4710s">Watch 1:18:30</a></li>
+</ol>
+<p><a href="https://publish-p93462-e887935.adobeaemcloud.com/content/dam/snowpro-sg/SnowProCoreStudyGuideC03.pdf#page=8">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/authorize-readers">Test security at the actual read surface</a></p>

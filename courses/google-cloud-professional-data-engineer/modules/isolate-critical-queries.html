@@ -1,0 +1,24 @@
+<h2 id="task-5-3">Protect a critical query from competing jobs</h2>
+<p>A queueing problem and a scanning problem call for different changes. Compare job creation, start and finish times with bytes processed and slot consumption. Assignment to a reservation controls the pool, while baseline and maximum capacity determine what that pool can deliver.</p>
+<h3>In the recording</h3>
+<p>Assign the critical workload its own BigQuery reservation and enough baseline slots to isolate it from competing jobs.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>When finance closes its books, a scheduled export consumes the same BigQuery capacity as interactive reports. The SQL plan has not changed. How can the operator test for contention?</p>
+<details><summary>Check your reasoning</summary><p>Compare queue time and slot use during and outside the export. Assign critical workloads to an appropriately sized reservation and confirm the jobs actually use it. Batch priority can delay flexible work but provides no dedicated pool by itself.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FDkIgFUi1y8&amp;t=9224s">Cert Espresso · 2:33:44</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Reservation assignment</dt><dd>Map the relevant project, folder or organization and job type to a reservation with suitable capacity.</dd>
+<dt>Batch priority</dt><dd>Let a flexible query run with batch scheduling when completion can wait. Priority alone does not isolate capacity.</dd>
+<dt>Interactive priority</dt><dd>Request interactive scheduling for time-sensitive queries. This setting alone cannot guarantee an execution deadline.</dd>
+<dt>Queue-time measurement</dt><dd>Compare job creation and start times to separate waiting for resources from execution time.</dd>
+</dl>
+<h3>Read the reservation assignment before changing SQL</h3>
+<p>A query created at 15:00:00 starts at 15:00:48 and finishes at 15:00:56. Of 56 seconds elapsed, 48 were spent waiting. Check the job’s effective reservation, project and job type, concurrency, baseline slots and any autoscaling limit. Then run the same query when the flexible workload is idle and compare waiting time and execution time separately.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-3-1">Inspect assignment, baseline capacity, autoscaling limits and actual job labels.</li>
+<li id="skill-5-3-2">Compare queue times for interactive and flexible batch work submitted together.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-data-practitioner/modules/observe-the-pipeline">Schedule work, trace a growing backlog and recover from retries</a></p>

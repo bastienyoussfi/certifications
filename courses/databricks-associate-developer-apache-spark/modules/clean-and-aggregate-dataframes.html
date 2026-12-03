@@ -1,0 +1,30 @@
+<h2 id="task-3-1">Clean and aggregate DataFrames</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>One ticket sale includes three tags in a delimited string. An analyst splits and explodes the tags, then sums the original fare and reports triple the revenue. Which result grain was intended?</p>
+<details><summary>Check your reasoning</summary><p>Count tickets or revenue at ticket grain before expanding tags. Use split and explode when the desired output is one row per tag. Decide how null and empty arrays should behave. Deduplicate using the business key, and choose a deterministic winner when repeated IDs carry different versions. A simple dropDuplicates on the key cannot promise which differing payload survives.</p></details>
+<p><a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=3838s">Watch the source lesson at 1:03:58</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Array expansion</dt><dd>Use split to construct an array from text and explode to emit an element per row. Retain the original key when the result grain changes.</dd>
+<dt>Business-key deduplication</dt><dd>Choose keys that identify the business event. If distinct payloads share the same key, apply a defined version order or data quality rule.</dd>
+<dt>Grouped aggregation</dt><dd>Choose group keys and metrics at the intended grain. count(column) skips nulls, and count of all rows includes them.</dd>
+<dt>Approximate distinct count</dt><dd>Use an approximate cardinality measure only where its error tolerance is acceptable. Compare with exact counts on representative data.</dd>
+<dt>Time normalization</dt><dd>Interpret units, timestamp type and time zone before extracting dates or grouping into reporting periods. Test samples close to midnight.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Count rows and count of a specific nullable column answer different questions. Select an exact distinct count when exactness is required or an approximate distinct count when error bounds and cost are acceptable. For event dates, define whether the timestamp is in seconds or milliseconds and specify the session time zone before extracting the business day.</p>
+<h3>Predict the grain after explode</h3>
+<pre><code>from pyspark.sql import functions as F
+journeys = spark.createDataFrame([(1, &quot;A,B&quot;), (2, &quot;B&quot;)], &quot;trip int, stops string&quot;)
+visits = journeys.select(&quot;trip&quot;, F.explode(F.split(&quot;stops&quot;, &quot;,&quot;)).alias(&quot;station&quot;))
+visits.groupBy(&quot;station&quot;).count().orderBy(&quot;station&quot;).show()</code></pre>
+<details><summary>Check the result</summary><p>The expansion creates three trip-stop rows. Station B has two visits. Counting rows after the expansion answers a stop-level question. Counting the input rows answers a trip-level question.</p></details>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-1-1">Split a delimited stop list, explode it into rows and filter invalid values after predicting the new row count. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=3838s">Watch 1:03:58</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=3936s">Continue at 1:05:36</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=4016s">Continue at 1:06:56</a></li>
+<li id="skill-3-1-2">Compare exact row duplicates with conflicting records sharing an event ID and choose a deterministic survivor rule. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=4165s">Watch 1:09:25</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=4260s">Continue at 1:11:00</a></li>
+<li id="skill-3-1-3">Compute total fares and an estimated distinct rider count by station, then explain which metric is approximate. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=4288s">Watch 1:11:28</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=4392s">Continue at 1:13:12</a></li>
+<li id="skill-3-1-4">Convert epoch seconds to a timestamp under UTC and derive a service date for a record near midnight. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=4608s">Watch 1:16:48</a></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-associate-developer-apache-spark-exam-guide-august-2026.pdf">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/spark-dataframes">Spark DataFrame API</a></p>

@@ -1,0 +1,25 @@
+<h2 id="task-4-1">Read inside-source NAT translations</h2>
+<p>The NAT lab reads local and global addresses from verified static translations.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A server uses 10.1.1.8 on the inside. Static NAT represents it as 198.51.100.8 to outside peers. Which translation fields identify those two addresses?</p>
+<details><summary>Check your reasoning</summary><p>10.1.1.8 is the inside local address. The address representing that same inside host on the outside is the inside global address. Confirm inside/outside interface designation and inspect the translation entry for the intended mapping.</p></details>
+<p><a href="https://www.youtube.com/watch?v=vir6n_NVZFw&amp;t=179s">Jeremy’s IT Lab · 2:59</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/89">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Inside local</dt><dd>The address of an inside host as seen on its own side of NAT.</dd>
+<dt>Inside global</dt><dd>The address representing the inside host to the outside network.</dd>
+<dt>Dynamic pool NAT</dt><dd>Allocates inside-global addresses from a configured pool as translations are needed. A pool can run out when all addresses are occupied.</dd>
+<dt>Static NAT</dt><dd>Maintains a fixed one-to-one binding between configured local and global addresses.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-1-1">Mark inside and outside interfaces, define one static translation, then interpret show ip nat translations from each side.</li>
+<li id="skill-4-1-2">For pool-based NAT specify the eligible sources and pool bounds, and distinguish one-to-one pool exhaustion from port overloading.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=3">Official objectives for this lesson</a></p>
+<h3>Read a static mapping</h3>
+<p>In this practice topology the LAN interface is marked ip nat inside and the WAN interface is marked ip nat outside.</p>
+<pre><code>ip nat inside source static 10.1.1.8 198.51.100.8
+show ip nat translations</code></pre>
+<p>The first line is global configuration; the second is a privileged EXEC check. Verify 10.1.1.8 under Inside local and 198.51.100.8 under Inside global. Routing must deliver outside traffic for the global address to this gateway.</p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/connect-cloud-networks">Connect private cloud networks to one another and to a branch</a></p>

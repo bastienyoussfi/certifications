@@ -1,0 +1,24 @@
+<h2 id="task-1-5">Validate detections before promotion</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A detection engineer drafts a query with useful matches but projects away its timestamp and stable event identifiers. The team wants to enable automated endpoint action immediately. What should the engineer verify first?</p>
+<details><summary>Check your reasoning</summary><p>Validate the hunting query against known positive and benign examples. Retain the identifiers required by the source table and detection frequency, set entity mapping and scope, and compare the expected alert count with an actual trial. Remediation needs a separate scope and approval decision.</p></details>
+<p><a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=2318s">Watch the source lesson at 38:38</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Defender custom detection</dt><dd>Turn an eligible advanced hunting query into recurring alerts. Preserve required event and entity identifiers so matches can be attributed.</dd>
+<dt>Scheduled Sentinel analytics</dt><dd>Use an explicit lookback, frequency and logic for a recurring analytics query. Understand overlaps and ingestion latency.</dd>
+<dt>Near-real-time analytics</dt><dd>Use an eligible Sentinel rule with low-latency evaluation when the query and source meet its limitations.</dd>
+<dt>Anomaly flighting</dt><dd>Evaluate a modified anomaly alongside a production baseline and compare alerts on representative history before a rollout.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>A mapped MITRE technique documents intended coverage. Demonstrate actual coverage from source telemetry and test evidence. When tuning an anomaly model, compare a flighting copy with the active rule over the same period before promotion.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-5-1">A recurring hunting query should generate a Defender alert. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=2318s">Watch 38:38</a><details><summary>Check your answer</summary><p>Select the supported event table, preserve required identifiers and timestamps, configure evaluation frequency and entity mapping, and test the result against known input.</p></details></li>
+<li id="skill-1-5-2">An approved maintenance job generates numerous alerts. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=2375s">Watch 39:35</a> · <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=2388s">Continue at 39:48</a><details><summary>Check your answer</summary><p>Inspect representative matches, narrow the condition or scope, and compare the effect on both expected and unexpected events before activating the revision.</p></details></li>
+<li id="skill-1-5-3">Match detection types to their time and evidence needs. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=2444s">Watch 40:44</a> · <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=2519s">Continue at 41:59</a> · <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=2542s">Continue at 42:22</a><details><summary>Check your answer</summary><p>Use scheduled analytics for configurable windows, near-real-time rules for eligible low-latency queries, indicator matching for known intelligence, and appropriate built-in models for behavioral signals.</p></details></li>
+<li id="skill-1-5-4">A technique matrix shows an empty cell. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=2558s">Watch 42:38</a><details><summary>Check your answer</summary><p>Check whether relevant telemetry exists and which enabled analytics actually cover it. A tagged rule or colored cell alone cannot demonstrate detection effectiveness.</p></details></li>
+<li id="skill-1-5-5">Tune a built-in anomaly without losing the comparison baseline. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=2579s">Watch 42:59</a><details><summary>Check your answer</summary><p>Duplicate the rule into flighting where supported, evaluate the proposed thresholds against the original and representative history, then decide which version to use.</p></details></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200#configure-detections">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-security-compliance-and-identity-fundamentals/modules/triage-sentinel-incidents">Move from collected events to a reviewed response</a></p>

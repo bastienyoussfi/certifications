@@ -1,0 +1,1329 @@
+[
+  {
+    "q": "A client knows the passphrase but has no address. Which status check isolates the WLAN stage before DHCP?",
+    "o": [
+      "SSID selection",
+      "Association verification",
+      "PSK key management",
+      "AES-CCMP"
+    ],
+    "a": 1,
+    "e": "Association verification. Use client status to confirm WLAN association and authentication before testing DHCP or routed connectivity.",
+    "domain": "security",
+    "task": "5.10"
+  },
+  {
+    "q": "Which profile should an engineer inspect when voice WLAN traffic has the wrong service treatment?",
+    "o": [
+      "WLAN-to-VLAN mapping",
+      "QoS profile",
+      "Layer 2 security profile",
+      "WLAN enabled state"
+    ],
+    "a": 1,
+    "e": "QoS profile. Controls traffic treatment for a WLAN under the platform’s QoS design.",
+    "domain": "access",
+    "task": "2.9"
+  },
+  {
+    "q": "The job returned success but clients still cannot obtain addresses. Which process should check the actual service?",
+    "o": [
+      "Configuration drift",
+      "Canary deployment",
+      "Post-change validation",
+      "Idempotence"
+    ],
+    "a": 2,
+    "e": "Post-change validation. Check measured service behavior and actual device state after an automation job reports success.",
+    "domain": "automation",
+    "task": "6.1"
+  },
+  {
+    "q": "A neighbor table lists the peer name and Gi1/0/18 under local interface. What does Gi1/0/18 identify?",
+    "o": [
+      "Local interface",
+      "Remote port ID",
+      "CDP",
+      "LLDP"
+    ],
+    "a": 0,
+    "e": "Local interface. The local port records where a neighbor advertisement arrived.",
+    "domain": "access",
+    "task": "2.3"
+  },
+  {
+    "q": "How should 169.254.1.9 be classified specifically against RFC 1918?",
+    "o": [
+      "10.0.0.0/8",
+      "Outside RFC 1918",
+      "172.16.0.0/12",
+      "192.168.0.0/16"
+    ],
+    "a": 1,
+    "e": "Outside RFC 1918. An address outside the three private blocks may be public or belong to another special-use range.",
+    "domain": "fundamentals",
+    "task": "1.7"
+  },
+  {
+    "q": "Read {\"ports\":[{\"up\":true,\"speed\":100},{\"up\":false,\"speed\":1000}]}. What does ports[1].up return using zero-based indexing?",
+    "o": [
+      "The number 1000",
+      "The string \"false\"",
+      "The Boolean false",
+      "The Boolean true"
+    ],
+    "a": 2,
+    "e": "Index 1 selects the second object, and its up member holds the unquoted Boolean false.",
+    "domain": "automation",
+    "task": "6.7"
+  },
+  {
+    "q": "The installed prefixes /0 and /27 both cover the target. Which rule selects /27?",
+    "o": [
+      "Lower administrative distance",
+      "Equal-cost multipath",
+      "Longest prefix",
+      "Lower OSPF cost",
+      "No matching route"
+    ],
+    "a": 2,
+    "e": "Longest prefix. Among matching installed routes the one with the greatest prefix length is the most specific.",
+    "domain": "connectivity",
+    "task": "3.2"
+  },
+  {
+    "q": "A newly attached router uses area 10 while its Ethernet peer is configured for the backbone. What differs?",
+    "o": [
+      "Hello/dead timer mismatch",
+      "Point-to-point network type",
+      "Router ID",
+      "Area mismatch",
+      "OSPF priority"
+    ],
+    "a": 3,
+    "e": "Area mismatch. Neighbors must agree on the area for the shared link. Check configuration and hello details on each end.",
+    "domain": "connectivity",
+    "task": "3.4"
+  },
+  {
+    "q": "Several stations on an old hub compete for transmission time. What kind of medium is this?",
+    "o": [
+      "Shared half-duplex medium",
+      "Single-mode fiber",
+      "Multimode fiber",
+      "Twisted-pair copper"
+    ],
+    "a": 0,
+    "e": "Shared half-duplex medium. Stations share a collision domain and use contention rules. A modern switched full-duplex link has separate send and receive operation.",
+    "domain": "fundamentals",
+    "task": "1.3"
+  },
+  {
+    "q": "An Ethernet segment already has a stable DR. A new router joins with a greater priority. What normally happens immediately?",
+    "o": [
+      "The area number changes to match the newcomer",
+      "The existing DR retains the role",
+      "All routers switch to point-to-point mode",
+      "The highest priority newcomer preempts the DR"
+    ],
+    "a": 1,
+    "e": "OSPF DR elections are nonpreemptive. A higher-priority newcomer does not displace a functioning DR.",
+    "domain": "connectivity",
+    "task": "3.4"
+  },
+  {
+    "q": "What header information lets a switch distinguish tagged traffic from VLANs 15 and 16?",
+    "o": [
+      "Native VLAN",
+      "Allowed VLAN list",
+      "802.1Q tag",
+      "Operational trunk mode"
+    ],
+    "a": 2,
+    "e": "802.1Q tag. Carries the VLAN identifier in an Ethernet frame on a tagged trunk.",
+    "domain": "access",
+    "task": "2.2"
+  },
+  {
+    "q": "A survey records steep signal loss through reinforced walls at the same transmit power. What accounts for it?",
+    "o": [
+      "Channel plan",
+      "SSID",
+      "Encryption",
+      "RF attenuation"
+    ],
+    "a": 3,
+    "e": "RF attenuation. Walls, distance and materials reduce signal strength. Measure the path at the client location.",
+    "domain": "fundamentals",
+    "task": "1.11"
+  },
+  {
+    "q": "Which component advertises a WLAN over the air?",
+    "o": [
+      "Power over Ethernet",
+      "Access switch",
+      "Wireless access point",
+      "Router"
+    ],
+    "a": 2,
+    "e": "Wireless access point. Bridges wireless stations onto the distribution network.",
+    "domain": "fundamentals",
+    "task": "1.1"
+  },
+  {
+    "q": "Hello intervals of 5 and 10 are configured on the same segment. What issue must be addressed?",
+    "o": [
+      "Point-to-point network type",
+      "OSPF priority",
+      "Hello/dead timer mismatch",
+      "Router ID",
+      "Area mismatch"
+    ],
+    "a": 2,
+    "e": "Hello/dead timer mismatch. Neighbors on a common link must use compatible hello and dead intervals.",
+    "domain": "connectivity",
+    "task": "3.4"
+  },
+  {
+    "q": "Routers independently run shortest-path calculations after exchanging LSAs. Which control model is this?",
+    "o": [
+      "Management telemetry",
+      "Data-plane forwarding",
+      "Distributed control",
+      "Controller-based policy"
+    ],
+    "a": 2,
+    "e": "Distributed control. Each device can exchange routing information and compute its own forwarding state.",
+    "domain": "automation",
+    "task": "6.2"
+  },
+  {
+    "q": "The target MAC is recorded on Gi1/0/11 and the frame arrives on Gi1/0/5. Which behavior applies?",
+    "o": [
+      "Unknown-unicast flooding",
+      "Known-unicast forwarding",
+      "Dynamic aging",
+      "Source learning"
+    ],
+    "a": 1,
+    "e": "Known-unicast forwarding. A known destination on another forwarding port in the VLAN selects that port.",
+    "domain": "fundamentals",
+    "task": "1.13"
+  },
+  {
+    "q": "In which mode can a port reply to LACP while never initiating it?",
+    "o": [
+      "LACP passive",
+      "LACP active",
+      "Layer 3 port-channel",
+      "Member consistency"
+    ],
+    "a": 0,
+    "e": "LACP passive. Responds to received LACP messages. Two passive peers will never initiate the exchange.",
+    "domain": "access",
+    "task": "2.4"
+  },
+  {
+    "q": "A small campus combines backbone and aggregation on the same pair. What is its topology?",
+    "o": [
+      "Two-tier campus",
+      "WAN",
+      "Three-tier campus",
+      "Spine-leaf fabric"
+    ],
+    "a": 0,
+    "e": "Two-tier campus. Access connects to a combined distribution and core layer.",
+    "domain": "fundamentals",
+    "task": "1.2"
+  },
+  {
+    "q": "A new cabinet needs a control that limits in-person access. Which category fits?",
+    "o": [
+      "Physical access control",
+      "Awareness training",
+      "Visitor escort",
+      "Access review"
+    ],
+    "a": 0,
+    "e": "Physical access control. Locks, badges and controlled entry restrict who can reach equipment.",
+    "domain": "security",
+    "task": "5.2"
+  },
+  {
+    "q": "What preference does 110 encode in an OSPF route’s bracketed pair?",
+    "o": [
+      "Administrative distance",
+      "Default route",
+      "Routing metric",
+      "Protocol code",
+      "Next hop"
+    ],
+    "a": 0,
+    "e": "Administrative distance. The first bracketed value gives local preference between route sources for the same prefix; lower is preferred.",
+    "domain": "connectivity",
+    "task": "3.1"
+  },
+  {
+    "q": "Gateway A has priority 110 and loses 20 through tracking. B has priority 100 and preemption enabled. With both gateways reachable, who should become active?",
+    "o": [
+      "Both forward as the same active HSRP router",
+      "B at priority 100",
+      "A at priority 90",
+      "A at priority 110"
+    ],
+    "a": 1,
+    "e": "Tracking reduces A to 90. B now has the higher priority and may preempt once the configured timing conditions are met.",
+    "domain": "connectivity",
+    "task": "3.5"
+  },
+  {
+    "q": "Trunk mode and active VLANs are correct, but VLAN 55 is excluded at one end. What should be reconciled?",
+    "o": [
+      "Allowed VLAN list",
+      "802.1Q tag",
+      "Native VLAN",
+      "Operational trunk mode"
+    ],
+    "a": 0,
+    "e": "Allowed VLAN list. Both ends must permit the required VLAN. Also verify it exists and is forwarding.",
+    "domain": "access",
+    "task": "2.2"
+  },
+  {
+    "q": "Which static entry type represents every address of a remote /27 without being a default?",
+    "o": [
+      "Floating static route",
+      "Network static route",
+      "Host route",
+      "IPv6 default route",
+      "IPv4 default route"
+    ],
+    "a": 1,
+    "e": "Network static route. A fixed route for a specific network prefix points matching addresses toward its next hop.",
+    "domain": "connectivity",
+    "task": "3.3"
+  },
+  {
+    "q": "Which address type can a host use as a same-link default gateway with an interface identifier?",
+    "o": [
+      "Link-local unicast",
+      "Anycast",
+      "Unique local unicast",
+      "Multicast"
+    ],
+    "a": 0,
+    "e": "Link-local unicast. Addresses in fe80::/10 serve the local link, including neighbor and router communication.",
+    "domain": "fundamentals",
+    "task": "1.9"
+  },
+  {
+    "q": "Which mode should a branch investigate for local data forwarding when its WAN is impaired?",
+    "o": [
+      "Autonomous AP",
+      "FlexConnect",
+      "Local mode",
+      "Monitor mode"
+    ],
+    "a": 1,
+    "e": "FlexConnect. Supports branch deployments with local switching while retaining centralized configuration.",
+    "domain": "access",
+    "task": "2.6"
+  },
+  {
+    "q": "An administrator created a WLAN and left it disabled. Which property blocks service?",
+    "o": [
+      "WLAN-to-VLAN mapping",
+      "QoS profile",
+      "WLAN enabled state",
+      "Layer 2 security profile"
+    ],
+    "a": 2,
+    "e": "WLAN enabled state. A configured but disabled WLAN does not provide active service through its intended APs.",
+    "domain": "access",
+    "task": "2.9"
+  },
+  {
+    "q": "A team deploys an approved control to protect the management plane. Which category describes the control?",
+    "o": [
+      "Vulnerability",
+      "Mitigation",
+      "Threat",
+      "Residual risk"
+    ],
+    "a": 1,
+    "e": "Mitigation. A control reduces likelihood or impact, such as a tested patch or a restricted management path.",
+    "domain": "security",
+    "task": "5.1"
+  },
+  {
+    "q": "What does the router resolve to an egress interface when an entry points via a neighboring router’s address?",
+    "o": [
+      "Routing metric",
+      "Next hop",
+      "Protocol code",
+      "Default route",
+      "Administrative distance"
+    ],
+    "a": 1,
+    "e": "Next hop. The address after via identifies the immediate Layer 3 forwarding target for the selected route.",
+    "domain": "connectivity",
+    "task": "3.1"
+  },
+  {
+    "q": "Which IPsec component can encrypt the protected packet contents?",
+    "o": [
+      "Remote-access VPN",
+      "IPsec ESP",
+      "Site-to-site VPN",
+      "IKE"
+    ],
+    "a": 1,
+    "e": "IPsec ESP. Can protect IP traffic with confidentiality and integrity under the negotiated security association.",
+    "domain": "security",
+    "task": "5.5"
+  },
+  {
+    "q": "An unprivileged user types enable. Which local configuration protects this transition?",
+    "o": [
+      "login local",
+      "exec-timeout",
+      "enable secret",
+      "Local username secret"
+    ],
+    "a": 2,
+    "e": "enable secret. Protects escalation to privileged EXEC when that method is used.",
+    "domain": "security",
+    "task": "5.3"
+  },
+  {
+    "q": "A browser displays a device management page over TLS. Which protocol is in use?",
+    "o": [
+      "SSH",
+      "Console",
+      "Cloud dashboard",
+      "HTTPS"
+    ],
+    "a": 3,
+    "e": "HTTPS. Protects a browser-based management session using TLS.",
+    "domain": "access",
+    "task": "2.8"
+  },
+  {
+    "q": "Which native Cisco protocol is inspected with show cdp neighbors detail?",
+    "o": [
+      "Remote port ID",
+      "CDP",
+      "Local interface",
+      "LLDP"
+    ],
+    "a": 1,
+    "e": "CDP. Cisco Discovery Protocol advertises information about directly attached devices on supported links.",
+    "domain": "access",
+    "task": "2.3"
+  },
+  {
+    "q": "A user-facing PortFast interface must shut down upon receiving a switch BPDU. Which protection fits?",
+    "o": [
+      "Root port",
+      "Root guard",
+      "BPDU guard",
+      "Loop guard"
+    ],
+    "a": 2,
+    "e": "BPDU guard. An edge port receiving a BPDU can be error-disabled to protect the edge assumption.",
+    "domain": "access",
+    "task": "2.5"
+  },
+  {
+    "q": "A Linux host reaches its VLAN but lacks off-link connectivity. Which command checks for a default route?",
+    "o": [
+      "ip address",
+      "scutil --dns",
+      "ip route",
+      "ipconfig /all"
+    ],
+    "a": 2,
+    "e": "ip route. Linux uses the routing table to select its default gateway and interface.",
+    "domain": "fundamentals",
+    "task": "1.10"
+  },
+  {
+    "q": "Which HSRP feature permits a higher-priority peer to displace an existing active router?",
+    "o": [
+      "Virtual MAC",
+      "Interface tracking",
+      "Virtual IP",
+      "Standby router",
+      "Preemption"
+    ],
+    "a": 4,
+    "e": "Preemption. When configured, an eligible higher-priority router can reclaim the active role after recovery.",
+    "domain": "connectivity",
+    "task": "3.5"
+  },
+  {
+    "q": "Which management method provides an encrypted terminal session to IOS?",
+    "o": [
+      "SSH",
+      "Console",
+      "HTTPS",
+      "Cloud dashboard"
+    ],
+    "a": 0,
+    "e": "SSH. Provides encrypted interactive CLI management over IP.",
+    "domain": "access",
+    "task": "2.8"
+  },
+  {
+    "q": "Which two LACP mode pairings can initiate a bundle if the interfaces otherwise match?",
+    "o": [
+      "On and passive",
+      "Passive and passive",
+      "Active and active",
+      "Active and passive"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "At least one LACP partner must initiate negotiation, and both endpoints must use LACP.",
+    "domain": "access",
+    "task": "2.4"
+  },
+  {
+    "q": "Two identical tenant prefixes require different next hops on one box. Which isolation mechanism fits?",
+    "o": [
+      "Virtual switch",
+      "Container",
+      "Hypervisor",
+      "VRF"
+    ],
+    "a": 3,
+    "e": "VRF. Provides separate Layer 3 routing and forwarding contexts on one device.",
+    "domain": "fundamentals",
+    "task": "1.12"
+  },
+  {
+    "q": "Where does centrally switched client traffic travel between the lightweight AP and WLC?",
+    "o": [
+      "Access port",
+      "CAPWAP data tunnel",
+      "802.1Q trunk",
+      "Link aggregation"
+    ],
+    "a": 1,
+    "e": "CAPWAP data tunnel. Carries centrally switched client data between a lightweight AP and the WLC.",
+    "domain": "access",
+    "task": "2.7"
+  },
+  {
+    "q": "Which device forwards a known unicast Ethernet frame to a learned port in its VLAN?",
+    "o": [
+      "Power over Ethernet",
+      "Router",
+      "Wireless access point",
+      "Access switch"
+    ],
+    "a": 3,
+    "e": "Access switch. Learns source MAC addresses and forwards Ethernet frames within a VLAN.",
+    "domain": "fundamentals",
+    "task": "1.1"
+  },
+  {
+    "q": "A translation table shows 203.0.113.17 representing 10.4.0.17 on the internet. What field is 203.0.113.17?",
+    "o": [
+      "Inside local",
+      "Static NAT",
+      "Dynamic pool NAT",
+      "Inside global"
+    ],
+    "a": 3,
+    "e": "Inside global. The address representing the inside host to the outside network.",
+    "domain": "services",
+    "task": "4.1"
+  },
+  {
+    "q": "What does the prefix 0.0.0.0/0 represent in the IPv4 table?",
+    "o": [
+      "Floating static route",
+      "IPv6 default route",
+      "Network static route",
+      "Host route",
+      "IPv4 default route"
+    ],
+    "a": 4,
+    "e": "IPv4 default route. 0.0.0.0 with mask 0.0.0.0 matches any IPv4 destination when no more specific route applies.",
+    "domain": "connectivity",
+    "task": "3.3"
+  },
+  {
+    "q": "OSPF learns two intra-area paths made of link costs 5+10 and 7+5. All other selection factors are equal. Which cost is installed?",
+    "o": [
+      "15",
+      "27",
+      "5",
+      "12"
+    ],
+    "a": 3,
+    "e": "Path costs add along the path. Compare 15 with 12 and select the lower eligible cost.",
+    "domain": "connectivity",
+    "task": "3.2"
+  },
+  {
+    "q": "The two fixed-rate endpoints share no link speed. What prevents carrier?",
+    "o": [
+      "Administrative shutdown",
+      "Duplex mismatch",
+      "Layer 1 signal fault",
+      "Speed incompatibility"
+    ],
+    "a": 3,
+    "e": "Speed incompatibility. Interfaces without a common supported speed can fail to establish a physical link.",
+    "domain": "fundamentals",
+    "task": "1.4"
+  },
+  {
+    "q": "A relayed discover arrives at the server. Which field identifies the client network to the server?",
+    "o": [
+      "DHCP client mode",
+      "Relay gateway address",
+      "DHCP relay",
+      "Client-facing helper"
+    ],
+    "a": 1,
+    "e": "Relay gateway address. The giaddr field identifies the relay’s client-side subnet for server pool selection.",
+    "domain": "services",
+    "task": "4.6"
+  },
+  {
+    "q": "A downstream connection may send BPDUs, but must never win the root election through this port. What should protect it?",
+    "o": [
+      "Loop guard",
+      "Root guard",
+      "BPDU guard",
+      "Root port"
+    ],
+    "a": 1,
+    "e": "Root guard. Prevents a designated port from becoming the root port in response to superior BPDUs.",
+    "domain": "access",
+    "task": "2.5"
+  },
+  {
+    "q": "Which network type is appropriate for a two-router link configured to avoid DR elections?",
+    "o": [
+      "Router ID",
+      "OSPF priority",
+      "Area mismatch",
+      "Point-to-point network type",
+      "Hello/dead timer mismatch"
+    ],
+    "a": 3,
+    "e": "Point-to-point network type. An OSPF point-to-point link does not require DR or BDR election.",
+    "domain": "connectivity",
+    "task": "3.4"
+  },
+  {
+    "q": "Credentials are accepted, but change access is denied by role. Which AAA decision was made?",
+    "o": [
+      "Accounting",
+      "Authentication",
+      "AAA fallback policy",
+      "Authorization"
+    ],
+    "a": 3,
+    "e": "Authorization. Determines what an identified principal may do.",
+    "domain": "security",
+    "task": "5.8"
+  },
+  {
+    "q": "Installed routes point 192.0.2.0/24 to A, 192.0.2.64/26 to B and 192.0.2.80/28 to C. Where does a packet to 192.0.2.96 go?",
+    "o": [
+      "C",
+      "The default gateway regardless of these routes",
+      "B",
+      "A"
+    ],
+    "a": 2,
+    "e": "The /28 ends at .95. The destination .96 is still in the /26 from .64 through .127, and that match beats /24.",
+    "domain": "connectivity",
+    "task": "3.2"
+  },
+  {
+    "q": "A controller checks a biometric in addition to a device key. Which factor does the biometric represent?",
+    "o": [
+      "Certificate authentication",
+      "Possession factor",
+      "Inherence factor",
+      "Knowledge factor"
+    ],
+    "a": 2,
+    "e": "Inherence factor. A biometric characteristic is something the user is.",
+    "domain": "security",
+    "task": "5.4"
+  },
+  {
+    "q": "A flood that could interrupt a network room represents which security concept?",
+    "o": [
+      "Threat",
+      "Mitigation",
+      "Vulnerability",
+      "Residual risk"
+    ],
+    "a": 0,
+    "e": "Threat. An actor, condition or event with the potential to cause harm is a threat.",
+    "domain": "security",
+    "task": "5.1"
+  },
+  {
+    "q": "The policy permits two learned source MAC addresses on a phone-and-PC port. Which feature enforces the limit?",
+    "o": [
+      "DHCP snooping",
+      "Dynamic ARP Inspection",
+      "Trusted DHCP uplink",
+      "Port security"
+    ],
+    "a": 3,
+    "e": "Port security. Restricts the number or identity of source MAC addresses accepted on a switchport.",
+    "domain": "security",
+    "task": "5.7"
+  },
+  {
+    "q": "An interface has 2001:db8:20:3:0:1:0:2/64. Which connected prefix should be installed?",
+    "o": [
+      "2001:db8:20:4::/64",
+      "2001:db8:20:3::/64",
+      "128 bits",
+      "One zero run"
+    ],
+    "a": 1,
+    "e": "2001:db8:20:3::/64. With /64, the first four hextets identify the subnet and all remaining bits in the network address are zero.",
+    "domain": "fundamentals",
+    "task": "1.8"
+  },
+  {
+    "q": "An NTP peer is described as stratum 3. What property does the number describe?",
+    "o": [
+      "Stratum",
+      "NTP server",
+      "Selected association",
+      "NTP client"
+    ],
+    "a": 0,
+    "e": "Stratum. Describes distance in the NTP time hierarchy. Unsynchronized stratum 16 is unusable as a reference.",
+    "domain": "services",
+    "task": "4.2"
+  },
+  {
+    "q": "An operator needs the numeric identifier for a specific interface counter. What should they look up?",
+    "o": [
+      "Trap",
+      "Inform",
+      "OID",
+      "Polling"
+    ],
+    "a": 2,
+    "e": "OID. An object identifier identifies a managed data object in the MIB hierarchy.",
+    "domain": "services",
+    "task": "4.4"
+  },
+  {
+    "q": "A fabric loses IP reachability between two tunnel endpoints. Which layer must be restored first?",
+    "o": [
+      "Underlay",
+      "Southbound interface",
+      "Northbound API",
+      "Overlay"
+    ],
+    "a": 0,
+    "e": "Underlay. The transport network supplies IP reachability between fabric or tunnel endpoints.",
+    "domain": "automation",
+    "task": "6.3"
+  },
+  {
+    "q": "A static IPv4 prefix has mask 255.255.255.255. Which type is it?",
+    "o": [
+      "Floating static route",
+      "Host route",
+      "Network static route",
+      "IPv4 default route",
+      "IPv6 default route"
+    ],
+    "a": 1,
+    "e": "Host route. An IPv4 /32 or IPv6 /128 matches one destination address.",
+    "domain": "connectivity",
+    "task": "3.3"
+  },
+  {
+    "q": "What role does an installed 0.0.0.0/0 play in a forwarding table?",
+    "o": [
+      "Administrative distance",
+      "Next hop",
+      "Routing metric",
+      "Protocol code",
+      "Default route"
+    ],
+    "a": 4,
+    "e": "Default route. A gateway of last resort can supply a path for destinations without a more specific matching entry.",
+    "domain": "connectivity",
+    "task": "3.1"
+  },
+  {
+    "q": "A phone must tag calls separately from the downstream PC’s data. Which setting should the port advertise?",
+    "o": [
+      "Access VLAN",
+      "Switched virtual interface",
+      "VLAN 1",
+      "Voice VLAN"
+    ],
+    "a": 3,
+    "e": "Voice VLAN. Lets a phone send its tagged voice frames in a VLAN distinct from the PC’s data VLAN.",
+    "domain": "access",
+    "task": "2.1"
+  },
+  {
+    "q": "A backup path must appear only after a primary source with AD 90 is lost. Which kind of static route fits?",
+    "o": [
+      "IPv4 default route",
+      "Floating static route",
+      "Host route",
+      "IPv6 default route",
+      "Network static route"
+    ],
+    "a": 1,
+    "e": "Floating static route. A higher administrative distance makes the backup lose to a preferred source for exactly the same prefix.",
+    "domain": "connectivity",
+    "task": "3.3"
+  },
+  {
+    "q": "Which trunk attribute normally determines where an untagged ingress frame is placed?",
+    "o": [
+      "802.1Q tag",
+      "Native VLAN",
+      "Allowed VLAN list",
+      "Operational trunk mode"
+    ],
+    "a": 1,
+    "e": "Native VLAN. By default Cisco 802.1Q trunks associate untagged ingress with their native VLAN. Match it at both ends.",
+    "domain": "access",
+    "task": "2.2"
+  },
+  {
+    "q": "Which address type lets the new active router represent the same gateway at Ethernet level?",
+    "o": [
+      "Virtual MAC",
+      "Preemption",
+      "Virtual IP",
+      "Interface tracking",
+      "Standby router"
+    ],
+    "a": 0,
+    "e": "Virtual MAC. The active gateway represents the shared IP on the LAN using the group’s Layer 2 identity.",
+    "domain": "connectivity",
+    "task": "3.5"
+  },
+  {
+    "q": "Staff are unsure where to report unexpected credential requests. Which activity directly addresses the gap?",
+    "o": [
+      "Visitor escort",
+      "Access review",
+      "Physical access control",
+      "Awareness training"
+    ],
+    "a": 3,
+    "e": "Awareness training. Teaches staff to recognize and report situations such as an unverified access request.",
+    "domain": "security",
+    "task": "5.2"
+  },
+  {
+    "q": "The receiver advertises zero available buffer. What TCP control is limiting the sender?",
+    "o": [
+      "TCP",
+      "TCP three-way handshake",
+      "UDP",
+      "TCP receive window"
+    ],
+    "a": 3,
+    "e": "TCP receive window. Advertises how much data the receiver can currently accept, supporting flow control.",
+    "domain": "fundamentals",
+    "task": "1.5"
+  },
+  {
+    "q": "Which setting should change to move an untagged workstation from VLAN 7 to VLAN 8?",
+    "o": [
+      "Voice VLAN",
+      "Access VLAN",
+      "VLAN 1",
+      "Switched virtual interface"
+    ],
+    "a": 1,
+    "e": "Access VLAN. Maps ordinary untagged traffic arriving on an access port to its data VLAN.",
+    "domain": "access",
+    "task": "2.1"
+  },
+  {
+    "q": "New CRC errors disappear after swapping a visibly crushed cable while settings stay unchanged. What cause fits?",
+    "o": [
+      "Administrative shutdown",
+      "Duplex mismatch",
+      "Speed incompatibility",
+      "Layer 1 signal fault"
+    ],
+    "a": 3,
+    "e": "Layer 1 signal fault. A damaged cable or failing optic can cause CRC errors. Check physical measurements and compare deltas after replacing one variable.",
+    "domain": "fundamentals",
+    "task": "1.4"
+  },
+  {
+    "q": "Two LAN gateways carry all traffic for their respective protected subnets. What topology is in use?",
+    "o": [
+      "IKE",
+      "Site-to-site VPN",
+      "Remote-access VPN",
+      "IPsec ESP"
+    ],
+    "a": 1,
+    "e": "Site-to-site VPN. Gateways protect traffic between configured networks, normally without individual client tunnel software.",
+    "domain": "security",
+    "task": "5.5"
+  },
+  {
+    "q": "Which RFC 1918 block includes an endpoint at 10.255.9.4?",
+    "o": [
+      "192.168.0.0/16",
+      "10.0.0.0/8",
+      "172.16.0.0/12",
+      "Outside RFC 1918"
+    ],
+    "a": 1,
+    "e": "10.0.0.0/8. Every address whose first octet is 10 belongs to this private allocation.",
+    "domain": "fundamentals",
+    "task": "1.7"
+  },
+  {
+    "q": "Which unique process identifier is commonly written in dotted-decimal notation?",
+    "o": [
+      "Area mismatch",
+      "Point-to-point network type",
+      "Router ID",
+      "Hello/dead timer mismatch",
+      "OSPF priority"
+    ],
+    "a": 2,
+    "e": "Router ID. The 32-bit process identifier must be unique; it breaks fresh election ties between otherwise equally eligible candidates.",
+    "domain": "connectivity",
+    "task": "3.4"
+  },
+  {
+    "q": "A conventional campus AP tunnels client data to its WLC. Which AP mode is typical?",
+    "o": [
+      "FlexConnect",
+      "Local mode",
+      "Autonomous AP",
+      "Monitor mode"
+    ],
+    "a": 1,
+    "e": "Local mode. A typical lightweight campus AP can tunnel client traffic to its controller for central switching.",
+    "domain": "access",
+    "task": "2.6"
+  },
+  {
+    "q": "An administrator changes intent once and the platform distributes the resulting policy. Which approach is this?",
+    "o": [
+      "Distributed control",
+      "Data-plane forwarding",
+      "Controller-based policy",
+      "Management telemetry"
+    ],
+    "a": 2,
+    "e": "Controller-based policy. A central policy interface can express intent and coordinate changes across managed devices.",
+    "domain": "automation",
+    "task": "6.2"
+  },
+  {
+    "q": "Each building has a distribution block, with a separate backbone connecting buildings. Which topology is this?",
+    "o": [
+      "Spine-leaf fabric",
+      "WAN",
+      "Three-tier campus",
+      "Two-tier campus"
+    ],
+    "a": 2,
+    "e": "Three-tier campus. Access, distribution and core have separate roles. The core connects distribution blocks.",
+    "domain": "fundamentals",
+    "task": "1.2"
+  },
+  {
+    "q": "What Layer 3 interface should own an IP for VLAN 42 on a routing switch?",
+    "o": [
+      "Switched virtual interface",
+      "Voice VLAN",
+      "VLAN 1",
+      "Access VLAN"
+    ],
+    "a": 0,
+    "e": "Switched virtual interface. An SVI provides a Layer 3 endpoint for a VLAN. A multilayer switch can route between active SVIs with IP routing enabled.",
+    "domain": "access",
+    "task": "2.1"
+  },
+  {
+    "q": "A backup client needs reliable ordered delivery supplied by the transport. Which protocol fits?",
+    "o": [
+      "UDP",
+      "TCP",
+      "TCP three-way handshake",
+      "TCP receive window"
+    ],
+    "a": 1,
+    "e": "TCP. Provides connection state, sequence tracking and reliable in-order byte delivery.",
+    "domain": "fundamentals",
+    "task": "1.5"
+  },
+  {
+    "q": "An inside client uses 10.77.1.6 before translation. Which field describes that address?",
+    "o": [
+      "Inside local",
+      "Inside global",
+      "Dynamic pool NAT",
+      "Static NAT"
+    ],
+    "a": 0,
+    "e": "Inside local. The address of an inside host as seen on its own side of NAT.",
+    "domain": "services",
+    "task": "4.1"
+  },
+  {
+    "q": "Which HTTP method should an authorized inventory client use to retrieve a documented read-only interface representation?",
+    "o": [
+      "GET",
+      "POST",
+      "DELETE",
+      "Bearer token"
+    ],
+    "a": 0,
+    "e": "GET. A documented GET retrieves a representation without requesting a state change.",
+    "domain": "automation",
+    "task": "6.5"
+  },
+  {
+    "q": "In C 10.2.3.0/24 is directly connected, what kind of field is C?",
+    "o": [
+      "Next hop",
+      "Default route",
+      "Routing metric",
+      "Protocol code",
+      "Administrative distance"
+    ],
+    "a": 3,
+    "e": "Protocol code. A leading symbol such as O, S or C identifies the source of the route.",
+    "domain": "connectivity",
+    "task": "3.1"
+  },
+  {
+    "q": "A department needs 28 ordinary IPv4 host addresses on one subnet. What is the smallest suitable block from 203.0.113.0/24?",
+    "o": [
+      "203.0.113.32/29",
+      "203.0.113.32/28",
+      "203.0.113.0/26",
+      "203.0.113.32/27"
+    ],
+    "a": 3,
+    "e": "A /27 provides 30 ordinary usable addresses. A /26 is larger and a /28 provides just 14.",
+    "domain": "fundamentals",
+    "task": "1.6"
+  },
+  {
+    "q": "A team needs to understand which remote object a Terraform resource address currently tracks. What should it inspect?",
+    "o": [
+      "Terraform plan",
+      "Ansible playbook",
+      "Terraform apply",
+      "Terraform state"
+    ],
+    "a": 3,
+    "e": "Terraform state. Maps managed resource addresses to provider objects. Protect access and coordinate concurrent changes.",
+    "domain": "automation",
+    "task": "6.6"
+  },
+  {
+    "q": "A single untagged management VLAN carries all CAPWAP traffic on the AP wire. Which switchport type is sufficient?",
+    "o": [
+      "CAPWAP data tunnel",
+      "Access port",
+      "802.1Q trunk",
+      "Link aggregation"
+    ],
+    "a": 1,
+    "e": "Access port. Places untagged AP management traffic in one VLAN where no local client VLAN tagging is needed.",
+    "domain": "access",
+    "task": "2.7"
+  },
+  {
+    "q": "A host must use the final usable address in the /26 containing 192.0.2.80. Which address should be configured?",
+    "o": [
+      "192.0.2.126",
+      "192.0.2.127",
+      "192.0.2.128",
+      "192.0.2.64"
+    ],
+    "a": 0,
+    "e": "192.0.2.126. The last usable host in the .64/26 block is one below its broadcast.",
+    "domain": "fundamentals",
+    "task": "1.6"
+  },
+  {
+    "q": "A DHCP scope supplies the redundant gateway to clients. What kind of address should option 3 contain?",
+    "o": [
+      "Virtual MAC",
+      "Interface tracking",
+      "Standby router",
+      "Preemption",
+      "Virtual IP"
+    ],
+    "a": 4,
+    "e": "Virtual IP. Clients use the shared gateway address regardless of which router currently forwards.",
+    "domain": "connectivity",
+    "task": "3.5"
+  },
+  {
+    "q": "An analytics application queries the controller’s published application API. Which direction is that?",
+    "o": [
+      "Underlay",
+      "Northbound API",
+      "Overlay",
+      "Southbound interface"
+    ],
+    "a": 1,
+    "e": "Northbound API. An application uses the controller’s northbound interface to request information or express intent.",
+    "domain": "automation",
+    "task": "6.3"
+  },
+  {
+    "q": "A model estimates next month’s utilization from historical trends. Which use is this?",
+    "o": [
+      "Predictive analysis",
+      "Labeled training data",
+      "Generative AI",
+      "Anomaly detection"
+    ],
+    "a": 0,
+    "e": "Predictive analysis. A model estimates a future value or event from historical features.",
+    "domain": "automation",
+    "task": "6.4"
+  },
+  {
+    "q": "What supplies the named credential that a login local line checks?",
+    "o": [
+      "exec-timeout",
+      "Local username secret",
+      "login local",
+      "enable secret"
+    ],
+    "a": 1,
+    "e": "Local username secret. Defines a named local credential for account-specific authentication.",
+    "domain": "security",
+    "task": "5.3"
+  },
+  {
+    "q": "Which route supplies a last-resort path for IPv6 traffic?",
+    "o": [
+      "Floating static route",
+      "Host route",
+      "Network static route",
+      "IPv6 default route",
+      "IPv4 default route"
+    ],
+    "a": 3,
+    "e": "IPv6 default route. The all-zero prefix ::/0 provides the IPv6 fallback.",
+    "domain": "connectivity",
+    "task": "3.3"
+  },
+  {
+    "q": "What is the HSRP role of the elected backup device?",
+    "o": [
+      "Standby router",
+      "Interface tracking",
+      "Preemption",
+      "Virtual IP",
+      "Virtual MAC"
+    ],
+    "a": 0,
+    "e": "Standby router. A standby takes over forwarding if the active gateway is lost according to the protocol’s timers.",
+    "domain": "connectivity",
+    "task": "3.5"
+  },
+  {
+    "q": "Which mechanism permits both eligible shortest paths to remain in a router’s table?",
+    "o": [
+      "Longest prefix",
+      "Lower administrative distance",
+      "Lower OSPF cost",
+      "No matching route",
+      "Equal-cost multipath"
+    ],
+    "a": 4,
+    "e": "Equal-cost multipath. A supported routing process can install several eligible paths when cost and preference match.",
+    "domain": "connectivity",
+    "task": "3.2"
+  },
+  {
+    "q": "A patch uses 850 nm short-reach multimode optics. Which fiber type should the installer match?",
+    "o": [
+      "Single-mode fiber",
+      "Shared half-duplex medium",
+      "Multimode fiber",
+      "Twisted-pair copper"
+    ],
+    "a": 2,
+    "e": "Multimode fiber. Shorter optical links often use multimode cabling and matching short-reach optics.",
+    "domain": "fundamentals",
+    "task": "1.3"
+  },
+  {
+    "q": "An overnight comparison finds live switchports that differ from the approved model. What is the discrepancy called?",
+    "o": [
+      "Canary deployment",
+      "Configuration drift",
+      "Post-change validation",
+      "Idempotence"
+    ],
+    "a": 1,
+    "e": "Configuration drift. Observed configuration departs from the approved desired state.",
+    "domain": "automation",
+    "task": "6.1"
+  },
+  {
+    "q": "Which component of [90/3072] is represented by 3072?",
+    "o": [
+      "Administrative distance",
+      "Default route",
+      "Next hop",
+      "Routing metric",
+      "Protocol code"
+    ],
+    "a": 3,
+    "e": "Routing metric. The second bracketed value is the protocol-specific cost, such as OSPF cost.",
+    "domain": "connectivity",
+    "task": "3.1"
+  },
+  {
+    "q": "A collector receives messages at severity threshold warnings (4). Which two listed levels are included?",
+    "o": [
+      "Debugging (7)",
+      "Notifications (5)",
+      "Errors (3)",
+      "Warnings (4)"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "A threshold of 4 includes numeric levels 0 through 4.",
+    "domain": "services",
+    "task": "4.5"
+  },
+  {
+    "q": "What explains traffic being dropped after it missed all explicit permit entries?",
+    "o": [
+      "Extended ACL",
+      "First matching entry",
+      "Implicit deny",
+      "Standard ACL"
+    ],
+    "a": 2,
+    "e": "Implicit deny. Traffic reaching the end of an ACL with no match is denied.",
+    "domain": "security",
+    "task": "5.6"
+  },
+  {
+    "q": "A bootloader supports only simple UDP block transfers without credentials. Which protocol is it describing?",
+    "o": [
+      "FTP data connection",
+      "FTP control connection",
+      "TFTP",
+      "Transfer verification"
+    ],
+    "a": 2,
+    "e": "TFTP. A simple UDP-based file-transfer protocol with no built-in username or password exchange.",
+    "domain": "services",
+    "task": "4.9"
+  },
+  {
+    "q": "A device supports PSK-only WPA2 and cannot complete SAE. Which required mode is incompatible?",
+    "o": [
+      "Legacy WPA with TKIP",
+      "WPA3-Personal",
+      "WPA2-Personal",
+      "Enterprise authentication"
+    ],
+    "a": 1,
+    "e": "WPA3-Personal. Uses simultaneous authentication of equals for password-based authentication.",
+    "domain": "security",
+    "task": "5.9"
+  },
+  {
+    "q": "A client needs to validate the identity of the management endpoint. Which server credential is relevant?",
+    "o": [
+      "SSH version and status",
+      "VTY transport",
+      "Login authentication",
+      "Server host key"
+    ],
+    "a": 3,
+    "e": "Server host key. The SSH server uses a key pair to establish its server identity. Clients should validate it.",
+    "domain": "services",
+    "task": "4.8"
+  },
+  {
+    "q": "A destination is outside 10.0.0.0/8 and no other entry exists. What prevents forwarding?",
+    "o": [
+      "Lower OSPF cost",
+      "No matching route",
+      "Longest prefix",
+      "Equal-cost multipath",
+      "Lower administrative distance"
+    ],
+    "a": 1,
+    "e": "No matching route. A router with no matching prefix and no default cannot forward the packet normally.",
+    "domain": "connectivity",
+    "task": "3.2"
+  },
+  {
+    "q": "A provider circuit needs burst smoothing and can tolerate added delay. Which policy action fits?",
+    "o": [
+      "Queuing",
+      "Marking",
+      "Policing",
+      "Shaping"
+    ],
+    "a": 3,
+    "e": "Shaping. Buffers excess traffic and sends it later to conform to a configured rate.",
+    "domain": "services",
+    "task": "4.7"
+  },
+  {
+    "q": "Which category is satisfied by presenting a registered physical security key?",
+    "o": [
+      "Certificate authentication",
+      "Knowledge factor",
+      "Possession factor",
+      "Inherence factor"
+    ],
+    "a": 2,
+    "e": "Possession factor. A device-bound key or hardware token depends on something the user has.",
+    "domain": "security",
+    "task": "5.4"
+  },
+  {
+    "q": "Which protocol delivers subnet information to a newly attached client before it can use normal IP routing?",
+    "o": [
+      "DNS",
+      "DHCP",
+      "DHCP lease renewal",
+      "DNS cache"
+    ],
+    "a": 1,
+    "e": "DHCP. Leases IP configuration and can supply options such as default gateway and DNS servers.",
+    "domain": "services",
+    "task": "4.3"
+  }
+]

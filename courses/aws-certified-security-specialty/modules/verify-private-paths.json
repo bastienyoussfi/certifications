@@ -1,0 +1,41 @@
+[
+  {
+    "q": "An engineer allows outbound traffic in a subnet ACL but has no matching return-path rule. What behavior should be expected?",
+    "o": [
+      "Replies may still be dropped because the ACL is stateless",
+      "Attaching a KMS key automatically admits the return traffic",
+      "The endpoint policy must generate a new subnet route",
+      "The outbound allow automatically permits all related replies"
+    ],
+    "a": 0,
+    "e": "Subnet ACLs evaluate request and return independently. Check the actual return direction and ports.",
+    "domain": "infrastructure",
+    "task": "3.3"
+  },
+  {
+    "q": "Which control must explicitly allow a return packet even for an allowed outbound request?",
+    "o": [
+      "Network ACL",
+      "Security group",
+      "Site-to-Site VPN",
+      "Reachability Analyzer"
+    ],
+    "a": 0,
+    "e": "Network ACL. Stateless subnet filtering requires appropriate rules for both request and return traffic.",
+    "domain": "infrastructure",
+    "task": "3.3"
+  },
+  {
+    "q": "Which connection protects a branch-to-VPC path over the internet with IPsec?",
+    "o": [
+      "Reachability Analyzer",
+      "Site-to-Site VPN",
+      "Security group",
+      "Network ACL"
+    ],
+    "a": 1,
+    "e": "Site-to-Site VPN. Uses IPsec to protect hybrid traffic in transit. Plan redundant tunnels and verify the actual path and route advertisements.",
+    "domain": "infrastructure",
+    "task": "3.3"
+  }
+]

@@ -1,0 +1,33 @@
+<h2 id="task-2-1">Validate certified data before analysis</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A station-fare extract contains an empty string, the literal “pending,” the number zero and a valid fare. A suggested cleaning query turns every invalid value into zero. How would that affect average fare?</p>
+<details><summary>Check your reasoning</summary><p>TRY_CAST can turn invalid numeric text into null. Preserve a reason flag for missing and invalid values and count each group. AVG ignores nulls but includes zero, so a blanket zero replacement changes both the numerator or denominator interpretation and the metric. Ask the owner whether a pending fare belongs in the population.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=968s">Watch the source lesson at 16:08</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Certified dataset discovery</dt><dd>Inspect endorsement, owner, context and freshness in Catalog Explorer. Confirm that the certified asset covers the required grain and time.</dd>
+<dt>Governed tags</dt><dd>Apply a defined tag and allowed values under appropriate tag permissions to classify a governed object consistently.</dd>
+<dt>External lineage</dt><dd>Represent supported dependencies involving assets outside automatically captured platform lineage. Use it to assess downstream impact.</dd>
+<dt>Validated conversion</dt><dd>Use safe parsing and explicit flags, preserve meaningful nulls and review exception rows before aggregation.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Use Catalog Explorer to confirm the approved table, owner and freshness. A governed tag gives a consistent vocabulary for classification. Use lineage to find downstream impact, including registered external relationships where an outside BI tool depends on the column.</p>
+<h3>Predict how null and zero affect an average</h3>
+<pre><code>WITH sample(raw_fare) AS (
+  VALUES (&#x27;5.00&#x27;), (&#x27;0&#x27;), (&#x27;pending&#x27;), (CAST(NULL AS STRING))
+), parsed AS (
+  SELECT raw_fare, TRY_CAST(raw_fare AS DECIMAL(8,2)) AS fare FROM sample
+)
+SELECT COUNT(*) AS rows_seen, COUNT(fare) AS numeric_rows,
+       AVG(fare) AS avg_known,
+       SUM(CASE WHEN raw_fare IS NOT NULL AND fare IS NULL THEN 1 ELSE 0 END) AS invalid
+FROM parsed</code></pre>
+<details><summary>Check the result</summary><p>The query sees four rows, two numeric fares, an average known fare of 2.50 and one invalid text value. If both unknowns were changed to zero, the mean across four rows would become 1.25.</p></details>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-1-1">Two similar tables appear in a search. Select the approved source. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=968s">Watch 16:08</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=986s">Continue at 16:26</a><details><summary>Check your answer</summary><p>Inspect certification, owner, purpose and freshness in Catalog Explorer. Query the approved qualified name using the appropriate warehouse and privileges.</p></details></li>
+<li id="skill-2-1-2">A dashboard uses a measure from another platform. Record the dependency. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=1060s">Watch 17:40</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=1124s">Continue at 18:44</a><details><summary>Check your answer</summary><p>Apply an authorized governed tag from the controlled vocabulary, inspect recorded lineage and represent the supported external asset and relationship when the dependency is outside automatic capture.</p></details></li>
+<li id="skill-2-1-3">A numeric column includes blanks, invalid text and legitimate zeros. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=1342s">Watch 22:22</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=1420s">Continue at 23:40</a><details><summary>Check your answer</summary><p>Use TRY_CAST with explicit validation and keep an exception count. Preserve null when the value is unknown. Use a default only if the business meaning justifies it.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Analyst-Associate-Exam-Guide-August-2026.pdf">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/unity-catalog">Unity Catalog</a></p>

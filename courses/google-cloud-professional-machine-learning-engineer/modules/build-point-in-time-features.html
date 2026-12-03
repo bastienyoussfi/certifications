@@ -1,0 +1,49 @@
+<h2 id="task-2-1">Build point-in-time features that teams can share</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>On Tuesday at noon a team predicted a delivery delay. On Wednesday an analyst corrected Monday’s recorded stock level. Which stock value belongs in a replay of Tuesday’s prediction?</p>
+<details><summary>Check your reasoning</summary><p>Record the event time and the first time each revision was available. For each training example, require both times to precede the prediction cutoff and choose the latest eligible observation. Keep versioned definitions and an entity key so offline features can be reproduced and online serving can fetch the same meaning.</p></details>
+<p><a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=1892s">Watch the source lesson at 31:32</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Point-in-time feature join</dt><dd>Select only records and revisions knowable at the prediction cutoff. Time-split evaluation alone cannot repair a leaking feature table.</dd>
+<dt>Feature Store</dt><dd>Share governed feature definitions backed by BigQuery and synchronize eligible features for low-latency keyed lookup. Track freshness and ownership.</dd>
+<dt>Sensitive Data Protection</dt><dd>Discover and classify sensitive fields, then redact or pseudonymize according to the purpose and approved access policy.</dd>
+<dt>Dataflow</dt><dd>Use a managed Beam pipeline for streaming transforms with windows, event timestamps and late data. Choose it when those semantics matter.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Keep event tables in BigQuery and large images or audio in Cloud Storage, with a manifest connecting approved object versions to labels. Use SQL for warehouse-native transformations, Spark for a suitable distributed batch job or Dataflow for event-time streams. Test transformations on small data before scaling.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-1-1">Design a BigQuery label table and a versioned Cloud Storage manifest for related images. Choose a stable example key and a time-based split. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=1892s">Watch 31:32</a></li>
+<li id="skill-2-1-2">Compare SQL, in-memory Python, distributed Spark and streaming Dataflow for four workloads with different sizes and windowing requirements. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=1930s">Watch 32:10</a></li>
+<li id="skill-2-1-3">Define an entity key and freshness objective for a Feature Store feature backed by BigQuery. Compare historical retrieval with a production lookup. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=2227s">Watch 37:07</a></li>
+<li id="skill-2-1-4">Identify direct and indirect identifiers in a sample. Select inspection, masking or tokenization and check what the downstream task actually requires. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=2016s">Watch 33:36</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf#page=2">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Reconstruct features as they were known</h2>
+<p>Run this offline Python 3 replay. Hours are measured from a common start. Each observation has an event hour and the hour its value became available. Predict which inventory quantity each checkout could have seen.</p>
+<pre><code># store, event hour, available hour, stock on hand
+observations = [
+    (&quot;north&quot;, 8, 8, 12),
+    (&quot;north&quot;, 9, 12, 4),
+    (&quot;north&quot;, 9, 15, 6),
+    (&quot;south&quot;, 8, 11, 3),
+]
+
+def stock_at(store, cutoff):
+    eligible = [(event, available, stock)
+                for key, event, available, stock in observations
+                if key == store and event &lt;= cutoff and available &lt;= cutoff]
+    if not eligible:
+        return &quot;missing&quot;
+    event, available, stock = max(eligible, key=lambda row: row[:2])
+    return stock
+
+for store, cutoff in [(&quot;north&quot;, 10), (&quot;north&quot;, 13),
+                      (&quot;north&quot;, 16), (&quot;south&quot;, 9)]:
+    print(store, cutoff, stock_at(store, cutoff))</code></pre>
+<details><summary>Check the result</summary><pre>north 10 12
+north 13 4
+north 16 6
+south 9 missing</pre><p>The 09:00 observation cannot affect the 10:00 decision because it arrived at noon. Its correction becomes eligible at 15:00. Remove the availability condition and observe the leak. In a feature table preserve revision history, define a deterministic tie breaker for equal timestamps and document missing-key behavior.</p></details>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/prepare-grounded-features">Prepare model inputs that will also exist at prediction time</a></p>

@@ -1,0 +1,25 @@
+<h2 id="task-3-3">Make a model release auditable</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A compliance reviewer asks which corpus and prompt produced a disputed response last month. The service retained only the final text. What should future records capture?</p>
+<details><summary>Check your reasoning</summary><p>Record the release ID, model ID, prompt version, corpus snapshot, relevant source IDs and approval evidence. Keep content access restricted. Test drift from the approved configuration continuously so an accurate deployment record also describes what actually ran.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=17855s">Watch the source lesson at 4:57:35</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Run policy checks before deployment</dt><dd>Evaluate proposed resources, regions, roles and logging settings in a pipeline; reject nonconforming configurations before promotion.</dd>
+<dt>Capture versioned lineage</dt><dd>Link model, prompt, source snapshot and evaluation to the request or release using immutable identifiers.</dd>
+<dt>Distribute approved patterns</dt><dd>Publish governed templates or service catalog products with reviewed defaults and ownership.</dd>
+<dt>Monitor drift and preserve evidence</dt><dd>Continuously compare actual configuration to the approved state, alert the owner and retain an audit trail of remediation.</dd>
+</dl>
+<h3>Make a disputed claim reproducible</h3>
+<p>A useful record might identify release 21, prompt 8, model alias resolved to version 3, corpus snapshot 14 and source clause R9. Resolve aliases when handling the request. Looking up the current alias later can point to a different model.</p>
+<h3>Apply it on AWS</h3>
+<p>Use AWS Config rules for supported resource settings or custom checks, and retain CloudTrail events for configuration changes. A versioned deployment manifest links those changes to the prompt, guardrails and corpus release. Model invocation logging may contain sensitive material; choose recorded fields and access deliberately.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-3-1">Evaluate a proposed deployment against approved regions, models and resource policies; retain the result of the check. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=17855s">Watch 4:57:35</a></li>
+<li id="skill-3-3-2">Attach release, model, prompt and corpus versions to a sampled response. Reconstruct the sources available at that time. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=16945s">Watch 4:42:25</a></li>
+<li id="skill-3-3-3">Assign an owner to a reviewed deployment template. Require explicit review and expiration for exceptions. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=17832s">Watch 4:57:12</a></li>
+<li id="skill-3-3-4">Detect changes to guardrails and log configuration after a release. Record detection time, remediation and verification. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=17917s">Watch 4:58:37</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain3.html">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-ai-practitioner/modules/ai-governance">Build an auditable release and retention process</a></p>

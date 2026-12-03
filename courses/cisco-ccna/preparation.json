@@ -1,0 +1,146 @@
+{
+  "label": "CCNA 200-301 v1.1",
+  "published": "2026-12-02",
+  "summary": "Plan your CCNA 200-301 v1.1 study around switching, route selection and client services. The last exam date for CCNA 200-301 v1.1 is February 2, 2027.",
+  "introduction": "Trace a client from a campus access port across a VLAN trunk and routed uplink. Read control-plane state, verify address assignment and test the evidence for a forwarding decision. The last exam date for CCNA 200-301 v1.1 is February 2, 2027.",
+  "startingPoint": "Try a worked decision in an unfamiliar domain before opening its answer. Compare the explanation with the linked recording.",
+  "schedule": "Cisco gives candidates 120 minutes for 200-301. Each independent practice paper uses the same time limit and an editorially chosen 100 scored questions. The last exam date for CCNA 200-301 v1.1 is February 2, 2027.",
+  "resources": "Each of the 126 Jeremy’s IT Lab videos lists an English caption track. The synchronized companion indexes all 126 in playlist order, with 15,961 timed speech passages. The map links one teaching passage per numbered objective. Some companion transcripts end before bonus material or credits. The original guide exercises extend coverage to platform-specific tasks such as checking Linux and macOS client settings.",
+  "review": "Group missed items by objective, rework the case under a changed constraint, and use the second paper to check progress.",
+  "practiceIntro": "Work out which VLANs cross a trunk, where a router sends a packet and how an address request reaches a remote server.",
+  "steps": [
+    {
+      "module": "verify-trunks",
+      "title": "Verify both ends of a VLAN trunk",
+      "body": "Compare the allowed, active and forwarding VLANs on both ends before changing the trunk."
+    },
+    {
+      "module": "select-forwarding-path",
+      "title": "Select the longest matching route",
+      "body": "Run the forwarding-table lab for addresses just below and above the /26 boundary."
+    },
+    {
+      "module": "verify-dhcp-relay",
+      "title": "Trace a DHCP exchange across a relay",
+      "body": "Trace a discover and an offer across a gateway, then identify the field used for selecting the pool."
+    }
+  ],
+  "cases": [
+    {
+      "module": "verify-trunks",
+      "topic": "Verify both ends of a VLAN trunk",
+      "question": "A permits VLANs 10 and 30; B permits 20 and 30. All three are active and forwarding. Which VLAN crosses?",
+      "options": [
+        "10",
+        "20",
+        "30"
+      ],
+      "answer": 2,
+      "reason": "Only VLAN 30 belongs to both allowed sets.",
+      "variant": "Block VLAN 30 with spanning tree at one end and recompute the forwarding set.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "select-forwarding-path",
+      "topic": "Select the longest matching route",
+      "question": "The installed routes are 10.4.0.0/16 through A and 10.4.2.64/26 through B. Which next hop serves 10.4.2.129?",
+      "options": [
+        "A",
+        "B",
+        "Neither router"
+      ],
+      "answer": 0,
+      "reason": "The /26 stops at .127. The /16 still covers .129.",
+      "variant": "Try .127 and .128 to check both sides of the boundary. This is a prefix lookup exercise.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "verify-dhcp-relay",
+      "topic": "Trace a DHCP exchange across a relay",
+      "question": "Clients in VLAN 17 broadcast discovers. The server is in VLAN 90. Which interface should receive the helper configuration?",
+      "options": [
+        "The server’s own NIC",
+        "The VLAN 17 gateway interface",
+        "A management-only loopback"
+      ],
+      "answer": 1,
+      "reason": "The helper must receive the client’s local broadcast before relaying it toward the server.",
+      "variant": "If offers reach the relay but not the client, inspect the return path, client VLAN and DHCP snooping trust configuration.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-02",
+    "reviewed": "2026-12-02",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "edition-dates",
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "CCNA 200-301 v1.1 exam format and domain weights",
+    "summary": "Cisco gives candidates 120 minutes for 200-301. Each independent practice paper uses the same time limit and an editorially chosen 100 scored questions. The last exam date for CCNA 200-301 v1.1 is February 2, 2027.",
+    "heading": "Apply the CCNA 200-301 v1.1 objectives",
+    "intro": "Trace a client from a campus access port across a VLAN trunk and routed uplink. Read control-plane state, verify address assignment and test the evidence for a forwarding decision. The last exam date for CCNA 200-301 v1.1 is February 2, 2027.",
+    "facts": [
+      {
+        "id": "edition-dates",
+        "question": "When is the last CCNA v1.1 exam date?",
+        "answer": "The last exam date for CCNA 200-301 v1.1 is February 2, 2027. Cisco begins testing v2.0 on February 3, 2027. This course and its assessments follow the v1.1 outline.",
+        "sourceLabel": "Cisco exam transition announcement",
+        "url": "https://blogs.cisco.com/learning/stay-on-track-get-certified-before-the-ccna-refresh"
+      },
+      {
+        "id": "testing-time",
+        "question": "What is the CCNA 200-301 v1.1 exam format?",
+        "answer": "Cisco gives candidates 120 minutes for 200-301. Each independent practice paper uses the same time limit and an editorially chosen 100 scored questions. The last exam date for CCNA 200-301 v1.1 is February 2, 2027.",
+        "sourceLabel": "Provider exam details",
+        "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.html"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the CCNA 200-301 v1.1 domains weighted?",
+        "answer": "Cisco assigns 20% to network fundamentals, 20% to network access, 25% to IP connectivity, 10% to IP services, 15% to security fundamentals and 10% to automation and programmability. Each paper uses these percentages as its scored question counts.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"
+      }
+    ],
+    "steps": [
+      {
+        "module": "verify-trunks",
+        "heading": "Verify both ends of a VLAN trunk",
+        "body": "Compare the allowed, active and forwarding VLANs on both ends before changing the trunk."
+      },
+      {
+        "module": "select-forwarding-path",
+        "heading": "Select the longest matching route",
+        "body": "Run the forwarding-table lab for addresses just below and above the /26 boundary."
+      },
+      {
+        "module": "verify-dhcp-relay",
+        "heading": "Trace a DHCP exchange across a relay",
+        "body": "Trace a discover and an offer across a gateway, then identify the field used for selecting the pool."
+      }
+    ],
+    "worked": {
+      "title": "Verify both ends of a VLAN trunk",
+      "prompt": "A permits VLANs 10 and 30; B permits 20 and 30. All three are active and forwarding. Which VLAN crosses?",
+      "answer": "Only VLAN 30 belongs to both allowed sets."
+    }
+  },
+  "editionGuide": {
+    "target": "edition-dates",
+    "label": "CCNA v1.1 last exam date",
+    "paperNote": "The last exam date for CCNA 200-301 v1.1 is February 2, 2027."
+  }
+}

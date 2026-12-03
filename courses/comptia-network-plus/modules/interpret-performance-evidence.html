@@ -1,0 +1,42 @@
+<h2 id="task-5-4">Separate delay, delay variation, loss and throughput</h2>
+<p>Latency is a time, jitter is variation and throughput is a rate. Compare all three under the same load. On wireless links, strong received power still permits contention and interference. A wired control measurement helps locate the fault before changing radio settings.</p>
+<h3>In the transcript</h3>
+<p>The performance lesson distinguishes a bottleneck from delay variation and shows why a general report of slowness needs measurements.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Two calls have the same average one-way delay. On one call every packet arrives 40 ms after sending. On the other the delays alternate between 10 and 70 ms. Why might only the second call sound broken?</p>
+<details><summary>Check your reasoning</summary><p>The average hides variation in arrival delay. A receiver must buffer uneven arrivals, and late packets may miss playout. Compare delay variation and loss alongside airtime and uplink utilization before changing bandwidth.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FVxENIjdAJk&amp;t=0s">Performance Issues · video start</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/performance-issues-n10-009/">Read the instructor’s transcript</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Latency</dt><dd>Time taken to cross the path. Measure one-way delay with synchronized clocks or report round-trip time explicitly.</dd>
+<dt>Jitter</dt><dd>Variation in packet delay or arrival spacing. A stable average can hide bursts that interrupt real-time media.</dd>
+<dt>Packet loss</dt><dd>Compare expected and received packets or sequence numbers. Missing packets may force retransmission or disrupt media.</dd>
+<dt>Throughput</dt><dd>Useful data delivered per unit time. Compare measured goodput with link capacity and competing demand.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-4-1">Compare offered load to link capacity and delivered throughput.</li>
+<li id="skill-5-4-2">Calculate delay, variation and loss from an observed packet series.</li>
+<li id="skill-5-4-3">Compare airtime contention and channel overlap with wired counters.</li>
+<li id="skill-5-4-4">Trace signal quality, roaming and disassociation at the location of a reported drop.</li>
+</ol>
+<p><a href="https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652#page=14">Official objectives for this lesson</a></p>
+<details><summary>Videos and transcripts for objective 5.4</summary><ul>
+<li><a href="https://www.youtube.com/watch?v=FVxENIjdAJk&amp;t=0s">Performance Issues</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/performance-issues-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=UO3G_OJhBS4&amp;t=0s">Wireless Issues</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/wireless-issues-n10-009/">Read transcript</a></li>
+</ul></details>
+<h2 id="local-lab">Compare two call traces with the same average delay</h2>
+<p>Save this script as calls.py and run it with Python 3. Each row is a packet sequence and a one-way delay in milliseconds from a synchronized capture. Predict mean delay, missing packets and the mean absolute change between consecutive received delays. The last measure is a simple teaching statistic.</p>
+<pre><code>from statistics import mean
+
+traces = {&quot;A&quot;: [(1, 40), (2, 40), (3, 40), (4, 40)],
+          &quot;B&quot;: [(1, 10), (2, 70), (3, 10), (4, 70)]}
+for name, packets in traces.items():
+    received = {seq for seq, delay in packets}
+    delays = [delay for seq, delay in packets]
+    changes = [abs(b - a) for a, b in zip(delays, delays[1:])]
+    print(name, &quot;mean&quot;, mean(delays), &quot;variation&quot;, mean(changes),
+          &quot;missing&quot;, sorted({1, 2, 3, 4} - received))</code></pre>
+<details><summary>Check the result</summary><pre>A mean 40 variation 0 missing []
+B mean 40 variation 60 missing []</pre><p>Only B has uneven delay. Remove sequence 3 from B and rerun. The missing list becomes [3], average delay becomes 50 ms, and the teaching statistic becomes 30 ms. Record loss separately from delay variation. Compare a wired trace and channel utilization before attributing a real complaint to wireless interference.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/monitoring-signals">Choose a signal and route an alert</a></p>

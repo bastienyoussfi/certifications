@@ -1,0 +1,20 @@
+<h2 id="task-4-4">Choose polling or notifications for device telemetry</h2>
+<p>The SNMP lecture contrasts unsolicited traps with confirmed informs sent to a management station.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A network operator wants a graph of interface counters every minute and a rapid message when a link drops. Can one mechanism give both forms of evidence?</p>
+<details><summary>Check your reasoning</summary><p>Poll the interface counters on a schedule and configure notifications for link changes. A trap is unsolicited and unacknowledged. Consider informs when delivery confirmation matters, and secure access using an appropriate SNMPv3 profile.</p></details>
+<p><a href="https://www.youtube.com/watch?v=HXu0Ifj0oWU&amp;t=864s">Jeremy’s IT Lab · 14:24</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/80">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Polling</dt><dd>A manager periodically requests values, which supports trends and rate calculations.</dd>
+<dt>Trap</dt><dd>An agent sends an unsolicited notification without application-level acknowledgment.</dd>
+<dt>Inform</dt><dd>A confirmed notification expects a response from the receiver.</dd>
+<dt>OID</dt><dd>An object identifier identifies a managed data object in the MIB hierarchy.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-4-1">Label the manager, agent, MIB object and OID for an interface counter. Derive a bit rate from two counter samples and elapsed time.</li>
+<li id="skill-4-4-2">Choose polling, trap or inform for a trend, a link event or a confirmed notification. Compare authentication and privacy settings for SNMPv3.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/measure-network-health">Choose telemetry that answers a specific operational question</a></p>

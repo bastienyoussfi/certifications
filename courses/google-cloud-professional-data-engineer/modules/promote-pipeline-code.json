@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which check detects an incompatible sink schema before promotion?",
+    "o": [
+      "Environment-specific binding",
+      "Immutable artifact",
+      "Orchestration dependency",
+      "Integration test"
+    ],
+    "a": 3,
+    "e": "Integration test. Run a representative input through the real interfaces in an isolated environment and compare the resulting rows and schema.",
+    "task": "2.3",
+    "domain": "ingest"
+  },
+  {
+    "q": "Which release unit ensures production runs the exact tested code?",
+    "o": [
+      "Integration test",
+      "Environment-specific binding",
+      "Immutable artifact",
+      "Orchestration dependency"
+    ],
+    "a": 2,
+    "e": "Immutable artifact. Promote the tested package by version or digest so production uses the build that passed review.",
+    "task": "2.3",
+    "domain": "ingest"
+  },
+  {
+    "q": "What must differ when the same package writes to separate test and live tables?",
+    "o": [
+      "Integration test",
+      "Orchestration dependency",
+      "Environment-specific binding",
+      "Immutable artifact"
+    ],
+    "a": 2,
+    "e": "Environment-specific binding. Resolve runtime projects, connections, identities and destinations from the target environment.",
+    "task": "2.3",
+    "domain": "ingest"
+  }
+]

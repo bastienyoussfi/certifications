@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A partner requires both transport encryption and proof of which client certificate connected. What feature should the service review beyond ordinary server-side TLS?",
+    "o": [
+      "Mutual TLS and its client trust configuration",
+      "The backend’s cross-zone balancing policy",
+      "Certificate renewal alerts for the server certificate alone",
+      "Encryption at rest for the listener’s access logs"
+    ],
+    "a": 0,
+    "e": "Server authentication and encrypted traffic do not by themselves establish the client’s certificate identity.",
+    "domain": "protection",
+    "task": "5.1"
+  },
+  {
+    "q": "Which target group protocol encrypts the ALB backend hop?",
+    "o": [
+      "Interface VPC endpoint",
+      "HTTPS target group",
+      "TLS security policy",
+      "Mutual TLS"
+    ],
+    "a": 1,
+    "e": "HTTPS target group. Uses TLS for the load-balancer-to-target connection. Validate the design separately against any peer authentication requirements.",
+    "domain": "protection",
+    "task": "5.1"
+  },
+  {
+    "q": "What allows a private client to reach a supported service through AWS PrivateLink?",
+    "o": [
+      "HTTPS target group",
+      "TLS security policy",
+      "Interface VPC endpoint",
+      "Mutual TLS"
+    ],
+    "a": 2,
+    "e": "Interface VPC endpoint. Exposes a supported service privately through endpoint network interfaces and private DNS when configured.",
+    "domain": "protection",
+    "task": "5.1"
+  }
+]

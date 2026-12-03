@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What decouples synchronous order entry from delayed inference?",
+    "o": [
+      "Constrain region and destination",
+      "Use an event adapter",
+      "Propagate the authorized caller",
+      "Gate releases in CI/CD"
+    ],
+    "a": 1,
+    "e": "Use an event adapter. Bridge a legacy producer with a queue or event bus and a small adapter. Persist correlation IDs and make delivery retries safe.",
+    "domain": "integration",
+    "task": "2.3"
+  },
+  {
+    "q": "What determines whether a cross-region inference profile can be enabled?",
+    "o": [
+      "Propagate the authorized caller",
+      "Use an event adapter",
+      "Gate releases in CI/CD",
+      "Constrain region and destination"
+    ],
+    "a": 3,
+    "e": "Constrain region and destination. Check permitted regions for model invocation, storage, backups, logs and any cross-region inference profiles.",
+    "domain": "integration",
+    "task": "2.3"
+  },
+  {
+    "q": "Which context must a cross-account knowledge service use to filter a caller's documents?",
+    "o": [
+      "Constrain region and destination",
+      "Gate releases in CI/CD",
+      "Use an event adapter",
+      "Propagate the authorized caller"
+    ],
+    "a": 3,
+    "e": "Propagate the authorized caller. Carry trusted claims into downstream access decisions. The agent execution role grants service access while the caller determines eligible records.",
+    "domain": "integration",
+    "task": "2.3"
+  }
+]

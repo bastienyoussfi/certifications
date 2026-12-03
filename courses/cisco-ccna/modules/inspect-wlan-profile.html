@@ -1,0 +1,20 @@
+<h2 id="task-2-9">Read a WLAN profile before connecting clients</h2>
+<p>The WLAN configuration lesson maps an internal and a guest SSID to separate client VLANs.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A WLC lists an enabled SSID with successful client association, but clients land in the guest subnet. Which setting deserves attention?</p>
+<details><summary>Check your reasoning</summary><p>Compare the WLAN’s policy profile or interface mapping to the intended client VLAN and verify its upstream path. Association confirms radio access while IP placement depends on the VLAN and DHCP configuration.</p></details>
+<p><a href="https://www.youtube.com/watch?v=r9o6GFI87go&amp;t=308s">Jeremy’s IT Lab · 5:08</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/115">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>WLAN-to-VLAN mapping</dt><dd>The WLAN policy or interface maps clients onto the intended wired segment.</dd>
+<dt>Layer 2 security profile</dt><dd>Authentication and cipher settings must be compatible with the supplicant.</dd>
+<dt>QoS profile</dt><dd>Controls traffic treatment for a WLAN under the platform’s QoS design.</dd>
+<dt>WLAN enabled state</dt><dd>A configured but disabled WLAN does not provide active service through its intended APs.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-9-1">Read a WLAN profile’s SSID, status, VLAN mapping and authentication mode. Compare those values with the client and upstream switch.</li>
+<li id="skill-2-9-2">Review the QoS profile, client limits and advanced settings. Once association succeeds, verify DHCP and the gateway.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/plan-wireless-cells">Design a wireless cell around clients, interference and identity</a></p>

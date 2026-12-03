@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which connector fits an appliance that already emits CEF?",
+    "o": [
+      "Windows Event Forwarding",
+      "Diagnostic settings with Azure Policy",
+      "CEF via AMA",
+      "AMA data collection rule"
+    ],
+    "a": 2,
+    "e": "CEF via AMA. Use a compatible Linux forwarder and connector for CEF-formatted appliance events. Validate parsing and CommonSecurityLog fields.",
+    "domain": "environment",
+    "task": "1.4"
+  },
+  {
+    "q": "Which object selects the security events collected by AMA?",
+    "o": [
+      "Diagnostic settings with Azure Policy",
+      "AMA data collection rule",
+      "CEF via AMA",
+      "Windows Event Forwarding"
+    ],
+    "a": 1,
+    "e": "AMA data collection rule. Select event channels, event IDs and associated machines. Confirm the expected Windows event reaches the correct table.",
+    "domain": "environment",
+    "task": "1.4"
+  },
+  {
+    "q": "What approach applies diagnostic configuration consistently to newly created resources?",
+    "o": [
+      "Diagnostic settings with Azure Policy",
+      "CEF via AMA",
+      "Windows Event Forwarding",
+      "AMA data collection rule"
+    ],
+    "a": 0,
+    "e": "Diagnostic settings with Azure Policy. Route supported Azure activity or resource logs to their destination and use policy to apply settings consistently at scale.",
+    "domain": "environment",
+    "task": "1.4"
+  }
+]

@@ -116,6 +116,10 @@ function loadCourse(folder, directoryName) {
     'Course metadata missing in ' + folder,
   );
   course.type ??= 'Certification prep';
+  if (course.catalogOrder !== undefined) assert(
+    Number.isSafeInteger(course.catalogOrder) && course.catalogOrder > 0,
+    'Invalid catalog order in ' + folder,
+  );
   if (course.socialImage !== undefined) assert(validImage(course.socialImage), 'Invalid course social image in ' + folder);
   assert(hasText(course.type), 'Invalid course type in ' + folder);
   const stems = new Set();
@@ -185,7 +189,7 @@ function loadCourse(folder, directoryName) {
     assert(review && hasText(review.edition) && slug.test(review.anchor) &&
       course.sources.some(source => source.official) &&
       course.sources.some(source => source.url === review.recording) &&
-      /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(review.recording) &&
+      /^https:\/\/www\.youtube\.com\/(?:watch\?v=[\w-]{11}|playlist\?list=PL[\w-]+)$/.test(review.recording) &&
       course.modules[0].body.includes('id="' + review.anchor + '"'),
       'Invalid certification transcript review in ' + folder);
   }
@@ -200,6 +204,7 @@ export function loadCatalog(directory = join(root, 'courses')) {
   );
   const courses = folders.map((entry) => loadCourse(join(directory, entry.name), entry.name));
   assert(courses.length > 0, 'Add at least one course to ' + directory);
+  courses.sort((a, b) => (a.catalogOrder ?? 0) - (b.catalogOrder ?? 0));
   return new Map(courses.map((course) => [course.id, course]));
 }
 

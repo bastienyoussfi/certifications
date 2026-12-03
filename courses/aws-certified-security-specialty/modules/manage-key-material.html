@@ -1,0 +1,29 @@
+<h2 id="task-5-3">Manage secrets and encryption material through rotation</h2>
+<p>Rotate secrets, distinguish imported key material from provider-generated material, mask sensitive log fields and handle regional keys.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A database password was rotated in storage, but new application connections fail. The service retries using a cached value. Which parts of the rotation should the operator verify?</p>
+<details><summary>Check your reasoning</summary><p>Check the pending version, the change at the database, the validation step and promotion of the current version. Confirm the application refreshes its cached secret. Rotating a KMS backing key is a different operation and does not change a database password.</p></details>
+<p><a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=10232s">Cert Espresso · 2:50:32</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Secrets Manager rotation</dt><dd>Coordinates updating a secret and its target. A successful rotation includes verifying the pending credential before promotion.</dd>
+<dt>Imported key material</dt><dd>The customer supplies cryptographic material to KMS and must plan for expiration and reimport when applicable.</dd>
+<dt>Multi-Region KMS keys</dt><dd>Related regional keys share key ID and material, while each Region has its own policy and operational configuration.</dd>
+<dt>Log data protection policy</dt><dd>Can identify and mask supported sensitive fields for viewers without unmask permission. Protect the original log and restrict privileged access.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-3-1">Trace the pending and current versions of a rotating database secret. Check database update, validation, version promotion and application cache refresh. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=10232s">Watch 2:50:32</a></li>
+<li id="skill-5-3-2">For imported key material, schedule expiry monitoring and a tested reimport procedure. Document who keeps the original material available. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=10324s">Watch 2:52:04</a></li>
+<li id="skill-5-3-3">Compare AWS-generated, imported and externally held key material by custody, availability dependency and recovery responsibility. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=10400s">Watch 2:53:20</a></li>
+<li id="skill-5-3-4">Identify a sensitive field in a sample application log. Prefer minimizing collection, then choose masking and strict access for the remaining original records. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=10441s">Watch 2:54:01</a></li>
+<li id="skill-5-3-5">For a regional failover, list the local KMS replica policy, application endpoint and required regional certificates. Verify each component in the recovery Region. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=10553s">Watch 2:55:53</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain5.html">Official objectives for this lesson</a></p>
+<h3>Read credential rotation state</h3>
+<p>A test rotation records the following state before a service begins receiving login failures.</p>
+<pre><code>Target database accepts       pending version v4
+Secret labeled AWSCURRENT     v3
+Application cache             v3</code></pre>
+<p>Verify the pending version through the intended database path, finish or reconcile the rotation according to the runbook and refresh client credentials. An unrelated KMS key rotation will not align the database password and the secret version.</p>
+<p>Related lesson · <a href="/courses/aws-certified-devops-engineer-professional/modules/protection-controls">Apply and verify data protection controls</a></p>

@@ -1,0 +1,20 @@
+<h2 id="task-6-2">Move reviewed configuration between instances</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An administrator promotes a form layout through an update set. Production receives the layout but none of the sample incidents, and preview reports a collision on a business rule. What should the release owner do?</p>
+<details><summary>Check your reasoning</summary><p>An update set captures supported configuration changes. Business records and many environment-specific values need a separate migration or provisioning plan. Retrieve the completed set into the target, preview it, inspect collisions and dependencies, resolve them deliberately, then commit and verify as a representative user.</p></details>
+<p><a href="https://www.youtube.com/watch?v=YMemdtmUzxQ&amp;t=10300s">Watch the source lesson at 2:51:40</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Capture scoped configuration</dt><dd>Select the intended current update set before making supported changes. Review its customer updates before marking it complete.</dd>
+<dt>Preview the retrieved set</dt><dd>Compare incoming configuration with the target and surface conflicts or missing dependencies before committing.</dd>
+<dt>Resolve and verify</dt><dd>Understand each preview problem, decide which configuration should prevail, apply the reviewed set and test affected behavior in the target.</dd>
+<dt>Plan a separate data move</dt><dd>Migrate appropriate business data using an approved data process, with identifiers, access and reconciliation. Routine transactional records are outside normal update-set capture.</dd>
+</dl>
+<h3>Rehearse a collision</h3>
+<p>Test and production both changed the same business rule after their common baseline. Preview the retrieved set, compare the incoming and target versions with the intended behavior, and document the resolution. After committing, test both the new case and the production fix.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-6-2-1">Select the intended update set before editing, review captured customer updates, retrieve and preview the completed set, resolve collisions and verify in the target. <a href="https://www.youtube.com/watch?v=YMemdtmUzxQ&amp;t=10300s">Watch 2:51:40</a></li>
+</ol>
+<p><a href="https://learning.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB0011554">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/declarative-deployments">Read and preview a Bicep deployment</a></p>

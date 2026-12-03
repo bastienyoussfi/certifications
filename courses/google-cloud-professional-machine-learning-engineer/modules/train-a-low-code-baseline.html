@@ -1,0 +1,33 @@
+<h2 id="task-1-1">Train a low-code baseline in BigQuery</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A grocer keeps weekly store sales in BigQuery. Planners need demand for each of the next four weeks. A colleague proposes clustering stores and copying the cluster average into every week. How should the team benchmark that proposal?</p>
+<details><summary>Check your reasoning</summary><p>Define the forecast horizon and unit, then reserve the latest weeks for evaluation. Fit a forecasting model such as ARIMA_PLUS in BigQuery ML and compare errors against a seasonal baseline. Use ML.FORECAST for the future horizon. A cluster can describe similar stores without providing a time-indexed forecast.</p></details>
+<p><a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=272s">Watch the source lesson at 4:32</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Time-series forecasting</dt><dd>Order observations by time and evaluate future horizons using an earlier training window. Compare against a simple seasonal baseline.</dd>
+<dt>Binary classification</dt><dd>Use labeled examples when the target has two outcomes, then select a decision threshold based on the costs of errors.</dd>
+<dt>BigQuery ML TRANSFORM</dt><dd>Package supported feature transformations with the model so that the same definitions apply at prediction time.</dd>
+<dt>Agent Platform AutoML</dt><dd>Train a managed model for a supported task with labeled data, an appropriate split, an objective and training budget. Evaluate it against a baseline.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>For a separate late-delivery classifier, build features with a TRANSFORM clause, fit on historical deliveries and score held-out rows with ML.PREDICT. A model trained in SQL still needs validation. For Gemini tuning in BigQuery, use supported base models and representative input/output pairs, then compare generated outputs with an untuned baseline on unseen examples.</p>
+<h3>Read a BigQuery ML prediction</h3>
+<p>Assume ops.delay_classifier is a trained binary classifier whose label is named late. The held-out table supplies its raw features distance_km and item_count. BigQuery ML returns a predicted label per input row. Keep the order ID for a later join to actual outcomes.</p>
+<pre><code>SELECT order_id, predicted_late
+FROM ML.PREDICT(
+  MODEL `ops.delay_classifier`,
+  (SELECT order_id, distance_km, item_count
+   FROM `ops.held_out_orders`)
+)</code></pre>
+<p><a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-predict">BigQuery ML prediction reference</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-1-1">Match late delivery, basket value, weekly demand and unlabeled customer segments to classification, regression, forecasting and clustering respectively. Identify which targets require labels. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=272s">Watch 4:32</a></li>
+<li id="skill-1-1-2">Define a BigQuery ML TRANSFORM clause for a feature available at scoring time and test its behavior on a missing value. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=382s">Watch 6:22</a></li>
+<li id="skill-1-1-3">Compare the input and result of ML.PREDICT for a classifier with the future horizon supplied to ML.FORECAST for a forecasting model. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=467s">Watch 7:47</a></li>
+<li id="skill-1-1-4">Choose a supported AutoML task, label column, split strategy, budget and evaluation metric for a product-return dataset. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=663s">Watch 11:03</a></li>
+<li id="skill-1-1-5">Prepare input/output pairs in BigQuery for a supported Gemini tuning workflow. Reserve unseen examples and compare the tuned model with the base model using the same rubric. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=507s">Watch 8:27</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf#page=1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/warehouse-grain">Keep order lines and returns at a declared grain</a></p>

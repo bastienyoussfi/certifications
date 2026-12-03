@@ -1,0 +1,33 @@
+<h2 id="task-2-2">Choose governance controls and recovery responsibilities</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Finance may see a customer’s full identifier, support may see a masked value, and each regional operator may see only its region’s rows. A compliance lead also needs evidence of downstream dependencies. How do these requirements translate into controls?</p>
+<details><summary>Check your reasoning</summary><p>Apply a masking policy to the sensitive column and a row access policy for regional scope. Use tags to classify assets and lineage to trace dependencies. Check a representative user in each role, including a user entitled to no regions. Review Trust Center findings and assign a remediation owner when an assessment identifies a risk.</p></details>
+<p><a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=4845s">Watch the source lesson at 1:20:45</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Masking policy</dt><dd>Determine the visible column value at query time according to context and policy logic.</dd>
+<dt>Row access policy</dt><dd>Use policy conditions to decide whether a row is returned to the querying context.</dd>
+<dt>Object tag</dt><dd>Attach classification or business metadata to governed objects and use supported tag-based policy assignment where appropriate.</dd>
+<dt>Data lineage</dt><dd>Trace upstream and downstream dependencies to assess the impact of a schema or policy change.</dd>
+<dt>Trust Center</dt><dd>Review evaluated security findings and associated recommendations for the account.</dd>
+<dt>Replication and failover groups</dt><dd>Replicate supported objects to a secondary account and promote an eligible group for continuity under a tested plan.</dd>
+<dt>Alert and notification</dt><dd>Evaluate a condition and use a supported action and notification integration to notify recipients.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>For continuity, distinguish a refreshed replica from a promoted failover target. Record the last successful refresh, eligible objects and ownership of the promotion. Encryption keys protect data at rest while access policies decide what a user sees when querying it.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-2-1">Evaluate a column masking policy for an ordinary reader and a privileged reader. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=4845s">Watch 1:20:45</a></li>
+<li id="skill-2-2-2">Compare expected regional rows for two roles under a row access policy. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=4885s">Watch 1:21:25</a></li>
+<li id="skill-2-2-3">Use a tag to classify a field and identify where a supported tag-based policy should apply. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=4961s">Watch 1:22:41</a></li>
+<li id="skill-2-2-4">Choose a supported privacy policy for the dataset and assess which outputs it constrains. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=5002s">Watch 1:23:22</a></li>
+<li id="skill-2-2-5">Trace upstream and downstream dependencies before altering a confidential field. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=5079s">Watch 1:24:39</a></li>
+<li id="skill-2-2-6">Turn a Trust Center finding into an owner, remediation and verification step. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=5238s">Watch 1:27:18</a></li>
+<li id="skill-2-2-7">Distinguish encryption at rest, key rotation and supported customer key participation from query authorization. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=5276s">Watch 1:27:56</a></li>
+<li id="skill-2-2-8">Define an alert condition and its permitted action. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=5354s">Watch 1:29:14</a></li>
+<li id="skill-2-2-9">Choose recipients and a suitable notification integration for the alert. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=5387s">Watch 1:29:47</a></li>
+<li id="skill-2-2-10">Specify the eligible objects and frequency for replication. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=5464s">Watch 1:31:04</a></li>
+<li id="skill-2-2-11">Rehearse promotion, identify the writable primary and measure the recovery point. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=5492s">Watch 1:31:32</a></li>
+</ol>
+<p><a href="https://publish-p93462-e887935.adobeaemcloud.com/content/dam/snowpro-sg/SnowProCoreStudyGuideC03.pdf#page=8">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/authorize-readers">Test security at the actual read surface</a></p>

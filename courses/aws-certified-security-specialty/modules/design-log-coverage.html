@@ -1,0 +1,31 @@
+<h2 id="task-1-2">Design a queryable security log archive</h2>
+<p>Choose data sources around the events needed, configure an organization trail, normalize records and deliver them to subscribers.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An auditor asks which role read a particular S3 object yesterday. An organization trail contains IAM policy changes but no object reads. Why could the requested event be missing?</p>
+<details><summary>Check your reasoning</summary><p>Check whether the trail selected S3 object-level read data events for that bucket at the time. Management events describe control-plane actions. Adding a selector now records future activity and cannot reconstruct a historical read.</p></details>
+<p><a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=759s">Cert Espresso · 12:39</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>CloudTrail data events</dt><dd>Enable supported resource-level operations such as S3 object reads on the selected resources and account for volume.</dd>
+<dt>VPC Flow Logs</dt><dd>Capture network flow metadata such as endpoints and accept/reject decisions. Payloads and IAM identity are outside that record.</dd>
+<dt>Route 53 Resolver query logging</dt><dd>Records DNS queries handled by configured VPC resolvers, subject to caching and service behavior.</dd>
+<dt>Amazon Security Lake</dt><dd>Centralizes supported sources using a common security schema and provides governed subscriber access.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-2-1">For an object read, a security group change, a rejected TCP flow and a DNS query, identify the necessary event source. Explain which ones include caller identity. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=759s">Watch 12:39</a></li>
+<li id="skill-1-2-2">Set a trail’s account and Region coverage and data-event selectors. Mark an example action inside and outside the selectors. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=803s">Watch 13:23</a></li>
+<li id="skill-1-2-3">Design a protected log archive with delivery permissions, lifecycle rules and separate analyst access. Choose Security Lake when normalized multi-source records are required. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=915s">Watch 15:15</a></li>
+<li id="skill-1-2-4">Compare querying a retained log archive in Athena with inspecting recent operational events in Logs Insights. Restrict time and account before expanding the query. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=1187s">Watch 19:47</a></li>
+<li id="skill-1-2-5">Normalize the identity, request, resource and event-time fields across two sources. Preserve original records so a reviewer can check the join. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=1213s">Watch 20:13</a></li>
+<li id="skill-1-2-6">Choose resolver logs, VPC Flow Logs or a load balancer access log for a question about DNS names, network flows or individual HTTP requests. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=935s">Watch 15:35</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html">Official objectives for this lesson</a></p>
+<h3>Explain an evidence gap before querying</h3>
+<p>A store selects CloudTrail management events and S3 object writes for a single evidence bucket. Its audit question concerns four actions.</p>
+<pre><code>UpdateTrail                    Management write
+PutObject to evidence bucket   Selected data write
+GetObject from evidence bucket Data read
+PutObject to another bucket    Data write outside selector</code></pre>
+<p>Expect the first two in the trail if delivery succeeded. The third is a read and the fourth is outside the resource scope. Keep a dated record of selectors so an investigator can distinguish an excluded event from a broken delivery path.</p>
+<p>Related lesson · <a href="/courses/aws-certified-devops-engineer-professional/modules/telemetry-routing">Keep telemetry usable across accounts</a></p>

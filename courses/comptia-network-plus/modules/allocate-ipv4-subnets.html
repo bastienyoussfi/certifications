@@ -1,0 +1,49 @@
+<h2 id="task-1-7">Lay out non-overlapping IPv4 subnets for a branch</h2>
+<p>Treat the prefix as the number of fixed bits. For a conventional /27 LAN the remaining five bits give 32 addresses. The first is the network address and the last is the directed broadcast. Point-to-point /31 links and /32 host routes are special cases outside that LAN calculation.</p>
+<h3>In the transcript</h3>
+<p>The subnetting lesson counts how a change in network bits changes the number of equal-sized blocks and the host addresses available within each.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A branch has 192.0.2.0/24 for a paper design. It needs one conventional LAN with 50 usable addresses and another with 24. How can both fit without overlap?</p>
+<details><summary>Check your reasoning</summary><p>Allocate the larger LAN first. A /26 has 64 addresses, of which 62 are usable on a conventional broadcast LAN. Assign 192.0.2.0/26 and then 192.0.2.64/27. The second broadcast is .95 and the next free address is .96. These documentation addresses are for the exercise.</p></details>
+<p><a href="https://www.youtube.com/watch?v=cYQOMifDlKI&amp;t=0s">Calculating IPv4 Subnets and Hosts · video start</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/calculating-ipv4-subnets-and-hosts-n10-009/">Read the instructor’s transcript</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>A /25 prefix</dt><dd>A conventional IPv4 /25 broadcast LAN holds 128 addresses and 126 usable host addresses.</dd>
+<dt>A /26 prefix</dt><dd>A /26 contains 64 addresses and normally provides 62 usable host addresses. Boundaries in the last octet are multiples of 64.</dd>
+<dt>A /27 prefix</dt><dd>A /27 contains 32 addresses and normally provides 30 usable hosts. The block size is 32.</dd>
+<dt>A /28 prefix</dt><dd>A /28 contains 16 addresses and normally provides 14 usable hosts. The block size is 16.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-7-1">Classify private, public, loopback and IPv4 link-local examples.</li>
+<li id="skill-1-7-2">Calculate the mask, network, broadcast and usable endpoints of each candidate.</li>
+<li id="skill-1-7-3">Use VLSM to place the largest requirement first and check overlap.</li>
+<li id="skill-1-7-4">Distinguish historical classful ranges from CIDR prefix length.</li>
+</ol>
+<p><a href="https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652#page=6">Official objectives for this lesson</a></p>
+<details><summary>Videos and transcripts for objective 1.7</summary><ul>
+<li><a href="https://www.youtube.com/watch?v=94dcHJfEAIo&amp;t=0s">Binary Math</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/binary-math-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=JNNcyZ_VE2A&amp;t=0s">IPv4 Addressing</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/ipv4-addressing-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=XVIOtj-Z9m0&amp;t=0s">Classful Subnetting</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/classful-subnetting-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=p5NJ5Jt6oJo&amp;t=0s">IPv4 Subnet Masks</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/ipv4-subnet-masks-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=cYQOMifDlKI&amp;t=0s">Calculating IPv4 Subnets and Hosts</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/calculating-ipv4-subnets-and-hosts-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=P1ROXMLjL04&amp;t=0s">Magic Number Subnetting</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/magic-number-subnetting-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=I3LBYMXBhus&amp;t=0s">Seven Second Subnetting</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/seven-second-subnetting-n10-009/">Read transcript</a></li>
+</ul></details>
+<h2 id="local-lab">Allocate and verify two branch LANs</h2>
+<p>Save this fixture as subnets.py and run it with Python 3. Use the documentation block 192.0.2.0/24 on paper. Choose the smallest conventional LAN for 50 interfaces and a second one for 24. Predict the first and last usable addresses and verify overlap before assigning either block.</p>
+<pre><code>from ipaddress import ip_network
+
+parent = ip_network(&quot;192.0.2.0/24&quot;)
+plan = [(ip_network(&quot;192.0.2.0/26&quot;), 50),
+        (ip_network(&quot;192.0.2.64/27&quot;), 24)]
+for subnet, required in plan:
+    usable = subnet.num_addresses - 2
+    print(subnet, usable, subnet.network_address + 1,
+          subnet.broadcast_address - 1)
+    assert subnet.subnet_of(parent) and usable &gt;= required
+print(&quot;overlap:&quot;, plan[0][0].overlaps(plan[1][0]))</code></pre>
+<details><summary>Check the result</summary><pre>192.0.2.0/26 62 192.0.2.1 192.0.2.62
+192.0.2.64/27 30 192.0.2.65 192.0.2.94
+overlap: False</pre><p>Move the second network to 192.0.2.32/27. It still has 30 usable addresses, but overlap now prints True. Restore the original and add a third 12-host LAN at 192.0.2.96/28. Check its last usable address is .110 and compare it with each earlier block.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/network-paths">Trace the effective network route</a></p>

@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which approach can serve repeated hourly revenue totals computed from the same raw facts?",
+    "o": [
+      "Partition filter",
+      "BI Engine acceleration",
+      "Materialized aggregate",
+      "Column masking"
+    ],
+    "a": 2,
+    "e": "Materialized aggregate. Reuse a maintained aggregation when queries repeatedly compute the same supported grouping. Check freshness and whether the optimizer uses it.",
+    "task": "4.1",
+    "domain": "analysis"
+  },
+  {
+    "q": "A chart only shows yesterday but its scan covers five years. What should be checked first?",
+    "o": [
+      "Materialized aggregate",
+      "Partition filter",
+      "Column masking",
+      "BI Engine acceleration"
+    ],
+    "a": 1,
+    "e": "Partition filter. Bound time-partitioned reads with a selective predicate on the partition column and verify bytes scanned.",
+    "task": "4.1",
+    "domain": "analysis"
+  },
+  {
+    "q": "Support staff need only the last digits of an identifier. Which control changes the value they see?",
+    "o": [
+      "Partition filter",
+      "Materialized aggregate",
+      "BI Engine acceleration",
+      "Column masking"
+    ],
+    "a": 3,
+    "e": "Column masking. Expose an approved masked value to the reader’s identity while preserving protected originals and auditing access.",
+    "task": "4.1",
+    "domain": "analysis"
+  }
+]

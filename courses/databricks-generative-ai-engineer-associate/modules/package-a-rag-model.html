@@ -1,0 +1,49 @@
+<h2 id="task-4-1">Package and register a reproducible RAG application</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A chain runs in a shared notebook but fails in a clean serving environment because its retriever client came from an earlier cell. Which artifacts would have prevented the surprise?</p>
+<details><summary>Check your reasoning</summary><p>Make model initialization explicit. With an MLflow pyfunc model, initialize reusable dependencies in the supported load path and validate each batch in prediction. Record code, dependency versions, signature, input example, output form and the governed resource references. Load and invoke the logged artifact in a clean environment before registration.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=4573s">Watch the source lesson at 1:16:13</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Pyfunc wrapper</dt><dd>Package custom pre- and postprocessing with a predictable prediction interface and explicit initialization. Avoid reliance on notebook state.</dd>
+<dt>Signature and input example</dt><dd>Describe and exercise the expected input and output types. Validate a representative request in a clean environment.</dd>
+<dt>Resource authorization</dt><dd>Grant the effective serving identity only the downstream privileges needed by the application. Check the separate endpoint invocation permission.</dd>
+<dt>Unity Catalog model registration</dt><dd>Register a tested model as a versioned governed object under a catalog and schema. Grant access at the appropriate boundary and record the serving version.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Register the validated version in Unity Catalog and preserve the mapping from model version to prompt, embedding space and index. Check endpoint invocation and downstream resource privileges independently. A user’s ability to query an endpoint does not imply access to every index.</p>
+<h3>Package and reload a two-row smoke test</h3>
+<p>Use a notebook with MLflow 3, pandas and a writable experiment. This small PythonModel wraps a deterministic manual lookup so the input, retrieval and output behavior can be tested before connecting a remote retriever or model endpoint.</p>
+<p><a href="https://docs.databricks.com/aws/en/machine-learning/model-serving/deploy-custom-python-code">Databricks · serve custom Python code with MLflow</a></p>
+<h3>Round-trip an MLflow PythonModel</h3>
+<pre><code>import mlflow
+import pandas as pd
+
+class ManualLookup(mlflow.pyfunc.PythonModel):
+    def predict(self, context, model_input, params=None):
+        evidence = {&quot;P-82&quot;: (&quot;manual-8#4&quot;, &quot;Use filter F-12.&quot;)}
+        answers = []
+        for raw in model_input[&quot;asset_id&quot;]:
+            key = str(raw).strip().upper()
+            source, answer = evidence.get(key, (&quot;&quot;, &quot;Ask for an approved manual.&quot;))
+            answers.append({&quot;source&quot;: source, &quot;answer&quot;: answer})
+        return pd.DataFrame(answers)
+
+sample = pd.DataFrame({&quot;asset_id&quot;: [&quot; p-82 &quot;, &quot;UNKNOWN&quot;]})
+with mlflow.start_run():
+    logged = mlflow.pyfunc.log_model(
+        name=&quot;manual_lookup&quot;, python_model=ManualLookup(), input_example=sample
+    )
+result = mlflow.pyfunc.load_model(logged.model_uri).predict(sample)
+print(list(result[&quot;source&quot;]))</code></pre>
+<details><summary>Check the result</summary><p>The expected source list is [&quot;manual-8#4&quot;, &quot;&quot;]. Preprocessing normalizes the identifier. Postprocessing keeps the passage ID or returns a clarification. For a live chain replace the fixture with authorized retrieval, add grounded generation and repeat the same known-evidence and missing-evidence cases on the logged artifact.</p></details>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-1-1">A custom pyfunc model receives a tabular input with question and product fields. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=4573s">Watch 1:16:13</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=4590s">Continue at 1:16:30</a><details><summary>Check your answer</summary><p>Validate input columns and types in preprocessing, run the defined chain and return the documented output structure. Package dependencies and test in a clean environment.</p></details></li>
+<li id="skill-4-1-2">The serving endpoint can be queried but its retriever is denied access. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=5310s">Watch 1:28:30</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=5331s">Continue at 1:28:51</a><details><summary>Check your answer</summary><p>Distinguish the caller’s endpoint permission from the application’s access to the index and its data sources. Grant narrow privileges to the effective identity and validate in the serving context.</p></details></li>
+<li id="skill-4-1-3">Build a minimal request-to-answer path. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=4613s">Watch 1:16:53</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=4625s">Continue at 1:17:05</a><details><summary>Check your answer</summary><p>Validate the question, retrieve authorized passages, format a prompt with source IDs, call the chosen model, and verify response shape and cited IDs. Define behavior for zero retrieved evidence.</p></details></li>
+<li id="skill-4-1-4">What belongs in the logged RAG artifact? <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=4680s">Watch 1:18:00</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=4708s">Continue at 1:18:28</a><details><summary>Check your answer</summary><p>Record the model flavor or application packaging, retriever configuration, embedding and generation references, dependencies, representative input and output signature. Test loading it outside the author’s notebook.</p></details></li>
+<li id="skill-4-1-5">Publish a validated model version to Unity Catalog. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=4772s">Watch 1:19:32</a><details><summary>Check your answer</summary><p>Log the model in MLflow, register it under a qualified catalog and schema with suitable permissions, and track the specific version used by each deployment. Preserve provenance for rollback.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-gen-ai-associate-exam-guide-august-2026.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/version-control">Version control and CI/CD</a></p>

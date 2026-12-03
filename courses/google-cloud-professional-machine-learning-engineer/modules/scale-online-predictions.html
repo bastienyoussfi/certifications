@@ -1,0 +1,25 @@
+<h2 id="task-4-2">Scale online predictions within a latency budget</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A checkout model takes 18 ms to run but p95 response time during lunch is 240 ms. Its feature lookup scans a warehouse table and new replicas start slowly. What should the team measure before adding GPUs?</p>
+<details><summary>Check your reasoning</summary><p>Trace feature retrieval time, queueing, inference and postprocessing separately. Move eligible hot features to an online lookup keyed by entity, test freshness and profile under burst load. Set a minimum ready replica count for sustained traffic and an upper bound consistent with quota and cost.</p></details>
+<p><a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=6273s">Watch the source lesson at 1:44:33</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Online feature retrieval</dt><dd>Serve current features by entity key with a defined freshness target, missing-value policy and monitored synchronization.</dd>
+<dt>Private endpoint</dt><dd>Provide approved private network access when clients may not use a public ingress. Validate routing, identity and authorization separately.</dd>
+<dt>Minimum warm replicas</dt><dd>Maintain enough ready capacity for baseline traffic and known spikes. Compare idle cost with the cost of startup delays.</dd>
+<dt>Autoscaling and load tests</dt><dd>Set scaling signals, min/max bounds and quotas using representative traffic. Measure tail latency and errors during ramp-up and recovery.</dd>
+<dt>Inference optimization</dt><dd>Profile computation, then benchmark compatible quantization, batching or faster hardware with accuracy and latency guardrails.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Choose private connectivity when consumers must stay on approved internal paths. For CPU, GPU, a supported TPU runtime or edge serving, benchmark the actual export, batch size and hardware availability. A larger offline tuning budget can improve quality without fixing an online queue.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-2-1">Measure lookup latency and freshness for an online feature view. Define what the service does when a key is absent or stale. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=6273s">Watch 1:44:33</a></li>
+<li id="skill-4-2-2">Draw the route for an authorized internal client to a private endpoint. Check how a public endpoint changes reachability and access controls. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=6238s">Watch 1:43:58</a></li>
+<li id="skill-4-2-3">Benchmark a compatible CPU, GPU, TPU-backed configuration or edge device against the actual latency, data locality and model constraints. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=6343s">Watch 1:45:43</a></li>
+<li id="skill-4-2-4">Load-test ramp-up with minimum and maximum replica counts, initialization time and quota limits. Inspect p95 during recovery. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=6357s">Watch 1:45:57</a></li>
+<li id="skill-4-2-5">Separate the validation objective used to tune training hyperparameters from a serving benchmark for precision, batching, latency and cost. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=4450s">Watch 1:14:10</a> · <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=6421s">Continue at 1:47:01</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/isolate-critical-queries">Protect a critical query from competing jobs</a></p>

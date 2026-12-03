@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which check detects a missing required field despite fluent prose?",
+    "o": [
+      "Chain bounded prompt stages",
+      "Version prompts and run regression tests",
+      "Validate structured output",
+      "Scope conversation state"
+    ],
+    "a": 2,
+    "e": "Validate structured output. Specify the expected fields and validate generated output against the schema before downstream use. Route invalid output to repair or review.",
+    "domain": "foundation",
+    "task": "1.6"
+  },
+  {
+    "q": "How can an editor isolate the stage that corrupts verified facts?",
+    "o": [
+      "Version prompts and run regression tests",
+      "Scope conversation state",
+      "Chain bounded prompt stages",
+      "Validate structured output"
+    ],
+    "a": 2,
+    "e": "Chain bounded prompt stages. Separate extraction, evidence checking and drafting. Validate intermediate outputs so later steps have an explicit contract.",
+    "domain": "foundation",
+    "task": "1.6"
+  },
+  {
+    "q": "What makes a prompt revision reproducible after traffic changes?",
+    "o": [
+      "Chain bounded prompt stages",
+      "Validate structured output",
+      "Scope conversation state",
+      "Version prompts and run regression tests"
+    ],
+    "a": 3,
+    "e": "Version prompts and run regression tests. Record prompt versions, model settings and test fixtures. Compare against a baseline and keep a rollback reference.",
+    "domain": "foundation",
+    "task": "1.6"
+  }
+]

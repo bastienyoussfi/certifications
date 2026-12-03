@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which design prevents a late correction being used to score an earlier historical decision?",
+    "o": [
+      "Feature Store",
+      "Point-in-time feature join",
+      "Sensitive Data Protection",
+      "Dataflow"
+    ],
+    "a": 1,
+    "e": "Point-in-time feature join. Select only records and revisions knowable at the prediction cutoff. Time-split evaluation alone cannot repair a leaking feature table.",
+    "domain": "collaboration",
+    "task": "2.1"
+  },
+  {
+    "q": "Which capability should inspect and de-identify personal data in free-text reviews?",
+    "o": [
+      "Point-in-time feature join",
+      "Feature Store",
+      "Dataflow",
+      "Sensitive Data Protection"
+    ],
+    "a": 3,
+    "e": "Sensitive Data Protection. Discover and classify sensitive fields, then redact or pseudonymize according to the purpose and approved access policy.",
+    "domain": "collaboration",
+    "task": "2.1"
+  },
+  {
+    "q": "Which service would let multiple prediction applications retrieve shared keyed features online?",
+    "o": [
+      "Dataflow",
+      "Feature Store",
+      "Sensitive Data Protection",
+      "Point-in-time feature join"
+    ],
+    "a": 1,
+    "e": "Feature Store. Share governed feature definitions backed by BigQuery and synchronize eligible features for low-latency keyed lookup. Track freshness and ownership.",
+    "domain": "collaboration",
+    "task": "2.1"
+  }
+]

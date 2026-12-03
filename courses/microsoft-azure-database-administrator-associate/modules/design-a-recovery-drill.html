@@ -1,0 +1,23 @@
+<h2 id="task-5-1">Design a recovery drill around business objectives</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A drill reports that a secondary took ownership in two minutes. DNS, credential repair and warming the workload took another twenty-one minutes. The last committed order on the recovery site predates the failure by four minutes. What did the business actually experience?</p>
+<details><summary>Check your reasoning</summary><p>The observed recovery time is twenty-three minutes through usable service. The observed data gap is four minutes. Compare both against their objectives. Identify whether the exercise covered an individual host, a zone or a regional outage. Success in a narrower failure domain cannot by itself validate recovery from a wider one.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=9981s">Watch the source lesson at 2:46:21</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Recovery point objective</dt><dd>Specify the maximum acceptable data loss expressed as time. Validate it from committed data or replication/backup evidence.</dd>
+<dt>Recovery time objective</dt><dd>Specify the maximum acceptable duration until usable service returns, including dependencies and validation.</dd>
+<dt>Zone redundancy</dt><dd>Distribute supported service components across availability zones in a region. Validate the supported service tier and regional availability.</dd>
+<dt>Regional recovery design</dt><dd>Place appropriate recovery capability in a separate region and test networking, identity, data lag and client routing.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Record an application transaction before failure and another after restoration. Test access from the real client network and verify what happened to work in flight. Assign owners and timings to each recovery dependency.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-1-1">Operations states “lose at most five minutes and resume within half an hour.” <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=9981s">Watch 2:46:21</a><details><summary>Check your answer</summary><p>Treat five minutes as the recovery point objective and thirty minutes as the recovery time objective. Verify both using observed data lag and a timed application-level drill.</p></details></li>
+<li id="skill-5-1-2">A branch hosts the primary with an Azure recovery site. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10166s">Watch 2:49:26</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10190s">Continue at 2:49:50</a><details><summary>Check your answer</summary><p>Evaluate bandwidth, latency, replay lag, identity, quorum and connectivity under site loss. Include application dependencies in the hybrid design.</p></details></li>
+<li id="skill-5-1-3">A zonal outage and an entire regional outage both matter. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10046s">Watch 2:47:26</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10117s">Continue at 2:48:37</a><details><summary>Check your answer</summary><p>Compare supported zone redundancy, regional replication or failover groups and geo-restore. Document each mechanism’s failure boundary and possible data loss.</p></details></li>
+<li id="skill-5-1-4">Plan a recovery exercise with no ambiguity about success. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10254s">Watch 2:50:54</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10262s">Continue at 2:51:02</a><details><summary>Check your answer</summary><p>Agree on the failure, start time, data checkpoint, routing and authorization checks, expected transaction and failback plan. Measure until the application is usable.</p></details></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-300#plan-an-hadr-strategy-for-database-solutions">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/recovery-drills">Prove a backup restore and a regional failover</a></p>

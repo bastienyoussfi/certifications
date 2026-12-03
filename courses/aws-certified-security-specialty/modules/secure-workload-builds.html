@@ -1,0 +1,32 @@
+<h2 id="task-3-2">Build a workload with a verifiable security baseline</h2>
+<p>Create tested images, separate runtime roles, scan images and repositories, patch nodes and use Bedrock content controls.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A release pipeline signed an image last week. Today Inspector identifies a newly disclosed issue in that digest. How should the owner handle a still-running deployment?</p>
+<details><summary>Check your reasoning</summary><p>Verify the affected package and deployed digest, build and test an updated image, promote it through the normal pipeline and replace affected instances. Signing establishes provenance. Ongoing assessment establishes whether that same artifact still meets policy.</p></details>
+<p><a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=4714s">Cert Espresso · 1:18:34</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>EC2 Image Builder</dt><dd>Produces versioned image builds with components and tests. Deploy the validated output and retain a way to roll back.</dd>
+<dt>Amazon Inspector</dt><dd>Assesses supported compute and container resources for known vulnerabilities. Findings identify affected resources for remediation.</dd>
+<dt>Task role</dt><dd>Supplies credentials for application code running in an ECS task. Limit it to the application’s resource needs.</dd>
+<dt>Systems Manager Patch Manager</dt><dd>Applies patch baselines to managed nodes and reports compliance. Stage work and validate service health.</dd>
+<dt>Bedrock Guardrails</dt><dd>Evaluates configured content and sensitive-information policies for model inputs and outputs. Application permissions still govern tool actions.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-2-1">Build a golden-image release plan that records the base version, installed software, test evidence, signature or digest, and rollback artifact. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=4714s">Watch 1:18:34</a></li>
+<li id="skill-3-2-2">Separate an ECS execution role for pulling an image from the task role for application data. Match Lambda and EC2 workloads to execution roles and instance profiles. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=4855s">Watch 1:20:55</a></li>
+<li id="skill-3-2-3">Triage an Inspector finding by deployed digest, package applicability and business exposure. Check whether rebuilding actually replaced the affected workloads. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=5120s">Watch 1:25:20</a></li>
+<li id="skill-3-2-4">Define a patch baseline, maintenance window and staged rollout with health checks. Compare in-place patching to deploying an updated immutable image. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=5244s">Watch 1:27:24</a></li>
+<li id="skill-3-2-5">Choose a managed administrative path with scoped identity, encrypted session transport and audit logging. Check which inbound access becomes unnecessary. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=4963s">Watch 1:22:43</a></li>
+<li id="skill-3-2-6">Review a build policy that scans dependencies and the final artifact, requires a documented exception and reports where the approved digest is deployed. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=5353s">Watch 1:29:13</a></li>
+<li id="skill-3-2-7">Test Bedrock Guardrails against representative allowed and restricted content. Pair screening with authorization and explicit limits on actions the application can take. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=5565s">Watch 1:32:45</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html">Official objectives for this lesson</a></p>
+<h3>Follow the artifact rather than its tag</h3>
+<p>The release manager records a fixed package version in the new image. The service inspection shows two distinct digests.</p>
+<pre><code>Approved release digest    sha256:new
+Task A running digest      sha256:new
+Task B running digest      sha256:old</code></pre>
+<p>One task still runs the old artifact. Check rollout and health failures before marking the finding remediated. These symbolic digest labels stand in for full content hashes.</p>
+<p>Related lesson · <a href="/courses/aws-certified-devops-engineer-professional/modules/artifact-lineage">Trace an artifact through its lifecycle</a></p>

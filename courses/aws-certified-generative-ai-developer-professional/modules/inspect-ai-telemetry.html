@@ -1,0 +1,27 @@
+<h2 id="task-4-3">Connect a business symptom to a failing component</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>HTTP success remains at 99.9%, yet half as many customers finish their task. Route changes, a stale index and a slow tool are all plausible. What evidence would distinguish them?</p>
+<details><summary>Check your reasoning</summary><p>Join a privacy-safe request ID to model version, retrieval freshness, tool outcome and task completion. Compare cohorts before and after the change. Inspect component spans on failed tasks and watch denominators so a traffic mix change does not masquerade as a regression.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=19480s">Watch the source lesson at 5:24:40</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Track quality alongside service health</dt><dd>Combine availability, latency, tokens and errors with task success, groundedness or human corrections.</dd>
+<dt>Inspect tool-level spans</dt><dd>Measure each tool&#x27;s duration, arguments schema status and failure outcome with a shared trace ID.</dd>
+<dt>Monitor index freshness and recall</dt><dd>Track ingestion lag, document versions, retrieval quality and index resource pressure. Test a known query with an expected document.</dd>
+<dt>Segment metrics by release and route</dt><dd>Separate performance by model, prompt, toolchain or cohort to isolate a regression hidden by aggregate traffic.</dd>
+</dl>
+<h3>Use the right denominator</h3>
+<p>Release A succeeds on 90 of 100 cases and B on 8 of 10. Averaging the two percentages gives 85%. Pooling the cases gives 98/110, about 89%. Keep separate release views and compare traffic mix before interpreting either number.</p>
+<h3>Apply it on AWS</h3>
+<p>A CloudWatch dashboard can bring together model token counts, invocation latency, throttles and application-defined success metrics. Inspect OpenSearch indexing lag alongside recall on known queries. Separate source publication time from ingestion completion so the dashboard catches a delayed feed.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-3-1">Build a view of request volume, errors, latency, cost and useful outcomes. State the denominator for each ratio. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=19480s">Watch 5:24:40</a></li>
+<li id="skill-4-3-2">Watch shifts in token usage, corrections, grounding and escalation. Segment by release before attributing a change. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=20251s">Watch 5:37:31</a></li>
+<li id="skill-4-3-3">Give operators component-level timings and leaders quality-adjusted cost and completion trends. Connect them through shared case IDs. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=20308s">Watch 5:38:28</a></li>
+<li id="skill-4-3-4">Measure tool call validity, errors, retries and latency separately. Identify the stage that dominated one failed case. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=20216s">Watch 5:36:56</a></li>
+<li id="skill-4-3-5">Track indexing delay, query latency, recall and document versions. Test one known query after a source update. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=5924s">Watch 1:38:44</a></li>
+<li id="skill-4-3-6">Separate input truncation, retrieval failure, unsupported claims and tool failure. Use a pinned replay to validate the diagnosis. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=22715s">Watch 6:18:35</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain4.html">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-ai-practitioner/modules/evaluating-ai">Evaluate the retriever, generator and business outcome</a></p>

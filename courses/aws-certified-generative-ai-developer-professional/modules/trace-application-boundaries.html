@@ -1,0 +1,27 @@
+<h2 id="task-2-5">Trace an AI feature inside a business application</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An invoice portal stalls for 45 seconds. The model logs show only a one-second call. The rest happens between upload, extraction, retrieval and review. How should the developer locate the delay?</p>
+<details><summary>Check your reasoning</summary><p>Carry one request ID from the portal into every stage and record durations, statuses and safe metadata. Move long extraction to a queued job with visible status. Define who may access the job and what a cancelled job should do with partial output.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=11246s">Watch the source lesson at 3:07:26</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Expose an asynchronous job contract</dt><dd>Return a job ID with authorized status and result retrieval for work that exceeds a synchronous request deadline.</dd>
+<dt>Orchestrate document stages</dt><dd>Connect extraction, validation, model inference and approval with explicit transitions, retries and failure handling.</dd>
+<dt>Trace spans across tools</dt><dd>Use a shared trace ID and stage timings to distinguish network, retrieval, model and application delays without logging sensitive prompt bodies.</dd>
+<dt>Use tested developer scaffolding</dt><dd>Package API schemas, SDK examples, fixtures and local stubs so integrators can test contracts without live inference.</dd>
+</dl>
+<h3>Read a distributed trace</h3>
+<p>A portal request spends 25 s waiting for a worker, 12 s in extraction, 1 s generating and 2 s writing a result. The 40 s path is dominated by queue wait. Measure worker capacity and demand before paying for a faster model.</p>
+<h3>Apply it on AWS</h3>
+<p>Use Step Functions to coordinate document stages, SQS for a bounded backlog and CloudWatch metrics for queue age. A trace ID across the application, retrieval and model call lets a developer attribute delay without retaining full prompts.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-5-1">Define streaming and asynchronous interfaces with request limits, status lookup, cancellation and scoped result access. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=11246s">Watch 3:07:26</a></li>
+<li id="skill-2-5-2">Create a task form that uses the same validated API as the SDK. Show progress and a recoverable error without exposing credentials. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=14063s">Watch 3:54:23</a></li>
+<li id="skill-2-5-3">Orchestrate document extraction, validation, summary and reviewer handoff. Preserve source IDs through every stage. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=14147s">Watch 3:55:47</a></li>
+<li id="skill-2-5-4">Ship example payloads, typed schemas, stubs and replayable fixtures. Make a developer reproduce both a success and a timeout. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=14108s">Watch 3:55:08</a></li>
+<li id="skill-2-5-5">Route tasks to narrow specialists and choose a shared state contract. Give the supervising workflow a completion test. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=10080s">Watch 2:48:00</a></li>
+<li id="skill-2-5-6">Trace a request across retrieval, model and tools. Store durations and status codes under one ID while protecting sensitive content. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=22937s">Watch 6:22:17</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain2.html">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-ai-practitioner/modules/generative-building-blocks">Build a grounded request from tokens, context and tools</a></p>

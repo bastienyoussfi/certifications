@@ -1,0 +1,133 @@
+{
+  "label": "DP-300",
+  "published": "2026-12-03",
+  "summary": "Prepare for DP-300 through three worked decisions, offline practice and a timed review.",
+  "introduction": "A regional food distributor is moving order processing to Azure. Trace the placement decision, migration, access boundaries and operating plan. When performance or recovery is at stake, use measurements and a tested recovery path to support your decision.",
+  "startingPoint": "Try a decision in an unfamiliar domain. Check the worked case, then use its timestamp to investigate the deciding constraint.",
+  "schedule": "Microsoft allows 100 minutes for DP-300. Each independent practice exam contains 50 original single-answer and multiple-response questions in 100 minutes. The practice score counts correct answers. Microsoft reports a scaled certification score.",
+  "resources": "The publisher’s complete English caption track contains 3,056 timed passages in the 3:24:20 recording. The chapter index runs through the closing practice session. Each skill exercise links to its spoken explanation. Cases, lab data and assessment questions are original.",
+  "review": "Group missed items by objective. Rework the decision under a changed constraint before attempting the second paper.",
+  "practiceIntro": "Work through these DP-300 scenarios, then change one assumption and check whether your decision still holds.",
+  "steps": [
+    {
+      "module": "compare-query-plans",
+      "title": "Diagnose a plan regression from workload evidence",
+      "body": "Compare execution counts and resource use within equal reporting intervals."
+    },
+    {
+      "module": "rehearse-a-restore",
+      "title": "Rehearse a point-in-time restore",
+      "body": "List the full backup, compatible differential and continuous logs needed to reach the recovery point."
+    },
+    {
+      "module": "design-a-recovery-drill",
+      "title": "Design a recovery drill around business objectives",
+      "body": "Choose measurable RPO and RTO limits and include application validation in the drill."
+    }
+  ],
+  "cases": [
+    {
+      "module": "compare-query-plans",
+      "topic": "Diagnose a plan regression from workload evidence",
+      "question": "One group of 100 executions averaged 8 ms and a second group of 10 averaged 80 ms. Which calculation estimates the overall mean?",
+      "options": [
+        "Average the two means without weights",
+        "Divide 1,600 ms by 110 executions",
+        "Use the second group’s mean"
+      ],
+      "answer": 1,
+      "reason": "Each group contributes its count times its mean. Across the two groups the weighted mean is about 14.55 ms.",
+      "variant": "If the two groups have equal counts, the unweighted and weighted means coincide.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "rehearse-a-restore",
+      "topic": "Rehearse a point-in-time restore",
+      "question": "A restore target falls halfway through the last available log backup. What should the DBA do?",
+      "options": [
+        "Skip that log backup",
+        "Recover the full backup immediately",
+        "Apply the final log with STOPAT for the desired time"
+      ],
+      "answer": 2,
+      "reason": "Restore the compatible chain in order and use the final log to stop at the required point. Validate the recovered data separately.",
+      "variant": "If the log sequence has a gap before the target, establish the latest time actually reachable.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "design-a-recovery-drill",
+      "topic": "Design a recovery drill around business objectives",
+      "question": "Replication lag is two minutes. The application cannot reconnect for 35 minutes. Which measurement represents service restoration?",
+      "options": [
+        "Time until the application is usable again",
+        "Replication lag alone",
+        "Time until the replica exists"
+      ],
+      "answer": 0,
+      "reason": "Recovery time includes routing, authentication and a successful application transaction. Lag addresses possible data loss.",
+      "variant": "Repeat the drill with the original region unavailable and measure the critical path.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-03",
+    "reviewed": "2026-12-03",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "DP-300 exam format and domain weights",
+    "summary": "Microsoft allows 100 minutes for DP-300. Each independent practice exam contains 50 original single-answer and multiple-response questions in 100 minutes. The practice score counts correct answers. Microsoft reports a scaled certification score.",
+    "heading": "Apply the DP-300 objectives",
+    "intro": "A regional food distributor is moving order processing to Azure. Trace the placement decision, migration, access boundaries and operating plan. When performance or recovery is at stake, use measurements and a tested recovery path to support your decision.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is a DP-300 practice exam?",
+        "answer": "Microsoft allows 100 minutes for DP-300. Each independent practice exam contains 50 original single-answer and multiple-response questions in 100 minutes. The practice score counts correct answers. Microsoft reports a scaled certification score.",
+        "sourceLabel": "Microsoft DP-300 exam details",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-database-administrator-associate/"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the DP-300 domains weighted?",
+        "answer": "Microsoft publishes the following domain ranges. Plan and implement data platform resources 15–20%, Implement a secure environment 20–25%, Monitor, configure, and optimize database resources 20–25%, Configure and manage automation of tasks 15–20%, Plan and configure a high availability and disaster recovery environment 20–25%. Each local paper allocates 9, 11, 11, 8, 11 scored questions across these domains in that order.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-300"
+      }
+    ],
+    "steps": [
+      {
+        "module": "compare-query-plans",
+        "heading": "Diagnose a plan regression from workload evidence",
+        "body": "Compare execution counts and resource use within equal reporting intervals."
+      },
+      {
+        "module": "rehearse-a-restore",
+        "heading": "Rehearse a point-in-time restore",
+        "body": "List the full backup, compatible differential and continuous logs needed to reach the recovery point."
+      },
+      {
+        "module": "design-a-recovery-drill",
+        "heading": "Design a recovery drill around business objectives",
+        "body": "Choose measurable RPO and RTO limits and include application validation in the drill."
+      }
+    ],
+    "worked": {
+      "title": "Diagnose a plan regression from workload evidence",
+      "prompt": "One group of 100 executions averaged 8 ms and a second group of 10 averaged 80 ms. Which calculation estimates the overall mean?",
+      "answer": "Each group contributes its count times its mean. Across the two groups the weighted mean is about 14.55 ms."
+    }
+  }
+}

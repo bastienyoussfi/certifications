@@ -1,0 +1,133 @@
+{
+  "label": "CompTIA Network+ N10-009",
+  "published": "2026-12-02",
+  "summary": "Plan your Network+ preparation around a branch address plan, a call-quality investigation and a recovery rehearsal.",
+  "introduction": "Follow a branch rollout from subnet allocation through VLAN transport to service recovery. Use device observations and packet timings to test a diagnosis.",
+  "startingPoint": "Choose an unfamiliar objective, try its worked decision before opening the answer, then follow the source link to compare reasoning.",
+  "schedule": "CompTIA allows 90 minutes for up to 90 multiple-choice and performance-based questions. Each local paper contains 50 scored selected-response questions in 90 minutes. The offline labs provide separate practical exercises.",
+  "resources": "We matched all 87 YouTube videos, in playlist order, with the publisher’s lesson transcripts. Each topic links to a representative video and to the transcripts for that objective. The index includes the introduction. Its durations use the YouTube playlist’s displayed video lengths.",
+  "review": "Group missed items by objective. Rework the case under a changed constraint before sitting the second independent paper.",
+  "practiceIntro": "Check an address allocation, interpret two service recovery clocks and compare packet delay with loss.",
+  "steps": [
+    {
+      "module": "allocate-ipv4-subnets",
+      "title": "Lay out non-overlapping IPv4 subnets for a branch",
+      "body": "Draw a branch prefix plan, calculate usable ranges and deliberately introduce an overlap in the offline fixture."
+    },
+    {
+      "module": "measure-recovery-targets",
+      "title": "Measure data loss and service restoration separately",
+      "body": "Compare a service-ready timestamp with the timestamp of the most recent usable data."
+    },
+    {
+      "module": "interpret-performance-evidence",
+      "title": "Separate delay, delay variation, loss and throughput",
+      "body": "Compute variation and missing sequences from the two offline traces and predict how a single removed packet changes both results."
+    }
+  ],
+  "cases": [
+    {
+      "module": "allocate-ipv4-subnets",
+      "topic": "Lay out non-overlapping IPv4 subnets for a branch",
+      "question": "The first subnet occupies 192.0.2.0 through .63. Which block is the next aligned /28?",
+      "options": [
+        "192.0.2.48/28",
+        "192.0.2.64/28",
+        "192.0.2.80/28"
+      ],
+      "answer": 1,
+      "reason": "The occupied block ends at .63. The next 16-address block starts at .64 and ends at .79.",
+      "variant": "If the first subnet were /25 beginning at .0, the next free /28 would start at .128.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "measure-recovery-targets",
+      "topic": "Measure data loss and service restoration separately",
+      "question": "The site fails at 17:00. Service returns at 17:18 with data current to 16:53. Which observed windows should be recorded?",
+      "options": [
+        "18 minutes to restore and 7 minutes of data loss",
+        "7 minutes to restore and 18 minutes of data loss",
+        "25 minutes for both"
+      ],
+      "answer": 0,
+      "reason": "Outage duration ends at restoration. The lost-data interval begins at the most recent recoverable state and ends at failure.",
+      "variant": "If a standby is fully current but traffic takes 40 minutes to switch, the restoration interval grows without increasing data loss.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "interpret-performance-evidence",
+      "topic": "Separate delay, delay variation, loss and throughput",
+      "question": "Two paths have average delay of 50 ms and all packets arrive. One path alternates between 15 and 85 ms. Which observation distinguishes it?",
+      "options": [
+        "Packet loss",
+        "Lower physical link speed",
+        "Higher variation in delay"
+      ],
+      "answer": 2,
+      "reason": "Average delay and sequence completeness are equal. The alternating delays can still disrupt real-time playout.",
+      "variant": "If one sequence number is missing, record packet loss separately before interpreting the delay samples.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-02",
+    "reviewed": "2026-12-02",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "CompTIA Network+ N10-009 exam format and domain weights",
+    "summary": "CompTIA allows 90 minutes for up to 90 multiple-choice and performance-based questions. Each local paper contains 50 scored selected-response questions in 90 minutes. The offline labs provide separate practical exercises.",
+    "heading": "Apply the CompTIA Network+ N10-009 objectives",
+    "intro": "Follow a branch rollout from subnet allocation through VLAN transport to service recovery. Use device observations and packet timings to test a diagnosis.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "What is the CompTIA Network+ N10-009 exam format?",
+        "answer": "CompTIA allows 90 minutes for up to 90 multiple-choice and performance-based questions. Each local paper contains 50 scored selected-response questions in 90 minutes. The offline labs provide separate practical exercises.",
+        "sourceLabel": "Provider exam details",
+        "url": "https://www.comptia.org/en-us/certifications/network/"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the CompTIA Network+ N10-009 domains weighted?",
+        "answer": "CompTIA assigns 23% to concepts, 20% to implementation, 19% to operations, 14% to security and 24% to troubleshooting. Each 50-question practice paper allocates 12, 10, 9, 7 and 12 questions respectively.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+      }
+    ],
+    "steps": [
+      {
+        "module": "allocate-ipv4-subnets",
+        "heading": "Lay out non-overlapping IPv4 subnets for a branch",
+        "body": "Draw a branch prefix plan, calculate usable ranges and deliberately introduce an overlap in the offline fixture."
+      },
+      {
+        "module": "measure-recovery-targets",
+        "heading": "Measure data loss and service restoration separately",
+        "body": "Compare a service-ready timestamp with the timestamp of the most recent usable data."
+      },
+      {
+        "module": "interpret-performance-evidence",
+        "heading": "Separate delay, delay variation, loss and throughput",
+        "body": "Compute variation and missing sequences from the two offline traces and predict how a single removed packet changes both results."
+      }
+    ],
+    "worked": {
+      "title": "Lay out non-overlapping IPv4 subnets for a branch",
+      "prompt": "The first subnet occupies 192.0.2.0 through .63. Which block is the next aligned /28?",
+      "answer": "The occupied block ends at .63. The next 16-address block starts at .64 and ends at .79."
+    }
+  }
+}

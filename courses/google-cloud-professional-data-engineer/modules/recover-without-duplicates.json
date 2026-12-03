@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which design handles a crash between committing a purchase and acknowledging its message?",
+    "o": [
+      "Source reconciliation",
+      "Regional failover",
+      "Point-in-time restore",
+      "Idempotent replay"
+    ],
+    "a": 3,
+    "e": "Idempotent replay. A stable event key and conditional insert or merge protect the sink when a committed event is delivered again.",
+    "task": "5.5",
+    "domain": "operate"
+  },
+  {
+    "q": "A bad update has reached both database replicas. Which recovery approach can retrieve the earlier state?",
+    "o": [
+      "Source reconciliation",
+      "Regional failover",
+      "Point-in-time restore",
+      "Idempotent replay"
+    ],
+    "a": 2,
+    "e": "Point-in-time restore. Recover to an isolated known-good timestamp before a bad change, then reconcile legitimate later writes before cutover.",
+    "task": "5.5",
+    "domain": "operate"
+  },
+  {
+    "q": "Which check identifies which committed source orders are absent in the warehouse?",
+    "o": [
+      "Idempotent replay",
+      "Regional failover",
+      "Source reconciliation",
+      "Point-in-time restore"
+    ],
+    "a": 2,
+    "e": "Source reconciliation. Compare durable source records to sink keys and totals to locate missing deliveries and decide which intervals to replay.",
+    "task": "5.5",
+    "domain": "operate"
+  }
+]

@@ -1,0 +1,24 @@
+<h2 id="task-4-3">Share a maintained dataset with controlled subscriptions</h2>
+<p>Decide what the consumer can do with the result. A linked dataset can support queries on maintained publisher data. A read-only report may be sufficient for operational viewers. Once a recipient creates an independently stored export, revoking the subscription alone cannot recover that copy.</p>
+<h3>In the recording</h3>
+<p>Publish a listing in a BigQuery exchange. Each subscribing city receives a read-only linked dataset without an extra copy.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Three municipalities need the same published data and the publisher must be able to withdraw access. Each city has requested a nightly copy. What would a managed exchange change?</p>
+<details><summary>Check your reasoning</summary><p>Publish an approved dataset through a BigQuery sharing exchange and authorize the subscribers. Consumers query linked datasets tied to the publisher’s data. Review export privileges separately because files already exported follow their own lifecycle.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FDkIgFUi1y8&amp;t=8254s">Cert Espresso · 2:17:34</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Exchange listing</dt><dd>A producer publishes a discoverable offering with subscription rules, documentation and an owner.</dd>
+<dt>Linked dataset</dt><dd>A subscriber receives a read-only reference to the shared data in its project. Updates at the source remain visible under the sharing arrangement.</dd>
+<dt>Authorized view</dt><dd>Expose a defined subset of rows or columns through a view with access to the underlying dataset.</dd>
+<dt>Report sharing</dt><dd>Grant access to a curated visualization when the consumer needs an interpretation and interaction rather than a queryable dataset.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-3-1">Specify who may subscribe, export and revoke access.</li>
+<li id="skill-4-3-2">Publish a sample dataset with a documented schema.</li>
+<li id="skill-4-3-3">Test a viewer’s access to a shared report.</li>
+<li id="skill-4-3-4">Trace a listing through subscription to a linked dataset.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-data-practitioner/modules/share-with-least-privilege">Separate query execution, data access and governed sharing</a></p>

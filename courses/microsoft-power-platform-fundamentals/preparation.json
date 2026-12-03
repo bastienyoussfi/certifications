@@ -1,0 +1,133 @@
+{
+  "label": "PL-900",
+  "published": "2026-12-02",
+  "summary": "Prepare for PL-900 through three worked decisions, offline practice and a timed review.",
+  "introduction": "Follow a permit application from a resident’s first submission through inspection, approval and support. Decide which records, user experiences, automation and agent permissions the process actually needs.",
+  "startingPoint": "Try a decision in an unfamiliar domain. Check the worked case, then use its timestamp to investigate the deciding constraint.",
+  "schedule": "Microsoft allows 45 minutes for PL-900. Each practice paper uses that time limit and a fixed set of 50 original single-answer and multiple-response questions. Practice scores count correct answers. Microsoft reports the certification result on a scaled score.",
+  "resources": "The publisher’s complete English caption track contains 912 timed passages in the 59:42 recording. The chapter index runs through the closing practice session. Each skill exercise links to its spoken explanation. Cases, lab data and assessment questions are original.",
+  "review": "Group missed items by objective. Rework the decision under a changed constraint before attempting the second paper.",
+  "practiceIntro": "Work through these PL-900 scenarios, then change one assumption and check whether your decision still holds.",
+  "steps": [
+    {
+      "module": "model-dataverse-records",
+      "title": "Model records and relationships in Dataverse",
+      "body": "Draw the lookup and insert two children to challenge the cardinality."
+    },
+    {
+      "module": "build-a-reliable-flow",
+      "title": "Test the trigger and both approval branches",
+      "body": "Replay an approved event twice and a denied request once. Trace the purchase operation and its key."
+    },
+    {
+      "module": "evaluate-agent-behavior",
+      "title": "Measure agent adoption and test answer quality",
+      "body": "Separate adoption from expected outcomes, and include a low-privilege user in the evaluation."
+    }
+  ],
+  "cases": [
+    {
+      "module": "model-dataverse-records",
+      "topic": "Model records and relationships in Dataverse",
+      "question": "A contractor owns several vans. Each inspection relates to one van, and vans receive many inspections. Where should the van reference go?",
+      "options": [
+        "On each inspection",
+        "As a single inspection ID on the contractor",
+        "In a new column per inspection on the van"
+      ],
+      "answer": 0,
+      "reason": "A lookup on the inspection identifies the parent van while allowing any number of child records.",
+      "variant": "If the business permits several vans on one inspection, model that relationship explicitly.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "build-a-reliable-flow",
+      "topic": "Test the trigger and both approval branches",
+      "question": "A purchase operation succeeded before the flow timed out. How should the next run recognize the existing order?",
+      "options": [
+        "By creating a fresh random request ID",
+        "By checking the durable identity of the purchase operation",
+        "By treating every timeout as a rejection"
+      ],
+      "answer": 1,
+      "reason": "A stable operation key links the retry to the committed order. Use an atomic create or an idempotent downstream operation.",
+      "variant": "If the requested amount changes, determine whether a new approval and operation are required.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "evaluate-agent-behavior",
+      "topic": "Measure agent adoption and test answer quality",
+      "question": "A pilot has twice as many sessions as last week. What would show whether its policy answers improved?",
+      "options": [
+        "The extra session count",
+        "The number of published channels",
+        "A comparison on the same labeled test set"
+      ],
+      "answer": 2,
+      "reason": "A stable set controls the questions and expected responses. Session counts measure use.",
+      "variant": "If answers differ only by user identity, investigate permission-sensitive retrieval and tool calls.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-02",
+    "reviewed": "2026-12-02",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "PL-900 exam format and domain weights",
+    "summary": "Microsoft allows 45 minutes for PL-900. Each practice paper uses that time limit and a fixed set of 50 original single-answer and multiple-response questions. Practice scores count correct answers. Microsoft reports the certification result on a scaled score.",
+    "heading": "Apply the PL-900 objectives",
+    "intro": "Follow a permit application from a resident’s first submission through inspection, approval and support. Decide which records, user experiences, automation and agent permissions the process actually needs.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is a PL-900 practice exam?",
+        "answer": "Microsoft allows 45 minutes for PL-900. Each practice paper uses that time limit and a fixed set of 50 original single-answer and multiple-response questions. Practice scores count correct answers. Microsoft reports the certification result on a scaled score.",
+        "sourceLabel": "Provider credential",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the PL-900 domains weighted?",
+        "answer": "The guide assigns Business value of Microsoft Power Platform 5–10%, Manage the Power Platform environment 20–25%, Power Apps 20–25%, Power Automate 20–25%, Copilot Studio agents 20–25%. Each local paper allocates 4, 12, 11, 11, 12 scored questions across these domains in that order.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900"
+      }
+    ],
+    "steps": [
+      {
+        "module": "model-dataverse-records",
+        "heading": "Model records and relationships in Dataverse",
+        "body": "Draw the lookup and insert two children to challenge the cardinality."
+      },
+      {
+        "module": "build-a-reliable-flow",
+        "heading": "Test the trigger and both approval branches",
+        "body": "Replay an approved event twice and a denied request once. Trace the purchase operation and its key."
+      },
+      {
+        "module": "evaluate-agent-behavior",
+        "heading": "Measure agent adoption and test answer quality",
+        "body": "Separate adoption from expected outcomes, and include a low-privilege user in the evaluation."
+      }
+    ],
+    "worked": {
+      "title": "Model records and relationships in Dataverse",
+      "prompt": "A contractor owns several vans. Each inspection relates to one van, and vans receive many inspections. Where should the van reference go?",
+      "answer": "A lookup on the inspection identifies the parent van while allowing any number of child records."
+    }
+  }
+}

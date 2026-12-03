@@ -1,0 +1,23 @@
+<h2 id="task-4-1">Diagnose Spark stages before tuning</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A shuffle stage finishes 199 tasks in seconds. One task takes eight minutes, spills heavily and processes half the partitioned data. Should the team double the cluster or collapse the final output to one partition?</p>
+<details><summary>Check your reasoning</summary><p>Compare task input and shuffle-read distributions. One oversized reduce partition suggests a hot key or uneven partitioning. Inspect key frequency, upstream grain and the join plan. Consider an eligible broadcast join, selective hot-key handling or adaptive skew optimization. Additional executors may sit idle while the one large task continues.</p></details>
+<p><a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=6531s">Watch the source lesson at 1:48:51</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Skew diagnosis</dt><dd>Compare partition size and task duration distributions, then examine key frequencies and join cardinality. Averages can conceal a straggler.</dd>
+<dt>Repartition</dt><dd>Redistribute data to a new partition count or key, introducing a shuffle. Evaluate the downstream gain against the cost of the exchange.</dd>
+<dt>Coalesce</dt><dd>Reduce partition count while avoiding a full shuffle where possible. Measure skew and avoid a single bottleneck when reducing too aggressively.</dd>
+<dt>Adaptive Query Execution</dt><dd>Use runtime statistics to adjust eligible physical strategies, such as post-shuffle partition coalescing or skewed join handling. Inspect the final plan.</dd>
+<dt>Driver and executor logs</dt><dd>Identify which process failed and correlate its error with Spark UI stages, memory, spills and code actions. Configure log collection for later review.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Repartition performs a redistribution and can improve balance or increase parallelism. Coalesce can reduce partitions with less data movement but can concentrate work. Inspect the final adaptive plan and actual stage metrics. A driver out-of-memory during collect has a different remedy from an executor spilling an oversized partition.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-1-1">Compare task input sizes before deciding to repartition, coalesce or address a skewed join key. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=6531s">Watch 1:48:51</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=6623s">Continue at 1:50:23</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=6660s">Continue at 1:51:00</a></li>
+<li id="skill-4-1-2">Compare an initial plan with its adaptive final plan and identify a runtime change supported by statistics. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=6736s">Watch 1:52:16</a></li>
+<li id="skill-4-1-3">Use the stage timeline, task spill and executor or driver logs to locate the constrained process. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=6889s">Watch 1:54:49</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=6995s">Continue at 1:56:35</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=7020s">Continue at 1:57:00</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=7110s">Continue at 1:58:30</a></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-associate-developer-apache-spark-exam-guide-august-2026.pdf">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/troubleshooting">Troubleshooting and optimization</a></p>

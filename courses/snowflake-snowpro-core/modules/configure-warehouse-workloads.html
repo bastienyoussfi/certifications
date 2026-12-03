@@ -1,0 +1,28 @@
+<h2 id="task-1-4">Configure warehouses for execution time and concurrency</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Eight short dashboards queue behind a scheduled transformation. A single model-training task also spills heavily. Should both problems be fixed by adding clusters?</p>
+<details><summary>Check your reasoning</summary><p>Separate the reporting and transformation workloads if they need different service levels. Extra clusters can handle concurrent statements. A larger or memory-appropriate warehouse can help a single resource-constrained operation. Compare observed queue time and execution metrics before changing capacity.</p></details>
+<p><a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=1641s">Watch the source lesson at 27:21</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Scale up</dt><dd>Increase per-cluster resources for an individual workload when evidence shows it needs more capacity.</dd>
+<dt>Scale out</dt><dd>Add multi-cluster capacity for eligible concurrent workloads. Observe queues and configure supported minimum, maximum and policy.</dd>
+<dt>Workload isolation</dt><dd>Use separate warehouses to control scheduling and budgets for workloads with different service levels.</dd>
+<dt>Auto-suspend</dt><dd>Suspend inactive compute after the configured interval. Account for restart latency, cache loss and the minimum charge per resume.</dd>
+<dt>Snowpark-optimized warehouse</dt><dd>Evaluate memory-oriented configurations for supported resource-intensive Snowpark workloads.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Choose standard Gen1 or Gen2 where supported using representative cost and runtime measurements. Snowpark-optimized compute offers configurations for memory-intensive processing. Configure auto-suspend around usage gaps and repeat starts. For notebooks, inspect the configured default and compute selection before attributing cost.</p>
+<p>A configured default notebook warehouse and a system-managed fallback are distinct settings. The supplemental demonstration identifies SYSTEM$STREAMLIT_NOTEBOOK_WH. Snowflake’s guide makes this notebook topic conditional on global availability. Check current release status when planning an implementation.</p>
+<p><a href="https://docs.snowflake.com/en/user-guide/warehouses-overview#default-warehouse-for-notebooks">Current notebook warehouse behavior</a> · <a href="https://www.youtube.com/watch?v=ieUbQ-y6D5Q&amp;t=126s">Watch the notebook warehouse demonstration</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-4-1">Choose an auto-suspend setting from observed idle gaps, restart cost and latency. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=1641s">Watch 27:21</a></li>
+<li id="skill-1-4-2">Compare supported Gen1 and Gen2 standard warehouses on the same representative job. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=1666s">Watch 27:46</a></li>
+<li id="skill-1-4-3">Identify a memory-intensive Snowpark workload that merits an optimized warehouse trial. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=1685s">Watch 28:05</a></li>
+<li id="skill-1-4-4">Compare Standard and Economy scaling policies, cluster limits and observed queueing for a burst of short queries. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=1966s">Watch 32:46</a></li>
+<li id="skill-1-4-5">Separate reporting, batch loads, ad-hoc analysis and individual complex queries by concurrency and service requirement. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=2064s">Watch 34:24</a></li>
+<li id="skill-1-4-6">Identify the effective notebook warehouse. Distinguish a configured preferred warehouse from a system-managed fallback where supported. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=2951s">Watch 49:11</a></li>
+</ol>
+<p><a href="https://publish-p93462-e887935.adobeaemcloud.com/content/dam/snowpro-sg/SnowProCoreStudyGuideC03.pdf#page=6">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/tune-bottleneck">Optimize the measured bottleneck</a></p>

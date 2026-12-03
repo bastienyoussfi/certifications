@@ -1,0 +1,670 @@
+[
+  {
+    "q": "A small archive tolerates a full maintenance window and requires no change synchronization. Which approach is sufficient?",
+    "o": [
+      "Managed Instance database copy",
+      "Compatibility assessment",
+      "Offline migration",
+      "Online migration"
+    ],
+    "a": 2,
+    "e": "Offline migration. Stop writes during a supported backup/restore or consistent export/import path. Allow time for data transfer, verification and restart.",
+    "domain": "resources",
+    "task": "1.3"
+  },
+  {
+    "q": "A join was estimated at ten rows but processes hundreds of thousands. Which artifact most directly shows that discrepancy?",
+    "o": [
+      "Actual execution plan",
+      "Blocking-chain analysis",
+      "Query Store",
+      "Sargable predicate"
+    ],
+    "a": 0,
+    "e": "Actual execution plan. Inspect measured rows and operators for a representative execution alongside estimates. Look for large misestimates, spills and unnecessary work.",
+    "domain": "performance",
+    "task": "3.2"
+  },
+  {
+    "q": "A template reports DeploymentFailed without an actionable top-level reason. Which records should the DBA open?",
+    "o": [
+      "Azure PowerShell",
+      "Azure CLI",
+      "ARM or Bicep template",
+      "Deployment operations"
+    ],
+    "a": 3,
+    "e": "Deployment operations. Inspect resource-level failures, provider messages and correlation identifiers to distinguish invalid input from policy, permission or quota.",
+    "domain": "automation",
+    "task": "4.2"
+  },
+  {
+    "q": "A timeout occurs after changes may have committed. Which design prevents retrying a target from duplicating effects?",
+    "o": [
+      "Elastic job target group",
+      "Automation runbook",
+      "Per-target execution record",
+      "Idempotent checkpoint"
+    ],
+    "a": 3,
+    "e": "Idempotent checkpoint. Record completed work under a stable target and run key, with a durable commit boundary. Retry only incomplete or safely repeatable operations.",
+    "domain": "automation",
+    "task": "4.3"
+  },
+  {
+    "q": "A migration must preserve SQL Server Agent jobs and instance-level behavior, while Microsoft operates the OS. Which two checks are most relevant before choosing Managed Instance? Select two.",
+    "o": [
+      "Test how jobs authenticate and reach their dependencies",
+      "Assess the workload’s features against Managed Instance compatibility",
+      "Require an OS-level monitoring driver in the managed service",
+      "Treat the database compatibility level as proof of full instance compatibility"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Managed Instance supports instance-scoped capabilities, including Agent. Feature support and external dependencies still need verification during assessment.",
+    "domain": "resources",
+    "task": "1.1"
+  },
+  {
+    "q": "The investigator needs an attributable record of database permission changes. Which feature should have been configured?",
+    "o": [
+      "Row-level security",
+      "SQL auditing",
+      "Ledger",
+      "Dynamic data masking"
+    ],
+    "a": 1,
+    "e": "SQL auditing. Record configured operations and their context in a protected destination. Plan scope, retention and review.",
+    "domain": "security",
+    "task": "2.3"
+  },
+  {
+    "q": "Which feature is suitable when the database engine should not normally process a protected column in plaintext?",
+    "o": [
+      "Secure enclave",
+      "Always Encrypted",
+      "Private endpoint",
+      "Transparent data encryption"
+    ],
+    "a": 1,
+    "e": "Always Encrypted. Encrypt selected values using a capable client and separately managed keys. Design queries around supported encrypted operations.",
+    "domain": "security",
+    "task": "2.2"
+  },
+  {
+    "q": "The DBA needs to compare plans used by one statement before and after a release. Which SQL feature holds this history?",
+    "o": [
+      "Blocking-chain analysis",
+      "Sargable predicate",
+      "Actual execution plan",
+      "Query Store"
+    ],
+    "a": 3,
+    "e": "Query Store. Retain query texts, plans and interval statistics for historical comparison. Check capture state and the period available.",
+    "domain": "performance",
+    "task": "3.2"
+  },
+  {
+    "q": "Which SQL Server Agent component controls when an eligible recurring job begins?",
+    "o": [
+      "Execution identity",
+      "Job schedule",
+      "Operator notification",
+      "Job-step history"
+    ],
+    "a": 1,
+    "e": "Job schedule. Define frequency, start windows and eligible execution times. Check overlaps and time interpretation.",
+    "domain": "automation",
+    "task": "4.1"
+  },
+  {
+    "q": "An app authenticates with its managed identity. It needs one stored procedure in a database. Which two actions support least privilege? Select two.",
+    "o": [
+      "Map the identity to a database principal",
+      "Grant subscription Contributor to authorize procedure execution",
+      "Share the database administrator password with the app",
+      "Grant the required EXECUTE permission on the procedure"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "The identity must be recognized in the database and authorized for the specific operation. Subscription management roles do not supply object permissions.",
+    "domain": "security",
+    "task": "2.1"
+  },
+  {
+    "q": "Which source should an operator consult for historical Azure SQL resource utilization and metric alerts?",
+    "o": [
+      "Extended Events",
+      "Database watcher",
+      "Operational baseline",
+      "Azure Monitor metrics"
+    ],
+    "a": 3,
+    "e": "Azure Monitor metrics. Inspect service-level measures and thresholds with explicit resource, time granularity and aggregation.",
+    "domain": "performance",
+    "task": "3.1"
+  },
+  {
+    "q": "A standby can accept a restore delay and manual activation based on transferred log backups. Which approach fits?",
+    "o": [
+      "Log shipping",
+      "Failover cluster instance",
+      "Active geo-replication",
+      "Failover group"
+    ],
+    "a": 0,
+    "e": "Log shipping. Periodically back up, copy and restore transaction logs to a standby. Monitor all three jobs and plan manual promotion and client redirection.",
+    "domain": "recovery",
+    "task": "5.3"
+  },
+  {
+    "q": "A VM-hosted legacy system requires instance-level failover including instance objects and supported shared storage. Which design fits?",
+    "o": [
+      "Log shipping",
+      "Failover cluster instance",
+      "Active geo-replication",
+      "Failover group"
+    ],
+    "a": 1,
+    "e": "Failover cluster instance. Protect the SQL Server instance on supported clustered VMs, with suitable shared storage and quorum. Include storage resilience in the design.",
+    "domain": "recovery",
+    "task": "5.3"
+  },
+  {
+    "q": "A token is issued for the wrong tenant and the connection is rejected before SQL executes. Which boundary should be checked first?",
+    "o": [
+      "Database user mapping",
+      "Object-scoped grant",
+      "Microsoft Entra authentication",
+      "Database role"
+    ],
+    "a": 2,
+    "e": "Microsoft Entra authentication. Validate tenant, token, identity and configured Entra integration. Authenticate before diagnosing SQL permissions.",
+    "domain": "security",
+    "task": "2.1"
+  },
+  {
+    "q": "A drill loses the last 4 minutes of writes and restores usable service in 38 minutes. RPO is 5 minutes and RTO is 30 minutes. Which assessment fits?",
+    "o": [
+      "Both objectives missed",
+      "RPO met and RTO missed",
+      "Both objectives met",
+      "RPO missed and RTO met"
+    ],
+    "a": 1,
+    "e": "Four minutes of loss is within the allowed five. An application recovery time of 38 minutes exceeds the 30-minute threshold.",
+    "domain": "recovery",
+    "task": "5.1"
+  },
+  {
+    "q": "A scheduled operation must inspect Azure resources and invoke database tasks under a managed identity. Which orchestration approach fits?",
+    "o": [
+      "Per-target execution record",
+      "Idempotent checkpoint",
+      "Automation runbook",
+      "Elastic job target group"
+    ],
+    "a": 2,
+    "e": "Automation runbook. Use a managed workflow when a task spans database operations and Azure resource management. Configure identity, trigger and durable output.",
+    "domain": "automation",
+    "task": "4.3"
+  },
+  {
+    "q": "A filter converts every indexed timestamp to a date before comparison. Which rewrite principle supports an efficient range seek?",
+    "o": [
+      "Query Store",
+      "Sargable predicate",
+      "Blocking-chain analysis",
+      "Actual execution plan"
+    ],
+    "a": 1,
+    "e": "Sargable predicate. Express filters in a form that can use suitable indexes. Validate semantics, types and actual I/O.",
+    "domain": "performance",
+    "task": "3.2"
+  },
+  {
+    "q": "Which evidence identifies the actual failure when the overall SQL Server Agent result only says unsuccessful?",
+    "o": [
+      "Execution identity",
+      "Job schedule",
+      "Operator notification",
+      "Job-step history"
+    ],
+    "a": 3,
+    "e": "Job-step history. Locate the failing step and error, its SQL context and whether previous steps completed.",
+    "domain": "automation",
+    "task": "4.1"
+  },
+  {
+    "q": "The job history shows a failure but no on-call message was delivered. Which configuration should be inspected?",
+    "o": [
+      "Operator notification",
+      "Execution identity",
+      "Job schedule",
+      "Job-step history"
+    ],
+    "a": 0,
+    "e": "Operator notification. Route job outcomes or configured alerts to a responsible recipient. Test the underlying delivery channel.",
+    "domain": "automation",
+    "task": "4.1"
+  },
+  {
+    "q": "A log backup spans both the desired time and a later unwanted transaction. Which restore option sets the desired stopping point?",
+    "o": [
+      "STOPAT",
+      "Compatible restore base",
+      "NORECOVERY",
+      "Continuous log sequence"
+    ],
+    "a": 0,
+    "e": "STOPAT. Specify a supported target time when applying the final log backup, then recover and validate the database.",
+    "domain": "recovery",
+    "task": "5.2"
+  },
+  {
+    "q": "A service already has a database user and should execute exactly one stored procedure. Which authorization scope best fits?",
+    "o": [
+      "Database user mapping",
+      "Microsoft Entra authentication",
+      "Database role",
+      "Object-scoped grant"
+    ],
+    "a": 3,
+    "e": "Object-scoped grant. Grant the required operation on the smallest appropriate securable and validate inherited privileges. Keep ownership separate.",
+    "domain": "security",
+    "task": "2.1"
+  },
+  {
+    "q": "A plan completes 30 executions at 20 ms and 90 executions at 60 ms. What is its execution-weighted mean duration?",
+    "o": [
+      "60 ms",
+      "40 ms",
+      "50 ms",
+      "80 ms"
+    ],
+    "a": 2,
+    "e": "Total execution time is 600 ms plus 5,400 ms. Divide by 120 completed executions to obtain 50 ms.",
+    "domain": "performance",
+    "task": "3.2"
+  },
+  {
+    "q": "A month-end load needs comparison with earlier month-end loads under similar concurrency. What reference should be established?",
+    "o": [
+      "Extended Events",
+      "Operational baseline",
+      "Azure Monitor metrics",
+      "Database watcher"
+    ],
+    "a": 1,
+    "e": "Operational baseline. Record representative distributions and workload context. Compare equivalent business intervals and volume.",
+    "domain": "performance",
+    "task": "3.1"
+  },
+  {
+    "q": "A rehearsal reports zero replication lag while writes are still enabled. Which two actions help establish a safe final cutover? Select two.",
+    "o": [
+      "Validate the target and client routing before reopening writes",
+      "Quiesce source writes and verify final synchronization",
+      "Allow both systems to accept independent writes indefinitely",
+      "Drop the source as soon as the first copy finishes"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Stopping new writes and verifying completion establish a cutover boundary. Validation and routing prove the application is using the intended target.",
+    "domain": "resources",
+    "task": "1.3"
+  },
+  {
+    "q": "A SQL VM has unused CPU and a disk queue that grows under load. Which capacity boundary should be investigated?",
+    "o": [
+      "Elastic pool",
+      "VM and disk limits",
+      "Data compression",
+      "Partition function and scheme"
+    ],
+    "a": 1,
+    "e": "VM and disk limits. Check both VM and disk limits, caching and file placement for SQL Server on Azure VMs. The narrower limit governs the effective path.",
+    "domain": "resources",
+    "task": "1.2"
+  },
+  {
+    "q": "Newly loaded values yield severe estimate errors with stale histograms. What maintenance should be evaluated?",
+    "o": [
+      "Index maintenance",
+      "Resource Governor",
+      "DBCC CHECKDB",
+      "Statistics maintenance"
+    ],
+    "a": 3,
+    "e": "Statistics maintenance. Refresh optimizer distribution information when data changes make it unrepresentative. Measure estimates and plan quality afterward.",
+    "domain": "performance",
+    "task": "3.3"
+  },
+  {
+    "q": "The team wants fewer bytes read per page scan and has CPU headroom. What should it benchmark?",
+    "o": [
+      "Data compression",
+      "Elastic pool",
+      "VM and disk limits",
+      "Partition function and scheme"
+    ],
+    "a": 0,
+    "e": "Data compression. Try a suitable row or page setting against real data distribution. Measure CPU, I/O and write costs as well as storage saved.",
+    "domain": "resources",
+    "task": "1.2"
+  },
+  {
+    "q": "What early step identifies unsupported server-level dependencies before a migration tool is chosen?",
+    "o": [
+      "Online migration",
+      "Managed Instance database copy",
+      "Offline migration",
+      "Compatibility assessment"
+    ],
+    "a": 3,
+    "e": "Compatibility assessment. Inventory unsupported features, dependencies, security objects and baseline requirements before selecting a destination or transfer method.",
+    "domain": "resources",
+    "task": "1.3"
+  },
+  {
+    "q": "A DBA needs a managed monitoring approach for dozens of Azure SQL databases and instances together. What feature should be assessed?",
+    "o": [
+      "Database watcher",
+      "Operational baseline",
+      "Azure Monitor metrics",
+      "Extended Events"
+    ],
+    "a": 0,
+    "e": "Database watcher. Collect supported Azure SQL performance and activity telemetry across a fleet. Verify collection health and data access for each target.",
+    "domain": "performance",
+    "task": "3.1"
+  },
+  {
+    "q": "An infrastructure deployment recreates a SQL server name differently on every run. Which two changes support a repeatable deployment? Select two.",
+    "o": [
+      "Move credentials into the committed template",
+      "Use a random name at every rerun to avoid conflicts",
+      "Review the change preview before applying the same parameter set",
+      "Derive the resource name deterministically for the environment"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Stable identity allows the deployment system to target the intended resource. The preview reveals unexpected creates, deletes or updates.",
+    "domain": "automation",
+    "task": "4.2"
+  },
+  {
+    "q": "A brief engine event disappears before a manual DMV query. What targeted capture should be configured?",
+    "o": [
+      "Azure Monitor metrics",
+      "Extended Events",
+      "Database watcher",
+      "Operational baseline"
+    ],
+    "a": 1,
+    "e": "Extended Events. Capture selected engine events with predicates and a bounded target. Limit overhead and include the fields needed to correlate activity.",
+    "domain": "performance",
+    "task": "3.1"
+  },
+  {
+    "q": "The business will tolerate losing at most three minutes of committed transactions. Which objective expresses that limit?",
+    "o": [
+      "Recovery time objective",
+      "Regional recovery design",
+      "Zone redundancy",
+      "Recovery point objective"
+    ],
+    "a": 3,
+    "e": "Recovery point objective. Specify the maximum acceptable data loss expressed as time. Validate it from committed data or replication/backup evidence.",
+    "domain": "recovery",
+    "task": "5.1"
+  },
+  {
+    "q": "The service must resume taking orders within twenty minutes. What objective drives that time budget?",
+    "o": [
+      "Zone redundancy",
+      "Recovery point objective",
+      "Recovery time objective",
+      "Regional recovery design"
+    ],
+    "a": 2,
+    "e": "Recovery time objective. Specify the maximum acceptable duration until usable service returns, including dependencies and validation.",
+    "domain": "recovery",
+    "task": "5.1"
+  },
+  {
+    "q": "An encrypted column needs a supported richer comparison than ordinary Always Encrypted allows. Which feature can enable it?",
+    "o": [
+      "Secure enclave",
+      "Transparent data encryption",
+      "Private endpoint",
+      "Always Encrypted"
+    ],
+    "a": 0,
+    "e": "Secure enclave. Allow supported confidential operations on Always Encrypted columns inside a protected environment, subject to configuration and attestation requirements.",
+    "domain": "security",
+    "task": "2.2"
+  },
+  {
+    "q": "A team wants evidence of who read a sensitive table and when. Which two steps test that its control works? Select two.",
+    "o": [
+      "Assign a sensitivity label and assume every read is recorded",
+      "Capture the appropriate database audit events in the selected destination",
+      "Perform an authorized test read and check the recorded identity and object",
+      "Use the Query Store plan ID as the reader’s identity"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "Classification helps describe the data. A tested audit specification and a readable audit destination supply evidence of actual access.",
+    "domain": "security",
+    "task": "2.3"
+  },
+  {
+    "q": "A team wants one monthly range to be independently maintained within a single table. What layout should it define?",
+    "o": [
+      "Partition function and scheme",
+      "Data compression",
+      "Elastic pool",
+      "VM and disk limits"
+    ],
+    "a": 0,
+    "e": "Partition function and scheme. Map key ranges to partitions and place an aligned table or index on the scheme. Match the query filter and lifecycle to the chosen key.",
+    "domain": "resources",
+    "task": "1.2"
+  },
+  {
+    "q": "Which operation is intended to identify database consistency problems rather than improve cardinality estimates?",
+    "o": [
+      "Index maintenance",
+      "Resource Governor",
+      "DBCC CHECKDB",
+      "Statistics maintenance"
+    ],
+    "a": 2,
+    "e": "DBCC CHECKDB. Check structural and logical database consistency on supported platforms. Respond to confirmed corruption with a tested recovery plan.",
+    "domain": "performance",
+    "task": "3.3"
+  },
+  {
+    "q": "A drill assumes an entire Azure region is inaccessible. Which recovery scope is necessary?",
+    "o": [
+      "Recovery point objective",
+      "Recovery time objective",
+      "Regional recovery design",
+      "Zone redundancy"
+    ],
+    "a": 2,
+    "e": "Regional recovery design. Place appropriate recovery capability in a separate region and test networking, identity, data lag and client routing.",
+    "domain": "recovery",
+    "task": "5.1"
+  },
+  {
+    "q": "Which control protects the database files at rest while authorized SQL statements continue returning ordinary values?",
+    "o": [
+      "Always Encrypted",
+      "Private endpoint",
+      "Secure enclave",
+      "Transparent data encryption"
+    ],
+    "a": 3,
+    "e": "Transparent data encryption. Encrypt database storage transparently to normal database queries. Retain the protector and test recovery of encrypted backups.",
+    "domain": "security",
+    "task": "2.2"
+  },
+  {
+    "q": "Which control restricts each branch account to its own rows in a shared table?",
+    "o": [
+      "Dynamic data masking",
+      "SQL auditing",
+      "Ledger",
+      "Row-level security"
+    ],
+    "a": 3,
+    "e": "Row-level security. Apply a security policy and predicate to filter or block rows according to trusted context. Test boundaries and relevant write operations.",
+    "domain": "security",
+    "task": "2.3"
+  },
+  {
+    "q": "A database is restored to LSN 160. The log ranges available are [145,180), [180,205), and [215,240). Which two statements apply to a target at LSN 222 on the same fork? Select two.",
+    "o": [
+      "Recovery of the database now will fill the missing range",
+      "The first two logs can advance the restore to the gap",
+      "A compatible log covering the missing interval is needed",
+      "The final backup alone can skip the missing interval"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "The chain stops at 205. A later log beginning at 215 cannot reconstruct the intervening records.",
+    "domain": "recovery",
+    "task": "5.2"
+  },
+  {
+    "q": "Which predicate best supports a range seek on an indexed datetime2 column to find all orders in July 2026?",
+    "o": [
+      "OrderedAt BETWEEN '20260701' AND '20260731'",
+      "OrderedAt >= '20260701' AND OrderedAt < '20260801'",
+      "OrderedAt = '20260701'",
+      "MONTH(OrderedAt) = 7"
+    ],
+    "a": 1,
+    "e": "The half-open range covers the full calendar month and leaves the index column unwrapped. The inclusive end date at midnight would omit most of July 31.",
+    "domain": "performance",
+    "task": "3.3"
+  },
+  {
+    "q": "A vendor needs supported instance-scoped features and Agent jobs but no OS access. Which option merits assessment?",
+    "o": [
+      "Azure SQL Database",
+      "SQL Server on Azure VMs",
+      "Azure SQL Managed Instance",
+      "Azure Arc-enabled SQL Server"
+    ],
+    "a": 2,
+    "e": "Azure SQL Managed Instance. Choose supported instance-level capabilities such as SQL Server Agent and cross-database queries with a managed platform. Check compatibility before committing.",
+    "domain": "resources",
+    "task": "1.1"
+  },
+  {
+    "q": "One Azure SQL database needs a readable asynchronous secondary in another region. Which capability fits?",
+    "o": [
+      "Log shipping",
+      "Active geo-replication",
+      "Failover cluster instance",
+      "Failover group"
+    ],
+    "a": 1,
+    "e": "Active geo-replication. Maintain supported database-level secondaries across regions. Track asynchronous lag and validate read routing and role changes.",
+    "domain": "recovery",
+    "task": "5.3"
+  },
+  {
+    "q": "Which requirement should be checked before combining a full and differential backup for a restore?",
+    "o": [
+      "STOPAT",
+      "Continuous log sequence",
+      "NORECOVERY",
+      "Compatible restore base"
+    ],
+    "a": 3,
+    "e": "Compatible restore base. Select the intended full backup and a differential based on that full where used. Verify identity, recovery fork and metadata.",
+    "domain": "recovery",
+    "task": "5.2"
+  },
+  {
+    "q": "A client must resolve the database service to a private address in its network. What Azure connectivity feature fits?",
+    "o": [
+      "Transparent data encryption",
+      "Private endpoint",
+      "Always Encrypted",
+      "Secure enclave"
+    ],
+    "a": 1,
+    "e": "Private endpoint. Reach a service through a private IP with appropriate DNS, routing and service configuration. Confirm any remaining public access independently.",
+    "domain": "security",
+    "task": "2.2"
+  },
+  {
+    "q": "A restored login reaches the instance but has no corresponding principal in the restored database. What needs investigation?",
+    "o": [
+      "Database user mapping",
+      "Object-scoped grant",
+      "Database role",
+      "Microsoft Entra authentication"
+    ],
+    "a": 0,
+    "e": "Database user mapping. Identify the principal inside the target database. Restore or create the correct mapping for a login or external identity where supported.",
+    "domain": "security",
+    "task": "2.1"
+  },
+  {
+    "q": "The supplier requires a local Windows component installed on the database machine. Which Azure SQL deployment supplies host access?",
+    "o": [
+      "Azure SQL Managed Instance",
+      "SQL Server on Azure VMs",
+      "Azure Arc-enabled SQL Server",
+      "Azure SQL Database"
+    ],
+    "a": 1,
+    "e": "SQL Server on Azure VMs. Choose VM hosting when SQL version, host configuration or an installed dependency requires guest control. Account for the associated operations.",
+    "domain": "resources",
+    "task": "1.1"
+  },
+  {
+    "q": "An existing PowerShell runbook must provision an Azure SQL database using supported cmdlets. Which interface is appropriate?",
+    "o": [
+      "Azure PowerShell",
+      "ARM or Bicep template",
+      "Deployment operations",
+      "Azure CLI"
+    ],
+    "a": 0,
+    "e": "Azure PowerShell. Use the Az modules in an authenticated, scoped context and verify the resulting resource properties.",
+    "domain": "automation",
+    "task": "4.2"
+  },
+  {
+    "q": "Which restore option should be used after the base when additional log backups will follow?",
+    "o": [
+      "Continuous log sequence",
+      "Compatible restore base",
+      "STOPAT",
+      "NORECOVERY"
+    ],
+    "a": 3,
+    "e": "NORECOVERY. Keep a database in the restoring state while more backups still need to be applied.",
+    "domain": "recovery",
+    "task": "5.2"
+  }
+]

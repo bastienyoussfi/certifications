@@ -6,6 +6,86 @@ import quiz from '../courses/anthropic-claude-certified-architect-foundations/mo
 
 const architect = '/courses/anthropic-claude-certified-architect-foundations';
 
+test('Associate Cloud Engineer precedes the dated CCNA v1.1 entry', async ({ page }) => {
+  for (const path of ['/courses', '/exams']) {
+    await page.goto(path);
+    await expect(page.locator('#google-cloud-associate-cloud-engineer + #cisco-ccna')).toHaveCount(1);
+    await expect(page.locator('#cisco-ccna')).toContainText('February 2, 2027');
+  }
+  await page.goto('/courses/cisco-ccna/exams');
+  await expect(page.locator('main')).toContainText('February 2, 2027');
+});
+
+test('DP-300 immediately precedes Databricks Generative AI Engineer Associate in both directories', async ({ page }) => {
+  for (const path of ['/courses', '/exams']) {
+    await page.goto(path);
+    await expect(page.locator('#microsoft-azure-database-administrator-associate + #databricks-generative-ai-engineer-associate')).toHaveCount(1);
+  }
+});
+
+test('SC-200 immediately precedes Databricks Data Analyst Associate in both directories', async ({ page }) => {
+  for (const path of ['/courses', '/exams']) {
+    await page.goto(path);
+    await expect(page.locator('#microsoft-security-operations-analyst-associate + #databricks-data-analyst-associate')).toHaveCount(1);
+  }
+});
+
+test('AZ-700 immediately precedes Databricks Spark developer in both directories', async ({ page }) => {
+  for (const path of ['/courses', '/exams']) {
+    await page.goto(path);
+    await expect(page.locator('#microsoft-azure-network-engineer-associate + #databricks-associate-developer-apache-spark')).toHaveCount(1);
+  }
+});
+
+test('Agentforce Specialist immediately precedes AB-900', async ({ page }) => {
+  for (const path of ['/courses', '/exams']) {
+    await page.goto(path);
+    await expect(page.locator('#salesforce-agentforce-specialist + #microsoft-copilot-and-agent-administration-fundamentals')).toHaveCount(1);
+  }
+});
+
+test('AI-901 immediately precedes Professional Machine Learning Engineer', async ({ page }) => {
+  for (const path of ['/courses', '/exams']) {
+    await page.goto(path);
+    await expect(page.locator('#microsoft-azure-ai-fundamentals + #google-cloud-professional-machine-learning-engineer')).toHaveCount(1);
+  }
+});
+
+test('PL-900 immediately precedes SnowPro Core', async ({ page }) => {
+  for (const path of ['/courses', '/exams']) {
+    await page.goto(path);
+    await expect(page.locator('#microsoft-power-platform-fundamentals + #snowflake-snowpro-core')).toHaveCount(1);
+  }
+});
+
+test('SC-900 immediately precedes ServiceNow CSA', async ({ page }) => {
+  for (const path of ['/courses', '/exams']) {
+    await page.goto(path);
+    await expect(page.locator('#microsoft-security-compliance-and-identity-fundamentals + #servicenow-certified-system-administrator')).toHaveCount(1);
+  }
+});
+
+test('AIP-C01 immediately precedes Google Cloud Generative AI Leader', async ({ page }) => {
+  for (const path of ['/courses', '/exams']) {
+    await page.goto(path);
+    await expect(page.locator('#aws-certified-generative-ai-developer-professional + #google-cloud-generative-ai-leader')).toHaveCount(1);
+  }
+});
+
+test('AWS Security Specialty immediately precedes Google Cloud Digital Leader', async ({ page }) => {
+  for (const path of ['/courses', '/exams']) {
+    await page.goto(path);
+    await expect(page.locator('#aws-certified-security-specialty + #google-cloud-digital-leader')).toHaveCount(1);
+  }
+});
+
+test('Professional Data Engineer immediately precedes Network+ in the catalog and exam directory', async ({ page }) => {
+  for (const path of ['/courses', '/exams']) {
+    await page.goto(path);
+    await expect(page.locator('#google-cloud-professional-data-engineer + #comptia-network-plus')).toHaveCount(1);
+  }
+});
+
 test('every course pairs its logo with an official resource and the independent-study notice', async ({ page }) => {
   await page.goto('/courses');
   await expect(page.getByRole('link', { name: 'Let’s Get Certified home' }).first()).toBeVisible();

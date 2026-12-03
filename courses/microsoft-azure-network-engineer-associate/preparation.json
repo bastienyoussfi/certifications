@@ -1,0 +1,133 @@
+{
+  "label": "AZ-700",
+  "published": "2026-12-03",
+  "summary": "Prepare for AZ-700 through three worked decisions, offline practice and a timed review.",
+  "introduction": "A regional transit operator is connecting depots to Azure and moving passenger services behind regional and global front ends. Follow a request from name resolution through forwarding and filtering to the application, then identify the evidence for each decision.",
+  "startingPoint": "Try a decision in an unfamiliar domain. Check the worked case, then use its timestamp to investigate the deciding constraint.",
+  "schedule": "Microsoft allows 100 minutes for AZ-700. Each local paper contains 50 original single-answer and multiple-response questions in 100 minutes. The practice score counts correct answers. Microsoft reports a scaled certification score.",
+  "resources": "The publisher’s complete English caption track contains 2,642 timed passages in the 2:56:16 recording. The chapter index runs through the closing practice session. Each skill exercise links to its spoken explanation. Cases, lab data and assessment questions are original.",
+  "review": "Group missed items by objective. Rework the decision under a changed constraint before attempting the second paper.",
+  "practiceIntro": "Work through these AZ-700 scenarios, then change one assumption and check whether your decision still holds.",
+  "steps": [
+    {
+      "module": "trace-vnet-routing",
+      "title": "Trace a packet through peering and routes",
+      "body": "Read the source NIC’s effective routes and test the reverse path from the destination."
+    },
+    {
+      "module": "resolve-private-endpoints",
+      "title": "Resolve and reach a private endpoint",
+      "body": "Trace the same service hostname from a linked VNet and an on-premises resolver."
+    },
+    {
+      "module": "read-vnet-flow-evidence",
+      "title": "Read VNet flow evidence and effective security rules",
+      "body": "Compare a denied flow with its rule, direction and expected workload connection."
+    }
+  ],
+  "cases": [
+    {
+      "module": "trace-vnet-routing",
+      "topic": "Trace a packet through peering and routes",
+      "question": "A workload has active routes for 0.0.0.0/0 and 10.40.0.0/16. Which matches a request to 10.40.5.8 most specifically?",
+      "options": [
+        "The default route",
+        "The /16 route",
+        "Both routes with equal specificity"
+      ],
+      "answer": 1,
+      "reason": "The /16 contains this destination and has a longer prefix than /0. Check the selected next hop and return route.",
+      "variant": "If that route is withdrawn, determine which remaining route covers the destination.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "resolve-private-endpoints",
+      "topic": "Resolve and reach a private endpoint",
+      "question": "A private endpoint works by address from a branch, but the normal service hostname resolves there to a public address. Which path needs attention?",
+      "options": [
+        "Hybrid DNS forwarding and private-zone resolution",
+        "The size of the application backend pool",
+        "The VM disk cache"
+      ],
+      "answer": 0,
+      "reason": "Address reachability and name resolution are separate checks. Test the branch resolver and its forwarding path to the resolver that can see the private zone.",
+      "variant": "If the hostname returns the private address but the connection times out, move on to routing, filtering and endpoint approval.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "read-vnet-flow-evidence",
+      "topic": "Read VNet flow evidence and effective security rules",
+      "question": "A flow tuple is inbound, has state D and matches a deny rule. What does that observation establish?",
+      "options": [
+        "That the application returned HTTP 403",
+        "That the VM failed DNS resolution",
+        "That the recorded network flow was denied"
+      ],
+      "answer": 2,
+      "reason": "This is a network decision recorded for a particular flow. Correlate time, tuple and rule before diagnosing application behavior.",
+      "variant": "For a permitted flow, compare the response path and application logs before calling the transaction successful.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-03",
+    "reviewed": "2026-12-03",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "AZ-700 exam format and domain weights",
+    "summary": "Microsoft allows 100 minutes for AZ-700. Each local paper contains 50 original single-answer and multiple-response questions in 100 minutes. The practice score counts correct answers. Microsoft reports a scaled certification score.",
+    "heading": "Apply the AZ-700 objectives",
+    "intro": "A regional transit operator is connecting depots to Azure and moving passenger services behind regional and global front ends. Follow a request from name resolution through forwarding and filtering to the application, then identify the evidence for each decision.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is a AZ-700 practice exam?",
+        "answer": "Microsoft allows 100 minutes for AZ-700. Each local paper contains 50 original single-answer and multiple-response questions in 100 minutes. The practice score counts correct answers. Microsoft reports a scaled certification score.",
+        "sourceLabel": "Microsoft AZ-700 exam details",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-network-engineer-associate/"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the AZ-700 domains weighted?",
+        "answer": "Microsoft publishes the following domain ranges. Core networking infrastructure 25–30%, Connectivity services 20–25%, Application delivery services 15–20%, Private access to Azure services 10–15%, Azure network security services 15–20%. Each local paper allocates 14, 11, 9, 7, 9 scored questions across these domains in that order.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700"
+      }
+    ],
+    "steps": [
+      {
+        "module": "trace-vnet-routing",
+        "heading": "Trace a packet through peering and routes",
+        "body": "Read the source NIC’s effective routes and test the reverse path from the destination."
+      },
+      {
+        "module": "resolve-private-endpoints",
+        "heading": "Resolve and reach a private endpoint",
+        "body": "Trace the same service hostname from a linked VNet and an on-premises resolver."
+      },
+      {
+        "module": "read-vnet-flow-evidence",
+        "heading": "Read VNet flow evidence and effective security rules",
+        "body": "Compare a denied flow with its rule, direction and expected workload connection."
+      }
+    ],
+    "worked": {
+      "title": "Trace a packet through peering and routes",
+      "prompt": "A workload has active routes for 0.0.0.0/0 and 10.40.0.0/16. Which matches a request to 10.40.5.8 most specifically?",
+      "answer": "The /16 contains this destination and has a longer prefix than /0. Check the selected next hop and return route."
+    }
+  }
+}

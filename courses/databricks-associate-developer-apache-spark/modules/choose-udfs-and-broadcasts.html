@@ -1,0 +1,29 @@
+<h2 id="task-3-3">Choose UDFs, shared variables and join strategies</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A job ships a Python dictionary to every task and updates a driver variable in a Python UDF, expecting a global count. At the same time it joins a small station dimension to a much larger events table. Which operations should the engineer separate?</p>
+<details><summary>Check your reasoning</summary><p>Use built-in column functions when they express the rule. A scalar Python UDF can compute a value from the input but its task-local variables do not form reliable distributed state. Use an explicit grouped aggregation for business counts. A broadcast variable distributes a small read-only object. An accumulator is useful for diagnostic totals with execution and retry semantics that must be understood.</p></details>
+<p><a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=5696s">Watch the source lesson at 1:34:56</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Scalar UDF</dt><dd>Define a typed user function for logic unavailable in built-in expressions. Account for serialization, null handling and optimizer visibility.</dd>
+<dt>Stateful streaming operator</dt><dd>Use supported keyed state APIs or built-in streaming operations when a result depends on records from earlier batches. Persist query progress through checkpoints.</dd>
+<dt>Broadcast variable</dt><dd>Distribute a small, read-only object to workers for reuse within tasks. Treat the broadcast contents as immutable on the workers.</dd>
+<dt>Accumulator</dt><dd>Collect supported add-only diagnostic updates from workers. Avoid using task-side counters as the authoritative business ledger across recomputations.</dd>
+<dt>Broadcast join</dt><dd>Broadcast a sufficiently small eligible relation for a join and inspect the physical plan. Confirm the build side fits each executor and semantics permit the strategy.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>A broadcast join gives workers a small relation so eligible joins can avoid repartitioning the large side. It is a query-planning strategy separate from a broadcast variable passed to Python code. A keyed streaming state store tracks state across batches for compatible stateful operators. Give that state a retention policy and a checkpoint.</p>
+<h3>Inspect a broadcast join</h3>
+<pre><code>from pyspark.sql import functions as F
+events = spark.range(100).selectExpr(&quot;id&quot;, &quot;id % 2 AS route&quot;)
+routes = spark.createDataFrame([(0, &quot;red&quot;), (1, &quot;blue&quot;)], &quot;route long, line string&quot;)
+events.join(F.broadcast(routes), &quot;route&quot;).explain(&quot;formatted&quot;)</code></pre>
+<details><summary>Check the result</summary><p>Look for BroadcastExchange on the lookup and BroadcastHashJoin for the equality match. Change the data or remove the hint and compare the actual plan. An available join strategy and a safe build-side size are both necessary.</p></details>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-3-1">Decide whether a per-row transformation needs a UDF, and contrast its lifecycle with a state store that persists streaming keys. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=5696s">Watch 1:34:56</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=5800s">Continue at 1:36:40</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=5821s">Continue at 1:37:01</a></li>
+<li id="skill-3-3-2">Choose a read-only broadcast lookup or a task-updated accumulator for each of two driver-side requirements. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=5880s">Watch 1:38:00</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=5900s">Continue at 1:38:20</a></li>
+<li id="skill-3-3-3">Broadcast the bounded side of an equality join and look for the physical join operator in the plan. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=5534s">Watch 1:32:14</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=5550s">Continue at 1:32:30</a></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-associate-developer-apache-spark-exam-guide-august-2026.pdf">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/compute">Compute and cluster types</a></p>

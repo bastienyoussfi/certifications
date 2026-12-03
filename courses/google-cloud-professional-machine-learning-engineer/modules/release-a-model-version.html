@@ -1,0 +1,26 @@
+<h2 id="task-4-1">Release a model version safely</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A delivery predictor runs from a notebook and has better average test error. The online service has a 150 ms p95 budget. How can the team try the candidate without losing a working version?</p>
+<details><summary>Check your reasoning</summary><p>Register an identifiable model version with its serving image, input signature and preprocessing. Run contract tests against the intended prediction and health routes. Deploy the candidate alongside the current version and send a limited share of traffic to it. Watch tail latency, errors and later label-based quality per version. Establish the rollback condition before increasing traffic.</p></details>
+<p><a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=5598s">Watch the source lesson at 1:33:18</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Prebuilt serving container</dt><dd>Use a supported prebuilt image when model format, framework version and expected input contract match. Validate serialization and output on a fixture.</dd>
+<dt>Custom serving container</dt><dd>Implement a prediction route and health handling and package required runtime dependencies when standard images cannot serve the model correctly.</dd>
+<dt>Model Registry version</dt><dd>Associate an immutable model artifact and its serving configuration with a tracked version. Record the version that receives traffic.</dd>
+<dt>Canary release</dt><dd>Expose a limited traffic share to a candidate while monitoring guardrails, then expand or roll back. Choose enough traffic to observe meaningful signals.</dd>
+<dt>Randomized A/B experiment</dt><dd>Assign comparable experimental units to variants, hold assignment stable and evaluate a defined outcome over a sufficient duration.</dd>
+<dt>Serving transformation contract</dt><dd>Package feature encoding and output interpretation with the version. Contract-test incoming types, category fallbacks and score-to-action conversion.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>For a long-term comparison of user outcomes, randomize consistently by user or store and check balance between groups. A small traffic split protects a release, but a causal business comparison also needs an experimental design.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-1-1">Choose a batch job or online endpoint for two prediction deadlines. Include the serving platform’s uptime and cost implications. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=5598s">Watch 1:33:18</a></li>
+<li id="skill-4-1-2">Test whether a prebuilt serving image accepts the artifact and input signature. Specify the prediction and health behavior needed in a custom container. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=5718s">Watch 1:35:18</a></li>
+<li id="skill-4-1-3">Register two model versions with their artifact locations and container versions. Trace an individual prediction back to the version that served it. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=5933s">Watch 1:38:53</a></li>
+<li id="skill-4-1-4">Write a canary rollback threshold for latency and errors. For an A/B comparison, define the randomization unit and business outcome. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=6025s">Watch 1:40:25</a></li>
+<li id="skill-4-1-5">Use a golden raw input to check preprocessing, prediction and score-to-action conversion across two model versions. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=6105s">Watch 1:41:45</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/promote-pipeline-code">Promote a tested pipeline without losing its place</a></p>

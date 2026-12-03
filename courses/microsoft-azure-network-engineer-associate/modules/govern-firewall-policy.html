@@ -1,0 +1,26 @@
+<h2 id="task-5-2">Design a governed Azure Firewall path</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Two spokes share a firewall in the hub. An HTTPS application rule exists, yet the firewall logs show no matching request. Should the operator immediately broaden that rule?</p>
+<details><summary>Check your reasoning</summary><p>First establish whether the packet reaches the firewall. Inspect the source subnet’s effective next hop, the return path and the firewall’s diagnostic output. Place the firewall in its required subnet or deploy it in a secured Virtual WAN hub as designed. Select the SKU by required capabilities, throughput and cost. Premium adds capabilities such as supported TLS inspection and IDPS.</p></details>
+<p><a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9201s">Watch the source lesson at 2:33:21</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Network rule</dt><dd>Control supported layer-three and layer-four traffic using addresses, protocols and ports. Review precedence and scope relative to other rule types.</dd>
+<dt>Application rule</dt><dd>Permit or deny supported application traffic based on application-level identifiers such as FQDNs. Confirm traffic goes through the firewall and name resolution works.</dd>
+<dt>DNAT rule</dt><dd>Translate a firewall frontend destination to a designated private destination and port for published inbound traffic. Check resulting routing and security requirements.</dd>
+<dt>Firewall Policy inheritance</dt><dd>Use centrally managed parent and child policies for shared and local requirements. Inspect the effective inherited rules and collection ordering.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Distinguish network, application and DNAT rules. An earlier applicable network rule can settle a connection before application evaluation. Review hierarchy, rule collection groups and priorities in the effective firewall policy, including inherited rules, before changing a child policy.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-2-1">Translate an outbound filtering or inspection requirement into a supported Azure Firewall capability. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9201s">Watch 2:33:21</a></li>
+<li id="skill-5-2-2">Determine which firewall SKU provides the inspection depth and deployment scale required. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9213s">Watch 2:33:33</a></li>
+<li id="skill-5-2-3">Allocate the hub firewall subnet and identify spokes whose traffic must traverse it. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9248s">Watch 2:34:08</a></li>
+<li id="skill-5-2-4">Trace the firewall’s private address into the source subnet UDR and verify the reverse direction. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9248s">Watch 2:34:08</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9259s">Continue at 2:34:19</a></li>
+<li id="skill-5-2-5">Choose DNAT, network or application rules for three different intended connections. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9337s">Watch 2:35:37</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9357s">Continue at 2:35:57</a></li>
+<li id="skill-5-2-6">Locate inherited and local rule collections in a firewall policy and evaluate processing order. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9431s">Watch 2:37:11</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9454s">Continue at 2:37:34</a></li>
+<li id="skill-5-2-7">For a secured virtual hub, identify the firewall policy and routing intent required for the selected traffic. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9454s">Watch 2:37:34</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9468s">Continue at 2:37:48</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700#design-and-implement-azure-firewall-and-azure-firewall-manager">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/network-boundaries">Evaluate security rules and private endpoints</a></p>

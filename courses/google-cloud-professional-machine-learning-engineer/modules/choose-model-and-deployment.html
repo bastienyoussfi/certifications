@@ -1,0 +1,23 @@
+<h2 id="task-3-1">Choose a model and deployment strategy</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A warehouse must score parcels even when its network link is down. Its regulator also requires operators to explain why an item was flagged. How should the first model be chosen?</p>
+<details><summary>Check your reasoning</summary><p>Define the permitted input fields and the latency, memory and explanation requirements. Start with an interpretable baseline such as a small tree, replay labeled cases and benchmark the exported model on the actual device. A hosted endpoint cannot serve a disconnected scanner. Compare a more complex model only if its benefits justify how it will be explained and operated.</p></details>
+<p><a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=3734s">Watch the source lesson at 1:02:14</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Interpretable baseline</dt><dd>Test a transparent model such as a shallow decision tree or linear model when a faithful account of the decision is required.</dd>
+<dt>Edge inference</dt><dd>Run a compatible artifact locally when connectivity or device latency requires it. Test runtime, memory and update procedures on the device.</dd>
+<dt>Batch prediction</dt><dd>Score a collection asynchronously when the consumer has a deadline measured in hours. Size the job against the delivery window.</dd>
+<dt>Managed custom training</dt><dd>Use a managed training job when custom architecture, losses or dependencies exceed the managed low-code workflow. Package code and outputs reproducibly.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>A nightly planner has a different decision deadline. Batch scoring can process its table without an always-on endpoint. A chat response needs online inference, while SQL-native labeled records may support BigQuery ML training with little data movement.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-1-1">Choose a forecasting, tabular, deep learning or language model for four distinct inputs and outputs. Give a cheap baseline for the forecasting case. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=3734s">Watch 1:02:14</a></li>
+<li id="skill-3-1-2">Compare SQL-native BigQuery ML, Agent Platform AutoML and a custom pipeline for a labeled warehouse table with a specialized loss function. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=3766s">Watch 1:02:46</a></li>
+<li id="skill-3-1-3">Assign online, batch or edge deployment to a checkout request, nightly plan and disconnected scanner. Quantify the deadline for each. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=3839s">Watch 1:03:59</a></li>
+<li id="skill-3-1-4">Compare a small tree and a higher-scoring complex model against a requirement for an inspectable decision path. Record how a reviewer could challenge one prediction. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=3909s">Watch 1:05:09</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/match-store-to-access">Match the storage engine to reads and writes</a></p>

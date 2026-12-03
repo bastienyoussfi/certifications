@@ -1,0 +1,133 @@
+{
+  "label": "SCS-C03",
+  "published": "2026-12-02",
+  "summary": "Build an SCS-C03 study plan around a permission boundary, an incident timeline and a restore rehearsal.",
+  "introduction": "Follow a security team from the first sign of an unexpected permission change through investigation, recovery and an audit. Use scoped identity decisions, verified log coverage and evidence of the final resource state.",
+  "startingPoint": "Try a worked decision in an unfamiliar domain before opening its answer. Compare the explanation with the linked recording.",
+  "schedule": "Each SCS-C03 practice exam has 65 questions and a 170-minute timer. Fifty questions count toward the local raw score and 15 are unscored. The AWS guide also describes ordering and matching items. These independent papers use single-choice and multiple-response questions.",
+  "resources": "The publisher-supplied US English captions contain 3,338 cues from the opening through the spoken sign-off at 3:40:40. The chapter index covers all 29 sections of the 3:40:55 recording. Each lesson pairs that instruction with an original case and local questions.",
+  "review": "Group missed items by objective, rework the case under a changed constraint, and use the second paper to check progress.",
+  "practiceIntro": "Reconcile late audit events, trace an IAM decision and measure service-ready recovery time.",
+  "steps": [
+    {
+      "module": "reconstruct-an-event",
+      "title": "Reconstruct an incident from preserved evidence",
+      "body": "Build a timeline from event timestamps and compare it with arrival order."
+    },
+    {
+      "module": "explain-authorization",
+      "title": "Explain an IAM decision from the applicable policies",
+      "body": "Trace a scoped read through the role grant, boundary and organization controls."
+    },
+    {
+      "module": "prove-a-restore",
+      "title": "Combine retention, integrity and recovery controls",
+      "body": "Measure recovery through verified service availability and compare it with the agreed objective."
+    }
+  ],
+  "cases": [
+    {
+      "module": "reconstruct-an-event",
+      "topic": "Reconstruct an incident from preserved evidence",
+      "question": "An operation happened at 14:02 and arrived at 14:08. A second happened at 14:06 and arrived at 14:07. What is the correct occurrence order?",
+      "options": [
+        "First operation, then second",
+        "Second operation, then first",
+        "They occurred simultaneously"
+      ],
+      "answer": 0,
+      "reason": "The event times put the operations four minutes apart. Delivery delay reverses their arrival order.",
+      "variant": "If two records also share a stable event ID, retain both originals and deduplicate only the analytical view.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "explain-authorization",
+      "topic": "Explain an IAM decision from the applicable policies",
+      "question": "A role explicitly allows a same-account read. Its permissions boundary omits the action and no other grant applies. What happens?",
+      "options": [
+        "The action succeeds because the role can sign in",
+        "The action lacks an effective allow",
+        "The role automatically adds the action to the boundary"
+      ],
+      "answer": 1,
+      "reason": "An identity-based grant must fall within the permissions boundary. Signing in does not confer the missing permission.",
+      "variant": "Add the action to the boundary and then consider an applicable SCP explicit deny.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "prove-a-restore",
+      "topic": "Combine retention, integrity and recovery controls",
+      "question": "Recovery work starts at 08:00, storage is restored at 08:45 and the application serves validated requests at 09:20. What is the observed service recovery time?",
+      "options": [
+        "45 minutes",
+        "35 minutes",
+        "80 minutes"
+      ],
+      "answer": 2,
+      "reason": "The service-ready checkpoint occurs 80 minutes after the starting event.",
+      "variant": "Check recovery point independently by comparing the latest restored business transaction to the loss time.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-02",
+    "reviewed": "2026-12-02",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "SCS-C03 exam format and domain weights",
+    "summary": "Each SCS-C03 practice exam has 65 questions and a 170-minute timer. Fifty questions count toward the local raw score and 15 are unscored. The AWS guide also describes ordering and matching items. These independent papers use single-choice and multiple-response questions.",
+    "heading": "Apply the SCS-C03 objectives",
+    "intro": "Follow a security team from the first sign of an unexpected permission change through investigation, recovery and an audit. Use scoped identity decisions, verified log coverage and evidence of the final resource state.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "What is the SCS-C03 exam format?",
+        "answer": "Each SCS-C03 practice exam has 65 questions and a 170-minute timer. Fifty questions count toward the local raw score and 15 are unscored. The AWS guide also describes ordering and matching items. These independent papers use single-choice and multiple-response questions.",
+        "sourceLabel": "Provider exam details",
+        "url": "https://aws.amazon.com/certification/certified-security-specialty/"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the SCS-C03 domains weighted?",
+        "answer": "AWS weights detection at 16%, incident response at 14%, infrastructure security at 18%, identity and access management at 20%, data protection at 18% and governance at 14%. Each local paper assigns 8, 7, 9, 10, 9 and 7 scored questions to these domains respectively.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html"
+      }
+    ],
+    "steps": [
+      {
+        "module": "reconstruct-an-event",
+        "heading": "Reconstruct an incident from preserved evidence",
+        "body": "Build a timeline from event timestamps and compare it with arrival order."
+      },
+      {
+        "module": "explain-authorization",
+        "heading": "Explain an IAM decision from the applicable policies",
+        "body": "Trace a scoped read through the role grant, boundary and organization controls."
+      },
+      {
+        "module": "prove-a-restore",
+        "heading": "Combine retention, integrity and recovery controls",
+        "body": "Measure recovery through verified service availability and compare it with the agreed objective."
+      }
+    ],
+    "worked": {
+      "title": "Reconstruct an incident from preserved evidence",
+      "prompt": "An operation happened at 14:02 and arrived at 14:08. A second happened at 14:06 and arrived at 14:07. What is the correct occurrence order?",
+      "answer": "The event times put the operations four minutes apart. Delivery delay reverses their arrival order."
+    }
+  }
+}

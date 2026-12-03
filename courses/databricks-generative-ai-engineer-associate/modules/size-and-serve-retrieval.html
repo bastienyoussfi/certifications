@@ -1,0 +1,41 @@
+<h2 id="task-4-2">Size the index and choose online or batch inference</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A nightly job must label historical notes while an interactive assistant retrieves the latest service bulletins. A single per-request design leaves the batch too expensive and the search index one day stale. Which decisions should be made separately?</p>
+<details><summary>Check your reasoning</summary><p>For the interactive path set a document freshness objective, test Delta Sync behavior and measure retrieval latency at peak load. For historical labels evaluate batch inference through ai_query on a supported endpoint. Preserve input keys and handle failed rows. The correct sync cadence and the correct model serving option depend on different workload characteristics.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=4940s">Watch the source lesson at 1:22:20</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Delta Sync index</dt><dd>Synchronize a supported Delta source into a searchable index with stable primary keys and compatible embeddings. Validate freshness and deletes.</dd>
+<dt>Foundation Model API</dt><dd>Invoke a supported hosted foundation model with appropriate endpoint access and request schema. Select an appropriate serving mode for traffic.</dd>
+<dt>Batch ai_query</dt><dd>Evaluate a supported model endpoint from SQL across a set of input rows. Record output keys, failures and retry boundaries.</dd>
+<dt>Vector capacity planning</dt><dd>Estimate indexed vectors, dimensions, update cadence, concurrent queries and cost. Benchmark the actual top-k and filtering pattern.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Estimate vector count from chunks, including overlap and versions. Model vector dimensions, endpoint capacity, update traffic and the query rate. Check whether a constrained metadata filter changes recall. Verify a known updated passage after each sync.</p>
+<h3>Query a governed index</h3>
+<p>The exam uses the name Vector Search. Current product documentation calls it Databricks AI Search. This SDK example requires a standard endpoint with a managed-embedding index, the listed columns and an identity authorized to read the index. Use an index whose contents are approved for this caller. The edition filter narrows the search to current documents.</p>
+<p><a href="https://docs.databricks.com/aws/en/ai-search/query-ai-search">Databricks · query an AI Search index</a></p>
+<h3>Inspect the first three hybrid matches</h3>
+<pre><code>from databricks.ai_search.client import AISearchClient
+
+client = AISearchClient()
+index = client.get_index(index_name=&quot;service.manuals.approved_chunks&quot;)
+response = index.similarity_search(
+    query_text=&quot;Which filter fits pump P-82?&quot;,
+    query_type=&quot;hybrid&quot;,
+    columns=[&quot;passage_id&quot;, &quot;edition&quot;, &quot;text&quot;],
+    filters={&quot;edition&quot;: &quot;current&quot;},
+    num_results=3,
+)
+print(response[&quot;result&quot;][&quot;data_array&quot;])</code></pre>
+<details><summary>Check the result</summary><p>The selected fields allow you to inspect the passage ID, edition and text. Compare hits with approved reference passage IDs. A lower kth score alone cannot tell you whether the evidence is missing.</p></details>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-2-1">An index must follow changes in a governed Delta source. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=4940s">Watch 1:22:20</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=5100s">Continue at 1:25:00</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=5130s">Continue at 1:25:30</a><details><summary>Check your answer</summary><p>Choose a supported Delta Sync index with a stable primary key and appropriate embedding mode. Sync it, query with a representative input, and verify updated and deleted rows are reflected.</p></details></li>
+<li id="skill-4-2-2">Serve interactive requests through a supported Foundation Model API. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=5268s">Watch 1:27:48</a><details><summary>Check your answer</summary><p>Select a permitted endpoint and serving option for load and latency, construct a request with the right input schema, and handle errors and limits. Keep secrets in approved identity or secret facilities.</p></details></li>
+<li id="skill-4-2-3">Differentiate vector storage, the index and the endpoint. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=4920s">Watch 1:22:00</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=4950s">Continue at 1:22:30</a><details><summary>Check your answer</summary><p>A document embedding represents text in a vector space. The index supports similarity lookup, and the endpoint supplies serving capacity. Use a compatible encoder when providing query vectors.</p></details></li>
+<li id="skill-4-2-4">A backlog of 200,000 historic notes needs short labels overnight. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=5517s">Watch 1:31:57</a><details><summary>Check your answer</summary><p>Evaluate batch inference with ai_query from a SQL job against an authorized supported endpoint. Capture input keys and per-row results, bound concurrency and retry failed rows safely.</p></details></li>
+<li id="skill-4-2-5">Size a vector retrieval service for growth. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=4975s">Watch 1:22:55</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=5040s">Continue at 1:24:00</a><details><summary>Check your answer</summary><p>Estimate chunk and embedding counts, dimension, update frequency, sync mode and concurrent requests. Load-test p95 latency, freshness and cost before selecting capacity.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-gen-ai-associate-exam-guide-august-2026.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/compute">Compute and cluster types</a></p>

@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which cluster lifetime suits a short isolated nightly job with durable external output?",
+    "o": [
+      "Capacity baseline",
+      "Ephemeral cluster",
+      "Persistent cluster",
+      "Lifecycle policy"
+    ],
+    "a": 1,
+    "e": "Ephemeral cluster. Create compute for a bounded job and release it after durable output is written. Include startup time in the service target.",
+    "task": "5.1",
+    "domain": "operate"
+  },
+  {
+    "q": "Analysts submit work every minute and cannot tolerate cluster startup. Which operating model fits?",
+    "o": [
+      "Persistent cluster",
+      "Ephemeral cluster",
+      "Lifecycle policy",
+      "Capacity baseline"
+    ],
+    "a": 0,
+    "e": "Persistent cluster. Keep a warm environment for sustained demand or a strict start-latency target. Monitor idle resources.",
+    "task": "5.1",
+    "domain": "operate"
+  },
+  {
+    "q": "Which control removes expired intermediate files after a required retention period?",
+    "o": [
+      "Ephemeral cluster",
+      "Lifecycle policy",
+      "Capacity baseline",
+      "Persistent cluster"
+    ],
+    "a": 1,
+    "e": "Lifecycle policy. Transition or expire stored objects according to retention and access needs independently of compute lifetime.",
+    "task": "5.1",
+    "domain": "operate"
+  }
+]

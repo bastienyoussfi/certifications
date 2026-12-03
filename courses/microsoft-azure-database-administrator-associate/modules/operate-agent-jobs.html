@@ -1,0 +1,22 @@
+<h2 id="task-4-1">Operate SQL Server Agent jobs</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An import completes its first two job steps, then fails writing a summary. An operator proposes restarting everything. Which job details determine whether that is safe?</p>
+<details><summary>Check your reasoning</summary><p>Inspect the failing step, previous step outputs, transaction boundaries, execution identity, subsystem and history. Determine whether the job is idempotent and whether earlier rows committed. Fix the cause and resume from a safe boundary. Configure notification on the overall outcome as well as useful diagnostic logging.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=8741s">Watch the source lesson at 2:25:41</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Job schedule</dt><dd>Define frequency, start windows and eligible execution times. Check overlaps and time interpretation.</dd>
+<dt>Operator notification</dt><dd>Route job outcomes or configured alerts to a responsible recipient. Test the underlying delivery channel.</dd>
+<dt>Job-step history</dt><dd>Locate the failing step and error, its SQL context and whether previous steps completed.</dd>
+<dt>Execution identity</dt><dd>Inspect owner, service account or proxy as applicable to the subsystem. Verify least privileges in the intended environment.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>On SQL Server and supported Managed Instance configurations, use SQL Server Agent for local schedules. Azure SQL Database has different scheduling options. Confirm maintenance windows, time zones, job overlap and the delivery of failure notifications.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-1-1">Schedule a nightly maintenance job on a managed instance or SQL VM. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=8741s">Watch 2:25:41</a><details><summary>Check your answer</summary><p>Identify database, job steps, owner, schedule and time basis. Ensure the job fits the window without overlapping another run.</p></details></li>
+<li id="skill-4-1-2">A job fails without reaching the on-call engineer. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=8825s">Watch 2:27:05</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=8846s">Continue at 2:27:26</a><details><summary>Check your answer</summary><p>Configure the operator, notification channel and failure condition. Exercise a controlled failed test step and confirm delivery as well as job history.</p></details></li>
+<li id="skill-4-1-3">One job step succeeds interactively and fails overnight. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=8880s">Watch 2:28:00</a><details><summary>Check your answer</summary><p>Inspect that step’s history, execution identity, subsystem or proxy, database context and permissions. Verify partial output before retrying.</p></details></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-300#create-and-manage-sql-server-agent-jobs">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/monitoring-signals">Choose a signal and route an alert</a></p>

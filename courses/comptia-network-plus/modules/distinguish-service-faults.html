@@ -1,0 +1,28 @@
+<h2 id="task-5-3">Use reachability boundaries to distinguish VLAN, gateway and pool faults</h2>
+<p>Compare one failing endpoint with a working endpoint in the same intended network. Check the address, mask, gateway, VLAN and route. A narrow or overly broad mask can make a host try the wrong delivery method even when its own address looks reasonable.</p>
+<h3>In the transcript</h3>
+<p>The routing troubleshooting lesson inspects the router’s own table when it cannot identify a path to the destination network.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A host gets the correct address and reaches printers on its own subnet. All off-subnet traffic fails. A coworker on the same VLAN reaches remote sites. Where should the technician begin?</p>
+<details><summary>Check your reasoning</summary><p>Compare the host mask, gateway and neighbor entry with the known-good host. If those agree, inspect the gateway route and policy for this source. Local reachability narrows the search but cannot by itself eliminate an ACL or remote return-path issue.</p></details>
+<p><a href="https://www.youtube.com/watch?v=pbOi48USeVw&amp;t=0s">Routing and IP Issues · video start</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/routing-and-ip-issues-n10-009/">Read the instructor’s transcript</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Default gateway error</dt><dd>A host may reach same-subnet peers while remote traffic fails if its configured gateway is absent or points to the wrong router.</dd>
+<dt>VLAN assignment error</dt><dd>A port in the wrong VLAN joins a different broadcast domain. Compare the learned network and expected access-port configuration.</dd>
+<dt>DHCP pool exhaustion</dt><dd>Existing leases may work while new clients fail to get addresses. Check available leases in the correct scope.</dd>
+<dt>Duplicate address</dt><dd>Intermittent reachability and conflicting ownership of one address can indicate a duplicate. Compare legitimate leases, reservations and neighbor observations.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-3-1">Compare STP root and port states, VLAN membership and ordered ACLs with the known-good path.</li>
+<li id="skill-5-3-2">Trace destination, prefix, next hop and return route, including the default route.</li>
+<li id="skill-5-3-3">Inspect scope availability and conflicting allocations.</li>
+<li id="skill-5-3-4">Calculate whether host mask and gateway place the intended local addresses on-link.</li>
+</ol>
+<p><a href="https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652#page=13">Official objectives for this lesson</a></p>
+<details><summary>Videos and transcripts for objective 5.3</summary><ul>
+<li><a href="https://www.youtube.com/watch?v=rUONzfO11m8&amp;t=0s">Switching Issues</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/switching-issues-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=pbOi48USeVw&amp;t=0s">Routing and IP Issues</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/routing-and-ip-issues-n10-009/">Read transcript</a></li>
+</ul></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/network-paths">Trace the effective network route</a></p>

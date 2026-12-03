@@ -1,0 +1,51 @@
+<h2 id="task-1-1">Make a business case for elastic capacity</h2>
+<p>The bank needs ten times more servers on payday. Capacity scales up for that peak and scales down after it.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A ticketing service needs 12 workers most days and 90 during a four-hour release. Finance proposes buying capacity for 90 workers all month. What should the business case compare?</p>
+<details><summary>Check your reasoning</summary><p>Use the demand curve and the cost per worker-hour in each design. Include the capacity headroom, rollout time, support and reliability each option needs. Elasticity creates value only if capacity can grow in time and unused workers can be released.</p></details>
+<p><a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=308s">Cert Espresso · 5:08</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Elasticity</dt><dd>Adjust capacity up and down as demand changes. Measure both peak service and unused capacity after the peak.</dd>
+<dt>Agility</dt><dd>Shorter provisioning and feedback cycles let a team test a change sooner. Measure time to deliver a usable result.</dd>
+<dt>Open standard</dt><dd>A published interface or format lets independent implementations interoperate when they implement it correctly.</dd>
+<dt>Open source</dt><dd>A software license grants rights to inspect, use and redistribute source under its terms. Check the actual license and dependencies.</dd>
+<dt>Change adoption</dt><dd>Training, incentives, ownership and process redesign determine whether staff use the new capability.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-1-1">Distinguish a cloud resource, its infrastructure and the business workflow it supports. Explain why an open specification, an open-source implementation and an agent that uses tools address different needs. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=251s">Watch 4:11</a></li>
+<li id="skill-1-1-2">Calculate the worker-hours needed for a four-hour peak and compare elastic demand with month-long peak provisioning. Name one dependency that could limit scale-up. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=259s">Watch 4:19</a></li>
+<li id="skill-1-1-3">For a retailer moving online, choose an outcome, a delivery metric and an obstacle such as skills or a manual approval process. Explain the cost of leaving that obstacle unresolved. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=343s">Watch 5:43</a></li>
+<li id="skill-1-1-4">Match an actual requirement to Google’s global network, open formats, AI-ready data platform or accelerator infrastructure. Specify one measurement that would justify the choice. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=395s">Watch 6:35</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf#page=1">Official objectives for this lesson</a></p>
+<h3>Choose a measurement for the pilot</h3>
+<p>The ticket service has one proposed capacity change and two business requirements.</p>
+<pre><code>Performance target   95% of customers receive a ticket response within 2 seconds
+Cost metric          total service cost per completed purchase
+Peak window          first 4 hours after release</code></pre>
+<p>Run a representative launch profile and observe both measures. Lower worker-hours can coexist with worse purchase completion if the service scales too slowly.</p>
+<h2 id="local-lab">Lab · compare the cost of a peak with steady capacity</h2>
+<p>Use Python 3 and fictional prices. Each hour needs 12 workers, except for four hours needing 90. One option reserves 90 workers all day at 0.18 units per worker-hour. Another buys demand-matched capacity at 0.32 units. Before running the model, predict which option costs less for this day.</p>
+<pre><code>from decimal import Decimal
+
+demand = [12] * 20 + [90] * 4
+fixed_hours = max(demand) * len(demand)
+elastic_hours = sum(demand)
+fixed_cost = Decimal(&quot;0.18&quot;) * fixed_hours
+elastic_cost = Decimal(&quot;0.32&quot;) * elastic_hours
+
+print(&quot;reserved worker-hours:&quot;, fixed_hours)
+print(&quot;used worker-hours:&quot;, elastic_hours)
+print(&quot;unused reserved hours:&quot;, fixed_hours - elastic_hours)
+print(&quot;fixed cost:&quot;, fixed_cost)
+print(&quot;elastic cost:&quot;, elastic_cost)
+print(&quot;difference:&quot;, fixed_cost - elastic_cost)</code></pre>
+<details><summary>Check the result</summary><pre>reserved worker-hours: 2160
+used worker-hours: 600
+unused reserved hours: 1560
+fixed cost: 388.80
+elastic cost: 192.00
+difference: 196.80</pre><p>Change demand to twelve hours at 12 and twelve hours at 90. The elastic option now costs 391.68 against the same fixed 388.80. Identify the point where usage changes the decision. For an actual business case include startup time, scale limits, storage, network and operations.</p></details>
+<p>Related lesson · <a href="/courses/google-cloud-associate-cloud-engineer/modules/select-compute">Select compute and failure boundaries</a></p>

@@ -1,0 +1,22 @@
+<h2 id="task-1-2">Route requests to the right tools and Agent Bricks</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A technician asks whether an installed part is covered and how many replacements are available. The approved warranty text is in a manual. Inventory changes every hour in a governed table. Should one generated answer stand in for both sources?</p>
+<details><summary>Check your reasoning</summary><p>Extract the product and edition, retrieve the governing clause and use an authorized structured lookup for current inventory. Return the evidence and its time for each claim. If a necessary identifier is missing, ask for clarification. An order placement would need separate authorization beyond a stock lookup.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=214s">Watch the source lesson at 3:34</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Knowledge Assistant</dt><dd>Choose the Agent Brick designed for grounded question answering over organizational knowledge. Curate the approved source corpus.</dd>
+<dt>Information Extraction Brick</dt><dd>Use an extraction-focused workflow for structured fields from unstructured documents. Evaluate field-level accuracy.</dd>
+<dt>Multi-Agent Supervisor</dt><dd>Coordinate distinct specialist agents or tools under a common front door. Test routing as well as each specialist’s accuracy.</dd>
+<dt>Input and tool contract</dt><dd>Define required arguments, permissions, outputs and side effects before choosing the tool order. Ask for missing identifiers before a dependent lookup.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Use a Knowledge Assistant for grounded document answers, Information Extraction for fields from documents, and a Multi-Agent Supervisor when a request genuinely requires distinct specialist capabilities. Indicate where the business action ends and the user’s decision begins.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-2-1">Translate “help a technician choose the right policy” into a testable contract. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=214s">Watch 3:34</a><details><summary>Check your answer</summary><p>Require a question plus product and edition. Return either a supported answer with source identifiers or a request for clarification. Define correctness, latency and permissions with the business owner.</p></details></li>
+<li id="skill-1-2-2">A request needs component availability and the maintenance policy. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=680s">Watch 11:20</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=750s">Continue at 12:30</a><details><summary>Check your answer</summary><p>Choose a bounded tool for part stock and another for approved documents. Resolve required identifiers before either lookup, keep the outputs attributable and ask for approval before any business-state change.</p></details></li>
+<li id="skill-1-2-3">Which Agent Brick fits an archive of signed service forms? <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=772s">Watch 12:52</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=795s">Continue at 13:15</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=810s">Continue at 13:30</a><details><summary>Check your answer</summary><p>Compare Information Extraction for fields from documents, Knowledge Assistant for grounded answers about a corpus, and Multi-Agent Supervisor for coordinating distinct specialist capabilities. Test a representative form and measure field-level correctness.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-gen-ai-associate-exam-guide-august-2026.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-analyst-associate/modules/benchmark-a-genie-agent">Benchmark a Genie agent against trusted answers</a></p>

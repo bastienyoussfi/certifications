@@ -1,0 +1,22 @@
+<h2 id="task-3-4">Select an agent type and integration</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A company needs an internal sales assistant and a customer-facing repair service inside its existing mobile app. Would exposing the employee assistant directly meet both needs?</p>
+<details><summary>Check your reasoning</summary><p>Give authenticated employees an Employee Agent that respects their work context. Use a Service Agent with suitable identity, scope and escalation for external customers. When the application owns the interface, it can integrate with the supported Agent API. Establish an authorized connection, start a session, send messages in that session and close it when the interaction ends.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=4856s">Watch the source lesson at 1:20:56</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Employee Agent</dt><dd>Choose an internal employee-facing assistant for work carried out in the context of authenticated staff and the records they can access.</dd>
+<dt>Service Agent</dt><dd>Choose a service agent for supported external customer and partner channels. Design verification, escalation and the agent user’s scope.</dd>
+<dt>Agent API</dt><dd>Use the supported headless conversation interface when an external application controls presentation and needs agent reasoning and actions. Validate session and identity requirements.</dd>
+<dt>Session lifecycle</dt><dd>Start an authorized session, keep its identifier for related turns and end or expire it appropriately. Bind session state to the correct caller.</dd>
+<dt>Human escalation</dt><dd>Route an unresolved or high-impact service case to a staffed destination with the permitted context. Test the handoff and unavailable queue behavior.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Trace two users making follow-up requests from the same mobile installation. Bind each session to its authorized user and keep conversation state isolated. If the external system only needs to update one field deterministically, an ordinary business API may be more appropriate than starting an agent conversation.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-4-1">Select the proper agent for an internal employee working with their own opportunities and for an external dealer requesting service. State the verification and escalation assumptions. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=4856s">Watch 1:20:56</a></li>
+<li id="skill-3-4-2">Design an authorized Agent API session for an external mobile app. Trace start, two messages and end, then verify that another customer’s session cannot be reused. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=5000s">Watch 1:23:20</a></li>
+</ol>
+<p><a href="https://help.salesforce.com/s/articleView?id=005298924&amp;language=en_US&amp;type=1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-power-platform-fundamentals/modules/choose-automation-paths">Choose between connector flows and desktop automation</a></p>

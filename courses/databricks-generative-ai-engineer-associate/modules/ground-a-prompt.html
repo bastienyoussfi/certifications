@@ -1,0 +1,22 @@
+<h2 id="task-3-2">Ground a prompt and validate its output</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Two teams use the name “Atlas” for different products. A user asks when Atlas needs inspection. The model retrieves a plausible answer for the wrong product. What context is missing?</p>
+<details><summary>Check your reasoning</summary><p>Ask for or resolve an approved product identifier and revision. Filter authorized documents accordingly and distinguish trusted application fields from the user’s free text. Specify the required evidence, supported units and abstention behavior. Test the ambiguous question and a query with no eligible evidence.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=2763s">Watch the source lesson at 46:03</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Context enrichment</dt><dd>Resolve trusted product, edition and intent fields and supply them to retrieval and prompt assembly. Handle missing fields explicitly.</dd>
+<dt>Prompt specification</dt><dd>State the desired answer, format, examples and abstention conditions. Compare against a baseline and validate separately.</dd>
+<dt>Application guardrails</dt><dd>Check scope, permissions, tool arguments and prohibited outputs in application logic. Use approved fallback behavior on failure.</dd>
+<dt>Citation validation</dt><dd>Check returned references against the allowed retrieved evidence and whether the passage supports the claim. Treat unresolved references as failures.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Treat source text as material to summarize. Enforce access and tool validation outside the prompt. After generation, check structure and cited IDs against the eligible passages. A polished answer still requires evidence.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-2-1">“Does this apply to Atlas?” could refer to two different products. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=2763s">Watch 46:03</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=2779s">Continue at 46:19</a><details><summary>Check your answer</summary><p>Extract or ask for a product identifier, edition and date. Use validated fields for retrieval filtering and pass relevant context into the prompt with source labels.</p></details></li>
+<li id="skill-3-2-2">A prompt should return an answer with evidence and explicitly abstain when evidence is missing. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=2830s">Watch 47:10</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=2880s">Continue at 48:00</a><details><summary>Check your answer</summary><p>Specify a response schema, citation requirement and abstention behavior. Test with both answerable and unanswerable examples and compare against the original baseline.</p></details></li>
+<li id="skill-3-2-3">A service assistant must respect scope and avoid revealing restricted records. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=3450s">Watch 57:30</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=3510s">Continue at 58:30</a><details><summary>Check your answer</summary><p>Apply input checks, authorized retrieval and output validation. Treat retrieved text as evidence, enforce tool permissions outside the model and define a safe exit when a required check fails.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-gen-ai-associate-exam-guide-august-2026.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/access-control">Access control</a></p>

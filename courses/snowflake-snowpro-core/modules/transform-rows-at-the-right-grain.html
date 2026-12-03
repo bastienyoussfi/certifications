@@ -1,0 +1,25 @@
+<h2 id="task-4-4">Choose the grain of a transformation</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An order contains two line items in a JSON array. Analysts want the latest order per customer and later a total per department. Which operations change the number of rows?</p>
+<details><summary>Check your reasoning</summary><p>Read nested data from VARIANT paths, then use FLATTEN if one row per element is required. A grouped aggregate reduces rows to the grouping grain. A window function computes across a partition while retaining rows until a filter such as QUALIFY selects the desired ones.</p></details>
+<p><a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=10243s">Watch the source lesson at 2:50:43</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>FLATTEN</dt><dd>Expand an array or object into rows and preserve a link to the parent record.</dd>
+<dt>VARIANT path expression</dt><dd>Read a nested value from semi-structured data, then cast it to the required type for calculation.</dd>
+<dt>Grouped aggregate</dt><dd>Produce a result at the grouping grain, such as one row per department and month.</dd>
+<dt>Window function with QUALIFY</dt><dd>Compute rank or another window value and filter the result while retaining row-level columns.</dd>
+<dt>Staged file reference</dt><dd>Represent unstructured files with governed staged locations or file references and handle their contents using suitable processing.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>For customer C9 with orders at 09:00 and 11:00, rank by timestamp descending with order ID as a deterministic tie breaker. Keep the first ranked row. Expanding the items before ranking instead changes the grain and can select a single line when the requirement was the entire order.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-4-1">Choose typed columns for consistent records and VARIANT path access or FLATTEN for nested values. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=10243s">Watch 2:50:43</a></li>
+<li id="skill-4-4-2">Represent an unstructured file with a governed path and decide which file metadata to query. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=10456s">Watch 2:54:16</a></li>
+<li id="skill-4-4-3">Aggregate sales at a declared reporting grain and verify output counts. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=10637s">Watch 2:57:17</a></li>
+<li id="skill-4-4-4">Rank rows within each business key with a deterministic tie breaker and keep the desired row. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=10716s">Watch 2:58:36</a></li>
+<li id="skill-4-4-5">Reduce scanned data and validate join keys while checking that output totals remain correct. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=10839s">Watch 3:00:39</a></li>
+</ol>
+<p><a href="https://publish-p93462-e887935.adobeaemcloud.com/content/dam/snowpro-sg/SnowProCoreStudyGuideC03.pdf#page=10">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/sql-querying-with-sqlite/modules/window-reports">Rank rows within each team</a></p>

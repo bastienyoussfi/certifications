@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which score can be computed without calling a generator?",
+    "o": [
+      "Measure retrieval against labeled evidence",
+      "Gate a limited release",
+      "Calibrate evaluators with people",
+      "Evaluate generation with fixed context"
+    ],
+    "a": 0,
+    "e": "Measure retrieval against labeled evidence. Use expected document IDs to measure recall at k before sending context to a model. Compare configurations on the same queries.",
+    "domain": "evaluation",
+    "task": "5.1"
+  },
+  {
+    "q": "Which evaluation holds the evidence constant while checking claim accuracy?",
+    "o": [
+      "Calibrate evaluators with people",
+      "Gate a limited release",
+      "Measure retrieval against labeled evidence",
+      "Evaluate generation with fixed context"
+    ],
+    "a": 3,
+    "e": "Evaluate generation with fixed context. Hold retrieved passages constant and score factuality, completeness and citation fidelity as the model or prompt varies.",
+    "domain": "evaluation",
+    "task": "5.1"
+  },
+  {
+    "q": "How should a release expose a small cohort with predefined rollback conditions?",
+    "o": [
+      "Calibrate evaluators with people",
+      "Evaluate generation with fixed context",
+      "Gate a limited release",
+      "Measure retrieval against labeled evidence"
+    ],
+    "a": 2,
+    "e": "Gate a limited release. Combine offline thresholds with scoped shadow or canary traffic, task completion, business metrics and rollback criteria.",
+    "domain": "evaluation",
+    "task": "5.1"
+  }
+]

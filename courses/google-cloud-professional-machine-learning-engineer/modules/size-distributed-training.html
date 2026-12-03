@@ -1,0 +1,21 @@
+<h2 id="task-3-3">Size hardware and distribute training</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A model fits on one accelerator. During training the accelerator waits idle while the CPU decodes images. Would adding three replicas shorten training fourfold?</p>
+<details><summary>Check your reasoning</summary><p>Profile data input and step time first. Parallelize decoding, prefetch or change the data representation, then measure accelerator utilization again. If each replica holds the full model and input supply is adequate, data parallelism can distribute minibatches and synchronize gradients. A model that exceeds device memory may need sharding instead.</p></details>
+<p><a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=4759s">Watch the source lesson at 1:19:19</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Data parallelism</dt><dd>Replicate a model across devices, split minibatches, then aggregate updates. Communication and input supply limit scaling.</dd>
+<dt>Model parallelism</dt><dd>Partition layers or tensors across devices when model state is too large for one device. Measure communication overhead.</dd>
+<dt>Input pipeline profiling</dt><dd>Measure read, decode, host transfer and accelerator wait time before buying compute. Repair the measured bottleneck.</dd>
+<dt>Matched hardware benchmark</dt><dd>Compare compatible CPU, GPU and TPU options using the same model, quality target, batch policy and workload. Include initialization and communication.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Benchmark representative batches including synchronization. A supported TPU can suit large tensor workloads, a GPU can suit supported deep-learning kernels and a CPU may win on small tabular jobs. Track time and cost to the same validation target.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-3-1">Benchmark CPU, GPU and a supported TPU implementation using the same quality target. Include input wait, utilization, wall time and cost. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=4759s">Watch 1:19:19</a></li>
+<li id="skill-3-3-2">Sketch which examples and parameters live on each of four devices in data parallelism and model parallelism. Identify where synchronization or transfers occur. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=4880s">Watch 1:21:20</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/size-compute-for-demand">Pay for compute when the workload uses it</a></p>

@@ -1,0 +1,587 @@
+[
+  {
+    "q": "A numeric ID occasionally arrives with leading zeros that must survive parsing. Which input choice preserves the intended string type?",
+    "o": [
+      "Append mode",
+      "Overwrite mode",
+      "Direct file query",
+      "Explicit input schema"
+    ],
+    "a": 3,
+    "e": "Explicit input schema. Declare expected names and types when parsing text or creating a DataFrame. Validate rejected or null fields and handle schema drift intentionally.",
+    "domain": "sql",
+    "task": "2.1"
+  },
+  {
+    "q": "Several expensive actions recompute the same cleaned dataset. Which optimization should be measured if it fits available storage?",
+    "o": [
+      "Driver",
+      "Persistence",
+      "Distributed aggregation",
+      "SparkSession"
+    ],
+    "a": 1,
+    "e": "Persistence. Retain partitions of a repeatedly used intermediate under a chosen storage level. Materialize with an action and release them when no longer needed.",
+    "domain": "architecture",
+    "task": "1.1"
+  },
+  {
+    "q": "A ticket row contains a list of stops and the result needs one row per stop. Which transformation fits?",
+    "o": [
+      "Array expansion",
+      "Time normalization",
+      "Grouped aggregation",
+      "Business-key deduplication"
+    ],
+    "a": 0,
+    "e": "Array expansion. Use split to construct an array from text and explode to emit an element per row. Retain the original key when the result grain changes.",
+    "domain": "dataframes",
+    "task": "3.1"
+  },
+  {
+    "q": "A predicate removes canceled tickets independently within each existing partition. Which transformation type is this?",
+    "o": [
+      "Shuffle exchange",
+      "Narrow transformation",
+      "Action",
+      "Stage task"
+    ],
+    "a": 1,
+    "e": "Narrow transformation. Process input partitions without a full key-based redistribution when the operation permits it. A simple filter or projection often has this property.",
+    "domain": "architecture",
+    "task": "1.2"
+  },
+  {
+    "q": "The user needs ten station totals from hundreds of millions of rows. What execution pattern avoids transferring every ticket to the driver?",
+    "o": [
+      "Persistence",
+      "SparkSession",
+      "Executor",
+      "Distributed aggregation"
+    ],
+    "a": 3,
+    "e": "Distributed aggregation. Perform grouped computations on distributed data and bring back only the bounded result. Watch grouping cardinality and shuffle size.",
+    "domain": "architecture",
+    "task": "1.1"
+  },
+  {
+    "q": "A collect operation returns every row to one application process. Which process must accommodate those rows?",
+    "o": [
+      "Executor",
+      "Distributed aggregation",
+      "Persistence",
+      "Driver"
+    ],
+    "a": 3,
+    "e": "Driver. Construct and coordinate the application’s work and receive results requested locally. Keep driver-side result sizes bounded.",
+    "domain": "architecture",
+    "task": "1.1"
+  },
+  {
+    "q": "An initial plan changes join strategy after actual stage statistics become available. Which feature explains the change?",
+    "o": [
+      "Adaptive Query Execution",
+      "Skew diagnosis",
+      "Repartition",
+      "Driver and executor logs"
+    ],
+    "a": 0,
+    "e": "Adaptive Query Execution. Use runtime statistics to adjust eligible physical strategies, such as post-shuffle partition coalescing or skewed join handling. Inspect the final plan.",
+    "domain": "tuning",
+    "task": "4.1"
+  },
+  {
+    "q": "Queries typically select one operating date from a long history. Which layout can enable date-based partition pruning?",
+    "o": [
+      "Explicit result ordering",
+      "Bucketing",
+      "Persistent catalog table",
+      "Directory partitioning"
+    ],
+    "a": 3,
+    "e": "Directory partitioning. Physically organize output by chosen column values so eligible filters can prune files. Watch partition cardinality and small files.",
+    "domain": "sql",
+    "task": "2.2"
+  },
+  {
+    "q": "Three journeys have stop arrays [A,B], [B] and []. After ordinary explode on the array, how many rows remain?",
+    "o": [
+      "4",
+      "3",
+      "2",
+      "6"
+    ],
+    "a": 1,
+    "e": "The arrays contribute two, one and zero rows. Ordinary explode produces no row for an empty array.",
+    "domain": "dataframes",
+    "task": "3.1"
+  },
+  {
+    "q": "Two frames have the same columns in different orders and must be stacked. Which operation avoids positional swaps?",
+    "o": [
+      "Schema inspection",
+      "Bounded result inspection",
+      "Composite-key join",
+      "Union by name"
+    ],
+    "a": 3,
+    "e": "Union by name. Align compatible columns by their names when combining records vertically. Understand missing-column behavior and explicit type conversions.",
+    "domain": "dataframes",
+    "task": "3.2"
+  },
+  {
+    "q": "Which API offers familiar pandas-style expressions while keeping supported work distributed?",
+    "o": [
+      "Built-in column expression",
+      "pandas API on Spark",
+      "Bounded local conversion",
+      "Scalar pandas UDF"
+    ],
+    "a": 1,
+    "e": "pandas API on Spark. Use distributed Spark-backed pandas-style DataFrames for supported operations. Check semantics, index costs and partition movement when porting code.",
+    "domain": "pandas",
+    "task": "7.1"
+  },
+  {
+    "q": "Every fare must appear even if its station has no catalog entry. Which join type fits?",
+    "o": [
+      "Left outer join",
+      "Composite-key join",
+      "Union by name",
+      "Schema inspection"
+    ],
+    "a": 0,
+    "e": "Left outer join. Preserve every left row and use nulls for missing right-side attributes. Audit unmatched keys and compare row counts after the join.",
+    "domain": "dataframes",
+    "task": "3.2"
+  },
+  {
+    "q": "An analyst needs a one-off SQL read of a Parquet directory and does not want a persistent table definition. Which method fits?",
+    "o": [
+      "Explicit input schema",
+      "Direct file query",
+      "Overwrite mode",
+      "JDBC partition settings"
+    ],
+    "a": 1,
+    "e": "Direct file query. Use a supported SQL data source and path for a one-off query without creating a catalog table. Confirm the provider and file access are available.",
+    "domain": "sql",
+    "task": "2.1"
+  },
+  {
+    "q": "A developer wants a diagnostic count of malformed records seen by tasks. Which shared counter mechanism can help?",
+    "o": [
+      "Broadcast join",
+      "Scalar UDF",
+      "Stateful streaming operator",
+      "Accumulator"
+    ],
+    "a": 3,
+    "e": "Accumulator. Collect supported add-only diagnostic updates from workers. Avoid using task-side counters as the authoritative business ledger across recomputations.",
+    "domain": "dataframes",
+    "task": "3.3"
+  },
+  {
+    "q": "Many task functions need the same small immutable lookup dictionary. What shared variable fits?",
+    "o": [
+      "Stateful streaming operator",
+      "Scalar UDF",
+      "Accumulator",
+      "Broadcast variable"
+    ],
+    "a": 3,
+    "e": "Broadcast variable. Distribute a small, read-only object to workers for reuse within tasks. Treat the broadcast contents as immutable on the workers.",
+    "domain": "dataframes",
+    "task": "3.3"
+  },
+  {
+    "q": "Which kind of operation triggers computation when a pipeline counts its final rows?",
+    "o": [
+      "Narrow transformation",
+      "Action",
+      "Shuffle exchange",
+      "Lazy transformation"
+    ],
+    "a": 1,
+    "e": "Action. Request a materialized result or output, for example count or a write. Examine the actual jobs and stages created by the query.",
+    "domain": "architecture",
+    "task": "1.2"
+  },
+  {
+    "q": "A dashboard needs an approximate unique-rider estimate across billions of rows. Which aggregation should be considered?",
+    "o": [
+      "Business-key deduplication",
+      "Approximate distinct count",
+      "Time normalization",
+      "Array expansion"
+    ],
+    "a": 1,
+    "e": "Approximate distinct count. Use an approximate cardinality measure only where its error tolerance is acceptable. Compare with exact counts on representative data.",
+    "domain": "dataframes",
+    "task": "3.1"
+  },
+  {
+    "q": "A station code repeats by transit line and each event includes both. Which join design prevents cross-line matches?",
+    "o": [
+      "Schema inspection",
+      "Left outer join",
+      "Bounded result inspection",
+      "Composite-key join"
+    ],
+    "a": 3,
+    "e": "Composite-key join. Join on every field defining the relationship when a single field is not unique. Check row cardinality on both sides before aggregating.",
+    "domain": "dataframes",
+    "task": "3.2"
+  },
+  {
+    "q": "A batch replaces a disposable Parquet export on each successful run. Which writer expresses the intent to replace its contents?",
+    "o": [
+      "df.write.mode('append').parquet(path)",
+      "df.write.mode('error').parquet(path)",
+      "df.write.mode('ignore').parquet(path)",
+      "df.write.mode('overwrite').parquet(path)"
+    ],
+    "a": 3,
+    "e": "Overwrite requests replacement at the target. Append retains existing data, ignore may leave stale output, and error-if-exists prevents the rewrite.",
+    "domain": "sql",
+    "task": "2.1"
+  },
+  {
+    "q": "A Unix epoch in milliseconds was interpreted as seconds and dates became implausible. Which step should be reviewed?",
+    "o": [
+      "Time normalization",
+      "Business-key deduplication",
+      "Array expansion",
+      "Approximate distinct count"
+    ],
+    "a": 0,
+    "e": "Time normalization. Interpret units, timestamp type and time zone before extracting dates or grouping into reporting periods. Test samples close to midnight.",
+    "domain": "dataframes",
+    "task": "3.1"
+  },
+  {
+    "q": "The business requires a deterministic top-ten report with tied scores. Which final step and tie-break contract are needed?",
+    "o": [
+      "Directory partitioning",
+      "Persistent catalog table",
+      "Explicit result ordering",
+      "Bucketing"
+    ],
+    "a": 2,
+    "e": "Explicit result ordering. Use orderBy or ORDER BY with tie breakers when consumers require a stable sorted result. Physical file order alone gives no cross-partition guarantee.",
+    "domain": "sql",
+    "task": "2.2"
+  },
+  {
+    "q": "Two copies have the same ID and different timestamps within the configured delay. Which operator can deduplicate by ID with bounded state?",
+    "o": [
+      "Event-time watermark",
+      "Event-time window aggregation",
+      "Unbounded key history",
+      "Within-watermark key deduplication"
+    ],
+    "a": 3,
+    "e": "Within-watermark key deduplication. Use dropDuplicatesWithinWatermark with a watermark and the business ID when duplicates can have different event times inside the delay bound.",
+    "domain": "streaming",
+    "task": "5.2"
+  },
+  {
+    "q": "Which component resolves table names and plans execution for a Spark Connect request?",
+    "o": [
+      "Cluster deploy mode",
+      "Client deploy mode",
+      "Connect server",
+      "Connect client"
+    ],
+    "a": 2,
+    "e": "Connect server. Receive the client plan and use the remote Spark environment to analyze, optimize and execute it. Check server-side catalog and resource availability.",
+    "domain": "connect",
+    "task": "6.1"
+  },
+  {
+    "q": "An isolated staging output is purposely rebuilt in full from its authoritative source. Which save mode matches that intent?",
+    "o": [
+      "Explicit input schema",
+      "Direct file query",
+      "Overwrite mode",
+      "Append mode"
+    ],
+    "a": 2,
+    "e": "Overwrite mode. Replace data in the defined write scope. Confirm table format, partition overwrite behavior and target path before a destructive write.",
+    "domain": "sql",
+    "task": "2.1"
+  },
+  {
+    "q": "One task reads 9 GB while nearly every other task reads 50 MB. Which investigation should come first?",
+    "o": [
+      "Driver and executor logs",
+      "Coalesce",
+      "Repartition",
+      "Skew diagnosis"
+    ],
+    "a": 3,
+    "e": "Skew diagnosis. Compare partition size and task duration distributions, then examine key frequencies and join cardinality. Averages can conceal a straggler.",
+    "domain": "tuning",
+    "task": "4.1"
+  },
+  {
+    "q": "Which artifact allows a compatible streaming query to recover its prior progress after restart?",
+    "o": [
+      "Append output mode",
+      "Idempotent sink commit",
+      "Complete output mode",
+      "Durable checkpoint"
+    ],
+    "a": 3,
+    "e": "Durable checkpoint. Give each query its own persistent checkpoint for offsets, progress and state. Keep compatible configuration when restarting the same query.",
+    "domain": "streaming",
+    "task": "5.1"
+  },
+  {
+    "q": "A Spark Connect client asks for the count of filtered rows. What normally crosses from the client to the server for planning?",
+    "o": [
+      "An unresolved logical plan",
+      "An entire running driver JVM",
+      "The output rows computed by a local RDD",
+      "A Python copy of each executor’s data"
+    ],
+    "a": 0,
+    "e": "Spark Connect transports a logical plan to the remote Spark server for analysis and execution. Only the small count needs to return.",
+    "domain": "connect",
+    "task": "6.1"
+  },
+  {
+    "q": "The job fails during collect while executor tasks finish. Which evidence identifies whether the driver exhausted memory?",
+    "o": [
+      "Skew diagnosis",
+      "Repartition",
+      "Driver and executor logs",
+      "Adaptive Query Execution"
+    ],
+    "a": 2,
+    "e": "Driver and executor logs. Identify which process failed and correlate its error with Spark UI stages, memory, spills and code actions. Configure log collection for later review.",
+    "domain": "tuning",
+    "task": "4.1"
+  },
+  {
+    "q": "A small dimension table has duplicate business keys. What happens when F.broadcast is added to an otherwise unchanged equality join?",
+    "o": [
+      "Only the first match per key survives",
+      "The join can use broadcast while still returning every matching pair",
+      "The join becomes a streaming state store",
+      "The hint removes duplicate keys"
+    ],
+    "a": 1,
+    "e": "The hint targets the physical strategy. It cannot change the logical matching rule or repair the dimension’s grain.",
+    "domain": "dataframes",
+    "task": "3.3"
+  },
+  {
+    "q": "New immutable daily rows should be added to an existing dataset. Which save mode fits if duplicate delivery is handled separately?",
+    "o": [
+      "Append mode",
+      "JDBC partition settings",
+      "Direct file query",
+      "Overwrite mode"
+    ],
+    "a": 0,
+    "e": "Append mode. Add output rows to an existing destination when its provider supports the operation. Prevent duplicate writes if the same input batch can be replayed.",
+    "domain": "sql",
+    "task": "2.1"
+  },
+  {
+    "q": "The query tracks every ID ever seen with no watermark or retention rule. What state behavior should be expected?",
+    "o": [
+      "Event-time watermark",
+      "Unbounded key history",
+      "Within-watermark key deduplication",
+      "Event-time window aggregation"
+    ],
+    "a": 1,
+    "e": "Unbounded key history. A streaming deduplication keyed only by ID without state eviction may retain keys indefinitely. Estimate growth and decide whether durable uniqueness belongs downstream.",
+    "domain": "streaming",
+    "task": "5.2"
+  },
+  {
+    "q": "A foreachBatch sink writes to a relational database. A restart can replay the last batch. Which design prevents duplicate effects?",
+    "o": [
+      "Perform an idempotent write keyed by record or batch identity with a durable commit boundary",
+      "Choose a shorter trigger interval",
+      "Increase the number of source files",
+      "Generate a fresh random key for every retry"
+    ],
+    "a": 0,
+    "e": "Replays require sink-side idempotency or transactional association between the effects and the recorded batch. A checkpoint alone cannot give arbitrary external writes exactly-once effects.",
+    "domain": "streaming",
+    "task": "5.1"
+  },
+  {
+    "q": "Station records begin in many partitions and must be grouped by station. Which process brings matching keys together?",
+    "o": [
+      "Lazy transformation",
+      "Action",
+      "Shuffle exchange",
+      "Narrow transformation"
+    ],
+    "a": 2,
+    "e": "Shuffle exchange. Redistribute rows among partitions so matching keys can be processed together. Look for an Exchange operator and shuffle read and write metrics.",
+    "domain": "architecture",
+    "task": "1.2"
+  },
+  {
+    "q": "A daily job returns 900 million input rows but just 12 grouped totals. Where should the grouping occur before a report is collected?",
+    "o": [
+      "On the client after converting the whole table to pandas",
+      "After collecting all input rows to the driver",
+      "In a Python list on the driver after iterating every row",
+      "Inside the Spark query on the distributed data"
+    ],
+    "a": 3,
+    "e": "Aggregate on executors and collect the small result. The driver would otherwise need room for the large input.",
+    "domain": "architecture",
+    "task": "1.1"
+  },
+  {
+    "q": "A job needs more balanced partitions keyed by station before repeated keyed work. Which operation explicitly redistributes rows?",
+    "o": [
+      "Skew diagnosis",
+      "Driver and executor logs",
+      "Repartition",
+      "Adaptive Query Execution"
+    ],
+    "a": 2,
+    "e": "Repartition. Redistribute data to a new partition count or key, introducing a shuffle. Evaluate the downstream gain against the cost of the exchange.",
+    "domain": "tuning",
+    "task": "4.1"
+  },
+  {
+    "q": "A planner needs the mean delay and ticket count for each station. Which operation produces one result row per station?",
+    "o": [
+      "Approximate distinct count",
+      "Time normalization",
+      "Array expansion",
+      "Grouped aggregation"
+    ],
+    "a": 3,
+    "e": "Grouped aggregation. Choose group keys and metrics at the intended grain. count(column) skips nulls, and count of all rows includes them.",
+    "domain": "dataframes",
+    "task": "3.1"
+  },
+  {
+    "q": "Which object supplies spark.read and the entry point for SQL in a PySpark application?",
+    "o": [
+      "Persistence",
+      "Driver",
+      "Executor",
+      "SparkSession"
+    ],
+    "a": 3,
+    "e": "SparkSession. Use the session as the entry point for DataFrame and SQL operations. Stop an application-owned session when its work is complete.",
+    "domain": "architecture",
+    "task": "1.1"
+  },
+  {
+    "q": "The driver needs ten representative ordered records for a test assertion. Which approach limits transfer?",
+    "o": [
+      "Bounded result inspection",
+      "Union by name",
+      "Composite-key join",
+      "Left outer join"
+    ],
+    "a": 0,
+    "e": "Bounded result inspection. Use a limited, explicitly ordered sample for review when order matters. Full collect transfers all selected rows to driver memory.",
+    "domain": "dataframes",
+    "task": "3.2"
+  },
+  {
+    "q": "Three ticket rows have station keys A, A and X. Two lookup rows both have key A. How many rows does a left join on station produce?",
+    "o": [
+      "6",
+      "3",
+      "4",
+      "5"
+    ],
+    "a": 3,
+    "e": "Each A ticket finds two matches, producing four rows. The unmatched X produces one null-extended row.",
+    "domain": "dataframes",
+    "task": "3.2"
+  },
+  {
+    "q": "After a strong filter, a small result has thousands of tiny partitions. Which operation can reduce the count without requesting a full redistribution?",
+    "o": [
+      "Repartition",
+      "Adaptive Query Execution",
+      "Driver and executor logs",
+      "Coalesce"
+    ],
+    "a": 3,
+    "e": "Coalesce. Reduce partition count while avoiding a full shuffle where possible. Measure skew and avoid a single bottleneck when reducing too aggressively.",
+    "domain": "tuning",
+    "task": "4.1"
+  },
+  {
+    "q": "A stage handles 80 partitions of input. What is the unit scheduled for each partition’s work?",
+    "o": [
+      "Lazy transformation",
+      "Narrow transformation",
+      "Shuffle exchange",
+      "Stage task"
+    ],
+    "a": 3,
+    "e": "Stage task. A task runs a stage’s work for a partition, with retries possible. Compare task count and duration to understand concurrency and skew.",
+    "domain": "architecture",
+    "task": "1.2"
+  },
+  {
+    "q": "A required custom operation accepts a pandas Series and returns a same-length Series. Which Spark extension is appropriate?",
+    "o": [
+      "pandas API on Spark",
+      "Bounded local conversion",
+      "Scalar pandas UDF",
+      "Built-in column expression"
+    ],
+    "a": 2,
+    "e": "Scalar pandas UDF. Declare a column function operating on batches of values using pandas and Arrow, with a matching return type and output length for the scalar form.",
+    "domain": "pandas",
+    "task": "7.1"
+  },
+  {
+    "q": "A supported catalog table should organize rows into 32 key-derived buckets. Which feature fits?",
+    "o": [
+      "Directory partitioning",
+      "Persistent catalog table",
+      "Explicit result ordering",
+      "Bucketing"
+    ],
+    "a": 3,
+    "e": "Bucketing. Use a supported fixed-bucket layout when repeated compatible operations justify it. Confirm the table provider supports the intended write and reads exploit it.",
+    "domain": "sql",
+    "task": "2.2"
+  },
+  {
+    "q": "A necessary custom parser cannot be expressed with supported built-ins and must return one value per input row. Which mechanism could implement it?",
+    "o": [
+      "Stateful streaming operator",
+      "Broadcast variable",
+      "Broadcast join",
+      "Scalar UDF"
+    ],
+    "a": 3,
+    "e": "Scalar UDF. Define a typed user function for logic unavailable in built-in expressions. Account for serialization, null handling and optimizer visibility.",
+    "domain": "dataframes",
+    "task": "3.3"
+  },
+  {
+    "q": "An overnight independent job needs a stable table name and retained data. Which storage contract fits?",
+    "o": [
+      "Explicit result ordering",
+      "Directory partitioning",
+      "Persistent catalog table",
+      "Bucketing"
+    ],
+    "a": 2,
+    "e": "Persistent catalog table. Write or register a table with durable data and metadata that authorized future sessions can resolve. Verify catalog, schema and storage lifecycle.",
+    "domain": "sql",
+    "task": "2.2"
+  }
+]

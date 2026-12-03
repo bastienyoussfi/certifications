@@ -1,0 +1,23 @@
+<h2 id="task-6-2">Publish, refresh and monitor dashboards</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A published dashboard shows yesterday’s cancellation rate. The upstream table refreshed today, and the dashboard owner can open it. An embedded viewer sees stale values and receives no alert. Which three checks answer different parts of the complaint?</p>
+<details><summary>Check your reasoning</summary><p>Inspect the dashboard refresh schedule, the last successful run and its data dependencies. Test published viewer access under the selected credential model. For the alert, inspect the alert query, aggregation, threshold, evaluation schedule and notification destination. A working embed alone establishes none of the other conditions.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=5960s">Watch the source lesson at 1:39:20</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Published sharing configuration</dt><dd>Evaluate audience, credentials and effective permissions for the actual published or embedded entry point. Test a representative viewer.</dd>
+<dt>Dashboard refresh schedule</dt><dd>Set the update cadence after required sources are ready and monitor successful runs. Mark the freshness users actually see.</dd>
+<dt>SQL alert</dt><dd>Evaluate a query measure against a defined threshold on a schedule and route notifications to a destination. Test its boundary condition.</dd>
+<dt>Visual encoding</dt><dd>Choose a chart based on the comparison, trend or distribution question and label units and population clearly.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>For a cancellation percentage, display the denominator and time window. A bar chart compares depots at the same time, a line chart shows a trend, and a distribution view can expose variation hidden by a mean. Check a known input below, exactly on and above the threshold.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-6-2-1">Share a published dashboard with read-only stakeholders. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=5960s">Watch 1:39:20</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=5989s">Continue at 1:39:49</a><details><summary>Check your answer</summary><p>Set its audience, credentials and object permissions deliberately. A shareable or embedded link still depends on the configured access model. Test with a representative viewer before distribution.</p></details></li>
+<li id="skill-6-2-2">Set a refresh schedule for a morning briefing. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=6006s">Watch 1:40:06</a><details><summary>Check your answer</summary><p>Schedule the dashboard after upstream data is expected, check the time zone and warehouse, and inspect the latest successful run and visible freshness.</p></details></li>
+<li id="skill-6-2-3">Send an alert when cancellations exceed a limit. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=6098s">Watch 1:41:38</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=6120s">Continue at 1:42:00</a><details><summary>Check your answer</summary><p>Define a query yielding the intended measure, threshold condition, evaluation schedule and approved destination. Test below, equal to and above the threshold and determine how no data is handled.</p></details></li>
+<li id="skill-6-2-4">Choose a chart for volume, trend and spread. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=5668s">Watch 1:34:28</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=5745s">Continue at 1:35:45</a><details><summary>Check your answer</summary><p>Use a bar chart for category comparisons, a line chart for ordered time and a distribution view for variation. Label units and denominator so aggregation choices remain visible.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Analyst-Associate-Exam-Guide-August-2026.pdf">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-power-bi-data-analyst-associate/modules/publish-and-refresh">Distribute the report and refresh its model under the correct identity</a></p>

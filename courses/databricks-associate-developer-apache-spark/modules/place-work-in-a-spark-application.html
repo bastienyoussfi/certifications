@@ -1,0 +1,26 @@
+<h2 id="task-1-1">Place work in a Spark application</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A notebook collects 300 million ticket events and then groups them in Python. Its driver fails while the executor dashboard looks mostly idle. Would doubling executor memory solve the underlying design?</p>
+<details><summary>Check your reasoning</summary><p>Keep the data distributed. Express the grouping as a DataFrame aggregation and collect only the bounded summary if a local result is needed. The driver owns application coordination and planning. Executors run tasks on partitions and hold shuffle or cached data. A cluster manager allocates resources. Adding executor memory cannot make an unbounded driver result safe.</p></details>
+<p><a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=224s">Watch the source lesson at 3:44</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Driver</dt><dd>Construct and coordinate the application’s work and receive results requested locally. Keep driver-side result sizes bounded.</dd>
+<dt>Executor</dt><dd>Run tasks on worker resources and retain partition data where the plan or chosen storage level requires it. Distinguish the executor process from its host.</dd>
+<dt>SparkSession</dt><dd>Use the session as the entry point for DataFrame and SQL operations. Stop an application-owned session when its work is complete.</dd>
+<dt>Persistence</dt><dd>Retain partitions of a repeatedly used intermediate under a chosen storage level. Materialize with an action and release them when no longer needed.</dd>
+<dt>Distributed aggregation</dt><dd>Perform grouped computations on distributed data and bring back only the bounded result. Watch grouping cardinality and shuffle size.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>A SparkSession gives the application a structured API for reading data and building plans. Python exposes DataFrames, while Scala and Java also provide the strongly typed Dataset API. Persist a reused intermediate only when the saved recomputation justifies storage. The first action materializes cached partitions and unpersist releases that storage when reuse ends.</p>
+<h3>Read memory pressure in the Spark UI</h3>
+<p>Compare storage use, task GC time and spill for a repeated action. Garbage collection reclaims unreachable JVM objects. Cached blocks retain storage while useful or until evicted. If caching an intermediate increases GC time without reducing runtime, unpersist it and rerun. A disk-backed storage level can save recomputation when some partitions exceed available memory. Re-run the same input before deciding.</p>
+<p><a href="https://spark.apache.org/docs/4.0.1/tuning.html">Apache Spark · memory and garbage collection</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-1-1">Compare processing a 10 KB lookup with aggregating 500 GB of events and identify when scheduling overhead pays off. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=224s">Watch 3:44</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=341s">Continue at 5:41</a></li>
+<li id="skill-1-1-2">Draw a driver and two workers, assign executor cores and identify which process must hold a collected result. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=575s">Watch 9:35</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=640s">Continue at 10:40</a></li>
+<li id="skill-1-1-3">Create a SparkSession, choose a persistence level for a reused DataFrame, trigger an action and compare storage and garbage-collection metrics before and after unpersist. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=904s">Watch 15:04</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=985s">Continue at 16:25</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=1025s">Continue at 17:05</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=1120s">Continue at 18:40</a></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-associate-developer-apache-spark-exam-guide-august-2026.pdf">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/compute">Compute and cluster types</a></p>

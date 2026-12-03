@@ -1,0 +1,32 @@
+<h2 id="task-2-1">Read and write files and JDBC sources</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>The daily ticket extract is CSV and the station catalog is a JDBC table. The first prototype uses schema inference for both and overwrites the entire output on each run. How should the job define its contracts?</p>
+<details><summary>Check your reasoning</summary><p>Supply a validated CSV schema and the actual header, delimiter and null conventions. Select required columns early. For JDBC, configure a supported driver, connection and table or query, and limit parallel reads to a level the source can sustain. Numeric partitioning bounds control how rows are divided among JDBC partitions. Use an explicit predicate to filter the result set.</p></details>
+<p><a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=2580s">Watch the source lesson at 43:00</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Explicit input schema</dt><dd>Declare expected names and types when parsing text or creating a DataFrame. Validate rejected or null fields and handle schema drift intentionally.</dd>
+<dt>JDBC partition settings</dt><dd>Choose supported partition column and bounds, partition count and source query carefully. Coordinate connection concurrency with the source database.</dd>
+<dt>Append mode</dt><dd>Add output rows to an existing destination when its provider supports the operation. Prevent duplicate writes if the same input batch can be replayed.</dd>
+<dt>Overwrite mode</dt><dd>Replace data in the defined write scope. Confirm table format, partition overwrite behavior and target path before a destructive write.</dd>
+<dt>Direct file query</dt><dd>Use a supported SQL data source and path for a one-off query without creating a catalog table. Confirm the provider and file access are available.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>File sources handle different formats differently. A SQL query can address a supported provider and escaped path, such as parquet followed by a backtick-quoted path. Direct CSV queries without options may expose generated column names. To control parsing and names, read with options and expose the resulting DataFrame as a view. Delta access requires a runtime with the Delta provider configured. Verify append, overwrite, ignore and error behavior on disposable data before selecting a save mode.</p>
+<h3>Choose how SQL reads a path</h3>
+<p>Spark SQL accepts a provider and a backtick-quoted path in the FROM clause. Parquet and ORC carry a schema. JSON can infer one. CSV commonly needs reader options for field types and headers, and text supplies a value column with one line per row. For a Delta table, use the Delta provider on a runtime with Delta support. Write modes control what happens at an existing target. For a plain file export, overwrite alone does not provide transactional replacement.</p>
+<p><a href="https://spark.apache.org/docs/4.0.1/sql-data-sources-load-save-functions.html">Apache Spark · SQL data sources and save modes</a></p>
+<h3>Query a disposable ORC export by path</h3>
+<pre><code>from tempfile import TemporaryDirectory
+with TemporaryDirectory() as tmp:
+    path = tmp + &quot;/stops.orc&quot;
+    spark.createDataFrame([(&quot;A&quot;,), (&quot;B&quot;,)], &quot;station string&quot;).write.orc(path)
+    print(spark.sql(f&quot;SELECT count(*) AS n FROM orc.`{path}`&quot;).first().n)</code></pre>
+<details><summary>Check the result</summary><p>The query returns 2. Spark gets the field types from the ORC data. Repeating the write to the same existing path with the default save mode raises an error. Appending the same records would make the count 4.</p></details>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-1-1">Plan a schema for ticket files and a partitioned JDBC read, then choose a bounded write parallelism and safe destination mode. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=2580s">Watch 43:00</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=2733s">Continue at 45:33</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=2791s">Continue at 46:31</a></li>
+<li id="skill-2-1-2">Write a SQL query against an ORC or JSON path. Explain the default fields for CSV and text and the provider requirement for a Delta path. Compare the four write modes on a disposable output. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=2970s">Watch 49:30</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=2723s">Continue at 45:23</a></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-associate-developer-apache-spark-exam-guide-august-2026.pdf">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/data-sources">Data sources</a></p>

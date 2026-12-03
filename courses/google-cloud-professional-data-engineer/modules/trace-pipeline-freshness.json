@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which signal tells how stale the oldest outstanding Pub/Sub delivery is?",
+    "o": [
+      "Quota or billing error",
+      "Oldest unacknowledged message age",
+      "Stage throughput",
+      "Slot usage and queue metrics"
+    ],
+    "a": 1,
+    "e": "Oldest unacknowledged message age. Observe how long the oldest outstanding delivery has waited. Combine age with backlog and processing rate.",
+    "task": "5.4",
+    "domain": "operate"
+  },
+  {
+    "q": "What comparison identifies the transformation that falls behind its input?",
+    "o": [
+      "Oldest unacknowledged message age",
+      "Slot usage and queue metrics",
+      "Stage throughput",
+      "Quota or billing error"
+    ],
+    "a": 2,
+    "e": "Stage throughput. Compare input and output rates at each boundary to locate where a queue grows.",
+    "task": "5.4",
+    "domain": "operate"
+  },
+  {
+    "q": "Jobs fail before doing work and the API reports a project limit. What evidence should be checked?",
+    "o": [
+      "Slot usage and queue metrics",
+      "Stage throughput",
+      "Quota or billing error",
+      "Oldest unacknowledged message age"
+    ],
+    "a": 2,
+    "e": "Quota or billing error. Inspect structured failure details when a service rejects work for a stated resource limit or billing state.",
+    "task": "5.4",
+    "domain": "operate"
+  }
+]

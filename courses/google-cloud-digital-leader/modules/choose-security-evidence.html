@@ -1,0 +1,31 @@
+<h2 id="task-5-2">Place security controls across the AI and cloud stack</h2>
+<p>Model Armor screens a banking chatbot’s prompts and responses, helping stop prompt injection and keep card numbers out of answers.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A support agent uses a model to draft answers and a tool to retrieve invoices. Sensitive numbers sometimes appear in drafts. Should the team grant the agent broad data access and rely on a response filter?</p>
+<details><summary>Check your reasoning</summary><p>Limit the tool identity to the records a caller may access. Use Model Armor to screen configured prompt and response content, evaluate results on representative examples and retain audit evidence. Output screening is only one part of a defense that also includes data access and tool authorization.</p></details>
+<p><a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=8861s">Cert Espresso · 2:27:41</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Model Armor</dt><dd>Screens configured generative AI prompts and responses for policy violations and sensitive content.</dd>
+<dt>Security Command Center</dt><dd>Surfaces cloud asset posture and risk findings for prioritization and remediation.</dd>
+<dt>Google Security Operations</dt><dd>Ingests security telemetry for centralized detection, investigation and response.</dd>
+<dt>Google Threat Intelligence</dt><dd>Combines threat knowledge from sources including Google visibility, Mandiant and VirusTotal to inform defenses.</dd>
+<dt>Compliance evidence</dt><dd>Provider audits, transparency information, service-specific documentation and customer evidence support a control review.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-2-1">Draw the infrastructure, data, model, platform and agent-tool boundaries. Give each one a preventive or detective control and a test. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=8399s">Watch 2:19:59</a></li>
+<li id="skill-5-2-2">Identify how Google visibility, Mandiant incident knowledge and VirusTotal contributions can add context to an investigation. Distinguish context from proof of local impact. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=8509s">Watch 2:21:49</a></li>
+<li id="skill-5-2-3">Prioritize a resource misconfiguration in Security Command Center by asset sensitivity and exposure. Verify the changed state after remediation. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=8632s">Watch 2:23:52</a></li>
+<li id="skill-5-2-4">Explain how Google Security Operations ingests telemetry and connects detections, investigation and response workflows. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=8679s">Watch 2:24:39</a></li>
+<li id="skill-5-2-5">Explain what purpose-built infrastructure and security hardware can protect, then identify the workload and identity settings still owned by the customer. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=8322s">Watch 2:18:42</a></li>
+<li id="skill-5-2-6">Compare Gemini assistance for analysts, AI Protection posture capabilities and Model Armor screening of prompts and responses. Specify which layer owns tool authorization. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=8861s">Watch 2:27:41</a></li>
+<li id="skill-5-2-7">Choose controls for private connectivity, perimeter filtering, identity-aware access and data inspection. Match each to VPC, VPN or Interconnect, Cloud Armor, IAP, IAM or Sensitive Data Protection as appropriate. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=9008s">Watch 2:30:08</a></li>
+<li id="skill-5-2-8">Review third-party audits, transparency information, data residency and sovereignty requirements for a specific service. Verify how the customer must configure the solution. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=9151s">Watch 2:32:31</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf#page=5">Official objectives for this lesson</a></p>
+<h3>Place controls on the assistant’s data path</h3>
+<p>A case assistant retrieves one customer’s record and drafts a reply.</p>
+<pre><code>Customer → application → authorized record lookup → model response → screening → reply</code></pre>
+<p>Check tenant identity at retrieval, send only necessary fields to the model and apply configured prompt and response screening. Use audit logs to establish which record the service accessed. A clean final response cannot prove that the retrieval was authorized.</p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-cloud-engineer/modules/delegate-identities">Use short-lived workload credentials</a></p>

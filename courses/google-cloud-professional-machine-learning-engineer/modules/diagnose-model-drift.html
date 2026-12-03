@@ -1,0 +1,46 @@
+<h2 id="task-6-2">Diagnose drift and evaluate generated answers</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A new delivery model receives higher basket values than its training set. It also gives more weight to distance than it did last month. Actual delivery times arrive tomorrow. What can be concluded now?</p>
+<details><summary>Check your reasoning</summary><p>Compare serving features with the training reference to measure skew, and recent serving windows with earlier serving windows for drift. A shift in attribution can indicate changed model behavior or input mix. Once outcomes mature, join them to predictions by key and compare error conditional on relevant features. An input alert alone cannot establish that the relationship between input and outcome changed.</p></details>
+<p><a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=8821s">Watch the source lesson at 2:27:01</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Training-serving skew</dt><dd>Compare production inputs or preprocessing with the training distribution. Feature definitions may differ even on the first day of service.</dd>
+<dt>Data drift</dt><dd>Compare the input distribution across serving periods. Check seasonality and sample size before acting.</dd>
+<dt>Concept drift</dt><dd>The conditional relationship between inputs and outcomes changes. Investigate it with mature labels after accounting for input mix and data defects.</dd>
+<dt>Attribution drift</dt><dd>Compare distributions of feature contributions using consistent methods and versions. Investigate changed explanations alongside inputs and outcomes.</dd>
+<dt>Generative response evaluation</dt><dd>Monitor representative prompts and sampled outputs against a rubric for relevance, groundedness, safety and user outcomes. Calibrate with human reviewers.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Define reference windows, sampling, thresholds and alert owners in model monitoring. Track the model version with inputs and predictions. For a generative endpoint, evaluate a representative prompt set for groundedness, relevance, safety and refusal quality and calibrate automated ratings against human review.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-6-2-1">Configure a monitoring reference, sampling period, threshold and alert owner. Join model version and prediction ID to eventual outcomes. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=8821s">Watch 2:27:01</a></li>
+<li id="skill-6-2-2">Classify four signals as training-serving skew, data drift, concept drift or attribution drift. State which signals require mature labels. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=8849s">Watch 2:27:29</a></li>
+<li id="skill-6-2-3">Evaluate generated answers on fixed prompts and a production sample for groundedness, relevance, safety and appropriate abstention. Compare automated scores with human judgments. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=8984s">Watch 2:29:44</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf#page=5">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Separate an input alert from prediction errors</h2>
+<p>Run this Python 3 fixture locally. A model predicts delays for urban and rural deliveries. The monitoring window contains both mature and pending labels. Predict which denominators can support an input alert and which can support an accuracy comparison.</p>
+<pre><code>baseline = [&quot;urban&quot;] * 8 + [&quot;rural&quot;] * 2
+# location, predicted delay, observed delay (None until known)
+live = [
+    (&quot;urban&quot;, False, False), (&quot;urban&quot;, True, True),
+    (&quot;rural&quot;, False, True), (&quot;rural&quot;, True, True),
+    (&quot;rural&quot;, True, None), (&quot;rural&quot;, False, None),
+]
+
+def rural_share(locations):
+    return sum(place == &quot;rural&quot; for place in locations) / len(locations)
+
+print(f&quot;rural share: {rural_share(baseline):.0%} -&gt; &quot;
+      f&quot;{rural_share([row[0] for row in live]):.0%}&quot;)
+for region in [&quot;urban&quot;, &quot;rural&quot;]:
+    labeled = [(pred, actual) for place, pred, actual in live
+               if place == region and actual is not None]
+    errors = sum(pred != actual for pred, actual in labeled)
+    print(region, &quot;errors / mature labels:&quot;, errors, &quot;/&quot;, len(labeled))</code></pre>
+<details><summary>Check the result</summary><pre>rural share: 20% -&gt; 67%
+urban errors / mature labels: 0 / 2
+rural errors / mature labels: 1 / 2</pre><p>The input distribution uses all six serving requests. Each slice error count uses only its two mature labels. Fill in the missing outcomes and recompute. A distribution shift alone cannot establish concept drift. Compare equivalent label windows and larger samples before a promotion or rollback decision.</p></details>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/trace-pipeline-freshness">Find the stage where work starts to accumulate</a></p>

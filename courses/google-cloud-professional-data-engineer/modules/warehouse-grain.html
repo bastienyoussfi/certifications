@@ -1,0 +1,24 @@
+<h2 id="task-3-2">Keep order lines and returns at a declared grain</h2>
+<p>A fact records something measurable at one declared grain. A dimension gives it context. Two independent fact tables can share a date or customer dimension without joining raw child rows together. Test the design on a case with multiple items on both sides.</p>
+<h3>In the recording</h3>
+<p>Model a trip as a fact with rider, city and vehicle dimensions and weigh the extra joins from normalizing a dimension.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>One order has three lines and two returns. Joining both child tables on order ID yields six rows. How can the warehouse report sales and returns accurately?</p>
+<details><summary>Check your reasoning</summary><p>Declare a row per line and a row per return. Aggregate each fact to the intended reporting grain before joining, or relate each through conformed dimensions. A join that preserves counts on a sample with one child per order can still multiply real data.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FDkIgFUi1y8&amp;t=5638s">Cert Espresso · 1:33:58</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Fact grain</dt><dd>Write down the event represented by one row. Validate its unique key before joining or aggregating.</dd>
+<dt>Conformed dimension</dt><dd>Use consistent customer or product identifiers and attributes across fact tables so reports can group comparable events.</dd>
+<dt>Pre-aggregation</dt><dd>Roll each child table up to the join key before combining independent one-to-many relationships.</dd>
+<dt>Denormalization</dt><dd>Keep frequently used related attributes together or use nested fields when the read pattern benefits. Consider update complexity and repetition.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-2-1">Draw facts and dimensions for a refund and its original sale.</li>
+<li id="skill-3-2-2">Compare a star and a normalized dimension for query and update costs.</li>
+<li id="skill-3-2-3">Define the business metric and the time it is recognized.</li>
+<li id="skill-3-2-4">Check a real query plan against expected join cardinality.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-data-practitioner/modules/govern-dashboard-measures">Define a measure once and share the right dashboard</a></p>

@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A fresh test record appears in the log stream. The metric filter has zero matches. Which first check isolates the problem?",
+    "o": [
+      "Add broad write access to the already working producer",
+      "Rebuild the VPC before inspecting the record",
+      "Recreate the notification subscription before testing the filter",
+      "Compare the actual structured fields and values with the filter pattern"
+    ],
+    "a": 3,
+    "e": "The record reached the destination. Check the transformation into a metric before investigating the downstream alarm or notification.",
+    "domain": "detection",
+    "task": "1.3"
+  },
+  {
+    "q": "A delivery attempt returns AccessDenied for PutLogEvents. Which layer should be reviewed?",
+    "o": [
+      "Alarm evaluation",
+      "Writer permissions",
+      "Network reachability",
+      "Agent source configuration"
+    ],
+    "a": 1,
+    "e": "Writer permissions. A log producer requires the relevant stream operations on the correct destination. Scope any repair to that producer.",
+    "domain": "detection",
+    "task": "1.3"
+  },
+  {
+    "q": "The agent cannot connect to its regional endpoint at all. Which dependency is suspect?",
+    "o": [
+      "Alarm evaluation",
+      "Writer permissions",
+      "Network reachability",
+      "Agent source configuration"
+    ],
+    "a": 2,
+    "e": "Network reachability. A writer in a private subnet needs an allowed route and, when used, a correctly configured service endpoint and DNS.",
+    "domain": "detection",
+    "task": "1.3"
+  }
+]

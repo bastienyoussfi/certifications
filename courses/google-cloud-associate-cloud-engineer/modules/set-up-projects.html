@@ -1,0 +1,29 @@
+<h2 id="task-1-1">Prepare projects and identities</h2>
+<p>Ask Gemini Cloud Assist which finance-folder VMs have external IPs. Its answer draws on the asset inventory and the operator’s permissions.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A new engineering folder contains three projects. A reviewer’s inventory query shows external IPs for two. How would you distinguish an empty result from an incomplete search?</p>
+<details><summary>Check your reasoning</summary><p>Check the query scope and the reviewer’s Cloud Asset Inventory permissions on each project. Repeat with an authorized reviewer at the folder scope before declaring the third project clear.</p></details>
+<p><a href="https://www.youtube.com/watch?v=UQ1NsnDG9Mk&amp;t=1262s">Part 2 · 21:02</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Cloud Asset Inventory</dt><dd>Query resource metadata across a chosen project, folder or organization and inspect the caller’s visibility.</dd>
+<dt>Organization Policy</dt><dd>Attach a constraint at an ancestor to limit what descendants can configure.</dd>
+<dt>Workforce Identity Federation</dt><dd>Map workforce attributes from an external identity provider so employees can use Google Cloud with their enterprise identity.</dd>
+<dt>Service Usage</dt><dd>An API must be enabled in the consuming project before many product calls can succeed.</dd>
+<dt>Cloud Quotas</dt><dd>Check regional headroom independently of service availability and ask for an increase before provisioning.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-1-1">Sketch organization, folder, project and service boundaries. For a standalone organization identify the administrator and the policy inheritance path.</li>
+<li id="skill-1-1-2">Apply an allowed-location policy, then check whether an approved service and machine family are available in the chosen region and zone.</li>
+<li id="skill-1-1-3">Grant a group its narrow project role. Trace how Cloud Identity membership or an external workforce provider controls a human sign-in.</li>
+<li id="skill-1-1-4">Create a setup checklist for network allocation, API activation, VM quota headroom and an increase request before launch.</li>
+<li id="skill-1-1-5">Check that logs and metrics arrive from the test project. Query inventory for externally reachable VMs and validate an assistant’s answer against the same permission scope.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf#page=1">Official objectives for this lesson</a></p>
+<h3>Check which project the CLI will use</h3>
+<p>A developer signs into the right account but a service lookup returns no resources. Start by comparing the active project with the project named in the change ticket.</p>
+<pre><code>gcloud config get-value project
+gcloud services list --enabled --project=PROJECT_ID</code></pre>
+<p>The first command reads local CLI configuration. The second explicitly selects the project for its request. Enabled services are an API inventory, not an inventory of all deployed workloads.</p>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/scope-data-access">Separate the right to run a query from the right to read data</a></p>

@@ -1,0 +1,20 @@
+<h2 id="task-4-3">Separate address assignment from name resolution</h2>
+<p>The DNS lecture shows how a client asks its resolver for the address corresponding to an application name.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A new client has a valid lease, router and DNS server. It can reach an application by IP but gets NXDOMAIN for the intended hostname. Which service should the operator examine?</p>
+<details><summary>Check your reasoning</summary><p>Inspect the name, search suffix, resolver and authoritative record. A valid lease can advertise the resolver’s address without proving the target name exists.</p></details>
+<p><a href="https://www.youtube.com/watch?v=4C6eeQes4cs&amp;t=176s">Jeremy’s IT Lab · 2:56</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/76">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>DHCP</dt><dd>Leases IP configuration and can supply options such as default gateway and DNS servers.</dd>
+<dt>DNS</dt><dd>Maps names to records such as A and AAAA through a resolver and authoritative data.</dd>
+<dt>DHCP lease renewal</dt><dd>The client requests continued use of a leased address before it expires.</dd>
+<dt>DNS cache</dt><dd>Resolvers and clients can retain answers according to their TTL. An old answer may persist after the authoritative record changes.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-3-1">Trace the lease exchange and list address, prefix, router and DNS options. Trace an A or AAAA lookup after the lease succeeds.</li>
+<li id="skill-4-3-2">Distinguish a missing lease, a bad DNS server address, a missing authoritative record and a cached answer.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/deliver-address-name-time">Distinguish an addressing problem from a naming or clock problem</a></p>

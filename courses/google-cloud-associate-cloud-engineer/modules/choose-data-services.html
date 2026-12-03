@@ -1,0 +1,29 @@
+<h2 id="task-2-2">Match storage and databases to access patterns</h2>
+<p>Choose Spanner for strongly consistent relational writes that must scale beyond a single primary across continents.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A booking ledger needs relational constraints and strongly consistent writes from more than one continent. Could a warehouse replace its transaction store?</p>
+<details><summary>Check your reasoning</summary><p>Use a suitable multi-region Spanner configuration and choose keys that distribute writes. Use the warehouse for analytical scans. Test transaction latency from the actual writer locations.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OtndnqaulAg&amp;t=526s">Part 7 · 8:46</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Spanner</dt><dd>Distributes relational transactions with strong consistency and horizontal scaling.</dd>
+<dt>BigQuery</dt><dd>Columnar analytical execution is designed for aggregations over large data sets.</dd>
+<dt>Filestore</dt><dd>Provides a managed NFS file system when multiple clients need a shared directory tree.</dd>
+<dt>Cloud Storage</dt><dd>Buckets hold objects addressed by name. Select location and storage class against access frequency, retention and retrieval costs.</dd>
+<dt>Bigtable</dt><dd>Wide-column storage supports high-throughput key-range access. Design row keys to distribute writes.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-2-1">Map transactional PostgreSQL, global relational writes, document reads, wide-column access and warehouse scans to Cloud SQL or AlloyDB, Spanner, Firestore, Bigtable and BigQuery.</li>
+<li id="skill-2-2-2">Distinguish a Pub/Sub event topic, a Kafka-compatible stream, a Dataflow transformation and a Memorystore cache by the contract each offers.</li>
+<li id="skill-2-2-3">For shared NFS, enterprise file volumes and parallel HPC I/O, compare Filestore, NetApp Volumes and Managed Lustre with object storage.</li>
+<li id="skill-2-2-4">Estimate access frequency, early deletion and retrieval costs for Standard, Nearline, Coldline and Archive. Choose location and failover behavior separately.</li>
+<li id="skill-2-2-5">Compare a one-off command-line upload, a warehouse load from a bucket and a recurring Storage Transfer Service job. Validate counts and cross-region redundancy.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf#page=2">Official objectives for this lesson</a></p>
+<h3>Estimate the shape of the workload</h3>
+<p>An analytics team scans twelve 18 GiB daily partitions once a week. Its mobile application performs about 600 keyed document reads per second.</p>
+<pre><code>Scan volume before pruning: 12 × 18 GiB = 216 GiB
+Application read volume:    600 × 60 = 36,000 reads/minute</code></pre>
+<p>For the scan, compare BigQuery partition filters and projected columns. For the app, check Firestore’s document model, indexes and access pattern. The two measurements have different units and lead to different service choices.</p>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/match-store-to-access">Match the storage engine to reads and writes</a></p>

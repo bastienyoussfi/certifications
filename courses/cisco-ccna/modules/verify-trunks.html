@@ -1,0 +1,44 @@
+<h2 id="task-2-2">Verify both ends of a VLAN trunk</h2>
+<p>The trunk lab checks active VLANs and verifies which VLANs the uplink carries.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A trunk permits VLANs 10 and 20 on switch A and 10 and 30 on switch B. All are active where needed. Why does VLAN 20 fail end to end?</p>
+<details><summary>Check your reasoning</summary><p>The allowed lists intersect only at VLAN 10. Add VLAN 20 to B’s permitted set after checking the design, then verify VLAN 20 is active and in a forwarding state at both ends.</p></details>
+<p><a href="https://www.youtube.com/watch?v=iRkFE_lpYgc&amp;t=400s">Jeremy’s IT Lab · 6:40</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/31">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>802.1Q tag</dt><dd>Carries the VLAN identifier in an Ethernet frame on a tagged trunk.</dd>
+<dt>Native VLAN</dt><dd>By default Cisco 802.1Q trunks associate untagged ingress with their native VLAN. Match it at both ends.</dd>
+<dt>Allowed VLAN list</dt><dd>Both ends must permit the required VLAN. Also verify it exists and is forwarding.</dd>
+<dt>Operational trunk mode</dt><dd>A port must actually operate as a trunk for ordinary multi-VLAN transport. Inspect the operational mode on both ends.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-2-1">Compare show interfaces trunk and show interfaces switchport on both endpoints. Intersect the allowed, active and forwarding sets for one VLAN.</li>
+<li id="skill-2-2-2">Identify the native VLAN on each end and explain how an untagged frame would be classified after a mismatch.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=2">Official objectives for this lesson</a></p>
+<h3>Read the trunk’s forwarding sets</h3>
+<p>A shortened show interfaces trunk report from a practice switch lists three sets for Gi1/0/24.</p>
+<pre><code>VLANs allowed on trunk                       10,20,30
+VLANs allowed and active                     10,20,30
+VLANs forwarding and not pruned              10,30</code></pre>
+<p>VLAN 20 is permitted and active, yet it is absent from the final set. Check the spanning-tree instance and pruning state for that VLAN before editing the allowed list.</p>
+<h2 id="local-lab">Lab · find the missing VLAN on a trunk</h2>
+<p>Two switches report operational 802.1Q trunks. Enter the following Python 3 fixture with the allowed, active and spanning-tree forwarding VLANs from each end. Predict whether VLAN 20 reaches the far end.</p>
+<pre><code>left = {&quot;allowed&quot;: {10, 20, 30}, &quot;active&quot;: {10, 20, 30},
+        &quot;forwarding&quot;: {10, 20, 30}}
+right = {&quot;allowed&quot;: {10, 30}, &quot;active&quot;: {10, 20, 30},
+         &quot;forwarding&quot;: {10, 20}}
+
+def usable(a, b):
+    return sorted(set.intersection(*a.values(), *b.values()))
+
+print(&quot;before:&quot;, usable(left, right))
+right[&quot;allowed&quot;].add(20)
+print(&quot;after allow:&quot;, usable(left, right))
+right[&quot;forwarding&quot;].add(30)
+print(&quot;after STP forwards:&quot;, usable(left, right))</code></pre>
+<details><summary>Check the result</summary><pre>before: [10]
+after allow: [10, 20]
+after STP forwards: [10, 20, 30]</pre><p>Remove VLAN 20 from the active set on the left. It disappears despite the fixed allowed list. Check the allowed, active and forwarding sections of show interfaces trunk separately. The fixture assumes consistent native VLANs and operational trunks throughout.</p></details>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/carry-vlans-on-a-trunk">Trace a tagged VLAN across two switches</a></p>

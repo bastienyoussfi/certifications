@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What can alter the physical plan using runtime statistics?",
+    "o": [
+      "Adaptive Query Execution",
+      "Repartition",
+      "Driver and executor logs",
+      "Skew diagnosis"
+    ],
+    "a": 0,
+    "e": "Adaptive Query Execution. Use runtime statistics to adjust eligible physical strategies, such as post-shuffle partition coalescing or skewed join handling. Inspect the final plan.",
+    "domain": "tuning",
+    "task": "4.1"
+  },
+  {
+    "q": "Which operation redistributes data and can increase partition count?",
+    "o": [
+      "Skew diagnosis",
+      "Repartition",
+      "Coalesce",
+      "Adaptive Query Execution"
+    ],
+    "a": 1,
+    "e": "Repartition. Redistribute data to a new partition count or key, introducing a shuffle. Evaluate the downstream gain against the cost of the exchange.",
+    "domain": "tuning",
+    "task": "4.1"
+  },
+  {
+    "q": "Which diagnosis fits one huge reduce partition amid many ordinary tasks?",
+    "o": [
+      "Driver and executor logs",
+      "Repartition",
+      "Skew diagnosis",
+      "Coalesce"
+    ],
+    "a": 2,
+    "e": "Skew diagnosis. Compare partition size and task duration distributions, then examine key frequencies and join cardinality. Averages can conceal a straggler.",
+    "domain": "tuning",
+    "task": "4.1"
+  }
+]

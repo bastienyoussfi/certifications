@@ -1,0 +1,22 @@
+<h2 id="task-5-2">Automate retraining and promotion</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A drift alert arrives before delivery outcomes are available. An engineer wants the alert to retrain and instantly deploy a replacement. Which actions should remain separate?</p>
+<details><summary>Check your reasoning</summary><p>Use the alert to investigate the input change. Check freshness, label availability and the volume of new examples. A scheduled or event-triggered training run can produce a candidate. A separate gate compares it with the incumbent, including critical slices. Promote only after the gate succeeds and retain a rollback version.</p></details>
+<p><a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=7712s">Watch the source lesson at 2:08:32</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Data-arrival trigger</dt><dd>Train when a sufficient, validated batch of new examples and mature labels becomes available. Track input versions and deduplicate events.</dd>
+<dt>Scheduled retraining</dt><dd>Choose a cadence when data and business deadlines are predictable. Validate freshness and label maturity on each run.</dd>
+<dt>Continuous integration</dt><dd>Validate source changes, test component contracts and build versioned artifacts before a training pipeline can use them.</dd>
+<dt>Continuous training</dt><dd>Run an approved training pipeline on a new version of data. Track the candidate and evaluation artifacts independently of deployment.</dd>
+<dt>Gated delivery</dt><dd>Promote a validated version through environments under a documented release policy. Preserve the incumbent and stop on failed quality checks.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>In Cloud Build, run unit and contract checks when source changes, build an immutable component image and publish a versioned pipeline definition. Execute continuous training using a defined dataset cutoff. Repeating the same event should resolve to the same logical training request.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-2-1">Choose among a schedule, fresh labeled data and a drift investigation as triggers. Define deduplication and the minimum data needed for a useful run. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=7712s">Watch 2:08:32</a></li>
+<li id="skill-5-2-2">Trace a code change through Cloud Build tests, versioned pipeline delivery, continuous training and a gated model release. Identify the rollback artifact. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=7781s">Watch 2:09:41</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/replay-a-partition">Make an Airflow backfill repeatable</a></p>

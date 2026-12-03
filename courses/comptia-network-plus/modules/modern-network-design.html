@@ -1,0 +1,38 @@
+<h2 id="task-1-8">Separate centralized decisions from packet forwarding</h2>
+<p>The control plane decides how traffic should flow, and the data plane forwards it. A routed underlay can carry several tenant overlays. Zero-trust decisions incorporate identity and policy on either design. Combining security services with WAN connectivity changes where those checks run.</p>
+<h3>In the transcript</h3>
+<p>Messer divides the work of a network device into forwarding, control and management functions before explaining which decisions can be centralized.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Branches use two WAN links and want voice to follow the path with less loss. A data center needs to extend tenant segmentation between racks. Which design choice addresses each requirement?</p>
+<details><summary>Check your reasoning</summary><p>An SD-WAN policy can select transport using application needs and observed link quality. VXLAN creates overlay segments over a routed underlay. Keep control-plane policy separate from the data-plane path when explaining a failure.</p></details>
+<p><a href="https://www.youtube.com/watch?v=A6tPNGEfOzc&amp;t=0s">Software Defined Networking · video start</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/software-defined-networking-n10-009/">Read the instructor’s transcript</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>SD-WAN</dt><dd>A controller can apply application-aware policies over multiple transports and provision branch devices centrally.</dd>
+<dt>VXLAN</dt><dd>Encapsulate layer 2 traffic across an IP underlay and use virtual network identifiers to separate overlay segments.</dd>
+<dt>Infrastructure as code</dt><dd>Version the desired configuration, review changes and compare deployed state against that version to detect drift.</dd>
+<dt>Dual stack</dt><dd>Run IPv4 and IPv6 alongside each other during migration. A separate translation or tunneling design serves different interoperability requirements.</dd>
+</dl>
+<h3>Choose the interoperability boundary</h3>
+<div class="tbl"><table><thead><tr><th>Requirement</th><th>Design implication</th></tr></thead><tbody>
+<tr><td>One host needs native communication with both address families</td><td>Give the host both IPv4 and IPv6 and ensure each has working DNS and routing.</td></tr>
+<tr><td>IPv6-only clients need a reachable IPv4-only service</td><td>Consider NAT64, often paired with DNS64. Verify addresses embedded in application payloads separately.</td></tr>
+<tr><td>An IPv6 segment must cross an IPv4 transport</td><td>A tunnel carries the encapsulated traffic between compatible endpoints.</td></tr>
+<tr><td>Enforce identity-aware policy for remote branches</td><td>SSE supplies security services. SASE combines network connectivity and security capabilities. Validate permitted applications under an actual user identity.</td></tr>
+</tbody></table></div>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-8-1">Trace an SD-WAN forwarding decision and a VXLAN overlay packet separately.</li>
+<li id="skill-1-8-2">Compare least-privilege zero-trust access, SSE security services and SASE networking plus security.</li>
+<li id="skill-1-8-3">Review a versioned template against a device snapshot.</li>
+<li id="skill-1-8-4">Choose dual stack, tunneling or NAT64 for a stated IPv6 interoperability need.</li>
+</ol>
+<p><a href="https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652#page=7">Official objectives for this lesson</a></p>
+<details><summary>Videos and transcripts for objective 1.8</summary><ul>
+<li><a href="https://www.youtube.com/watch?v=A6tPNGEfOzc&amp;t=0s">Software Defined Networking</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/software-defined-networking-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=eBhqN6d6lRU&amp;t=0s">Virtual Extensible LAN</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/virtual-extensible-lan-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=jlMwWL4yalM&amp;t=0s">Zero Trust</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/zero-trust-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=n6jIaKWixF4&amp;t=0s">Infrastructure as Code</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/infrastructure-as-code-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=CpLznUxkzg8&amp;t=0s">IPv6 Addressing</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/ipv6-addressing-n10-009/">Read transcript</a></li>
+</ul></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/declarative-deployments">Read and preview a Bicep deployment</a></p>

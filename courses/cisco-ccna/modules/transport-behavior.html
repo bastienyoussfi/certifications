@@ -1,0 +1,20 @@
+<h2 id="task-1-5">Choose transport behavior for an application</h2>
+<p>The transport lesson uses TCP sequence numbers to explain how a receiver reconstructs segment order.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A voice stream can tolerate a missed audio sample but cannot wait for an old sample to arrive. A file transfer needs every byte in order. Which transport property separates them?</p>
+<details><summary>Check your reasoning</summary><p>TCP provides an ordered byte stream with acknowledgments and retransmission. UDP sends independent datagrams and leaves loss recovery and ordering to the application.</p></details>
+<p><a href="https://www.youtube.com/watch?v=LIEACBqlntY&amp;t=595s">Jeremy’s IT Lab · 9:55</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/60">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>TCP</dt><dd>Provides connection state, sequence tracking and reliable in-order byte delivery.</dd>
+<dt>UDP</dt><dd>Datagrams have ports but no built-in acknowledgment or retransmission.</dd>
+<dt>TCP receive window</dt><dd>Advertises how much data the receiver can currently accept, supporting flow control.</dd>
+<dt>TCP three-way handshake</dt><dd>SYN, SYN-ACK and ACK synchronize the connection before ordinary stream transfer.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-5-1">Trace a TCP handshake followed by one lost segment. Identify the roles of the sequence number, acknowledgment and receive window.</li>
+<li id="skill-1-5-2">Compare the latency and delivery requirements of voice samples and a file transfer, including what the application must implement over UDP.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/read-protocol-flows">Identify a service from its traffic and transport</a></p>

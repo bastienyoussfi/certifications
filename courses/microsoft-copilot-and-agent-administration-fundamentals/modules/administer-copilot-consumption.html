@@ -1,0 +1,60 @@
+<h2 id="task-3-2">Administer Copilot licenses, billing and adoption</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Twelve editors have assigned Copilot licenses. Another group uses a SharePoint agent through pay-as-you-go. The pilot owner sees 30 enabled accounts and calls them 30 active users. What should the monthly review measure?</p>
+<details><summary>Check your reasoning</summary><p>Check license assignment separately from metered service access. For pay-as-you-go, connect an eligible Azure subscription through a billing policy, link the supported Copilot service, scope it to the intended audience and monitor its costs and budget settings. Verify which activity is actually chargeable for those users under the applicable service and entitlement.</p></details>
+<p><a href="https://www.youtube.com/watch?v=IwjfpFtDRSI&amp;t=6607s">Watch the source lesson at 1:50:07</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Per-user license assignment</dt><dd>Allocate the purchased entitlement to an eligible user or group, confirm availability and resolve assignment errors. An assigned seat does not prove active use.</dd>
+<dt>Pay-as-you-go billing policy</dt><dd>Associate a supported service and audience with an eligible Azure subscription through the billing configuration. Review service links, metering and current licensing terms.</dd>
+<dt>Consumption monitoring</dt><dd>Inspect metered usage and cost by service, policy and time period. Configure budget notifications and confirm what enforcement behavior the selected service supports.</dd>
+<dt>Adoption reporting</dt><dd>Use usage reports and Copilot Analytics with the correct population and time window. Distinguish eligibility, assignments, active use and outcomes.</dd>
+<dt>Prompt management</dt><dd>Save, share, schedule or remove reusable prompts in supported experiences. Validate scope, audience and the status of any recurring task.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Choose a defined reporting window, distinguish assigned seats from active users and compare changes with the number of eligible users. Use the Microsoft 365 admin center and Copilot Analytics according to the question. Review a prompt’s lifecycle separately. A saved prompt can be reused or shared with its intended audience. Inspect the schedule and permissions before allowing recurring execution, and remove obsolete prompts and schedules.</p>
+<h3>Trace a billing policy</h3>
+<p>Identify the Azure subscription and resource group approved for the pilot. In Microsoft 365 Copilot billing settings, check the policy, linked service and targeted users. Verify the service-specific entitlement of one test identity. Compare the usage report with its subscription cost data over the same period and document any reporting delay or unassigned activity.</p>
+<p><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/pay-as-you-go/overview">Microsoft Learn · Copilot pay-as-you-go services</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-2-1">Allocate Copilot licenses to eligible pilot users and check service plans, assignment errors and remaining seats. <a href="https://www.youtube.com/watch?v=IwjfpFtDRSI&amp;t=6607s">Watch 1:50:07</a></li>
+<li id="skill-3-2-2">Create a billing-policy plan for a supported service and Azure subscription. Define the audience, budget monitoring and cost review interval, then verify the service link. <a href="https://www.youtube.com/watch?v=IwjfpFtDRSI&amp;t=6522s">Watch 1:48:42</a> · <a href="https://www.youtube.com/watch?v=IwjfpFtDRSI&amp;t=6581s">Continue at 1:49:41</a></li>
+<li id="skill-3-2-3">Compare assigned seats with active users in a fixed reporting period. Use Microsoft 365 usage reports and Copilot Analytics to examine adoption and outcomes. <a href="https://www.youtube.com/watch?v=IwjfpFtDRSI&amp;t=6858s">Watch 1:54:18</a> · <a href="https://www.youtube.com/watch?v=IwjfpFtDRSI&amp;t=6901s">Continue at 1:55:01</a></li>
+<li id="skill-3-2-4">Save a reusable prompt, share it with its intended audience and set a supported schedule. Review its recurring executions, then stop the schedule and delete the prompt when retired. <a href="https://www.youtube.com/watch?v=IwjfpFtDRSI&amp;t=6963s">Watch 1:56:03</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900#perform-basic-administrative-tasks-for-copilot">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Reconcile seats, active users and metered usage</h2>
+<p>This offline Python 3 billing export uses fictional units. For this fixture the service has already classified events as included or metered. Reconcile activity by unique event ID within November, attribute metered units to the linked policy, and flag unrecognized policy links for review.</p>
+<pre><code>events = [
+    (&quot;E1&quot;, &quot;Nov&quot;, &quot;Ada&quot;, &quot;included&quot;, None, 0),
+    (&quot;E2&quot;, &quot;Nov&quot;, &quot;Ben&quot;, &quot;metered&quot;, &quot;pilot&quot;, 4),
+    (&quot;E2&quot;, &quot;Nov&quot;, &quot;Ben&quot;, &quot;metered&quot;, &quot;pilot&quot;, 4),
+    (&quot;E3&quot;, &quot;Nov&quot;, &quot;Ben&quot;, &quot;metered&quot;, &quot;pilot&quot;, 7),
+    (&quot;E4&quot;, &quot;Nov&quot;, &quot;Cleo&quot;, &quot;metered&quot;, &quot;unknown&quot;, 2),
+    (&quot;E5&quot;, &quot;Dec&quot;, &quot;Ada&quot;, &quot;metered&quot;, &quot;pilot&quot;, 5),
+]
+assigned_seats = {&quot;Ada&quot;, &quot;Dev&quot;}
+seen, active, review = set(), set(), []
+units = 0
+for event_id, period, user, kind, policy, amount in events:
+    if period != &quot;Nov&quot; or event_id in seen:
+        continue
+    seen.add(event_id)
+    active.add(user)
+    if kind == &quot;metered&quot;:
+        if policy == &quot;pilot&quot;:
+            units += amount
+        else:
+            review.append(event_id)
+print(&quot;assigned seats:&quot;, len(assigned_seats))
+print(&quot;active people:&quot;, len(active))
+print(&quot;active seat holders:&quot;, len(active &amp; assigned_seats))
+print(&quot;pilot units:&quot;, units)
+print(&quot;review:&quot;, &quot;, &quot;.join(review))</code></pre>
+<details><summary>Check the result</summary><pre>assigned seats: 2
+active people: 3
+active seat holders: 1
+pilot units: 11
+review: E4</pre><p>The repeated E2 counts once and the December event falls outside the window. An unrecognized policy requires reconciliation. Change E4 to the pilot policy and rerun. Actual billing depends on the enabled service, entitlement and measured usage. Use the service report and subscription cost data for a real deployment.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-power-platform-fundamentals/modules/choose-platform-services">Choose services for a permit application</a></p>

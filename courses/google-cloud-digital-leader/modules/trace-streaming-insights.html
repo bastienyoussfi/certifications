@@ -1,0 +1,29 @@
+<h2 id="task-2-3">Trace a streaming signal into a trusted dashboard</h2>
+<p>Looker queries BigQuery where the data sits. Branch managers see recent transactions at the dashboard’s next refresh.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A parcel dashboard refreshes every minute. A delivery scan appears ten minutes late. Which timestamps would show whether the delay happened before or after the warehouse?</p>
+<details><summary>Check your reasoning</summary><p>Compare event time, publish time, processed time, warehouse availability and dashboard refresh. The displayed refresh interval says nothing about upstream lag. Verify business definitions and whether late or duplicate events changed the result.</p></details>
+<p><a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=3030s">Cert Espresso · 50:30</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Pub/Sub</dt><dd>Decouples event publishers and subscribers. Subscribers must account for the configured delivery semantics.</dd>
+<dt>Dataflow</dt><dd>Runs managed data-processing pipelines, including transformations and event-time windows for streams.</dd>
+<dt>BigQuery</dt><dd>Stores queryable analytical results and can support dashboards over recent and historical data.</dd>
+<dt>Looker</dt><dd>A shared semantic model and governed metrics let teams explore consistent business definitions and dashboards.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-3-1">Create one shared definition of an on-time delivery in Looker. Give a branch manager a governed way to explore it without writing new SQL. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=2981s">Watch 49:41</a></li>
+<li id="skill-2-3-2">Trace new rows from BigQuery into a Looker report. Compare source freshness, cached results and dashboard refresh to the promised reporting delay. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=3030s">Watch 50:30</a></li>
+<li id="skill-2-3-3">Choose a decision that loses value after five minutes. Quantify the impact of a ten-minute delay and decide whether streaming is justified. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=3116s">Watch 51:56</a></li>
+<li id="skill-2-3-4">Assign event intake, transformation, analytical storage and visualization to Pub/Sub, Dataflow, BigQuery and Looker. Decide how late or repeated events affect the result. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=3170s">Watch 52:50</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf#page=3">Official objectives for this lesson</a></p>
+<h3>Look for the slowest stage</h3>
+<p>A single parcel scan has four UTC checkpoints.</p>
+<pre><code>12:00:00  scanned at depot
+12:00:02  message accepted
+12:04:40  transformed row queryable
+12:05:00  dashboard reflects row</code></pre>
+<p>The largest interval is the 4 minutes 38 seconds between message acceptance and the queryable row. Examine queue backlog, pipeline processing and ingestion before changing a 20-second visualization delay.</p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-cloud-engineer/modules/observe-workloads">Trace an incident from symptom to telemetry</a></p>

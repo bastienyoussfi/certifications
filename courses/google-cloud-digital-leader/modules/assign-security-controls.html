@@ -1,0 +1,32 @@
+<h2 id="task-5-1">Assign cloud security responsibilities and verify access</h2>
+<p>The speaker distinguishes integrity for an account balance or payment from availability and confidentiality.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A hosted record store responds quickly, yet an operator can see every customer record when their role only requires one region. Which security property failed and who can correct the configuration?</p>
+<details><summary>Check your reasoning</summary><p>The service is available, but confidentiality and least privilege are at risk. The customer owns its identity grants, application roles and access review within the service model. Narrow the grant and verify representative authorized and unauthorized requests.</p></details>
+<p><a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=7741s">Cert Espresso · 2:09:01</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Confidentiality</dt><dd>Only approved parties can read protected information. Check grants, exposure and data handling.</dd>
+<dt>Integrity</dt><dd>Data and business operations remain accurate and protected against unauthorized alteration.</dd>
+<dt>Availability</dt><dd>A service remains usable at the level its users require. Verify the full dependency path.</dd>
+<dt>Authentication</dt><dd>Establishes the caller’s identity, for example through a sign-in and second factor.</dd>
+<dt>Authorization</dt><dd>Determines which actions an identified caller can perform on a resource.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-1-1">For service disruption, phishing, accidental exposure and unsafe model output, identify the affected business outcome and an appropriate defensive control. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=7825s">Watch 2:10:25</a></li>
+<li id="skill-5-1-2">Allocate responsibility for physical premises, guest patching, application behavior and identity grants for an onsite system and a managed cloud service. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=7657s">Watch 2:07:37</a></li>
+<li id="skill-5-1-3">Choose evidence for confidentiality, integrity and availability plus one required compliance control. Record who produces and reviews each item. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=7718s">Watch 2:08:38</a></li>
+<li id="skill-5-1-4">Apply least privilege to an operations role, separate privileged access and limit exposure by default. Explain the value of verifying identity and context for each access decision. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=8072s">Watch 2:14:32</a></li>
+<li id="skill-5-1-5">Trace data on disk, across a network and during processing. Distinguish encryption at rest, transport encryption and confidential computing for data in use. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=8217s">Watch 2:16:57</a></li>
+<li id="skill-5-1-6">For a sign-in, a resource permission check and a log review, identify authentication, authorization and auditing. Explain which decision MFA strengthens. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=8038s">Watch 2:13:58</a></li>
+<li id="skill-5-1-7">Separate posture findings, threat intelligence and response actions in a service-owner review. Give each a named owner and expected evidence. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=8188s">Watch 2:16:28</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf#page=5">Official objectives for this lesson</a></p>
+<h3>Interpret three separate access events</h3>
+<p>An access review includes sign-in, a role check and an audit entry.</p>
+<pre><code>Employee sign-in with second factor     success
+Read another team&#x27;s payroll record      denied
+Audit record                            identity, target, time and result</code></pre>
+<p>Authentication succeeded and authorization denied the specific read. The evidence supports a review of that decision. It does not establish that the account lacks all other permissions.</p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-cloud-engineer/modules/evaluate-iam">Determine effective IAM access through the hierarchy</a></p>

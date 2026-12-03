@@ -1,0 +1,26 @@
+<h2 id="task-1-5">Choose storage objects and explain pruning</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A large sales table has months of data but a one-day query scans nearly every micro-partition. A staging table from the same feed must survive sessions but requires no Fail-safe. Which decisions are independent?</p>
+<details><summary>Check your reasoning</summary><p>Use partition metadata and query profile to see whether date ranges overlap widely. Consider the filter expression and clustering pattern before adding maintenance cost. For cross-session scratch data, evaluate a transient table and its shorter protection lifecycle. Choose permanent objects for data with stronger recovery needs.</p></details>
+<p><a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=2209s">Watch the source lesson at 36:49</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Partition pruning</dt><dd>Use partition metadata and applicable predicates to avoid scanning impossible ranges.</dd>
+<dt>Transient table</dt><dd>Persist across sessions without Fail-safe and with limited Time Travel. Use it for reconstructible data.</dd>
+<dt>Temporary table</dt><dd>Keep a session-specific object with a lifecycle tied to that session.</dd>
+<dt>Dynamic table</dt><dd>Maintain the result of a declared query against a target lag, subject to refresh capabilities and compute.</dd>
+<dt>Materialized view</dt><dd>Maintain stored results for a supported view definition, trading maintenance cost for repeated query savings.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>A predicate on April 3 can skip a partition whose dates run May 1–9. It cannot rule out a partition spanning March through June from those boundaries alone. Temporary tables have session scope. Iceberg tables use the Iceberg format, while an external table exposes metadata over staged files. A secure view can protect its definition for controlled sharing.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-5-1">Predict which micro-partitions can be excluded using minimum and maximum values. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=2209s">Watch 36:49</a></li>
+<li id="skill-1-5-2">Explain why heavy overlap on the filter column reduces pruning and when clustering could improve it. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=2308s">Watch 38:28</a></li>
+<li id="skill-1-5-3">Compare retention, scope and rebuildability before choosing permanent, transient, temporary or external tables. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=2554s">Watch 42:34</a></li>
+<li id="skill-1-5-4">Explain when an Iceberg table and an external table expose different metadata and management capabilities. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=2656s">Watch 44:16</a></li>
+<li id="skill-1-5-5">Set a realistic target lag and identify the warehouse for a supported dynamic table refresh. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=2771s">Watch 46:11</a></li>
+<li id="skill-1-5-6">Compare a standard view, a secure view and a materialized view for a governed aggregation. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=2800s">Watch 46:40</a></li>
+</ol>
+<p><a href="https://publish-p93462-e887935.adobeaemcloud.com/content/dam/snowpro-sg/SnowProCoreStudyGuideC03.pdf#page=7">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-data-fundamentals/modules/choosing-a-data-store">Choose a file format and a storage service</a></p>

@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What retrieval method serves both exact identifiers and free-form descriptions?",
+    "o": [
+      "Chunk by coherent boundaries",
+      "Use compatible embeddings",
+      "Decompose a compound request",
+      "Combine lexical and semantic search"
+    ],
+    "a": 3,
+    "e": "Combine lexical and semantic search. Merge keyword and vector candidates and rerank against the query. Exact part numbers and paraphrases reward different retrieval signals.",
+    "domain": "foundation",
+    "task": "1.5"
+  },
+  {
+    "q": "How can a system retrieve separate evidence for two clauses of a question?",
+    "o": [
+      "Decompose a compound request",
+      "Combine lexical and semantic search",
+      "Use compatible embeddings",
+      "Chunk by coherent boundaries"
+    ],
+    "a": 0,
+    "e": "Decompose a compound request. Retrieve evidence for each subquestion, then combine results under a common contract carrying text, source IDs and scores.",
+    "domain": "foundation",
+    "task": "1.5"
+  },
+  {
+    "q": "What must be checked before combining old indexed vectors with a new query model?",
+    "o": [
+      "Decompose a compound request",
+      "Chunk by coherent boundaries",
+      "Combine lexical and semantic search",
+      "Use compatible embeddings"
+    ],
+    "a": 3,
+    "e": "Use compatible embeddings. Use the same compatible representation for indexing and querying. A model change can require re-embedding the corpus and rebuilding the vector index.",
+    "domain": "foundation",
+    "task": "1.5"
+  }
+]

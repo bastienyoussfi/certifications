@@ -1,0 +1,711 @@
+[
+  {
+    "q": "A busy depot had 9 failures in 9,000 requests and a small depot had 10 in 1,000. What is the aggregate request success rate?",
+    "o": [
+      "99.45%",
+      "99.00%",
+      "99.81%",
+      "99.90%"
+    ],
+    "a": 2,
+    "e": "Nineteen of 10,000 requests failed, so success is 99.81%. Give each request the same weight when the SLI counts requests.",
+    "domain": "operations",
+    "task": "6.2"
+  },
+  {
+    "q": "A company joins large historical datasets for monthly analytical reports. Which service is designed for that work?",
+    "o": [
+      "Cloud SQL",
+      "Spanner",
+      "Cloud Storage",
+      "BigQuery",
+      "Bigtable"
+    ],
+    "a": 3,
+    "e": "BigQuery. A managed analytical warehouse supports SQL scans and aggregation over large data sets.",
+    "domain": "data",
+    "task": "2.2"
+  },
+  {
+    "q": "The operations team must correlate events from cloud and enterprise systems in one investigative platform. What fits?",
+    "o": [
+      "Google Threat Intelligence",
+      "Compliance evidence",
+      "Google Security Operations",
+      "Security Command Center",
+      "Model Armor"
+    ],
+    "a": 2,
+    "e": "Google Security Operations. Ingests security telemetry for centralized detection, investigation and response.",
+    "domain": "security",
+    "task": "5.2"
+  },
+  {
+    "q": "Where should approved developers discover documentation and register an application?",
+    "o": [
+      "API contract",
+      "Developer portal",
+      "API quota",
+      "Apigee API Management"
+    ],
+    "a": 1,
+    "e": "Developer portal. Helps developers discover APIs, read documentation and obtain approved application access.",
+    "domain": "infrastructure",
+    "task": "4.3"
+  },
+  {
+    "q": "Which process establishes the identity tied to a session?",
+    "o": [
+      "Authorization",
+      "Confidentiality",
+      "Authentication",
+      "Availability",
+      "Integrity"
+    ],
+    "a": 2,
+    "e": "Authentication. Establishes the caller’s identity, for example through a sign-in and second factor.",
+    "domain": "security",
+    "task": "5.1"
+  },
+  {
+    "q": "A service needs a general-purpose managed speech-to-text capability without collecting labels. Which delivery model fits?",
+    "o": [
+      "Pre-trained API",
+      "BigQuery ML",
+      "Gemini Enterprise Agent Platform",
+      "AutoML",
+      "AI Hypercomputer"
+    ],
+    "a": 0,
+    "e": "Pre-trained API. Uses a managed capability for a defined task without training a bespoke model. Test performance on actual inputs and languages.",
+    "domain": "ai",
+    "task": "3.2"
+  },
+  {
+    "q": "A pilot cuts provisioning from five days to 20 minutes, but usage cost rises. Which two observations are needed to judge business value?",
+    "o": [
+      "Only advertised unit prices, ignoring operating costs",
+      "Only the number of deployments, without information on their outcomes",
+      "Whether faster experiments changed a measurable business outcome",
+      "Only peak capacity, without data on the capacity actually used",
+      "The total cost of delivering the result over the same period"
+    ],
+    "a": [
+      2,
+      4
+    ],
+    "e": "A shorter lead time can create value even if one cost line grows. Compare outcomes and all relevant costs over a common period.",
+    "domain": "transformation",
+    "task": "1.1"
+  },
+  {
+    "q": "Which service should a cloud owner consult for resource posture findings and remediation priorities?",
+    "o": [
+      "Security Command Center",
+      "Compliance evidence",
+      "Google Threat Intelligence",
+      "Model Armor",
+      "Google Security Operations"
+    ],
+    "a": 0,
+    "e": "Security Command Center. Surfaces cloud asset posture and risk findings for prioritization and remediation.",
+    "domain": "security",
+    "task": "5.2"
+  },
+  {
+    "q": "A team wants to reuse consent-limited customer data for a new purpose. Which discipline should review permitted use?",
+    "o": [
+      "Data warehouse",
+      "Data lake",
+      "Data governance",
+      "First-party data",
+      "Second-party data"
+    ],
+    "a": 2,
+    "e": "Data governance. Defines ownership, quality, lineage, access and allowed uses. A technical join alone does not establish a right to reuse data.",
+    "domain": "data",
+    "task": "2.1"
+  },
+  {
+    "q": "Which mechanism can warn finance about a forecast overrun before actual charges cross the threshold?",
+    "o": [
+      "Spot VMs",
+      "Total cost of ownership",
+      "Resource quota",
+      "Billing export",
+      "Budget alert"
+    ],
+    "a": 4,
+    "e": "Budget alert. Notifies designated recipients about actual or forecast spend crossing configured thresholds. A notification alone leaves services running.",
+    "domain": "operations",
+    "task": "6.1"
+  },
+  {
+    "q": "A custom defect classifier and a ready-made vision API are both proposed. Which comparison should determine whether custom training is justified?",
+    "o": [
+      "Accuracy on the firm’s defect categories, labeled-data cost and ongoing maintenance",
+      "Whether the team can avoid defining false positives",
+      "Accuracy on the vendor’s unrelated demonstration dataset alone",
+      "The highest theoretical GPU count without a test"
+    ],
+    "a": 0,
+    "e": "Domain-specific accuracy must justify the extra labeling, validation and lifecycle work. Evaluate both on a representative sample against a shared business metric.",
+    "domain": "ai",
+    "task": "3.2"
+  },
+  {
+    "q": "Which managed relational product should be evaluated when write scaling and cross-region consistency exceed a traditional single primary?",
+    "o": [
+      "Bigtable",
+      "BigQuery",
+      "Cloud SQL",
+      "Cloud Storage",
+      "Spanner"
+    ],
+    "a": 4,
+    "e": "Spanner. Provides distributed relational transactions and strong consistency, with multi-region configurations for appropriate workloads.",
+    "domain": "data",
+    "task": "2.2"
+  },
+  {
+    "q": "What kind of system can plan a sequence of authorized tool calls while pausing for a human decision?",
+    "o": [
+      "Predictive model",
+      "Data quality review",
+      "Generative model",
+      "Deterministic rule",
+      "Agent with scoped tools"
+    ],
+    "a": 4,
+    "e": "Agent with scoped tools. A goal-directed system can plan and call tools. Its authority and approval boundary must match business policy.",
+    "domain": "ai",
+    "task": "3.1"
+  },
+  {
+    "q": "One parcel event is delivered twice with the same stable event ID. The dashboard should count deliveries. Which two design decisions keep that metric meaningful?",
+    "o": [
+      "Use the latest ingestion time as a new business identifier for every replay",
+      "Count all deliveries to the message subscriber as separate parcels",
+      "Define the distinct business event and its identifier",
+      "Discard every late event regardless of the agreed reporting window",
+      "Handle duplicate deliveries before counting eligible events"
+    ],
+    "a": [
+      2,
+      4
+    ],
+    "e": "Message delivery attempts and business events have different grains. A stable ID and a defined deduplication/window policy preserve the intended measure.",
+    "domain": "data",
+    "task": "2.3"
+  },
+  {
+    "q": "The business wants to join cleaned streaming results to several years of operating history with SQL. What engine fits?",
+    "o": [
+      "Looker",
+      "Dataflow",
+      "Pub/Sub",
+      "BigQuery"
+    ],
+    "a": 3,
+    "e": "BigQuery. Stores queryable analytical results and can support dashboards over recent and historical data.",
+    "domain": "data",
+    "task": "2.3"
+  },
+  {
+    "q": "A partner must implement a protocol without licensing a particular vendor’s software. What helps meet that requirement?",
+    "o": [
+      "Change adoption",
+      "Open source",
+      "Elasticity",
+      "Agility",
+      "Open standard"
+    ],
+    "a": 4,
+    "e": "Open standard. A published interface or format lets independent implementations interoperate when they implement it correctly.",
+    "domain": "transformation",
+    "task": "1.1"
+  },
+  {
+    "q": "A small unit of code should execute when a storage event arrives. Which function model fits?",
+    "o": [
+      "AlloyDB Omni",
+      "Cloud Run functions",
+      "Cloud Run",
+      "Google Kubernetes Engine",
+      "Compute Engine"
+    ],
+    "a": 1,
+    "e": "Cloud Run functions. Provides a managed function model for tasks triggered by supported events or HTTP requests.",
+    "domain": "infrastructure",
+    "task": "4.2"
+  },
+  {
+    "q": "Which offering combines Mandiant incident intelligence, Google visibility and other threat sources?",
+    "o": [
+      "Google Threat Intelligence",
+      "Google Security Operations",
+      "Model Armor",
+      "Security Command Center",
+      "Compliance evidence"
+    ],
+    "a": 0,
+    "e": "Google Threat Intelligence. Combines threat knowledge from sources including Google visibility, Mandiant and VirusTotal to inform defenses.",
+    "domain": "security",
+    "task": "5.2"
+  },
+  {
+    "q": "An employee sees another region’s customer data despite having no business need. Which property is affected?",
+    "o": [
+      "Authentication",
+      "Confidentiality",
+      "Integrity",
+      "Authorization",
+      "Availability"
+    ],
+    "a": 1,
+    "e": "Confidentiality. Only approved parties can read protected information. Check grants, exposure and data handling.",
+    "domain": "security",
+    "task": "5.1"
+  },
+  {
+    "q": "Which two examples protect different states of the same confidential document?",
+    "o": [
+      "A shorter retention policy without encryption",
+      "TLS while the client transfers the document",
+      "A dashboard showing its owner",
+      "A DNS alias for its web endpoint",
+      "Encryption at rest in persistent storage"
+    ],
+    "a": [
+      1,
+      4
+    ],
+    "e": "Transport and at-rest controls protect different exposures. Additional measures are needed for authorized access and for data in use.",
+    "domain": "security",
+    "task": "5.1"
+  },
+  {
+    "q": "Two teams report identical row counts after a data exchange, but total revenue differs by 20%. Which two checks are most relevant?",
+    "o": [
+      "Whether the destination uses the same physical partition count",
+      "Whether both exports were written in the same serialization format",
+      "Whether amounts and currency conversions use the same definitions",
+      "Whether refunds and duplicates were handled consistently",
+      "Whether the source and destination queries have identical execution times"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Matching row counts do not guarantee consistent financial definitions or treatment of adjustments. Compare grain, units and transformation rules.",
+    "domain": "data",
+    "task": "2.1"
+  },
+  {
+    "q": "What characteristic of a library permits independent inspection and modification under the applicable license?",
+    "o": [
+      "Open source",
+      "Elasticity",
+      "Open standard",
+      "Agility",
+      "Change adoption"
+    ],
+    "a": 0,
+    "e": "Open source. A software license grants rights to inspect, use and redistribute source under its terms. Check the actual license and dependencies.",
+    "domain": "transformation",
+    "task": "1.1"
+  },
+  {
+    "q": "Which decision restricts an identified service account to one storage bucket?",
+    "o": [
+      "Availability",
+      "Authorization",
+      "Confidentiality",
+      "Integrity",
+      "Authentication"
+    ],
+    "a": 1,
+    "e": "Authorization. Determines which actions an identified caller can perform on a resource.",
+    "domain": "security",
+    "task": "5.1"
+  },
+  {
+    "q": "Which outcome is most directly represented by cutting the idea-to-pilot cycle from 30 days to two?",
+    "o": [
+      "Open standard",
+      "Agility",
+      "Elasticity",
+      "Open source",
+      "Change adoption"
+    ],
+    "a": 1,
+    "e": "Agility. Shorter provisioning and feedback cycles let a team test a change sooner. Measure time to deliver a usable result.",
+    "domain": "transformation",
+    "task": "1.1"
+  },
+  {
+    "q": "Which service model lets developers deploy application code while a provider maintains its managed runtime?",
+    "o": [
+      "Latency",
+      "Hybrid cloud",
+      "Multicloud",
+      "Multi-zone deployment",
+      "Managed platform"
+    ],
+    "a": 4,
+    "e": "Managed platform. The provider operates more of the runtime stack, while the customer still owns application behavior, configuration and access.",
+    "domain": "transformation",
+    "task": "1.2"
+  },
+  {
+    "q": "The analytics team needs a churn baseline from its BigQuery tables using SQL. What should it evaluate?",
+    "o": [
+      "AI Hypercomputer",
+      "Gemini Enterprise Agent Platform",
+      "AutoML",
+      "Pre-trained API",
+      "BigQuery ML"
+    ],
+    "a": 4,
+    "e": "BigQuery ML. Uses SQL to create and evaluate supported models near data in BigQuery.",
+    "domain": "ai",
+    "task": "3.2"
+  },
+  {
+    "q": "A model scores 96% overall but the evaluation set excludes a newly served region. Which two actions best support a rollout decision?",
+    "o": [
+      "Change the score threshold without measuring labels",
+      "Collect representative regional examples and outcomes",
+      "Compare regional error patterns against the business impact and baseline",
+      "Report the overall percentage as proof for every region",
+      "Evaluate only the high-confidence predictions from the existing population"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "The new population may differ. Representative evaluation and the cost of errors are both needed to decide whether to deploy.",
+    "domain": "ai",
+    "task": "3.1"
+  },
+  {
+    "q": "A company rehosts a VM this quarter and redesigns its busiest component next quarter. How should the roadmap record the decisions?",
+    "o": [
+      "Refactor now, then retire the entire application",
+      "Replatform and refactor mean the same change",
+      "Rehost now, then refactor the selected component",
+      "Retain throughout because the application name is unchanged"
+    ],
+    "a": 2,
+    "e": "A workload’s strategy can change over time. The first step preserves the stack, while the later change alters the software design.",
+    "domain": "infrastructure",
+    "task": "4.1"
+  },
+  {
+    "q": "Which document specifies a customer credit when a service commitment is missed?",
+    "o": [
+      "Service level agreement",
+      "Service level indicator",
+      "Error budget",
+      "Service level objective"
+    ],
+    "a": 0,
+    "e": "Service level agreement. A customer agreement specifies a service commitment and any contractual consequences.",
+    "domain": "operations",
+    "task": "6.2"
+  },
+  {
+    "q": "A regulated plant needs a compatible PostgreSQL engine deployed on its own servers. Which Google offering should it assess?",
+    "o": [
+      "Cloud Run functions",
+      "Cloud Run",
+      "AlloyDB Omni",
+      "Compute Engine",
+      "Google Kubernetes Engine"
+    ],
+    "a": 2,
+    "e": "AlloyDB Omni. Provides an AlloyDB-compatible PostgreSQL engine deployable outside the Google Cloud managed service, including supported on-premises environments.",
+    "domain": "infrastructure",
+    "task": "4.2"
+  },
+  {
+    "q": "A restore rehearsal measures how soon users can resume service. What property does this address?",
+    "o": [
+      "Confidentiality",
+      "Authorization",
+      "Availability",
+      "Authentication",
+      "Integrity"
+    ],
+    "a": 2,
+    "e": "Availability. A service remains usable at the level its users require. Verify the full dependency path.",
+    "domain": "security",
+    "task": "5.1"
+  },
+  {
+    "q": "Which source can feed monthly chargeback queries grouped by a team label?",
+    "o": [
+      "Billing export",
+      "Spot VMs",
+      "Resource quota",
+      "Budget alert",
+      "Total cost of ownership"
+    ],
+    "a": 0,
+    "e": "Billing export. Detailed billing data can be analyzed by service, project or label to attribute spend and investigate variance.",
+    "domain": "operations",
+    "task": "6.1"
+  },
+  {
+    "q": "A client makes 20 sequential calls. Each adds 40 ms of round-trip delay before any processing. What is the approximate latency contribution of those round trips?",
+    "o": [
+      "40 ms",
+      "800 ms",
+      "2,000 ms",
+      "80 ms"
+    ],
+    "a": 1,
+    "e": "Sequential delays add. Twenty times 40 ms is 800 ms even on a high-bandwidth connection.",
+    "domain": "transformation",
+    "task": "1.2"
+  },
+  {
+    "q": "A chatbot’s configured filter removes sensitive numbers from output. Which two controls remain necessary for an agent with account-record tools?",
+    "o": [
+      "Give every user the same unrestricted retrieval token",
+      "Assume masking proves the correct record was retrieved",
+      "Restrict the tool identity and enforce record-level access",
+      "Allow the model to define its own authorization policy per request",
+      "Audit tool calls and require approval for consequential actions"
+    ],
+    "a": [
+      2,
+      4
+    ],
+    "e": "Screening protects the content path. Tool and data access must enforce the business boundary even if output is screened.",
+    "domain": "security",
+    "task": "5.2"
+  },
+  {
+    "q": "A store observes a customer purchase directly. How should it classify the source of the resulting record?",
+    "o": [
+      "Data lake",
+      "First-party data",
+      "Data governance",
+      "Second-party data",
+      "Data warehouse"
+    ],
+    "a": 1,
+    "e": "First-party data. An organization collects data directly from its own interactions or operations.",
+    "domain": "data",
+    "task": "2.1"
+  },
+  {
+    "q": "A team needs to keep PostgreSQL transaction semantics while removing routine database maintenance. Which evidence should it verify before selecting a managed engine?",
+    "o": [
+      "Whether the target accepts JSON files as objects",
+      "Whether the target can serve as a BI presentation layer",
+      "Extension compatibility, availability requirements and migration downtime",
+      "Whether the target can replace a message broker"
+    ],
+    "a": 2,
+    "e": "Engine compatibility and operational constraints govern a transactional migration. Managed operation reduces some maintenance and does not guarantee application compatibility.",
+    "domain": "data",
+    "task": "2.2"
+  },
+  {
+    "q": "Which BI product can expose governed BigQuery measures to non-SQL users?",
+    "o": [
+      "Dataflow",
+      "BigQuery",
+      "Pub/Sub",
+      "Looker"
+    ],
+    "a": 3,
+    "e": "Looker. A shared semantic model and governed metrics let teams explore consistent business definitions and dashboards.",
+    "domain": "data",
+    "task": "2.3"
+  },
+  {
+    "q": "A compatible database is moved to Cloud SQL so the provider manages patching. Which strategy is this?",
+    "o": [
+      "Rehost",
+      "Retain",
+      "Refactor",
+      "Retire",
+      "Replatform"
+    ],
+    "a": 4,
+    "e": "Replatform. Moves a workload onto a managed or improved platform with limited application changes.",
+    "domain": "infrastructure",
+    "task": "4.1"
+  },
+  {
+    "q": "A travel service needs new itinerary prose assembled from approved destination facts. Which model class fits?",
+    "o": [
+      "Predictive model",
+      "Data quality review",
+      "Deterministic rule",
+      "Generative model",
+      "Agent with scoped tools"
+    ],
+    "a": 3,
+    "e": "Generative model. Produces new text or other content. Ground factual responses in suitable evidence and evaluate output quality.",
+    "domain": "ai",
+    "task": "3.1"
+  },
+  {
+    "q": "Which platform can manage an agent that retrieves business records and requests approval for a tool call?",
+    "o": [
+      "AI Hypercomputer",
+      "Gemini Enterprise Agent Platform",
+      "BigQuery ML",
+      "AutoML",
+      "Pre-trained API"
+    ],
+    "a": 1,
+    "e": "Gemini Enterprise Agent Platform. Supports building and managing agents with tools, deployment and governance. Define execution identity and approval needs.",
+    "domain": "ai",
+    "task": "3.2"
+  },
+  {
+    "q": "A procurement policy requires operating workloads on two independent public cloud providers. What architecture does it describe?",
+    "o": [
+      "Multi-zone deployment",
+      "Latency",
+      "Managed platform",
+      "Multicloud",
+      "Hybrid cloud"
+    ],
+    "a": 3,
+    "e": "Multicloud. Uses more than one public cloud provider. Governance, skills and data transfer can become more complex.",
+    "domain": "transformation",
+    "task": "1.2"
+  },
+  {
+    "q": "Which Google service can apply reusable controls to partner-facing APIs without copying their backend?",
+    "o": [
+      "API quota",
+      "API contract",
+      "Apigee API Management",
+      "Developer portal"
+    ],
+    "a": 2,
+    "e": "Apigee API Management. Manages API proxies, policies, analytics and API products, including support for monetization designs.",
+    "domain": "infrastructure",
+    "task": "4.3"
+  },
+  {
+    "q": "Regulatory approval for a move is pending and the workload must stay onsite this quarter. What decision should the plan record?",
+    "o": [
+      "Rehost",
+      "Replatform",
+      "Refactor",
+      "Retain",
+      "Retire"
+    ],
+    "a": 3,
+    "e": "Retain. Leaves a workload in place for a documented reason and review date.",
+    "domain": "infrastructure",
+    "task": "4.1"
+  },
+  {
+    "q": "Which type of model can classify invoices using previously labeled examples?",
+    "o": [
+      "Data quality review",
+      "Generative model",
+      "Deterministic rule",
+      "Predictive model",
+      "Agent with scoped tools"
+    ],
+    "a": 3,
+    "e": "Predictive model. Learns a relationship from historical examples to predict a label or value, requiring validation on representative data.",
+    "domain": "ai",
+    "task": "3.1"
+  },
+  {
+    "q": "A contractual rule requires the same result for every input at a known cutoff. What fits?",
+    "o": [
+      "Deterministic rule",
+      "Agent with scoped tools",
+      "Data quality review",
+      "Predictive model",
+      "Generative model"
+    ],
+    "a": 0,
+    "e": "Deterministic rule. A known requirement can be implemented with explicit logic and tested at the decision boundary.",
+    "domain": "ai",
+    "task": "3.1"
+  },
+  {
+    "q": "A migration team delivered the platform, but nobody owns adapting the operating process. What should leaders address?",
+    "o": [
+      "Open source",
+      "Open standard",
+      "Change adoption",
+      "Elasticity",
+      "Agility"
+    ],
+    "a": 2,
+    "e": "Change adoption. Training, incentives, ownership and process redesign determine whether staff use the new capability.",
+    "domain": "transformation",
+    "task": "1.1"
+  },
+  {
+    "q": "A partner API starts returning prices in cents using the same numeric field previously documented as dollars. Which review should have caught this?",
+    "o": [
+      "Monthly request quota only",
+      "Storage durability only",
+      "Contract compatibility and versioning",
+      "Availability-zone placement only"
+    ],
+    "a": 2,
+    "e": "Changing the unit silently changes the meaning for all existing callers even if the response still passes a type check.",
+    "domain": "infrastructure",
+    "task": "4.3"
+  },
+  {
+    "q": "Which deployment pattern specifically addresses a single-zone failure?",
+    "o": [
+      "Multi-zone deployment",
+      "Multicloud",
+      "Hybrid cloud",
+      "Managed platform",
+      "Latency"
+    ],
+    "a": 0,
+    "e": "Multi-zone deployment. Distributes resources across failure domains within one region. Check whether each dependency tolerates the loss of a zone.",
+    "domain": "transformation",
+    "task": "1.2"
+  },
+  {
+    "q": "Over a comparable year, one option costs 70,000 for infrastructure plus 40,000 for operations. Another costs 84,000 in cloud charges plus 12,000 for operations. Which has lower modeled TCO?",
+    "o": [
+      "The cloud option by 14,000",
+      "The first option by 14,000",
+      "They have the same TCO",
+      "The cloud option by 26,000"
+    ],
+    "a": 0,
+    "e": "The totals are 110,000 and 96,000. Include any omitted migration or exit costs before finalizing a real business case.",
+    "domain": "operations",
+    "task": "6.1"
+  },
+  {
+    "q": "Which two requirements make GKE a stronger fit than a managed request-only container service for a given application?",
+    "o": [
+      "All code was written in a common programming language",
+      "The service sometimes receives HTTPS traffic",
+      "An existing Kubernetes operator must reconcile custom resources",
+      "The development team uses source control",
+      "The release process must use Kubernetes-specific controllers"
+    ],
+    "a": [
+      2,
+      4
+    ],
+    "e": "Operators and Kubernetes controller dependencies directly require Kubernetes capabilities. Language, source control and HTTP traffic alone do not.",
+    "domain": "infrastructure",
+    "task": "4.2"
+  }
+]

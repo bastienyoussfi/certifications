@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which observation supports calculating interface bits per second from two samples?",
+    "o": [
+      "Flow records",
+      "Synthetic probe",
+      "Central event logs",
+      "SNMP counters"
+    ],
+    "a": 3,
+    "e": "SNMP counters. Poll interface octets and errors at known intervals. Compute rates from deltas and account for resets or wraps. SNMPv3 supports authenticated and encrypted management.",
+    "task": "3.2",
+    "domain": "operations"
+  },
+  {
+    "q": "The operator wants the top source-destination pairs during the spike. Which evidence fits?",
+    "o": [
+      "SNMP counters",
+      "Synthetic probe",
+      "Central event logs",
+      "Flow records"
+    ],
+    "a": 3,
+    "e": "Flow records. Summarize conversations by endpoints, protocol, ports and volume to identify dominant traffic without retaining full payloads.",
+    "task": "3.2",
+    "domain": "operations"
+  },
+  {
+    "q": "Where should the operator look for a timestamped power-cycle event?",
+    "o": [
+      "Synthetic probe",
+      "Flow records",
+      "Central event logs",
+      "SNMP counters"
+    ],
+    "a": 2,
+    "e": "Central event logs. Collect timestamped device events such as link changes or restarts in one place and correlate them across systems.",
+    "task": "3.2",
+    "domain": "operations"
+  }
+]

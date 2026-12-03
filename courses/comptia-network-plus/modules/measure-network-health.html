@@ -1,0 +1,29 @@
+<h2 id="task-3-2">Choose telemetry that answers a specific operational question</h2>
+<p>For a byte counter, calculate bits per second as eight times the byte delta divided by elapsed seconds. A reboot or wrap invalidates a naive subtraction. Flow data can identify heavy conversations, while a synthetic check tests the service experience from a particular location.</p>
+<h3>In the transcript</h3>
+<p>In the SNMP lesson, a manager requests specific variables from a device. Version 3 can protect management traffic with authentication and encryption.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A port graph rises each day at noon. Someone asks which application caused the spike and whether the switch restarted. Can one utilization graph answer all three questions?</p>
+<details><summary>Check your reasoning</summary><p>Use interface counter deltas for volume, flow summaries for traffic distribution and timestamped logs for events. Normalize clocks and check sampling interval and counter resets. A baseline from the same time of week makes an alert easier to interpret.</p></details>
+<p><a href="https://www.youtube.com/watch?v=We5MkaEJOs0&amp;t=0s">SNMP · video start</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/snmp-n10-009/">Read the instructor’s transcript</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>SNMP counters</dt><dd>Poll interface octets and errors at known intervals. Compute rates from deltas and account for resets or wraps. SNMPv3 supports authenticated and encrypted management.</dd>
+<dt>Flow records</dt><dd>Summarize conversations by endpoints, protocol, ports and volume to identify dominant traffic without retaining full payloads.</dd>
+<dt>Central event logs</dt><dd>Collect timestamped device events such as link changes or restarts in one place and correlate them across systems.</dd>
+<dt>Synthetic probe</dt><dd>Run a repeatable service check from a known vantage point to measure user-facing reachability or response time.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-2-1">Build a baseline from representative busy and quiet intervals.</li>
+<li id="skill-3-2-2">Choose counters, traps, flow summaries, event logs or packet evidence for the question.</li>
+<li id="skill-3-2-3">Compare a point-in-time device poll with an independent end-to-end availability test.</li>
+<li id="skill-3-2-4">Map monitoring, configuration and performance alerts to named owners.</li>
+</ol>
+<p><a href="https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652#page=10">Official objectives for this lesson</a></p>
+<details><summary>Videos and transcripts for objective 3.2</summary><ul>
+<li><a href="https://www.youtube.com/watch?v=We5MkaEJOs0&amp;t=0s">SNMP</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/snmp-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=ieqSi5Aicxc&amp;t=0s">Logs and Monitoring</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/logs-and-monitoring-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=zIX_SzezCi0&amp;t=0s">Network Solutions</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/network-solutions-n10-009/">Read transcript</a></li>
+</ul></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/monitoring-signals">Choose a signal and route an alert</a></p>

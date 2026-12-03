@@ -1,0 +1,25 @@
+<h2 id="task-1-2">Select and configure a model</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A curator wants short labels from photographed objects. A text-only deployment produces fluent descriptions when given only filenames. What should the team change first?</p>
+<details><summary>Check your reasoning</summary><p>Use a deployment that accepts image input and send the actual photograph with the instruction. A filename can suggest a plausible answer without giving the model any pixels. Test with two different exhibits that have the same generic filename.</p></details>
+<p><a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=567s">Watch the source lesson at 9:27</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Input modality</dt><dd>Match required inputs and outputs to the model and deployed API. A vision-capable input model can accept both instructions and pixels.</dd>
+<dt>Context window</dt><dd>Budget space for instructions, source material, history and the response. Retrieve relevant passages when a full collection will exceed the limit.</dd>
+<dt>Temperature</dt><dd>Where supported, sampling temperature influences variation in token selection. Evaluate consistency on repeated prompts.</dd>
+<dt>Maximum output tokens</dt><dd>Set a response budget appropriate to the task. Inspect completion status for truncation and test long inputs separately.</dd>
+<dt>Regional deployment scope</dt><dd>Check the processing geography, model availability and permitted deployment type against residency requirements.</dd>
+<dt>Provisioned throughput</dt><dd>Reserve supported capacity for a predictable workload when sustained demand and cost justify the commitment.</dd>
+<dt>Next-token prediction</dt><dd>The model estimates a distribution for the next token, adds the selected token and repeats. Attention relates positions in the available context.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>A transformer generates a sequence by scoring possible next tokens using the preceding context. Attention lets the model weight relationships among those tokens. Fluent output still needs evidence from the exhibit record.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-2-1">Given two plausible next tokens after “Children under five enter”, explain how the preceding text affects token probabilities and why plausibility cannot establish museum policy. <a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=567s">Watch 9:27</a></li>
+<li id="skill-1-2-2">Compare a text-only model with an image-capable model on two photos with identical filenames. State which input the winning deployment needs. <a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=673s">Watch 11:13</a></li>
+<li id="skill-1-2-3">For a region-limited exhibit guide, inspect deployment availability, throughput, output length and supported sampling settings. Define a repeatable playground test. <a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=773s">Watch 12:53</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901#identify-ai-model-components-and-configurations">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-generative-ai-leader/modules/select-a-model-family">Choose a model family by the deliverable</a></p>

@@ -1,0 +1,133 @@
+{
+  "label": "Professional Data Engineer",
+  "published": "2026-12-02",
+  "summary": "Plan a Professional Data Engineer study cycle around ingestion contracts, repeatable backfills and critical workload isolation.",
+  "introduction": "Follow a fleet event from intake to a governed dashboard. Test late arrivals, repeated writes and capacity choices using the same evidence an on-call engineer would inspect.",
+  "startingPoint": "Choose an unfamiliar objective, try its worked decision before opening the answer, then follow the source link to compare reasoning.",
+  "schedule": "Google’s standard exam allows 120 minutes for 40–50 multiple-choice and multiple-select questions. Each local practice paper has 50 scored questions in 120 minutes.",
+  "resources": "YouTube lists two English caption tracks. Direct caption downloads were rate-limited during review, so we transcribed the complete English audio independently. All 29 chapters contain speech, from the opening through the final spoken cue at 3:02:58. Each time in the map opens a passage for that objective.",
+  "review": "Group missed items by objective. Rework the case under a changed constraint before sitting the second independent paper.",
+  "practiceIntro": "Work out which event to count, which partition to replace and which stage is holding a query in a queue.",
+  "steps": [
+    {
+      "module": "transform-event-streams",
+      "title": "Handle late readings and enrich text without changing its grain",
+      "body": "Trace three readings through an event-time window and compare the deduplicated output with the source ledger."
+    },
+    {
+      "module": "replay-a-partition",
+      "title": "Make an Airflow backfill repeatable",
+      "body": "Run the same backfill twice and check the target day and its two neighbors."
+    },
+    {
+      "module": "isolate-critical-queries",
+      "title": "Protect a critical query from competing jobs",
+      "body": "Compare waiting time with execution time and confirm the project actually uses its intended reservation."
+    }
+  ],
+  "cases": [
+    {
+      "module": "transform-event-streams",
+      "topic": "Handle late readings and enrich text without changing its grain",
+      "question": "An hour closes at 11:00 with a six-minute correction period. A reading from 10:58 arrives at 11:04 and its duplicate arrives at 11:05. How many times does it count?",
+      "options": [
+        "Once in the 10:00 hour",
+        "Twice in the 11:00 hour",
+        "Zero times because both deliveries came after 11:00"
+      ],
+      "answer": 0,
+      "reason": "The event is timely under the correction policy and both deliveries have one stable identifier.",
+      "variant": "If the first delivery were at 11:08, apply the documented late-data policy and reconcile it separately.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "replay-a-partition",
+      "topic": "Make an Airflow backfill repeatable",
+      "question": "A June 4 partition contains 16 units. The corrected full input totals 19. What state should two successful replacement runs leave?",
+      "options": [
+        "35 units",
+        "19 units",
+        "38 units"
+      ],
+      "answer": 1,
+      "reason": "Each run replaces the same bounded interval with its recomputed contents.",
+      "variant": "If the input contains an adjustment rather than a full snapshot, define an event key and merge its change once.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "isolate-critical-queries",
+      "topic": "Protect a critical query from competing jobs",
+      "question": "A job waits 72 seconds and executes in 6 during an overnight export. Which evidence would best test a contention hypothesis?",
+      "options": [
+        "The number of dashboards in the catalog",
+        "The source table’s age",
+        "Reservation assignments, queue time and slot usage during the overlap"
+      ],
+      "answer": 2,
+      "reason": "Most of the observed delay precedes execution. Check whether the two workloads share constrained capacity.",
+      "variant": "If queues are empty and bytes scanned double, inspect filters and the query plan instead.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-02",
+    "reviewed": "2026-12-02",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "Professional Data Engineer exam format and domain weights",
+    "summary": "Google’s standard exam allows 120 minutes for 40–50 multiple-choice and multiple-select questions. Each local practice paper has 50 scored questions in 120 minutes.",
+    "heading": "Apply the Professional Data Engineer objectives",
+    "intro": "Follow a fleet event from intake to a governed dashboard. Test late arrivals, repeated writes and capacity choices using the same evidence an on-call engineer would inspect.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "What is the Professional Data Engineer exam format?",
+        "answer": "Google’s standard exam allows 120 minutes for 40–50 multiple-choice and multiple-select questions. Each local practice paper has 50 scored questions in 120 minutes.",
+        "sourceLabel": "Provider exam details",
+        "url": "https://cloud.google.com/learn/certification/data-engineer"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the Professional Data Engineer domains weighted?",
+        "answer": "Google’s approximate weights are 22% design, 25% ingestion and processing, 20% storage, 15% analytical use and 18% operations. Each local paper allocates 11, 12, 10, 8 and 9 scored questions respectively.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf"
+      }
+    ],
+    "steps": [
+      {
+        "module": "transform-event-streams",
+        "heading": "Handle late readings and enrich text without changing its grain",
+        "body": "Trace three readings through an event-time window and compare the deduplicated output with the source ledger."
+      },
+      {
+        "module": "replay-a-partition",
+        "heading": "Make an Airflow backfill repeatable",
+        "body": "Run the same backfill twice and check the target day and its two neighbors."
+      },
+      {
+        "module": "isolate-critical-queries",
+        "heading": "Protect a critical query from competing jobs",
+        "body": "Compare waiting time with execution time and confirm the project actually uses its intended reservation."
+      }
+    ],
+    "worked": {
+      "title": "Handle late readings and enrich text without changing its grain",
+      "prompt": "An hour closes at 11:00 with a six-minute correction period. A reading from 10:58 arrives at 11:04 and its duplicate arrives at 11:05. How many times does it count?",
+      "answer": "The event is timely under the correction policy and both deliveries have one stable identifier."
+    }
+  }
+}

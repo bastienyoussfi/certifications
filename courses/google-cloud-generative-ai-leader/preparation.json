@@ -1,0 +1,133 @@
+{
+  "label": "Google Cloud Generative AI Leader",
+  "published": "2026-12-02",
+  "summary": "Prepare for Google Cloud Generative AI Leader through three worked decisions, offline practice and a timed review.",
+  "introduction": "Follow a service organization choosing a model, connecting the right information, testing the quality of answers and deciding whether a pilot is worth expanding.",
+  "startingPoint": "Try a decision in an unfamiliar domain. Check the worked case, then use its timestamp to investigate the deciding constraint.",
+  "schedule": "Google’s standard exam allows 90 minutes for 50–60 multiple-choice questions. Each independent practice paper uses 50 scored, single-answer questions and the same 90-minute time limit.",
+  "resources": "The complete English automatic caption track has 12,131 timed cues across the 8:15:36 recording, from its introduction through its closing words. The map uses the speaker’s explanations and the official guide’s terminology. The cases, labs and questions are original practice material.",
+  "review": "Group missed items by objective. Rework the decision under a changed constraint before attempting the second paper.",
+  "practiceIntro": "Work through these Google Cloud Generative AI Leader scenarios, then change one assumption and check whether your decision still holds.",
+  "steps": [
+    {
+      "module": "audit-pilot-data",
+      "title": "Check whether a pilot dataset represents the people it will serve",
+      "body": "Compare the pilot sample to the intended deployment population."
+    },
+    {
+      "module": "ground-and-sample",
+      "title": "Select the source before tuning generation",
+      "body": "Assign a source owner and freshness requirement to each type of question."
+    },
+    {
+      "module": "measure-pilot-value",
+      "title": "Decide whether a pilot is ready to scale",
+      "body": "Include both human review and tool cost when evaluating a rollout."
+    }
+  ],
+  "cases": [
+    {
+      "module": "audit-pilot-data",
+      "topic": "Check whether a pilot dataset represents the people it will serve",
+      "question": "One group accounts for a tenth of a pilot but half the expected traffic. Its acceptance rate is lower. What should the sponsor do?",
+      "options": [
+        "Treat the simple pilot average as the expected outcome",
+        "Exclude this group from reporting",
+        "Estimate outcomes using the expected mix and collect additional cases"
+      ],
+      "answer": 2,
+      "reason": "The pilot underrepresents the lower-performing group. Reweighting gives a first estimate, and more cases reduce sampling uncertainty.",
+      "variant": "If deployment is restricted to the original population, state that scope explicitly.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "ground-and-sample",
+      "topic": "Select the source before tuning generation",
+      "question": "A sales assistant must cite a customer-specific discount negotiated yesterday. How should the team supply the fact?",
+      "options": [
+        "Retrieve the current agreement within the caller’s authorized scope",
+        "Use a higher temperature",
+        "Use any public price index"
+      ],
+      "answer": 0,
+      "reason": "The private agreement contains the actual discount. Freshness, permission and evidence matter at retrieval time.",
+      "variant": "Use current public evidence for a public list price and keep the customer-specific adjustment private.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "measure-pilot-value",
+      "topic": "Decide whether a pilot is ready to scale",
+      "question": "A team saves 12 hours of work at $25 per hour and spends $180 on the pilot. What is the net measured benefit?",
+      "options": [
+        "$120",
+        "$300",
+        "$480"
+      ],
+      "answer": 0,
+      "reason": "Labor savings are $300 before costs. Subtract the $180 pilot cost to get $120.",
+      "variant": "Additional correction time worth $150 would change this pilot to a $30 net cost.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-02",
+    "reviewed": "2026-12-02",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "Google Cloud Generative AI Leader exam format and domain weights",
+    "summary": "Google’s standard exam allows 90 minutes for 50–60 multiple-choice questions. Each independent practice paper uses 50 scored, single-answer questions and the same 90-minute time limit.",
+    "heading": "Apply the Google Cloud Generative AI Leader objectives",
+    "intro": "Follow a service organization choosing a model, connecting the right information, testing the quality of answers and deciding whether a pilot is worth expanding.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is the Google Cloud Generative AI Leader exam?",
+        "answer": "Google’s standard exam allows 90 minutes for 50–60 multiple-choice questions. Each independent practice paper uses 50 scored, single-answer questions and the same 90-minute time limit.",
+        "sourceLabel": "Provider exam details",
+        "url": "https://cloud.google.com/learn/certification/generative-ai-leader"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the Google Cloud Generative AI Leader domains weighted?",
+        "answer": "The guide assigns Fundamentals of generative AI 30%, Google Cloud’s generative AI offerings 35%, Techniques to improve generative AI model output 20%, Business strategies for a successful generative AI solution 15%. Each local paper allocates 15, 18, 10, 7 scored questions across these domains in that order.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf"
+      }
+    ],
+    "steps": [
+      {
+        "module": "audit-pilot-data",
+        "heading": "Check whether a pilot dataset represents the people it will serve",
+        "body": "Compare the pilot sample to the intended deployment population."
+      },
+      {
+        "module": "ground-and-sample",
+        "heading": "Select the source before tuning generation",
+        "body": "Assign a source owner and freshness requirement to each type of question."
+      },
+      {
+        "module": "measure-pilot-value",
+        "heading": "Decide whether a pilot is ready to scale",
+        "body": "Include both human review and tool cost when evaluating a rollout."
+      }
+    ],
+    "worked": {
+      "title": "Check whether a pilot dataset represents the people it will serve",
+      "prompt": "One group accounts for a tenth of a pilot but half the expected traffic. Its acceptance rate is lower. What should the sponsor do?",
+      "answer": "The pilot underrepresents the lower-performing group. Reweighting gives a first estimate, and more cases reduce sampling uncertainty."
+    }
+  }
+}

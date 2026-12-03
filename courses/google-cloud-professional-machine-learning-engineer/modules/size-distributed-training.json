@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What strategy can shard a model whose parameters cannot fit on one device?",
+    "o": [
+      "Matched hardware benchmark",
+      "Model parallelism",
+      "Data parallelism",
+      "Input pipeline profiling"
+    ],
+    "a": 1,
+    "e": "Model parallelism. Partition layers or tensors across devices when model state is too large for one device. Measure communication overhead.",
+    "domain": "training",
+    "task": "3.3"
+  },
+  {
+    "q": "GPUs spend half their time waiting for decoded tensors. What should be measured first?",
+    "o": [
+      "Input pipeline profiling",
+      "Data parallelism",
+      "Matched hardware benchmark",
+      "Model parallelism"
+    ],
+    "a": 0,
+    "e": "Input pipeline profiling. Measure read, decode, host transfer and accelerator wait time before buying compute. Repair the measured bottleneck.",
+    "domain": "training",
+    "task": "3.3"
+  },
+  {
+    "q": "Which strategy splits training examples while keeping full model replicas?",
+    "o": [
+      "Model parallelism",
+      "Matched hardware benchmark",
+      "Input pipeline profiling",
+      "Data parallelism"
+    ],
+    "a": 3,
+    "e": "Data parallelism. Replicate a model across devices, split minibatches, then aggregate updates. Communication and input supply limit scaling.",
+    "domain": "training",
+    "task": "3.3"
+  }
+]

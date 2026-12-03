@@ -1,0 +1,25 @@
+<h2 id="task-1-1">Trace a query through Snowflake’s architecture</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Finance suspends its warehouse before month-end. Marketing still queries the same sales table from another warehouse. Where did the data live, and which work stopped?</p>
+<details><summary>Check your reasoning</summary><p>Table data persists in the storage layer. Each running warehouse supplies independent compute. Cloud services coordinate metadata, authorization and optimization. Suspending finance compute stops its processing and discards its local data cache. Marketing can still query accessible table data with its own compute.</p></details>
+<p><a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=212s">Watch the source lesson at 3:32</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Database storage</dt><dd>Persist compressed table data independently of individual warehouse lifecycles.</dd>
+<dt>Virtual warehouse compute</dt><dd>Supply independent resources for query execution and loading. Several warehouses can access the same stored data.</dd>
+<dt>Cloud services</dt><dd>Coordinate authentication, metadata, optimization and other platform services.</dd>
+<dt>Enterprise Edition</dt><dd>Evaluate features such as multi-cluster compute and extended Time Travel against edition and object support.</dd>
+<dt>Business Critical Edition</dt><dd>Evaluate enhanced protection requirements such as Tri-Secret Secure and applicable regulated-data features with the vendor.</dd>
+<dt>Virtual Private Snowflake</dt><dd>Evaluate an isolated Snowflake environment for customers whose isolation requirement exceeds the other editions.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Compare an edition requirement with a capacity requirement. Enterprise supports features such as multi-cluster warehouses, while workload sizing controls the resources for a query. An edition upgrade alone does not give a running query a larger warehouse.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-1-1">Trace a committed table to durable compressed storage after compute suspends. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=212s">Watch 3:32</a></li>
+<li id="skill-1-1-2">Assign reporting and loading to separate warehouses while keeping one source table. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=288s">Watch 4:48</a></li>
+<li id="skill-1-1-3">Identify who authenticates a session and optimizes a statement before execution. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=314s">Watch 5:14</a></li>
+<li id="skill-1-1-4">Compare Standard, Enterprise, Business Critical and VPS against explicit control and isolation requirements. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=380s">Watch 6:20</a></li>
+</ol>
+<p><a href="https://publish-p93462-e887935.adobeaemcloud.com/content/dam/snowpro-sg/SnowProCoreStudyGuideC03.pdf#page=6">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/workspace-boundaries">Configure a workspace for its workloads</a></p>

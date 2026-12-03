@@ -1,0 +1,23 @@
+<h2 id="task-1-3">Operate Sentinel workspaces and retention tiers</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A responder can read incident evidence but cannot assign the case. At the same time, a workbook stops returning records older than a month. The supervisor proposes making the responder a workspace administrator. Would that address both issues?</p>
+<details><summary>Check your reasoning</summary><p>Check the incident permissions at the intended scope. Sentinel Responder is a starting point for incident management. Separately check the table, query interval, data tier and retention. Higher privileges cannot restore expired records or make a historical query work against the wrong tier.</p></details>
+<p><a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=1583s">Watch the source lesson at 26:23</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Sentinel Responder</dt><dd>Use an incident-management role for updating incidents. Scope assignments to the intended workspace and check effective portal access.</dd>
+<dt>Retention and tier configuration</dt><dd>Define where table data is queryable and for how long. Investigate table-specific settings and collection dates before assuming an empty interval means no events.</dd>
+<dt>Workbooks</dt><dd>Use query-backed visualizations to summarize operational data. Validate the selected workspace, parameter bindings and underlying read access.</dd>
+<dt>SOC optimization</dt><dd>Review recommendations against detection dependencies, coverage gaps and ingestion cost. Validate the impact before implementing a change.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Review the workbook’s parameters using a time window with known records. Compare raw query output to the display. If a cost recommendation proposes moving data, list the scheduled detections that require low-latency access before making a decision.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-3-1">An analyst must assign and close incidents but cannot administer analytics rules. Choose the starting role. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=1583s">Watch 26:23</a><details><summary>Check your answer</summary><p>Evaluate Sentinel Responder at the smallest applicable scope. Check effective assignments and Defender portal permissions in the deployed experience.</p></details></li>
+<li id="skill-1-3-2">Keep recent telemetry interactive and a longer history for investigation. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=1620s">Watch 27:00</a> · <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=1695s">Continue at 28:15</a><details><summary>Check your answer</summary><p>Select appropriate analytics and data-lake retention by table and policy. Confirm which store a query uses and verify the retention window of Defender XDR hunting data independently.</p></details></li>
+<li id="skill-1-3-3">The SOC needs a read-only dashboard of incidents by owner. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=1775s">Watch 29:35</a><details><summary>Check your answer</summary><p>Install or save a suitable workbook, verify the workspace and time parameters, and ensure the reader can query the source. Editing the display does not change detection rules.</p></details></li>
+<li id="skill-1-3-4">A connector is producing costly data with low detection use. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=1794s">Watch 29:54</a><details><summary>Check your answer</summary><p>Review the SOC optimization recommendation and the affected rules and workbooks. Estimate the detection impact before approving a collection change.</p></details></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200#configure-the-microsoft-sentinel-siem-and-platform">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-security-compliance-and-identity-fundamentals/modules/triage-sentinel-incidents">Move from collected events to a reviewed response</a></p>

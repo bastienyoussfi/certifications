@@ -1,0 +1,23 @@
+<h2 id="task-5-1">Choose a recovery point and validate a clone</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A user updated the wrong region’s sales rows this morning. Production has received legitimate changes since then. What recovery path can preserve both the old rows and the valid new work?</p>
+<details><summary>Check your reasoning</summary><p>Within Time Travel retention, inspect the table before the bad statement or create a historical clone for comparison. Identify the affected keys and reconcile only those rows. Fail-safe is a provider-managed last resort for eligible data. Regional continuity requires planned replication and a promotion procedure.</p></details>
+<p><a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=11549s">Watch the source lesson at 3:12:29</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Time Travel</dt><dd>Query eligible historical states or restore dropped objects within the effective retention window.</dd>
+<dt>Zero-copy clone</dt><dd>Create an independent object referencing existing data initially, with divergence on later changes.</dd>
+<dt>Fail-safe</dt><dd>For eligible permanent data, Snowflake may attempt recovery after Time Travel under its documented terms. Customers cannot query it directly.</dd>
+<dt>Replication and failover</dt><dd>Maintain eligible secondary objects in another account and promote according to a tested continuity plan.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>A zero-copy clone initially references existing storage. Later writes can create divergent data and cost. Validate totals and confirm which dependent objects and access grants are relevant. Promoting a replica simply to reverse a local update could introduce unnecessary data loss.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-1-1">Query a retained historical state or UNDROP an eligible object before retention expires. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=11549s">Watch 3:12:29</a></li>
+<li id="skill-5-1-2">Identify which table types have Fail-safe and when provider-assisted recovery may be appropriate. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=11650s">Watch 3:14:10</a></li>
+<li id="skill-5-1-3">Predict initial and subsequent storage behavior for a zero-copy clone and test its independence. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=11691s">Watch 3:14:51</a></li>
+<li id="skill-5-1-4">Compare cross-region replication and failover with controlled read access through sharing. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=11782s">Watch 3:16:22</a></li>
+</ol>
+<p><a href="https://publish-p93462-e887935.adobeaemcloud.com/content/dam/snowpro-sg/SnowProCoreStudyGuideC03.pdf#page=11">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/repair-stage">Diagnose the first failing Fabric item</a></p>

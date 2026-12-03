@@ -1,0 +1,24 @@
+<h2 id="task-3-4">Check who bears the cost of model errors</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A triage assistant meets a 94% overall accuracy target. A smaller language group waits longer because urgent tickets are often marked routine. What should a release review examine?</p>
+<details><summary>Check your reasoning</summary><p>Measure false negatives for urgent cases separately by language, with counts and uncertainty. Investigate representation and label quality, assign a human reviewer for uncertain cases and retest after mitigation. A citation and a human override also make individual cases reviewable.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=17284s">Watch the source lesson at 4:48:04</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Provide inspectable evidence</dt><dd>Show source passages and uncertainty in an appropriate form so a reviewer can check claims.</dd>
+<dt>Evaluate subgroup error rates</dt><dd>Compare appropriate error metrics on representative slices. Include denominators and investigate sampling or label differences.</dd>
+<dt>Record accountable overrides</dt><dd>Assign a reviewer with authority, capture reasons and route uncertain or consequential cases before action.</dd>
+<dt>Rebalance and reevaluate the evaluation set</dt><dd>Check coverage and label consistency. Add representative cases and repeat comparisons on a held-out set before claiming improvement.</dd>
+</dl>
+<h3>Compare missed urgent requests</h3>
+<p>Group L has 2 misses in 100 urgent requests. Group M has 4 in 20. The combined 6/120 rate is 5%; it hides a 20% miss rate in M. Inspect M&#x27;s labels and collect more cases before changing the workflow.</p>
+<h3>Apply it on AWS</h3>
+<p>A Bedrock model evaluation can help compare a fixed set of cases. Keep the reviewed labels and sample counts so a human can inspect disagreements. A reviewer who receives only aggregate accuracy cannot decide whether a threshold is appropriate for a small group.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-4-1">Show the source evidence, limitations and a route for challenging the output. Verify the cited clause supports the actual claim. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=17284s">Watch 4:48:04</a></li>
+<li id="skill-3-4-2">Compare rates of missed urgent cases across languages, including group counts. Investigate labels and retest proposed fixes. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=17678s">Watch 4:54:38</a></li>
+<li id="skill-3-4-3">Record policy approval and human overrides, with a reviewer empowered to intervene. Test the handoff on an uncertain case. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=18024s">Watch 5:00:24</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain3.html">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-ai-practitioner/modules/explaining-decisions">Make a prediction understandable to its reviewer</a></p>

@@ -1,0 +1,25 @@
+<h2 id="task-2-4">Negotiate and verify an EtherChannel</h2>
+<p>The EtherChannel lesson explains why two LACP passive partners never initiate a bundle.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Both ends of a two-link EtherChannel are configured LACP passive and no bundle forms. What change enables negotiation?</p>
+<details><summary>Check your reasoning</summary><p>Set at least one endpoint to LACP active and confirm member speed, trunk or access settings and channel type are compatible. Inspect the port-channel summary to confirm both physical links are bundled.</p></details>
+<p><a href="https://www.youtube.com/watch?v=xuo69Joy_Nc&amp;t=1239s">Jeremy’s IT Lab · 20:39</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/46">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>LACP active</dt><dd>Initiates LACP negotiation and can form a bundle with an active or passive peer.</dd>
+<dt>LACP passive</dt><dd>Responds to received LACP messages. Two passive peers will never initiate the exchange.</dd>
+<dt>Layer 3 port-channel</dt><dd>The routed bundle carries its IP configuration on the logical interface.</dd>
+<dt>Member consistency</dt><dd>Incompatible settings such as switchport mode can keep a physical member suspended.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-4-1">Choose active/passive modes and compatible member settings, then verify bundled flags with show etherchannel summary.</li>
+<li id="skill-2-4-2">Put a VLAN trunk on a Layer 2 port-channel and the IP address on a routed port-channel. Check logical and member interfaces separately.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=2">Official objectives for this lesson</a></p>
+<h3>Interpret the bundle summary</h3>
+<p>An IOS switch has grouped two trunk links using LACP. Read the summary flags against the legend.</p>
+<pre><code>Group  Port-channel  Protocol  Ports
+5      Po5(SU)       LACP      Gi1/0/1(P) Gi1/0/2(s)</code></pre>
+<p>Here S identifies a Layer 2 bundle and U indicates that the logical channel is in use. Member P is bundled, while lowercase s is suspended. Check mode and VLAN consistency on the second member and its peer.</p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/draw-the-topology">Draw the path between racks and the path out of the campus</a></p>

@@ -1,0 +1,23 @@
+<h2 id="task-5-1">Pay for compute when the workload uses it</h2>
+<p>Compare cost per successful completed job under the required deadline. For a daily 20-minute job, idle hours can dominate the bill. For consecutive jobs, cluster startup and repeated initialization can dominate instead. Keep durable results outside disposable compute.</p>
+<h3>In the recording</h3>
+<p>Keep Spark data in Cloud Storage and delete short-lived clusters between runs. Keep a cluster running for steady interactive work.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An extraction job runs for 25 minutes each night and keeps its output in object storage. Analysts also run interactive transformations throughout business hours. How should you evaluate cluster lifetime?</p>
+<details><summary>Check your reasoning</summary><p>Separate the two demand profiles. A job-scoped cluster can eliminate long idle intervals if startup fits the batch deadline. Interactive use may justify a persistent warm environment. Measure end-to-end delay, minimum capacity and cost per successful run.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FDkIgFUi1y8&amp;t=9300s">Cert Espresso · 2:35:00</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Ephemeral cluster</dt><dd>Create compute for a bounded job and release it after durable output is written. Include startup time in the service target.</dd>
+<dt>Persistent cluster</dt><dd>Keep a warm environment for sustained demand or a strict start-latency target. Monitor idle resources.</dd>
+<dt>Capacity baseline</dt><dd>Reserve or provision enough capacity for the measured critical load and validate the limit under peak conditions.</dd>
+<dt>Lifecycle policy</dt><dd>Transition or expire stored objects according to retention and access needs independently of compute lifetime.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-1-1">Estimate cost per successful job including startup.</li>
+<li id="skill-5-1-2">Size the minimum available capacity for critical work.</li>
+<li id="skill-5-1-3">Compare a warm and job-based Spark cluster against the deadline.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-data-practitioner/modules/retain-and-expire">Choose retention and expiration at the correct boundary</a></p>

@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which join keeps an event without a station match?",
+    "o": [
+      "Union by name",
+      "Composite-key join",
+      "Schema inspection",
+      "Left outer join"
+    ],
+    "a": 3,
+    "e": "Left outer join. Preserve every left row and use nulls for missing right-side attributes. Audit unmatched keys and compare row counts after the join.",
+    "domain": "dataframes",
+    "task": "3.2"
+  },
+  {
+    "q": "A catalog uses (line, station) as its key. Which join design should use both fields?",
+    "o": [
+      "Bounded result inspection",
+      "Union by name",
+      "Left outer join",
+      "Composite-key join"
+    ],
+    "a": 3,
+    "e": "Composite-key join. Join on every field defining the relationship when a single field is not unique. Check row cardinality on both sides before aggregating.",
+    "domain": "dataframes",
+    "task": "3.2"
+  },
+  {
+    "q": "Which operation stacks rows safely when columns have matching names but different positions?",
+    "o": [
+      "Left outer join",
+      "Schema inspection",
+      "Union by name",
+      "Composite-key join"
+    ],
+    "a": 2,
+    "e": "Union by name. Align compatible columns by their names when combining records vertically. Understand missing-column behavior and explicit type conversions.",
+    "domain": "dataframes",
+    "task": "3.2"
+  }
+]

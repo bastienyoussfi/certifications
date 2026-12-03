@@ -1,0 +1,224 @@
+{
+  "id": "databricks-associate-developer-apache-spark",
+  "catalogOrder": 18,
+  "title": "Databricks Certified Associate Developer for Apache Spark",
+  "shortTitle": "Associate Developer for Apache Spark",
+  "pageTitle": "Databricks Certified Associate Developer for Apache Spark guide and practice exams",
+  "provider": "Databricks",
+  "logo": "databricks",
+  "type": "Certification prep",
+  "level": "Associate",
+  "version": "October 8, 2026 exam guide",
+  "reviewed": "2026-12-03",
+  "description": "Study PySpark execution, SQL, joins, Structured Streaming, Spark Connect and pandas UDFs with 12 lessons, two local Spark labs and two 45-question practice exams.",
+  "socialImage": {
+    "path": "/assets/databricks-spark-developer-associate-social.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Databricks Spark Developer Associate certification study guide"
+  },
+  "domains": {
+    "architecture": "Spark architecture and components",
+    "sql": "Spark SQL",
+    "dataframes": "DataFrame and Dataset APIs",
+    "tuning": "Troubleshooting and tuning",
+    "streaming": "Structured Streaming",
+    "connect": "Spark Connect and deployment",
+    "pandas": "pandas API on Spark"
+  },
+  "sources": [
+    {
+      "official": true,
+      "title": "Spark Developer Associate official exam guide",
+      "url": "https://www.databricks.com/sites/default/files/2026-10/databricks-certified-associate-developer-apache-spark-exam-guide-august-2026.pdf"
+    },
+    {
+      "title": "Spark Developer Associate exam details",
+      "url": "https://www.databricks.com/learn/certification/apache-spark-developer-associate"
+    },
+    {
+      "title": "Cert Espresso · full Spark Developer Associate course",
+      "url": "https://www.youtube.com/watch?v=UW_pL0qpIoE"
+    },
+    {
+      "title": "Cert Espresso · course chapter index",
+      "url": "https://certespresso.com/dbspark/"
+    },
+    {
+      "title": "Apache Spark · dropDuplicatesWithinWatermark",
+      "url": "https://spark.apache.org/docs/4.0.1/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.dropDuplicatesWithinWatermark.html"
+    },
+    {
+      "title": "Apache Spark · Arrow and pandas UDFs",
+      "url": "https://spark.apache.org/docs/4.0.1/api/python/tutorial/sql/arrow_pandas.html"
+    },
+    {
+      "title": "Apache Spark · memory and garbage collection",
+      "url": "https://spark.apache.org/docs/4.0.1/tuning.html"
+    },
+    {
+      "title": "Apache Spark · SQL data sources and save modes",
+      "url": "https://spark.apache.org/docs/4.0.1/sql-data-sources-load-save-functions.html"
+    }
+  ],
+  "transcriptReview": {
+    "recording": "https://www.youtube.com/watch?v=UW_pL0qpIoE",
+    "anchor": "recording-map",
+    "edition": "Databricks dates the current exam and guide to October 8, 2026. Its 32 published objectives span seven sections. The study map groups them into 12 worked lessons. Each exercise links to its spoken explanation in the full Cert Espresso course."
+  },
+  "modules": [
+    {
+      "id": "exam-field-guide",
+      "title": "Spark Developer Associate objective and recording map",
+      "description": "Trace the Spark Developer Associate objectives to lesson cases, transcript passages, quizzes, local labs and both timed papers.",
+      "domain": "architecture",
+      "group": "Exam orientation"
+    },
+    {
+      "id": "place-work-in-a-spark-application",
+      "title": "Place work in a Spark application",
+      "description": "Explain where a query is planned, where partitions are processed and when persistence pays off.",
+      "domain": "architecture",
+      "group": "Spark architecture and components",
+      "objectives": [
+        "1.1"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=UW_pL0qpIoE&t=224s"
+    },
+    {
+      "id": "trace-jobs-stages-and-shuffles",
+      "title": "Trace jobs, stages and shuffles",
+      "description": "Predict when work starts and locate the boundaries that move data between partitions.",
+      "domain": "architecture",
+      "group": "Spark architecture and components",
+      "objectives": [
+        "1.2"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=UW_pL0qpIoE&t=1460s"
+    },
+    {
+      "id": "read-files-and-jdbc-sources",
+      "title": "Read and write files and JDBC sources",
+      "description": "Choose schemas, source options and save modes that preserve the input and output contracts.",
+      "domain": "sql",
+      "group": "Spark SQL",
+      "objectives": [
+        "2.1"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=UW_pL0qpIoE&t=2580s"
+    },
+    {
+      "id": "choose-table-or-temporary-view",
+      "title": "Choose a table or a temporary view",
+      "description": "Distinguish session-local SQL names from persistent tables and deliberate physical layout.",
+      "domain": "sql",
+      "group": "Spark SQL",
+      "objectives": [
+        "2.2"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=UW_pL0qpIoE&t=3092s"
+    },
+    {
+      "id": "clean-and-aggregate-dataframes",
+      "title": "Clean and aggregate DataFrames",
+      "description": "Preserve row grain through projections, array expansion, deduplication and grouped metrics.",
+      "domain": "dataframes",
+      "group": "DataFrame and Dataset APIs",
+      "objectives": [
+        "3.1"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=UW_pL0qpIoE&t=3838s"
+    },
+    {
+      "id": "preserve-grain-in-joins",
+      "title": "Preserve grain when combining DataFrames",
+      "description": "Interpret join cardinality, null behavior and schema alignment before inspecting or writing results.",
+      "domain": "dataframes",
+      "group": "DataFrame and Dataset APIs",
+      "objectives": [
+        "3.2"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=UW_pL0qpIoE&t=5344s"
+    },
+    {
+      "id": "choose-udfs-and-broadcasts",
+      "title": "Choose UDFs, shared variables and join strategies",
+      "description": "Decide what executes per row, what is distributed once and where keyed state persists.",
+      "domain": "dataframes",
+      "group": "DataFrame and Dataset APIs",
+      "objectives": [
+        "3.3"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=UW_pL0qpIoE&t=5696s"
+    },
+    {
+      "id": "diagnose-spark-stages",
+      "title": "Diagnose Spark stages before tuning",
+      "description": "Read the physical plan, stage metrics and logs to distinguish skew, underutilization and memory pressure.",
+      "domain": "tuning",
+      "group": "Troubleshooting and tuning",
+      "objectives": [
+        "4.1"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=UW_pL0qpIoE&t=6531s"
+    },
+    {
+      "id": "recover-a-streaming-query",
+      "title": "Recover a Structured Streaming query",
+      "description": "Choose source, sink, output mode and checkpoint based on the delivery contract.",
+      "domain": "streaming",
+      "group": "Structured Streaming",
+      "objectives": [
+        "5.1"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=UW_pL0qpIoE&t=7261s"
+    },
+    {
+      "id": "bound-streaming-deduplication",
+      "title": "Bound deduplication with event time",
+      "description": "Predict which duplicates and late records a stateful streaming query can recognize.",
+      "domain": "streaming",
+      "group": "Structured Streaming",
+      "objectives": [
+        "5.2"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=UW_pL0qpIoE&t=7629s"
+    },
+    {
+      "id": "separate-spark-client-and-driver",
+      "title": "Separate Spark Connect from deployment mode",
+      "description": "Locate the client, driver and executors and decide which objects may cross the boundary.",
+      "domain": "connect",
+      "group": "Spark Connect and deployment",
+      "objectives": [
+        "6.1"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=UW_pL0qpIoE&t=8472s"
+    },
+    {
+      "id": "choose-pandas-and-vectorized-udfs",
+      "title": "Choose pandas API on Spark or a vectorized UDF",
+      "description": "Preserve distributed execution while using pandas-style operations and batch-oriented Python functions.",
+      "domain": "pandas",
+      "group": "pandas API on Spark",
+      "objectives": [
+        "7.1"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=UW_pL0qpIoE&t=8820s"
+    }
+  ],
+  "exams": [
+    {
+      "id": "build-a-ticket-data-job",
+      "title": "Spark Developer Associate · Build a ticket data job",
+      "description": "Choose transformations, table operations, streaming semantics and deployment modes for batch and incremental jobs.",
+      "minutes": 90
+    },
+    {
+      "id": "diagnose-a-spark-workload",
+      "title": "Spark Developer Associate · Diagnose a Spark workload",
+      "description": "Interpret plans, input boundaries, joins, state and output contracts across seven exam sections.",
+      "minutes": 90
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<h2 id="task-3-1">Check safety and factual support separately</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A service returns a polite answer with a citation. The cited warranty excludes the repair the answer promises. A content filter allowed the response. Which check is missing?</p>
+<details><summary>Check your reasoning</summary><p>Check the factual claim against the retrieved clause. Content screening addresses prohibited categories; contextual grounding tests whether the evidence supports this answer. If evidence is insufficient, abstain or ask for clarification. Treat retrieved material as untrusted data and enforce permissions outside the model.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=14360s">Watch the source lesson at 3:59:20</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Screen incoming content</dt><dd>Evaluate requests against policy before expensive inference and route blocked or uncertain cases to the configured handling path.</dd>
+<dt>Screen outgoing content</dt><dd>Check generated responses before delivery and define a safe fallback when output violates policy.</dd>
+<dt>Verify contextual grounding</dt><dd>Compare answer claims with authorized reference passages and check relevance to the question; abstain when support is missing.</dd>
+<dt>Isolate untrusted context and restrict tools</dt><dd>Mark external content as data, enforce independent tool permissions and validate actions at the service. Layer these controls with screening.</dd>
+</dl>
+<h3>Distinguish a citation from support</h3>
+<p>A retrieved clause says that standard repairs are covered for one year. A draft says accidental damage is covered for two years and cites that clause. Verify scope and duration separately. Show the qualified statement, request another source or abstain when the evidence is silent.</p>
+<h3>Apply it on AWS</h3>
+<p>Amazon Bedrock Guardrails can apply content filters and contextual grounding checks to appropriate workloads. Combine the guardrail decision with source access checks and independent business validation. If a streamed application requires pre-delivery filtering, buffer the content being checked before showing it.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-1-1">Apply input checks before inference. Define how a blocked request is handled and record an appropriate policy event. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=14360s">Watch 3:59:20</a></li>
+<li id="skill-3-1-2">Apply output checks before streaming sensitive content to the client. Provide a clear fallback when the result is blocked. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=14480s">Watch 4:01:20</a></li>
+<li id="skill-3-1-3">Compare material claims against authorized passages and let the application abstain when evidence is insufficient. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=14871s">Watch 4:07:51</a></li>
+<li id="skill-3-1-4">Place identity controls, guardrails, schema validation and human approval at their respective boundaries. Test each independently. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=14625s">Watch 4:03:45</a></li>
+<li id="skill-3-1-5">Flag untrusted retrieved content for screening and limit its influence on tools. Review suspicious events with safe, labeled test fixtures. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=15120s">Watch 4:12:00</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain3.html">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-ai-practitioner/modules/responsible-ai">Find uneven model performance before release</a></p>

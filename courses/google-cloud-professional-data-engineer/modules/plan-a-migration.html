@@ -1,0 +1,22 @@
+<h2 id="task-1-4">Fit the transfer to the volume and cutover window</h2>
+<p>For decimal units, transfer time in seconds is bytes × 8 ÷ effective bits per second. A 3 TB seed on a measured 200 Mbit/s link takes roughly 33 hours before interruptions. Allow for change growth during the seed, verify the replica and plan a short final synchronization.</p>
+<h3>In the recording</h3>
+<p>Estimate how long 400 TB would take over a 1 Gbps connection, then distinguish a bulk transfer from a live database migration.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A depot must move 120 TB of archives and an order database that remains writable. Can one bulk copy meet both needs?</p>
+<details><summary>Check your reasoning</summary><p>At 1 Gbit/s the archive takes about eleven days even before overhead. Plan the initial transfer against measured capacity. For the database, follow the initial snapshot with logged changes. At cutover check replication lag, reconcile counts and define who can roll back.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FDkIgFUi1y8&amp;t=1748s">Cert Espresso · 29:08</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Offline appliance</dt><dd>A bulk transfer appliance can move a large initial archive when the available link cannot meet the deadline. Account for shipping and loading time.</dd>
+<dt>Change data capture</dt><dd>Copy inserts, changes and deletes after a consistent snapshot so the target can catch up while the source stays writable.</dd>
+<dt>Scheduled file transfer</dt><dd>A managed repeated transfer suits new objects arriving in a supported source bucket with an acceptable delay.</dd>
+<dt>Reconciliation gate</dt><dd>Compare source and destination keys, counts, checksums and change positions before redirecting production readers.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-4-1">Inventory owners, volume, acceptable downtime and dependencies.</li>
+<li id="skill-1-4-2">Rehearse seeding, incremental capture, validation, cutover and rollback on a representative slice.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf#page=2">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-data-practitioner/modules/design-a-pipeline">Choose the transformation engine and its data contract</a></p>

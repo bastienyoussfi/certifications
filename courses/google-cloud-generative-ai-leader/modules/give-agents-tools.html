@@ -1,0 +1,22 @@
+<h2 id="task-2-5">Give an agent the smallest tool needed for the task</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A field assistant must transcribe a voice note, read an invoice and check stock. It sometimes proposes a stock adjustment when the user requested a lookup. How should the team design its tools?</p>
+<details><summary>Check your reasoning</summary><p>Use speech recognition for audio and a document extraction API for invoice fields. Expose a read-only function for stock lookup, validate its parameters and enforce permissions in the backend. A write needs a separately approved action. Prototype prompts in Google AI Studio and use Agent Studio when designing a managed tool-using workflow.</p></details>
+<p><a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=14520s">Watch the source lesson at 4:02:00</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Use a typed business function</dt><dd>The model proposes a function and arguments; the application validates and executes a permitted action. Return structured results and handle errors.</dd>
+<dt>Use a domain-specific AI API</dt><dd>Choose a prebuilt service for a defined input and transformation, such as Speech-to-Text or Document AI, and verify its output.</dd>
+<dt>Use a governed data store</dt><dd>Connect authorized records through a retrieval tool with identity, freshness and scope controls. It supplies evidence for the answer.</dd>
+<dt>Choose Agent Studio</dt><dd>Use an agent-building environment when the goal includes tools and managed workflows. Google AI Studio is useful for exploring model behavior and prompts.</dd>
+</dl>
+<h3>Match tools to the data</h3>
+<p>Use Speech-to-Text to transcribe a voice message, Translation for a language change and Document AI for structured invoice fields. A read-only Cloud Run service can expose current inventory. Pass the caller&#x27;s authority through the workflow and validate every parameter before using it.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-5-1">Match extensions, functions, data stores and plugins to an external action or information need. Verify where credentials and validation belong. <a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=14520s">Watch 4:02:00</a></li>
+<li id="skill-2-5-2">Map storage to Cloud Storage or databases and an HTTP tool to Cloud Run or an event function. Choose a specialized API for speech recognition or synthesis, text or document translation, document extraction, image or video analysis, or language analysis. Check supported APIs in the Google Cloud API Library. <a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=14739s">Watch 4:05:39</a></li>
+<li id="skill-2-5-3">Use Google AI Studio for model and prompt experiments. Evaluate Agent Studio when the requirement expands into a governed tool-using workflow. <a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=15551s">Watch 4:19:11</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-digital-leader/modules/govern-partner-apis">Publish a partner API as a managed product</a></p>

@@ -1,0 +1,22 @@
+<h2 id="task-2-3">Promote a tested pipeline without losing its place</h2>
+<p>Separate orchestration from the work it schedules. A DAG can sequence a SQL transform, a quality check and a publication without carrying the data itself. Promote a pinned artifact and keep environment bindings outside it so the same tested logic reaches production.</p>
+<h3>In the recording</h3>
+<p>Version pipeline code, test each change and promote a successful build between Airflow environments.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A workflow succeeds in development but writes a production-shaped table during testing. The same code must run in two environments. How should the team release it?</p>
+<details><summary>Check your reasoning</summary><p>Parameterize destinations and identities, test on isolated fixtures and promote the same versioned artifact. Record which version produced each batch. Advance the processing checkpoint only after the output is durable.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FDkIgFUi1y8&amp;t=4147s">Cert Espresso · 1:09:07</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Integration test</dt><dd>Run a representative input through the real interfaces in an isolated environment and compare the resulting rows and schema.</dd>
+<dt>Immutable artifact</dt><dd>Promote the tested package by version or digest so production uses the build that passed review.</dd>
+<dt>Orchestration dependency</dt><dd>Represent the relationship between tasks explicitly so publication waits for both load and validation to succeed.</dd>
+<dt>Environment-specific binding</dt><dd>Resolve runtime projects, connections, identities and destinations from the target environment.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-3-1">Sketch the Composer DAG or Workflows dependencies and failure paths.</li>
+<li id="skill-2-3-2">Build once, test with fixtures, deploy by version and rehearse rollback.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf#page=2">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-data-practitioner/modules/observe-the-pipeline">Schedule work, trace a growing backlog and recover from retries</a></p>

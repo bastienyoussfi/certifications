@@ -1,0 +1,44 @@
+[
+  {
+    "q": "Which block storage choice addresses a zonal failure?",
+    "o": [
+      "Managed instance group",
+      "Regional replicated disk",
+      "Spot VM",
+      "GKE Autopilot",
+      "Cloud Run service"
+    ],
+    "a": 1,
+    "e": "Regional replicated disk. A supported regional disk keeps copies in two zones. Recovery still needs compute capacity and an application failover procedure.",
+    "domain": "implementation",
+    "task": "2.1"
+  },
+  {
+    "q": "A fleet must replace failed VMs from a common template. What should own it?",
+    "o": [
+      "Regional replicated disk",
+      "Spot VM",
+      "GKE Autopilot",
+      "Managed instance group",
+      "Cloud Run service"
+    ],
+    "a": 3,
+    "e": "Managed instance group. A template defines replaceable VMs. Health checks, an autoscaler and a regional placement policy can support a stateless tier.",
+    "domain": "implementation",
+    "task": "2.1"
+  },
+  {
+    "q": "A team needs Kubernetes APIs and wants the platform to manage its nodes. What fits?",
+    "o": [
+      "Cloud Run service",
+      "Regional replicated disk",
+      "GKE Autopilot",
+      "Spot VM",
+      "Managed instance group"
+    ],
+    "a": 2,
+    "e": "GKE Autopilot. Kubernetes manifests control workloads while Google handles node provisioning. Set realistic Pod requests.",
+    "domain": "implementation",
+    "task": "2.1"
+  }
+]

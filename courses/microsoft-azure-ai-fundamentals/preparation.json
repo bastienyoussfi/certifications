@@ -1,0 +1,133 @@
+{
+  "label": "AI-901",
+  "published": "2026-12-03",
+  "summary": "Prepare for AI-901 through three worked decisions, offline practice and a timed review.",
+  "introduction": "Build a visitor information service for a museum. Work through who reviews its answers, how visitors can speak or send an exhibit photo, and how staff turn delivery documents into records.",
+  "startingPoint": "Try a decision in an unfamiliar domain. Check the worked case, then use its timestamp to investigate the deciding constraint.",
+  "schedule": "Microsoft allows 45 minutes for AI-901. Each local paper uses 50 original single-answer and multiple-response questions in 45 minutes. The practice result counts correct answers. Microsoft reports a scaled exam score.",
+  "resources": "The publisher’s complete English caption track contains 1,119 timed passages in the 1:14:13 recording. The chapter index runs through the closing practice session. Each skill exercise links to its spoken explanation. Cases, lab data and assessment questions are original.",
+  "review": "Group missed items by objective. Rework the decision under a changed constraint before attempting the second paper.",
+  "practiceIntro": "Work through these AI-901 scenarios, then change one assumption and check whether your decision still holds.",
+  "steps": [
+    {
+      "module": "audit-a-visitor-assistant",
+      "title": "Audit a visitor assistant",
+      "body": "Measure errors by visitor group, then choose a person who can pause the rollout."
+    },
+    {
+      "module": "connect-models-and-agents",
+      "title": "Connect a Foundry model and a single agent",
+      "body": "Trace a visitor message through its deployment and then through a versioned agent."
+    },
+    {
+      "module": "extract-evidence-from-media",
+      "title": "Extract evidence from forms and media",
+      "body": "Test a missing field, a failed analysis and a result that needs human review."
+    }
+  ],
+  "cases": [
+    {
+      "module": "audit-a-visitor-assistant",
+      "topic": "Audit a visitor assistant",
+      "question": "Speech commands fail 12 times in 50 trials for one group and 8 times in 200 for another. What should the owner investigate?",
+      "options": [
+        "The difference in error rates under comparable conditions",
+        "The total number of successful requests alone",
+        "The length of the system prompt alone"
+      ],
+      "answer": 0,
+      "reason": "The error rates are 24% and 4%. Check sample composition, recording conditions and the affected user journey.",
+      "variant": "Repeat the evaluation with the same microphones and balanced background noise.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "connect-models-and-agents",
+      "topic": "Connect a Foundry model and a single agent",
+      "question": "Two visitors ask follow-up questions about different exhibits. What belongs to each visitor session?",
+      "options": [
+        "A new project endpoint",
+        "A separate conversation identifier",
+        "A new model deployment"
+      ],
+      "answer": 1,
+      "reason": "Conversation history can carry an earlier exhibit reference. Associate the conversation with the correct authenticated session.",
+      "variant": "For a one-turn anonymous kiosk, determine whether any history needs to be retained.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "extract-evidence-from-media",
+      "topic": "Extract evidence from forms and media",
+      "question": "An invoice contains a subtotal and tax but the extracted total is empty. What should the importer do?",
+      "options": [
+        "Post a zero total",
+        "Treat the subtotal as the total",
+        "Route the record for review"
+      ],
+      "answer": 2,
+      "reason": "An absent total is missing evidence. A review preserves the distinction between an unknown amount and a genuine zero.",
+      "variant": "If the total is present, reconcile it with the currency and line amounts before posting.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-03",
+    "reviewed": "2026-12-03",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "AI-901 exam format and domain weights",
+    "summary": "Microsoft allows 45 minutes for AI-901. Each local paper uses 50 original single-answer and multiple-response questions in 45 minutes. The practice result counts correct answers. Microsoft reports a scaled exam score.",
+    "heading": "Apply the AI-901 objectives",
+    "intro": "Build a visitor information service for a museum. Work through who reviews its answers, how visitors can speak or send an exhibit photo, and how staff turn delivery documents into records.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is a AI-901 practice exam?",
+        "answer": "Microsoft allows 45 minutes for AI-901. Each local paper uses 50 original single-answer and multiple-response questions in 45 minutes. The practice result counts correct answers. Microsoft reports a scaled exam score.",
+        "sourceLabel": "Microsoft exam duration",
+        "url": "https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the AI-901 domains weighted?",
+        "answer": "Microsoft gives these ranges: Identify AI concepts and capabilities 40–45%, Implement AI solutions by using Microsoft Foundry 55–60%. Each local paper allocates 21, 29 scored questions across these domains in that order.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901"
+      }
+    ],
+    "steps": [
+      {
+        "module": "audit-a-visitor-assistant",
+        "heading": "Audit a visitor assistant",
+        "body": "Measure errors by visitor group, then choose a person who can pause the rollout."
+      },
+      {
+        "module": "connect-models-and-agents",
+        "heading": "Connect a Foundry model and a single agent",
+        "body": "Trace a visitor message through its deployment and then through a versioned agent."
+      },
+      {
+        "module": "extract-evidence-from-media",
+        "heading": "Extract evidence from forms and media",
+        "body": "Test a missing field, a failed analysis and a result that needs human review."
+      }
+    ],
+    "worked": {
+      "title": "Audit a visitor assistant",
+      "prompt": "Speech commands fail 12 times in 50 trials for one group and 8 times in 200 for another. What should the owner investigate?",
+      "answer": "The error rates are 24% and 4%. Check sample composition, recording conditions and the affected user journey."
+    }
+  }
+}

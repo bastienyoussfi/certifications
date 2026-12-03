@@ -1,0 +1,27 @@
+<h2 id="task-1-3">Trace a missing monitoring event</h2>
+<p>Diagnose empty log streams by checking the execution role and follow the agent’s configuration and connectivity.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>One workload stopped sending its logs after a role change. Other workloads still reach the same destination. What evidence should narrow the fault before editing the alarm?</p>
+<details><summary>Check your reasoning</summary><p>Follow one known test event from application to agent to destination. Check the effective execution identity, its permission for the specific stream, and the delivery error. After correcting that permission, send another event and verify its arrival independently of the notification.</p></details>
+<p><a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=1332s">Cert Espresso · 22:12</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Agent source configuration</dt><dd>The agent needs to read the intended local file or event source. Check paths, ownership and changes in file rotation.</dd>
+<dt>Writer permissions</dt><dd>A log producer requires the relevant stream operations on the correct destination. Scope any repair to that producer.</dd>
+<dt>Network reachability</dt><dd>A writer in a private subnet needs an allowed route and, when used, a correctly configured service endpoint and DNS.</dd>
+<dt>Alarm evaluation</dt><dd>An alarm can receive a valid metric and still require multiple breached evaluation periods before acting.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-3-1">Trace a benign test event from application to agent, destination, metric, alarm and notification. At each step record the expected identity, network path and evidence of delivery. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=1332s">Watch 22:12</a></li>
+<li id="skill-1-3-2">Repair only the broken dependency in a test plan. Verify a fresh event arrives and that retries and duplicates are handled before closing the incident. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=1415s">Watch 23:35</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html">Official objectives for this lesson</a></p>
+<h3>Find the last verified step</h3>
+<p>A test emits marker outage-check-17. Operators collect the following observations in order.</p>
+<pre><code>Application local file     marker present
+Agent health               running
+Regional destination       AccessDenied on CreateLogStream
+Destination stream         absent</code></pre>
+<p>An active process only proves the collector is running. Confirm the role and destination, correct the missing scoped stream permission, and repeat with a fresh marker. Investigate alarms after the marker reaches the destination.</p>
+<p>Related lesson · <a href="/courses/aws-certified-devops-engineer-professional/modules/monitoring-as-code">Automate alarms without losing the user signal</a></p>

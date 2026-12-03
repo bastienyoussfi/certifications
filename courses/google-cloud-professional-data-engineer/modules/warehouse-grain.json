@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which definition distinguishes one transaction from one order line in a fact table?",
+    "o": [
+      "Fact grain",
+      "Conformed dimension",
+      "Pre-aggregation",
+      "Denormalization"
+    ],
+    "a": 0,
+    "e": "Fact grain. Write down the event represented by one row. Validate its unique key before joining or aggregating.",
+    "task": "3.2",
+    "domain": "store"
+  },
+  {
+    "q": "What transformation prevents two child collections multiplying each other in an order-level summary?",
+    "o": [
+      "Denormalization",
+      "Fact grain",
+      "Pre-aggregation",
+      "Conformed dimension"
+    ],
+    "a": 2,
+    "e": "Pre-aggregation. Roll each child table up to the join key before combining independent one-to-many relationships.",
+    "task": "3.2",
+    "domain": "store"
+  },
+  {
+    "q": "Which shared structure should allow sales and returns to use the same product hierarchy?",
+    "o": [
+      "Denormalization",
+      "Conformed dimension",
+      "Fact grain",
+      "Pre-aggregation"
+    ],
+    "a": 1,
+    "e": "Conformed dimension. Use consistent customer or product identifiers and attributes across fact tables so reports can group comparable events.",
+    "task": "3.2",
+    "domain": "store"
+  }
+]

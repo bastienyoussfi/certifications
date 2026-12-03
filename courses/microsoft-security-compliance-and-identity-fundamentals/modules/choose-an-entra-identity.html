@@ -1,0 +1,22 @@
+<h2 id="task-2-1">Choose an identity for a person, partner or workload</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An Azure job reads a key vault nightly. An engineer proposes storing her own password in the job. Meanwhile, a partner analyst needs to review a dashboard for one month. How should the identity designs differ?</p>
+<details><summary>Check your reasoning</summary><p>Use a managed identity when the job runs on a supported Azure resource and authorize it only for its lookup. Azure maintains the credential. Give the analyst a separately governed external identity and a time-bound entitlement. The job and the analyst have different owners, lifecycles and audit needs.</p></details>
+<p><a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=1087s">Watch the source lesson at 18:07</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Managed identity</dt><dd>Azure manages credentials for a workload. A system-assigned identity shares a resource&#x27;s lifecycle. A user-assigned identity is a separate resource.</dd>
+<dt>Service principal</dt><dd>A tenant-local representation of an application or service can receive permissions. A managed identity is a special service principal with credentials managed by Azure.</dd>
+<dt>External guest identity</dt><dd>Represent an external human collaborator in the resource tenant. Review access and remove it when the engagement ends.</dd>
+<dt>Hybrid identity</dt><dd>Connect an on-premises identity environment with Entra ID so staff can use a consistent identity across cloud and local resources.</dd>
+</dl>
+<h3>Choose a lifecycle before a credential</h3>
+<p>Two temporary compute jobs need separate, short-lived identities. A system-assigned identity disappears with each resource. By contrast, a user-assigned managed identity can outlive a compute replacement. Sharing one also shares its authorized access, so review the blast radius before attaching it to both jobs.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-1-1">Describe how Entra ID provides a cloud directory and sign-in for users, applications and connected resources. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=1087s">Watch 18:07</a></li>
+<li id="skill-2-1-2">Compare employees, external guests, devices and workloads. Trace an app registration to its service principal and decide when a managed identity removes credential management. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=1212s">Watch 20:12</a></li>
+<li id="skill-2-1-3">Follow one employee identity from on-premises AD DS into the cloud tenant. Document which system owns changes and how offboarding propagates. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=1329s">Watch 22:09</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-900#describe-function-and-identity-types-of-microsoft-entra-id">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-fundamentals/modules/identity-and-access">Verify identity and limit the blast radius</a></p>

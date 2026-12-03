@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A remote archive exceeds the entire month’s WAN capacity. Which initial transfer should be evaluated?",
+    "o": [
+      "Offline appliance",
+      "Scheduled file transfer",
+      "Reconciliation gate",
+      "Change data capture"
+    ],
+    "a": 0,
+    "e": "Offline appliance. A bulk transfer appliance can move a large initial archive when the available link cannot meet the deadline. Account for shipping and loading time.",
+    "task": "1.4",
+    "domain": "design"
+  },
+  {
+    "q": "Which approach carries committed deletes after the first snapshot?",
+    "o": [
+      "Reconciliation gate",
+      "Offline appliance",
+      "Scheduled file transfer",
+      "Change data capture"
+    ],
+    "a": 3,
+    "e": "Change data capture. Copy inserts, changes and deletes after a consistent snapshot so the target can catch up while the source stays writable.",
+    "task": "1.4",
+    "domain": "design"
+  },
+  {
+    "q": "Which gate determines whether a target is ready for cutover?",
+    "o": [
+      "Reconciliation gate",
+      "Scheduled file transfer",
+      "Change data capture",
+      "Offline appliance"
+    ],
+    "a": 0,
+    "e": "Reconciliation gate. Compare source and destination keys, counts, checksums and change positions before redirecting production readers.",
+    "task": "1.4",
+    "domain": "design"
+  }
+]

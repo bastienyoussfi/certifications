@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What reduces elapsed lookup time when independent reads have sufficient concurrency budget?",
+    "o": [
+      "Control concurrency and size throughput",
+      "Parallelize independent work",
+      "Measure stage latency and stream",
+      "Filter candidates early"
+    ],
+    "a": 1,
+    "e": "Parallelize independent work. Overlap calls only when one result does not depend on the other. Budget concurrency and join results with deadlines.",
+    "domain": "operations",
+    "task": "4.2"
+  },
+  {
+    "q": "Which control limits the number of active expensive generations?",
+    "o": [
+      "Measure stage latency and stream",
+      "Parallelize independent work",
+      "Filter candidates early",
+      "Control concurrency and size throughput"
+    ],
+    "a": 3,
+    "e": "Control concurrency and size throughput. Measure peak tokens and requests, queue or limit work, and size quota or capacity for the measured bottleneck.",
+    "domain": "operations",
+    "task": "4.2"
+  },
+  {
+    "q": "How can retrieval avoid ranking ineligible archived documents?",
+    "o": [
+      "Filter candidates early",
+      "Parallelize independent work",
+      "Measure stage latency and stream",
+      "Control concurrency and size throughput"
+    ],
+    "a": 0,
+    "e": "Filter candidates early. Apply correct metadata or access predicates during retrieval and tune ranking depth against measured relevance.",
+    "domain": "operations",
+    "task": "4.2"
+  }
+]

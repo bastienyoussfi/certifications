@@ -1,0 +1,25 @@
+<h2 id="task-2-3">Choose evidence and access controls for sensitive data</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A branch supervisor can see other branches’ records after receiving a sales report grant. Finance also wants an independently verifiable history of adjustments. What should the DBA change?</p>
+<details><summary>Check your reasoning</summary><p>For the first requirement, define and test row-level security against a trusted identity or context. The correct branch user should see its own rows and no other branch’s rows. For tamper evidence, evaluate ledger and external protection of trusted digests. Compliance labels and masked display values serve different requirements.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=4876s">Watch the source lesson at 1:21:16</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Row-level security</dt><dd>Apply a security policy and predicate to filter or block rows according to trusted context. Test boundaries and relevant write operations.</dd>
+<dt>Dynamic data masking</dt><dd>Limit displayed values for eligible principals while retaining the stored value. Consider inference and privilege limitations.</dd>
+<dt>SQL auditing</dt><dd>Record configured operations and their context in a protected destination. Plan scope, retention and review.</dd>
+<dt>Ledger</dt><dd>Provide cryptographic tamper evidence and verify history against independently trusted digests. Design external digest protection.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Write a test matrix for two branch identities, a permitted central role and a restricted contact column. Keep evidence about who performed an operation in an audited destination with suitable retention.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-3-1">How should a team record sensitivity without changing who can query a column? <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=4876s">Watch 1:21:16</a><details><summary>Check your answer</summary><p>Apply sensitivity classifications and review data discovery results. Add separate permissions or other enforcement when access must actually change.</p></details></li>
+<li id="skill-2-3-2">An auditor needs attributable successful and failed actions. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=4913s">Watch 1:21:53</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=4962s">Continue at 1:22:42</a><details><summary>Check your answer</summary><p>Choose SQL auditing at the required scope, approved action groups and a protected destination. Generate a known authorized test event and verify its recorded fields and retention.</p></details></li>
+<li id="skill-2-3-3">A consumer needs old and new values for changed records. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=5018s">Watch 1:23:38</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=5027s">Continue at 1:23:47</a><details><summary>Check your answer</summary><p>Evaluate CDC for captured changes and values. Change tracking identifies changed keys and operations for synchronization, commonly requiring a join for current values.</p></details></li>
+<li id="skill-2-3-4">Show limited contact information to a support role. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=5055s">Watch 1:24:15</a><details><summary>Check your answer</summary><p>Configure dynamic data masking, keep UNMASK tightly scoped and test the resulting display as that role. Restrict base access and inference opportunities separately.</p></details></li>
+<li id="skill-2-3-5">Provide evidence that financial history was not silently altered. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=5142s">Watch 1:25:42</a><details><summary>Check your answer</summary><p>Use ledger where appropriate and retain database digests under independent protection. Validate the ledger against a trusted digest during an audit.</p></details></li>
+<li id="skill-2-3-6">Two branches query the same sales table and must see only their own rows. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=5081s">Watch 1:24:41</a><details><summary>Check your answer</summary><p>Use a security policy with a row-level predicate tied to a trusted principal or context. Test two branch identities and evaluate write restrictions where needed.</p></details></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-300#implement-compliance-controls-for-sensitive-data">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/governance-controls">Apply policy, locks and cost controls</a></p>

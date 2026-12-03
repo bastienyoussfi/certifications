@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which approach avoids counting a sale twice when it has two refunds?",
+    "o": [
+      "Preaggregate and left join",
+      "Managed CTAS",
+      "Deterministic top-N ordering",
+      "Delta time travel"
+    ],
+    "a": 0,
+    "e": "Preaggregate and left join. Reduce many-side transactions to one row per business key and retain unmatched facts. Verify counts and sums at the declared grain.",
+    "domain": "queries",
+    "task": "4.2"
+  },
+  {
+    "q": "Which operation preserves duplicate rows while appending compatible datasets?",
+    "o": [
+      "Delta time travel",
+      "Preaggregate and left join",
+      "UNION ALL",
+      "Managed CTAS"
+    ],
+    "a": 2,
+    "e": "UNION ALL. Append compatible result sets while preserving duplicate rows. Use deduplication only under an explicit business rule.",
+    "domain": "queries",
+    "task": "4.2"
+  },
+  {
+    "q": "How can an analyst rerun a query against a retained historical snapshot?",
+    "o": [
+      "Deterministic top-N ordering",
+      "UNION ALL",
+      "Preaggregate and left join",
+      "Delta time travel"
+    ],
+    "a": 3,
+    "e": "Delta time travel. Query a specified retained historical version or timestamp. Ensure required data and transaction history remain available for the relevant inputs.",
+    "domain": "queries",
+    "task": "4.2"
+  }
+]

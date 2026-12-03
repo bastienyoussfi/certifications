@@ -1,0 +1,20 @@
+<h2 id="task-5-5">Choose remote-access or site-to-site IPsec</h2>
+<p>The WAN lesson compares networks joined by IPsec gateways with a remote endpoint connecting to headquarters.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Two branch gateways must protect traffic for entire LANs across a provider network. Separately, a traveling employee needs a protected connection from a laptop. Where do the tunnels terminate?</p>
+<details><summary>Check your reasoning</summary><p>Use gateway-to-gateway IPsec for the site networks and a remote-access architecture for the individual client. Define protected prefixes, credentials and routes independently for the two use cases.</p></details>
+<p><a href="https://www.youtube.com/watch?v=BW3fQgdf4-w&amp;t=1146s">Jeremy’s IT Lab · 19:06</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/106">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Site-to-site VPN</dt><dd>Gateways protect traffic between configured networks, normally without individual client tunnel software.</dd>
+<dt>Remote-access VPN</dt><dd>An individual endpoint establishes a protected connection into an organization.</dd>
+<dt>IPsec ESP</dt><dd>Can protect IP traffic with confidentiality and integrity under the negotiated security association.</dd>
+<dt>IKE</dt><dd>Negotiates and authenticates parameters for IPsec security associations.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-5-1">Draw endpoints and protected prefixes for a gateway-to-gateway IPsec service and a remote-access IPsec client.</li>
+<li id="skill-5-5-2">Distinguish IKE negotiation from protected ESP data. Identify the route toward the remote endpoint separately from traffic selected for protection.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/connect-cloud-networks">Connect private cloud networks to one another and to a branch</a></p>

@@ -1,0 +1,24 @@
+<h2 id="task-4-2">Match an optimization service to the observed workload</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A point lookup on a huge table is rare but latency-sensitive. A different dashboard repeatedly computes the same eligible aggregation. A third query has an unusually large scan. Which evidence makes each optimization worth testing?</p>
+<details><summary>Check your reasoning</summary><p>Examine search optimization for supported selective lookups. Evaluate a materialized view for a repeated eligible computation. Look at Query Acceleration Service eligibility for eligible portions of large queries. For repeated range predicates with poor pruning, inspect clustering quality and the ongoing maintenance cost of a key.</p></details>
+<p><a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=9506s">Watch the source lesson at 2:38:26</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Search optimization service</dt><dd>Create and maintain a search access path for supported selective predicates on large tables.</dd>
+<dt>Clustering key</dt><dd>Organize related values to improve pruning on recurring filter patterns when the workload justifies maintenance.</dd>
+<dt>Materialized view</dt><dd>Precompute supported results and maintain them as underlying data changes. Compare recurring read savings with write-time costs.</dd>
+<dt>Query Acceleration Service</dt><dd>Offload eligible portions of warehouse query processing to additional compute. Verify eligibility and measured benefit.</dd>
+<dt>SQL rewrite</dt><dd>Correct excessive work in the statement before paying to accelerate an inefficient or incorrect operation.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>A table updated every minute may impose substantial maintenance for a materialized view even when reads improve. Record representative latency, credit consumption and update workload before and after the change. Use representative cold and warm runs.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-2-1">Check Query Acceleration eligibility and estimate the benefit for a representative outlier. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=9506s">Watch 2:38:26</a></li>
+<li id="skill-4-2-2">Test search optimization against a supported selective lookup and its maintenance cost. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=9620s">Watch 2:40:20</a></li>
+<li id="skill-4-2-3">Evaluate clustering overlap for a repeated range predicate before adopting a key. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=2340s">Watch 39:00</a></li>
+<li id="skill-4-2-4">Confirm that a frequently reused expression is eligible for a materialized view and compare ongoing refresh cost. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=9731s">Watch 2:42:11</a></li>
+</ol>
+<p><a href="https://publish-p93462-e887935.adobeaemcloud.com/content/dam/snowpro-sg/SnowProCoreStudyGuideC03.pdf#page=10">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/tune-bottleneck">Optimize the measured bottleneck</a></p>

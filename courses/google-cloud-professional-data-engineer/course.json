@@ -1,0 +1,287 @@
+{
+  "id": "google-cloud-professional-data-engineer",
+  "catalogOrder": 1,
+  "title": "Google Cloud Professional Data Engineer",
+  "shortTitle": "Google Cloud Professional Data Engineer",
+  "pageTitle": "Google Cloud Professional Data Engineer certification study guide",
+  "provider": "Google Cloud",
+  "type": "Certification prep",
+  "level": "Professional",
+  "version": "Standard English exam guide v4.2",
+  "reviewed": "2026-12-02",
+  "description": "Prepare for Google Cloud Professional Data Engineer with 19 objective lessons, two offline pipeline labs and two timed, 50-question practice exams.",
+  "socialImage": {
+    "path": "/assets/google-cloud-professional-data-engineer-social.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Google Cloud Professional Data Engineer certification study guide"
+  },
+  "domains": {
+    "design": "Designing data processing systems",
+    "ingest": "Ingesting and processing data",
+    "store": "Storing data",
+    "analysis": "Preparing and using data for analysis",
+    "operate": "Maintaining and automating data workloads"
+  },
+  "sources": [
+    {
+      "official": true,
+      "title": "Professional Data Engineer official exam objectives",
+      "url": "https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf"
+    },
+    {
+      "title": "Professional Data Engineer exam details",
+      "url": "https://cloud.google.com/learn/certification/data-engineer"
+    },
+    {
+      "title": "Cert Espresso · full Professional Data Engineer course",
+      "url": "https://www.youtube.com/watch?v=FDkIgFUi1y8"
+    },
+    {
+      "title": "Cert Espresso · course lesson index",
+      "url": "https://certespresso.com/gpde/"
+    },
+    {
+      "title": "Google Cloud · Data Engineer learning path",
+      "url": "https://www.cloudskillsboost.google/paths/16"
+    }
+  ],
+  "transcriptReview": {
+    "recording": "https://www.youtube.com/watch?v=FDkIgFUi1y8",
+    "anchor": "recording-map",
+    "edition": "The 3h 03m 13s Cert Espresso course has a spoken example for all 19 objectives in Google’s v4.2 standard English guide."
+  },
+  "modules": [
+    {
+      "id": "exam-field-guide",
+      "title": "Professional Data Engineer objective and recording map",
+      "description": "Trace Professional Data Engineer objectives to source lessons, worked cases, quizzes, labs and both timed papers.",
+      "domain": "design",
+      "group": "Exam orientation"
+    },
+    {
+      "id": "scope-data-access",
+      "title": "Separate the right to run a query from the right to read data",
+      "description": "A hospital analyst can submit a BigQuery job in the billing project but receives an access error on the approved reporting view. Where would you look?",
+      "domain": "design",
+      "group": "Designing data processing systems",
+      "objectives": [
+        "1.1"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=FDkIgFUi1y8&t=270s"
+    },
+    {
+      "id": "validate-pipeline-output",
+      "title": "Make a clean delivery reproducible",
+      "description": "An hourly delivery arrives with two date formats and a repeated invoice. A generated SQL query drops invalid rows. The daily total looks reasonable. Is that enough to release it?",
+      "domain": "design",
+      "group": "Designing data processing systems",
+      "objectives": [
+        "1.2"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=FDkIgFUi1y8&t=1013s"
+    },
+    {
+      "id": "portable-data-contracts",
+      "title": "Choose a file and table contract that multiple engines can read",
+      "description": "A city needs two compute engines to analyze the same trip history and wants to change engines next year. What must travel with the files?",
+      "domain": "design",
+      "group": "Designing data processing systems",
+      "objectives": [
+        "1.3"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=FDkIgFUi1y8&t=1421s"
+    },
+    {
+      "id": "plan-a-migration",
+      "title": "Fit the transfer to the volume and cutover window",
+      "description": "A depot must move 120 TB of archives and an order database that remains writable. Can one bulk copy meet both needs?",
+      "domain": "design",
+      "group": "Designing data processing systems",
+      "objectives": [
+        "1.4"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=FDkIgFUi1y8&t=1748s"
+    },
+    {
+      "id": "plan-sources-and-sinks",
+      "title": "Start pipeline design with the consumer’s deadline",
+      "description": "Dispatchers need locations within seconds. Finance wants a corrected daily total. A single nightly export is inexpensive. Which parts of the design can be shared?",
+      "domain": "ingest",
+      "group": "Ingesting and processing data",
+      "objectives": [
+        "2.1"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=FDkIgFUi1y8&t=2571s"
+    },
+    {
+      "id": "transform-event-streams",
+      "title": "Handle late readings and enrich text without changing its grain",
+      "description": "A sensor sends event E17 at 09:59. The network delivers it at 10:03 and again at 10:04. Operators want the hourly count, plus a category for each maintenance note. How should the pipeline treat the copies?",
+      "domain": "ingest",
+      "group": "Ingesting and processing data",
+      "objectives": [
+        "2.2"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=FDkIgFUi1y8&t=3884s"
+    },
+    {
+      "id": "promote-pipeline-code",
+      "title": "Promote a tested pipeline without losing its place",
+      "description": "A workflow succeeds in development but writes a production-shaped table during testing. The same code must run in two environments. How should the team release it?",
+      "domain": "ingest",
+      "group": "Ingesting and processing data",
+      "objectives": [
+        "2.3"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=FDkIgFUi1y8&t=4147s"
+    },
+    {
+      "id": "match-store-to-access",
+      "title": "Match the storage engine to reads and writes",
+      "description": "A fleet platform serves one vehicle’s latest state in milliseconds, runs a daily scan across all trips and accepts bookings with relational constraints. Which measurements would you collect before choosing storage?",
+      "domain": "store",
+      "group": "Storing data",
+      "objectives": [
+        "3.1"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=FDkIgFUi1y8&t=4927s"
+    },
+    {
+      "id": "warehouse-grain",
+      "title": "Keep order lines and returns at a declared grain",
+      "description": "One order has three lines and two returns. Joining both child tables on order ID yields six rows. How can the warehouse report sales and returns accurately?",
+      "domain": "store",
+      "group": "Storing data",
+      "objectives": [
+        "3.2"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=FDkIgFUi1y8&t=5638s"
+    },
+    {
+      "id": "govern-a-data-lake",
+      "title": "Keep lake files discoverable and access consistent",
+      "description": "Two teams need to query the same Parquet files. One has been granted access through a governed external table. The other can also list the raw bucket. What should the owner check?",
+      "domain": "store",
+      "group": "Storing data",
+      "objectives": [
+        "3.3"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=FDkIgFUi1y8&t=5967s"
+    },
+    {
+      "id": "federate-data-governance",
+      "title": "Give domain teams ownership within shared policies",
+      "description": "Transit and parking publish their own data. The city requires a consistent sensitivity classification, but only transit can repair trip IDs. How should responsibility be divided?",
+      "domain": "store",
+      "group": "Storing data",
+      "objectives": [
+        "3.4"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=FDkIgFUi1y8&t=6351s"
+    },
+    {
+      "id": "serve-dashboard-queries",
+      "title": "Reduce dashboard latency at the right grain",
+      "description": "Twelve charts compute hourly totals from the same raw telemetry. The team proposes adding capacity. What should you measure first?",
+      "domain": "analysis",
+      "group": "Preparing and using data for analysis",
+      "objectives": [
+        "4.1"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=FDkIgFUi1y8&t=7235s"
+    },
+    {
+      "id": "prepare-grounded-features",
+      "title": "Prepare model inputs that will also exist at prediction time",
+      "description": "A team trains a late-arrival model using the actual arrival time as an input. A second team embeds policy documents for a support assistant. What must each team validate before reporting accuracy?",
+      "domain": "analysis",
+      "group": "Preparing and using data for analysis",
+      "objectives": [
+        "4.2"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=FDkIgFUi1y8&t=8094s"
+    },
+    {
+      "id": "share-a-data-product",
+      "title": "Share a maintained dataset with controlled subscriptions",
+      "description": "Three municipalities need the same published data and the publisher must be able to withdraw access. Each city has requested a nightly copy. What would a managed exchange change?",
+      "domain": "analysis",
+      "group": "Preparing and using data for analysis",
+      "objectives": [
+        "4.3"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=FDkIgFUi1y8&t=8254s"
+    },
+    {
+      "id": "size-compute-for-demand",
+      "title": "Pay for compute when the workload uses it",
+      "description": "An extraction job runs for 25 minutes each night and keeps its output in object storage. Analysts also run interactive transformations throughout business hours. How should you evaluate cluster lifetime?",
+      "domain": "operate",
+      "group": "Maintaining and automating data workloads",
+      "objectives": [
+        "5.1"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=FDkIgFUi1y8&t=9300s"
+    },
+    {
+      "id": "replay-a-partition",
+      "title": "Make an Airflow backfill repeatable",
+      "description": "A Tuesday retry runs on Thursday. The task writes rows for the system date and the scheduled Tuesday partition is still incomplete. Which input should drive publication?",
+      "domain": "operate",
+      "group": "Maintaining and automating data workloads",
+      "objectives": [
+        "5.2"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=FDkIgFUi1y8&t=9494s"
+    },
+    {
+      "id": "isolate-critical-queries",
+      "title": "Protect a critical query from competing jobs",
+      "description": "When finance closes its books, a scheduled export consumes the same BigQuery capacity as interactive reports. The SQL plan has not changed. How can the operator test for contention?",
+      "domain": "operate",
+      "group": "Maintaining and automating data workloads",
+      "objectives": [
+        "5.3"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=FDkIgFUi1y8&t=9224s"
+    },
+    {
+      "id": "trace-pipeline-freshness",
+      "title": "Find the stage where work starts to accumulate",
+      "description": "The dashboard is 20 minutes behind. The intake queue is growing, and the sink commits everything it receives within one second. Would doubling sink capacity fix the backlog?",
+      "domain": "operate",
+      "group": "Maintaining and automating data workloads",
+      "objectives": [
+        "5.4"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=FDkIgFUi1y8&t=9813s"
+    },
+    {
+      "id": "recover-without-duplicates",
+      "title": "Recover a failed pipeline without duplicating valid writes",
+      "description": "A consumer committed order 42 then crashed before acknowledging the message. A second operator suggests restoring the entire database. Which failure actually occurred?",
+      "domain": "operate",
+      "group": "Maintaining and automating data workloads",
+      "objectives": [
+        "5.5"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=FDkIgFUi1y8&t=10140s"
+    }
+  ],
+  "exams": [
+    {
+      "id": "production-data-design",
+      "title": "Professional Data Engineer · Production data design",
+      "description": "Design a city reporting platform and test its data contracts, retention and sharing decisions.",
+      "minutes": 120
+    },
+    {
+      "id": "recovery-and-scale",
+      "title": "Professional Data Engineer · Recovery and scale",
+      "description": "Operate a second set of workloads through replays, contention, model preparation and recovery.",
+      "minutes": 120
+    }
+  ],
+  "logo": "googlecloud"
+}

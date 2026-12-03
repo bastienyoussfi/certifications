@@ -1,0 +1,24 @@
+<h2 id="task-1-1">Test the architecture against a business constraint</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A claims team wants draft summaries for 40,000 files. Reviewers currently spend eight minutes per file. A proposed model misses qualifiers in scanned attachments. What should the pilot measure before buying capacity?</p>
+<details><summary>Check your reasoning</summary><p>Run a stratified trial with typed and scanned files. Measure reviewer time including corrections, missing qualifiers, latency and cost per accepted claim. If six minutes of correction follow a two-minute draft review, the original eight-minute baseline still wins on cost once inference is included.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=843s">Watch the source lesson at 14:03</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Run a representative pilot</dt><dd>Stratify by format, frequency and risk. Have reviewers score the same sample against acceptance criteria before extrapolating.</dd>
+<dt>Enforce a residency boundary</dt><dd>Map every component that handles source text, embeddings, prompts or output to an approved location, including logs.</dd>
+<dt>Publish a versioned reference stack</dt><dd>Package the approved network, identity and monitoring configuration in a reviewed infrastructure template for repeatable deployment.</dd>
+<dt>Use a deterministic workflow</dt><dd>Where the input and required result follow a fixed rule, ordinary code is testable and avoids inference charges.</dd>
+</dl>
+<h3>Cost the accepted output</h3>
+<p>Of 40 reviewed drafts, 30 are accepted after two minutes each and ten need eight minutes each. Review consumes 140 minutes versus 320 minutes manually. At $30 per hour the time saving is $90. Subtract the pilot inference and extraction cost and check whether any critical exclusions were omitted before claiming a benefit.</p>
+<h3>Apply it on AWS</h3>
+<p>Record the model and region permitted for the pilot, a review queue for uncertain pages and an S3 source manifest. Use the Generative AI Lens in the AWS Well-Architected Tool to review reliability, cost and governance before releasing a shared template.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-1-1">Sketch ingestion, inference, review and storage for a team with a two-second response target and a regional data boundary. Mark the component responsible for each requirement. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=843s">Watch 14:03</a></li>
+<li id="skill-1-1-2">Pilot on a stratified sample. Compare cost per accepted output, correction time and critical-error rates with the existing workflow. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=1477s">Watch 24:37</a></li>
+<li id="skill-1-1-3">Package approved network, encryption and logging defaults in a versioned template. Test a new account deployment and a rollback. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=17832s">Watch 4:57:12</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain1.html">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-ai-practitioner/modules/choosing-an-ai-use-case">Decide when a prediction is worth making</a></p>

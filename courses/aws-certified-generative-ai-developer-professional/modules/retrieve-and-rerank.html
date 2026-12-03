@@ -1,0 +1,27 @@
+<h2 id="task-1-5">Find the passage that supports an answer</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A technician searches for fault E-710 and finds a general overview. A second query uses a symptom description and misses a bulletin with a different vocabulary. Which experiment can help both?</p>
+<details><summary>Check your reasoning</summary><p>Keep a labeled set with both query types. Compare exact and semantic retrieval, combine their candidates, then rerank and measure whether the supporting bulletin enters the top results. Change chunk boundaries if the code and remedy live in separate passages.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=6468s">Watch the source lesson at 1:47:48</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Chunk by coherent boundaries</dt><dd>Keep related conditions and exceptions together. Use structure-aware boundaries and measure the effect of overlap on recall and duplication.</dd>
+<dt>Use compatible embeddings</dt><dd>Use the same compatible representation for indexing and querying. A model change can require re-embedding the corpus and rebuilding the vector index.</dd>
+<dt>Combine lexical and semantic search</dt><dd>Merge keyword and vector candidates and rerank against the query. Exact part numbers and paraphrases reward different retrieval signals.</dd>
+<dt>Decompose a compound request</dt><dd>Retrieve evidence for each subquestion, then combine results under a common contract carrying text, source IDs and scores.</dd>
+</dl>
+<h3>Check the top three</h3>
+<p>For a known bulletin, vector retrieval puts it fourth, lexical retrieval second and a merged reranker first. At k=3 the latter two hit. Try a symptom-only paraphrase before deciding that lexical search alone is sufficient.</p>
+<h3>Apply it on AWS</h3>
+<p>With Bedrock Knowledge Bases, inspect retrieval output before calling the generator. Compare supported hybrid search against vector search for a catalog with exact part codes. A reranker can reorder the candidate set, but cannot select a document that retrieval never returned.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-5-1">Compare fixed-size and section-aware chunks on a paragraph whose exception crosses a boundary. Check recall and context cost. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=6468s">Watch 1:47:48</a></li>
+<li id="skill-1-5-2">Match embedding modality and model version for both stored documents and queries. Plan a full reindex before switching incompatible encoders. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=6735s">Watch 1:52:15</a></li>
+<li id="skill-1-5-3">Choose a search backend with the right distance metric, metadata filters and capacity. Validate against known nearest neighbors. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=5185s">Watch 1:26:25</a></li>
+<li id="skill-1-5-4">Combine keyword and vector candidates, rerank a small candidate set and compare recall at k with the baseline. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=6967s">Watch 1:56:07</a></li>
+<li id="skill-1-5-5">Split a two-part question into retrieval requests. Preserve filters and combine evidence from both before drafting. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=7344s">Watch 2:02:24</a></li>
+<li id="skill-1-5-6">Return normalized passages, stable source IDs, scores and versions through one retrieval contract so multiple models receive comparable evidence. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=7429s">Watch 2:03:49</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain1.html">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-ai-practitioner/modules/foundation-model-design">Design retrieval, generation and authorized actions</a></p>

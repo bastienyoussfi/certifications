@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A company needs the IAM principal behind an object read and the destination IP of an unrelated rejected connection. Which source pairing fits?",
+    "o": [
+      "CloudTrail management events and S3 Inventory",
+      "VPC Flow Logs and AWS Config snapshots",
+      "S3 CloudTrail data events and VPC Flow Logs",
+      "DNS query logs and a billing export"
+    ],
+    "a": 2,
+    "e": "Data events can identify a supported object operation and caller. Flow logs provide network metadata and acceptance status.",
+    "domain": "detection",
+    "task": "1.2"
+  },
+  {
+    "q": "Which source helps distinguish an accepted network flow from a rejected one?",
+    "o": [
+      "Amazon Security Lake",
+      "VPC Flow Logs",
+      "CloudTrail data events",
+      "Route 53 Resolver query logging"
+    ],
+    "a": 1,
+    "e": "VPC Flow Logs. Capture network flow metadata such as endpoints and accept/reject decisions. Payloads and IAM identity are outside that record.",
+    "domain": "detection",
+    "task": "1.2"
+  },
+  {
+    "q": "Which source helps determine what DNS name a workload attempted to resolve?",
+    "o": [
+      "CloudTrail data events",
+      "Amazon Security Lake",
+      "Route 53 Resolver query logging",
+      "VPC Flow Logs"
+    ],
+    "a": 2,
+    "e": "Route 53 Resolver query logging. Records DNS queries handled by configured VPC resolvers, subject to caching and service behavior.",
+    "domain": "detection",
+    "task": "1.2"
+  }
+]

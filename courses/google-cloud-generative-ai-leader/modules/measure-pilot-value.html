@@ -1,0 +1,38 @@
+<h2 id="task-4-1">Decide whether a pilot is ready to scale</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A pilot halves drafting time but increases correction time. Managers celebrate the number of people who opened the tool. What evidence should determine whether it expands?</p>
+<details><summary>Check your reasoning</summary><p>Measure total time per accepted document, quality and user impact against a baseline for comparable cases. Include review, rework and exclusions. Start with an owner and a bounded cohort. Expand only if agreed thresholds hold across user groups and the measured value exceeds operating cost.</p></details>
+<p><a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=20505s">Watch the source lesson at 5:41:45</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Define a baseline and outcome</dt><dd>Specify the business decision, population, current performance and quality threshold before measuring model impact.</dd>
+<dt>Choose a bounded pilot</dt><dd>Select a feasible, reversible workflow with available data, an owner, a measurable benefit and a review path.</dd>
+<dt>Measure quality-adjusted value</dt><dd>Include adoption and outcome measures, review costs, errors and service quality. Evaluate net benefit for comparable tasks.</dd>
+<dt>Scale with ownership and feedback</dt><dd>Expand by cohort with training, operational support, monitoring and criteria for pausing or rolling back.</dd>
+</dl>
+<h3>Separate adoption from impact</h3>
+<p>A pilot has 80 active users and 200 submitted drafts. Those counts describe participation. To assess impact, compare time per accepted draft, critical errors and review cost with a comparable pre-pilot cohort.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-1-1">Compare drafting text, generating images or code and personalizing an experience. Name the user and measurable change for each. <a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=20505s">Watch 5:41:45</a></li>
+<li id="skill-4-1-2">Record business constraints and technical constraints such as permissions, input quality, latency and budget. <a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=20635s">Watch 5:43:55</a></li>
+<li id="skill-4-1-3">Rank candidate projects by value, feasibility and risk. Define what evidence would justify a pilot. <a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=20700s">Watch 5:45:00</a></li>
+<li id="skill-4-1-4">Choose an executive sponsor, a workflow owner and a pilot cohort. Plan enablement, feedback, staged rollout and rollback. <a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=21211s">Watch 5:53:31</a></li>
+<li id="skill-4-1-5">Compare baseline and pilot outcomes for time, quality, rework, adoption and cost; inspect group differences before scaling. <a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=21545s">Watch 5:59:05</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf#page=5">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Local lab · Price the rework in a pilot</h2>
+<p>Save the script as pilot_value.py and run python3 pilot_value.py. The values are illustrative dollars and minutes. Calculate how many reviewer minutes the pilot can spend before losing its advantage.</p>
+<pre><code>cases = 200
+baseline_minutes = 10
+draft_minutes = 3
+hourly_rate = 36
+tool_cost = 40
+
+for review_minutes in (4, 7):
+    saved = cases * (baseline_minutes - draft_minutes - review_minutes)
+    net = saved * hourly_rate / 60 - tool_cost
+    print(f&quot;review {review_minutes} min: time saved {saved} min, net ${net:.0f}&quot;)</code></pre>
+<details><summary>Check the result</summary><pre>review 4 min: time saved 600 min, net $320
+review 7 min: time saved 0 min, net $-40</pre><p>At seven minutes of review the team has already spent the original ten minutes on each case. At the stated rates, break-even review time is about 6.67 minutes. Repeat with a higher license cost and keep critical-error rates as an independent release criterion.</p></details>
+<p>Related lesson · <a href="/courses/google-cloud-digital-leader/modules/model-cloud-spend">Control spend without interrupting critical services</a></p>

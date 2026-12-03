@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What should be compared with total partitions to test whether a filter prunes effectively?",
+    "o": [
+      "Overload queue time",
+      "Partitions scanned",
+      "Query attribution history",
+      "Spill metrics"
+    ],
+    "a": 1,
+    "e": "Partitions scanned. Compare scanned partitions with total partitions and the selectivity of the filter.",
+    "domain": "performance",
+    "task": "4.1"
+  },
+  {
+    "q": "What separates a concurrency delay from slow operator execution?",
+    "o": [
+      "Partitions scanned",
+      "Join output cardinality",
+      "Query attribution history",
+      "Overload queue time"
+    ],
+    "a": 3,
+    "e": "Overload queue time. Distinguish time spent waiting for execution capacity from time spent in query operators.",
+    "domain": "performance",
+    "task": "4.1"
+  },
+  {
+    "q": "What profile statistic reveals a join that unexpectedly multiplies records?",
+    "o": [
+      "Spill metrics",
+      "Query attribution history",
+      "Partitions scanned",
+      "Join output cardinality"
+    ],
+    "a": 3,
+    "e": "Join output cardinality. Examine input and output row counts to find multiplication from duplicate keys or incomplete join conditions.",
+    "domain": "performance",
+    "task": "4.1"
+  }
+]

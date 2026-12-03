@@ -1,0 +1,43 @@
+[
+  {
+    "q": "A customer can sign into an application and receive an identity token. The frontend now needs temporary scoped AWS credentials. Which component can broker the identity into AWS role credentials?",
+    "o": [
+      "A static IAM access key embedded in the frontend",
+      "A user pool app client alone issuing another ID token",
+      "A Cognito identity pool with appropriate role mapping",
+      "A CloudWatch metric filter on successful sign-ins"
+    ],
+    "a": 2,
+    "e": "User pools establish application identity. An identity pool can exchange a supported identity for temporary AWS credentials within the configured trust and roles.",
+    "domain": "identity",
+    "task": "4.1"
+  },
+  {
+    "q": "What lets an external build job use its signed identity assertion for temporary AWS access?",
+    "o": [
+      "Web identity federation",
+      "IAM Roles Anywhere",
+      "IAM Identity Center",
+      "STS role session",
+      "Amazon Cognito user pool"
+    ],
+    "a": 0,
+    "e": "Web identity federation. A trusted OIDC token can be exchanged for short-lived role credentials under constrained trust conditions.",
+    "domain": "identity",
+    "task": "4.1"
+  },
+  {
+    "q": "Which service can manage an application’s customer sign-in directory?",
+    "o": [
+      "STS role session",
+      "Web identity federation",
+      "IAM Identity Center",
+      "IAM Roles Anywhere",
+      "Amazon Cognito user pool"
+    ],
+    "a": 4,
+    "e": "Amazon Cognito user pool. Provides customer sign-up and sign-in and issues identity tokens for applications.",
+    "domain": "identity",
+    "task": "4.1"
+  }
+]

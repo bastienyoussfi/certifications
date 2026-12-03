@@ -1,0 +1,24 @@
+<h2 id="task-6-2">Monitor live agents and turn feedback into regression tests</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Live users complain about wrong edition numbers. The dashboard shows healthy throughput and successful HTTP responses. The team has no structured measure of whether cited editions match the retrieved manual. What would close the gap?</p>
+<details><summary>Check your reasoning</summary><p>Sample authorized request and response records with their evidence and versions. Define a custom scorer for edition and citation consistency, test it on expert-reviewed examples, and analyze the affected segment. For correctness against an expected business answer obtain an approved reference. Use expert disagreement to refine the labeling rules.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7688s">Watch the source lesson at 2:08:08</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Inference tables and monitoring</dt><dd>Use governed production request and response data, configured traces or samples to monitor relevant quality over time.</dd>
+<dt>Reference-based correctness</dt><dd>Evaluate an output against an approved expected answer when the chosen judge requires ground truth. Verify the reference remains valid.</dd>
+<dt>AI Gateway usage and rate controls</dt><dd>Inspect usage and enforce supported request or token limits. Treat throttling, cost and answer quality as separate signals.</dd>
+<dt>Custom scorer and expert feedback</dt><dd>Implement an interpretable domain-specific check, calibrate against human labels and add adjudicated cases to the regression set.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Use AI Gateway for applicable telemetry, usage accounting and rate limits. Those controls can protect capacity while a quality metric still fails. Monitor distinct populations, model versions and request counts so a traffic-mix change cannot silently explain a score shift.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-6-2-1">Evaluate real production inputs without turning logs into a public dataset. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7688s">Watch 2:08:08</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7766s">Continue at 2:09:26</a><details><summary>Check your answer</summary><p>Use governed inference tables and Agent Monitoring with a permitted sampling or scoring policy. Track freshness, failure rates and populations before comparing intervals.</p></details></li>
+<li id="skill-6-2-2">Which judge needs an approved expected answer? <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7359s">Watch 2:02:39</a><details><summary>Check your answer</summary><p>Correctness against a reference requires labeled expectations. Groundedness can be evaluated against supplied context and relevance against the request, subject to evaluator design and calibration.</p></details></li>
+<li id="skill-6-2-3">An application exceeds its throughput budget during a shift change. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7710s">Watch 2:08:30</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7820s">Continue at 2:10:20</a><details><summary>Check your answer</summary><p>Inspect AI Gateway usage data by endpoint or principal, rate-limit policy and returned errors. Distinguish traffic governance from an evaluation of response quality.</p></details></li>
+<li id="skill-6-2-4">Write a scorer for a strict citation policy. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7431s">Watch 2:03:51</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7440s">Continue at 2:04:00</a><details><summary>Check your answer</summary><p>Extract required fields, validate each cited ID against the allowed evidence and return an interpretable score and rationale. Test malformed, empty, unsupported and valid responses.</p></details></li>
+<li id="skill-6-2-5">How does subject-matter expert feedback improve the next release? <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7508s">Watch 2:05:08</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7530s">Continue at 2:05:30</a><details><summary>Check your answer</summary><p>Review representative failures, resolve label disagreements, record the accepted expectation and add held-out or regression cases. Rerun comparable evaluations and check for overfitting.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-gen-ai-associate-exam-guide-august-2026.pdf#page=5">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/access-control">Access control</a></p>

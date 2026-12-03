@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What supports a stable read/write listener for a supported group of databases?",
+    "o": [
+      "Failover cluster instance",
+      "Failover group",
+      "Active geo-replication",
+      "Log shipping"
+    ],
+    "a": 1,
+    "e": "Failover group. Use coordinated failover and supported listener endpoints across eligible primary and secondary servers or instances. Test application reconnect behavior.",
+    "domain": "recovery",
+    "task": "5.3"
+  },
+  {
+    "q": "What provides instance-level cluster failover on eligible Azure VMs?",
+    "o": [
+      "Failover group",
+      "Failover cluster instance",
+      "Active geo-replication",
+      "Log shipping"
+    ],
+    "a": 1,
+    "e": "Failover cluster instance. Protect the SQL Server instance on supported clustered VMs, with suitable shared storage and quorum. Include storage resilience in the design.",
+    "domain": "recovery",
+    "task": "5.3"
+  },
+  {
+    "q": "What maintains a standby through scheduled transaction-log restores?",
+    "o": [
+      "Failover group",
+      "Active geo-replication",
+      "Failover cluster instance",
+      "Log shipping"
+    ],
+    "a": 3,
+    "e": "Log shipping. Periodically back up, copy and restore transaction logs to a standby. Monitor all three jobs and plan manual promotion and client redirection.",
+    "domain": "recovery",
+    "task": "5.3"
+  }
+]

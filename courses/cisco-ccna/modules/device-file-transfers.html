@@ -1,0 +1,20 @@
+<h2 id="task-4-9">Choose a file transfer for network operations</h2>
+<p>The file-transfer lecture identifies TFTP’s UDP listener and explains its operational limitations.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An isolated provisioning network uses a small service for a device’s first configuration download. It has no login or directory listing. Which transfer assumptions should an operator document?</p>
+<details><summary>Check your reasoning</summary><p>TFTP begins its request over UDP and relies on simple block acknowledgments without built-in user authentication. FTP provides separate TCP control and data connections. Protect sensitive configurations with a suitable secured transfer and access policy.</p></details>
+<p><a href="https://www.youtube.com/watch?v=50hcfsoBf4Q&amp;t=280s">Jeremy’s IT Lab · 4:40</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/86">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>TFTP</dt><dd>A simple UDP-based file-transfer protocol with no built-in username or password exchange.</dd>
+<dt>FTP control connection</dt><dd>Carries FTP commands and replies over TCP, normally to server port 21.</dd>
+<dt>FTP data connection</dt><dd>Transfers directory listings or file content separately from FTP control.</dd>
+<dt>Transfer verification</dt><dd>Compare expected size or a trusted digest after an image transfer to verify the retrieved artifact.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-9-1">Compare TFTP block transfers to FTP’s separate TCP control and data connections. Predict which connection a successful login has tested.</li>
+<li id="skill-4-9-2">Check the destination file size and trusted digest after an authorized transfer. Identify when management policy calls for a secured alternative.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/separate-management-paths">Reach the management plane when the production route fails</a></p>

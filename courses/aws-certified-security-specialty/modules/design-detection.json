@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A finding appears in the source account, the central event rule matches it and the target reports a failed invocation. Where should the operator look next?",
+    "o": [
+      "Whether the detector originally created the finding",
+      "The pricing tier of the S3 archive",
+      "Target permissions, retry status and failed delivery records",
+      "The retention rule for the already delivered finding"
+    ],
+    "a": 2,
+    "e": "The observations already verify detection and rule matching. The remaining failure is the handoff to the target.",
+    "domain": "detection",
+    "task": "1.1"
+  },
+  {
+    "q": "Which service produces managed findings about suspicious AWS activity?",
+    "o": [
+      "GuardDuty",
+      "CloudWatch metric filter",
+      "EventBridge rule",
+      "Security Hub CSPM aggregation"
+    ],
+    "a": 0,
+    "e": "GuardDuty. Analyzes supported sources to surface managed threat findings. Check detector, Region and protection-plan coverage for the workload.",
+    "domain": "detection",
+    "task": "1.1"
+  },
+  {
+    "q": "Where should teams consolidate Security Hub CSPM findings from linked Regions?",
+    "o": [
+      "GuardDuty",
+      "EventBridge rule",
+      "Security Hub CSPM aggregation",
+      "CloudWatch metric filter"
+    ],
+    "a": 2,
+    "e": "Security Hub CSPM aggregation. A designated aggregation Region can collect supported findings from linked Regions for a central security team.",
+    "domain": "detection",
+    "task": "1.1"
+  }
+]

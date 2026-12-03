@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which approach separates a long seed from a short final cutover?",
+    "o": [
+      "Offline migration",
+      "Compatibility assessment",
+      "Online migration",
+      "Managed Instance database copy"
+    ],
+    "a": 2,
+    "e": "Online migration. Seed first and transfer later changes, then freeze writes and perform a controlled cutover. Verify supported source/target combinations.",
+    "domain": "resources",
+    "task": "1.3"
+  },
+  {
+    "q": "How should a team preserve the source while duplicating a database between eligible managed instances?",
+    "o": [
+      "Offline migration",
+      "Compatibility assessment",
+      "Online migration",
+      "Managed Instance database copy"
+    ],
+    "a": 3,
+    "e": "Managed Instance database copy. Use a supported copy between eligible instances when a separate source database must remain after completion. A move has a different cutover outcome.",
+    "domain": "resources",
+    "task": "1.3"
+  },
+  {
+    "q": "What should reveal feature gaps before the first migration rehearsal?",
+    "o": [
+      "Online migration",
+      "Offline migration",
+      "Managed Instance database copy",
+      "Compatibility assessment"
+    ],
+    "a": 3,
+    "e": "Compatibility assessment. Inventory unsupported features, dependencies, security objects and baseline requirements before selecting a destination or transfer method.",
+    "domain": "resources",
+    "task": "1.3"
+  }
+]

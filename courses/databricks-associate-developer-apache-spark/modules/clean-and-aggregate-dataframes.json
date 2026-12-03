@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What turns each array of transfer points into one row per point?",
+    "o": [
+      "Time normalization",
+      "Grouped aggregation",
+      "Array expansion",
+      "Approximate distinct count"
+    ],
+    "a": 2,
+    "e": "Array expansion. Use split to construct an array from text and explode to emit an element per row. Retain the original key when the result grain changes.",
+    "domain": "dataframes",
+    "task": "3.1"
+  },
+  {
+    "q": "What governs whether a timestamp close to midnight falls on the intended service date?",
+    "o": [
+      "Array expansion",
+      "Approximate distinct count",
+      "Business-key deduplication",
+      "Time normalization"
+    ],
+    "a": 3,
+    "e": "Time normalization. Interpret units, timestamp type and time zone before extracting dates or grouping into reporting periods. Test samples close to midnight.",
+    "domain": "dataframes",
+    "task": "3.1"
+  },
+  {
+    "q": "What fits a distinct-user dashboard that explicitly accepts an estimate?",
+    "o": [
+      "Approximate distinct count",
+      "Business-key deduplication",
+      "Array expansion",
+      "Time normalization"
+    ],
+    "a": 0,
+    "e": "Approximate distinct count. Use an approximate cardinality measure only where its error tolerance is acceptable. Compare with exact counts on representative data.",
+    "domain": "dataframes",
+    "task": "3.1"
+  }
+]

@@ -1,0 +1,26 @@
+<h2 id="task-1-3">Resolve object names and parameter scope</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Two accounts each have an ANALYTICS database. A script uses SALES without a schema and overrides its time zone. How can an operator verify both target and effective configuration?</p>
+<details><summary>Check your reasoning</summary><p>Identify the account, database and schema. Use a fully qualified name inside that account when the target must be explicit. Check session context functions and inspect the effective parameter at its applicable levels. A session variable created for the script is different from a parameter governing session behavior.</p></details>
+<p><a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=878s">Watch the source lesson at 14:38</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Qualified object name</dt><dd>Specify database, schema and object when search context might vary, within the intended account.</dd>
+<dt>Session parameter override</dt><dd>Set a supported session parameter to change behavior locally over an inherited default.</dd>
+<dt>Session variable</dt><dd>Hold a reusable session-scoped value such as a filter date, commonly referenced with a dollar prefix in SQL.</dd>
+<dt>Context function</dt><dd>Evaluate active execution context, such as CURRENT_DATABASE() or CURRENT_ROLE().</dd>
+<dt>Schema-level object</dt><dd>Locate tables, views, file formats, stages, procedures and similar database objects in their containing schema.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>A session inherits a user-level time zone and then sets its own value. A second session can still inherit the original default. A table, file format or procedure belongs to a schema, whereas roles and warehouses have account scope. Identify the object type before deciding how to name or grant it.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-3-1">Draw organization, account, database, schema and object boundaries for one deployment. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=878s">Watch 14:38</a></li>
+<li id="skill-1-3-2">Place a table, view, UDF, file format, stage, stored procedure, sequence, pipe and model in their proper scope. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=968s">Watch 16:08</a></li>
+<li id="skill-1-3-3">Distinguish an account-level share from a schema’s objects and an installed application from its application package. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=1075s">Watch 17:55</a></li>
+<li id="skill-1-3-4">Compare supported account, user and session parameter values to identify the effective setting. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=1247s">Watch 20:47</a></li>
+<li id="skill-1-3-5">Set a session variable for one cutoff and describe when its value is lost. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=1315s">Watch 21:55</a></li>
+<li id="skill-1-3-6">Check CURRENT_DATABASE(), CURRENT_SCHEMA() and CURRENT_ROLE() before resolving an unqualified reference. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=1339s">Watch 22:19</a></li>
+</ol>
+<p><a href="https://publish-p93462-e887935.adobeaemcloud.com/content/dam/snowpro-sg/SnowProCoreStudyGuideC03.pdf#page=6">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/workspace-boundaries">Configure a workspace for its workloads</a></p>

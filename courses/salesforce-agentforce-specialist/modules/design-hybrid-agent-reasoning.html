@@ -1,0 +1,26 @@
+<h2 id="task-3-1">Design hybrid reasoning with Agent Script</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A dealer asks whether a damaged bicycle qualifies for a replacement. The conversation can vary, but eligibility must be verified before an action may place an order. How should the agent divide the work?</p>
+<details><summary>Check your reasoning</summary><p>Use a subagent with a defined scope, instructions and authorized actions. Use natural-language reasoning to interpret the problem and ask for missing details. Express mandatory prerequisites and transitions as deterministic logic. Store the verified state in a variable and check it before exposing the action. Validate the same business invariant inside the underlying operation.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=3272s">Watch the source lesson at 54:32</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Subagent scope</dt><dd>Define a bounded job and the circumstances under which the agent should route a request to it. Scope separates warranty service from unrelated sales work.</dd>
+<dt>Natural-language instructions</dt><dd>Guide reasoning about variable input, clarification and language. Use precise boundaries and examples for the assigned job.</dd>
+<dt>Deterministic logic</dt><dd>Use explicit conditions, ordered steps and transitions for mandatory checks. Verify critical invariants in the action as well.</dd>
+<dt>State variable</dt><dd>Store typed state such as a verified dealer ID or approval result for use by later logic. Keep trusted facts separate from unverified user text.</dd>
+<dt>Agent action</dt><dd>Expose a defined capability with documented inputs, outputs and side effects, such as a Flow to check a claim. Grant only the access needed for the operation.</dd>
+<dt>Canvas and Script views</dt><dd>Use the visual and textual views to edit and inspect the same Agent Script definition. Recheck the resolved behavior after changes in either view.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Open Canvas to review the flow of the conversation with a domain expert and Script View to inspect exact conditions. Both edit the same agent definition. In preview, send a clear request, an ambiguous request and an ineligible request. Trace which branch resolves and which instructions and actions become available.</p>
+<h3>Trace a branch in the builder</h3>
+<p>The guide uses both topics and subagents. Salesforce renamed topics to subagents in April 2026. Start a test with an unset approval flag, then supply a trusted approval result. Compare the selected subagent, available actions and transition in both runs. Inspect the same definition in Canvas and Script View and record which decisions the script settles before model reasoning.</p>
+<p><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/agent-script.html">Salesforce Developers · Agent Script</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-1-1">Sketch one Agent Script subagent with a bounded scope, instructions, action inputs, state variables and a transition for a missing claim number. Trace one complete conversation. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=3272s">Watch 54:32</a></li>
+<li id="skill-3-1-2">Mark each step as deterministic logic or a reasoning decision. Inspect the same branch in Canvas and Script View and verify how the selected branch changes the model’s available context. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=3785s">Watch 1:03:05</a></li>
+</ol>
+<p><a href="https://help.salesforce.com/s/articleView?id=005298924&amp;language=en_US&amp;type=1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-power-platform-fundamentals/modules/ground-and-publish-an-agent">Build and publish a grounded service agent</a></p>

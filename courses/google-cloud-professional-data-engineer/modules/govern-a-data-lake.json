@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Analysts should query files through a governed table without receiving raw bucket access. What provides that path?",
+    "o": [
+      "Partition pruning",
+      "Catalog metadata",
+      "Compaction",
+      "Governed external table"
+    ],
+    "a": 3,
+    "e": "Governed external table. A BigLake table can delegate access to underlying files through a connection and expose table-level governance to readers.",
+    "task": "3.3",
+    "domain": "store"
+  },
+  {
+    "q": "The lake has ten folders named current and no documented owner. Which asset would help discovery?",
+    "o": [
+      "Compaction",
+      "Catalog metadata",
+      "Governed external table",
+      "Partition pruning"
+    ],
+    "a": 1,
+    "e": "Catalog metadata. Publish schema, ownership, partitions and discovery information so consumers can locate and interpret files.",
+    "task": "3.3",
+    "domain": "store"
+  },
+  {
+    "q": "Planning a query lists a million tiny files. Which maintenance action targets that cost?",
+    "o": [
+      "Governed external table",
+      "Compaction",
+      "Catalog metadata",
+      "Partition pruning"
+    ],
+    "a": 1,
+    "e": "Compaction. Rewrite many tiny files into fewer appropriately sized files to reduce listing and per-file overhead.",
+    "task": "3.3",
+    "domain": "store"
+  }
+]

@@ -1,0 +1,21 @@
+<h2 id="task-6-1">Choose tool access or an agent handoff</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A warranty agent needs inventory by part number. Another department independently operates a logistics agent that can negotiate and schedule a pickup over multiple turns. Which integrations match those jobs?</p>
+<details><summary>Check your reasoning</summary><p>Use a narrow tool call for the inventory read. MCP can expose governed tools and resources through a common interface. Delegate scheduling to a specialized agent when it owns the workflow, state and authorization boundary. A2A supports discovery through an Agent Card and exchange of tasks and results. Establish identity, permitted data, timeouts and the owner of the final user response.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=6841s">Watch the source lesson at 1:54:01</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Model Context Protocol (MCP)</dt><dd>Connect an agent to tools or resources through a standard interface. Apply scoped authorization, input validation and logging to the capabilities exposed.</dd>
+<dt>Agent-to-Agent (A2A)</dt><dd>Exchange tasks and messages with an independently operating agent. Inspect its advertised capabilities and agree on identity and task lifecycle.</dd>
+<dt>Single-agent design</dt><dd>Use one scoped agent and direct actions when one owner, one policy boundary and a small set of deterministic operations suffice.</dd>
+<dt>Orchestration contract</dt><dd>Specify routing, permissions, approved handoff fields, task identity, completion and failure behavior when multiple agents cooperate.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>If the only work is one deterministic lookup, introducing a planner and another agent adds latency and failure modes. If the remote team must own a long-running process, a handoff contract should include the task identity, status, permitted context and how the initiating agent resumes on completion.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-6-1-1">Decide whether one agent with a tool or several specialized agents fit a dealer pickup. Define responsibility, data boundaries, cost of coordination and recovery from a timeout. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=6841s">Watch 1:54:01</a></li>
+<li id="skill-6-1-2">Compare using MCP to expose a governed inventory lookup with using A2A to delegate and track a scheduling task. Identify how each path authenticates and what context may cross it. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=6958s">Watch 1:55:58</a> · <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=7030s">Continue at 1:57:10</a></li>
+</ol>
+<p><a href="https://help.salesforce.com/s/articleView?id=005298924&amp;language=en_US&amp;type=1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-generative-ai-leader/modules/give-agents-tools">Give an agent the smallest tool needed for the task</a></p>

@@ -1,0 +1,46 @@
+<h2 id="task-2-3">Interpret and generate images</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>The museum needs a factual description of a damaged frame and a concept sketch of a replacement. Which operation would you use for each?</p>
+<details><summary>Check your reasoning</summary><p>Provide the original photograph to a vision-capable model with a concrete inspection question. Mark uncertain details for a conservator. For the concept sketch, choose an image-generation deployment and request a new design. Keep the labeled sketch separate from the photographic condition record.</p></details>
+<p><a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=3370s">Watch the source lesson at 56:10</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Vision-capable deployment</dt><dd>Choose a model and API that accept images as input and can return text about the supplied scene.</dd>
+<dt>Image input part</dt><dd>In a multimodal request include the image itself via a supported URL or encoded bytes together with the text question.</dd>
+<dt>Image-generation deployment</dt><dd>Select a model that creates visual output from a prompt and return its generated asset using the supported output format.</dd>
+<dt>Optical character recognition</dt><dd>Use a reading or OCR capability when the required result is text from visible lettering. Review uncertain characters against the image.</dd>
+<dt>Object detection</dt><dd>Use a detector when object categories and locations are required. Validate boxes on crowded scenes.</dd>
+<dt>Grounded visual prompt</dt><dd>Ask a specific question answerable from visible evidence and allow an uncertain answer for obscured details.</dd>
+<dt>Image input validation</dt><dd>Verify media type, dimensions, access and file size before sending an attachment. Report unreadable files locally.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Hide the exhibit name and repeat the inspection on a second photograph with different damage. An answer that follows the filename instead of the visible change suggests the client omitted the image or supplied the wrong attachment.</p>
+<h3>Send the photograph with the question</h3>
+<p>This Python fragment uses an authenticated Responses client and a deployed vision-capable model. Validate the file type and size before encoding it. The model receives both the image data and the inspection question.</p>
+<pre><code>import base64
+from pathlib import Path
+
+photo = base64.b64encode(Path(&quot;frame.jpg&quot;).read_bytes()).decode(&quot;ascii&quot;)
+parts = [{&quot;type&quot;: &quot;input_text&quot;, &quot;text&quot;: &quot;Describe visible damage to this frame.&quot;},
+         {&quot;type&quot;: &quot;input_image&quot;, &quot;image_url&quot;: &quot;data:image/jpeg;base64,&quot; + photo}]
+reply = client.responses.create(model=vision_deployment,
+    input=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: parts}])
+print(reply.output_text)</code></pre>
+<p><a href="https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses">Vision inputs with the Responses API</a></p>
+<h3>Save a new design concept</h3>
+<p>For an Azure OpenAI image-generation deployment returning base64 PNG data, use its Images client. This example assumes compatible authenticated client and deployment variables. Retain the prompt with the generated asset so staff know what they are reviewing.</p>
+<pre><code>from base64 import b64decode
+from pathlib import Path
+
+design = client.images.generate(model=image_deployment, size=&quot;1024x1024&quot;,
+    prompt=&quot;A concept sketch for a new blue enamel frame with rounded corners.&quot;)
+Path(&quot;frame-concept.png&quot;).write_bytes(b64decode(design.data[0].b64_json))</code></pre>
+<p><a href="https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/dall-e">Microsoft image generation guide</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-3-1">Pair a question about visible damage with the actual photo in a multimodal request. Repeat with a different photo and keep the prompt constant. <a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=3370s">Watch 56:10</a></li>
+<li id="skill-2-3-2">Describe a new exhibit poster for an image-generation deployment. Inspect the returned image against the brief and label it as a generated concept. <a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=3444s">Watch 57:24</a></li>
+<li id="skill-2-3-3">Trace a vision client from file validation through the deployment request to the returned text or detection result. Test an unreadable image. <a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=3525s">Watch 58:45</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901#implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-generative-ai-leader/modules/trace-the-solution-layers">Assign responsibility across the AI stack</a></p>

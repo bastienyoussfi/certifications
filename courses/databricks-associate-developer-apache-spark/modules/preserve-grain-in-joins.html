@@ -1,0 +1,51 @@
+<h2 id="task-3-2">Preserve grain when combining DataFrames</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Two fare events join to two catalog rows that share the same station code but belong to different transit lines. Each fare appears twice and the total doubles. Would a final distinct repair the result?</p>
+<details><summary>Check your reasoning</summary><p>Identify the dimension’s real key. If the code is only unique within a line, join on both line and station. Check uniqueness at that grain and deliberately choose how to handle unmatched events. A left join keeps those events with null dimension fields. A final distinct can hide errors or collapse legitimate repeated events. Test with a repeated station code and an unknown station.</p></details>
+<p><a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=5344s">Watch the source lesson at 1:29:04</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Composite-key join</dt><dd>Join on every field defining the relationship when a single field is not unique. Check row cardinality on both sides before aggregating.</dd>
+<dt>Left outer join</dt><dd>Preserve every left row and use nulls for missing right-side attributes. Audit unmatched keys and compare row counts after the join.</dd>
+<dt>Union by name</dt><dd>Align compatible columns by their names when combining records vertically. Understand missing-column behavior and explicit type conversions.</dd>
+<dt>Schema inspection</dt><dd>Use printSchema or inspect schema fields to verify nested types, names and nullability before transformation or output. Inspect samples independently.</dd>
+<dt>Bounded result inspection</dt><dd>Use a limited, explicitly ordered sample for review when order matters. Full collect transfers all selected rows to driver memory.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Specify a schema for input and test output nullability after an outer join. DataFrame union and unionAll append by position and preserve duplicates. Use unionByName for name-based alignment. Inspect printSchema and a small bounded sample before writing. Avoid collecting an entire distributed result merely to inspect its shape.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-2-1">Predict row counts for a composite-key join, a cross join and a union of overlapping inputs. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=5344s">Watch 1:29:04</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=5442s">Continue at 1:30:42</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=5463s">Continue at 1:31:03</a></li>
+<li id="skill-3-2-2">Read string station identifiers with an explicit schema and verify output types before choosing append or overwrite. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=4525s">Watch 1:15:25</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=4806s">Continue at 1:20:06</a></li>
+<li id="skill-3-2-3">Sort a small sample with a deterministic tie breaker, inspect its schema and compare taking a bounded list with iterating partitions. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=4650s">Watch 1:17:30</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=4725s">Continue at 1:18:45</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=4759s">Continue at 1:19:19</a></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-associate-developer-apache-spark-exam-guide-august-2026.pdf">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Reconcile a station lookup in PySpark</h2>
+<p>Use a Python 3 virtual environment with JDK 17 or 21 available. Install PySpark with python -m pip install pyspark==4.0.1. Save the code as lab.py and run python lab.py. Predict the row count and total cents after each left join. Station A appears on two lines and one ticket uses an unknown station.</p>
+<pre><code>from pyspark.sql import SparkSession, functions as F
+
+spark = SparkSession.builder.master(&quot;local[2]&quot;).appName(&quot;StationFares&quot;).getOrCreate()
+try:
+    tickets = spark.createDataFrame(
+        [(1, &quot;A&quot;, &quot;red&quot;, 300), (2, &quot;A&quot;, &quot;blue&quot;, 450), (3, &quot;X&quot;, &quot;red&quot;, 200)],
+        &quot;ticket int, station string, line string, cents int&quot;,
+    )
+    stations = spark.createDataFrame(
+        [(&quot;A&quot;, &quot;red&quot;, &quot;Arcade&quot;), (&quot;A&quot;, &quot;blue&quot;, &quot;Avenue&quot;)],
+        &quot;station string, line string, name string&quot;,
+    )
+    for keys in [[&quot;station&quot;], [&quot;station&quot;, &quot;line&quot;]]:
+        joined = tickets.join(F.broadcast(stations), keys, &quot;left&quot;)
+        totals = joined.agg(F.count(&quot;*&quot;).alias(&quot;n&quot;), F.sum(&quot;cents&quot;).alias(&quot;fare&quot;)).first()
+        print(&quot;+&quot;.join(keys), totals.n, totals.fare)
+    names = joined.select(&quot;ticket&quot;, F.coalesce(&quot;name&quot;, F.lit(&quot;unknown&quot;)).alias(&quot;stop&quot;))
+    for row in names.orderBy(&quot;ticket&quot;).collect():
+        print(row.ticket, row.stop)
+finally:
+    spark.stop()</code></pre>
+<details><summary>Check the result</summary><pre>station 5 1700
+station+line 3 950
+1 Arcade
+2 Avenue
+3 unknown</pre><p>A station-only join matches each A ticket twice and retains the unmatched ticket once. The composite key preserves one row per ticket and reconciles to 950 cents. Broadcast affects data movement. It does not enforce uniqueness. Replace the second left join with an inner join and predict which 200 cents disappear.</p></details>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/spark-sql">SQL commands and logic</a></p>

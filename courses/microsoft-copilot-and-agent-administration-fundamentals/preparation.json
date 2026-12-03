@@ -1,0 +1,133 @@
+{
+  "label": "AB-900",
+  "published": "2026-12-03",
+  "summary": "Prepare for AB-900 through three worked decisions, offline practice and a timed review.",
+  "introduction": "A regional publisher is introducing Copilot to its editorial and finance teams. Follow the rollout from tenant objects and sign-in policy through content governance, agent approval and the first consumption review.",
+  "startingPoint": "Try a decision in an unfamiliar domain. Check the worked case, then use its timestamp to investigate the deciding constraint.",
+  "schedule": "Microsoft allows 45 minutes for Fundamentals exams. Each AB-900 practice paper contains 50 original single-answer and multiple-response questions with a 45-minute timer. The practice result counts correct answers. Microsoft reports a scaled exam score.",
+  "resources": "The publisher’s complete English caption track contains 1,980 timed passages in the 2:12:32 recording. The chapter index runs through the closing practice session. Each skill exercise links to its spoken explanation. Cases, lab data and assessment questions are original.",
+  "review": "Group missed items by objective. Rework the decision under a changed constraint before attempting the second paper.",
+  "practiceIntro": "Work through these AB-900 scenarios, then change one assumption and check whether your decision still holds.",
+  "steps": [
+    {
+      "module": "trace-copilot-grounding",
+      "title": "Trace permissions through Copilot grounding",
+      "body": "Trace a cited answer to its source and to the actual user’s access. Test with two differently permissioned identities."
+    },
+    {
+      "module": "limit-sharepoint-oversharing",
+      "title": "Limit SharePoint oversharing",
+      "body": "Test a direct grant and a group grant before and after applying a restricted-access policy."
+    },
+    {
+      "module": "administer-copilot-consumption",
+      "title": "Administer Copilot licenses, billing and adoption",
+      "body": "Tie metered usage to the enabled service, pilot audience and billing policy, then compare actual consumption with the pilot budget."
+    }
+  ],
+  "cases": [
+    {
+      "module": "trace-copilot-grounding",
+      "topic": "Trace permissions through Copilot grounding",
+      "question": "A user receives a correct Copilot summary of a confidential file they should never have seen. What should the owner examine first?",
+      "options": [
+        "The file’s effective sharing permissions for that user",
+        "Whether the user saved the prompt",
+        "Whether the summary was sufficiently short"
+      ],
+      "answer": 0,
+      "reason": "Copilot can surface material already accessible to the user. Trace the grant, including links, inherited groups and direct shares, and correct the excess access.",
+      "variant": "If the user has no access to the cited file, verify the identity, citation and other copies before deciding what caused the response.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "limit-sharepoint-oversharing",
+      "topic": "Limit SharePoint oversharing",
+      "question": "Mina is in a site’s allowed restriction group but has no grant to its content. What will group membership alone allow?",
+      "options": [
+        "Access to all libraries",
+        "No new access to content",
+        "Editing only previously shared documents"
+      ],
+      "answer": 1,
+      "reason": "The group is a further condition on existing permissions. Mina also needs the applicable site or item permission.",
+      "variant": "If a user has a direct grant but is outside the restriction group, review whether the access attempt should be denied.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "administer-copilot-consumption",
+      "topic": "Administer Copilot licenses, billing and adoption",
+      "question": "An admin created a billing policy but the intended SharePoint agent service is not associated with it. What should they check before expanding the pilot?",
+      "options": [
+        "Whether all users own their SharePoint sites",
+        "Whether the agent has more instructions",
+        "The service link, applicable audience and subscription"
+      ],
+      "answer": 2,
+      "reason": "A billing policy supplies billing context. Linking the intended service and testing an eligible user establishes which usage will be metered.",
+      "variant": "If pilot use rises, inspect usage and cost by period and service before changing who is licensed.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-03",
+    "reviewed": "2026-12-03",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "AB-900 exam format and domain weights",
+    "summary": "Microsoft allows 45 minutes for Fundamentals exams. Each AB-900 practice paper contains 50 original single-answer and multiple-response questions with a 45-minute timer. The practice result counts correct answers. Microsoft reports a scaled exam score.",
+    "heading": "Apply the AB-900 objectives",
+    "intro": "A regional publisher is introducing Copilot to its editorial and finance teams. Follow the rollout from tenant objects and sign-in policy through content governance, agent approval and the first consumption review.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is a AB-900 practice exam?",
+        "answer": "Microsoft allows 45 minutes for Fundamentals exams. Each AB-900 practice paper contains 50 original single-answer and multiple-response questions with a 45-minute timer. The practice result counts correct answers. Microsoft reports a scaled exam score.",
+        "sourceLabel": "Microsoft exam duration",
+        "url": "https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the AB-900 domains weighted?",
+        "answer": "Microsoft publishes the following domain ranges. Core features and objects of Microsoft 365 services 30–35%, Data protection and governance for Microsoft 365 and Copilot 35–40%, Administrative tasks for Copilot and agents 25–30%. Each local paper allocates 16, 19, 15 scored questions across these domains in that order.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900"
+      }
+    ],
+    "steps": [
+      {
+        "module": "trace-copilot-grounding",
+        "heading": "Trace permissions through Copilot grounding",
+        "body": "Trace a cited answer to its source and to the actual user’s access. Test with two differently permissioned identities."
+      },
+      {
+        "module": "limit-sharepoint-oversharing",
+        "heading": "Limit SharePoint oversharing",
+        "body": "Test a direct grant and a group grant before and after applying a restricted-access policy."
+      },
+      {
+        "module": "administer-copilot-consumption",
+        "heading": "Administer Copilot licenses, billing and adoption",
+        "body": "Tie metered usage to the enabled service, pilot audience and billing policy, then compare actual consumption with the pilot budget."
+      }
+    ],
+    "worked": {
+      "title": "Trace permissions through Copilot grounding",
+      "prompt": "A user receives a correct Copilot summary of a confidential file they should never have seen. What should the owner examine first?",
+      "answer": "Copilot can surface material already accessible to the user. Trace the grant, including links, inherited groups and direct shares, and correct the excess access."
+    }
+  }
+}

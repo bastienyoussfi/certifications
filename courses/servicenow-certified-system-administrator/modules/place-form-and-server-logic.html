@@ -1,0 +1,22 @@
+<h2 id="task-6-1">Place a validation rule where every write needs it</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A form makes a justification mandatory when a request becomes urgent. A supported integration updates the same table with no form open. Why could the form behavior alone leave invalid records?</p>
+<details><summary>Check your reasoning</summary><p>UI policies control supported form behavior, such as visibility and mandatory or read-only states. Client scripts respond to client events. Enforce a cross-channel data requirement with an applicable server-side control, such as a data policy for a field requirement or a before business rule for appropriate logic. Test the form and the integration path.</p></details>
+<p><a href="https://www.youtube.com/watch?v=YMemdtmUzxQ&amp;t=9598s">Watch the source lesson at 2:39:58</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>UI policy</dt><dd>Apply conditional form behavior declaratively, including making fields visible, read-only or mandatory on the supported form.</dd>
+<dt>Client script</dt><dd>Run JavaScript for supported form or list events in the client. Use an appropriate client API and verify behavior on the target interface.</dd>
+<dt>Before business rule</dt><dd>Run appropriate server-side logic before a database operation is persisted. Keep the operation, condition and execution timing explicit.</dd>
+<dt>After business rule</dt><dd>Run server-side logic after a database operation, for example to update a related record when appropriate. Keep side effects bounded and avoid recursive writes.</dd>
+</dl>
+<h3>Choose the execution point</h3>
+<p>A before rule can set a derived field on the current record before persistence. An after rule can coordinate a related-record update when the source has been written. Async work may run later and is unsuitable if a caller must see a synchronous result. A display rule runs when preparing a record for display.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-6-1-1">Make a supported form field conditionally mandatory or visible with a UI policy. Check the behavior through the actual form and a separate integration path. <a href="https://www.youtube.com/watch?v=YMemdtmUzxQ&amp;t=9598s">Watch 2:39:58</a></li>
+<li id="skill-6-1-2">Choose before, after, async or display timing for a server-side business rule. Check that its condition and operations limit its scope. <a href="https://www.youtube.com/watch?v=YMemdtmUzxQ&amp;t=9946s">Watch 2:45:46</a></li>
+<li id="skill-6-1-3">Match a client form interaction to JavaScript and g_form, and a server record operation to supported server APIs such as GlideRecord. Test with appropriate roles in a lower instance. <a href="https://www.youtube.com/watch?v=YMemdtmUzxQ&amp;t=10077s">Watch 2:47:57</a></li>
+</ol>
+<p><a href="https://learning.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB0011554">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/github-administration/modules/repository-protection">Apply repository policy and triage alerts</a></p>

@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Where should a DBA check which databases belong to the fleet job?",
+    "o": [
+      "Automation runbook",
+      "Idempotent checkpoint",
+      "Elastic job target group",
+      "Per-target execution record"
+    ],
+    "a": 2,
+    "e": "Elastic job target group. Define databases, servers or pools included and excluded for fleet execution. Check dynamic membership at run time.",
+    "domain": "automation",
+    "task": "4.3"
+  },
+  {
+    "q": "Which evidence should trigger an alert for a single failed database?",
+    "o": [
+      "Elastic job target group",
+      "Per-target execution record",
+      "Automation runbook",
+      "Idempotent checkpoint"
+    ],
+    "a": 1,
+    "e": "Per-target execution record. Inspect individual database and step outcomes to locate partial failures and retries.",
+    "domain": "automation",
+    "task": "4.3"
+  },
+  {
+    "q": "What makes retries safe after an ambiguous commit?",
+    "o": [
+      "Elastic job target group",
+      "Idempotent checkpoint",
+      "Automation runbook",
+      "Per-target execution record"
+    ],
+    "a": 1,
+    "e": "Idempotent checkpoint. Record completed work under a stable target and run key, with a durable commit boundary. Retry only incomplete or safely repeatable operations.",
+    "domain": "automation",
+    "task": "4.3"
+  }
+]

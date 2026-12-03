@@ -1,0 +1,21 @@
+<h2 id="task-3-5">Maintain a first-hop gateway through failover</h2>
+<p>The first-hop redundancy lecture introduces the shared gateway address used by end hosts.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Two distribution switches provide HSRP for a user VLAN. Should workstations use a different gateway address when the active switch fails?</p>
+<details><summary>Check your reasoning</summary><p>Clients keep the virtual IP as the default gateway. The standby can assume the active role and virtual MAC. Verify failover with a client flow and check upstream reachability as well as local HSRP state.</p></details>
+<p><a href="https://www.youtube.com/watch?v=43WnpwQMolo&amp;t=301s">Jeremy’s IT Lab · 5:01</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/58">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Virtual IP</dt><dd>Clients use the shared gateway address regardless of which router currently forwards.</dd>
+<dt>Virtual MAC</dt><dd>The active gateway represents the shared IP on the LAN using the group’s Layer 2 identity.</dd>
+<dt>Standby router</dt><dd>A standby takes over forwarding if the active gateway is lost according to the protocol’s timers.</dd>
+<dt>Preemption</dt><dd>When configured, an eligible higher-priority router can reclaim the active role after recovery.</dd>
+<dt>Interface tracking</dt><dd>A tracked upstream failure can reduce effective priority and make a healthy alternate path preferable.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-5-1">Label the virtual IP, virtual MAC and both real router addresses. Trace host ARP and next-hop forwarding through an active-router failure.</li>
+<li id="skill-3-5-2">Predict recovery with and without preemption and with a decrement for lost upstream connectivity.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/measure-recovery-targets">Measure data loss and service restoration separately</a></p>

@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which stage should compare a trained candidate with the champion before deployment?",
+    "o": [
+      "Model validation gate",
+      "Managed ML pipeline",
+      "Managed Service for Apache Airflow",
+      "Data validation gate"
+    ],
+    "a": 0,
+    "e": "Model validation gate. Compare candidate metrics and safety constraints with agreed thresholds and a baseline before promotion. Preserve the evaluation artifacts.",
+    "domain": "pipelines",
+    "task": "5.1"
+  },
+  {
+    "q": "Which gate rejects a new input category when the source contract forbids it?",
+    "o": [
+      "Data validation gate",
+      "Managed Service for Apache Airflow",
+      "Managed ML pipeline",
+      "Model validation gate"
+    ],
+    "a": 0,
+    "e": "Data validation gate. Check the incoming schema, ranges, categories, units, missingness and distribution against a versioned contract. Quarantine unexpected input.",
+    "domain": "pipelines",
+    "task": "5.1"
+  },
+  {
+    "q": "How should an engineer keep identical feature encoding in training and serving?",
+    "o": [
+      "Shared transformation artifact",
+      "Managed Service for Apache Airflow",
+      "Data validation gate",
+      "Model validation gate"
+    ],
+    "a": 0,
+    "e": "Shared transformation artifact. Version a common preprocessing definition and apply it at training and inference. Check parity using the same raw examples.",
+    "domain": "pipelines",
+    "task": "5.1"
+  }
+]

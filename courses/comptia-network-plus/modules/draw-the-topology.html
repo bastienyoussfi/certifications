@@ -1,0 +1,26 @@
+<h2 id="task-1-6">Draw the path between racks and the path out of the campus</h2>
+<p>Count links and failure domains. Five fully meshed sites require ten direct links. Five sites in a star use four links but all spoke-to-spoke traffic depends on the central site. In a campus, access, distribution and core describe roles that can be combined in smaller designs.</p>
+<h3>In the transcript</h3>
+<p>The topology lesson shows why one enterprise can contain several topologies, including mesh connections in one part and a star in another.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A data center adds a new application rack. Most traffic stays between services in different racks. Why would a leaf-and-spine fabric fit this load?</p>
+<details><summary>Check your reasoning</summary><p>Each leaf connects to every spine. A typical cross-leaf flow traverses one spine and has predictable path length. Assess uplink capacity and failure domains. Branches with mostly central traffic may have different cost and redundancy requirements.</p></details>
+<p><a href="https://www.youtube.com/watch?v=3ARTjvpZCoQ&amp;t=0s">Network Topologies · video start</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/network-topologies-n10-009/">Read the instructor’s transcript</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Spine and leaf</dt><dd>A fabric with each leaf connected to each spine supports predictable east-west paths between racks.</dd>
+<dt>Hub and spoke</dt><dd>Spokes connect through a central hub. Account for hub capacity and its role in the failure domain.</dd>
+<dt>Full mesh</dt><dd>Every pair of nodes has a direct connection. Link count grows as n times n minus one divided by two.</dd>
+<dt>Collapsed core</dt><dd>A smaller campus can combine core and distribution functions while keeping access switches near endpoints.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-6-1">Sketch mesh, star, point-to-point and hybrid links and count their failure paths.</li>
+<li id="skill-1-6-2">Trace east-west and north-south flows through both three-tier and collapsed-core designs.</li>
+</ol>
+<p><a href="https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652#page=6">Official objectives for this lesson</a></p>
+<details><summary>Videos and transcripts for objective 1.6</summary><ul>
+<li><a href="https://www.youtube.com/watch?v=3ARTjvpZCoQ&amp;t=0s">Network Topologies</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/network-topologies-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=vVEL1LokboE&amp;t=0s">Network Architectures</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/network-architectures-n10-009/">Read transcript</a></li>
+</ul></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/network-paths">Trace the effective network route</a></p>

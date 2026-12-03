@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What can show whether a missing citation was already absent from the model's input?",
+    "o": [
+      "Inspect context and output limits",
+      "Bisect versioned prompt and model changes",
+      "Classify API errors",
+      "Replay retrieval independently"
+    ],
+    "a": 3,
+    "e": "Replay retrieval independently. Run the same query against the index, inspect candidate IDs, scores, filters and freshness before calling the generator.",
+    "domain": "evaluation",
+    "task": "5.2"
+  },
+  {
+    "q": "Why inspect the stop reason when a fluent answer ends abruptly?",
+    "o": [
+      "Replay retrieval independently",
+      "Classify API errors",
+      "Inspect context and output limits",
+      "Bisect versioned prompt and model changes"
+    ],
+    "a": 2,
+    "e": "Inspect context and output limits. Count tokens after serializing the actual request. Check truncated input, output limits and the model's stop reason.",
+    "domain": "evaluation",
+    "task": "5.2"
+  },
+  {
+    "q": "What experiment isolates a prompt change when a model was upgraded on the same day?",
+    "o": [
+      "Replay retrieval independently",
+      "Classify API errors",
+      "Inspect context and output limits",
+      "Bisect versioned prompt and model changes"
+    ],
+    "a": 3,
+    "e": "Bisect versioned prompt and model changes. Pin model settings and evidence, restore a known-good prompt, then vary one release component at a time.",
+    "domain": "evaluation",
+    "task": "5.2"
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What supports safe conversation continuity across sessions?",
+    "o": [
+      "Prompt version control",
+      "MCP server selection",
+      "Scoped persistent memory",
+      "Release regression suite"
+    ],
+    "a": 2,
+    "e": "Scoped persistent memory. Store state under an authorized user and session key, with retention and concurrency rules. Isolate conversations across callers.",
+    "domain": "deployment",
+    "task": "4.3"
+  },
+  {
+    "q": "What should verify component compatibility before release?",
+    "o": [
+      "Scoped persistent memory",
+      "Release regression suite",
+      "Prompt version control",
+      "MCP server selection"
+    ],
+    "a": 1,
+    "e": "Release regression suite. Test tool contracts, prompt output, index freshness and end-to-end cases in CI. Promote compatible tested components and record rollback versions.",
+    "domain": "deployment",
+    "task": "4.3"
+  },
+  {
+    "q": "What permits a precise rollback of an approved prompt change?",
+    "o": [
+      "Release regression suite",
+      "Prompt version control",
+      "Scoped persistent memory",
+      "MCP server selection"
+    ],
+    "a": 1,
+    "e": "Prompt version control. Version templates, variables, evaluation results and release aliases. Record the version used for each served request.",
+    "domain": "deployment",
+    "task": "4.3"
+  }
+]

@@ -1,0 +1,22 @@
+<h2 id="task-3-2">Choose a prompt technique and test its effect</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A team wants structured summaries in a strict house style. It adds a persona, five examples and a second model call in one change. Quality improves, but nobody knows why. How should the next trial be run?</p>
+<details><summary>Check your reasoning</summary><p>Hold the model, settings and evaluation set fixed. Start with a clear task, output schema and a zero-shot baseline. Test one representative example, then a small diverse set. Use a staged chain when extraction and synthesis need separate checks. Record adherence and factual errors separately.</p></details>
+<p><a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=17204s">Watch the source lesson at 4:46:44</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Use zero-shot instructions</dt><dd>Specify task, constraints and output form without demonstrations. A role can focus audience or tone when the behavior is already familiar.</dd>
+<dt>Use few-shot examples</dt><dd>Show a small diverse set of input-output demonstrations. A single demonstration is one-shot. Reserve different examples for evaluation.</dd>
+<dt>Chain validated stages</dt><dd>Split a task into steps with intermediate outputs that can be inspected or validated before the next stage.</dd>
+<dt>Use tool-assisted reasoning and action</dt><dd>An agent can select a permitted tool, observe the result and continue. Bound steps and validate tool output. For complex reasoning, request verifiable evidence or intermediate calculations.</dd>
+</dl>
+<h3>Try one-shot before adding more examples</h3>
+<p>Give one correctly formatted order summary, then evaluate on unseen orders. Add a second example only when it demonstrates a missing boundary, such as a cancelled item. Keep evaluation orders out of the prompt so improvement measures generalization.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-2-1">Write a task, context, constraints and expected format. Compare the result against a baseline on held-out cases. <a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=17204s">Watch 4:46:44</a></li>
+<li id="skill-3-2-2">Compare no demonstrations, one example and several examples. Test a role instruction and split a complex task into validated stages. <a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=17320s">Watch 4:48:40</a></li>
+<li id="skill-3-2-3">Distinguish a prompt that asks for checkable reasoning steps from ReAct-style use of actions and observations. Verify calculations or tool results independently. <a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=17532s">Watch 4:52:12</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-digital-leader/modules/evaluate-ai-decisions">Separate rules, predictions and actions</a></p>

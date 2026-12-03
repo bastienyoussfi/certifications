@@ -1,0 +1,54 @@
+<h2 id="task-5-1">Distinguish retrieval failure from answer failure</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>For 100 test questions, a retriever finds an accepted source for 80. The model cites it correctly in 60 of those cases. What do the two rates tell you?</p>
+<details><summary>Check your reasoning</summary><p>Evidence was available for 80% of questions. Conditional citation success was 60/80, or 75%. Overall supported answers reached 60%. Compare retrieval on fixed queries and generation on fixed passages before choosing what to change. Validate machine scoring against sampled human judgments.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=20772s">Watch the source lesson at 5:46:12</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Measure retrieval against labeled evidence</dt><dd>Use expected document IDs to measure recall at k before sending context to a model. Compare configurations on the same queries.</dd>
+<dt>Evaluate generation with fixed context</dt><dd>Hold retrieved passages constant and score factuality, completeness and citation fidelity as the model or prompt varies.</dd>
+<dt>Calibrate evaluators with people</dt><dd>Use a rubric, sample human reviews, disagreements and user feedback. Inspect agreement across meaningful slices.</dd>
+<dt>Gate a limited release</dt><dd>Combine offline thresholds with scoped shadow or canary traffic, task completion, business metrics and rollback criteria.</dd>
+</dl>
+<h3>Change only one stage</h3>
+<p>Give both generators an identical set of approved passages and compare supported claims. Next, hold the generator fixed and change retrieval. A faulty retriever can cap answer quality even if generation is excellent when supplied the correct evidence.</p>
+<h3>Apply it on AWS</h3>
+<p>Separate retrieval-only evaluation from retrieve-and-generate evaluation in a Bedrock knowledge-base workflow. For an agent, also verify the tool result and final state. A fluent booking confirmation with no reservation in the ledger is a task failure.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-1-1">Define a rubric for factual support, completeness and usefulness alongside numeric metrics. Score a representative fixed set. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=20772s">Watch 5:46:12</a></li>
+<li id="skill-5-1-2">Compare models on the same questions, passages and sampling settings. Inspect quality as well as time and cost. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=20923s">Watch 5:48:43</a></li>
+<li id="skill-5-1-3">Collect user corrections and abandoned tasks, then sample the feedback to find patterns without overrepresenting frequent reporters. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=19838s">Watch 5:30:38</a></li>
+<li id="skill-5-1-4">Block releases that regress past a threshold on critical cases. Save the evaluation set, model and prompt versions. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=21500s">Watch 5:58:20</a></li>
+<li id="skill-5-1-5">Compare automatic judges with human ratings. Review discrepancies and check metrics across distinct groups. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=21015s">Watch 5:50:15</a></li>
+<li id="skill-5-1-6">Compute recall at k using expected source IDs. Then evaluate answers with fixed passages to separate retrieval from generation. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=21209s">Watch 5:53:29</a></li>
+<li id="skill-5-1-7">Measure agent task completion, valid tool use, number of steps and unnecessary writes against the expected outcome. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=21564s">Watch 5:59:24</a></li>
+<li id="skill-5-1-8">Report cohort sizes, trends, cost per accepted case and uncertainty to decision makers; give engineers failed trace IDs. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=21752s">Watch 6:02:32</a></li>
+<li id="skill-5-1-9">Start in shadow traffic with side effects disabled or an approved small canary. Set rollback conditions before exposing more users. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=21699s">Watch 6:01:39</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain5.html">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Local lab · Separate evidence recall from answer support</h2>
+<p>Copy the script into retrieval_eval.py and run python3 retrieval_eval.py. Predict which misses can be fixed by improving retrieval. Each question has one accepted evidence ID. A supported answer must cite that ID and have it in the retrieved context.</p>
+<pre><code>cases = [
+    # expected evidence, retrieved sources in rank order, cited source
+    (&quot;P3&quot;, [&quot;P3&quot;, &quot;P1&quot;], &quot;P3&quot;),
+    (&quot;P7&quot;, [&quot;P1&quot;, &quot;P7&quot;], &quot;P1&quot;),
+    (&quot;P4&quot;, [&quot;P2&quot;, &quot;P5&quot;], &quot;P2&quot;),
+    (&quot;P9&quot;, [&quot;P9&quot;, &quot;P6&quot;], &quot;P9&quot;),
+]
+
+def evaluate(k):
+    found = supported = 0
+    for target, ranked, citation in cases:
+        available = target in ranked[:k]
+        found += available
+        supported += available and citation == target
+    conditional = f&quot;{supported / found:.0%}&quot; if found else &quot;undefined&quot;
+    print(f&quot;k={k}: evidence {found}/{len(cases)}, &quot;
+          f&quot;supported {supported}/{len(cases)}, support given evidence {conditional}&quot;)
+
+for depth in (1, 2):
+    evaluate(depth)</code></pre>
+<details><summary>Check the result</summary><pre>k=1: evidence 2/4, supported 2/4, support given evidence 100%
+k=2: evidence 3/4, supported 2/4, support given evidence 67%</pre><p>Increasing k exposes P7 but its answer still cites P1. Replace that citation with P7 and rerun. At depth two, three answers now have support. In production, a reviewer must also verify that the cited text entails the claim.</p></details>
+<p>Related lesson · <a href="/courses/aws-certified-ai-practitioner/modules/evaluating-ai">Evaluate the retriever, generator and business outcome</a></p>

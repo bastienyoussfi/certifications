@@ -1,0 +1,25 @@
+<h2 id="task-4-1">Resolve and reach a private endpoint</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An Azure VM can reach a storage account privately. A depot can route to the endpoint subnet but resolves the same blob hostname to a public address. Should the engineer replace the application’s hostname with a hard-coded IP?</p>
+<details><summary>Check your reasoning</summary><p>Keep the normal service hostname so TLS and service routing use the intended name. Trace the alias and private zone record and verify that the depot’s resolver can resolve it through the hybrid DNS path. Check which subresource was selected, the private endpoint address and connection approval. Different storage subresources can require distinct endpoints and DNS records.</p></details>
+<p><a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=7994s">Watch the source lesson at 2:13:14</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Private endpoint</dt><dd>Create a consumer-side interface with a private IP for a specific target and subresource, then verify its connection state and access path.</dd>
+<dt>Private DNS integration</dt><dd>Resolve the service’s normal hostname to its intended private endpoint inside the appropriate client networks. Check zone records, links and hybrid forwarding.</dd>
+<dt>Private Link Service</dt><dd>Publish a supported private service for approved consumers, commonly behind a Standard Load Balancer. Consumers connect using private endpoints.</dd>
+<dt>Connection approval</dt><dd>Confirm the owner has approved the requested association with the intended service and subresource. A private NIC by itself does not establish approval.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Distinguish provider and consumer. A provider can publish a supported service behind a Standard Load Balancer using Private Link Service. The consumer connects with a private endpoint. Check subscription approval and supported subnet network policies on the relevant sides, and manage the service’s public access setting separately.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-1-1">Identify the exact PaaS subresource and consumer subnet for a private endpoint. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=7994s">Watch 2:13:14</a></li>
+<li id="skill-4-1-2">Trace the private IP assignment, target resource and pending or approved connection state. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=7994s">Watch 2:13:14</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8023s">Continue at 2:13:43</a></li>
+<li id="skill-4-1-3">Check endpoint subnet network policies and the target resource’s public network access separately. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8023s">Watch 2:13:43</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8049s">Continue at 2:14:09</a></li>
+<li id="skill-4-1-4">Place a Private Link service behind a suitable Standard Load Balancer and define approval scope. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8217s">Watch 2:16:57</a></li>
+<li id="skill-4-1-5">Follow the normal service hostname through its CNAME to a record in the linked private zone. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8128s">Watch 2:15:28</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8138s">Continue at 2:15:38</a></li>
+<li id="skill-4-1-6">Trace a branch query to a DNS resolver with private-zone visibility and separately test private IP reachability. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8016s">Watch 2:13:36</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8157s">Continue at 2:15:57</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700#design-and-implement-azure-private-link-service-and-azure-private-endpoints">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/storage-access">Authorize storage access on an allowed network</a></p>

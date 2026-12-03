@@ -1,0 +1,25 @@
+<h2 id="task-2-4">Keep a model API responsive through failures</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A client retries every failed request three times, even when the request body is malformed. Under load it receives more throttling errors. Which errors should it retry?</p>
+<details><summary>Check your reasoning</summary><p>Validate and reject malformed work immediately. Retry transient throttling with bounded exponential backoff and jitter inside the caller&#x27;s deadline. A stream that already emitted text needs explicit partial-response handling. Route only to models that support the request contract.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=1022s">Watch the source lesson at 17:02</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Use a provider-neutral adapter</dt><dd>Translate an application contract into supported provider requests, such as a Bedrock Converse message. Validate unsupported features at the edge.</dd>
+<dt>Stream output chunks</dt><dd>Deliver incremental content and handle cancellation and partial failure. Streaming reduces time to first visible output, not necessarily total processing time.</dd>
+<dt>Bound retries with backoff and jitter</dt><dd>Retry eligible temporary failures within a deadline and limit concurrency. Fix validation and authorization errors at their source.</dd>
+<dt>Route using request requirements</dt><dd>Select an approved model using modality, latency, quality, cost and caller constraints before submitting a request.</dd>
+</dl>
+<h3>Use a retry budget</h3>
+<p>A request has 900 ms remaining. An exponential backoff policy proposes waiting 1,200 ms before the next attempt. Return a recoverable status or route to an eligible fallback inside the deadline. After partial streaming, identify the incomplete message so a retry does not silently append a duplicate.</p>
+<h3>Apply it on AWS</h3>
+<p>Converse and ConverseStream provide conversational interfaces across supported Bedrock models. Handle stream events and stop reasons explicitly. A ThrottlingException merits controlled backoff, while a ValidationException needs a corrected request. Verify model capability support before switching routes.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-4-1">Normalize conversation messages in an adapter and reject options unsupported by the target model. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=1022s">Watch 17:02</a></li>
+<li id="skill-2-4-2">Stream partial responses with a cancellation path and a clear outcome when the stream fails after output has started. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=10477s">Watch 2:54:37</a></li>
+<li id="skill-2-4-3">Bound retries by deadline, use jitter for transient failures and return validation errors for repair. Test the partial-response case. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=10789s">Watch 2:59:49</a></li>
+<li id="skill-2-4-4">Apply modality, quality, geography and caller requirements before ranking eligible models by cost or latency. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=11076s">Watch 3:04:36</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain2.html">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-ai-practitioner/modules/managed-generative-ai">Choose an AWS delivery model for generative AI</a></p>

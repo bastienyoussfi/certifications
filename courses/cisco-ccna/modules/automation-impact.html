@@ -1,0 +1,20 @@
+<h2 id="task-6-1">Plan a repeatable network change</h2>
+<p>The automation lecture discusses reducing repeated manual work and human error across many devices.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A VLAN change must reach 70 switches. Fifty are configured correctly and twenty drifted. What evidence should a team gather before running a common automation job?</p>
+<details><summary>Check your reasoning</summary><p>Compare observed and desired state, confirm the inventory and device scope, review a proposed diff and test a small batch. Re-run the same intended state and verify that compliant devices need no further change.</p></details>
+<p><a href="https://www.youtube.com/watch?v=4tsBgMCPVuc&amp;t=275s">Jeremy’s IT Lab · 4:35</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/117">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Idempotence</dt><dd>Repeatedly applying the same desired state converges without adding further changes once the target is satisfied.</dd>
+<dt>Configuration drift</dt><dd>Observed configuration departs from the approved desired state.</dd>
+<dt>Canary deployment</dt><dd>Apply a change to a representative subset and evaluate results before expanding its scope.</dd>
+<dt>Post-change validation</dt><dd>Check measured service behavior and actual device state after an automation job reports success.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-6-1-1">Turn an intended VLAN state into an inventory, diff, test batch, rollback plan and post-change validation.</li>
+<li id="skill-6-1-2">Run the model twice and identify whether the second pass changes a compliant device. Specify a signal that would stop the wider rollout.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/manage-network-changes">Maintain a change record that another operator can use</a></p>

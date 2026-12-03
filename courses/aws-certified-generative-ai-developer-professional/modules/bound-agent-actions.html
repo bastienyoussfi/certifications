@@ -1,0 +1,29 @@
+<h2 id="task-2-1">Give an agent a bounded tool contract</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A parts assistant can look up a quote and submit an order. Users authorize a spending limit, but a delayed response causes a second submission. How should the workflow protect the transaction?</p>
+<details><summary>Check your reasoning</summary><p>Carry the caller&#x27;s identity and approved amount into a deterministic order service. Validate the schema and enforce an idempotency key before persisting a purchase. Recover the prior result on retry. Pause for fresh approval if quantity or price changes.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=9274s">Watch the source lesson at 2:34:34</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Scope session memory</dt><dd>Separate sessions and durable user preferences; retain only authorized context. Clear or expire state when its purpose ends.</dd>
+<dt>Require approval for material actions</dt><dd>Pause before consequential operations, show the proposed arguments and bind approval to those exact values.</dd>
+<dt>Validate tool calls at the service boundary</dt><dd>Check typed parameters, caller permission and idempotency. A model proposal gains authority only through the service.</dd>
+<dt>Coordinate bounded specialist steps</dt><dd>Assign narrow roles, explicit tool sets and a completion limit. Pass structured results and record the handoff so loops terminate.</dd>
+</dl>
+<h3>Deploy a tool-using agent on Bedrock AgentCore</h3>
+<p>Use AgentCore Runtime to host the existing agent. Gateway exposes permitted tools, Identity handles trusted credentials, and Memory can preserve authorized context across turns. Keep order authorization and deduplication in the order service. If a timeout follows a write, use its idempotency key to recover the result before proposing another order.</p>
+<h3>Apply it on AWS</h3>
+<p>A short tool call can fit a Lambda function. A longer-running tool server may need a container or managed runtime. An MCP tool schema describes the interface; enforce user permissions, maximum amounts and time limits in the service that performs the action.</p>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=9232s">AgentCore components at 2:33:52</a> · <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=9476s">Work through the deployment at 2:37:56</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-1-1">Choose session state for an active case and explicitly authorized durable memory for returning users. Compare retention and access boundaries. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=9274s">Watch 2:34:34</a></li>
+<li id="skill-2-1-2">Split a fulfillment goal into stock lookup, quote and approved submission. Define dependencies, stop conditions and error states. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=8955s">Watch 2:29:15</a></li>
+<li id="skill-2-1-3">Restrict tool permissions, schema and budget. Require approval before irreversible writes and reject changed arguments. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=9920s">Watch 2:45:20</a></li>
+<li id="skill-2-1-4">Assign retrieval and fulfillment to scoped specialists; define who coordinates their outputs and when the workflow ends. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=10080s">Watch 2:48:00</a></li>
+<li id="skill-2-1-5">Capture the price, quantity and recipient a reviewer authorized. Route ambiguous or high-impact choices to that reviewer. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=10052s">Watch 2:47:32</a></li>
+<li id="skill-2-1-6">Give every order a typed tool contract, timeout and idempotency key. Simulate a delayed reply and verify one purchase. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=9601s">Watch 2:40:01</a></li>
+<li id="skill-2-1-7">Compare a short stateless Lambda tool with a long-running tool service. Consider a managed AgentCore runtime, Gateway for tools, Memory for context and Identity for authorized access. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=9675s">Watch 2:41:15</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain2.html">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-ai-practitioner/modules/managed-generative-ai">Choose an AWS delivery model for generative AI</a></p>

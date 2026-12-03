@@ -1,0 +1,26 @@
+<h2 id="task-1-8">Read and configure IPv6 prefixes</h2>
+<p>The IPv6 configuration lab enters the router CLI to assign addresses and inspect interface state.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>The LAN is 2001:db8:20:3::/64. A host uses 2001:db8:20:4::9/64. Why does it treat its intended gateway in subnet 3 as off-link?</p>
+<details><summary>Check your reasoning</summary><p>The first four hextets form a /64 prefix. The fourth differs, so the two global addresses belong to distinct /64s. Correct the host prefix or connect it to the intended segment.</p></details>
+<p><a href="https://www.youtube.com/watch?v=BdsIahtrWIA&amp;t=130s">Jeremy’s IT Lab · 2:10</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/63">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>2001:db8:20:3::/64</dt><dd>With /64, the first four hextets identify the subnet and all remaining bits in the network address are zero.</dd>
+<dt>2001:db8:20:4::/64</dt><dd>Changing the fourth hextet from 3 to 4 creates the next /64 in this addressing plan.</dd>
+<dt>128 bits</dt><dd>An IPv6 address has eight groups of 16 bits before abbreviation.</dd>
+<dt>One zero run</dt><dd>Double colon substitutes for one consecutive sequence of zero hextets. Two such abbreviations would be ambiguous.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-8-1">Expand and re-compress 2001:db8:0:22::9. Derive the /64 and check a configured address with show ipv6 interface brief.</li>
+<li id="skill-1-8-2">Identify the link-local address and global prefix on one interface. Explain what changes when IPv6 unicast routing is enabled between interfaces.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=2">Official objectives for this lesson</a></p>
+<h3>Assign the IPv6 gateway in a practice topology</h3>
+<p>The interface should own the first regular unicast address in 2001:db8:20:3::/64.</p>
+<pre><code>interface GigabitEthernet0/0
+ ipv6 address 2001:db8:20:3::1/64
+ no shutdown</code></pre>
+<p>In privileged EXEC use show ipv6 interface brief to check both global and link-local addresses. Check show ipv6 route connected for the /64. Forwarding between interfaces also requires IPv6 unicast routing.</p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/allocate-ipv4-subnets">Lay out non-overlapping IPv4 subnets for a branch</a></p>

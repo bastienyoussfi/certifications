@@ -1,0 +1,22 @@
+<h2 id="task-5-1">Recover a Structured Streaming query</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A fare query reads an append-only event source. After a restart, it emits a batch twice to a custom external database. Does a successful checkpoint guarantee every external write happens only once?</p>
+<details><summary>Check your reasoning</summary><p>Treat the input as an unbounded table. A micro-batch consumes a bounded range of source offsets and applies the query plan to it. A durable, unique checkpoint stores query progress and state. For end-to-end exactly-once behavior, the source must support replay and the sink must support an appropriate transactional or idempotent commit. A foreachBatch callback can run again for a batch after failure.</p></details>
+<p><a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=7261s">Watch the source lesson at 2:01:01</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Durable checkpoint</dt><dd>Give each query its own persistent checkpoint for offsets, progress and state. Keep compatible configuration when restarting the same query.</dd>
+<dt>Idempotent sink commit</dt><dd>Make replay of a logical batch or business key safe, for example by recording the committed batch ID transactionally with its output. Check source and sink guarantees together.</dd>
+<dt>Append output mode</dt><dd>Emit newly available final rows for supported queries. Stateful window results may be delayed until the event-time watermark passes the window.</dd>
+<dt>Update output mode</dt><dd>Emit result rows changed since the prior trigger for supported queries and sinks. The consumer must interpret updates accordingly.</dd>
+<dt>Complete output mode</dt><dd>Emit the entire current aggregation result table on each trigger for supported operations. Check state size and sink cost.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Choose an output mode supported by both query and sink. Append emits newly available final rows, update emits changed rows and complete emits the entire current result table where supported. Test a controlled restart with the same checkpoint and validate the resulting business keys at the destination.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-1-1">Treat an input stream as an unbounded table and explain which offsets, state and sink guarantees a restart requires. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=7261s">Watch 2:01:01</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=7278s">Continue at 2:01:18</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=7293s">Continue at 2:01:33</a></li>
+<li id="skill-5-1-2">Choose input, trigger, output mode and sink for an append-only event archive versus a changing aggregate. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=7347s">Watch 2:02:27</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=7383s">Continue at 2:03:03</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=7463s">Continue at 2:04:23</a></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-associate-developer-apache-spark-exam-guide-august-2026.pdf">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/structured-streaming">Structured Streaming</a></p>

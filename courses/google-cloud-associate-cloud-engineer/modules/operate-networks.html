@@ -1,0 +1,48 @@
+<h2 id="task-3-3">Resize subnets and maintain outbound connectivity</h2>
+<p>Expand an exhausted subnet’s primary IPv4 range with a shorter prefix after checking for overlap.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>The primary range 10.40.4.0/24 is full. A neighboring subnet occupies 10.40.5.0/24. Can the first subnet expand to 10.40.4.0/23?</p>
+<details><summary>Check your reasoning</summary><p>The proposed /23 contains both /24s. Choose a non-overlapping allocation or redesign the address plan before requesting the change. Expansion consumes contiguous address space.</p></details>
+<p><a href="https://www.youtube.com/watch?v=6fu3VBFhqig&amp;t=134s">Part 4 · 2:14</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Subnet expansion</dt><dd>A shorter prefix grows an existing primary IPv4 range when the larger aligned range is available.</dd>
+<dt>Cloud NAT</dt><dd>Allows eligible instances without external IPv4 addresses to start outbound connections and receive their replies.</dd>
+<dt>Cloud DNS private zone</dt><dd>Publishes names only to authorized networks. Check visibility and the requested suffix.</dd>
+<dt>Reserved static address</dt><dd>A reservation allows an address to persist beyond the lifetime of a particular resource.</dd>
+<dt>Custom static route</dt><dd>Specifies a destination prefix and eligible next hop for traffic matching the route.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-3-1">Write the old and proposed primary prefixes as address intervals. Verify containment, regional scope and lack of overlap before expansion.</li>
+<li id="skill-3-3-2">Compare reserving a regional internal address with promoting an ephemeral external address. Record which resource must keep the IP after recreation.</li>
+<li id="skill-3-3-3">Trace a destination through candidate routes, next hop and effective firewall policy. Check priority, direction, tag membership and logs.</li>
+<li id="skill-3-3-4">Separate private DNS visibility from egress translation. Check DNS answers, route, NAT coverage and flow direction for a VM without an external IP.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf#page=4">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · test a subnet expansion before allocating it</h2>
+<p>The change request lists a candidate supernet and all neighboring allocations in the VPC. Run this Python 3 model locally, then compare the evidence for the two proposed ranges. It uses only the standard library.</p>
+<pre><code>from ipaddress import ip_network
+
+allocations = {
+    &quot;analytics&quot;: ip_network(&quot;10.40.4.0/24&quot;),
+    &quot;ingest&quot;: ip_network(&quot;10.40.5.0/24&quot;),
+    &quot;workers&quot;: ip_network(&quot;10.40.8.0/24&quot;),
+}
+
+def preview(owner, proposed):
+    current = allocations[owner]
+    target = ip_network(proposed)
+    if target == current or not current.subnet_of(target):
+        return &quot;rejected: new range must strictly contain the old range&quot;
+    conflicts = [name for name, block in allocations.items()
+                 if name != owner and target.overlaps(block)]
+    if conflicts:
+        return &quot;overlap with &quot; + &quot;, &quot;.join(sorted(conflicts))
+    return f&quot;available in this plan: {target.num_addresses} total addresses&quot;
+
+print(&quot;analytics:&quot;, preview(&quot;analytics&quot;, &quot;10.40.4.0/23&quot;))
+print(&quot;workers:&quot;, preview(&quot;workers&quot;, &quot;10.40.8.0/23&quot;))</code></pre>
+<details><summary>Check the result</summary><pre>analytics: overlap with ingest
+workers: available in this plan: 512 total addresses</pre><p>Add an allocation at 10.40.9.128/25 and rerun. The workers expansion now overlaps it. The model counts all addresses; Google Cloud reserves addresses within primary ranges. Before an actual resize, check connected networks and the full project inventory.</p></details>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/plan-a-migration">Fit the transfer to the volume and cutover window</a></p>

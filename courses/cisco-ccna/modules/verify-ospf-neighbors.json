@@ -1,0 +1,44 @@
+[
+  {
+    "q": "One side places the common link in area 0 and the other in area 1. What blocks adjacency?",
+    "o": [
+      "Hello/dead timer mismatch",
+      "Point-to-point network type",
+      "OSPF priority",
+      "Router ID",
+      "Area mismatch"
+    ],
+    "a": 4,
+    "e": "Area mismatch. Neighbors must agree on the area for the shared link. Check configuration and hello details on each end.",
+    "domain": "connectivity",
+    "task": "3.4"
+  },
+  {
+    "q": "One end uses 10/40 timers and its peer uses 30/120. What prevents them becoming neighbors?",
+    "o": [
+      "Router ID",
+      "OSPF priority",
+      "Hello/dead timer mismatch",
+      "Area mismatch",
+      "Point-to-point network type"
+    ],
+    "a": 2,
+    "e": "Hello/dead timer mismatch. Neighbors on a common link must use compatible hello and dead intervals.",
+    "domain": "connectivity",
+    "task": "3.4"
+  },
+  {
+    "q": "What setting makes an interface ineligible for DR when set to zero?",
+    "o": [
+      "OSPF priority",
+      "Router ID",
+      "Hello/dead timer mismatch",
+      "Area mismatch",
+      "Point-to-point network type"
+    ],
+    "a": 0,
+    "e": "OSPF priority. On a broadcast link, priority determines eligibility and preference in a new DR/BDR election. Zero makes the interface ineligible.",
+    "domain": "connectivity",
+    "task": "3.4"
+  }
+]

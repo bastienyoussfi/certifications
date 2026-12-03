@@ -1,0 +1,29 @@
+<h2 id="task-3-3">Trace an authorized path across network boundaries</h2>
+<p>Reason about stateless filtering, compare private and VPN links, apply identity and device conditions and look for unintended paths.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A private application has a route to its service endpoint. Its TCP connection still times out. What checks distinguish a valid route from an allowed conversation?</p>
+<details><summary>Check your reasoning</summary><p>Start at the source and verify DNS, routing, security groups, endpoint policy and both directions of stateless subnet filtering. Record where a known authorized request stops. Reaching an endpoint also leaves the destination service’s IAM decision to evaluate.</p></details>
+<p><a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=5951s">Cert Espresso · 1:39:11</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Security group</dt><dd>Stateful resource-level filtering permits return traffic for an allowed connection. Match the rules on the actual interfaces.</dd>
+<dt>Network ACL</dt><dd>Stateless subnet filtering requires appropriate rules for both request and return traffic.</dd>
+<dt>Site-to-Site VPN</dt><dd>Uses IPsec to protect hybrid traffic in transit. Plan redundant tunnels and verify the actual path and route advertisements.</dd>
+<dt>Reachability Analyzer</dt><dd>Examines supported configuration along a proposed network path without generating test traffic.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-3-1">Walk a permitted TCP flow through routes, stateful security groups and stateless subnet ACLs. Verify both directions at stateless boundaries. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=5951s">Watch 1:39:11</a></li>
+<li id="skill-3-3-2">Compare Site-to-Site VPN and Direct Connect by encryption requirement, capacity, resilience and ownership. Identify where additional encryption is required. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=6353s">Watch 1:45:53</a></li>
+<li id="skill-3-3-3">Translate a hybrid application’s identity and device requirements into access policy. Evaluate which service can enforce them at the application boundary. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=6586s">Watch 1:49:46</a></li>
+<li id="skill-3-3-4">Draw separate workload and inspection segments and decide where east-west traffic should be inspected. Account for return-path symmetry and route-table associations. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=6113s">Watch 1:41:53</a></li>
+<li id="skill-3-3-5">Review a proposed path with Reachability Analyzer or Network Access Analyzer as appropriate. Compare the observed configuration with the intended access boundary. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=6182s">Watch 1:43:02</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html">Official objectives for this lesson</a></p>
+<h3>Locate the control that sees the failure</h3>
+<p>A private endpoint test records three results for one authorized service request.</p>
+<pre><code>DNS        resolves to expected endpoint interface
+TLS        server certificate verified and handshake complete
+API        AccessDenied for the named operation</code></pre>
+<p>Packets traversed the path far enough for the service to make an authorization decision. Inspect endpoint policy and identity/resource authorization before altering subnet routes. Keep the original account, Region and principal in the evidence record.</p>
+<p>Related lesson · <a href="/courses/aws-certified-devops-engineer-professional/modules/protection-controls">Apply and verify data protection controls</a></p>

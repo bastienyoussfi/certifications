@@ -1,0 +1,23 @@
+<h2 id="task-5-1">Interpret agent traces and outcome metrics</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>After adding a new agent action, more conversations end without a human handoff. Did the dealer service actually improve?</p>
+<details><summary>Check your reasoning</summary><p>Define a task outcome such as a verified claim lookup completed with the correct record. Compare that rate and its denominator by version and channel. Inspect sessions that ended without completing the task. An abandoned conversation can look like successful containment if the measurement only counts handoffs.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=6491s">Watch the source lesson at 1:48:11</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Session trace</dt><dd>Inspect the sequence of reasoning steps, routing, action calls and outcomes in a particular conversation. Protect trace contents and limit access.</dd>
+<dt>Task completion rate</dt><dd>Define success using an observable business outcome. Divide completed eligible tasks by the appropriate eligible attempts, with a consistent window.</dd>
+<dt>Usage volume</dt><dd>Measure adoption through sessions, users or requests over time. Changes in volume can reflect exposure or seasonality rather than quality.</dd>
+<dt>Grounded response quality</dt><dd>Evaluate faithfulness to the returned evidence and relevance to the user’s request. A valid citation may still refer to the wrong product.</dd>
+<dt>Cohort comparison</dt><dd>Compare equivalent channels, task types, versions and time windows. Retain sample sizes so a changing traffic mix cannot hide a local regression.</dd>
+<dt>Regression case</dt><dd>Turn a confirmed failure into an input, expected route, action and outcome for future runs. Use it to validate the correction and protect adjacent behavior.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Enable the appropriate observability and tracing settings with controlled access to session data. Inspect the route, action inputs and outputs, retrieved passages and final answer for a failed session. Reproduce the earliest failure in a test case and rerun the case after changing one relevant setting.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-1-1">Enable suitable session evidence, limit access to it and reconstruct a failed lookup from message to action result. Record the first point where the observed path diverged from the expected one. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=6491s">Watch 1:48:11</a></li>
+<li id="skill-5-1-2">Compare task completion, escalations, usage and groundedness across comparable versions and channels. Turn one confirmed regression into a test with an expected outcome. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=6576s">Watch 1:49:36</a></li>
+</ol>
+<p><a href="https://help.salesforce.com/s/articleView?id=005298924&amp;language=en_US&amp;type=1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-power-platform-fundamentals/modules/evaluate-agent-behavior">Measure agent adoption and test answer quality</a></p>

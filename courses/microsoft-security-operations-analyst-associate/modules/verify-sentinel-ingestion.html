@@ -1,0 +1,26 @@
+<h2 id="task-1-4">Verify Sentinel ingestion from source to table</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>After migrating a set of Windows servers, the incident count falls sharply. The collector still sends a heartbeat. Can the SOC conclude that fewer concerning events occurred?</p>
+<details><summary>Check your reasoning</summary><p>A healthy agent tells you little about which events its collection rule passes. Trace a known benign administrative event from its original host through any event-forwarding collector, the data collection rule and its association, then the destination table. Compare event time and ingestion time. Check for overlaps if two collection paths cover the same host.</p></details>
+<p><a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=1923s">Watch the source lesson at 32:03</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>AMA data collection rule</dt><dd>Select event channels, event IDs and associated machines. Confirm the expected Windows event reaches the correct table.</dd>
+<dt>Windows Event Forwarding</dt><dd>Consolidate selected Windows events on a collector and configure ingestion there. Preserve the originating host in the record.</dd>
+<dt>CEF via AMA</dt><dd>Use a compatible Linux forwarder and connector for CEF-formatted appliance events. Validate parsing and CommonSecurityLog fields.</dd>
+<dt>Diagnostic settings with Azure Policy</dt><dd>Route supported Azure activity or resource logs to their destination and use policy to apply settings consistently at scale.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>For appliances, decide whether the source emits Common Event Format or plain Syslog. For a cloud resource, inspect diagnostic settings and supported categories. For a new custom feed, validate schema and parsing with a small known sample before alerting on volume changes.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-4-1">A new service exports audit events. Determine the supported connector. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=1923s">Watch 32:03</a><details><summary>Check your answer</summary><p>Check the source’s documented format and connector prerequisites, then verify arrival in the expected destination table over a known interval.</p></details></li>
+<li id="skill-1-4-2">Only selected Windows security events should enter Sentinel. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=1936s">Watch 32:16</a><details><summary>Check your answer</summary><p>Set the Windows Security Events via AMA connector’s data collection rule, event selection and machine association. Check for an expected event in the destination.</p></details></li>
+<li id="skill-1-4-3">A group of Windows hosts can forward to a central collector. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=1965s">Watch 32:45</a><details><summary>Check your answer</summary><p>Distinguish the Windows Event Forwarding subscription from AMA on the collector. Verify the original computer identity and check for double collection.</p></details></li>
+<li id="skill-1-4-4">A network appliance can emit raw Syslog or CEF. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=2032s">Watch 33:52</a><details><summary>Check your answer</summary><p>Select the matching connector and parsing path. Verify facility or filtering rules and inspect Syslog or CommonSecurityLog as applicable.</p></details></li>
+<li id="skill-1-4-5">Enable Azure resource diagnostics consistently across subscriptions. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=2126s">Watch 35:26</a> · <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=2140s">Continue at 35:40</a><details><summary>Check your answer</summary><p>Scope an Azure Policy assignment to deploy required diagnostic settings and check remediation for existing resources. Verify both activity and resource-specific destination tables.</p></details></li>
+<li id="skill-1-4-6">A partner supplies threat indicators. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=2156s">Watch 35:56</a><details><summary>Check your answer</summary><p>Verify feed format, connector authentication, indicator validity and expiration. A match provides a lead to evaluate alongside supporting activity.</p></details></li>
+<li id="skill-1-4-7">A vendor emits structured records with custom fields. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=2175s">Watch 36:15</a><details><summary>Check your answer</summary><p>Define the custom table schema and a compatible ingestion transformation, then send a representative sample and verify types and timestamps.</p></details></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200#ingest-data-into-the-microsoft-sentinel-siem-and-platform">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-network-engineer-associate/modules/read-vnet-flow-evidence">Read VNet flow evidence and effective security rules</a></p>

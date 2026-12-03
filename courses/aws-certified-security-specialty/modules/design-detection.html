@@ -1,0 +1,28 @@
+<h2 id="task-1-1">Design alerts that reach the right responder</h2>
+<p>Derive health signals from patient-record access, turn log events into a metric and deploy assessments across accounts.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A clinic needs to know when many patient records are read by one identity. Its dashboard shows that the application is healthy. What signal would actually support the investigation?</p>
+<details><summary>Check your reasoning</summary><p>Define an event recording the actor, record identifier, outcome and event time without logging medical content. Aggregate counts per identity over a review window, test a normal batch job and route a threshold breach to the accountable responder. Infrastructure availability alone cannot answer who read which records.</p></details>
+<p><a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=313s">Cert Espresso · 5:13</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>CloudWatch metric filter</dt><dd>A matching event in a log group can increment a metric. An alarm evaluates metric periods and thresholds.</dd>
+<dt>GuardDuty</dt><dd>Analyzes supported sources to surface managed threat findings. Check detector, Region and protection-plan coverage for the workload.</dd>
+<dt>Security Hub CSPM aggregation</dt><dd>A designated aggregation Region can collect supported findings from linked Regions for a central security team.</dd>
+<dt>EventBridge rule</dt><dd>Matches an event pattern and routes matching events to a target. Monitor failures and use retries appropriate to the target.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-1-1">For a patient-record workload, name an event, affected resource, expected actor, threshold and responder. Explain why infrastructure CPU would miss the access pattern. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=313s">Watch 5:13</a></li>
+<li id="skill-1-1-2">Choose signals for control-plane changes, data access and runtime findings. Record account, Region and which protection plans or event selectors each signal needs. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=324s">Watch 5:24</a></li>
+<li id="skill-1-1-3">Design a central finding view with a delegated administrator and linked Regions. Test whether a new account contributes findings after enrollment. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=499s">Watch 8:19</a></li>
+<li id="skill-1-1-4">Define a metric filter, period and alarm threshold for denied access. Compare one rejected request with a prolonged increase and a known batch job. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=337s">Watch 5:37</a></li>
+<li id="skill-1-1-5">Schedule a repeatable assessment, route its result to a named owner and verify delivery with a benign synthetic event. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=602s">Watch 10:02</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html">Official objectives for this lesson</a></p>
+<h3>Test the alarm with a normal batch</h3>
+<p>An alarm counts denial events by application role in five-minute periods. It breaches when two consecutive counts are at least 10.</p>
+<pre><code>Period ending      10:05   10:10   10:15   10:20
+Count                  3      12      11       4</code></pre>
+<p>The first qualifying pair ends at 10:15. Check whether a legitimate batch produced both periods and whether the responder received one actionable notification. If the requirement concerns distinct records, compute distinct counts upstream instead of counting every log line.</p>
+<p>Related lesson · <a href="/courses/aws-certified-devops-engineer-professional/modules/correlated-signals">Explain a failure with aligned evidence</a></p>

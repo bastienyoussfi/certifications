@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A partner accepts one contiguous Azure-assigned public range for several egress addresses. Which resource should be planned?",
+    "o": [
+      "Public IP prefix",
+      "Subnet delegation",
+      "Dedicated service subnet",
+      "Custom IP address prefix"
+    ],
+    "a": 0,
+    "e": "Public IP prefix. Reserve a contiguous Azure-provided range for compatible public IP resources or supported NAT deployments. This simplifies allow lists when several addresses are needed.",
+    "domain": "core",
+    "task": "1.1"
+  },
+  {
+    "q": "A PaaS deployment requires service-specific subnet permissions. Which configuration grants them?",
+    "o": [
+      "Custom IP address prefix",
+      "Public IP prefix",
+      "Subnet delegation",
+      "Dedicated service subnet"
+    ],
+    "a": 2,
+    "e": "Subnet delegation. Assign a subnet to a supported platform service when that service needs authority to manage its deployment there. Check permitted sharing and size before delegation.",
+    "domain": "core",
+    "task": "1.1"
+  },
+  {
+    "q": "Which option fits an organization-owned public prefix?",
+    "o": [
+      "Subnet delegation",
+      "Public IP prefix",
+      "Dedicated service subnet",
+      "Custom IP address prefix"
+    ],
+    "a": 3,
+    "e": "Custom IP address prefix. Bring an owned public prefix through validation, provisioning and commissioning when the organization must advertise its own range using Azure.",
+    "domain": "core",
+    "task": "1.1"
+  }
+]

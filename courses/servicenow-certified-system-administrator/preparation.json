@@ -1,0 +1,133 @@
+{
+  "label": "ServiceNow CSA",
+  "published": "2026-12-02",
+  "summary": "Prepare for ServiceNow CSA through three worked decisions, offline practice and a timed review.",
+  "introduction": "Work through a service desk rollout from requester intake to fulfillment, access checks and promotion to test. Trace the records an employee creates, the configuration a fulfiller uses and the evidence an administrator needs before a release.",
+  "startingPoint": "Try a decision in an unfamiliar domain. Check the worked case, then use its timestamp to investigate the deciding constraint.",
+  "schedule": "The ServiceNow CSA blueprint specifies 60 questions in 90 minutes, with single-answer and multiple-select items. Each practice paper follows that format and awards one point for a completely correct response. ServiceNow keeps its passing cut score private.",
+  "resources": "The publisher’s complete English caption track contains 2,819 timed passages in the 3:04:44 recording. The chapter index runs through the closing practice session. Each skill exercise links to its spoken explanation. Cases, lab data and assessment questions are original.",
+  "review": "Group missed items by objective. Rework the decision under a changed constraint before attempting the second paper.",
+  "practiceIntro": "Work through these ServiceNow CSA scenarios, then change one assumption and check whether your decision still holds.",
+  "steps": [
+    {
+      "module": "trace-a-catalog-request",
+      "title": "Follow an order from catalog variables to a fulfillment task",
+      "body": "Create a paper trail for one checkout containing two items. Mark where variables live and which record belongs to the fulfillment group."
+    },
+    {
+      "module": "reconcile-an-import",
+      "title": "Replay an import using a stable coalesce key",
+      "body": "Stage a repeat delivery and predict inserts and updates before inspecting the target. Give rows with a missing key an explicit outcome."
+    },
+    {
+      "module": "preview-an-update-set",
+      "title": "Move reviewed configuration between instances",
+      "body": "Compare a completed set with the target and decide how to resolve a collision before committing."
+    }
+  ],
+  "cases": [
+    {
+      "module": "trace-a-catalog-request",
+      "topic": "Follow an order from catalog variables to a fulfillment task",
+      "question": "A user submits one order containing a headset and a monitor. Where should the headset team read the variables for its item?",
+      "options": [
+        "On the common task table definition",
+        "On the headset requested item",
+        "On the user’s favorite module"
+      ],
+      "answer": 1,
+      "reason": "The request groups the checkout. The headset requested item holds its own variable values and links to the work needed for fulfillment.",
+      "variant": "If a requester is reporting a broken monitor through a record producer, follow the incident it creates.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "reconcile-an-import",
+      "topic": "Replay an import using a stable coalesce key",
+      "question": "A feed renames two existing devices but preserves their unique external IDs. What should a transform use to update the existing records?",
+      "options": [
+        "The incoming display name",
+        "The import timestamp",
+        "A coalesce match on the stable external ID"
+      ],
+      "answer": 2,
+      "reason": "The external ID still identifies the same device. Names and timestamps can change between deliveries and create duplicates if used as identity.",
+      "variant": "If the supplier reused an ID for a different physical device, quarantine the conflict for reconciliation.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "preview-an-update-set",
+      "topic": "Move reviewed configuration between instances",
+      "question": "An update-set preview shows that a shared form was independently edited in test. What should happen before commit?",
+      "options": [
+        "Compare both versions with the owners and resolve the conflict",
+        "Delete all target forms",
+        "Skip review because the source set is complete"
+      ],
+      "answer": 0,
+      "reason": "Completion on the source freezes the set for transfer. Preview exposes target conflicts that the administrator must reconcile before the change is applied.",
+      "variant": "If the missing material is test ticket data, move it through an appropriate data migration path separately.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-02",
+    "reviewed": "2026-12-02",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "ServiceNow CSA exam format and domain weights",
+    "summary": "The ServiceNow CSA blueprint specifies 60 questions in 90 minutes, with single-answer and multiple-select items. Each practice paper follows that format and awards one point for a completely correct response. ServiceNow keeps its passing cut score private.",
+    "heading": "Apply the ServiceNow CSA objectives",
+    "intro": "Work through a service desk rollout from requester intake to fulfillment, access checks and promotion to test. Trace the records an employee creates, the configuration a fulfiller uses and the evidence an administrator needs before a release.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is the ServiceNow CSA exam?",
+        "answer": "The ServiceNow CSA blueprint specifies 60 questions in 90 minutes, with single-answer and multiple-select items. Each practice paper follows that format and awards one point for a completely correct response. ServiceNow keeps its passing cut score private.",
+        "sourceLabel": "Provider exam details",
+        "url": "https://learning.servicenow.com/kb?id=kb_article_view&sysparm_article=KB0011554"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the ServiceNow CSA domains weighted?",
+        "answer": "The guide assigns Platform overview and navigation 7%, Instance configuration 10%, Configuring applications for collaboration 20%, Self-service and automation 20%, Database management and platform security 30%, Data migration and integration 13%. Each local paper allocates 4, 6, 12, 12, 18, 8 scored questions across these domains in that order.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://learning.servicenow.com/kb?id=kb_article_view&sysparm_article=KB0011554"
+      }
+    ],
+    "steps": [
+      {
+        "module": "trace-a-catalog-request",
+        "heading": "Follow an order from catalog variables to a fulfillment task",
+        "body": "Create a paper trail for one checkout containing two items. Mark where variables live and which record belongs to the fulfillment group."
+      },
+      {
+        "module": "reconcile-an-import",
+        "heading": "Replay an import using a stable coalesce key",
+        "body": "Stage a repeat delivery and predict inserts and updates before inspecting the target. Give rows with a missing key an explicit outcome."
+      },
+      {
+        "module": "preview-an-update-set",
+        "heading": "Move reviewed configuration between instances",
+        "body": "Compare a completed set with the target and decide how to resolve a collision before committing."
+      }
+    ],
+    "worked": {
+      "title": "Follow an order from catalog variables to a fulfillment task",
+      "prompt": "A user submits one order containing a headset and a monitor. Where should the headset team read the variables for its item?",
+      "answer": "The request groups the checkout. The headset requested item holds its own variable values and links to the work needed for fulfillment."
+    }
+  }
+}

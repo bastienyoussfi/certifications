@@ -1,0 +1,655 @@
+[
+  {
+    "q": "A new engine cannot find the correct version of an orders schema. What shared metadata should be published?",
+    "o": [
+      "Catalog metadata",
+      "Partition pruning",
+      "Compaction",
+      "Governed external table"
+    ],
+    "a": 0,
+    "e": "Publish schema, ownership, partitions and discovery information so consumers can locate and interpret files.",
+    "task": "3.3",
+    "domain": "store"
+  },
+  {
+    "q": "Which capacity is specifically intended to accelerate eligible analytical BI reads in memory?",
+    "o": [
+      "Column masking",
+      "BI Engine acceleration",
+      "Partition filter",
+      "Materialized aggregate"
+    ],
+    "a": 1,
+    "e": "Evaluate an in-memory acceleration reservation for eligible interactive BI queries. Measure the effect on representative requests.",
+    "task": "4.1",
+    "domain": "analysis"
+  },
+  {
+    "q": "A unit test passes but warehouse permissions fail during the write. Which preproduction check exercises that boundary?",
+    "o": [
+      "Integration test",
+      "Immutable artifact",
+      "Environment-specific binding",
+      "Orchestration dependency"
+    ],
+    "a": 0,
+    "e": "Run a representative input through the real interfaces in an isolated environment and compare the resulting rows and schema.",
+    "task": "2.3",
+    "domain": "ingest"
+  },
+  {
+    "q": "An analyst must query a masked view of salaries. Which two checks give the best release evidence?",
+    "o": [
+      "Verify that the project owner sees every row",
+      "Count how many columns the view exposes",
+      "Verify that the analyst cannot read the underlying unmasked table directly",
+      "Run a query as the analyst against the approved view"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "A positive test proves the intended data is accessible. A negative test using the same identity checks the bypass path.",
+    "task": "1.1",
+    "domain": "design"
+  },
+  {
+    "q": "Repeated small dimension joins dominate a stable read-heavy query. Which deliberate modeling change could reduce the work?",
+    "o": [
+      "Denormalization",
+      "Conformed dimension",
+      "Pre-aggregation",
+      "Fact grain"
+    ],
+    "a": 0,
+    "e": "Keep frequently used related attributes together or use nested fields when the read pattern benefits. Consider update complexity and repetition.",
+    "task": "3.2",
+    "domain": "store"
+  },
+  {
+    "q": "A relational ledger needs synchronous transactions and horizontal scale in several regions. Which store matches those constraints?",
+    "o": [
+      "Bigtable",
+      "Spanner",
+      "Cloud Storage",
+      "BigQuery"
+    ],
+    "a": 1,
+    "e": "A relational database with strong consistency and horizontal scaling suits distributed transactions across related records.",
+    "task": "3.1",
+    "domain": "store"
+  },
+  {
+    "q": "Two ingestion steps must finish before the merge begins. What should encode that condition?",
+    "o": [
+      "Environment-specific binding",
+      "Orchestration dependency",
+      "Integration test",
+      "Immutable artifact"
+    ],
+    "a": 1,
+    "e": "Represent the relationship between tasks explicitly so publication waits for both load and validation to succeed.",
+    "task": "2.3",
+    "domain": "ingest"
+  },
+  {
+    "q": "The broker delivers 120 messages containing 116 distinct sale IDs. What should the sales counter apply?",
+    "o": [
+      "Batch transformation",
+      "Keyed deduplication",
+      "AI enrichment",
+      "Event-time window"
+    ],
+    "a": 1,
+    "e": "Use the stable event identifier within an appropriate retention horizon so repeated delivery contributes once.",
+    "task": "2.2",
+    "domain": "ingest"
+  },
+  {
+    "q": "A partner endpoint requires an authenticated encrypted session for every upload. Which property is under test?",
+    "o": [
+      "Streaming sink",
+      "Private network path",
+      "Batch sink",
+      "Transport encryption"
+    ],
+    "a": 3,
+    "e": "Authenticate the peer and protect data in transit across each hop, including private connections.",
+    "task": "2.1",
+    "domain": "ingest"
+  },
+  {
+    "q": "A job fails on jobs.create before it reads any table. Which capability is missing?",
+    "o": [
+      "Dataset access",
+      "Regional placement policy",
+      "Job submission permission",
+      "Customer-managed encryption key"
+    ],
+    "a": 2,
+    "e": "The job user role allows an identity to create a query job in its execution project. Data access is evaluated separately.",
+    "task": "1.1",
+    "domain": "design"
+  },
+  {
+    "q": "A known row-key prefix identifies a meter’s recent readings at high request volume. Which storage system would you evaluate first?",
+    "o": [
+      "Cloud Storage",
+      "Spanner",
+      "BigQuery",
+      "Bigtable"
+    ],
+    "a": 3,
+    "e": "A wide-column store supports high-throughput, low-latency key or key-range access. Design keys to distribute activity and support the required reads.",
+    "task": "3.1",
+    "domain": "store"
+  },
+  {
+    "q": "A daily partition holds 80,000 very small objects and spends much of its runtime opening files. Which improvement fits?",
+    "o": [
+      "Compaction",
+      "Partition pruning",
+      "Catalog metadata",
+      "Governed external table"
+    ],
+    "a": 0,
+    "e": "Rewrite many tiny files into fewer appropriately sized files to reduce listing and per-file overhead.",
+    "task": "3.3",
+    "domain": "store"
+  },
+  {
+    "q": "A service wants an extra topic column derived from maintenance descriptions. Which step produces and validates it?",
+    "o": [
+      "Event-time window",
+      "Batch transformation",
+      "AI enrichment",
+      "Keyed deduplication"
+    ],
+    "a": 2,
+    "e": "Evaluate model-derived labels on a reviewed sample, constrain the output schema and budget for inference before scaling to the whole table.",
+    "task": "2.2",
+    "domain": "ingest"
+  },
+  {
+    "q": "The final month-end calculation starts after every file lands. Which processing pattern matches that input?",
+    "o": [
+      "Event-time window",
+      "Keyed deduplication",
+      "AI enrichment",
+      "Batch transformation"
+    ],
+    "a": 3,
+    "e": "Run a bounded computation when the full input is available. Use a managed Spark job for existing Spark code or SQL for warehouse-native transformations.",
+    "task": "2.2",
+    "domain": "ingest"
+  },
+  {
+    "q": "After a one-time bulk seed, a partner exports small daily objects. What should handle subsequent deliveries?",
+    "o": [
+      "Reconciliation gate",
+      "Offline appliance",
+      "Change data capture",
+      "Scheduled file transfer"
+    ],
+    "a": 3,
+    "e": "A managed repeated transfer suits new objects arriving in a supported source bucket with an acceptable delay.",
+    "task": "1.4",
+    "domain": "design"
+  },
+  {
+    "q": "A disaster-recovery copy would cross the jurisdiction named in a contract. Which control should block the design?",
+    "o": [
+      "Customer-managed encryption key",
+      "Regional placement policy",
+      "Dataset access",
+      "Job submission permission"
+    ],
+    "a": 1,
+    "e": "Choose permitted regions for datasets, copies and processing before loading sensitive data. Audit location alongside access and retention.",
+    "task": "1.1",
+    "domain": "design"
+  },
+  {
+    "q": "Management asks for evidence that a regional failure can be recovered in two hours. Which activity produces it?",
+    "o": [
+      "Recovery rehearsal",
+      "Atomic publish",
+      "Quality gate",
+      "Quarantine"
+    ],
+    "a": 0,
+    "e": "Restore a checkpoint and replay known inputs. Measure both the loss window and time to return to service.",
+    "task": "1.2",
+    "domain": "design"
+  },
+  {
+    "q": "A dashboard sees an empty table between a delete and reload. Which change fixes the publication boundary?",
+    "o": [
+      "Atomic publish",
+      "Quarantine",
+      "Quality gate",
+      "Recovery rehearsal"
+    ],
+    "a": 0,
+    "e": "Stage a complete replacement and commit a validated result as a unit so readers see one coherent version.",
+    "task": "1.2",
+    "domain": "design"
+  },
+  {
+    "q": "A connector works from the administrator’s laptop but the pipeline runtime cannot contact a private service. What must be tested from the runtime?",
+    "o": [
+      "Streaming sink",
+      "Transport encryption",
+      "Private network path",
+      "Batch sink"
+    ],
+    "a": 2,
+    "e": "Verify routing, name resolution and service reachability from the runtime when sources have no public endpoint.",
+    "task": "2.1",
+    "domain": "ingest"
+  },
+  {
+    "q": "A dashboard team can accept maintained city-hour totals in place of recomputing each plot. Which object fits?",
+    "o": [
+      "BI Engine acceleration",
+      "Partition filter",
+      "Materialized aggregate",
+      "Column masking"
+    ],
+    "a": 2,
+    "e": "Reuse a maintained aggregation when queries repeatedly compute the same supported grouping. Check freshness and whether the optimizer uses it.",
+    "task": "4.1",
+    "domain": "analysis"
+  },
+  {
+    "q": "Input has IDs A, A and B with amounts 8, 8 and 13. The second A is a retransmission. Which validated result fits a unique-invoice contract?",
+    "o": [
+      "3 invoices totaling 21",
+      "2 invoices totaling 21",
+      "2 invoices totaling 16",
+      "3 invoices totaling 29"
+    ],
+    "a": 1,
+    "e": "Keep the first committed value for A and one B. The expected total is 8 + 13.",
+    "task": "1.2",
+    "domain": "design"
+  },
+  {
+    "q": "An active notebook service handles steady work and needs immediate responses. Which cluster model can meet the startup requirement?",
+    "o": [
+      "Ephemeral cluster",
+      "Capacity baseline",
+      "Persistent cluster",
+      "Lifecycle policy"
+    ],
+    "a": 2,
+    "e": "Keep a warm environment for sustained demand or a strict start-latency target. Monitor idle resources.",
+    "task": "5.1",
+    "domain": "operate"
+  },
+  {
+    "q": "A snapshot is consistent through log position 820. Capture has applied changes through 910, but the source is at 927. Which cutover evidence is still needed?",
+    "o": [
+      "A fresh snapshot with no change log",
+      "Confirmation that all remaining changes through the agreed cutover position have been applied and reconciled",
+      "Seventeen more destination tables",
+      "Proof the source and target have the same number of columns"
+    ],
+    "a": 1,
+    "e": "A completed seed and a running capture job do not establish that the target includes every change through the cutover boundary.",
+    "task": "1.4",
+    "domain": "design"
+  },
+  {
+    "q": "A pipeline must update an earlier interval when a delayed vehicle reports. Which window basis supports this?",
+    "o": [
+      "Event-time window",
+      "AI enrichment",
+      "Batch transformation",
+      "Keyed deduplication"
+    ],
+    "a": 0,
+    "e": "Group records by when the measurement happened. A watermark estimates event-time progress and an allowed-lateness policy bounds subsequent updates.",
+    "task": "2.2",
+    "domain": "ingest"
+  },
+  {
+    "q": "Idle compute is gone but obsolete staging files still generate storage charges. Which mechanism handles the remaining cost?",
+    "o": [
+      "Capacity baseline",
+      "Persistent cluster",
+      "Lifecycle policy",
+      "Ephemeral cluster"
+    ],
+    "a": 2,
+    "e": "Transition or expire stored objects according to retention and access needs independently of compute lifetime.",
+    "task": "5.1",
+    "domain": "operate"
+  },
+  {
+    "q": "The message count is stable but one old delivery is stuck. Which metric can expose its age?",
+    "o": [
+      "Stage throughput",
+      "Slot usage and queue metrics",
+      "Quota or billing error",
+      "Oldest unacknowledged message age"
+    ],
+    "a": 3,
+    "e": "Observe how long the oldest outstanding delivery has waited. Combine age with backlog and processing rate.",
+    "task": "5.4",
+    "domain": "operate"
+  },
+  {
+    "q": "A DAG publishes the report while the input-quality task is pending. What should connect those tasks?",
+    "o": [
+      "Idempotent write",
+      "Logical interval",
+      "Dependency edge",
+      "Bounded retry policy"
+    ],
+    "a": 2,
+    "e": "Express which upstream tasks must succeed before validation and publication can run.",
+    "task": "5.2",
+    "domain": "operate"
+  },
+  {
+    "q": "An order has returns of 2 and 5 units. Four shipment rows also reference the order. What should the returns total be after joining pre-aggregated children?",
+    "o": [
+      "14",
+      "28",
+      "21",
+      "7"
+    ],
+    "a": 3,
+    "e": "At order grain the two returns sum to 7, irrespective of how many shipments were recorded.",
+    "task": "3.2",
+    "domain": "store"
+  },
+  {
+    "q": "A dashboard performs large repeated group-by operations over historical sales. Which query engine is a natural starting point?",
+    "o": [
+      "BigQuery",
+      "Bigtable",
+      "Cloud Storage",
+      "Spanner"
+    ],
+    "a": 0,
+    "e": "A columnar analytical warehouse supports large scans and aggregations. Partition filters and column selection can reduce bytes read.",
+    "task": "3.1",
+    "domain": "store"
+  },
+  {
+    "q": "An hourly window accepts events until five minutes after the hour. A unique event occurred at 13:58 and arrived at 14:04. What should the stated policy produce?",
+    "o": [
+      "Two contributions, one in each hour",
+      "A new 14:00 event solely because it arrived then",
+      "A permanent rejection",
+      "An update to the 13:00 window"
+    ],
+    "a": 3,
+    "e": "Event time assigns the record to the 13:00 hour. Its arrival precedes the 14:05 correction deadline.",
+    "task": "2.2",
+    "domain": "ingest"
+  },
+  {
+    "q": "A feed produces 1,500 events per minute and the only consumer processes 1,200. Under steady load, how many new events accumulate in ten minutes?",
+    "o": [
+      "300",
+      "3,000",
+      "15,000",
+      "1,200"
+    ],
+    "a": 1,
+    "e": "The deficit is 300 per minute. Ten minutes adds 3,000 outstanding events before any retries.",
+    "task": "2.1",
+    "domain": "ingest"
+  },
+  {
+    "q": "A city wants current publisher changes without maintaining a private full copy. Which subscriber object supports that?",
+    "o": [
+      "Linked dataset",
+      "Authorized view",
+      "Exchange listing",
+      "Report sharing"
+    ],
+    "a": 0,
+    "e": "A subscriber receives a read-only reference to the shared data in its project. Updates at the source remain visible under the sharing arrangement.",
+    "task": "4.3",
+    "domain": "analysis"
+  },
+  {
+    "q": "What encoding lets analytical readers skip unneeded columns without exporting a vendor-specific binary?",
+    "o": [
+      "Parquet",
+      "Catalog entry",
+      "Iceberg",
+      "Regional replica"
+    ],
+    "a": 0,
+    "e": "Columnar open files suit analytical scans in several engines. Files alone do not define concurrent table commits.",
+    "task": "1.3",
+    "domain": "design"
+  },
+  {
+    "q": "Teams may choose their own deployment cadence but must apply a common classification scheme. What belongs centrally?",
+    "o": [
+      "Domain data product",
+      "Central guardrail",
+      "Quality agreement",
+      "Lineage"
+    ],
+    "a": 1,
+    "e": "Set organization-wide rules for classification, residency and identity that every data domain must satisfy.",
+    "task": "3.4",
+    "domain": "store"
+  },
+  {
+    "q": "A backfill references May 2 but runs on May 9. The source has eight records on May 2 and eleven on May 9. Which sink change honors the data interval?",
+    "o": [
+      "Replace May 2 with eight records",
+      "Replace May 2 with eleven records",
+      "Replace May 9 with eight records",
+      "Append all nineteen to May 2"
+    ],
+    "a": 0,
+    "e": "The scheduled data interval drives both the selected source slice and write destination.",
+    "task": "5.2",
+    "domain": "operate"
+  },
+  {
+    "q": "A warehouse has an 80 TB backlog and its network is reserved for customer traffic. Which transport avoids consuming that link?",
+    "o": [
+      "Change data capture",
+      "Reconciliation gate",
+      "Scheduled file transfer",
+      "Offline appliance"
+    ],
+    "a": 3,
+    "e": "A bulk transfer appliance can move a large initial archive when the available link cannot meet the deadline. Account for shipping and loading time.",
+    "task": "1.4",
+    "domain": "design"
+  },
+  {
+    "q": "A permitted second location has an interactive latency target across an ocean. Which option would reduce read distance?",
+    "o": [
+      "Catalog entry",
+      "Parquet",
+      "Iceberg",
+      "Regional replica"
+    ],
+    "a": 3,
+    "e": "Place an authorized copy near an eligible consumer when latency and residency rules allow it. Track replication lag.",
+    "task": "1.3",
+    "domain": "design"
+  },
+  {
+    "q": "The training join uses the latest customer status for every historic order. Which feature design would reproduce serving-time information?",
+    "o": [
+      "Passage embeddings",
+      "Retrieval evaluation",
+      "Point-in-time features",
+      "Time-based holdout"
+    ],
+    "a": 2,
+    "e": "Join features as they existed at prediction time. Later outcomes used as inputs leak information into the evaluation.",
+    "task": "4.2",
+    "domain": "analysis"
+  },
+  {
+    "q": "A chart displays one month of results but a dry run estimates 3 TB. A partition-filtered equivalent scans 120 GB. About what share of the original bytes remains, using decimal units?",
+    "o": [
+      "24%",
+      "96%",
+      "4%",
+      "40%"
+    ],
+    "a": 2,
+    "e": "120 GB divided by 3,000 GB is 0.04. Validate identical results before using the cheaper query.",
+    "task": "4.1",
+    "domain": "analysis"
+  },
+  {
+    "q": "A data owner wants consumers to discover and request a subscription with documented terms. What should the owner publish?",
+    "o": [
+      "Exchange listing",
+      "Linked dataset",
+      "Report sharing",
+      "Authorized view"
+    ],
+    "a": 0,
+    "e": "A producer publishes a discoverable offering with subscription rules, documentation and an owner.",
+    "task": "4.3",
+    "domain": "analysis"
+  },
+  {
+    "q": "A settlement report must reconcile one complete business day before publication. Which destination pattern fits?",
+    "o": [
+      "Private network path",
+      "Streaming sink",
+      "Batch sink",
+      "Transport encryption"
+    ],
+    "a": 2,
+    "e": "A scheduled output can use a closed interval and a reconciliation step when the consumer accepts delayed updates.",
+    "task": "2.1",
+    "domain": "ingest"
+  },
+  {
+    "q": "An assistant cites an unrelated clause even though the approved clause exists in storage. Which evaluation checks whether the approved clause reached the prompt?",
+    "o": [
+      "Passage embeddings",
+      "Point-in-time features",
+      "Time-based holdout",
+      "Retrieval evaluation"
+    ],
+    "a": 3,
+    "e": "Use questions with known supporting passages to measure whether relevant evidence is present in the returned set.",
+    "task": "4.2",
+    "domain": "analysis"
+  },
+  {
+    "q": "Ticket sales and refunds classify the same routes differently. What common modeling component will align their reports?",
+    "o": [
+      "Pre-aggregation",
+      "Denormalization",
+      "Fact grain",
+      "Conformed dimension"
+    ],
+    "a": 3,
+    "e": "Use consistent customer or product identifiers and attributes across fact tables so reports can group comparable events.",
+    "task": "3.2",
+    "domain": "store"
+  },
+  {
+    "q": "One hour of deliveries is suspected missing after recovery. Which check should determine the smallest correct replay?",
+    "o": [
+      "Point-in-time restore",
+      "Idempotent replay",
+      "Regional failover",
+      "Source reconciliation"
+    ],
+    "a": 3,
+    "e": "Compare durable source records to sink keys and totals to locate missing deliveries and decide which intervals to replay.",
+    "task": "5.5",
+    "domain": "operate"
+  },
+  {
+    "q": "An archive refresh has no interactive consumer and can be deferred. Which priority is appropriate?",
+    "o": [
+      "Batch priority",
+      "Interactive priority",
+      "Queue-time measurement",
+      "Reservation assignment"
+    ],
+    "a": 0,
+    "e": "Let a flexible query run with batch scheduling when completion can wait. Priority alone does not isolate capacity.",
+    "task": "5.3",
+    "domain": "operate"
+  },
+  {
+    "q": "A subscriber receives 100 records/s and commits 75/s for two minutes. Its sink has spare capacity. Which observation is consistent with the figures?",
+    "o": [
+      "A backlog decrease of 3,000",
+      "No change because the sink is available",
+      "A backlog increase of 3,000",
+      "A backlog increase of 25"
+    ],
+    "a": 2,
+    "e": "The consumer falls behind by 25 records/s for 120 seconds. Check its transform and retries before expanding the sink.",
+    "task": "5.4",
+    "domain": "operate"
+  },
+  {
+    "q": "Operators must identify the exact transform used for last Tuesday’s load. Which release evidence makes this possible?",
+    "o": [
+      "Integration test",
+      "Orchestration dependency",
+      "Environment-specific binding",
+      "Immutable artifact"
+    ],
+    "a": 3,
+    "e": "Promote the tested package by version or digest so production uses the build that passed review.",
+    "task": "2.3",
+    "domain": "ingest"
+  },
+  {
+    "q": "Job P is created at 12:00:00, starts at 12:01:30 and finishes at 12:01:45. Which component dominates elapsed time?",
+    "o": [
+      "105 seconds executing",
+      "90 seconds waiting to start",
+      "15 seconds of queueing",
+      "75 seconds scanning"
+    ],
+    "a": 1,
+    "e": "The job waits for 90 seconds before executing for 15. Inspect assignment, contention and concurrency.",
+    "task": "5.3",
+    "domain": "operate"
+  },
+  {
+    "q": "Which evaluation design would detect deterioration on a later season without fitting on its labels?",
+    "o": [
+      "Passage embeddings",
+      "Point-in-time features",
+      "Retrieval evaluation",
+      "Time-based holdout"
+    ],
+    "a": 3,
+    "e": "Reserve a later period outside training to measure performance under the intended prediction conditions.",
+    "task": "4.2",
+    "domain": "analysis"
+  },
+  {
+    "q": "A regulator asks which source fed the monthly published total. Which evidence connects the transformation steps?",
+    "o": [
+      "Central guardrail",
+      "Lineage",
+      "Domain data product",
+      "Quality agreement"
+    ],
+    "a": 1,
+    "e": "Trace how a field reaches downstream tables and reports so a breaking change can be evaluated before release.",
+    "task": "3.4",
+    "domain": "store"
+  }
+]

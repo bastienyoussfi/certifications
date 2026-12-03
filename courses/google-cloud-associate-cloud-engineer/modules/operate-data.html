@@ -1,0 +1,28 @@
+<h2 id="task-3-2">Protect data and prove it can be restored</h2>
+<p>Use a retention policy to block early deletions. Locking it allows later extensions but prevents shortening it.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A bucket retains records for seven years. Compliance proposes locking the retention policy today. What evidence should they collect first?</p>
+<details><summary>Check your reasoning</summary><p>Test the policy on a separate bucket and confirm its duration, affected objects and approval. A lock prevents later shortening or removal. Use a separate recovery exercise for accidental loss outside the guarantee.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OtndnqaulAg&amp;t=256s">Part 7 · 4:16</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Retention policy lock</dt><dd>Prevents removing the bucket retention policy or reducing its duration after locking. Longer retention remains possible.</dd>
+<dt>Lifecycle rule</dt><dd>An age or state condition triggers an eligible object transition or deletion, subject to retention and holds.</dd>
+<dt>Customer-managed encryption key</dt><dd>Cloud KMS gives the customer control over the key and its access. Preserve availability for service agents and data recovery.</dd>
+<dt>Database Center</dt><dd>Provides a fleet view of database health and configuration for investigation.</dd>
+<dt>Point-in-time recovery</dt><dd>Given the necessary backups and logs, restore a supported database to a selected time before a bad change.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-2-1">Check object access, retention, holds and lifecycle condition order before testing a transition on disposable data. Estimate storage, retrieval and operation charges.</li>
+<li id="skill-3-2-2">Run a bounded read using the appropriate interface for SQL engines, Bigtable and Firestore. Inspect a BigQuery or Dataflow job’s state and errors independently of result row counts.</li>
+<li id="skill-3-2-3">Check backup schedules, recovery windows and a test restore for the chosen managed database. Use Database Center to triage fleet health across instances.</li>
+<li id="skill-3-2-4">Identify the CMEK location and service identity. Verify encrypt/decrypt access and how key unavailability affects reads and restores.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf#page=4">Official objectives for this lesson</a></p>
+<h3>Validate a restored database</h3>
+<p>A ledger backup is restored into a separate test instance. The business requires all committed transactions through 16:00 UTC. Use a known checkpoint from the source to test that requirement.</p>
+<pre><code>Source checkpoint at 16:00    42,891 transactions    753,218.50 total
+Restored checkpoint           42,890 transactions    753,168.50 total</code></pre>
+<p>A restore completing successfully verifies the storage operation. The checkpoint comparison shows one transaction and 50.00 missing from the required business state. Inspect the recovery timestamp and available transaction logs.</p>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/recover-without-duplicates">Recover a failed pipeline without duplicating valid writes</a></p>

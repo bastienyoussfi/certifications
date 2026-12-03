@@ -1,0 +1,32 @@
+<h2 id="task-2-1">Read the most specific matching route before comparing metrics</h2>
+<p>Read a routing table twice. First decide which routes a device installs for each prefix. Then, for an actual destination, find the longest installed match. A shared virtual gateway address can keep hosts’ default next hop stable when the active gateway changes.</p>
+<h3>In the transcript</h3>
+<p>The routing walkthrough decodes routing-table entries, including the source of the route, network prefix and forwarding information.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A router has a default route, 10.0.0.0/8 and 10.4.0.0/16. Which network entry handles 10.4.2.9 if all three are installed?</p>
+<details><summary>Check your reasoning</summary><p>The /16 matches the most leading bits, so it wins this forwarding lookup. Administrative distance and protocol metrics help select competing routes to the same prefix before forwarding. Check the return path separately.</p></details>
+<p><a href="https://www.youtube.com/watch?v=hU9bbmFhKxk&amp;t=0s">Routing Technologies · video start</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/routing-technologies-n10-009/">Read the instructor’s transcript</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Longest prefix match</dt><dd>Among installed matching routes the most specific prefix wins, even when a less specific route has a lower numeric metric.</dd>
+<dt>Administrative distance</dt><dd>On platforms using this preference, route sources for the same prefix are ranked before installation.</dd>
+<dt>Routing metric</dt><dd>A routing protocol’s metric ranks candidate paths within that protocol, such as OSPF cost.</dd>
+<dt>Default route</dt><dd>The zero-length prefix provides a next hop when a more specific installed route does not match.</dd>
+</dl>
+<h3>Trace the same connection in both directions</h3>
+<p>A branch with many private clients and one public address can use port address translation. Return traffic matches a state entry by address and port. A first-hop redundancy protocol solves a different problem by presenting one virtual gateway address to the LAN. Tagged router subinterfaces can serve separate VLANs on one physical link.</p><p>BGP exchanges routing information between autonomous systems and can apply policy. OSPF is a link-state interior protocol. EIGRP is an advanced distance-vector interior protocol. A static route can suit a single-exit branch. Compare routes from different sources only after establishing which destination prefix they describe.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-1-1">Compare static routes with BGP, EIGRP and OSPF in their intended domains.</li>
+<li id="skill-2-1-2">Walk a prefix lookup, then compare route preferences for the same destination network.</li>
+<li id="skill-2-1-3">Trace NAT and port address translation on return traffic.</li>
+<li id="skill-2-1-4">Identify a virtual first-hop address and the function of routed subinterfaces.</li>
+</ol>
+<p><a href="https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652#page=8">Official objectives for this lesson</a></p>
+<details><summary>Videos and transcripts for objective 2.1</summary><ul>
+<li><a href="https://www.youtube.com/watch?v=23a6_qexTvs&amp;t=0s">Static Routing</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/static-routing-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=YRZxshxI1xs&amp;t=0s">Dynamic Routing</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/dynamic-routing-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=hU9bbmFhKxk&amp;t=0s">Routing Technologies</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/routing-technologies-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=UILwCNOC5EI&amp;t=0s">Network Address Translation</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/network-address-translation-n10-009/">Read transcript</a></li>
+</ul></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/network-paths">Trace the effective network route</a></p>

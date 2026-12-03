@@ -1,0 +1,23 @@
+<h2 id="task-3-3">Select generation and embedding models from evidence</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A larger model scores higher on generic benchmarks. A smaller model meets the team’s accuracy target on its manuals and answers within the deadline. The larger one times out on the longest cases. Which should advance?</p>
+<details><summary>Check your reasoning</summary><p>Run both on the same held-out cases with representative concurrency. Apply hard acceptance limits for grounding, critical-task correctness, latency and available deployment rights before comparing cost. Inspect domain, language and length slices so a global average cannot hide a critical failure.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=2990s">Watch the source lesson at 49:50</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Task-specific benchmark</dt><dd>Measure paired candidates on representative labeled workload cases under comparable conditions. Apply release constraints before ranking survivors.</dd>
+<dt>Embedding context limit</dt><dd>Check the embedding tokenizer and maximum sequence length. Prevent silent truncation of the text intended for semantic retrieval.</dd>
+<dt>Model card</dt><dd>Review intended uses, restrictions, context, languages, published benchmarks and licensing. Verify claims against workload evidence.</dd>
+<dt>Embedding-space compatibility</dt><dd>Use matching encoding conventions for indexed passages and query vectors. Recompute and validate the index when the embedding space changes.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Read the model card and verify context limits, license, deployment availability and expected uses. The embedding model and generator have separate token budgets. Changing the embedding model can require regenerating all stored vectors and rebuilding the index.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-3-1">Select a language model for a low-latency, multilingual workload. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=2990s">Watch 49:50</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=3002s">Continue at 50:02</a><details><summary>Check your answer</summary><p>Compare task accuracy, supported languages, context, serving availability, observed latency and cost on representative traffic. Choose among candidates that meet the hard requirements.</p></details></li>
+<li id="skill-3-3-2">The embedding model truncates long source chunks. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=3033s">Watch 50:33</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=3052s">Continue at 50:52</a><details><summary>Check your answer</summary><p>Measure tokens with the embedding tokenizer, account for typical query length and test shorter chunks or a suitable longer-context embedding model. When the embedding space changes, re-embed and rebuild compatible vectors.</p></details></li>
+<li id="skill-3-3-3">A new model card lists license, expected languages and limitations. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=3115s">Watch 51:55</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=3129s">Continue at 52:09</a><details><summary>Check your answer</summary><p>Verify task fit, allowed deployment, input limits and evaluation evidence before importing the model. Benchmark on representative internal cases.</p></details></li>
+<li id="skill-3-3-4">A larger model gains quality but exceeds the p95 target. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=3203s">Watch 53:23</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=3242s">Continue at 54:02</a><details><summary>Check your answer</summary><p>Inspect experiment runs using fixed cases and comparable load. Apply hard quality and latency gates, compare remaining candidates by cost, and investigate segments rather than averaging away failures.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-gen-ai-associate-exam-guide-august-2026.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/compute">Compute and cluster types</a></p>

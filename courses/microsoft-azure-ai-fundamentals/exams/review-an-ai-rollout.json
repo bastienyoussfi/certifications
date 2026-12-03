@@ -1,0 +1,664 @@
+[
+  {
+    "q": "Only long conversations fail after several dozen turns. Which model specification governs their combined token budget?",
+    "o": [
+      "Temperature",
+      "Next-token prediction",
+      "Input modality",
+      "Context window"
+    ],
+    "a": 3,
+    "e": "Context window. Budget space for instructions, source material, history and the response. Retrieve relevant passages when a full collection will exceed the limit.",
+    "domain": "concepts",
+    "task": "1.2"
+  },
+  {
+    "q": "A visitor challenges a harmful recommendation. Which two measures support a reviewable decision process? Select two.",
+    "o": [
+      "Assign a reviewer with authority to correct the outcome",
+      "Make every interaction log publicly searchable",
+      "Resample until the original response appears",
+      "Keep a purpose-limited record of the model version and decision context"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "A limited evidence record helps reproduce the incident. A responsible reviewer can investigate and change the outcome while protecting visitor privacy.",
+    "domain": "concepts",
+    "task": "1.1"
+  },
+  {
+    "q": "A service records visitor names in diagnostic logs available to all volunteers. Which principle is at risk?",
+    "o": [
+      "Accountability",
+      "Inclusiveness",
+      "Reliability and safety",
+      "Privacy and security"
+    ],
+    "a": 3,
+    "e": "Privacy and security. Limit collection, restrict access to stored requests and set a retention period appropriate to the purpose.",
+    "domain": "concepts",
+    "task": "1.1"
+  },
+  {
+    "q": "The booking assistant works only with a mouse. Which principle guides keyboard and switch-device testing?",
+    "o": [
+      "Accountability",
+      "Privacy and security",
+      "Fairness",
+      "Inclusiveness"
+    ],
+    "a": 3,
+    "e": "Inclusiveness. Design and test alternative ways to complete the same task with people who experience access barriers.",
+    "domain": "concepts",
+    "task": "1.1"
+  },
+  {
+    "q": "A chat deployment rejects audio parts but accepts text. Which capability should the developer verify?",
+    "o": [
+      "Context window",
+      "Next-token prediction",
+      "Provisioned throughput",
+      "Input modality"
+    ],
+    "a": 3,
+    "e": "Input modality. Match required inputs and outputs to the model and deployed API. A vision-capable input model can accept both instructions and pixels.",
+    "domain": "concepts",
+    "task": "1.2"
+  },
+  {
+    "q": "Which object bridges begin_analyze and the completed AnalysisResult in a synchronous Python client?",
+    "o": [
+      "Typed field validation",
+      "Long-running operation poller",
+      "Audio or video analyzer",
+      "Image analyzer"
+    ],
+    "a": 1,
+    "e": "Long-running operation poller. Keep the poller returned when analysis starts. Wait for successful completion and handle terminal errors before reading contents.",
+    "domain": "foundry",
+    "task": "2.4"
+  },
+  {
+    "q": "A missing measurement and a measured zero must be distinguished. What should the importer apply to the returned fields?",
+    "o": [
+      "Analyzer schema",
+      "Typed field validation",
+      "Resource endpoint",
+      "Document or form analyzer"
+    ],
+    "a": 1,
+    "e": "Typed field validation. Check field presence, type and domain rules before committing a value. Route uncertain or contradictory evidence to review.",
+    "domain": "foundry",
+    "task": "2.4"
+  },
+  {
+    "q": "A video inspection needs event summaries linked to moments in the clip. Which analyzer input should be selected?",
+    "o": [
+      "Document or form analyzer",
+      "Audio or video analyzer",
+      "Resource endpoint",
+      "Long-running operation poller"
+    ],
+    "a": 1,
+    "e": "Audio or video analyzer. Extract fields or events from media with a matching analyzer. Retain time evidence where available for human verification.",
+    "domain": "foundry",
+    "task": "2.4"
+  },
+  {
+    "q": "A service stops recognizing every recording after its credential changes. Which branch can expose why the request was canceled?",
+    "o": [
+      "Speech recognizer",
+      "Text analysis client",
+      "Recognition locale",
+      "Cancellation diagnostics"
+    ],
+    "a": 3,
+    "e": "Cancellation diagnostics. Read the cancellation details on a canceled operation and inspect the reported configuration, network or authentication error.",
+    "domain": "foundry",
+    "task": "2.2"
+  },
+  {
+    "q": "Which message role represents the visitor asking for a child-friendly tour?",
+    "o": [
+      "Conversation identifier",
+      "Project endpoint",
+      "Playground test",
+      "User message"
+    ],
+    "a": 3,
+    "e": "User message. Put the visitor’s current question and relevant task input in the user turn.",
+    "domain": "foundry",
+    "task": "2.1"
+  },
+  {
+    "q": "A voice guide loses connectivity during an emergency. Which principle supports switching to locally verified directions?",
+    "o": [
+      "Transparency",
+      "Inclusiveness",
+      "Reliability and safety",
+      "Privacy and security"
+    ],
+    "a": 2,
+    "e": "Reliability and safety. Test operation under expected and adverse conditions. Define a safe fallback when an answer could direct someone into danger.",
+    "domain": "concepts",
+    "task": "1.1"
+  },
+  {
+    "q": "A document analysis returns an accepted operation. Which two steps precede committing a payment amount? Select two.",
+    "o": [
+      "Wait for successful completion of the operation",
+      "Validate the amount and currency against the schema and source evidence",
+      "Treat every absent amount as zero",
+      "Use the operation ID as the payment amount"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Startup acknowledgment is not field data. Completed extraction still requires validation against the intended financial fields.",
+    "domain": "foundry",
+    "task": "2.4"
+  },
+  {
+    "q": "A visitor supplies a photo and asks for alt text. Which result best meets this request?",
+    "o": [
+      "A transcript of an empty audio track",
+      "A concise description of relevant visible details",
+      "A list of imagined historic owners",
+      "A new image inspired by the uploaded photo"
+    ],
+    "a": 1,
+    "e": "Alt text should communicate the useful visual content of the supplied image. A vision-capable model can draft it for review.",
+    "domain": "concepts",
+    "task": "1.3"
+  },
+  {
+    "q": "Which reference distinguishes two revisions of the same named assistant when reproducing an evaluation?",
+    "o": [
+      "Playground test",
+      "Conversation identifier",
+      "Deployment name",
+      "Agent name and version"
+    ],
+    "a": 3,
+    "e": "Agent name and version. An agent reference selects a configured assistant. Track the version tested, its instructions, model and tools.",
+    "domain": "foundry",
+    "task": "2.1"
+  },
+  {
+    "q": "A text endpoint rejects image parts despite a valid file. What capability should be checked?",
+    "o": [
+      "Vision-capable deployment",
+      "Image input validation",
+      "Grounded visual prompt",
+      "Image input part"
+    ],
+    "a": 0,
+    "e": "Vision-capable deployment. Choose a model and API that accept images as input and can return text about the supplied scene.",
+    "domain": "foundry",
+    "task": "2.3"
+  },
+  {
+    "q": "A survey says the guide was excellent but the queue was awful. Which analysis can report the tone of each sentence?",
+    "o": [
+      "Speech recognition",
+      "Sentiment analysis",
+      "Entity recognition",
+      "Agentic workflow"
+    ],
+    "a": 1,
+    "e": "Sentiment analysis. Estimate expressed attitude at the document or sentence level. Inspect mixed opinions and uncertain outputs.",
+    "domain": "concepts",
+    "task": "1.3"
+  },
+  {
+    "q": "An inspection photo has no conventional form layout. Which extraction path can use a visual schema?",
+    "o": [
+      "Analyzer schema",
+      "Image analyzer",
+      "Typed field validation",
+      "Document or form analyzer"
+    ],
+    "a": 1,
+    "e": "Image analyzer. Use a suitable visual analyzer and schema for facts visible in still images, then check extracted values against the source photo.",
+    "domain": "foundry",
+    "task": "2.4"
+  },
+  {
+    "q": "The recognizer heard no intelligible words and reports no service failure. Which handling path is appropriate?",
+    "o": [
+      "No-match handling",
+      "Audio-capable model input",
+      "Cancellation diagnostics",
+      "Recognition locale"
+    ],
+    "a": 0,
+    "e": "No-match handling. A completed recognition attempt can yield no recognized speech. Offer another attempt or a typed path and avoid treating silence as text.",
+    "domain": "foundry",
+    "task": "2.2"
+  },
+  {
+    "q": "A request spends 7,000 tokens on sources and 2,000 on history. Its deployment supports an 8,000-token context. Which change makes room for an answer?",
+    "o": [
+      "Increase the response ceiling without changing input",
+      "Retrieve the relevant passages and shorten carried history",
+      "Raise temperature to compress tokens",
+      "Rename the deployment"
+    ],
+    "a": 1,
+    "e": "The input already exceeds the available context before a response is generated. Reduce input while preserving essential instructions and evidence.",
+    "domain": "concepts",
+    "task": "1.2"
+  },
+  {
+    "q": "Before connecting a web UI, how can the team exercise a new agent’s instructions and tools in Foundry?",
+    "o": [
+      "Project endpoint",
+      "Conversation identifier",
+      "Deployment name",
+      "Playground test"
+    ],
+    "a": 3,
+    "e": "Playground test. Run a controlled prompt against the chosen portal deployment or agent. Compare its result with the same case through the app.",
+    "domain": "foundry",
+    "task": "2.1"
+  },
+  {
+    "q": "Visitors can contest an incorrect decision and an assigned reviewer must respond. Which principle is in action?",
+    "o": [
+      "Transparency",
+      "Reliability and safety",
+      "Inclusiveness",
+      "Accountability"
+    ],
+    "a": 3,
+    "e": "Accountability. Give a named owner decision rights, an incident process and a way to challenge outcomes.",
+    "domain": "concepts",
+    "task": "1.1"
+  },
+  {
+    "q": "Which workload converts a spoken booking reference into text before validation?",
+    "o": [
+      "Speech recognition",
+      "Sentiment analysis",
+      "Entity recognition",
+      "Agentic workflow"
+    ],
+    "a": 0,
+    "e": "Speech recognition. Convert speech to text and preserve enough evidence to review recognition errors.",
+    "domain": "concepts",
+    "task": "1.3"
+  },
+  {
+    "q": "The assistant must issue a work-order identifier from a maintenance system. Which workload can call the required tool?",
+    "o": [
+      "Speech synthesis",
+      "Sentiment analysis",
+      "Agentic workflow",
+      "Speech recognition"
+    ],
+    "a": 2,
+    "e": "Agentic workflow. Combine model reasoning with authorized tools and state when completing a task needs external actions. Bound the actions and verify the outcome.",
+    "domain": "concepts",
+    "task": "1.3"
+  },
+  {
+    "q": "What gives staff a compact list such as lighting, narrow aisles and ticket queue from a long comment?",
+    "o": [
+      "Agentic workflow",
+      "Speech recognition",
+      "Sentiment analysis",
+      "Key phrase extraction"
+    ],
+    "a": 3,
+    "e": "Key phrase extraction. Identify salient words and phrases for indexing. These can be useful without fitting a predefined entity category.",
+    "domain": "concepts",
+    "task": "1.3"
+  },
+  {
+    "q": "Which parameter bounds how many tokens a model may generate for a single answer?",
+    "o": [
+      "Regional deployment scope",
+      "Provisioned throughput",
+      "Temperature",
+      "Maximum output tokens"
+    ],
+    "a": 3,
+    "e": "Maximum output tokens. Set a response budget appropriate to the task. Inspect completion status for truncation and test long inputs separately.",
+    "domain": "concepts",
+    "task": "1.2"
+  },
+  {
+    "q": "A map labels its route as an estimate and explains how recent closure data are. Which principle does this demonstrate?",
+    "o": [
+      "Inclusiveness",
+      "Reliability and safety",
+      "Privacy and security",
+      "Transparency"
+    ],
+    "a": 3,
+    "e": "Transparency. Explain where AI is used, how to interpret the output and which limitations matter to its user.",
+    "domain": "concepts",
+    "task": "1.1"
+  },
+  {
+    "q": "A note says the Tate loan arrives Friday. Which technique can identify the institution and date?",
+    "o": [
+      "Key phrase extraction",
+      "Entity recognition",
+      "Speech recognition",
+      "Agentic workflow"
+    ],
+    "a": 1,
+    "e": "Entity recognition. Return typed mentions and their positions, such as a date, organization or place in a complaint.",
+    "domain": "concepts",
+    "task": "1.3"
+  },
+  {
+    "q": "Passing the string lobby.wav produces guesses about a sound. Which input path gives the deployment the recording?",
+    "o": [
+      "Speech synthesizer",
+      "Text analysis client",
+      "Cancellation diagnostics",
+      "Audio-capable model input"
+    ],
+    "a": 3,
+    "e": "Audio-capable model input. Send actual audio content in a supported representation with a task instruction to a deployment that supports audio.",
+    "domain": "foundry",
+    "task": "2.2"
+  },
+  {
+    "q": "A service needs the exact words of a recorded call before downstream analysis. Which component should run first?",
+    "o": [
+      "No-match handling",
+      "Speech recognizer",
+      "Text analysis client",
+      "Recognition locale"
+    ],
+    "a": 1,
+    "e": "Speech recognizer. Configure the Speech SDK for the locale, audio source and service resource. Inspect the recognized result before using its text.",
+    "domain": "foundry",
+    "task": "2.2"
+  },
+  {
+    "q": "Which value must be isolated when two visitors use the same persistent agent simultaneously?",
+    "o": [
+      "User message",
+      "Agent name and version",
+      "Playground test",
+      "Conversation identifier"
+    ],
+    "a": 3,
+    "e": "Conversation identifier. Keep the history of one session associated with that session. Continue a conversation only for its intended user.",
+    "domain": "foundry",
+    "task": "2.1"
+  },
+  {
+    "q": "Which prompt component establishes a consistent response format across many visitors?",
+    "o": [
+      "User message",
+      "Playground test",
+      "Project endpoint",
+      "System instructions"
+    ],
+    "a": 3,
+    "e": "System instructions. Keep durable behavior, scope and output rules in system instructions. Enforce access separately in application code.",
+    "domain": "foundry",
+    "task": "2.1"
+  },
+  {
+    "q": "A clerk needs invoice fields with evidence from their source pages. Which extraction path is appropriate?",
+    "o": [
+      "Image analyzer",
+      "Analyzer schema",
+      "Resource endpoint",
+      "Document or form analyzer"
+    ],
+    "a": 3,
+    "e": "Document or form analyzer. Use a document-oriented analyzer for invoices, tables, forms and their page evidence. Verify field relationships across pages.",
+    "domain": "foundry",
+    "task": "2.4"
+  },
+  {
+    "q": "A greeting has already been translated. Which component should render the approved translation as speech?",
+    "o": [
+      "Cancellation diagnostics",
+      "Audio-capable model input",
+      "Speech synthesizer",
+      "Speech recognizer"
+    ],
+    "a": 2,
+    "e": "Speech synthesizer. Supply text and voice settings and send the synthesized audio to the chosen output.",
+    "domain": "foundry",
+    "task": "2.2"
+  },
+  {
+    "q": "A writer wants more varied drafts without changing the source or length ceiling. Which sampling control is relevant?",
+    "o": [
+      "Temperature",
+      "Maximum output tokens",
+      "Regional deployment scope",
+      "Context window"
+    ],
+    "a": 0,
+    "e": "Temperature. Where supported, sampling temperature influences variation in token selection. Evaluate consistency on repeated prompts.",
+    "domain": "concepts",
+    "task": "1.2"
+  },
+  {
+    "q": "A curator wants boxes around each visible picture frame. Which result type is suitable?",
+    "o": [
+      "Image-generation deployment",
+      "Image input part",
+      "Grounded visual prompt",
+      "Object detection"
+    ],
+    "a": 3,
+    "e": "Object detection. Use a detector when object categories and locations are required. Validate boxes on crowded scenes.",
+    "domain": "foundry",
+    "task": "2.3"
+  },
+  {
+    "q": "A playground test succeeds and code uses a catalog model label that was never deployed under that name. What should replace it?",
+    "o": [
+      "Conversation identifier",
+      "Deployment name",
+      "Agent name and version",
+      "Playground test"
+    ],
+    "a": 1,
+    "e": "Deployment name. The inference call identifies the deployment configured in the project. Its name can differ from the underlying model family.",
+    "domain": "foundry",
+    "task": "2.1"
+  },
+  {
+    "q": "An image service returns plausible damage descriptions for a photo even after the developer removes its image part. Which test best detects this flaw?",
+    "o": [
+      "Keep the prompt fixed and swap two distinctly different photos, checking visible evidence",
+      "Increase output length and compare word counts",
+      "Generate an illustration of each description",
+      "Ask the model for its preferred image resolution"
+    ],
+    "a": 0,
+    "e": "A controlled input swap tests whether the application actually uses the supplied pixels. Word count alone measures no grounding.",
+    "domain": "foundry",
+    "task": "2.3"
+  },
+  {
+    "q": "Staff want named places from already typed requests. Which application component can analyze the text directly?",
+    "o": [
+      "Recognition locale",
+      "Speech recognizer",
+      "Cancellation diagnostics",
+      "Text analysis client"
+    ],
+    "a": 3,
+    "e": "Text analysis client. Send a text document to the intended analysis operation and inspect its per-document result. Preserve IDs so batch results map to their inputs.",
+    "domain": "foundry",
+    "task": "2.2"
+  },
+  {
+    "q": "The application accepts a corrupted JPEG. What check should run before model inference?",
+    "o": [
+      "Optical character recognition",
+      "Object detection",
+      "Image input part",
+      "Image input validation"
+    ],
+    "a": 3,
+    "e": "Image input validation. Verify media type, dimensions, access and file size before sending an attachment. Report unreadable files locally.",
+    "domain": "foundry",
+    "task": "2.3"
+  },
+  {
+    "q": "A model routes equally qualified applicants differently across groups. Which principle motivates a disaggregated audit?",
+    "o": [
+      "Transparency",
+      "Fairness",
+      "Inclusiveness",
+      "Reliability and safety"
+    ],
+    "a": 1,
+    "e": "Fairness. Compare error rates and consequences across comparable groups. Document sample sizes and who is missing from the test set.",
+    "domain": "concepts",
+    "task": "1.1"
+  },
+  {
+    "q": "A staging identity works but the client lists resources belonging to a different project. Which configuration value should be checked first?",
+    "o": [
+      "Deployment name",
+      "System instructions",
+      "Playground test",
+      "Project endpoint"
+    ],
+    "a": 3,
+    "e": "Project endpoint. Connect the project client to the intended Foundry project and use an identity authorized there.",
+    "domain": "foundry",
+    "task": "2.1"
+  },
+  {
+    "q": "A searchable inventory needs the printed label from each photo. Which operation provides that text?",
+    "o": [
+      "Optical character recognition",
+      "Image input part",
+      "Vision-capable deployment",
+      "Grounded visual prompt"
+    ],
+    "a": 0,
+    "e": "Optical character recognition. Use a reading or OCR capability when the required result is text from visible lettering. Review uncertain characters against the image.",
+    "domain": "foundry",
+    "task": "2.3"
+  },
+  {
+    "q": "An instructor displays alternatives with probabilities at each generation step. What process is being illustrated?",
+    "o": [
+      "Next-token prediction",
+      "Provisioned throughput",
+      "Temperature",
+      "Maximum output tokens"
+    ],
+    "a": 0,
+    "e": "Next-token prediction. The model estimates a distribution for the next token, adds the selected token and repeats. Attention relates positions in the available context.",
+    "domain": "concepts",
+    "task": "1.2"
+  },
+  {
+    "q": "The extraction client was initialized with a Foundry project path copied from a chat example. Which configuration should replace that path?",
+    "o": [
+      "Resource endpoint",
+      "Image analyzer",
+      "Long-running operation poller",
+      "Audio or video analyzer"
+    ],
+    "a": 0,
+    "e": "Resource endpoint. Initialize ContentUnderstandingClient with the intended service resource endpoint and an identity with the needed access.",
+    "domain": "foundry",
+    "task": "2.4"
+  },
+  {
+    "q": "The app gives biographies when asked to inspect rust. Which change focuses the answer on the visible surface?",
+    "o": [
+      "Optical character recognition",
+      "Image input part",
+      "Object detection",
+      "Grounded visual prompt"
+    ],
+    "a": 3,
+    "e": "Grounded visual prompt. Ask a specific question answerable from visible evidence and allow an uncertain answer for obscured details.",
+    "domain": "foundry",
+    "task": "2.3"
+  },
+  {
+    "q": "A test of a spoken-request client must cover both absence of speech and service failure. Which two fixtures should be added? Select two.",
+    "o": [
+      "Two copies of the same successful utterance",
+      "A request with an invalid service configuration",
+      "A written translation of a successful clip",
+      "A valid silent recording"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "Silence exercises a no-match path. A request using an invalid configuration exercises cancellation or error handling.",
+    "domain": "foundry",
+    "task": "2.2"
+  },
+  {
+    "q": "The same prompt is sent for two photos. What request element must change so the service sees different evidence?",
+    "o": [
+      "Image-generation deployment",
+      "Optical character recognition",
+      "Vision-capable deployment",
+      "Image input part"
+    ],
+    "a": 3,
+    "e": "Image input part. In a multimodal request include the image itself via a supported URL or encoded bytes together with the text question.",
+    "domain": "foundry",
+    "task": "2.3"
+  },
+  {
+    "q": "A Foundry playground request succeeds while the same model call returns a resource-not-found error in Python. Which two values should be compared first? Select two.",
+    "o": [
+      "The result text from yesterday’s run",
+      "The exact deployment name used by the request",
+      "The target project endpoint",
+      "The temperature of a different model"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "A working portal deployment can be inaccessible under a different project or deployment name. Compare those identifiers before debugging generation behavior.",
+    "domain": "foundry",
+    "task": "2.1"
+  },
+  {
+    "q": "A model is available globally but a project must keep inference inside its approved geography. Which constraint drives selection?",
+    "o": [
+      "Maximum output tokens",
+      "Regional deployment scope",
+      "Temperature",
+      "Provisioned throughput"
+    ],
+    "a": 1,
+    "e": "Regional deployment scope. Check the processing geography, model availability and permitted deployment type against residency requirements.",
+    "domain": "concepts",
+    "task": "1.2"
+  },
+  {
+    "q": "A long conversation must become three sentences for a handoff. Which text task is appropriate?",
+    "o": [
+      "Sentiment analysis",
+      "Key phrase extraction",
+      "Summarization",
+      "Entity recognition"
+    ],
+    "a": 2,
+    "e": "Summarization. Condense source content into a readable account and verify that the important facts survive compression.",
+    "domain": "concepts",
+    "task": "1.3"
+  }
+]

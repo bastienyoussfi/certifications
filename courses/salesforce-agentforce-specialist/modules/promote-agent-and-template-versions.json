@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What should enumerate flows, fields and templates referenced by the agent release?",
+    "o": [
+      "Target smoke test",
+      "Metadata dependency inventory",
+      "Version activation",
+      "Target-org configuration"
+    ],
+    "a": 1,
+    "e": "Metadata dependency inventory. List referenced actions, templates, flows and schema before packaging a release. Include target-specific configuration that must be established separately.",
+    "domain": "release",
+    "task": "4.2"
+  },
+  {
+    "q": "Which check determines whether callers can invoke the intended new template revision?",
+    "o": [
+      "Target-org configuration",
+      "Version activation",
+      "Target smoke test",
+      "Metadata dependency inventory"
+    ],
+    "a": 1,
+    "e": "Version activation. Confirm the intended deployed agent or prompt version is active where it will be called. Test callers after switching versions.",
+    "domain": "release",
+    "task": "4.2"
+  },
+  {
+    "q": "Which step exercises the complete path in the destination org under the expected user?",
+    "o": [
+      "Target smoke test",
+      "Version activation",
+      "Target-org configuration",
+      "Metadata dependency inventory"
+    ],
+    "a": 0,
+    "e": "Target smoke test. Run a representative end-to-end request with the target user and known data. Record routing, action output and response before increasing exposure.",
+    "domain": "release",
+    "task": "4.2"
+  }
+]

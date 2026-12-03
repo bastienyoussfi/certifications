@@ -1,0 +1,26 @@
+<h2 id="task-5-1">Verify privacy and encryption on every hop</h2>
+<p>Set listener protocol policy, provide private service endpoints and examine TLS between cluster nodes.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An application accepts HTTPS at its load balancer and forwards HTTP to the target. An audit requires encryption from the client through to the application. Does the public certificate establish compliance?</p>
+<details><summary>Check your reasoning</summary><p>Inspect the listener policy and certificate for the client hop and the target group protocol for the backend hop. Enable and verify TLS for the backend connection. If the requirement includes mutual endpoint authentication, evaluate that separately at the intended termination point.</p></details>
+<p><a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=9310s">Cert Espresso · 2:35:10</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>TLS security policy</dt><dd>Determines supported protocol versions and ciphers on an eligible TLS listener.</dd>
+<dt>HTTPS target group</dt><dd>Uses TLS for the load-balancer-to-target connection. Validate the design separately against any peer authentication requirements.</dd>
+<dt>Interface VPC endpoint</dt><dd>Exposes a supported service privately through endpoint network interfaces and private DNS when configured.</dd>
+<dt>Mutual TLS</dt><dd>Both sides authenticate using certificates under the configured trust relationships.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-1-1">Choose a TLS listener policy and certificate that satisfy the client population and approved protocols. Check the configuration of all ingress listeners. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=9310s">Watch 2:35:10</a></li>
+<li id="skill-5-1-2">Compare an interface endpoint with public service access over HTTPS. Record DNS, private routing, endpoint policy and service permissions separately. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=9388s">Watch 2:36:28</a></li>
+<li id="skill-5-1-3">Draw every TLS termination and new connection through the load balancer, internal service and database. Verify backend encryption and any required client authentication on each hop. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=9598s">Watch 2:39:58</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain5.html">Official objectives for this lesson</a></p>
+<h3>Trace transport across two connections</h3>
+<p>A client and backend each report information about their own connection.</p>
+<pre><code>Browser → listener      TLS 1.3, expected hostname verified
+Listener → application  HTTP on port 8080</code></pre>
+<p>The browser established secure transport to the listener. It cannot observe the backend connection. To enforce end-to-end hop encryption, change and verify the backend protocol, then review any separate requirement for authenticating the target.</p>
+<p>Related lesson · <a href="/courses/aws-certified-devops-engineer-professional/modules/protection-controls">Apply and verify data protection controls</a></p>

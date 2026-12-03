@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which mode fits independent records with an overnight deadline?",
+    "o": [
+      "Reserve provisioned throughput",
+      "Submit a batch inference job",
+      "Use on-demand inference",
+      "Optimize a self-hosted endpoint"
+    ],
+    "a": 1,
+    "e": "Submit a batch inference job. Independent records with a delay-tolerant deadline can be processed together and reconciled by record ID.",
+    "domain": "integration",
+    "task": "2.2"
+  },
+  {
+    "q": "What fits uncertain low-volume demand for immediate answers?",
+    "o": [
+      "Use on-demand inference",
+      "Submit a batch inference job",
+      "Reserve provisioned throughput",
+      "Optimize a self-hosted endpoint"
+    ],
+    "a": 0,
+    "e": "Use on-demand inference. Pay for inference as requests arrive. Check service quotas and cold traffic behavior for the selected model.",
+    "domain": "integration",
+    "task": "2.2"
+  },
+  {
+    "q": "Where should an operator measure model warmup and accelerator memory for a custom serving container?",
+    "o": [
+      "Use on-demand inference",
+      "Optimize a self-hosted endpoint",
+      "Reserve provisioned throughput",
+      "Submit a batch inference job"
+    ],
+    "a": 1,
+    "e": "Optimize a self-hosted endpoint. Measure accelerator memory, model load time, context size, quantization effects and scaling delay before provisioning a custom runtime.",
+    "domain": "integration",
+    "task": "2.2"
+  }
+]

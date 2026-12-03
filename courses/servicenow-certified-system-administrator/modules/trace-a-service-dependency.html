@@ -1,0 +1,50 @@
+<h2 id="task-5-4">Use CMDB relationships to assess service impact</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A payroll service is reported down. A spreadsheet lists the servers the company owns, but none of the rows say which service each supports. Which records and relationships would help prioritize restoration?</p>
+<details><summary>Check your reasoning</summary><p>Represent the service and relevant infrastructure as configuration items in appropriate classes. Maintain typed relationships with appropriate direction, source and ownership. Trace dependencies from payroll to the relevant components and validate that the relationships are current. CSDM guides consistent service modeling across teams.</p></details>
+<p><a href="https://www.youtube.com/watch?v=YMemdtmUzxQ&amp;t=8575s">Watch the source lesson at 2:22:55</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Configuration item</dt><dd>Track a managed component relevant to service delivery, such as a server, application or service. Select the appropriate CI class.</dd>
+<dt>CI relationship</dt><dd>Describe how configuration items relate, such as a service depending on a component. Direction and currency affect impact analysis.</dd>
+<dt>Common Service Data Model</dt><dd>Use consistent guidance for representing services and related concepts in appropriate tables and relationships across teams.</dd>
+<dt>Asset record</dt><dd>Track financial, ownership and lifecycle concerns. An asset may relate to a CI, but inventory alone does not describe operational dependencies.</dd>
+</dl>
+<h3>Follow the direction of impact</h3>
+<p>Payroll depends on the API, which depends on the database. A database outage can affect both upstream consumers. The same diagram does not imply a failed payroll screen causes the database to fail. Check the direction, class and last verification date of each relationship.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-4-1">Model a technical component and its service relationship in the CMDB. Use CSDM guidance to choose appropriate classes and verify the direction used for impact analysis. <a href="https://www.youtube.com/watch?v=YMemdtmUzxQ&amp;t=8575s">Watch 2:22:55</a></li>
+</ol>
+<p><a href="https://learning.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB0011554">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Trace the services that depend on a configuration item</h2>
+<p>Each pair in this sample CMDB means the first item depends on the second. Before running the code, sketch the path from the orders database to its consumers. Include each potential impact once.</p>
+<pre><code>from collections import defaultdict, deque
+
+relationships = [
+    (&quot;Checkout&quot;, &quot;Orders API&quot;),
+    (&quot;Returns&quot;, &quot;Orders API&quot;),
+    (&quot;Orders API&quot;, &quot;Orders DB&quot;),
+    (&quot;Orders API&quot;, &quot;Identity&quot;),
+    (&quot;Checkout&quot;, &quot;Identity&quot;),
+    (&quot;Newsroom&quot;, &quot;Web CMS&quot;),
+]
+consumers = defaultdict(list)
+for service, dependency in relationships:
+    consumers[dependency].append(service)
+
+def potential_impact(component):
+    visited = {component}
+    queue = deque([component])
+    while queue:
+        for consumer in consumers[queue.popleft()]:
+            if consumer not in visited:
+                visited.add(consumer)
+                queue.append(consumer)
+    return sorted(visited - {component})
+
+for component in (&quot;Orders DB&quot;, &quot;Web CMS&quot;):
+    print(component, &quot;, &quot;.join(potential_impact(component)), sep=&quot; -&gt; &quot;)</code></pre>
+<details><summary>Check the result</summary><pre>Orders DB -&gt; Checkout, Orders API, Returns
+Web CMS -&gt; Newsroom</pre><p>Try Identity as the starting item. Checkout is reachable along two paths but appears once. Confirm each potential impact with the service owner and health telemetry. A missing relationship can hide a consumer, so verify the relevant classes, relationship types and discovery evidence before scheduling work.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/monitoring-signals">Choose a signal and route an alert</a></p>

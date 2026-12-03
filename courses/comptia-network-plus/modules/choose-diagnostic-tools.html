@@ -1,0 +1,30 @@
+<h2 id="task-5-5">Choose a measurement that can settle the diagnosis</h2>
+<p>Choose an observation that can distinguish the remaining hypotheses. A cable tester checks conductors. A switch table associates a MAC address with a port and VLAN. A route lookup explains a next hop. Each can be correct even while a name lookup fails.</p>
+<h3>In the transcript</h3>
+<p>The device-command lesson uses route, interface and forwarding information to answer different questions about the same packet path.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A workstation reaches the default gateway by IP but cannot open an internal name. Which test would separate a name lookup failure from a switch-port fault?</p>
+<details><summary>Check your reasoning</summary><p>Query the configured resolver for the expected record and compare the response with an approved reference. If the answer is correct, test the service on the returned address. For a physical or VLAN issue, switch interface and forwarding evidence would answer a different question.</p></details>
+<p><a href="https://www.youtube.com/watch?v=3-KakmVmEpo&amp;t=0s">Basic Network Device Commands · video start</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/basic-network-device-commands-n10-009/">Read the instructor’s transcript</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>DNS lookup utility</dt><dd>Use a targeted dig or nslookup for a known record to see the responding resolver, result and response status.</dd>
+<dt>Interface status and counters</dt><dd>Inspect link state, speed, errors and drops on the specific interface over an interval.</dd>
+<dt>Route table inspection</dt><dd>Read the destination, prefix and next hop selected by the host or router to locate a forwarding mismatch.</dd>
+<dt>Cable tester</dt><dd>Test the conductors, termination or wire map of a disconnected copper run using appropriate equipment.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-5-1">Match DNS queries, reachability checks, route and socket views to their diagnostic questions.</li>
+<li id="skill-5-5-2">Compare authorized local packet evidence with neighbor discovery and link telemetry.</li>
+<li id="skill-5-5-3">Choose a toner, cable tester, visual fault locator or Wi-Fi analyzer for the medium.</li>
+<li id="skill-5-5-4">Interpret read-only switch outputs for learned MACs, routes, ARP, VLANs, power and interface state.</li>
+</ol>
+<p><a href="https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652#page=14">Official objectives for this lesson</a></p>
+<details><summary>Videos and transcripts for objective 5.5</summary><ul>
+<li><a href="https://www.youtube.com/watch?v=b81_GeoN12I&amp;t=0s">Software Tools</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/software-tools-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=iYojIK1173k&amp;t=0s">Command Line Tools</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/command-line-tools-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=ytcAqNxkI9I&amp;t=0s">Hardware Tools</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/hardware-tools-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=3-KakmVmEpo&amp;t=0s">Basic Network Device Commands</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/basic-network-device-commands-n10-009/">Read transcript</a></li>
+</ul></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/monitoring-signals">Choose a signal and route an alert</a></p>

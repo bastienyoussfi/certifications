@@ -1,0 +1,29 @@
+<h2 id="task-6-1">Separate Spark Connect from deployment mode</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An analyst’s Python client connects to a remote Spark service. The laptop constructs a DataFrame expression, then disconnects while retrieving a large result. Which part of the computation was local?</p>
+<details><summary>Check your reasoning</summary><p>Spark Connect sends a representation of an unresolved logical plan to the remote server, where Spark analyzes, optimizes and executes it. Returned results travel to the client, typically in Arrow batches. Remote execution does not remove client memory limits when the user requests every row. Prefer functions supported by Connect and avoid assuming local access to driver internals or SparkContext.</p></details>
+<p><a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=8472s">Watch the source lesson at 2:21:12</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Connect client</dt><dd>Build and submit a logical plan through the client protocol and consume results. A thin client can be separate from the remote Spark driver.</dd>
+<dt>Connect server</dt><dd>Receive the client plan and use the remote Spark environment to analyze, optimize and execute it. Check server-side catalog and resource availability.</dd>
+<dt>Cluster deploy mode</dt><dd>Ask the cluster manager to launch the application driver within the cluster. Check access to driver logs and dependency distribution.</dd>
+<dt>Client deploy mode</dt><dd>Run the application driver with the submitting client while executors run on the cluster. Maintain reliable connectivity for that driver.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Distinguish client/server API separation from scheduler deploy mode. In client deploy mode the driver runs with the submitting client process or host. In cluster deploy mode the cluster manager launches the driver in the cluster. Local mode executes locally for development. Specify where code, dependencies, storage and network access must exist for the chosen mode.</p>
+<h3>Trace a remote action</h3>
+<p>For a Spark 4.0.1 Connect server, install the Python client dependencies with <code>python -m pip install "pyspark[connect]==4.0.1"</code> in your active environment. Use the endpoint provided by the server administrator.</p>
+<pre><code>from pyspark.sql import SparkSession
+# Replace spark-server with the address of an existing Spark Connect server.
+remote = SparkSession.builder.remote(&quot;sc://spark-server:15002&quot;).getOrCreate()
+print(remote.range(10).where(&quot;id &gt;= 7&quot;).count())
+remote.stop()</code></pre>
+<details><summary>Check the result</summary><p>The client builds a logical plan and sends it to the server. The server executes the filtered count and returns the scalar 3. Replace count with collect on a large result and the transfer to the client becomes a material constraint.</p></details>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-6-1-1">Trace an unresolved logical plan from a Connect client to its server and identify how a small result returns. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=8472s">Watch 2:21:12</a></li>
+<li id="skill-6-1-2">Place the driver for client and cluster deployments and explain what changes when running in local mode. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=8610s">Watch 2:23:30</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=8684s">Continue at 2:24:44</a></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-associate-developer-apache-spark-exam-guide-august-2026.pdf">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/compute">Compute and cluster types</a></p>

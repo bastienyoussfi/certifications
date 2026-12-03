@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Where should a client check the structure of a multimodal Converse payload?",
+    "o": [
+      "Normalize and redact context",
+      "Quarantine invalid records",
+      "Extract by modality",
+      "Validate the inference request schema"
+    ],
+    "a": 3,
+    "e": "Validate the inference request schema. Construct the provider's expected role and typed content blocks, enforce supported media and check payload size before sending.",
+    "domain": "foundation",
+    "task": "1.3"
+  },
+  {
+    "q": "Which preparation step converts a maintenance recording to searchable utterances?",
+    "o": [
+      "Extract by modality",
+      "Validate the inference request schema",
+      "Quarantine invalid records",
+      "Normalize and redact context"
+    ],
+    "a": 0,
+    "e": "Extract by modality. Use appropriate document, speech or image processing, preserve locations and confidence, and validate the resulting representation.",
+    "domain": "foundation",
+    "task": "1.3"
+  },
+  {
+    "q": "How should input rows with an impossible measurement be handled before inference?",
+    "o": [
+      "Quarantine invalid records",
+      "Extract by modality",
+      "Normalize and redact context",
+      "Validate the inference request schema"
+    ],
+    "a": 0,
+    "e": "Quarantine invalid records. Check required fields, types and bounds at ingestion. Record a failure reason and only replay after repair.",
+    "domain": "foundation",
+    "task": "1.3"
+  }
+]

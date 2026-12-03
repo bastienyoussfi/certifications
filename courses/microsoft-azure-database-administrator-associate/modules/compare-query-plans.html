@@ -1,0 +1,63 @@
+<h2 id="task-3-2">Diagnose a plan regression from workload evidence</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A release changes the plan for one order lookup. The dashboard’s mean duration rises, but the new plan also handles a different batch of large customer requests. Can you attribute the regression to the new plan yet?</p>
+<details><summary>Check your reasoning</summary><p>Compare executions of the same query by plan, time interval, parameters and workload. Weight interval averages by execution count. Inspect actual and estimated rows, logical reads and waits. A plan force can be a reversible mitigation when evidence supports it. Validate the fix under the affected workload and preserve the ability to unforce.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=6303s">Watch the source lesson at 1:45:03</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Query Store</dt><dd>Retain query texts, plans and interval statistics for historical comparison. Check capture state and the period available.</dd>
+<dt>Blocking-chain analysis</dt><dd>Trace waiting requests to the lead blocking transaction and its owner. Assess transaction scope and rollback impact.</dd>
+<dt>Actual execution plan</dt><dd>Inspect measured rows and operators for a representative execution alongside estimates. Look for large misestimates, spills and unnecessary work.</dd>
+<dt>Sargable predicate</dt><dd>Express filters in a form that can use suitable indexes. Validate semantics, types and actual I/O.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>If other sessions are queued behind an open transaction, an index or plan force may leave the root problem untouched. Identify the lead blocker and transaction owner. The lab separates a change in plan cost from a change in execution mix.</p>
+<h3>Read interval-level evidence</h3>
+<p>Run the read-only example in a database with Query Store enabled and permission to read its performance data. Replace 42 with a query ID observed in your own environment. The result is milliseconds per successful execution for each plan and interval. Compare like periods and parameter populations.</p>
+<p><a href="https://learn.microsoft.com/en-us/sql/relational-databases/system-catalog-views/sys-query-store-runtime-stats-transact-sql">Microsoft Learn · Query Store runtime statistics</a></p>
+<h3>Inspect the weighted mean in T-SQL</h3>
+<pre><code>SELECT p.plan_id, s.runtime_stats_interval_id,
+       SUM(s.count_executions) AS executions,
+       SUM(s.avg_duration * s.count_executions)
+         / NULLIF(SUM(s.count_executions), 0) / 1000.0 AS mean_ms
+FROM sys.query_store_plan AS p
+JOIN sys.query_store_runtime_stats AS s ON s.plan_id = p.plan_id
+WHERE p.query_id = 42 AND s.execution_type = 0
+GROUP BY p.plan_id, s.runtime_stats_interval_id
+ORDER BY s.runtime_stats_interval_id, p.plan_id;</code></pre>
+<details><summary>Check the result</summary><p>Multiple rows can describe one active interval. Accumulate total duration before dividing by executions and converting microseconds to milliseconds. Retrieve interval start and end times from sys.query_store_runtime_stats_interval to align reporting windows.</p></details>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-2-1">A new database needs reliable query history. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=6303s">Watch 1:45:03</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=6335s">Continue at 1:45:35</a><details><summary>Check your answer</summary><p>Configure Query Store capture mode, retention and storage limits. Check its actual state so a full or read-only store does not silently stop collecting fresh history.</p></details></li>
+<li id="skill-3-2-2">A statement ran with two plans yesterday. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=6382s">Watch 1:46:22</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=6408s">Continue at 1:46:48</a><details><summary>Check your answer</summary><p>Compare plan-specific runtime statistics over equivalent intervals and weight by execution count. Examine parameter distribution and workload before forcing a previously successful plan.</p></details></li>
+<li id="skill-3-2-3">Sessions wait on a lock while CPU stays low. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=6492s">Watch 1:48:12</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=6510s">Continue at 1:48:30</a><details><summary>Check your answer</summary><p>Find the blocking chain and lead blocker, its transaction age, isolation level and application owner. Correct transaction scope and assess rollback impact before terminating anything.</p></details></li>
+<li id="skill-3-2-4">Which evidence differentiates a current wait from a long-term average? <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=6441s">Watch 1:47:21</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=6470s">Continue at 1:47:50</a><details><summary>Check your answer</summary><p>Sample appropriate request and wait DMVs, record the observation time and possible resets, and compare deltas over equal intervals.</p></details></li>
+<li id="skill-3-2-5">A missing-index suggestion promises a large read saving. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=6764s">Watch 1:52:44</a><details><summary>Check your answer</summary><p>Inspect overlapping indexes, key order, includes, storage and write costs. Benchmark the query and affected write workload with representative data.</p></details></li>
+<li id="skill-3-2-6">A date filter applies a function to every indexed timestamp. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=6810s">Watch 1:53:30</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=6865s">Continue at 1:54:25</a><details><summary>Check your answer</summary><p>Test a half-open date range on the base column with matching data types. Compare correctness, logical reads and the actual plan.</p></details></li>
+<li id="skill-3-2-7">An estimated 10 rows becomes 400,000 rows before a join. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=6886s">Watch 1:54:46</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=6917s">Continue at 1:55:17</a><details><summary>Check your answer</summary><p>Compare actual and estimated rows and investigate statistics, skew or parameter sensitivity. Check join choice, spills and memory grant in context.</p></details></li>
+<li id="skill-3-2-8">An Intelligent Insights diagnosis points to a plan change. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=6943s">Watch 1:55:43</a><details><summary>Check your answer</summary><p>Correlate the diagnosis with Query Store, time of the deployment and resource metrics. Test whether the candidate improvement survives replay.</p></details></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-300#monitor-and-optimize-query-performance">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Compare two Query Store plans under the same workload mix</h2>
+<p>Save the script as plans.py and run python3 plans.py. The fixture contains execution counts and mean durations in microseconds, labeled by request class using application telemetry. Predict which part of the observed slowdown will remain if both plans receive the original workload mix.</p>
+<pre><code># query ID, plan ID, request class, executions, average duration (microseconds)
+samples = [
+    (42, 17, &quot;lookup&quot;, 80, 10000), (42, 17, &quot;report&quot;, 20, 30000),
+    (42, 32, &quot;lookup&quot;, 20, 12000), (42, 32, &quot;report&quot;, 80, 32000),
+    (99, 46, &quot;report&quot;, 90, 90000),
+]
+reference_mix = {&quot;lookup&quot;: 0.8, &quot;report&quot;: 0.2}
+
+for plan in (17, 32):
+    rows = [r for r in samples if r[0] == 42 and r[1] == plan]
+    count = sum(r[3] for r in rows)
+    observed = sum(r[3] * r[4] for r in rows) / count / 1000
+    by_class = {}
+    for kind in reference_mix:
+        members = [r for r in rows if r[2] == kind]
+        by_class[kind] = sum(r[3] * r[4] for r in members) / sum(r[3] for r in members)
+    matched = sum(reference_mix[kind] * mean for kind, mean in by_class.items()) / 1000
+    print(f&quot;plan {plan}: {count} executions, observed {observed:.1f} ms, matched {matched:.1f} ms&quot;)</code></pre>
+<details><summary>Check the result</summary><pre>plan 17: 100 executions, observed 14.0 ms, matched 14.0 ms
+plan 32: 100 executions, observed 28.0 ms, matched 16.0 ms</pre><p>The raw average doubles because the second interval serves more reports and each class gets slower. At the original mix the change is 2 ms. Compare plan shapes, reads and waits on representative parameters before choosing a remediation. Change the reference mix to 20% lookups and 80% reports, then explain why the matched difference stays at 2 ms.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/monitoring-signals">Choose a signal and route an alert</a></p>

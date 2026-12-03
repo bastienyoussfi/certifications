@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What property makes a retried write to a custom external sink safe?",
+    "o": [
+      "Append output mode",
+      "Update output mode",
+      "Durable checkpoint",
+      "Idempotent sink commit"
+    ],
+    "a": 3,
+    "e": "Idempotent sink commit. Make replay of a logical batch or business key safe, for example by recording the committed batch ID transactionally with its output. Check source and sink guarantees together.",
+    "domain": "streaming",
+    "task": "5.1"
+  },
+  {
+    "q": "Which artifact records a streaming query’s progress across restarts?",
+    "o": [
+      "Durable checkpoint",
+      "Update output mode",
+      "Complete output mode",
+      "Append output mode"
+    ],
+    "a": 0,
+    "e": "Durable checkpoint. Give each query its own persistent checkpoint for offsets, progress and state. Keep compatible configuration when restarting the same query.",
+    "domain": "streaming",
+    "task": "5.1"
+  },
+  {
+    "q": "Which mode emits the changed supported result rows from the latest trigger?",
+    "o": [
+      "Append output mode",
+      "Complete output mode",
+      "Idempotent sink commit",
+      "Update output mode"
+    ],
+    "a": 3,
+    "e": "Update output mode. Emit result rows changed since the prior trigger for supported queries and sinks. The consumer must interpret updates accordingly.",
+    "domain": "streaming",
+    "task": "5.1"
+  }
+]

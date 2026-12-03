@@ -1,0 +1,20 @@
+<h2 id="task-1-12">Isolate workloads and routing tables</h2>
+<p>The VRF lesson shows how a single router maintains separate routing tables.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A router serves two tenants. Both use 10.0.0.0/24, and neither may use the other tenant’s routes. Can both prefixes coexist on one router?</p>
+<details><summary>Check your reasoning</summary><p>Assign interfaces to different VRFs and install routes in the appropriate forwarding tables. The same prefix can then resolve differently per tenant. Inter-VRF connectivity requires an explicit design.</p></details>
+<p><a href="https://www.youtube.com/watch?v=Ge4644KUvh4&amp;t=168s">Jeremy’s IT Lab · 2:48</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/110">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>VRF</dt><dd>Provides separate Layer 3 routing and forwarding contexts on one device.</dd>
+<dt>Hypervisor</dt><dd>Virtualizes hardware so guest operating systems can run separately on one host.</dd>
+<dt>Container</dt><dd>Isolates application processes while sharing the host kernel.</dd>
+<dt>Virtual switch</dt><dd>Connects virtual NICs within a virtualization host and may connect to a physical uplink.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-12-1">Assign an overlapping /24 to two distinct VRFs, name an ingress interface in each, and identify which routing table each lookup uses.</li>
+<li id="skill-1-12-2">Sketch where the kernel lives for two VMs versus two containers. Trace traffic between two virtual NICs through a virtual switch.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=2">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/modern-network-design">Separate centralized decisions from packet forwarding</a></p>

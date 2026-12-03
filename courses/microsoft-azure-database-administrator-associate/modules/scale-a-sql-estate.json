@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What helps noncoincident peaks across many tenant databases?",
+    "o": [
+      "Elastic pool",
+      "VM and disk limits",
+      "Partition function and scheme",
+      "Data compression"
+    ],
+    "a": 0,
+    "e": "Elastic pool. Share provisioned capacity across compatible SQL databases with variable demand. Size for aggregate peaks and individual caps.",
+    "domain": "resources",
+    "task": "1.2"
+  },
+  {
+    "q": "What implements range boundaries for one large SQL table?",
+    "o": [
+      "Data compression",
+      "Partition function and scheme",
+      "Elastic pool",
+      "VM and disk limits"
+    ],
+    "a": 1,
+    "e": "Partition function and scheme. Map key ranges to partitions and place an aligned table or index on the scheme. Match the query filter and lifecycle to the chosen key.",
+    "domain": "resources",
+    "task": "1.2"
+  },
+  {
+    "q": "Which optimization directly trades processing for reduced page storage?",
+    "o": [
+      "VM and disk limits",
+      "Elastic pool",
+      "Partition function and scheme",
+      "Data compression"
+    ],
+    "a": 3,
+    "e": "Data compression. Try a suitable row or page setting against real data distribution. Measure CPU, I/O and write costs as well as storage saved.",
+    "domain": "resources",
+    "task": "1.2"
+  }
+]

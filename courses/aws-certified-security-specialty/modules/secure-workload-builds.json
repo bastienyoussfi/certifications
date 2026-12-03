@@ -1,0 +1,43 @@
+[
+  {
+    "q": "An ECS task can pull its image but application code cannot read a required queue. Which permission boundary should be inspected first?",
+    "o": [
+      "The build role’s permission to push the image",
+      "The task role’s permission on the queue",
+      "The task execution role’s permission to pull ECR images",
+      "The infrastructure pipeline’s permission to register task definitions"
+    ],
+    "a": 1,
+    "e": "The task role supplies credentials to the application. Successful image retrieval verifies a different operation and identity.",
+    "domain": "infrastructure",
+    "task": "3.2"
+  },
+  {
+    "q": "Which service can reassess supported ECR images when vulnerability intelligence changes?",
+    "o": [
+      "Systems Manager Patch Manager",
+      "Task role",
+      "EC2 Image Builder",
+      "Amazon Inspector",
+      "Bedrock Guardrails"
+    ],
+    "a": 3,
+    "e": "Amazon Inspector. Assesses supported compute and container resources for known vulnerabilities. Findings identify affected resources for remediation.",
+    "domain": "infrastructure",
+    "task": "3.2"
+  },
+  {
+    "q": "Which ECS role should allow application code to read an approved queue?",
+    "o": [
+      "EC2 Image Builder",
+      "Bedrock Guardrails",
+      "Task role",
+      "Systems Manager Patch Manager",
+      "Amazon Inspector"
+    ],
+    "a": 2,
+    "e": "Task role. Supplies credentials for application code running in an ECS task. Limit it to the application’s resource needs.",
+    "domain": "infrastructure",
+    "task": "3.2"
+  }
+]

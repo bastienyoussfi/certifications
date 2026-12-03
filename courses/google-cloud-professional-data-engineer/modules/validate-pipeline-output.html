@@ -1,0 +1,25 @@
+<h2 id="task-1-2">Make a clean delivery reproducible</h2>
+<p>Write the acceptance rule as a query whose output you can predict. For invoices of 12, 12 and 9 with the first two sharing an ID, determine whether the contract means two unique invoices worth 21 or three valid lines worth 33. A DISTINCT over amounts would silently discard legitimate equal-priced purchases.</p>
+<h3>In the recording</h3>
+<p>Review Gemini-generated cleaning SQL, then remove duplicate rows, reconcile date formats and reject invalid trip distances.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An hourly delivery arrives with two date formats and a repeated invoice. A generated SQL query drops invalid rows. The daily total looks reasonable. Is that enough to release it?</p>
+<details><summary>Check your reasoning</summary><p>Retain the source batch, parse dates explicitly and reconcile counts and amounts against the source. Route rejected rows with a reason. Repeat the transformation on a known fixture and publish only after validation succeeds.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FDkIgFUi1y8&amp;t=1013s">Cert Espresso · 16:53</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Quality gate</dt><dd>Check types, keys, ranges and reconciled totals against explicit acceptance criteria before promoting a batch.</dd>
+<dt>Quarantine</dt><dd>Keep the original invalid payload, batch identifier and rejection reason so the producer can correct it and the operator can replay it.</dd>
+<dt>Atomic publish</dt><dd>Stage a complete replacement and commit a validated result as a unit so readers see one coherent version.</dd>
+<dt>Recovery rehearsal</dt><dd>Restore a checkpoint and replay known inputs. Measure both the loss window and time to return to service.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-2-1">Compare generated cleaning SQL against hand-calculated cases.</li>
+<li id="skill-1-2-2">Alert on missed completion and failed dependencies.</li>
+<li id="skill-1-2-3">Restore one batch from retained input.</li>
+<li id="skill-1-2-4">Choose a commit boundary for related changes.</li>
+<li id="skill-1-2-5">Validate uniqueness, monetary totals and rejection counts.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf#page=1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-data-practitioner/modules/prepare-incoming-data">Move and clean source data under real transfer constraints</a></p>

@@ -1,0 +1,57 @@
+<h2 id="task-2-2">Reconstruct and hand off a cross-product incident</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A Friday handoff says “three users compromised” because three alerts share a display name. One alert concerns an on-premises identity, one an endpoint and one a cloud sign-in. What can the incoming shift establish?</p>
+<details><summary>Check your reasoning</summary><p>Make one row per observation. Record its original timestamp, source, stable account and device identifiers, and what the source actually observed. Check identity mappings where directories differ. Correlate only supported links. Record unresolved relationships as tasks with owners, due dates and supporting evidence. Set case priority and the applicable SLA so the incoming shift can see which work is overdue.</p></details>
+<p><a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=4131s">Watch the source lesson at 1:08:51</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Defender for Identity evidence</dt><dd>Inspect on-premises identity and directory telemetry and its associated accounts and machines. Correlate with independent endpoint or cloud evidence.</dd>
+<dt>Incident record</dt><dd>Group related alerts and entities, assign a responder, maintain classification and document resolution. Preserve component alert identities.</dd>
+<dt>Security case</dt><dd>Organize several incidents, artifacts, assignments and investigation notes across a prolonged response.</dd>
+<dt>Evidence-grounded Copilot review</dt><dd>Validate an assistant’s summary and any triage-agent verdict against the underlying evidence. Record uncertainty before taking consequential action.</dd>
+<dt>Entity timeline correlation</dt><dd>Align timestamps, stable identities and sources. Separate observed activity from a plausible relationship inferred solely from co-occurrence.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Use an embedded Copilot summary to navigate the incident. Open its cited evidence and confirm counts, chronology and actions. If the triage agent and an analyst disagree, document the discrepancy and the evidence used for the final disposition.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-2-1">An on-premises identity sensor reports an account anomaly. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=4131s">Watch 1:08:51</a><details><summary>Check your answer</summary><p>Pivot in Defender for Identity to the stable account ID, device and time window. Check domain activity and related alerts in Defender XDR.</p></details></li>
+<li id="skill-2-2-2">A Sentinel incident contains several alerts from different sources. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=4220s">Watch 1:10:20</a><details><summary>Check your answer</summary><p>Assign an owner, inspect the alert entities and chronology, add evidence and document the classification when resolving the incident.</p></details></li>
+<li id="skill-2-2-3">An embedded Copilot summary includes an unsupported claim. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=3489s">Watch 58:09</a> · <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=3505s">Continue at 58:25</a><details><summary>Check your answer</summary><p>Compare cited evidence with the actual events, record where the summary is uncertain, and validate a triage agent verdict before using it for a response decision.</p></details></li>
+<li id="skill-2-2-4">Two alerts may belong to one multi-stage incident. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=3288s">Watch 54:48</a> · <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=3338s">Continue at 55:38</a> · <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=3350s">Continue at 55:50</a><details><summary>Check your answer</summary><p>Correlate stable account and device identifiers, timestamps and supporting artifacts. Distinguish an observed relationship from a possible next step inferred from a graph.</p></details></li>
+<li id="skill-2-2-5">An investigation spans multiple incidents and teams. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=3410s">Watch 56:50</a><details><summary>Check your answer</summary><p>Use a case to group relevant incidents, artifacts, assignments and investigation notes. Preserve each incident’s identifiers and individual disposition during handoff.</p></details></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200#respond-to-alerts-and-incidents-in-microsoft-defender-xdr">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Reconstruct an incident from four evidence sources</h2>
+<p>Use Python 3 to investigate an offline case export. All records are fictional. Incident I-42 concerns account U17 and device K03. Predict the order of supported observations, decide which same-name alert belongs elsewhere, and identify the gap between a requested action and a completed one. Save the script as lab.py and run python lab.py.</p>
+<pre><code>from datetime import datetime
+
+# Event ID, source time with offset, workload, account ID, device ID, observation
+events = [
+    (&quot;E4&quot;, &quot;2026-10-22T10:16:00+02:00&quot;, &quot;Action center&quot;, &quot;U17&quot;, &quot;K03&quot;, &quot;isolation requested&quot;),
+    (&quot;E3&quot;, &quot;2026-10-22T08:12:00+00:00&quot;, &quot;Endpoint&quot;, &quot;U17&quot;, &quot;K03&quot;, &quot;file observed&quot;),
+    (&quot;E1&quot;, &quot;2026-10-22T10:04:00+02:00&quot;, &quot;Office 365&quot;, &quot;U17&quot;, &quot;&quot;, &quot;message delivered&quot;),
+    (&quot;E2&quot;, &quot;2026-10-22T08:09:00+00:00&quot;, &quot;Entra&quot;, &quot;U17&quot;, &quot;K03&quot;, &quot;sign-in recorded&quot;),
+    (&quot;E9&quot;, &quot;2026-10-22T08:10:00+00:00&quot;, &quot;Entra&quot;, &quot;U71&quot;, &quot;K80&quot;, &quot;sign-in recorded&quot;),
+    (&quot;E3&quot;, &quot;2026-10-22T08:12:00+00:00&quot;, &quot;Endpoint&quot;, &quot;U17&quot;, &quot;K03&quot;, &quot;file observed&quot;),
+]
+names = {&quot;U17&quot;: &quot;Alex Chen&quot;, &quot;U71&quot;: &quot;Alex Chen&quot;}
+case = {}
+for item in events:
+    event_id, when, source, account, device, observation = item
+    if account != &quot;U17&quot; or (device and device != &quot;K03&quot;):
+        continue
+    # In this export the source plus event ID uniquely identifies a record.
+    case[source, event_id] = (datetime.fromisoformat(when), event_id, observation)
+for _, event_id, observation in sorted(case.values()):
+    print(event_id, observation)
+print(&quot;same display name:&quot;, names[&quot;U17&quot;] == names[&quot;U71&quot;])
+complete = any(row[2] == &quot;isolation completed&quot; for row in case.values())
+print(&quot;isolation completion observed:&quot;, complete)</code></pre>
+<details><summary>Check the result</summary><pre>E1 message delivered
+E2 sign-in recorded
+E3 file observed
+E4 isolation requested
+same display name: True
+isolation completion observed: False</pre><p>The repeated E3 is a second export of the same source record. E9 belongs to another identity and device. The UTC-normalized sequence establishes order; it cannot establish that the message caused the later file observation. Add an E5 completion for K03 occurring after E4 and rerun. The completion finding should change while the initial observations remain.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-security-compliance-and-identity-fundamentals/modules/correlate-defender-signals">Correlate signals across Microsoft Defender services</a></p>

@@ -1,0 +1,24 @@
+<h2 id="task-3-2">Follow a private record through the AI system</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A customer asks for deletion. The primary record disappears, yet a support assistant still retrieves a paragraph and its trace stores the full request. What should the owner inventory?</p>
+<details><summary>Check your reasoning</summary><p>Follow the identifier through chunks, vectors, caches, session history, traces and backups under the retention policy. Restrict access during processing and verify removal from the serving path. Redact unnecessary fields before they can enter prompts or logs.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=15760s">Watch the source lesson at 4:22:40</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Use private network access and narrow roles</dt><dd>Use supported VPC endpoints and scoped permissions for the runtime, data stores and encryption keys. Evaluate network and identity controls separately.</dd>
+<dt>Redact before inference and logging</dt><dd>Identify and mask unnecessary sensitive fields before sending content to the model or recording diagnostics.</dd>
+<dt>Propagate erasure to derived stores</dt><dd>Track where records were copied or embedded; remove or invalidate derivatives and test that retrieval no longer serves them.</dd>
+<dt>Use scoped pseudonyms</dt><dd>Replace identifiers with tokens where linkage is needed. Protect the mapping separately, restrict reidentification and set a retention limit.</dd>
+</dl>
+<h3>Verify a deletion</h3>
+<p>If record X exists in the source, two indexed chunks and a session cache, deleting only the source leaves three live derivatives to inspect. Use a scoped query and cache test after invalidation. Treat backup expiry and restoration procedures explicitly in the owner&#x27;s record.</p>
+<h3>Apply it on AWS</h3>
+<p>An interface VPC endpoint for the Bedrock runtime provides a private path. Check its endpoint policy alongside IAM permissions. Scope KMS key use for encrypted sources and configure log destinations and retention independently. Private networking alone leaves access and content minimization decisions open.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-2-1">Map private endpoints, role scopes, encryption keys and log access for each service. Test access from an unrelated principal. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=15760s">Watch 4:22:40</a></li>
+<li id="skill-3-2-2">Mask unneeded personal fields before model invocation and telemetry. Inspect a sample trace to confirm masking happens early enough. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=16160s">Watch 4:29:20</a></li>
+<li id="skill-3-2-3">Trace an erasure request through documents, chunks, indexes, caches and sessions. Record verification and the applicable backup retention treatment. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=16400s">Watch 4:33:20</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain3.html">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-ai-practitioner/modules/protecting-ai-data">Protect the data path and validate model outputs</a></p>

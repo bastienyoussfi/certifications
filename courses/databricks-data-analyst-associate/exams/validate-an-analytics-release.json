@@ -1,0 +1,587 @@
+[
+  {
+    "q": "Which decision should reflect whether the user needs a time trend, a category comparison or a distribution?",
+    "o": [
+      "Visual encoding",
+      "Published sharing configuration",
+      "SQL alert",
+      "Dashboard refresh schedule"
+    ],
+    "a": 0,
+    "e": "Visual encoding. Choose a chart based on the comparison, trend or distribution question and label units and population clearly.",
+    "domain": "dashboards",
+    "task": "6.2"
+  },
+  {
+    "q": "A LIMIT without ordering changes which stations appear on refresh. Which correction addresses the ranking requirement?",
+    "o": [
+      "UNION ALL",
+      "Managed CTAS",
+      "Delta time travel",
+      "Deterministic top-N ordering"
+    ],
+    "a": 3,
+    "e": "Deterministic top-N ordering. Sort by the business metric and a stable tie breaker before applying LIMIT. Use a defined period and grouping grain.",
+    "domain": "queries",
+    "task": "4.2"
+  },
+  {
+    "q": "A team needs to retry a failed step in a scheduled multi-task analytics workflow. Which capability fits?",
+    "o": [
+      "Metric view",
+      "Lakebase",
+      "Lakeflow Jobs",
+      "Databricks Marketplace"
+    ],
+    "a": 2,
+    "e": "Lakeflow Jobs. Orchestrate dependent tasks, schedules and run outcomes. Keep orchestration separate from storage and business metric definitions.",
+    "domain": "platform",
+    "task": "1.1"
+  },
+  {
+    "q": "A supervisor can open a dashboard under viewer credentials and use the warehouse, yet querying its governed view fails. Which privileges are relevant?",
+    "o": [
+      "USE CATALOG, USE SCHEMA and the required object access",
+      "Only permission to edit dashboard widgets",
+      "A new share link with the same credential mode",
+      "Ownership of every catalog"
+    ],
+    "a": 0,
+    "e": "Workspace access, warehouse access and data privileges are checked at different boundaries. Use the least privileges needed for the view.",
+    "domain": "security",
+    "task": "9.1"
+  },
+  {
+    "q": "A team renames a column and changes the definition of active rider. What should be refreshed and rerun before broader Genie distribution?",
+    "o": [
+      "Only the comments on previous benchmark runs",
+      "Only the warehouse’s auto-stop interval",
+      "Metadata, business instructions and vetted SQL, followed by representative benchmarks",
+      "Only the access list for the authoring workspace"
+    ],
+    "a": 2,
+    "e": "The change affects schema and semantics. Update the agent’s evidence and evaluate both known and edge cases.",
+    "domain": "genie",
+    "task": "7.1"
+  },
+  {
+    "q": "Which capability specifically addresses automatically choosing an eligible table’s clustering keys from observed use?",
+    "o": [
+      "Semantic reconciliation",
+      "Automatic liquid clustering",
+      "Predictive optimization",
+      "Cached result reuse"
+    ],
+    "a": 1,
+    "e": "Automatic liquid clustering. Consider automatic clustering for supported tables and workloads with evolving filters. Validate with representative scan metrics.",
+    "domain": "analysis",
+    "task": "5.2"
+  },
+  {
+    "q": "Which capability arranges visualizations, text and images across multiple dashboard views?",
+    "o": [
+      "Dashboard dataset",
+      "Typed query parameter",
+      "Page and widget layout",
+      "Editor or notebook visualization"
+    ],
+    "a": 2,
+    "e": "Page and widget layout. Use pages to organize separate audience questions and widgets to communicate metrics, context or detail.",
+    "domain": "dashboards",
+    "task": "6.1"
+  },
+  {
+    "q": "A team must verify the ownership and endorsement of the data product before querying it. Which workflow fits?",
+    "o": [
+      "External lineage",
+      "Certified dataset discovery",
+      "Governed tags",
+      "Validated conversion"
+    ],
+    "a": 1,
+    "e": "Certified dataset discovery. Inspect endorsement, owner, context and freshness in Catalog Explorer. Confirm that the certified asset covers the required grain and time.",
+    "domain": "manage",
+    "task": "2.1"
+  },
+  {
+    "q": "A one-time uploaded CSV contains identifiers 001 and 01. Which validation avoids a destructive inference?",
+    "o": [
+      "Verify the identifier remains a string and both distinct values survive import",
+      "Replace all identifiers with the row count",
+      "Convert both to integer immediately",
+      "Drop rows whose ID starts with zero"
+    ],
+    "a": 0,
+    "e": "Numeric inference can collapse distinct identifiers. Preserve their lexical form and validate values after import.",
+    "domain": "ingest",
+    "task": "3.1"
+  },
+  {
+    "q": "Which input approach avoids building a filter by concatenating a user’s text into a SQL statement?",
+    "o": [
+      "Dashboard dataset",
+      "Editor or notebook visualization",
+      "Typed query parameter",
+      "Page and widget layout"
+    ],
+    "a": 2,
+    "e": "Typed query parameter. Bind a defined value to the dataset query and connect controls to the intended parameter. Test range and empty-result behavior.",
+    "domain": "dashboards",
+    "task": "6.1"
+  },
+  {
+    "q": "Which feature can represent an external data-processing dependency that native lineage cannot infer automatically?",
+    "o": [
+      "Certified dataset discovery",
+      "Validated conversion",
+      "Governed tags",
+      "External lineage"
+    ],
+    "a": 3,
+    "e": "External lineage. Represent supported dependencies involving assets outside automatically captured platform lineage. Use it to assess downstream impact.",
+    "domain": "manage",
+    "task": "2.1"
+  },
+  {
+    "q": "A data integration team prioritizes historized source relationships before building report marts. Which model should it consider?",
+    "o": [
+      "Medallion architecture",
+      "Snowflake schema",
+      "Data vault",
+      "Star schema"
+    ],
+    "a": 2,
+    "e": "Data vault. Represent business keys in hubs, relationships in links and descriptive history in satellites when integration and traceability matter.",
+    "domain": "model",
+    "task": "8.1"
+  },
+  {
+    "q": "Which resource supplies execution capacity for a BI tool issuing Databricks SQL queries?",
+    "o": [
+      "SQL warehouse",
+      "Lakehouse Federation",
+      "Dynamic view",
+      "Materialized view"
+    ],
+    "a": 0,
+    "e": "SQL warehouse. Execute SQL on a selected compute resource and distinguish startup, queue and operator time. Data and object permissions still apply.",
+    "domain": "queries",
+    "task": "4.1"
+  },
+  {
+    "q": "Which reusable dashboard component provides rows and fields to visualizations?",
+    "o": [
+      "Typed query parameter",
+      "Dashboard dataset",
+      "Editor or notebook visualization",
+      "Page and widget layout"
+    ],
+    "a": 1,
+    "e": "Dashboard dataset. Define the rows and columns feeding one or more widgets. Establish the data grain and freshness before choosing chart encodings.",
+    "domain": "dashboards",
+    "task": "6.1"
+  },
+  {
+    "q": "What capability could accelerate eligible scans and aggregations once input and cache conditions are controlled?",
+    "o": [
+      "Delta table history",
+      "Query profile",
+      "Photon",
+      "Query history"
+    ],
+    "a": 2,
+    "e": "Photon. Use eligible vectorized native execution for supported SQL operators. Inspect operator eligibility and compare like-for-like runs.",
+    "domain": "analysis",
+    "task": "5.1"
+  },
+  {
+    "q": "An embedded dashboard must be available to a specified user group. What should the author test with that group’s effective identity?",
+    "o": [
+      "SQL alert",
+      "Dashboard refresh schedule",
+      "Visual encoding",
+      "Published sharing configuration"
+    ],
+    "a": 3,
+    "e": "Published sharing configuration. Evaluate audience, credentials and effective permissions for the actual published or embedded entry point. Test a representative viewer.",
+    "domain": "dashboards",
+    "task": "6.2"
+  },
+  {
+    "q": "A SQL alert fires when cancellations exceed 10. The next values are 9, 10 and 11. Which value satisfies the condition?",
+    "o": [
+      "9 only",
+      "10 and 11",
+      "11 only",
+      "All three"
+    ],
+    "a": 2,
+    "e": "Exceeds is a strict greater-than condition. Equality to 10 does not satisfy it.",
+    "domain": "dashboards",
+    "task": "6.2"
+  },
+  {
+    "q": "What helps prevent several incompatible spellings of a classification value when labeling governed assets?",
+    "o": [
+      "External lineage",
+      "Governed tags",
+      "Validated conversion",
+      "Certified dataset discovery"
+    ],
+    "a": 1,
+    "e": "Governed tags. Apply a defined tag and allowed values under appropriate tag permissions to classify a governed object consistently.",
+    "domain": "manage",
+    "task": "2.1"
+  },
+  {
+    "q": "Which setup step selects the governed data and warehouse appropriate to the agent’s business domain?",
+    "o": [
+      "Distribution and access settings",
+      "Trusted SQL asset",
+      "Known-answer benchmark",
+      "Curated source set"
+    ],
+    "a": 3,
+    "e": "Curated source set. Limit inputs to documented, relevant governed assets at a known grain. Exclude ambiguous obsolete definitions and configure appropriate compute.",
+    "domain": "genie",
+    "task": "7.1"
+  },
+  {
+    "q": "A business total changed after a write. Which source supplies the operation and commit time to investigate?",
+    "o": [
+      "Delta table history",
+      "Query history",
+      "Photon",
+      "Query profile"
+    ],
+    "a": 0,
+    "e": "Delta table history. Inspect commit metadata, versions, operation types and times. Use retained snapshots to validate when a result changed.",
+    "domain": "analysis",
+    "task": "5.1"
+  },
+  {
+    "q": "What test can detect that syntactically valid generated SQL returns gross revenue rather than net?",
+    "o": [
+      "Curated source set",
+      "Distribution and access settings",
+      "Business instructions",
+      "Known-answer benchmark"
+    ],
+    "a": 3,
+    "e": "Known-answer benchmark. Evaluate actual answers against reference outputs across representative and difficult cases. Re-run after changing sources, instructions or metadata.",
+    "domain": "genie",
+    "task": "7.1"
+  },
+  {
+    "q": "A steward wants to assess which external BI dashboard depends on a column before changing it. Which evidence should they inspect?",
+    "o": [
+      "Table-level grants alone",
+      "Native and registered external lineage relationships",
+      "Only the warehouse’s recent statement count",
+      "Only commit timestamps in Delta history"
+    ],
+    "a": 1,
+    "e": "Lineage identifies upstream and downstream dependencies, including supported external relationships where recorded.",
+    "domain": "manage",
+    "task": "2.1"
+  },
+  {
+    "q": "What must be validated before distributing a Genie agent through an embedded app to a new audience?",
+    "o": [
+      "Business instructions",
+      "Curated source set",
+      "Trusted SQL asset",
+      "Distribution and access settings"
+    ],
+    "a": 3,
+    "e": "Distribution and access settings. Grant only required space, data and compute privileges and test the destination interface as an authorized viewer.",
+    "domain": "genie",
+    "task": "7.1"
+  },
+  {
+    "q": "Which object stores a derived SQL result whose age depends on refresh?",
+    "o": [
+      "Dynamic view",
+      "Genie Code review",
+      "Lakehouse Federation",
+      "Materialized view"
+    ],
+    "a": 3,
+    "e": "Materialized view. Maintain stored results of a defined query under a refresh policy. Check acceptable freshness and supported refresh behavior.",
+    "domain": "queries",
+    "task": "4.1"
+  },
+  {
+    "q": "A partner has offered a listed data product under defined terms. Which experience supports evaluating that listing?",
+    "o": [
+      "Metric view",
+      "Lakeflow Jobs",
+      "Lakebase",
+      "Databricks Marketplace"
+    ],
+    "a": 3,
+    "e": "Databricks Marketplace. Discover provider listings, evaluate their access terms and request or obtain eligible data products.",
+    "domain": "platform",
+    "task": "1.1"
+  },
+  {
+    "q": "Which object defines reusable analytical measures and dimensions for different reporting teams?",
+    "o": [
+      "Lakebase",
+      "Metric view",
+      "Lakeflow Jobs",
+      "Unity Catalog"
+    ],
+    "a": 1,
+    "e": "Metric view. Publish business measures and dimensions once so multiple analytical consumers can use consistent definitions.",
+    "domain": "platform",
+    "task": "1.1"
+  },
+  {
+    "q": "Which source helps distinguish an old warehouse startup delay from the current statement’s execution duration?",
+    "o": [
+      "Photon",
+      "Delta table history",
+      "Query history",
+      "Query profile"
+    ],
+    "a": 2,
+    "e": "Query history. Locate past statements and their parameters, execution status and available timing details. Separate queue and run effects.",
+    "domain": "analysis",
+    "task": "5.1"
+  },
+  {
+    "q": "An output must evaluate permissions for the requesting identity at query time. Which view type aligns most closely with this requirement?",
+    "o": [
+      "A copied spreadsheet",
+      "A materialized aggregate with publicly shared static rows",
+      "A cached notebook display",
+      "A dynamic view with access-aware conditions"
+    ],
+    "a": 3,
+    "e": "A dynamic view can apply identity-aware logic on read. Verify privileges at both view and base-data boundaries.",
+    "domain": "queries",
+    "task": "4.1"
+  },
+  {
+    "q": "An analyst needs to inspect dependencies and metadata for a governed view. Which platform component provides that context?",
+    "o": [
+      "Lakebase",
+      "Metric view",
+      "Lakeflow Jobs",
+      "Unity Catalog"
+    ],
+    "a": 3,
+    "e": "Unity Catalog. Use the governance layer for registered data assets, privileges, metadata, discovery and lineage. Inspect the fully qualified object name.",
+    "domain": "platform",
+    "task": "1.1"
+  },
+  {
+    "q": "Which component should explain that a canceled ride is excluded from a ridership metric?",
+    "o": [
+      "Curated source set",
+      "Known-answer benchmark",
+      "Distribution and access settings",
+      "Business instructions"
+    ],
+    "a": 3,
+    "e": "Business instructions. Define vocabulary, time conventions, join rules and exclusions. Ask the owner to resolve contradictory definitions.",
+    "domain": "genie",
+    "task": "7.1"
+  },
+  {
+    "q": "Which SQL pattern can create and populate a managed analytical table from a transformation query in one statement?",
+    "o": [
+      "Preaggregate and left join",
+      "Delta time travel",
+      "Managed CTAS",
+      "UNION ALL"
+    ],
+    "a": 2,
+    "e": "Managed CTAS. Use CREATE TABLE AS SELECT with a suitable managed destination to persist a governed result from compatible sources. Consider independent lifecycle when choosing external storage.",
+    "domain": "queries",
+    "task": "4.2"
+  },
+  {
+    "q": "A certified dataset is visible in discovery but SELECT fails. What does certification establish?",
+    "o": [
+      "An endorsement that remains separate from the viewer’s effective access",
+      "Every workspace user may query the underlying data",
+      "The object is necessarily the newest in every catalog",
+      "The table cannot have upstream dependencies"
+    ],
+    "a": 0,
+    "e": "Endorsement helps users choose a trusted asset. Query access still requires the applicable privileges and compute.",
+    "domain": "platform",
+    "task": "1.1"
+  },
+  {
+    "q": "Which design can show a restricted phone value to ordinary readers while preserving controlled access for authorized staff?",
+    "o": [
+      "Three-part object name",
+      "Unity Catalog privileges",
+      "Protected projection or mask",
+      "Group ownership"
+    ],
+    "a": 2,
+    "e": "Protected projection or mask. Expose approved fields or masked values to the intended audience while restricting access to the underlying sensitive data.",
+    "domain": "security",
+    "task": "9.1"
+  },
+  {
+    "q": "Which workflow allows a user to review inferred file columns during a manual local-file import?",
+    "o": [
+      "Delta Sharing",
+      "Lakeflow Connect",
+      "Auto Loader",
+      "Workspace file upload"
+    ],
+    "a": 3,
+    "e": "Workspace file upload. Import a small user-provided file through the workspace interface, inspect types and confirm catalog and schema before creation.",
+    "domain": "ingest",
+    "task": "3.1"
+  },
+  {
+    "q": "Sales have values 500, 500 and 800 cents. What happens if an analyst uses SUM(DISTINCT cents) to fix a join problem?",
+    "o": [
+      "It incorrectly returns 1,300 by collapsing unrelated equal-valued sales",
+      "It correctly returns 1,800",
+      "It always returns zero",
+      "It necessarily raises a SQL syntax error"
+    ],
+    "a": 0,
+    "e": "DISTINCT acts on the numeric value, not the sale identity. Fix the join grain to preserve both 500-cent sales.",
+    "domain": "queries",
+    "task": "4.2"
+  },
+  {
+    "q": "Where can an analyst prototype a chart alongside a query and check its aggregations before release?",
+    "o": [
+      "Editor or notebook visualization",
+      "Dashboard dataset",
+      "Typed query parameter",
+      "Page and widget layout"
+    ],
+    "a": 0,
+    "e": "Editor or notebook visualization. Use an exploratory chart on a verified result set to check units, categories and trend before publishing a dashboard.",
+    "domain": "dashboards",
+    "task": "6.1"
+  },
+  {
+    "q": "The same statement took 1 second from result cache and 35 seconds on a cold warehouse. What can be concluded?",
+    "o": [
+      "The runs differ in cache and potentially compute state, so they do not isolate scan performance",
+      "Clustering improved scan speed by 35 times",
+      "The data model is definitely incorrect",
+      "Photon is disabled on both runs"
+    ],
+    "a": 0,
+    "e": "A physical tuning comparison needs equivalent input, cache state and compute conditions.",
+    "domain": "analysis",
+    "task": "5.2"
+  },
+  {
+    "q": "A report must include zero-refund sales without multiplying sale amounts. Which join design fits?",
+    "o": [
+      "Deterministic top-N ordering",
+      "Preaggregate and left join",
+      "Managed CTAS",
+      "Delta time travel"
+    ],
+    "a": 1,
+    "e": "Preaggregate and left join. Reduce many-side transactions to one row per business key and retain unmatched facts. Verify counts and sums at the declared grain.",
+    "domain": "queries",
+    "task": "4.2"
+  },
+  {
+    "q": "Which design organizes dimension hierarchies across multiple related lookup tables?",
+    "o": [
+      "Medallion architecture",
+      "Snowflake schema",
+      "Data vault",
+      "Star schema"
+    ],
+    "a": 1,
+    "e": "Snowflake schema. Normalize parts of a dimension hierarchy into related tables. Evaluate whether the reuse and consistency justify extra joins.",
+    "domain": "model",
+    "task": "8.1"
+  },
+  {
+    "q": "Which reference removes ambiguity when the current catalog or schema differs across users?",
+    "o": [
+      "Unity Catalog privileges",
+      "Group ownership",
+      "Protected projection or mask",
+      "Three-part object name"
+    ],
+    "a": 3,
+    "e": "Three-part object name. Qualify a table or view by catalog, schema and object so its identity remains stable across session defaults.",
+    "domain": "security",
+    "task": "9.1"
+  },
+  {
+    "q": "An analyst needs to show that a new SQL query preserves the intended business definition. Which check is decisive?",
+    "o": [
+      "Cached result reuse",
+      "Semantic reconciliation",
+      "Predictive optimization",
+      "Automatic liquid clustering"
+    ],
+    "a": 1,
+    "e": "Semantic reconciliation. Compare known reference results and intermediate grains. Correct joins, null rules or boundaries before changing performance settings.",
+    "domain": "analysis",
+    "task": "5.2"
+  },
+  {
+    "q": "Which grants provide data access after a team already has the required access to its dashboard and compute?",
+    "o": [
+      "Three-part object name",
+      "Unity Catalog privileges",
+      "Protected projection or mask",
+      "Group ownership"
+    ],
+    "a": 1,
+    "e": "Unity Catalog privileges. Check the necessary catalog, schema and object permissions for the executing identity. A workspace object grant alone may be insufficient.",
+    "domain": "security",
+    "task": "9.1"
+  },
+  {
+    "q": "Row counts are equal at two Delta versions but revenue changes. What comparison can identify the cause?",
+    "o": [
+      "The number of partitions at each version",
+      "Total bytes across all table files",
+      "Elapsed time for SELECT COUNT(*)",
+      "Amounts by stable sale ID at the two retained versions"
+    ],
+    "a": 3,
+    "e": "Equal counts can conceal updated values or substituted records. Compare the same business grain across retained snapshots.",
+    "domain": "analysis",
+    "task": "5.1"
+  },
+  {
+    "q": "Which capability makes remote relations available through a foreign catalog for a cross-system query?",
+    "o": [
+      "Materialized view",
+      "Dynamic view",
+      "Lakehouse Federation",
+      "Genie Code review"
+    ],
+    "a": 2,
+    "e": "Lakehouse Federation. Use an authorized connection and foreign catalog to query supported remote data alongside local tables. Inspect pushdown and transfer volume.",
+    "domain": "queries",
+    "task": "4.1"
+  },
+  {
+    "q": "A notebook user needs help explaining a SQL error and then wants to validate the proposed correction. Which workflow fits?",
+    "o": [
+      "Genie Code review",
+      "Materialized view",
+      "SQL warehouse",
+      "Lakehouse Federation"
+    ],
+    "a": 0,
+    "e": "Genie Code review. Use contextual assistance to draft or debug SQL and validate its grain, filters and permissions against known results before relying on it.",
+    "domain": "queries",
+    "task": "4.1"
+  }
+]

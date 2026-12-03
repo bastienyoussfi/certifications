@@ -1,0 +1,664 @@
+[
+  {
+    "q": "Which configuration sends matching Azure-originated requests to designated external DNS servers?",
+    "o": [
+      "Private DNS zone link",
+      "Public NS delegation",
+      "Outbound forwarding ruleset",
+      "Inbound resolver endpoint"
+    ],
+    "a": 2,
+    "e": "Outbound forwarding ruleset. Link a ruleset to the client VNet and use an outbound endpoint to forward selected suffixes to reachable target DNS servers.",
+    "domain": "core",
+    "task": "1.2"
+  },
+  {
+    "q": "The remote access design delegates credential validation to an existing RADIUS server. Which gateway setting should be selected?",
+    "o": [
+      "Microsoft Entra authentication",
+      "RADIUS authentication",
+      "Certificate authentication",
+      "VPN client profile"
+    ],
+    "a": 1,
+    "e": "RADIUS authentication. Forward authentication to the designated RADIUS infrastructure and ensure the gateway can reach it. Verify the shared configuration and authentication policy.",
+    "domain": "connectivity",
+    "task": "2.2"
+  },
+  {
+    "q": "A team changed a route and wants an immediate source-to-destination connectivity check. Which diagnostic fits?",
+    "o": [
+      "DDoS protection telemetry",
+      "Defender for Cloud posture evidence",
+      "Connection Monitor",
+      "Connection troubleshoot"
+    ],
+    "a": 3,
+    "e": "Connection troubleshoot. Run a point-in-time reachability diagnostic for a specified source, destination and port. Interpret it with routing and security evidence.",
+    "domain": "core",
+    "task": "1.4"
+  },
+  {
+    "q": "Two nominal tunnels both depend on one branch appliance. What change addresses the shared failure point?",
+    "o": [
+      "Independent tunnel paths",
+      "Virtual network gateway",
+      "Connection IPsec and IKE policy",
+      "Local network gateway"
+    ],
+    "a": 0,
+    "e": "Independent tunnel paths. Place gateway instances, public endpoints and branch devices so the required single failure does not remove every tunnel. Test under actual failover conditions.",
+    "domain": "connectivity",
+    "task": "2.1"
+  },
+  {
+    "q": "Which configuration controls which hub route tables learn a connection’s network prefixes?",
+    "o": [
+      "Hub gateway scale units",
+      "Secured virtual hub",
+      "Route propagation",
+      "Route table association"
+    ],
+    "a": 2,
+    "e": "Route propagation. Specify the route tables or labels that receive routes from a connection. Check where a newly advertised prefix is actually being installed.",
+    "domain": "connectivity",
+    "task": "2.4"
+  },
+  {
+    "q": "A new WAF policy is logging an ordinary checkout request in detection mode. Which two actions help prepare a controlled prevention rollout? Select two.",
+    "o": [
+      "Disable all managed rules permanently",
+      "Immediately exempt the whole application domain",
+      "Validate a narrowly scoped adjustment against legitimate and disallowed test cases",
+      "Identify the exact matching rule and request field"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Identify why the legitimate request matched. A focused exception and representative validation preserve other coverage before enforcement.",
+    "domain": "security",
+    "task": "5.3"
+  },
+  {
+    "q": "Which consumer-side resource receives a private IP corresponding to a supported PaaS subresource?",
+    "o": [
+      "Private Link Service",
+      "Connection approval",
+      "Private endpoint",
+      "Private DNS integration"
+    ],
+    "a": 2,
+    "e": "Private endpoint. Create a consumer-side interface with a private IP for a specific target and subresource, then verify its connection state and access path.",
+    "domain": "private",
+    "task": "4.1"
+  },
+  {
+    "q": "Which firewall rule type connects an external destination address and port to a private backend address and port?",
+    "o": [
+      "Application rule",
+      "Network rule",
+      "Firewall Policy inheritance",
+      "DNAT rule"
+    ],
+    "a": 3,
+    "e": "DNAT rule. Translate a firewall frontend destination to a designated private destination and port for published inbound traffic. Check resulting routing and security requirements.",
+    "domain": "security",
+    "task": "5.2"
+  },
+  {
+    "q": "A rule consistently detects a prohibited request category but the deployment is intentionally log-only. Which mode change enables enforcement?",
+    "o": [
+      "Policy association",
+      "Detection mode",
+      "Prevention mode",
+      "Scoped exclusion"
+    ],
+    "a": 2,
+    "e": "Prevention mode. Enforce applicable WAF rule actions on requests within the policy scope. Validate mode, rule action, priority and association before assuming a block.",
+    "domain": "security",
+    "task": "5.3"
+  },
+  {
+    "q": "An engineer needs to aggregate past network decisions by destination port. Which source should be enabled before the incident?",
+    "o": [
+      "Application security group",
+      "NSG rule priority",
+      "Virtual network flow logs",
+      "IP flow verify"
+    ],
+    "a": 2,
+    "e": "Virtual network flow logs. Collect flow-level evidence at supported scopes to storage and optionally analyze aggregated patterns. Interpret captured states and counters within their schema.",
+    "domain": "security",
+    "task": "5.1"
+  },
+  {
+    "q": "The organization can demonstrate ownership of a public block and needs Azure to advertise it. What should it plan?",
+    "o": [
+      "Dedicated service subnet",
+      "Custom IP address prefix",
+      "Public IP prefix",
+      "Subnet delegation"
+    ],
+    "a": 1,
+    "e": "Custom IP address prefix. Bring an owned public prefix through validation, provisioning and commissioning when the organization must advertise its own range using Azure.",
+    "domain": "core",
+    "task": "1.1"
+  },
+  {
+    "q": "Where should an operator look for mitigation status during a volumetric incident affecting a protected public IP?",
+    "o": [
+      "DDoS protection telemetry",
+      "Defender for Cloud posture evidence",
+      "Connection Monitor",
+      "Connection troubleshoot"
+    ],
+    "a": 0,
+    "e": "DDoS protection telemetry. Check protection scope, applicable public IP metrics and mitigation evidence to investigate a suspected traffic flood and its effect on availability.",
+    "domain": "core",
+    "task": "1.4"
+  },
+  {
+    "q": "Which configuration maps a designated inbound port to a particular backend instead of distributing a connection across the pool?",
+    "o": [
+      "Inbound NAT rule",
+      "Traffic Manager",
+      "Regional Load Balancer",
+      "Gateway Load Balancer"
+    ],
+    "a": 0,
+    "e": "Inbound NAT rule. Map a particular frontend port to a backend address and port for a specific service endpoint. Apply appropriate access controls.",
+    "domain": "delivery",
+    "task": "3.1"
+  },
+  {
+    "q": "A second spoke needs resolution for manually managed private records without registering its VMs. Which association should be configured?",
+    "o": [
+      "Outbound forwarding ruleset",
+      "Private DNS zone link",
+      "Inbound resolver endpoint",
+      "Public NS delegation"
+    ],
+    "a": 1,
+    "e": "Private DNS zone link. Make the private zone visible to the appropriate VNet. Enable registration only where automatic VM registrations are desired and supported.",
+    "domain": "core",
+    "task": "1.2"
+  },
+  {
+    "q": "Which subnet configuration is required before enforcing a VNet rule for an applicable service endpoint?",
+    "o": [
+      "Subnet service endpoint",
+      "Data-plane authorization",
+      "Resource network rule",
+      "Service endpoint policy"
+    ],
+    "a": 0,
+    "e": "Subnet service endpoint. Enable the supported service on the source subnet to extend its identity to that service over the Azure backbone.",
+    "domain": "private",
+    "task": "4.2"
+  },
+  {
+    "q": "A VPN token has the wrong audience for this deployment. Which authentication configuration should be inspected?",
+    "o": [
+      "Microsoft Entra authentication",
+      "VPN client profile",
+      "RADIUS authentication",
+      "Certificate authentication"
+    ],
+    "a": 0,
+    "e": "Microsoft Entra authentication. Use a supported OpenVPN client and the correct tenant, audience and issuer when the design requires Entra-based user authentication.",
+    "domain": "connectivity",
+    "task": "2.2"
+  },
+  {
+    "q": "An Entra-authenticated OpenVPN client reaches the gateway but fails token validation after a tenant change. Which settings belong in the first comparison?",
+    "o": [
+      "ExpressRoute VLAN and ASN",
+      "Load Balancer frontend IP and HA ports",
+      "Tenant ID, audience and issuer in the P2S configuration and client profile",
+      "Backend hostname and probe path"
+    ],
+    "a": 2,
+    "e": "The gateway validates a token for the configured identity context. Compare the authority, audience and issuer and refresh the client configuration as appropriate.",
+    "domain": "connectivity",
+    "task": "2.2"
+  },
+  {
+    "q": "Which rule type should be checked if an existing address-and-port allow is handling traffic before the expected application rule?",
+    "o": [
+      "Application rule",
+      "DNAT rule",
+      "Firewall Policy inheritance",
+      "Network rule"
+    ],
+    "a": 3,
+    "e": "Network rule. Control supported layer-three and layer-four traffic using addresses, protocols and ports. Review precedence and scope relative to other rule types.",
+    "domain": "security",
+    "task": "5.2"
+  },
+  {
+    "q": "Which resource publishes a private offering that consumers can request a private endpoint connection to?",
+    "o": [
+      "Private endpoint",
+      "Connection approval",
+      "Private Link Service",
+      "Private DNS integration"
+    ],
+    "a": 2,
+    "e": "Private Link Service. Publish a supported private service for approved consumers, commonly behind a Standard Load Balancer. Consumers connect using private endpoints.",
+    "domain": "private",
+    "task": "4.1"
+  },
+  {
+    "q": "An application integration requires a subnet delegated to its resource provider. Which subnet feature satisfies that prerequisite?",
+    "o": [
+      "Dedicated service subnet",
+      "Custom IP address prefix",
+      "Public IP prefix",
+      "Subnet delegation"
+    ],
+    "a": 3,
+    "e": "Subnet delegation. Assign a subnet to a supported platform service when that service needs authority to manage its deployment there. Check permitted sharing and size before delegation.",
+    "domain": "core",
+    "task": "1.1"
+  },
+  {
+    "q": "The frontend certificate is valid but the gateway sends the wrong host to a TLS backend. Which configuration should be reviewed?",
+    "o": [
+      "Path-based routing rule",
+      "Backend HTTP settings",
+      "Custom health probe",
+      "Listener"
+    ],
+    "a": 1,
+    "e": "Backend HTTP settings. Set the backend protocol, port and applicable host or TLS behavior for forwarded requests. Match the actual server’s expectations.",
+    "domain": "delivery",
+    "task": "3.2"
+  },
+  {
+    "q": "A hub firewall has the correct network rule, but the source NIC selects a direct peering route. Why do the firewall logs lack the connection?",
+    "o": [
+      "The path does not traverse the firewall",
+      "A private peering route always copies packets to the firewall",
+      "The firewall can see only DNS traffic",
+      "An inbound DNAT rule is mandatory for every east-west connection"
+    ],
+    "a": 0,
+    "e": "A rule can evaluate only traffic that reaches the firewall. Inspect effective routes at each end and design symmetric forwarding when stateful inspection is required.",
+    "domain": "security",
+    "task": "5.2"
+  },
+  {
+    "q": "The routing plan requires supported public Microsoft prefixes and route filters. What peering type applies?",
+    "o": [
+      "Microsoft peering",
+      "Azure private peering",
+      "Bidirectional Forwarding Detection",
+      "ExpressRoute Global Reach"
+    ],
+    "a": 0,
+    "e": "Microsoft peering. Use this peering for supported Microsoft public service prefixes with the required public routing and route filters. Validate service-specific requirements.",
+    "domain": "connectivity",
+    "task": "2.3"
+  },
+  {
+    "q": "Which DNS setting determines which service answers authoritatively for a newly delegated public subdomain?",
+    "o": [
+      "Public NS delegation",
+      "Outbound forwarding ruleset",
+      "Private DNS zone link",
+      "Inbound resolver endpoint"
+    ],
+    "a": 0,
+    "e": "Public NS delegation. Publish the child zone’s assigned nameservers at its parent so public resolvers reach the correct authoritative service.",
+    "domain": "core",
+    "task": "1.2"
+  },
+  {
+    "q": "A branch device mandates a particular set of supported IKE and IPsec algorithms. Which Azure connection setting matters?",
+    "o": [
+      "Local network gateway",
+      "Connection IPsec and IKE policy",
+      "Virtual network gateway",
+      "Independent tunnel paths"
+    ],
+    "a": 1,
+    "e": "Connection IPsec and IKE policy. Set mutually supported negotiation and data-plane parameters on the connection and peer device. Verify settings on both sides.",
+    "domain": "connectivity",
+    "task": "2.1"
+  },
+  {
+    "q": "Which Azure Load Balancer offering is designed for transparent integration of network virtual appliances?",
+    "o": [
+      "Gateway Load Balancer",
+      "Regional Load Balancer",
+      "Inbound NAT rule",
+      "Traffic Manager"
+    ],
+    "a": 0,
+    "e": "Gateway Load Balancer. Chain supported network virtual appliances transparently into the supported traffic path using a service chain. Verify the appliance and frontend integration.",
+    "domain": "delivery",
+    "task": "3.1"
+  },
+  {
+    "q": "Which service steers new name lookups across endpoints without proxying the application flow?",
+    "o": [
+      "Gateway Load Balancer",
+      "Traffic Manager",
+      "Inbound NAT rule",
+      "Regional Load Balancer"
+    ],
+    "a": 1,
+    "e": "Traffic Manager. Answer DNS queries according to profile routing and endpoint health. TTL and client caching affect how quickly new lookups move to another endpoint.",
+    "domain": "delivery",
+    "task": "3.1"
+  },
+  {
+    "q": "TLS terminates correctly on a regional Application Gateway listener, but all HTTPS backends show unhealthy. Which two settings best test the backend hypothesis? Select two.",
+    "o": [
+      "The inbound P2S client address pool",
+      "Traffic Manager geographic subregions",
+      "The host and path requested by the custom probe",
+      "The trust chain and hostname used for TLS to the backend"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "A backend may reject an unexpected Host header or probe path. Backend TLS also requires a trusted certificate and the intended hostname.",
+    "domain": "delivery",
+    "task": "3.2"
+  },
+  {
+    "q": "Which mode should collect a baseline while the team reviews false positives before enabling enforcement?",
+    "o": [
+      "Policy association",
+      "Detection mode",
+      "Scoped exclusion",
+      "Prevention mode"
+    ],
+    "a": 1,
+    "e": "Detection mode. Evaluate and log matches without blocking solely because of WAF detection. Use this evidence to assess normal application behavior before enforcement.",
+    "domain": "security",
+    "task": "5.3"
+  },
+  {
+    "q": "Which circuit peering should carry a private Azure workload prefix learned by the enterprise router?",
+    "o": [
+      "Bidirectional Forwarding Detection",
+      "Azure private peering",
+      "ExpressRoute Global Reach",
+      "Microsoft peering"
+    ],
+    "a": 1,
+    "e": "Azure private peering. Exchange routes for authorized private VNet networks and connect the VNet through an ExpressRoute gateway. Review prefix overlap and advertisements.",
+    "domain": "connectivity",
+    "task": "2.3"
+  },
+  {
+    "q": "Which Front Door component controls how healthy candidate backends are selected for a route?",
+    "o": [
+      "Redirect rule",
+      "Route cache policy",
+      "Origin group",
+      "Premium Private Link origin"
+    ],
+    "a": 2,
+    "e": "Origin group. Group origins and configure health probes and selection behavior. Routes point to the group that can serve the request.",
+    "domain": "delivery",
+    "task": "3.3"
+  },
+  {
+    "q": "A branch forwarder needs a private Azure address that can resolve a linked zone. Which endpoint should it target?",
+    "o": [
+      "Public NS delegation",
+      "Private DNS zone link",
+      "Inbound resolver endpoint",
+      "Outbound forwarding ruleset"
+    ],
+    "a": 2,
+    "e": "Inbound resolver endpoint. Accept forwarded DNS queries on a private address in Azure so reachable on-premises clients can resolve Azure-visible private namespaces.",
+    "domain": "core",
+    "task": "1.2"
+  },
+  {
+    "q": "What mechanism should be evaluated for rapid peer failure detection on ExpressRoute private peering?",
+    "o": [
+      "Microsoft peering",
+      "Bidirectional Forwarding Detection",
+      "ExpressRoute Global Reach",
+      "Azure private peering"
+    ],
+    "a": 1,
+    "e": "Bidirectional Forwarding Detection. Use BFD with supported peer configuration to detect a forwarding failure more quickly than waiting for normal routing timers. Test actual convergence.",
+    "domain": "connectivity",
+    "task": "2.3"
+  },
+  {
+    "q": "Users must make a new request to the replacement domain. Which rule should Front Door return?",
+    "o": [
+      "Premium Private Link origin",
+      "Route cache policy",
+      "Origin group",
+      "Redirect rule"
+    ],
+    "a": 3,
+    "e": "Redirect rule. Return a new URL to the client when a visible change of scheme, host or path is required. A rewrite instead changes how the gateway forwards the request.",
+    "domain": "delivery",
+    "task": "3.3"
+  },
+  {
+    "q": "Which configuration allows a supported spoke to use a gateway it does not host itself?",
+    "o": [
+      "Gateway transit",
+      "Azure Route Server",
+      "User-defined route",
+      "Azure NAT Gateway"
+    ],
+    "a": 0,
+    "e": "Gateway transit. Advertise the hub gateway to a peered spoke and configure that spoke to use the remote gateway. Verify the supported topology and effective routes.",
+    "domain": "core",
+    "task": "1.3"
+  },
+  {
+    "q": "Branch East uses the default hub route table. A spoke prefix propagates only to a separate Finance table. Where should the operator look to explain the missing path?",
+    "o": [
+      "The SSL certificate on the hub",
+      "The spoke’s private DNS registration flag",
+      "Probe timeout on the branch application",
+      "The association used for East’s lookup and the propagation targets for the spoke prefix"
+    ],
+    "a": 3,
+    "e": "The connection’s association selects the lookup table. Propagation determines which tables receive the spoke route.",
+    "domain": "connectivity",
+    "task": "2.4"
+  },
+  {
+    "q": "The endpoint is approved yet only one spoke resolves the private address. Which layer should be checked first?",
+    "o": [
+      "Private DNS integration",
+      "Connection approval",
+      "Private Link Service",
+      "Private endpoint"
+    ],
+    "a": 0,
+    "e": "Private DNS integration. Resolve the service’s normal hostname to its intended private endpoint inside the appropriate client networks. Check zone records, links and hybrid forwarding.",
+    "domain": "private",
+    "task": "4.1"
+  },
+  {
+    "q": "Which subnet-associated policy reduces access to unapproved destination storage accounts?",
+    "o": [
+      "Data-plane authorization",
+      "Subnet service endpoint",
+      "Service endpoint policy",
+      "Resource network rule"
+    ],
+    "a": 2,
+    "e": "Service endpoint policy. For a supported service and scenario, restrict the destination resources reachable through the endpoint from the associated subnet.",
+    "domain": "private",
+    "task": "4.2"
+  },
+  {
+    "q": "The active routes for ordinary remote prefixes are a BGP /24, a user /16 and a default /0. All cover the destination. Which route is selected?",
+    "o": [
+      "The user /16 because its source always wins",
+      "The /0 because every packet matches it",
+      "The oldest route",
+      "The BGP /24 because it is the longest match"
+    ],
+    "a": 3,
+    "e": "The longest matching ordinary prefix wins first. Route source precedence resolves identical prefixes.",
+    "domain": "core",
+    "task": "1.3"
+  },
+  {
+    "q": "New backend instances must inherit the same role-based rule matching once their NICs are assigned. What grouping should be used?",
+    "o": [
+      "Virtual network flow logs",
+      "NSG rule priority",
+      "IP flow verify",
+      "Application security group"
+    ],
+    "a": 3,
+    "e": "Application security group. Group supported workload NIC IP configurations by role and reference those roles in NSG rules. Maintain membership as the application scales.",
+    "domain": "security",
+    "task": "5.1"
+  },
+  {
+    "q": "The branch VPN device changes public address. Which resource represents its endpoint in Azure?",
+    "o": [
+      "Local network gateway",
+      "Connection IPsec and IKE policy",
+      "Virtual network gateway",
+      "Independent tunnel paths"
+    ],
+    "a": 0,
+    "e": "Local network gateway. Represent the remote device’s public endpoint and branch prefixes or BGP settings. Keep the representation consistent with the physical branch.",
+    "domain": "connectivity",
+    "task": "2.1"
+  },
+  {
+    "q": "The edge returns an outdated static timetable longer than intended. Which caching configuration needs review?",
+    "o": [
+      "Redirect rule",
+      "Origin group",
+      "Route cache policy",
+      "Premium Private Link origin"
+    ],
+    "a": 2,
+    "e": "Route cache policy. Define cache eligibility and key behavior for a route and its rules. Protect personalized output and validate actual cache headers and hits.",
+    "domain": "delivery",
+    "task": "3.3"
+  },
+  {
+    "q": "A storage-independent test network needs a specific destination block routed to an inspection appliance. What directs that traffic?",
+    "o": [
+      "Azure NAT Gateway",
+      "User-defined route",
+      "Azure Route Server",
+      "Gateway transit"
+    ],
+    "a": 1,
+    "e": "User-defined route. Use a subnet-associated route table to direct matching destinations to an appropriate next hop. Verify effective routes on a source NIC and inspect return routing.",
+    "domain": "core",
+    "task": "1.3"
+  },
+  {
+    "q": "A second domain must terminate TLS on the same gateway using its intended certificate. Which component needs configuration?",
+    "o": [
+      "Listener",
+      "Path-based routing rule",
+      "Backend HTTP settings",
+      "Custom health probe"
+    ],
+    "a": 0,
+    "e": "Listener. Bind a frontend address, port, protocol and applicable host or certificate information to receive a request. Separate listeners can serve distinct sites.",
+    "domain": "delivery",
+    "task": "3.2"
+  },
+  {
+    "q": "The application expects to grow from one public address to several contiguous Azure addresses. What should be reserved?",
+    "o": [
+      "Dedicated service subnet",
+      "Public IP prefix",
+      "Custom IP address prefix",
+      "Subnet delegation"
+    ],
+    "a": 1,
+    "e": "Public IP prefix. Reserve a contiguous Azure-provided range for compatible public IP resources or supported NAT deployments. This simplifies allow lists when several addresses are needed.",
+    "domain": "core",
+    "task": "1.1"
+  },
+  {
+    "q": "A service owner wants daily latency trends and a single point-in-time next-hop decision. Which two tools match these tasks? Select two.",
+    "o": [
+      "A WAF exclusion rule",
+      "Network Watcher next hop",
+      "An Azure public DNS registrar",
+      "Connection Monitor"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "Connection Monitor collects measurements over time. Next hop identifies the routing choice for the specified source and destination.",
+    "domain": "core",
+    "task": "1.4"
+  },
+  {
+    "q": "After editing an NSG, what targeted diagnostic can show the deciding rule for an expected connection?",
+    "o": [
+      "Application security group",
+      "NSG rule priority",
+      "Virtual network flow logs",
+      "IP flow verify"
+    ],
+    "a": 3,
+    "e": "IP flow verify. Check whether a specified VM flow is allowed or denied under applicable security rules and identify the deciding rule. It evaluates a particular tuple.",
+    "domain": "security",
+    "task": "5.1"
+  },
+  {
+    "q": "The subnet is present in the network rule and connectivity succeeds, yet an unsigned application request is rejected. What should be evaluated?",
+    "o": [
+      "Service endpoint policy",
+      "Data-plane authorization",
+      "Subnet service endpoint",
+      "Resource network rule"
+    ],
+    "a": 1,
+    "e": "Data-plane authorization. Authorize the application identity for the required operations on the target resource. Network admission and application permission are independent decisions.",
+    "domain": "private",
+    "task": "4.2"
+  },
+  {
+    "q": "An HTTPS service resolves to its private address, but new connections time out. Which two checks come next? Select two.",
+    "o": [
+      "Check the client route and applicable filtering to the endpoint address",
+      "Extend every public DNS record’s TTL",
+      "Verify private endpoint approval for the intended subresource",
+      "Assign a public IP to the endpoint NIC"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "Once the answer is the private IP, confirm the endpoint is usable and that the client can reach it under the applicable routing and security policies.",
+    "domain": "private",
+    "task": "4.1"
+  },
+  {
+    "q": "The team wants to place workload VMs in a subnet reserved for Azure Firewall. Which design constraint should it apply?",
+    "o": [
+      "Subnet delegation",
+      "Custom IP address prefix",
+      "Dedicated service subnet",
+      "Public IP prefix"
+    ],
+    "a": 2,
+    "e": "Dedicated service subnet. Allocate a separate subnet with the prescribed name and size for services that require one, such as a virtual network gateway or Azure Firewall. Keep workload NICs elsewhere.",
+    "domain": "core",
+    "task": "1.1"
+  }
+]

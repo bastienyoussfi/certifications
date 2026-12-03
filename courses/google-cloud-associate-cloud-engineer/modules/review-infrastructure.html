@@ -1,0 +1,27 @@
+<h2 id="task-2-4">Review an infrastructure change before applying it</h2>
+<p>Review the plan before applying AI-generated infrastructure changes, and use the normal review pipeline and least-privilege permissions.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A generated Terraform change claims to add a subnet. Its plan also replaces a live gateway. What should the reviewer do?</p>
+<details><summary>Check your reasoning</summary><p>Read the replacement reason, inspect dependencies and reconcile the configuration with state. Correct the input, generate a fresh plan and review that exact plan before an authorized apply.</p></details>
+<p><a href="https://www.youtube.com/watch?v=tU43qCj8Bcs&amp;t=414s">Part 8 · 6:54</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Terraform plan</dt><dd>Compare desired configuration, recorded state and provider observations to predict actions. Read replacements and deletions before approval.</dd>
+<dt>Helm</dt><dd>A chart packages related Kubernetes resources and parameterizes release values.</dd>
+<dt>Config Connector</dt><dd>A Kubernetes controller reconciles Google Cloud resources declared through Kubernetes custom resources.</dd>
+<dt>Fabric FAST</dt><dd>Google’s foundation blueprint provides a structured starting point for organization-level foundations.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-4-1">Read a Terraform plan for create, change and replacement. Document where state is stored and which identity can apply the reviewed plan.</li>
+<li id="skill-2-4-2">Match Fabric FAST to organization foundations, Helm to Kubernetes releases and Config Connector to reconciliation of Google Cloud resources.</li>
+<li id="skill-2-4-3">Review a proposed design from Application Design Center or an edit suggested by Gemini CLI, Google Antigravity or Cloud Assist. Verify resource names, permissions and the plan before approval.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf#page=3">Official objectives for this lesson</a></p>
+<h3>Read a proposed resource replacement</h3>
+<p>In this abbreviated Terraform plan the change request asks for a label adjustment.</p>
+<pre><code>  ~ google_compute_subnetwork.app
+-/+ google_compute_router.gateway
+Plan: 1 to add, 1 to change, 1 to destroy.</code></pre>
+<p>The router contributes both an addition and a destruction because it will be replaced. Identify the attribute that triggered replacement and check dependent paths before approving a revised plan.</p>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/promote-pipeline-code">Promote a tested pipeline without losing its place</a></p>

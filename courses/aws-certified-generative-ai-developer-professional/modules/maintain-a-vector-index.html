@@ -1,0 +1,26 @@
+<h2 id="task-1-4">Keep retrieval current and permission-aware</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A benefits search returns last year&#x27;s policy after a replacement was published. The old and new paragraphs are both plausible matches. How can the owner tell whether the fault is retrieval or generation?</p>
+<details><summary>Check your reasoning</summary><p>Query the index directly with a known policy ID. Inspect source version, access metadata and last successful sync. Retire superseded chunks and confirm a deleted record stays absent after replay. Regenerating an answer against stale chunks leaves the same evidence in place.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=5187s">Watch the source lesson at 1:26:27</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Filter on trusted metadata</dt><dd>Apply access and version predicates during retrieval using the caller&#x27;s verified identity and indexed attributes.</dd>
+<dt>Synchronize changes and deletions</dt><dd>Track stable source IDs, upsert versions and propagate tombstones. Verify old chunks disappear after refresh.</dd>
+<dt>Benchmark vector index settings</dt><dd>Measure recall against a labeled set alongside p95 latency and ingestion cost before changing search parameters or capacity.</dd>
+<dt>Connect and validate the source feed</dt><dd>Set up a least-privilege connector or ingestion job, monitor sync status and reconcile indexed objects to a source manifest.</dd>
+</dl>
+<h3>Reconcile an index update</h3>
+<p>Document H has chunks H:v1:1 and H:v1:2. Its replacement has one chunk H:v2:1. Upserting only the new chunk leaves two old matches. Track the prior manifest and retire v1 when v2 is ready, then replay the event and query for both versions.</p>
+<h3>Apply it on AWS</h3>
+<p>Bedrock Knowledge Bases can connect an S3 source to a supported vector store. In an OpenSearch index or Aurora PostgreSQL with pgvector, keep source identifiers and filterable access metadata beside vectors. Test one addition, one edit and one deletion end to end before approving a source sync.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-4-1">Compare a managed knowledge base and a directly managed vector store against query volume, filter support and maintenance requirements. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=5187s">Watch 1:26:27</a></li>
+<li id="skill-1-4-2">Attach source ID, version, tenant and access labels to chunks. Derive query filters from authenticated claims. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=5641s">Watch 1:34:01</a></li>
+<li id="skill-1-4-3">Benchmark index parameters on reference queries. Report both retrieval recall and tail latency as corpus size grows. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=5818s">Watch 1:36:58</a></li>
+<li id="skill-1-4-4">Trace a new source object through the connector, embedding job and index. Check role permissions and reconcile expected object counts. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=6048s">Watch 1:40:48</a></li>
+<li id="skill-1-4-5">Replay an edit and a deletion. Confirm old chunks disappear, and retrying an update leaves one current version. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=6075s">Watch 1:41:15</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain1.html">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-ai-practitioner/modules/generative-building-blocks">Build a grounded request from tokens, context and tools</a></p>

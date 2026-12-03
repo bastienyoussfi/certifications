@@ -1,0 +1,40 @@
+<h2 id="task-4-1">Spend less per accepted answer</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A help desk spends less per API call after changing models, yet spends more per resolved ticket. Users retry the new answers. Which metric should guide optimization?</p>
+<details><summary>Check your reasoning</summary><p>Divide total inference and retrieval cost, including retries, by resolved cases meeting the quality threshold. Profile repeated instructions, unused context and wasted output tokens. Recheck quality after shortening prompts or changing model routes.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=18268s">Watch the source lesson at 5:04:28</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Trim redundant context</dt><dd>Remove duplication and select only relevant passages under a measured token budget, then test answer quality.</dd>
+<dt>Route by complexity</dt><dd>Send simpler eligible work to a cheaper model and escalate requests that need greater capability. Measure cost per acceptable result.</dd>
+<dt>Batch independent work</dt><dd>Group delay-tolerant records and measure utilization, throughput and completion against the deadline.</dd>
+<dt>Cache reusable results safely</dt><dd>Key by request context, model and source version, entitlement and freshness needs. Invalidate when the answer&#x27;s assumptions change.</dd>
+</dl>
+<h3>Check cache scope</h3>
+<p>Two employees ask the same benefits question but have different plan access. A cache keyed only by prompt text can serve the wrong plan. Include entitlement and policy version in the cache decision, or use a public-only cache when individualized reuse cannot be made safe.</p>
+<h3>Apply it on AWS</h3>
+<p>Track input and output tokens separately by model because their rates can differ. Bedrock prompt caching can reduce repeated prefix processing for supported models. That differs from an application response cache that reuses a full answer and must check permissions and source freshness.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-1-1">Count input and output tokens including retries. Trim irrelevant passages and check quality on the same cases. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=18268s">Watch 5:04:28</a></li>
+<li id="skill-4-1-2">Benchmark small and large models on work of different complexity. Compare total cost per accepted answer across routes. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=12392s">Watch 3:26:32</a></li>
+<li id="skill-4-1-3">Batch independent requests and measure utilization, completion time and cost at representative volume. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=19364s">Watch 5:22:44</a></li>
+<li id="skill-4-1-4">Key a response cache by relevant identity, source and model versions. Test invalidation after permission or source changes. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=18720s">Watch 5:12:00</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain4.html">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Local lab · Compare cost per accepted case</h2>
+<p>Save this replay as route_cost.py and run python3 route_cost.py. Rates are fictional dollars per case, including inference. Predict which route wins after retries. A case resolved on a second attempt counts once.</p>
+<pre><code>from decimal import Decimal as D
+
+runs = {
+    # initial calls, retry calls, cost per call, accepted cases
+    &quot;large&quot;: (100, 4, D(&quot;0.04&quot;), 98),
+    &quot;small&quot;: (100, 70, D(&quot;0.02&quot;), 65),
+}
+
+for name, (calls, retries, rate, accepted) in runs.items():
+    total = (calls + retries) * rate
+    print(f&quot;{name}: spend ${total:.2f}, per accepted ${total / accepted:.4f}&quot;)</code></pre>
+<details><summary>Check the result</summary><pre>large: spend $4.16, per accepted $0.0424
+small: spend $3.40, per accepted $0.0523</pre><p>The small model wins on total spend but loses on accepted cost and completion. Change its accepted count to 90 and compare again. The team must also set a minimum quality threshold before using cost to choose a route.</p></details>
+<p>Related lesson · <a href="/courses/aws-certified-ai-practitioner/modules/business-fit">Measure value and risk in a generative AI pilot</a></p>

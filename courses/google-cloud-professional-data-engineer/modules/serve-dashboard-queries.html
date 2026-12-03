@@ -1,0 +1,36 @@
+<h2 id="task-4-1">Reduce dashboard latency at the right grain</h2>
+<p>Decompose dashboard time into queueing, scan and execution, network delivery and rendering. Test the same query and filter before and after each change. A city-hour summary accelerates city-hour charts but cannot answer a later request for an individual trip.</p>
+<h3>In the recording</h3>
+<p>Precompute trip duration and aggregate by city and hour to avoid repeating the same work in every dashboard chart.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Twelve charts compute hourly totals from the same raw telemetry. The team proposes adding capacity. What should you measure first?</p>
+<details><summary>Check your reasoning</summary><p>Read the job timeline and query plan. Compare bytes read, filter selectivity, shuffle and queue time. If several charts repeatedly aggregate identical facts, precompute the appropriate grouping and reconcile it to a small raw interval before switching readers.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FDkIgFUi1y8&amp;t=7235s">Cert Espresso · 2:00:35</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Materialized aggregate</dt><dd>Reuse a maintained aggregation when queries repeatedly compute the same supported grouping. Check freshness and whether the optimizer uses it.</dd>
+<dt>Partition filter</dt><dd>Bound time-partitioned reads with a selective predicate on the partition column and verify bytes scanned.</dd>
+<dt>BI Engine acceleration</dt><dd>Evaluate an in-memory acceleration reservation for eligible interactive BI queries. Measure the effect on representative requests.</dd>
+<dt>Column masking</dt><dd>Expose an approved masked value to the reader’s identity while preserving protected originals and auditing access.</dd>
+</dl>
+<h3>Test the grain with a small query</h3>
+<p>In a GoogleSQL query editor, use this self-contained sample to check the day-and-city grain before applying the same logic to a large table.</p><pre><code>WITH trips AS (
+  SELECT DATE &#x27;2026-03-01&#x27; AS day, &#x27;Lyon&#x27; AS city, 8 AS minutes UNION ALL
+  SELECT DATE &#x27;2026-03-01&#x27;, &#x27;Lyon&#x27;, 12 UNION ALL
+  SELECT DATE &#x27;2026-03-01&#x27;, &#x27;Lille&#x27;, 4
+)
+SELECT day, city, COUNT(*) AS trips, SUM(minutes) AS minutes
+FROM trips
+GROUP BY day, city
+ORDER BY city;</code></pre><p>Expect one Lille trip totaling 4 minutes and two Lyon trips totaling 20 minutes. If a reader later asks for the longest single trip, the count and sum alone cannot recover that value. Include the required measure at the chosen grain or route that request to appropriate detail.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-1-1">Check which identity and connection the dashboard uses.</li>
+<li id="skill-4-1-2">Choose a reusable grain and reconcile an example total.</li>
+<li id="skill-4-1-3">Benchmark materialized views and BI Engine on representative queries.</li>
+<li id="skill-4-1-4">Inspect plan stages, partitions and queue time for a slow chart.</li>
+<li id="skill-4-1-5">Compare authorized reader results after masking sensitive columns.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-data-practitioner/modules/analyze-with-bigquery">Turn a business question into a bounded analytical query</a></p>
+<p>Follow the result into Power BI · <a href="/courses/microsoft-power-bi-data-analyst-associate/modules/time-the-visual">Separate visual rendering time from query time</a></p>

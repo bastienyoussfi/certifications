@@ -1,0 +1,23 @@
+<h2 id="task-1-2">Choose a client and verify its session</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A query succeeds in a developer’s worksheet but the scheduled CLI run fails. Is the difference evidence that the CLI cannot query the object?</p>
+<details><summary>Check your reasoning</summary><p>Compare the account, role, database, schema and warehouse used by both connections. Snowsight supplies interactive worksheets, object browsing and query history. Snowflake CLI suits repeatable terminal work. The Snowflake VS Code extension gives developers SQL and object exploration next to versioned source files.</p></details>
+<p><a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=549s">Watch the source lesson at 9:09</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Snowsight</dt><dd>Use the browser to explore objects, run worksheets and inspect query history and profiles.</dd>
+<dt>Snowflake CLI</dt><dd>Use scripted commands and named connections from a terminal or automation job.</dd>
+<dt>Snowflake extension for VS Code</dt><dd>Inspect objects, execute SQL and see results from the editor that contains the project files.</dd>
+<dt>Session context functions</dt><dd>Check the current account, role, warehouse, database or schema to reproduce a session precisely.</dd>
+<dt>Named connection configuration</dt><dd>Store nonsecret connection settings under an explicit profile and supply credentials through an approved mechanism.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>If CURRENT_ROLE() differs, test the intended role’s authorization. If only CURRENT_SCHEMA() differs, qualify the object name or correct the connection context. Using the same SQL text is insufficient to guarantee the same target.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-2-1">Use a Snowsight worksheet and query history to inspect a completed run. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=549s">Watch 9:09</a></li>
+<li id="skill-1-2-2">Identify the named Snowflake CLI connection a deployment script should select. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=636s">Watch 10:36</a></li>
+<li id="skill-1-2-3">Run selected SQL in the Snowflake VS Code extension and inspect the active database and results. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=728s">Watch 12:08</a></li>
+</ol>
+<p><a href="https://publish-p93462-e887935.adobeaemcloud.com/content/dam/snowpro-sg/SnowProCoreStudyGuideC03.pdf#page=6">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/promote-items">Promote a reviewed Fabric change</a></p>

@@ -1,0 +1,31 @@
+<h2 id="task-4-1">Execute SQL across governed and remote sources</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A financial analyst asks Genie Code for a query joining last month’s Delta ticket sales to a remote station registry. The proposed SQL runs but includes closed stations twice. Should a larger warehouse fix the result?</p>
+<details><summary>Check your reasoning</summary><p>Validate grain and keys before sizing compute. Inspect whether a foreign catalog points at the intended remote source, whether the registry stores historical versions, and which row per station is valid for each sale. Compare a few manually reconciled keys with the proposed SQL. Then use the plan to see where filtering and computation occur.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=2820s">Watch the source lesson at 47:00</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>SQL warehouse</dt><dd>Execute SQL on a selected compute resource and distinguish startup, queue and operator time. Data and object permissions still apply.</dd>
+<dt>Lakehouse Federation</dt><dd>Use an authorized connection and foreign catalog to query supported remote data alongside local tables. Inspect pushdown and transfer volume.</dd>
+<dt>Materialized view</dt><dd>Maintain stored results of a defined query under a refresh policy. Check acceptable freshness and supported refresh behavior.</dd>
+<dt>Dynamic view</dt><dd>Evaluate access-aware SQL logic at query time to expose different rows or columns to different viewers.</dd>
+<dt>Genie Code review</dt><dd>Use contextual assistance to draft or debug SQL and validate its grain, filters and permissions against known results before relying on it.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>A SQL warehouse supplies compute and may spend time starting or queuing. A materialized view maintains a persisted derived result, a streaming table incrementally processes input, and a dynamic view can apply query-time identity logic. Choose the object according to freshness, access and output grain.</p>
+<h3>Trace the two sides of a federated query</h3>
+<pre><code>SELECT s.station_id, d.city, SUM(s.net_cents) AS net_cents
+FROM ticketing.gold.daily_station_sales AS s
+JOIN partner_pg.public.stations AS d ON s.station_id = d.id
+WHERE s.service_day = DATE &#x27;2026-10-20&#x27;
+GROUP BY s.station_id, d.city</code></pre>
+<details><summary>Check the result</summary><p>The example assumes partner_pg is an authorized foreign catalog and its stations table has one row per ID. The date restricts local sales. Inspect the plan for remote work and transfer before assuming a predicate ran in PostgreSQL. An unmatched station disappears with this inner join.</p></details>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-1-1">Genie Code proposes a query that gives an unexpected total. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=2820s">Watch 47:00</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=2897s">Continue at 48:17</a><details><summary>Check your answer</summary><p>Supply schema and desired grain, review the generated joins and filters in the SQL editor or notebook, and test with rows whose expected answer is known.</p></details></li>
+<li id="skill-4-1-2">A query needs to execute on a SQL warehouse. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=2694s">Watch 44:54</a><details><summary>Check your answer</summary><p>Check the selected warehouse, its running state, user access and catalog context. Distinguish compute start or queue time from time spent executing operators.</p></details></li>
+<li id="skill-4-1-3">Combine a Delta sales table with a remote station lookup. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=3982s">Watch 1:06:22</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=4054s">Continue at 1:07:34</a><details><summary>Check your answer</summary><p>Query a foreign catalog through a configured connection and join on compatible keys. Inspect which filters push down and how many rows move from the remote source.</p></details></li>
+<li id="skill-4-1-4">Choose among a streaming table, materialized view and dynamic view. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=3745s">Watch 1:02:25</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=3821s">Continue at 1:03:41</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=740s">Continue at 12:20</a><details><summary>Check your answer</summary><p>A streaming table incrementally processes input. A materialized view stores a refreshed derived result. A dynamic view evaluates logic such as user-dependent filtering at query time.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Analyst-Associate-Exam-Guide-August-2026.pdf">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/tables-and-views">Tables and views</a></p>

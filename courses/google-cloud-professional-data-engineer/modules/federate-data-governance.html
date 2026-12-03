@@ -1,0 +1,22 @@
+<h2 id="task-3-4">Give domain teams ownership within shared policies</h2>
+<p>Assign one owner to each public data contract. A domain owner can change internal storage while keeping the consumer interface stable. Central governance can specify identity, location, discovery and audit requirements without taking over every producer’s on-call work.</p>
+<h3>In the recording</h3>
+<p>Keep network and policy controls central while domain teams publish documented data products with quality targets.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Transit and parking publish their own data. The city requires a consistent sensitivity classification, but only transit can repair trip IDs. How should responsibility be divided?</p>
+<details><summary>Check your reasoning</summary><p>Centralize the mandatory policy and discovery standards. Let the transit owner publish a versioned contract, define quality thresholds and respond to failures. Check a consumer identity against the policy and verify that the catalog entry names a reachable owner.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FDkIgFUi1y8&amp;t=6351s">Cert Espresso · 1:45:51</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Central guardrail</dt><dd>Set organization-wide rules for classification, residency and identity that every data domain must satisfy.</dd>
+<dt>Domain data product</dt><dd>A domain team owns a documented interface, quality target, release process and support contact for the data it understands.</dd>
+<dt>Lineage</dt><dd>Trace how a field reaches downstream tables and reports so a breaking change can be evaluated before release.</dd>
+<dt>Quality agreement</dt><dd>Specify a measurable freshness, completeness or validity target and what happens when the producer misses it.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-4-1">Map storage, discovery, processing and policy services to a consumer requirement.</li>
+<li id="skill-3-4-2">Assign ownership and test a change that crosses two data domains.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-data-practitioner/modules/share-with-least-privilege">Separate query execution, data access and governed sharing</a></p>

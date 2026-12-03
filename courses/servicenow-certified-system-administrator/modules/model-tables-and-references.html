@@ -1,0 +1,20 @@
+<h2 id="task-5-1">Choose between inheritance and a reference</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A specialist task needs the standard assignment, work notes and state behavior plus a laboratory identifier. Its form also needs to show the current department of the requester. Should both requirements be implemented by copying fields?</p>
+<details><summary>Check your reasoning</summary><p>Extend the appropriate base table when the new type truly is a kind of task and should inherit its common structure. Keep the requester as a reference and follow the relationship for current department. Use dictionary definitions to inspect field type and inheritance before introducing a duplicate field.</p></details>
+<p><a href="https://www.youtube.com/watch?v=YMemdtmUzxQ&amp;t=6979s">Watch the source lesson at 1:56:19</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Table extension</dt><dd>Model an is-a relationship. A child table inherits common fields and can define additional ones. Changes to base definitions can reach multiple child classes.</dd>
+<dt>Reference field</dt><dd>Store a link to a record on another table. Resolve a related attribute through that reference when the current value is needed.</dd>
+<dt>Dictionary entry</dt><dd>Define field metadata including internal type and attributes. Examine the owning table and inheritance when evaluating impact.</dd>
+<dt>Unique record identifier</dt><dd>A sys_id identifies a record independently of its display label. Duplicate names make poor record keys.</dd>
+</dl>
+<h3>Predict the effect of a dictionary change</h3>
+<p>A field defined on Task may appear on several child classes. Inspect inheritance and applicable dictionary overrides before changing it. By contrast, modifying one request&#x27;s reference to a different department changes that record&#x27;s relationship only.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-1-1">Trace a task child table to an inherited dictionary field, then follow a reference to a related record. Explain which change affects every child and which affects one row. <a href="https://www.youtube.com/watch?v=YMemdtmUzxQ&amp;t=6979s">Watch 1:56:19</a></li>
+</ol>
+<p><a href="https://learning.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB0011554">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/sql-querying-with-sqlite/modules/joins-and-grain">Keep the right rows in a join</a></p>

@@ -1,0 +1,133 @@
+{
+  "label": "SC-200",
+  "published": "2026-12-03",
+  "summary": "Prepare for SC-200 through three worked decisions, offline practice and a timed review.",
+  "introduction": "You are the analyst taking over a shift at a regional transit operator. Trace each incident from an alert to a supported conclusion. Keep reported activity, the source of the observation, and the decision about containment separate in your handoff.",
+  "startingPoint": "Try a decision in an unfamiliar domain. Check the worked case, then use its timestamp to investigate the deciding constraint.",
+  "schedule": "Microsoft allows 100 minutes for SC-200. Each practice exam has 50 original single-answer and multiple-response questions in 100 minutes. The practice result counts correct answers. Microsoft reports a scaled certification score.",
+  "resources": "The publisher’s complete English caption track contains 1,709 timed passages in the 1:51:22 recording. The chapter index runs through the closing practice session. Each skill exercise links to its spoken explanation. Cases, lab data and assessment questions are original.",
+  "review": "Group missed items by objective. Rework the decision under a changed constraint before attempting the second paper.",
+  "practiceIntro": "Work through these SC-200 scenarios, then change one assumption and check whether your decision still holds.",
+  "steps": [
+    {
+      "module": "reconstruct-an-incident",
+      "title": "Reconstruct and hand off a cross-product incident",
+      "body": "Build a UTC timeline and record which observations actually connect an account, device and alert."
+    },
+    {
+      "module": "hunt-in-defender",
+      "title": "Write and interpret a bounded Defender hunt",
+      "body": "Define the population and time window before summarizing endpoint observations."
+    },
+    {
+      "module": "select-a-lake-workflow",
+      "title": "Choose the right Sentinel hunting workflow",
+      "body": "Choose a lake investigation, recurring rollup or interactive hunt to match the question and its time horizon."
+    }
+  ],
+  "cases": [
+    {
+      "module": "reconstruct-an-incident",
+      "topic": "Reconstruct and hand off a cross-product incident",
+      "question": "Two alerts mention the same display name, but identity IDs differ. What should the incident reviewer do?",
+      "options": [
+        "Validate the stable identity IDs before correlating the alerts",
+        "Merge them by display name",
+        "Classify both as confirmed compromise"
+      ],
+      "answer": 0,
+      "reason": "Display names can collide. Scope and correlate using stable identifiers, timestamps and supporting evidence.",
+      "variant": "If the identity IDs match, test whether the times and device associations support the same sequence.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "hunt-in-defender",
+      "topic": "Write and interpret a bounded Defender hunt",
+      "question": "Which step makes a count of reporting endpoints meaningful?",
+      "options": [
+        "Count all rows in every retained table",
+        "Choose the source, time window and distinct device identifier",
+        "Replace missing device IDs with a shared name"
+      ],
+      "answer": 1,
+      "reason": "Define which evidence can answer the question before grouping. Several events can belong to one device.",
+      "variant": "Check whether any eligible devices stopped reporting during the interval.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "select-a-lake-workflow",
+      "topic": "Choose the right Sentinel hunting workflow",
+      "question": "An analyst needs a small hourly trend from retained raw records on a recurring basis. What output should the team design?",
+      "options": [
+        "A new incident for every raw record",
+        "An email for each historical event",
+        "A summary table populated with the required dimensions and time bins"
+      ],
+      "answer": 2,
+      "reason": "A stable summary retains the measures and grouping needed for repeated dashboards. Keep raw records available under the appropriate retention policy for detailed review.",
+      "variant": "For a one-off retrospective with changing dimensions, evaluate a separate KQL job.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-03",
+    "reviewed": "2026-12-03",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "SC-200 exam format and domain weights",
+    "summary": "Microsoft allows 100 minutes for SC-200. Each practice exam has 50 original single-answer and multiple-response questions in 100 minutes. The practice result counts correct answers. Microsoft reports a scaled certification score.",
+    "heading": "Apply the SC-200 objectives",
+    "intro": "You are the analyst taking over a shift at a regional transit operator. Trace each incident from an alert to a supported conclusion. Keep reported activity, the source of the observation, and the decision about containment separate in your handoff.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is a SC-200 practice exam?",
+        "answer": "Microsoft allows 100 minutes for SC-200. Each practice exam has 50 original single-answer and multiple-response questions in 100 minutes. The practice result counts correct answers. Microsoft reports a scaled certification score.",
+        "sourceLabel": "Microsoft SC-200 exam details",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the SC-200 domains weighted?",
+        "answer": "Microsoft publishes the following domain ranges. Manage a security operations environment 40–45%, Respond to security incidents 35–40%, Perform threat hunting 20–25%. Each local paper allocates 21, 18, 11 scored questions across these domains in that order.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200"
+      }
+    ],
+    "steps": [
+      {
+        "module": "reconstruct-an-incident",
+        "heading": "Reconstruct and hand off a cross-product incident",
+        "body": "Build a UTC timeline and record which observations actually connect an account, device and alert."
+      },
+      {
+        "module": "hunt-in-defender",
+        "heading": "Write and interpret a bounded Defender hunt",
+        "body": "Define the population and time window before summarizing endpoint observations."
+      },
+      {
+        "module": "select-a-lake-workflow",
+        "heading": "Choose the right Sentinel hunting workflow",
+        "body": "Choose a lake investigation, recurring rollup or interactive hunt to match the question and its time horizon."
+      }
+    ],
+    "worked": {
+      "title": "Reconstruct and hand off a cross-product incident",
+      "prompt": "Two alerts mention the same display name, but identity IDs differ. What should the incident reviewer do?",
+      "answer": "Display names can collide. Scope and correlate using stable identifiers, timestamps and supporting evidence."
+    }
+  }
+}

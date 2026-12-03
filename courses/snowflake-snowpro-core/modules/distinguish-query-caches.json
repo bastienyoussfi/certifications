@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What cache is lost when the warehouse suspends?",
+    "o": [
+      "USE_CACHED_RESULT",
+      "Metadata",
+      "Persisted query result",
+      "Warehouse-local cache"
+    ],
+    "a": 3,
+    "e": "Warehouse-local cache. Reuse data read by active warehouse compute. Suspending the warehouse removes its local data cache.",
+    "domain": "performance",
+    "task": "4.3"
+  },
+  {
+    "q": "What setting helps isolate persisted-result reuse in a benchmark?",
+    "o": [
+      "Metadata",
+      "Persisted query result",
+      "Warehouse-local cache",
+      "USE_CACHED_RESULT"
+    ],
+    "a": 3,
+    "e": "USE_CACHED_RESULT. Control persisted-result reuse for a session when designing a comparison. It does not disable warehouse-local data caching.",
+    "domain": "performance",
+    "task": "4.3"
+  },
+  {
+    "q": "Which mechanism reuses final output from a qualifying prior statement?",
+    "o": [
+      "Metadata",
+      "Warehouse-local cache",
+      "USE_CACHED_RESULT",
+      "Persisted query result"
+    ],
+    "a": 3,
+    "e": "Persisted query result. Reuse an eligible previous result when the query, data, privileges and other relevant conditions allow it.",
+    "domain": "performance",
+    "task": "4.3"
+  }
+]

@@ -1,0 +1,26 @@
+<h2 id="task-5-2">Locate the first stage that diverged</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A policy assistant&#x27;s answers deteriorate on Monday. The prompt, index and model all changed over the weekend. Which comparison can identify the responsible stage?</p>
+<details><summary>Check your reasoning</summary><p>Replay a small fixed set with pinned versions. Inspect retrieved IDs first, then compare the serialized context and output limits, and finally compare generation using identical passages. Change one component at a time and retain a reproducible failing example.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=22235s">Watch the source lesson at 6:10:35</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Inspect context and output limits</dt><dd>Count tokens after serializing the actual request. Check truncated input, output limits and the model&#x27;s stop reason.</dd>
+<dt>Classify API errors</dt><dd>Read status and service error codes. Correct malformed or unauthorized requests, then handle retryable service or quota conditions separately.</dd>
+<dt>Replay retrieval independently</dt><dd>Run the same query against the index, inspect candidate IDs, scores, filters and freshness before calling the generator.</dd>
+<dt>Bisect versioned prompt and model changes</dt><dd>Pin model settings and evidence, restore a known-good prompt, then vary one release component at a time.</dd>
+</dl>
+<h3>Interpret the first divergence</h3>
+<p>Requests with both old and new prompts retrieve the same correct clause. Only the new prompt drops the unit on the amount. Restore the old prompt on the same model, repeat the case and add a unit validation check before release.</p>
+<h3>Apply it on AWS</h3>
+<p>Compare Bedrock request IDs and stop reasons with safe application traces. AccessDeniedException calls for identity and resource policy review. A length stop with a valid response calls for output or context-budget review. Save a minimized test case before changing both the model and prompt.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-2-1">Inspect the serialized input length, reserved answer budget and stop reason. Replay both a short and a boundary-length request. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=22235s">Watch 6:10:35</a></li>
+<li id="skill-5-2-2">Separate validation, access, throttling and transient service errors using status and request ID. Retry only eligible failures. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=22068s">Watch 6:07:48</a></li>
+<li id="skill-5-2-3">Pin model and generation settings. Compare a prompt variant against the baseline using the same evidence and output validator. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=22715s">Watch 6:18:35</a></li>
+<li id="skill-5-2-4">Inspect source freshness, filters, top-k IDs and scores before calling the model. Compare a known-good document injected as context. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=22436s">Watch 6:13:56</a></li>
+<li id="skill-5-2-5">Reproduce a failing prompt/model pair from version history. Change one variable at a time and add the case to regression tests. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=22894s">Watch 6:21:34</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain5.html">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-ai-practitioner/modules/prompt-design">Create prompts that can be tested and rolled back</a></p>

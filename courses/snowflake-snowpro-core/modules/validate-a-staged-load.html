@@ -1,0 +1,29 @@
+<h2 id="task-3-1">Validate a staged file before copying or unloading</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A supplier CSV has quoted commas in its address field. One invalid date causes the first load to fail. The supplier wants a reconciled count before finance accepts the batch. What should the operator verify?</p>
+<details><summary>Check your reasoning</summary><p>Use a stage that addresses the agreed files and a named file format with the intended delimiter, enclosure and header behavior. Validate parsing and investigate the failing row. Choose the permitted error policy, reconcile file and row counts, then use COPY INTO the target table. For export, reverse the direction to a stage.</p></details>
+<p><a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=6593s">Watch the source lesson at 1:49:53</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Named file format</dt><dd>Centralize parsing or serialization options that match the actual file structure.</dd>
+<dt>Internal stage</dt><dd>Store staged files in Snowflake-managed storage, using the appropriate user, table or named stage.</dd>
+<dt>External stage</dt><dd>Reference files in supported external cloud storage with approved access and encryption settings.</dd>
+<dt>Directory table</dt><dd>Maintain queryable file-level metadata on a supported stage, with an appropriate refresh strategy.</dd>
+<dt>COPY INTO a table</dt><dd>Load staged file contents according to mappings, file format and error behavior. Inspect the returned load result.</dd>
+<dt>COPY INTO a location</dt><dd>Unload query results or table data to a stage or supported external location with a chosen file format.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>A delivery contains 500 rows. If one fails conversion and the agreed policy continues with valid rows, the acceptance record should show 499 loaded and one exception. An object in a directory table describes a staged file. That metadata alone does not establish that its contents loaded successfully.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-1-1">Define file format options for header rows, quoting, delimiters and date parsing. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=6593s">Watch 1:49:53</a></li>
+<li id="skill-3-1-2">Choose a named, user or table internal stage for the intended file workflow. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=6635s">Watch 1:50:35</a></li>
+<li id="skill-3-1-3">Reference a permitted cloud storage path from an external stage using delegated access. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=6713s">Watch 1:51:53</a></li>
+<li id="skill-3-1-4">Identify how staged files are encrypted and who controls any required key access. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=6804s">Watch 1:53:24</a></li>
+<li id="skill-3-1-5">Inventory file paths and sizes with stage directory metadata and check the refresh mechanism. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=6831s">Watch 1:53:51</a></li>
+<li id="skill-3-1-6">Distinguish COPY INTO a target table from COPY INTO a stage using a sample command outline. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=7012s">Watch 1:56:52</a></li>
+<li id="skill-3-1-7">Compare abort, skip-file and continue behavior, then reconcile rejected records against the feed contract. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=7108s">Watch 1:58:28</a></li>
+<li id="skill-3-1-8">Unload a bounded query result to a location with a suitable file format and record its files. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=7228s">Watch 2:00:28</a></li>
+</ol>
+<p><a href="https://publish-p93462-e887935.adobeaemcloud.com/content/dam/snowpro-sg/SnowProCoreStudyGuideC03.pdf#page=9">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/batch-shapes">Choose a batch ingestion and transformation path</a></p>

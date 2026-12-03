@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What produces one output row per matching device?",
+    "o": [
+      "Bounded filtering",
+      "Projection",
+      "Grouped aggregation",
+      "Table selection"
+    ],
+    "a": 2,
+    "e": "Grouped aggregation. Summarize records at an explicit grain, such as one row per device. Keep occurrence count distinct from number of reporting devices.",
+    "domain": "hunting",
+    "task": "3.1"
+  },
+  {
+    "q": "What choice determines whether the underlying telemetry can answer the hypothesis?",
+    "o": [
+      "Bounded filtering",
+      "Grouped aggregation",
+      "Projection",
+      "Table selection"
+    ],
+    "a": 3,
+    "e": "Table selection. Choose a hunting table whose events actually represent the observation. Inspect its schema and reporting prerequisites.",
+    "domain": "hunting",
+    "task": "3.1"
+  },
+  {
+    "q": "Which operation keeps the specific columns required for an evidence handoff?",
+    "o": [
+      "Grouped aggregation",
+      "Table selection",
+      "Bounded filtering",
+      "Projection"
+    ],
+    "a": 3,
+    "e": "Projection. Select fields required for a hypothesis, entity pivot or handoff. Keep the stable identifiers that a downstream workflow requires.",
+    "domain": "hunting",
+    "task": "3.1"
+  }
+]

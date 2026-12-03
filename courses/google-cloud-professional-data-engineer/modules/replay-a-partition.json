@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A backfill for March runs in June. Which clock should choose the partition?",
+    "o": [
+      "Bounded retry policy",
+      "Dependency edge",
+      "Logical interval",
+      "Idempotent write"
+    ],
+    "a": 2,
+    "e": "Logical interval. Use the scheduled interval to choose input and destination partitions. A retry or backfill then targets the original period.",
+    "task": "5.2",
+    "domain": "operate"
+  },
+  {
+    "q": "Which property prevents a second successful run doubling the total?",
+    "o": [
+      "Idempotent write",
+      "Bounded retry policy",
+      "Dependency edge",
+      "Logical interval"
+    ],
+    "a": 0,
+    "e": "Idempotent write. Replaying the same accepted input produces the same sink state. Replace a bounded partition atomically or merge on a stable business key.",
+    "task": "5.2",
+    "domain": "operate"
+  },
+  {
+    "q": "What stops a publish task running before reconciliation has passed?",
+    "o": [
+      "Bounded retry policy",
+      "Logical interval",
+      "Idempotent write",
+      "Dependency edge"
+    ],
+    "a": 3,
+    "e": "Dependency edge. Express which upstream tasks must succeed before validation and publication can run.",
+    "task": "5.2",
+    "domain": "operate"
+  }
+]

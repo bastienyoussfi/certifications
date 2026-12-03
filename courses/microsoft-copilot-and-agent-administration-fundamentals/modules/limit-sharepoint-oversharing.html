@@ -1,0 +1,51 @@
+<h2 id="task-2-4">Limit SharePoint oversharing</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A data access governance report flags an editorial site with broad sharing. Copilot surfaced a draft from it to an unintended reader. Is removing the link shown in the report enough?</p>
+<details><summary>Check your reasoning</summary><p>In the SharePoint admin center, run the relevant data access governance report and inspect scope, time range and flagged sites. Ask the site owner which audience needs access. Examine effective rights through group membership, links, direct grants and item inheritance. Remove or narrow the excess grants and test both an intended reader and an unintended reader.</p></details>
+<p><a href="https://www.youtube.com/watch?v=IwjfpFtDRSI&amp;t=5116s">Watch the source lesson at 1:25:16</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Governance report</dt><dd>Use data access governance reports to identify high-risk sites, broad sharing patterns and sites for owner review. Report findings require validation.</dd>
+<dt>Effective access review</dt><dd>Trace direct grants, group membership, inherited rights and applicable links for the actual user and item. Correct the path that gives unintended access.</dd>
+<dt>Restricted access control</dt><dd>Require membership in an allowed group in addition to the applicable SharePoint content permission. Test both independent conditions.</dd>
+<dt>Owner remediation and retest</dt><dd>Agree the business audience with the site owner, narrow excess sharing and test representative allowed and denied users. Check related copies and sites.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>SharePoint Advanced Management’s restricted access control adds a further condition. For a restricted site, users need applicable content permission and membership in an allowed group. Group membership alone grants no content access. Check separately scoped private or shared channel sites where applicable.</p>
+<h3>Read the report and verify one site</h3>
+<p>In the SharePoint admin center, open the data access governance reporting experience and choose a sharing or permissions report relevant to the risk. Select the applicable scope, run or refresh the report, and inspect the site-level findings and report date. For a flagged site, compare the intended audience with the actual grant paths. Apply the narrower control with the site owner, then repeat access tests for both audiences.</p>
+<p><a href="https://learn.microsoft.com/en-us/sharepoint/restricted-access-control">Microsoft Learn · restricted site access</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-4-1">Identify why a specific user can reach a sensitive file by tracing links, grants and groups. Agree the intended audience with the site owner and test after repair. <a href="https://www.youtube.com/watch?v=IwjfpFtDRSI&amp;t=5116s">Watch 1:25:16</a> · <a href="https://www.youtube.com/watch?v=IwjfpFtDRSI&amp;t=5229s">Continue at 1:27:09</a></li>
+<li id="skill-2-4-2">Run a relevant data access governance report in the SharePoint admin center, check its time range and scope, and use the findings to prioritize a site review. <a href="https://www.youtube.com/watch?v=IwjfpFtDRSI&amp;t=5123s">Watch 1:25:23</a> · <a href="https://www.youtube.com/watch?v=IwjfpFtDRSI&amp;t=5144s">Continue at 1:25:44</a></li>
+<li id="skill-2-4-3">Use a SharePoint Advanced Management restricted-access policy to test four combinations of content permission and allowed-group membership. Explain which combination can open the item. <a href="https://www.youtube.com/watch?v=IwjfpFtDRSI&amp;t=5250s">Watch 1:27:30</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900#identify-and-monitor-oversharing-in-sharepoint-in-microsoft-365">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Evaluate a SharePoint site restriction</h2>
+<p>Run this offline Python 3 exercise. A site owner has found a broad editorial grant and must preserve a reviewer’s direct permission. Predict the result for each person before and after applying a restricted-access group. Each row represents a signed-in user.</p>
+<pre><code>users = {
+    &quot;Ada&quot;: {&quot;editors&quot;, &quot;pilot&quot;},
+    &quot;Ben&quot;: {&quot;editors&quot;},
+    &quot;Cleo&quot;: {&quot;pilot&quot;},
+    &quot;Dev&quot;: {&quot;pilot&quot;},
+}
+direct_readers = {&quot;Dev&quot;}
+content_groups = {&quot;editors&quot;}
+restriction_groups = {&quot;pilot&quot;}
+
+def can_open(name, restricted):
+    groups = users[name]
+    has_grant = name in direct_readers or bool(groups &amp; content_groups)
+    meets_restriction = bool(groups &amp; restriction_groups)
+    return has_grant and (not restricted or meets_restriction)
+
+for name in users:
+    before = can_open(name, False)
+    after = can_open(name, True)
+    print(name, &quot;open&quot; if before else &quot;denied&quot;, &quot;-&gt;&quot;, &quot;open&quot; if after else &quot;denied&quot;)</code></pre>
+<details><summary>Check the result</summary><pre>Ada open -&gt; open
+Ben open -&gt; denied
+Cleo denied -&gt; denied
+Dev open -&gt; open</pre><p>Cleo meets the site restriction but has no content grant. Ben has a content grant but fails the new restriction. Dev still has the direct grant and meets the restriction. Remove Dev from direct_readers and predict the result. In a tenant, also inspect unique permissions, links, inheritance and separately scoped channel sites.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-power-platform-fundamentals/modules/govern-environments">Govern data and promote a solution</a></p>

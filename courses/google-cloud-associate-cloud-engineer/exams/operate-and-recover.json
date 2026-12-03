@@ -1,0 +1,706 @@
+[
+  {
+    "q": "Old, eligible objects should transition storage class without a batch script. Choose the bucket feature.",
+    "o": [
+      "Retention policy lock",
+      "Database Center",
+      "Lifecycle rule",
+      "Customer-managed encryption key",
+      "Point-in-time recovery"
+    ],
+    "a": 2,
+    "e": "Lifecycle rule. An age or state condition triggers an eligible object transition or deletion, subject to retention and holds.",
+    "domain": "operations",
+    "task": "3.2"
+  },
+  {
+    "q": "A new project needs the Compute Engine API activated. Which service manages that state?",
+    "o": [
+      "Workforce Identity Federation",
+      "Cloud Asset Inventory",
+      "Cloud Quotas",
+      "Service Usage",
+      "Organization Policy"
+    ],
+    "a": 3,
+    "e": "Service Usage. An API must be enabled in the consuming project before many product calls can succeed.",
+    "domain": "environment",
+    "task": "1.1"
+  },
+  {
+    "q": "Which policy type can enforce approved deployment locations throughout a hierarchy?",
+    "o": [
+      "Cloud Asset Inventory",
+      "Organization Policy",
+      "Workforce Identity Federation",
+      "Service Usage",
+      "Cloud Quotas"
+    ],
+    "a": 1,
+    "e": "Organization Policy. Attach a constraint at an ancestor to limit what descendants can configure.",
+    "domain": "environment",
+    "task": "1.1"
+  },
+  {
+    "q": "Which role grants iam.serviceAccounts.getAccessToken for controlled impersonation?",
+    "o": [
+      "Workload Identity Federation",
+      "Attached service account",
+      "Workload Identity Federation for GKE",
+      "Service Account User",
+      "Service Account Token Creator"
+    ],
+    "a": 4,
+    "e": "Service Account Token Creator. An authorized principal with this role on the target account can mint short-lived impersonated credentials.",
+    "domain": "access",
+    "task": "4.2"
+  },
+  {
+    "q": "A team deploys Deployments and Services while delegating node maintenance. What meets both constraints?",
+    "o": [
+      "Managed instance group",
+      "GKE Autopilot",
+      "Regional replicated disk",
+      "Cloud Run service",
+      "Spot VM"
+    ],
+    "a": 1,
+    "e": "GKE Autopilot. Kubernetes manifests control workloads while Google handles node provisioning. Set realistic Pod requests.",
+    "domain": "implementation",
+    "task": "2.1"
+  },
+  {
+    "q": "A team wants Google to maintain the documented service permission set. Which role type should it choose?",
+    "o": [
+      "Custom role",
+      "Deny policy",
+      "IAM condition",
+      "Inherited allow binding",
+      "Predefined role"
+    ],
+    "a": 4,
+    "e": "Predefined role. Google maintains a product-specific permission set. Review the current permissions for the work required.",
+    "domain": "access",
+    "task": "4.1"
+  },
+  {
+    "q": "What resizes a Standard node pool to accommodate unschedulable Pods?",
+    "o": [
+      "Revision traffic split",
+      "Horizontal Pod Autoscaler",
+      "Agent Runtime deployment",
+      "Node pool autoscaling",
+      "Snapshot schedule"
+    ],
+    "a": 3,
+    "e": "Node pool autoscaling. Changes available GKE Standard nodes when Pod scheduling requirements exceed or release capacity.",
+    "domain": "operations",
+    "task": "3.1"
+  },
+  {
+    "q": "A partner application runs in another cloud and already has a trusted identity provider. Which credential mechanism avoids a long-lived key?",
+    "o": [
+      "Service Account Token Creator",
+      "Workload Identity Federation",
+      "Service Account User",
+      "Workload Identity Federation for GKE",
+      "Attached service account"
+    ],
+    "a": 1,
+    "e": "Workload Identity Federation. An external workload exchanges a trusted identity assertion for short-lived Google credentials.",
+    "domain": "access",
+    "task": "4.2"
+  },
+  {
+    "q": "Where can a database owner review fleet-wide health issues?",
+    "o": [
+      "Database Center",
+      "Customer-managed encryption key",
+      "Retention policy lock",
+      "Lifecycle rule",
+      "Point-in-time recovery"
+    ],
+    "a": 0,
+    "e": "Database Center. Provides a fleet view of database health and configuration for investigation.",
+    "domain": "operations",
+    "task": "3.2"
+  },
+  {
+    "q": "A managed service can no longer decrypt data after its KMS permissions changed. Which protection model is in use?",
+    "o": [
+      "Customer-managed encryption key",
+      "Retention policy lock",
+      "Lifecycle rule",
+      "Database Center",
+      "Point-in-time recovery"
+    ],
+    "a": 0,
+    "e": "Customer-managed encryption key. Cloud KMS gives the customer control over the key and its access. Preserve availability for service agents and data recovery.",
+    "domain": "operations",
+    "task": "3.2"
+  },
+  {
+    "q": "A dual-zone disk protects the application’s writes. Which two additional checks belong in a zone-failover rehearsal?",
+    "o": [
+      "The disk is replaced by the latest nightly export before every failover",
+      "The standby depends on the failed zone for all capacity",
+      "The application starts consistently from the recovered data",
+      "A standby in a supported replica zone can attach the disk"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Replicated block storage preserves data, while compute placement, attach permissions and application recovery determine whether service can resume.",
+    "domain": "implementation",
+    "task": "2.1"
+  },
+  {
+    "q": "A bucket has a locked ten-year retention policy. What two outcomes should a records team expect?",
+    "o": [
+      "Locking automatically makes a second independent recovery copy",
+      "A lifecycle delete can always erase an object on day one",
+      "The minimum can be increased after locking",
+      "A later policy change cannot shorten the ten-year minimum"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "A lock protects the minimum duration and permits an extension. Retention and lifecycle rules do not provide a separate recovery copy.",
+    "domain": "operations",
+    "task": "3.2"
+  },
+  {
+    "q": "A Kubernetes team wants managed ingestion for its Prometheus series. Which service fits?",
+    "o": [
+      "Cloud Trace",
+      "Log Router sink",
+      "Managed Service for Prometheus",
+      "Ops Agent",
+      "Personalized Service Health"
+    ],
+    "a": 2,
+    "e": "Managed Service for Prometheus. Ingest and query Prometheus-compatible time series using PromQL.",
+    "domain": "operations",
+    "task": "3.4"
+  },
+  {
+    "q": "A team wants to process budget updates with a managed message subscriber. What should it configure?",
+    "o": [
+      "BigQuery billing export",
+      "Forecast threshold",
+      "Pub/Sub budget notifications",
+      "Billing account link",
+      "Actual-spend threshold"
+    ],
+    "a": 2,
+    "e": "Pub/Sub budget notifications. Send budget updates to a topic for a subscriber to process. Implement changes separately and verify input and scope.",
+    "domain": "environment",
+    "task": "1.2"
+  },
+  {
+    "q": "Which tool can separate API latency from a backend call inside the same request?",
+    "o": [
+      "Log Router sink",
+      "Cloud Trace",
+      "Managed Service for Prometheus",
+      "Ops Agent",
+      "Personalized Service Health"
+    ],
+    "a": 1,
+    "e": "Cloud Trace. Distributed traces split request time into spans across services, exposing which call dominates latency.",
+    "domain": "operations",
+    "task": "3.4"
+  },
+  {
+    "q": "Which GKE feature maps workload identities to Google Cloud access without giving every Pod the node’s role?",
+    "o": [
+      "Attached service account",
+      "Service Account Token Creator",
+      "Workload Identity Federation for GKE",
+      "Service Account User",
+      "Workload Identity Federation"
+    ],
+    "a": 2,
+    "e": "Workload Identity Federation for GKE. Grant access to a Kubernetes workload identity or authorize linkage to an IAM service account, avoiding shared node credentials.",
+    "domain": "access",
+    "task": "4.2"
+  },
+  {
+    "q": "Two web backends share one public IP and differ by URL path. Which front end suits them?",
+    "o": [
+      "Shared VPC",
+      "Secure tag",
+      "Cloud Interconnect",
+      "Application Load Balancer",
+      "Cloud VPN"
+    ],
+    "a": 3,
+    "e": "Application Load Balancer. Layer 7 routing can direct HTTP requests to different backends by host or path.",
+    "domain": "implementation",
+    "task": "2.3"
+  },
+  {
+    "q": "An AI-generated plan proposes replacing a production gateway although the ticket only adds a label. What should the reviewer do next?",
+    "o": [
+      "Remove all state so the next run shows only creates",
+      "Give the pipeline Owner and repeat the same apply",
+      "Approve because the plan completed successfully",
+      "Inspect the replacement-triggering diff and prepare a corrected plan"
+    ],
+    "a": 3,
+    "e": "A valid plan can describe an unintended replacement. Resolve the cause and review the exact proposed actions before applying them.",
+    "domain": "implementation",
+    "task": "2.4"
+  },
+  {
+    "q": "Procurement wants notification only after billed usage reaches a specified portion of budget. Which condition fits?",
+    "o": [
+      "Billing account link",
+      "Forecast threshold",
+      "Actual-spend threshold",
+      "BigQuery billing export",
+      "Pub/Sub budget notifications"
+    ],
+    "a": 2,
+    "e": "Actual-spend threshold. Actual thresholds compare accumulated cost with a fraction of the configured budget.",
+    "domain": "environment",
+    "task": "1.2"
+  },
+  {
+    "q": "Analysts group click records by country once per week. Which data engine fits?",
+    "o": [
+      "Spanner",
+      "Bigtable",
+      "BigQuery",
+      "Cloud Storage",
+      "Filestore"
+    ],
+    "a": 2,
+    "e": "BigQuery. Columnar analytical execution is designed for aggregations over large data sets.",
+    "domain": "implementation",
+    "task": "2.2"
+  },
+  {
+    "q": "An event adapter invokes a stateless container over HTTP. Which service can scale the container to zero?",
+    "o": [
+      "Regional replicated disk",
+      "GKE Autopilot",
+      "Cloud Run service",
+      "Managed instance group",
+      "Spot VM"
+    ],
+    "a": 2,
+    "e": "Cloud Run service. Deploy a request-driven container as revisions and let the platform scale it within configured limits.",
+    "domain": "implementation",
+    "task": "2.1"
+  },
+  {
+    "q": "A launch requires 300 cores where the regional project limit is 200. Which control should be adjusted?",
+    "o": [
+      "Workforce Identity Federation",
+      "Cloud Quotas",
+      "Cloud Asset Inventory",
+      "Organization Policy",
+      "Service Usage"
+    ],
+    "a": 1,
+    "e": "Cloud Quotas. Check regional headroom independently of service availability and ask for an increase before provisioning.",
+    "domain": "environment",
+    "task": "1.1"
+  },
+  {
+    "q": "Which network model allows service projects to consume a centrally controlled subnet?",
+    "o": [
+      "Shared VPC",
+      "Cloud VPN",
+      "Cloud Interconnect",
+      "Secure tag",
+      "Application Load Balancer"
+    ],
+    "a": 0,
+    "e": "Shared VPC. The host project owns networks and subnets. Service projects deploy workloads into delegated subnets.",
+    "domain": "implementation",
+    "task": "2.3"
+  },
+  {
+    "q": "Instances lack public addresses but need outbound connections to internet endpoints. What provides translation?",
+    "o": [
+      "Cloud NAT",
+      "Cloud DNS private zone",
+      "Custom static route",
+      "Reserved static address",
+      "Subnet expansion"
+    ],
+    "a": 0,
+    "e": "Cloud NAT. Allows eligible instances without external IPv4 addresses to start outbound connections and receive their replies.",
+    "domain": "operations",
+    "task": "3.3"
+  },
+  {
+    "q": "A release engineer needs separate staging and production values for the same Kubernetes chart. Which tool consumes them?",
+    "o": [
+      "Fabric FAST",
+      "Config Connector",
+      "Terraform plan",
+      "Helm"
+    ],
+    "a": 3,
+    "e": "Helm. A chart packages related Kubernetes resources and parameterizes release values.",
+    "domain": "implementation",
+    "task": "2.4"
+  },
+  {
+    "q": "An archive stores complete media objects and can tolerate retrieval fees. Which service supports named objects and storage classes?",
+    "o": [
+      "Spanner",
+      "Bigtable",
+      "Cloud Storage",
+      "Filestore",
+      "BigQuery"
+    ],
+    "a": 2,
+    "e": "Cloud Storage. Buckets hold objects addressed by name. Select location and storage class against access frequency, retention and retrieval costs.",
+    "domain": "implementation",
+    "task": "2.2"
+  },
+  {
+    "q": "Which mechanism preserves a series of block-device recovery points?",
+    "o": [
+      "Agent Runtime deployment",
+      "Snapshot schedule",
+      "Horizontal Pod Autoscaler",
+      "Revision traffic split",
+      "Node pool autoscaling"
+    ],
+    "a": 1,
+    "e": "Snapshot schedule. Recurring disk snapshots provide dated recovery points. Verify restoration on a separate disk.",
+    "domain": "operations",
+    "task": "3.1"
+  },
+  {
+    "q": "An explicit policy blocks a supported action even though a project role grants it. Which control should the reviewer inspect?",
+    "o": [
+      "Inherited allow binding",
+      "Deny policy",
+      "Predefined role",
+      "Custom role",
+      "IAM condition"
+    ],
+    "a": 1,
+    "e": "Deny policy. An applicable deny of a supported permission takes precedence over an allow, subject to configured exceptions.",
+    "domain": "access",
+    "task": "4.1"
+  },
+  {
+    "q": "A Cloud Run team must restore all traffic to the known-good revision without rebuilding. Which control can it change?",
+    "o": [
+      "Agent Runtime deployment",
+      "Revision traffic split",
+      "Horizontal Pod Autoscaler",
+      "Node pool autoscaling",
+      "Snapshot schedule"
+    ],
+    "a": 1,
+    "e": "Revision traffic split. Allocate a percentage to each eligible revision and measure results separately.",
+    "domain": "operations",
+    "task": "3.1"
+  },
+  {
+    "q": "The new project has no active payer. Which relationship must be established?",
+    "o": [
+      "BigQuery billing export",
+      "Pub/Sub budget notifications",
+      "Actual-spend threshold",
+      "Forecast threshold",
+      "Billing account link"
+    ],
+    "a": 4,
+    "e": "Billing account link. A project charges usage to its linked billing account. Changing the link changes the destination of future charges.",
+    "domain": "environment",
+    "task": "1.2"
+  },
+  {
+    "q": "An administrator must maintain an exact minimal permission bundle across projects. What can represent it?",
+    "o": [
+      "IAM condition",
+      "Predefined role",
+      "Deny policy",
+      "Inherited allow binding",
+      "Custom role"
+    ],
+    "a": 4,
+    "e": "Custom role. Bundle supported permissions into a user-managed role when no suitable predefined role meets a strict permission boundary.",
+    "domain": "access",
+    "task": "4.1"
+  },
+  {
+    "q": "A VM can resolve its private service name but cannot download external packages. Which two checks test the egress path?",
+    "o": [
+      "Applicable routes and egress firewall policies allow the destination",
+      "The private DNS zone uses the shortest possible suffix",
+      "Its subnet and region are covered by the intended Cloud NAT configuration",
+      "The VM has a second internal alias IP"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "Name resolution is working. NAT scope, the route and egress policy all affect whether a private VM can establish an external connection.",
+    "domain": "operations",
+    "task": "3.3"
+  },
+  {
+    "q": "Staff must use an external SAML provider to reach the console. Which integration is intended for people?",
+    "o": [
+      "Cloud Asset Inventory",
+      "Cloud Quotas",
+      "Service Usage",
+      "Workforce Identity Federation",
+      "Organization Policy"
+    ],
+    "a": 3,
+    "e": "Workforce Identity Federation. Map workforce attributes from an external identity provider so employees can use Google Cloud with their enterprise identity.",
+    "domain": "environment",
+    "task": "1.1"
+  },
+  {
+    "q": "An ingestion service needs low-latency key-based reads over a very large sparse table. Which database fits?",
+    "o": [
+      "Filestore",
+      "Spanner",
+      "BigQuery",
+      "Bigtable",
+      "Cloud Storage"
+    ],
+    "a": 3,
+    "e": "Bigtable. Wide-column storage supports high-throughput key-range access. Design row keys to distribute writes.",
+    "domain": "implementation",
+    "task": "2.2"
+  },
+  {
+    "q": "A new project immediately grants folder auditors visibility. Which kind of grant explains that?",
+    "o": [
+      "Predefined role",
+      "Deny policy",
+      "Inherited allow binding",
+      "IAM condition",
+      "Custom role"
+    ],
+    "a": 2,
+    "e": "Inherited allow binding. An allow binding at an ancestor can grant its permissions on descendants.",
+    "domain": "access",
+    "task": "4.1"
+  },
+  {
+    "q": "A security team wants matching audit logs delivered to BigQuery. Which routing configuration is needed?",
+    "o": [
+      "Managed Service for Prometheus",
+      "Cloud Trace",
+      "Log Router sink",
+      "Ops Agent",
+      "Personalized Service Health"
+    ],
+    "a": 2,
+    "e": "Log Router sink. Filters and routes matching log entries to a supported destination such as BigQuery.",
+    "domain": "operations",
+    "task": "3.4"
+  },
+  {
+    "q": "Where should an operator publish a private service name for authorized VPCs?",
+    "o": [
+      "Cloud DNS private zone",
+      "Subnet expansion",
+      "Custom static route",
+      "Reserved static address",
+      "Cloud NAT"
+    ],
+    "a": 0,
+    "e": "Cloud DNS private zone. Publishes names only to authorized networks. Check visibility and the requested suffix.",
+    "domain": "operations",
+    "task": "3.3"
+  },
+  {
+    "q": "A release operator can attach a runtime service account but cannot read the application bucket. Which two statements are consistent with that design?",
+    "o": [
+      "Attaching the account automatically grants the deployer all bucket reads",
+      "Attaching the account requires permission to act as it",
+      "A downloaded key is required for every attached runtime account",
+      "The runtime account can have bucket access independently of the deployer"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "Deployment privileges and the permissions the running identity has on data are separate grants.",
+    "domain": "access",
+    "task": "4.2"
+  },
+  {
+    "q": "Autoscaling identical Compute Engine web VMs requires which grouping resource?",
+    "o": [
+      "Regional replicated disk",
+      "Cloud Run service",
+      "Managed instance group",
+      "Spot VM",
+      "GKE Autopilot"
+    ],
+    "a": 2,
+    "e": "Managed instance group. A template defines replaceable VMs. Health checks, an autoscaler and a regional placement policy can support a stateless tier.",
+    "domain": "implementation",
+    "task": "2.1"
+  },
+  {
+    "q": "Which managed deployment requires the agent’s dependencies and execution identity to accompany its update?",
+    "o": [
+      "Revision traffic split",
+      "Horizontal Pod Autoscaler",
+      "Node pool autoscaling",
+      "Snapshot schedule",
+      "Agent Runtime deployment"
+    ],
+    "a": 4,
+    "e": "Agent Runtime deployment. Package agent dependencies, select a region and an execution identity, then update the managed agent resource for a new release.",
+    "domain": "operations",
+    "task": "3.1"
+  },
+  {
+    "q": "Where can an auditor search for disks carrying a given label across a folder?",
+    "o": [
+      "Organization Policy",
+      "Cloud Quotas",
+      "Workforce Identity Federation",
+      "Service Usage",
+      "Cloud Asset Inventory"
+    ],
+    "a": 4,
+    "e": "Cloud Asset Inventory. Query resource metadata across a chosen project, folder or organization and inspect the caller’s visibility.",
+    "domain": "environment",
+    "task": "1.1"
+  },
+  {
+    "q": "A Cloud Run service needs credentials for its own runtime account. What should the service use?",
+    "o": [
+      "Attached service account",
+      "Service Account Token Creator",
+      "Service Account User",
+      "Workload Identity Federation for GKE",
+      "Workload Identity Federation"
+    ],
+    "a": 0,
+    "e": "Attached service account. A workload on a supported Google Cloud resource can obtain credentials for its runtime identity without a key file.",
+    "domain": "access",
+    "task": "4.2"
+  },
+  {
+    "q": "The platform team needs a Google Cloud foundation blueprint with staged organization setup. What can it start from?",
+    "o": [
+      "Terraform plan",
+      "Fabric FAST",
+      "Config Connector",
+      "Helm"
+    ],
+    "a": 1,
+    "e": "Fabric FAST. Google’s foundation blueprint provides a structured starting point for organization-level foundations.",
+    "domain": "implementation",
+    "task": "2.4"
+  },
+  {
+    "q": "A $3,000 budget has an 80% actual threshold and a 100% forecast threshold. Recorded spend is $2,250 and projected spend is $3,200. Which thresholds qualify now?",
+    "o": [
+      "Forecast only",
+      "Both thresholds",
+      "Actual only",
+      "Neither threshold"
+    ],
+    "a": 0,
+    "e": "Actual is 75%. Forecast is about 107%, above the forecast threshold. Budget notifications do not stop the workload.",
+    "domain": "environment",
+    "task": "1.2"
+  },
+  {
+    "q": "How should a firewall administrator identify a restricted target group whose membership requires IAM permission?",
+    "o": [
+      "Cloud Interconnect",
+      "Secure tag",
+      "Shared VPC",
+      "Cloud VPN",
+      "Application Load Balancer"
+    ],
+    "a": 1,
+    "e": "Secure tag. IAM governs which principals may bind this tag for a firewall policy to match.",
+    "domain": "implementation",
+    "task": "2.3"
+  },
+  {
+    "q": "How should a VPC operator specify a fixed destination prefix and next hop?",
+    "o": [
+      "Custom static route",
+      "Cloud NAT",
+      "Cloud DNS private zone",
+      "Subnet expansion",
+      "Reserved static address"
+    ],
+    "a": 0,
+    "e": "Custom static route. Specifies a destination prefix and eligible next hop for traffic matching the route.",
+    "domain": "operations",
+    "task": "3.3"
+  },
+  {
+    "q": "Which option provides private hybrid connectivity through a supported carrier?",
+    "o": [
+      "Secure tag",
+      "Cloud VPN",
+      "Application Load Balancer",
+      "Cloud Interconnect",
+      "Shared VPC"
+    ],
+    "a": 3,
+    "e": "Cloud Interconnect. Dedicated or Partner Interconnect supplies private connectivity through a physical or provider connection. Plan redundancy and encryption separately.",
+    "domain": "implementation",
+    "task": "2.3"
+  },
+  {
+    "q": "Which shared storage can an unchanged application mount over NFS?",
+    "o": [
+      "Bigtable",
+      "Spanner",
+      "Filestore",
+      "Cloud Storage",
+      "BigQuery"
+    ],
+    "a": 2,
+    "e": "Filestore. Provides a managed NFS file system when multiple clients need a shared directory tree.",
+    "domain": "implementation",
+    "task": "2.2"
+  },
+  {
+    "q": "Which mechanism expresses an expiry on an otherwise valid role grant?",
+    "o": [
+      "Predefined role",
+      "IAM condition",
+      "Deny policy",
+      "Custom role",
+      "Inherited allow binding"
+    ],
+    "a": 1,
+    "e": "IAM condition. A binding can restrict when or for which eligible resource the grant applies.",
+    "domain": "access",
+    "task": "4.1"
+  },
+  {
+    "q": "Which source provides detailed charges for comparison with a cost-allocation table?",
+    "o": [
+      "Actual-spend threshold",
+      "Pub/Sub budget notifications",
+      "BigQuery billing export",
+      "Forecast threshold",
+      "Billing account link"
+    ],
+    "a": 2,
+    "e": "BigQuery billing export. Export line items for historical analysis by project, SKU or label. Enable the export early and account for reporting latency.",
+    "domain": "environment",
+    "task": "1.2"
+  }
+]

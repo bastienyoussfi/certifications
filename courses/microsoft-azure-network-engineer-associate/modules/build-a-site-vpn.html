@@ -1,0 +1,28 @@
+<h2 id="task-2-1">Build a resilient site-to-site VPN</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A depot has two internet routers and needs encrypted traffic to Azure during maintenance on one path. The tunnel shows connected but a newly added depot subnet is unreachable. What would you compare?</p>
+<details><summary>Check your reasoning</summary><p>Record endpoint pairs and failure domains. Select a route-based VPN gateway SKU that meets the throughput, tunnel count, redundancy and BGP requirements. Create the Azure gateway in GatewaySubnet, represent the branch device and its prefixes with a local network gateway, and configure the connection with compatible settings at both ends. Test each intended failover path.</p></details>
+<p><a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3136s">Watch the source lesson at 52:16</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Virtual network gateway</dt><dd>Deploy the Azure-side managed VPN gateway with appropriate type, SKU and IP configuration. Size the subnet and plan for resilience.</dd>
+<dt>Local network gateway</dt><dd>Represent the remote device’s public endpoint and branch prefixes or BGP settings. Keep the representation consistent with the physical branch.</dd>
+<dt>Connection IPsec and IKE policy</dt><dd>Set mutually supported negotiation and data-plane parameters on the connection and peer device. Verify settings on both sides.</dd>
+<dt>Independent tunnel paths</dt><dd>Place gateway instances, public endpoints and branch devices so the required single failure does not remove every tunnel. Test under actual failover conditions.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>A connected tunnel establishes a control-plane milestone. Check the branch prefix or actual BGP advertisement, effective routes in both directions and the applicable rules. When negotiation itself fails, compare endpoint addresses, shared secret and compatible IKE and IPsec policy, using diagnostics without putting secrets in logs.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-1-1">Draw independent branch and Azure tunnel paths and mark the failure that each survives. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3136s">Watch 52:16</a></li>
+<li id="skill-2-1-2">Choose a supported gateway SKU for the required throughput, tunnel count and availability zones. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3214s">Watch 53:34</a></li>
+<li id="skill-2-1-3">Match the Azure and branch gateway addresses and the reachable prefixes on each side. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3276s">Watch 54:36</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3293s">Continue at 54:53</a></li>
+<li id="skill-2-1-4">Check whether the peer requires policy-based traffic selectors or supports a route-based design. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3176s">Watch 52:56</a></li>
+<li id="skill-2-1-5">Represent the branch gateway address and branch prefixes in a local network gateway. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3282s">Watch 54:42</a></li>
+<li id="skill-2-1-6">Compare the IKE and IPsec policy proposals at both ends, including lifetimes and PFS settings. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3299s">Watch 54:59</a></li>
+<li id="skill-2-1-7">Identify GatewaySubnet, public IP configuration, VPN type and SKU before gateway creation. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3276s">Watch 54:36</a></li>
+<li id="skill-2-1-8">For an established tunnel with an unreachable prefix, check effective routes and traffic selectors. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3368s">Watch 56:08</a></li>
+<li id="skill-2-1-9">Trace a migrating VM’s path through Azure Extended Network and identify when its preserved IP can be replaced with native routed connectivity. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3398s">Watch 56:38</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700#design-implement-and-manage-a-site-to-site-vpn-connection">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/cisco-ccna/modules/vpn-boundaries">Choose remote-access or site-to-site IPsec</a></p>

@@ -1,0 +1,20 @@
+<h2 id="task-1-10">Check host addresses, gateways and resolvers</h2>
+<p>The DHCP lab reads the Windows client’s full IP configuration after renewing a lease. The Linux and macOS checks below extend that example.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A laptop can ping its local router and a remote IP but cannot resolve an internal name. Which client settings would you collect before changing its address?</p>
+<details><summary>Check your reasoning</summary><p>Record the interface prefix, default route and DNS resolver separately. On Windows use ipconfig /all and route print, on Linux use ip address, ip route and resolvectl status where available, and on macOS use ifconfig, route -n get default and scutil --dns. Test the FQDN against the expected resolver.</p></details>
+<p><a href="https://www.youtube.com/watch?v=cgMsoIQB9Wk&amp;t=311s">Jeremy’s IT Lab · 5:11</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/79">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>ipconfig /all</dt><dd>Windows displays the interface address, mask, gateway, DHCP and DNS configuration in the full listing.</dd>
+<dt>ip route</dt><dd>Linux uses the routing table to select its default gateway and interface.</dd>
+<dt>scutil --dns</dt><dd>macOS displays resolver configuration, including scoped resolvers, with this command.</dd>
+<dt>ip address</dt><dd>Linux lists interface addresses, prefixes and flags with this command.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-10-1">On Windows, compare ipconfig /all with route print. On Linux, compare ip address and ip route and inspect the active resolver configuration.</li>
+<li id="skill-1-10-2">On macOS, collect the interface prefix, route -n get default and scutil --dns results. Isolate name-resolution failure from a missing route using the same destination.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=2">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/choose-diagnostic-tools">Choose a measurement that can settle the diagnosis</a></p>

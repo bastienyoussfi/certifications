@@ -1,0 +1,48 @@
+<h2 id="task-2-2">Evaluate retrieval before tuning the answer</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A policy question has two labeled relevant passages. The first-stage top three contain one of them at rank three. The model omits the exception found in the second passage. What can ranking alone improve?</p>
+<details><summary>Check your reasoning</summary><p>At k=3 the candidate recall is one half. Reciprocal rank for the first relevant passage is one third. A reranker can move the retrieved passage higher, improving ordering, but it cannot introduce the absent passage. Check source eligibility, parsing, chunking and candidate depth before modifying the generator.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=948s">Watch the source lesson at 15:48</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Recall at k</dt><dd>Divide the number of labeled relevant passages present in the top k by the total labeled relevant passages for that query.</dd>
+<dt>Reciprocal rank</dt><dd>Take one divided by the rank of the first relevant result, or zero when absent. Average across queries for mean reciprocal rank.</dd>
+<dt>Reranking</dt><dd>Rescore a bounded set of retrieved candidates using a stronger relevance signal. Measure latency and quality against the original ordering.</dd>
+<dt>Source eligibility filtering</dt><dd>Restrict candidates to approved, applicable, permitted revisions. Keep the eligibility rule consistent across retrieval and evaluation.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>An obsolete and a current manual may be semantically similar. Use effective dates and entitlement filters to define eligible sources. Evaluate candidate recall on that eligible population and identify whether extra context helps or crowds out the evidence.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-2-1">Two documents conflict about a warranty period. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=948s">Watch 15:48</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=973s">Continue at 16:13</a><details><summary>Check your answer</summary><p>Prefer an approved source for the product, jurisdiction and effective date. Preserve superseded versions for historical questions and avoid mixing incompatible editions in one unqualified answer.</p></details></li>
+<li id="skill-2-2-2">Test whether gold passages enter the top results. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=1680s">Watch 28:00</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=1714s">Continue at 28:34</a><details><summary>Check your answer</summary><p>Define relevance labels and candidate depth. Recall at k measures the fraction of labeled relevant items found. Reciprocal rank rewards the first relevant item appearing early. Evaluate by query segment.</p></details></li>
+<li id="skill-2-2-3">A long policy separates exceptions from the rule they modify. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=1425s">Watch 23:45</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=1440s">Continue at 24:00</a><details><summary>Check your answer</summary><p>Try section-aware, semantic or parent-child chunking. Retrieve a small child for precise matching, then supply a bounded parent section with its original provenance where appropriate.</p></details></li>
+<li id="skill-2-2-4">Which stage can improve ordering but cannot recover an omitted passage? <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=1836s">Watch 30:36</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=1842s">Continue at 30:42</a><details><summary>Check your answer</summary><p>A reranker rescores a candidate list. Increase first-stage coverage or repair the index if the reference is absent. Measure ranking and latency separately.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-gen-ai-associate-exam-guide-august-2026.pdf#page=4">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Measure candidate recall and the effect of reranking</h2>
+<p>Save as retrieval.py and run python3 retrieval.py. These synthetic first-stage rankings contain three authorized passage IDs per query. The judgments list all acceptable evidence. The reranker supplies one fixed score per candidate. Predict which question reranking alone can repair.</p>
+<pre><code>judgments = {&quot;filter&quot;: {&quot;B&quot;, &quot;D&quot;}, &quot;reset&quot;: {&quot;E&quot;}, &quot;torque&quot;: {&quot;J&quot;}}
+candidates = {&quot;filter&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;D&quot;], &quot;reset&quot;: [&quot;E&quot;, &quot;F&quot;, &quot;G&quot;],
+              &quot;torque&quot;: [&quot;H&quot;, &quot;I&quot;, &quot;K&quot;]}
+scores = {&quot;A&quot;: 1, &quot;B&quot;: 6, &quot;D&quot;: 4, &quot;E&quot;: 5, &quot;F&quot;: 3, &quot;G&quot;: 1,
+          &quot;H&quot;: 3, &quot;I&quot;: 4, &quot;K&quot;: 5}
+
+def evaluate(rankings):
+    recall = []
+    reciprocal_ranks = []
+    for query, ranking in rankings.items():
+        relevant = judgments[query]
+        recall.append(len(set(ranking[:3]) &amp; relevant) / len(relevant))
+        hits = [i for i, passage in enumerate(ranking[:3], 1) if passage in relevant]
+        reciprocal_ranks.append(1 / hits[0] if hits else 0)
+    return sum(recall) / len(recall), sum(reciprocal_ranks) / len(reciprocal_ranks)
+
+reranked = {query: sorted(ids, key=scores.get, reverse=True)
+            for query, ids in candidates.items()}
+for name, ranking in [(&quot;first pass&quot;, candidates), (&quot;reranked&quot;, reranked)]:
+    recall, mrr = evaluate(ranking)
+    print(f&quot;{name}: recall@3 {recall:.3f}, MRR@3 {mrr:.3f}&quot;)</code></pre>
+<details><summary>Check the result</summary><pre>first pass: recall@3 0.667, MRR@3 0.500
+reranked: recall@3 0.667, MRR@3 0.667</pre><p>Moving B to first position improves reciprocal rank on the filter question. The torque query still misses J in both runs. Inspect its source, filter, chunk boundary and candidate depth. Replace K with the authorized passage J, give J score 6, and verify that both reranked metrics reach 1.000.</p></details>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/delta-lake">Delta Lake</a></p>

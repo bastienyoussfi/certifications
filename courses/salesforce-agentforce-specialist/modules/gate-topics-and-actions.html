@@ -1,0 +1,22 @@
+<h2 id="task-3-2">Gate topics and actions on verified state</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A standard record lookup meets the team’s needs. Issuing a repair authorization, however, requires a custom business rule and a verified claim. How should the builder configure the agent?</p>
+<details><summary>Check your reasoning</summary><p>Reuse the standard action where its behavior fits. Wrap the approved authorization process in a custom action, define its inputs and outputs, and expose it within a clearly scoped topic or subagent. Bind a trusted claim identifier, apply a filter to the action and enforce authorization in the underlying flow or service.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=3932s">Watch the source lesson at 1:05:32</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Action filter</dt><dd>Make a capability available only when explicit conditions on trusted state hold. Reinforce the rule at the operation boundary.</dd>
+<dt>Template expression</dt><dd>Reference or evaluate variables in scripted conditions, instructions and inputs. Check the expression against missing and unexpected values.</dd>
+<dt>Standard action</dt><dd>Reuse a supplied capability when its contract already satisfies the job. Verify its permissions, supported objects and outputs.</dd>
+<dt>Custom action</dt><dd>Expose a specific flow, Apex operation or other supported implementation with a clear contract when built-in behavior is insufficient.</dd>
+<dt>Topic classification and scope</dt><dd>Specify when a standard or custom topic should be selected and what the agent must do inside it. Test overlapping descriptions using ambiguous utterances.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Try the same request before verification, after verification and after a claim has expired. Inspect what the agent is permitted to choose at each step. An instruction to be careful cannot substitute for a deterministic check on availability and permissions.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-2-1">Gate a replacement action using a verified identity and eligibility flag. Evaluate the filter and a variable-based expression for false, missing and true values. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=3932s">Watch 1:05:32</a></li>
+<li id="skill-3-2-2">Choose a standard lookup and a custom authorization flow. Write their input contracts and topic scopes, then route two similar requests to check for ambiguity. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=4075s">Watch 1:07:55</a></li>
+</ol>
+<p><a href="https://help.salesforce.com/s/articleView?id=005298924&amp;language=en_US&amp;type=1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-power-platform-fundamentals/modules/build-a-reliable-flow">Test the trigger and both approval branches</a></p>

@@ -1,0 +1,20 @@
+<h2 id="task-5-2">Check effective access for a representative user</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A fulfiller can open an incident but cannot see a restricted cost field. In a separate test the admin account sees everything. Is the fulfiller&#x27;s result necessarily a defect?</p>
+<details><summary>Check your reasoning</summary><p>Evaluate the operation and both record-level and field-level access. Permission to read a record does not automatically grant its restricted fields. Inspect required roles, conditions and applicable access controls, then test using a representative user and an unrelated record. A form layout alone cannot enforce the boundary.</p></details>
+<p><a href="https://www.youtube.com/watch?v=YMemdtmUzxQ&amp;t=7669s">Watch the source lesson at 2:07:49</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Record-level ACL</dt><dd>Restrict an operation such as read or write on a table&#x27;s records. Applicable access checks must pass before the record is available.</dd>
+<dt>Field-level ACL</dt><dd>Protect a particular field independently of how the form displays it. The user must also have applicable access to the record.</dd>
+<dt>Group role assignment</dt><dd>Manage shared permissions through roles assigned to groups and inspect the user&#x27;s effective memberships. A role is one input to access evaluation.</dd>
+<dt>Representative access test</dt><dd>In an authorized test environment use a non-admin persona, known record and expected operation. Compare allowed and denied outcomes.</dd>
+</dl>
+<h3>Build a permission matrix</h3>
+<p>For cost data, test an assigned fulfiller who can read the row and its cost, a second reader who can see the row but not cost, and a user who cannot read the row. Repeat through supported list and form views. Hiding a field in one layout cannot establish the last two outcomes.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-2-1">Trace a user through group membership, roles and applicable record and field access controls. Verify allowed and denied reads or writes on representative records. <a href="https://www.youtube.com/watch?v=YMemdtmUzxQ&amp;t=7669s">Watch 2:07:49</a></li>
+</ol>
+<p><a href="https://learning.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB0011554">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/role-scopes">Explain effective resource access</a></p>

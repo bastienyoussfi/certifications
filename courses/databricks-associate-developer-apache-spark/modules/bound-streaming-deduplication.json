@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which operator handles duplicate IDs with different event times inside a declared watermark bound?",
+    "o": [
+      "Within-watermark key deduplication",
+      "Event-time window aggregation",
+      "Unbounded key history",
+      "Event-time watermark"
+    ],
+    "a": 0,
+    "e": "Within-watermark key deduplication. Use dropDuplicatesWithinWatermark with a watermark and the business ID when duplicates can have different event times inside the delay bound.",
+    "domain": "streaming",
+    "task": "5.2"
+  },
+  {
+    "q": "What allows supported state cleanup to follow observed event time?",
+    "o": [
+      "Within-watermark key deduplication",
+      "Event-time window aggregation",
+      "Event-time watermark",
+      "Unbounded key history"
+    ],
+    "a": 2,
+    "e": "Event-time watermark. Define a lateness delay on an event-time column so eligible operators can finalize results or evict state as observed event time advances. Beyond the guarantee, arrival alone cannot determine acceptance.",
+    "domain": "streaming",
+    "task": "5.2"
+  },
+  {
+    "q": "Which operation can summarize ticket entries by station and actual tap interval?",
+    "o": [
+      "Unbounded key history",
+      "Event-time window aggregation",
+      "Event-time watermark",
+      "Within-watermark key deduplication"
+    ],
+    "a": 1,
+    "e": "Event-time window aggregation. Assign events to time windows from their event timestamps and aggregate by window and optional key. Define window length, slide and acceptable lateness.",
+    "domain": "streaming",
+    "task": "5.2"
+  }
+]

@@ -1,0 +1,797 @@
+[
+  {
+    "q": "A team needs to label individual records of interest without adding a new workflow state. What feature should it consider?",
+    "o": [
+      "Form",
+      "Filter",
+      "Tag",
+      "List"
+    ],
+    "a": 2,
+    "e": "Tag. Apply a user-oriented classification to records for later organization or retrieval. Access to the tag does not grant access to the underlying data.",
+    "domain": "collaboration",
+    "task": "3.1"
+  },
+  {
+    "q": "A manager wants the present distribution of ticket priorities in a bar chart. What is appropriate?",
+    "o": [
+      "Notification",
+      "Dashboard",
+      "Current-state visualization",
+      "Historical indicator"
+    ],
+    "a": 2,
+    "e": "Current-state visualization. Aggregate the selected records by a field or measure at query time. Document filters and the population represented.",
+    "domain": "collaboration",
+    "task": "3.4"
+  },
+  {
+    "q": "A tester must confirm a changed field was stored before adding another note to the open record. What save behavior fits?",
+    "o": [
+      "Configure the form layout",
+      "Use a form template",
+      "Use a reference path",
+      "Save and remain on the form"
+    ],
+    "a": 3,
+    "e": "Save and remain on the form. Use the save action appropriate to the interface when the user needs to persist edits and continue working. Update or Submit commonly returns to the preceding list in the core UI.",
+    "domain": "collaboration",
+    "task": "3.2"
+  },
+  {
+    "q": "A department wants a questionnaire to select multiple existing catalog offerings for an employee move. What should organize them?",
+    "o": [
+      "Catalog task",
+      "Catalog item",
+      "Record producer",
+      "Order guide"
+    ],
+    "a": 3,
+    "e": "Order guide. Guide a user through ordering related catalog items together. The requested items can still have separate fulfillment paths.",
+    "domain": "selfservice",
+    "task": "4.2"
+  },
+  {
+    "q": "One requested item requires separate packaging and delivery steps with different owners. What records can represent those steps?",
+    "o": [
+      "Order guide",
+      "Catalog task",
+      "Catalog item",
+      "Record producer"
+    ],
+    "a": 1,
+    "e": "Catalog task. Assign a discrete piece of fulfillment work related to a requested item. A request can contain several items and tasks.",
+    "domain": "selfservice",
+    "task": "4.2"
+  },
+  {
+    "q": "A user opens a row to update its description and inspect its sections. What are they using?",
+    "o": [
+      "Filter",
+      "Tag",
+      "Form",
+      "List"
+    ],
+    "a": 2,
+    "e": "Form. A view of one record with its fields and related information. Different views may present the same record differently.",
+    "domain": "collaboration",
+    "task": "3.1"
+  },
+  {
+    "q": "An employee's expected job permissions disappeared after a transfer. Which source of inherited roles should be examined?",
+    "o": [
+      "Record-level ACL",
+      "Representative access test",
+      "Group role assignment",
+      "Field-level ACL"
+    ],
+    "a": 2,
+    "e": "Group role assignment. Manage shared permissions through roles assigned to groups and inspect the user's effective memberships. A role is one input to access evaluation.",
+    "domain": "database",
+    "task": "5.2"
+  },
+  {
+    "q": "A team needs to tell which service depends on a particular application component. Which record conveys that connection?",
+    "o": [
+      "Common Service Data Model",
+      "CI relationship",
+      "Asset record",
+      "Configuration item"
+    ],
+    "a": 1,
+    "e": "CI relationship. Describe how configuration items relate, such as a service depending on a component. Direction and currency affect impact analysis.",
+    "domain": "database",
+    "task": "5.4"
+  },
+  {
+    "q": "A supported server-side validation has to stop an invalid update before commit. Which rule timing should be considered?",
+    "o": [
+      "Client script",
+      "After business rule",
+      "Before business rule",
+      "UI policy"
+    ],
+    "a": 2,
+    "e": "Before business rule. Run appropriate server-side logic before a database operation is persisted. Keep the operation, condition and execution timing explicit.",
+    "domain": "migration",
+    "task": "6.1"
+  },
+  {
+    "q": "A workflow needs the saved source record before carrying out its server-side related-record logic. Which business rule timing is appropriate?",
+    "o": [
+      "UI policy",
+      "After business rule",
+      "Before business rule",
+      "Client script"
+    ],
+    "a": 1,
+    "e": "After business rule. Run server-side logic after a database operation, for example to update a related record when appropriate. Keep side effects bounded and avoid recursive writes.",
+    "domain": "migration",
+    "task": "6.1"
+  },
+  {
+    "q": "A nightly feed should match an existing asset by its unique source identifier. Which feature controls that lookup?",
+    "o": [
+      "Coalesce field",
+      "Import set table",
+      "Transform history",
+      "Transform map"
+    ],
+    "a": 0,
+    "e": "Coalesce field. Use a stable identifying value, or a supported combination of values, to decide whether to match an existing target record. No match normally leads to insertion under the configured transform.",
+    "domain": "database",
+    "task": "5.3"
+  },
+  {
+    "q": "A customer-defined integration credential is broader than necessary. Which side of the operating model should review and restrict it?",
+    "o": [
+      "Customer responsibility",
+      "Provider responsibility",
+      "Remediation verification",
+      "Security Center"
+    ],
+    "a": 0,
+    "e": "Customer responsibility. Assign owners for roles, data access, configuration and integrations under the customer's control. Recheck changes against business need.",
+    "domain": "database",
+    "task": "5.5"
+  },
+  {
+    "q": "An operator can sign in but cannot read any record on the target table. Which access boundary should be checked first?",
+    "o": [
+      "Record-level ACL",
+      "Group role assignment",
+      "Representative access test",
+      "Field-level ACL"
+    ],
+    "a": 0,
+    "e": "Record-level ACL. Restrict an operation such as read or write on a table's records. Applicable access checks must pass before the record is available.",
+    "domain": "database",
+    "task": "5.2"
+  },
+  {
+    "q": "A device record needs to point to a location maintained in a separate authoritative table. Which structure fits?",
+    "o": [
+      "Table extension",
+      "Unique record identifier",
+      "Reference field",
+      "Dictionary entry"
+    ],
+    "a": 2,
+    "e": "Reference field. Store a link to a record on another table. Resolve a related attribute through that reference when the current value is needed.",
+    "domain": "database",
+    "task": "5.1"
+  },
+  {
+    "q": "A release includes a form and a reference dataset that the update set does not capture. How should the owner handle the dataset?",
+    "o": [
+      "Capture scoped configuration",
+      "Preview the retrieved set",
+      "Resolve and verify",
+      "Plan a separate data move"
+    ],
+    "a": 3,
+    "e": "Plan a separate data move. Migrate appropriate business data using an approved data process, with identifiers, access and reconciliation. Routine transactional records are outside normal update-set capture.",
+    "domain": "migration",
+    "task": "6.2"
+  },
+  {
+    "q": "Employees need a self-service conversation that can pass structured answers to an existing flow. Which component faces the employee?",
+    "o": [
+      "Flow action",
+      "Reusable subflow",
+      "Virtual Agent topic",
+      "Flow trigger"
+    ],
+    "a": 2,
+    "e": "Virtual Agent topic. Guide a conversation to collect information, answer a question or invoke an approved process. Provide a route to a person when automation cannot resolve the need.",
+    "domain": "selfservice",
+    "task": "4.3"
+  },
+  {
+    "q": "A team wants to make a field read-only on a form when the state is Closed, using configuration where possible. Which control fits?",
+    "o": [
+      "Client script",
+      "After business rule",
+      "Before business rule",
+      "UI policy"
+    ],
+    "a": 3,
+    "e": "UI policy. Apply conditional form behavior declaratively, including making fields visible, read-only or mandatory on the supported form.",
+    "domain": "migration",
+    "task": "6.1"
+  },
+  {
+    "q": "A designer is deciding where all equipment requests of the same kind should live. Which data structure does that describe?",
+    "o": [
+      "Instance",
+      "Shared platform service",
+      "Table",
+      "Application"
+    ],
+    "a": 2,
+    "e": "Table. A collection of records of one kind, defined by fields and relationships. An individual request or incident is a row in an appropriate table.",
+    "domain": "navigation",
+    "task": "1.1"
+  },
+  {
+    "q": "Two nightly feeds describe the same device under different display names. Which two design choices should keep the device count stable? Select two.",
+    "o": [
+      "Create a fresh key for every delivery",
+      "Coalesce on a validated stable external key",
+      "Quarantine rows missing that key under the feed contract",
+      "Coalesce on the timestamp of this run"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "Stable identity allows matching across runs. Handling missing keys separately prevents accidental inserts or incorrect matches.",
+    "domain": "database",
+    "task": "5.3"
+  },
+  {
+    "q": "Agents share a view and need related fields grouped into a clearly labeled section. Which action fits?",
+    "o": [
+      "Use a form template",
+      "Configure the form layout",
+      "Use a reference path",
+      "Save and remain on the form"
+    ],
+    "a": 1,
+    "e": "Configure the form layout. Add or arrange fields and sections in a selected view with the appropriate design tool. Test the actual audience and interface.",
+    "domain": "collaboration",
+    "task": "3.2"
+  },
+  {
+    "q": "A store application appears in search, but the client is unsure it is licensed. Which review must precede rollout?",
+    "o": [
+      "Validate in subproduction",
+      "Inventory installed applications",
+      "Check dependencies and entitlement",
+      "Test using the intended role"
+    ],
+    "a": 2,
+    "e": "Check dependencies and entitlement. Verify prerequisites, subscriptions and activation requirements. A marketplace listing alone does not establish entitlement.",
+    "domain": "configuration",
+    "task": "2.1"
+  },
+  {
+    "q": "A report on the Task table can include different specialized task types. Which record model makes that possible?",
+    "o": [
+      "Assignment group",
+      "Assigned to",
+      "Visual Task Board",
+      "Task-derived record"
+    ],
+    "a": 3,
+    "e": "Task-derived record. Incident, change and other task types can inherit common fields while adding their own data and lifecycle behavior.",
+    "domain": "collaboration",
+    "task": "3.3"
+  },
+  {
+    "q": "A customer removed a field from a form and now wants to protect it in lists and other access paths. Which control should the administrator test?",
+    "o": [
+      "A collapsed form section",
+      "A shorter field label",
+      "A different form layout",
+      "A field read ACL with representative users"
+    ],
+    "a": 3,
+    "e": "The form layout controls presentation. An effective access control governs permitted reads across supported access paths.",
+    "domain": "database",
+    "task": "5.2"
+  },
+  {
+    "q": "A published article is visible to some departments but not others. Which audience configuration is the first place to look?",
+    "o": [
+      "Knowledge base",
+      "User criteria",
+      "Article feedback",
+      "Publication workflow"
+    ],
+    "a": 1,
+    "e": "User criteria. Define who can read or contribute in supported contexts, including knowledge and catalog experiences. Test both an eligible and an ineligible user.",
+    "domain": "selfservice",
+    "task": "4.1"
+  },
+  {
+    "q": "An update-set preview reports a collision on a business rule modified independently in test. Which two actions should precede commit? Select two.",
+    "o": [
+      "Assume completing a source update set already overwrote the target",
+      "Compare source and target versions with the owners",
+      "Resolve the preview problem and verify the intended result",
+      "Delete every rule in the target application"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "Review the conflicting versions and resolve the preview problem before committing. Then exercise the affected path in the target.",
+    "domain": "migration",
+    "task": "6.2"
+  },
+  {
+    "q": "A user needs records where priority is high and the assignment group is empty. What should narrow the list?",
+    "o": [
+      "Tag",
+      "Filter",
+      "List",
+      "Form"
+    ],
+    "a": 1,
+    "e": "Filter. Select records that meet field conditions. Group AND and OR terms deliberately and validate with boundary cases.",
+    "domain": "collaboration",
+    "task": "3.1"
+  },
+  {
+    "q": "A manager needs to compare last month's snapshot with this month's under the same definition. What kind of measure fits?",
+    "o": [
+      "Historical indicator",
+      "Dashboard",
+      "Current-state visualization",
+      "Notification"
+    ],
+    "a": 0,
+    "e": "Historical indicator. Collect and retain comparable observations over time for trend analysis. A fresh query over current state cannot reconstruct every prior backlog.",
+    "domain": "collaboration",
+    "task": "3.4"
+  },
+  {
+    "q": "A project needs a shared vocabulary and recommended placement for service records across the platform. What should it consult?",
+    "o": [
+      "Common Service Data Model",
+      "Configuration item",
+      "CI relationship",
+      "Asset record"
+    ],
+    "a": 0,
+    "e": "Common Service Data Model. Use consistent guidance for representing services and related concepts in appropriate tables and relationships across teams.",
+    "domain": "database",
+    "task": "5.4"
+  },
+  {
+    "q": "Dates arrive in an external format that differs from the target field. Which transformation configuration should the admin inspect?",
+    "o": [
+      "Coalesce field",
+      "Transform map",
+      "Import set table",
+      "Transform history"
+    ],
+    "a": 1,
+    "e": "Transform map. Define how staged fields map to target fields and how values should be converted. Verify types and reference resolution.",
+    "domain": "database",
+    "task": "5.3"
+  },
+  {
+    "q": "Two members of the same team coordinate who will act on one incident. Where should the selected worker be recorded?",
+    "o": [
+      "Visual Task Board",
+      "Assigned to",
+      "Task-derived record",
+      "Assignment group"
+    ],
+    "a": 1,
+    "e": "Assigned to. Identify the individual responsible for the task under the organization's routing model.",
+    "domain": "collaboration",
+    "task": "3.3"
+  },
+  {
+    "q": "A report link must still identify the same record after its display text changes. What identifier should it use?",
+    "o": [
+      "Reference field",
+      "Dictionary entry",
+      "Table extension",
+      "Unique record identifier"
+    ],
+    "a": 3,
+    "e": "Unique record identifier. A sys_id identifies a record independently of its display label. Duplicate names make poor record keys.",
+    "domain": "database",
+    "task": "5.1"
+  },
+  {
+    "q": "A revised safety procedure needs approval before it replaces an available article. Which workflow governs the change?",
+    "o": [
+      "User criteria",
+      "Knowledge base",
+      "Publication workflow",
+      "Article feedback"
+    ],
+    "a": 2,
+    "e": "Publication workflow. Move articles through draft, review, publication and eventual retirement according to the base's workflow. Check state and validity on the active version.",
+    "domain": "selfservice",
+    "task": "4.1"
+  },
+  {
+    "q": "A release owner wants to identify missing dependent records before applying the set. What step belongs before commit?",
+    "o": [
+      "Plan a separate data move",
+      "Preview the retrieved set",
+      "Capture scoped configuration",
+      "Resolve and verify"
+    ],
+    "a": 1,
+    "e": "Preview the retrieved set. Compare incoming configuration with the target and surface conflicts or missing dependencies before committing.",
+    "domain": "migration",
+    "task": "6.2"
+  },
+  {
+    "q": "An existing offering needs a required size variable before it can be ordered. Which definition should be edited?",
+    "o": [
+      "Record producer",
+      "Order guide",
+      "Catalog item",
+      "Catalog task"
+    ],
+    "a": 2,
+    "e": "Catalog item. Define an orderable offering, its variables and its fulfillment behavior. A submitted item produces a requested item in an order.",
+    "domain": "selfservice",
+    "task": "4.2"
+  },
+  {
+    "q": "A fulfiller moves between assigned cases and their context throughout the day. Which surface best supports that work?",
+    "o": [
+      "Personal preference",
+      "Self-service portal",
+      "Shared configuration",
+      "Agent workspace"
+    ],
+    "a": 3,
+    "e": "Agent workspace. Provide a focused working surface for fulfillers managing queues, records and related context.",
+    "domain": "configuration",
+    "task": "2.2"
+  },
+  {
+    "q": "A self-service form should create an incident rather than a request for goods. Which catalog capability fits?",
+    "o": [
+      "Record producer",
+      "Order guide",
+      "Catalog task",
+      "Catalog item"
+    ],
+    "a": 0,
+    "e": "Record producer. Present a friendly form that creates a record on a target table. A producer can create an incident directly instead of starting normal item fulfillment.",
+    "domain": "selfservice",
+    "task": "4.2"
+  },
+  {
+    "q": "A user can edit a ticket description but must never edit its approved cost. Which security mechanism can distinguish those fields?",
+    "o": [
+      "Group role assignment",
+      "Field-level ACL",
+      "Record-level ACL",
+      "Representative access test"
+    ],
+    "a": 1,
+    "e": "Field-level ACL. Protect a particular field independently of how the form displays it. The user must also have applicable access to the record.",
+    "domain": "database",
+    "task": "5.2"
+  },
+  {
+    "q": "A review concerns the physical hardware hosting the managed SaaS service. Which responsibility category applies?",
+    "o": [
+      "Provider responsibility",
+      "Customer responsibility",
+      "Security Center",
+      "Remediation verification"
+    ],
+    "a": 0,
+    "e": "Provider responsibility. The provider operates the underlying hosted service and physical infrastructure under its service commitments. Check applicable agreements for precise scope.",
+    "domain": "database",
+    "task": "5.5"
+  },
+  {
+    "q": "An administrator wants to send facilities work to the proper team while leaving personal ownership open. What determines team routing?",
+    "o": [
+      "Task-derived record",
+      "Visual Task Board",
+      "Assignment group",
+      "Assigned to"
+    ],
+    "a": 2,
+    "e": "Assignment group. Route work to the team responsible for fulfillment. A group can own the queue before an individual claims a record.",
+    "domain": "collaboration",
+    "task": "3.3"
+  },
+  {
+    "q": "A support agent needs incidents created today, rather than a menu item with today's date in its name. What should they use?",
+    "o": [
+      "List condition builder",
+      "All menu and navigator filter",
+      "History",
+      "Favorite"
+    ],
+    "a": 0,
+    "e": "List condition builder. Narrow records in an open table by field conditions. Inspect the breadcrumb to understand the active conditions.",
+    "domain": "navigation",
+    "task": "1.2"
+  },
+  {
+    "q": "A developer needs a new task type with its own fields but common base task behavior. Which relationship should they consider?",
+    "o": [
+      "Reference field",
+      "Dictionary entry",
+      "Unique record identifier",
+      "Table extension"
+    ],
+    "a": 3,
+    "e": "Table extension. Model an is-a relationship. A child table inherits common fields and can define additional ones. Changes to base definitions can reach multiple child classes.",
+    "domain": "database",
+    "task": "5.1"
+  },
+  {
+    "q": "A plugin is active and only administrators have tested it. What must be checked before announcing it to requesters?",
+    "o": [
+      "Test using the intended role",
+      "Check dependencies and entitlement",
+      "Inventory installed applications",
+      "Validate in subproduction"
+    ],
+    "a": 0,
+    "e": "Test using the intended role. After installation, verify access and behavior as a representative non-admin user. Activation and authorization are distinct.",
+    "domain": "configuration",
+    "task": "2.1"
+  },
+  {
+    "q": "An admin needs to determine which collection's permissions apply to a help article. What should they identify?",
+    "o": [
+      "User criteria",
+      "Article feedback",
+      "Publication workflow",
+      "Knowledge base"
+    ],
+    "a": 3,
+    "e": "Knowledge base. Provide an organized collection of articles with defined ownership and access rules. Evaluate the rules of the base containing the article.",
+    "domain": "selfservice",
+    "task": "4.1"
+  },
+  {
+    "q": "A team wants automation to start at a scheduled time instead of after every record update. Which part defines the start?",
+    "o": [
+      "Reusable subflow",
+      "Flow trigger",
+      "Virtual Agent topic",
+      "Flow action"
+    ],
+    "a": 1,
+    "e": "Flow trigger. Determine when a flow starts, such as a matching record creation, update or schedule. Choose conditions narrow enough to avoid duplicate runs.",
+    "domain": "selfservice",
+    "task": "4.3"
+  },
+  {
+    "q": "A user needs the page they viewed immediately before the current one. Which personal navigation collection should they inspect?",
+    "o": [
+      "Favorite",
+      "List condition builder",
+      "All menu and navigator filter",
+      "History"
+    ],
+    "a": 3,
+    "e": "History. Reopen a recently visited destination when its name or location has been forgotten.",
+    "domain": "navigation",
+    "task": "1.2"
+  },
+  {
+    "q": "An owner wants to maintain a shared notification-and-approval routine in one place. Which Workflow Studio construct fits?",
+    "o": [
+      "Flow action",
+      "Flow trigger",
+      "Virtual Agent topic",
+      "Reusable subflow"
+    ],
+    "a": 3,
+    "e": "Reusable subflow. Package a sequence with typed inputs and outputs so multiple parent flows can call it. Keep trigger-specific context in the caller.",
+    "domain": "selfservice",
+    "task": "4.3"
+  },
+  {
+    "q": "An operator must identify the specific running server involved in a change. What CMDB record type fits?",
+    "o": [
+      "Asset record",
+      "CI relationship",
+      "Common Service Data Model",
+      "Configuration item"
+    ],
+    "a": 3,
+    "e": "Configuration item. Track a managed component relevant to service delivery, such as a server, application or service. Select the appropriate CI class.",
+    "domain": "database",
+    "task": "5.4"
+  },
+  {
+    "q": "Only one form view should display a referenced caller’s department. Which two choices preserve a single authoritative value? Select two.",
+    "o": [
+      "Expose the department through the caller reference",
+      "Update the task parent dictionary default with a department name",
+      "Copy the department into a free-text field on every ticket",
+      "Configure the intended form view"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "A referenced field reads the related record. A view controls presentation for the intended audience.",
+    "domain": "collaboration",
+    "task": "3.2"
+  },
+  {
+    "q": "An approval flow must avoid provisioning a rejected request. Which two tests establish that the branch works? Select two.",
+    "o": [
+      "Count entries in the Favorites menu",
+      "Reject another and verify no fulfillment action was created",
+      "Check that both requests share a short description",
+      "Approve one test request and verify exactly one fulfillment action"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "Exercise both branch outcomes, then inspect the flow execution and resulting records.",
+    "domain": "selfservice",
+    "task": "4.3"
+  },
+  {
+    "q": "A field displays as Department, but a transform requires its real column name and type. Which metadata source helps?",
+    "o": [
+      "Reference field",
+      "Table extension",
+      "Dictionary entry",
+      "Unique record identifier"
+    ],
+    "a": 2,
+    "e": "Dictionary entry. Define field metadata including internal type and attributes. Examine the owning table and inheritance when evaluating impact.",
+    "domain": "database",
+    "task": "5.1"
+  },
+  {
+    "q": "An existing set of visualizations should be displayed together for service owners. Which artifact fits?",
+    "o": [
+      "Dashboard",
+      "Notification",
+      "Current-state visualization",
+      "Historical indicator"
+    ],
+    "a": 0,
+    "e": "Dashboard. Bring relevant visualizations and indicators together for an audience. Check the data permissions and filters seen by that audience.",
+    "domain": "collaboration",
+    "task": "3.4"
+  },
+  {
+    "q": "A developer needs to display immediate form guidance using g_form on a supported client surface. Which artifact fits?",
+    "o": [
+      "Client script",
+      "UI policy",
+      "Before business rule",
+      "After business rule"
+    ],
+    "a": 0,
+    "e": "Client script. Run JavaScript for supported form or list events in the client. Use an appropriate client API and verify behavior on the target interface.",
+    "domain": "migration",
+    "task": "6.1"
+  },
+  {
+    "q": "A support lead wants evidence of which published explanations need improvement from the reader's perspective. What should they inspect?",
+    "o": [
+      "Knowledge base",
+      "Publication workflow",
+      "User criteria",
+      "Article feedback"
+    ],
+    "a": 3,
+    "e": "Article feedback. Use reader ratings, comments or flagged knowledge to identify unclear or obsolete articles and assign improvements.",
+    "domain": "selfservice",
+    "task": "4.1"
+  },
+  {
+    "q": "A business unit needs an organized set of records, logic and navigation for employee relocations. What should group these capabilities?",
+    "o": [
+      "Table",
+      "Instance",
+      "Shared platform service",
+      "Application"
+    ],
+    "a": 3,
+    "e": "Application. A collection of capabilities serving a business function. Applications can share platform facilities while keeping their own tables and configuration.",
+    "domain": "navigation",
+    "task": "1.1"
+  },
+  {
+    "q": "An administrator needs to compare a problematic source value with the later transformed value. Where should they look first?",
+    "o": [
+      "Coalesce field",
+      "Import set table",
+      "Transform history",
+      "Transform map"
+    ],
+    "a": 1,
+    "e": "Import set table. Land incoming rows in a staging area so source values can be inspected before conversion into target records.",
+    "domain": "database",
+    "task": "5.3"
+  },
+  {
+    "q": "A sponsor wants a new plugin enabled in production. Which two checks should the administrator complete first? Select two.",
+    "o": [
+      "Confirm dependencies and entitlements",
+      "Assume uninstall reverses all data changes",
+      "Test the supported activation in a lower instance",
+      "Export active incidents as the activation procedure"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "Activation can install dependent components and affect existing configurations. Check contractual availability and behavior before rollout.",
+    "domain": "configuration",
+    "task": "2.1"
+  },
+  {
+    "q": "A layout issue follows one user across sessions but teammates see normal columns. Which scope should the admin inspect?",
+    "o": [
+      "Self-service portal",
+      "Agent workspace",
+      "Personal preference",
+      "Shared configuration"
+    ],
+    "a": 2,
+    "e": "Personal preference. Change a user's own experience, such as a preferred list layout. Examine personalization before diagnosing a shared configuration problem.",
+    "domain": "configuration",
+    "task": "2.2"
+  },
+  {
+    "q": "A reviewer wants proof that a corrected setting still permits the intended business flow. Which step should follow remediation?",
+    "o": [
+      "Security Center",
+      "Provider responsibility",
+      "Customer responsibility",
+      "Remediation verification"
+    ],
+    "a": 3,
+    "e": "Remediation verification. Record the owner, tested change and follow-up evidence. A reported finding needs investigation and its closure needs validation.",
+    "domain": "database",
+    "task": "5.5"
+  },
+  {
+    "q": "A requester wants to check their order and browse the catalog without entering the fulfiller's administrative view. Where should they go?",
+    "o": [
+      "Shared configuration",
+      "Agent workspace",
+      "Self-service portal",
+      "Personal preference"
+    ],
+    "a": 2,
+    "e": "Self-service portal. Offer requester-oriented access to knowledge, catalog items and requests. Verify availability as a requester.",
+    "domain": "configuration",
+    "task": "2.2"
+  },
+  {
+    "q": "A completed deployment is present in the target but agents report a different form view. What release discipline should be applied?",
+    "o": [
+      "Plan a separate data move",
+      "Preview the retrieved set",
+      "Capture scoped configuration",
+      "Resolve and verify"
+    ],
+    "a": 3,
+    "e": "Resolve and verify. Understand each preview problem, decide which configuration should prevail, apply the reviewed set and test affected behavior in the target.",
+    "domain": "migration",
+    "task": "6.2"
+  }
+]

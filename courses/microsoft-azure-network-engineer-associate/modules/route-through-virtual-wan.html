@@ -1,0 +1,26 @@
+<h2 id="task-2-4">Plan Virtual WAN hubs and route distribution</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Branches attach to a managed hub and a VNet connection publishes a new application prefix. One branch cannot see it while another can. How would you trace the missing route?</p>
+<details><summary>Check your reasoning</summary><p>Identify the connection containing the source and its associated hub route table. Then identify the destination connection and the route tables into which its prefixes propagate. The source must consult a table that contains the destination, with a working return path. Check labels, routing intent and intended isolation before enabling broader propagation.</p></details>
+<p><a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4856s">Watch the source lesson at 1:20:56</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Route table association</dt><dd>Choose the hub route table consulted for traffic arriving from a connection. Trace the table applied at the source of the traffic.</dd>
+<dt>Route propagation</dt><dd>Specify the route tables or labels that receive routes from a connection. Check where a newly advertised prefix is actually being installed.</dd>
+<dt>Hub gateway scale units</dt><dd>Size the relevant VPN or ExpressRoute gateway for traffic and connection requirements. Validate the specific gateway’s limits and observed utilization.</dd>
+<dt>Secured virtual hub</dt><dd>Use supported firewall deployment and routing intent or policies for managed inspection. Validate private and internet paths and their return behavior.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Standard Virtual WAN supports the richer transit and routing capabilities required for complex topologies. Allocate nonoverlapping hub address space, select the gateway types the sites need and size gateway scale units for demand and resilience. Verify third-party NVA integration is supported in the chosen hub design.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-4-1">Choose a Virtual WAN SKU that supports the required branch and hub connectivity. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4856s">Watch 1:20:56</a></li>
+<li id="skill-2-4-2">Place branch and VNet connections in the nearest hubs and identify required inter-hub paths. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4839s">Watch 1:20:39</a></li>
+<li id="skill-2-4-3">Reserve a nonoverlapping hub address range with room for managed hub services. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4892s">Watch 1:21:32</a></li>
+<li id="skill-2-4-4">Estimate gateway capacity from branch throughput and connection count, then choose scale units. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4921s">Watch 1:22:01</a></li>
+<li id="skill-2-4-5">Map site VPN, remote users and ExpressRoute to the corresponding managed hub gateways. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4918s">Watch 1:21:58</a></li>
+<li id="skill-2-4-6">For two branch connections, list each associated table and the tables receiving its propagated prefixes. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4985s">Watch 1:23:05</a></li>
+<li id="skill-2-4-7">Verify that the chosen third-party NVA supports deployment and routing in the managed hub. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=5075s">Watch 1:24:35</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700#design-and-implement-an-azure-virtual-wan-architecture">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/network-paths">Trace the effective network route</a></p>

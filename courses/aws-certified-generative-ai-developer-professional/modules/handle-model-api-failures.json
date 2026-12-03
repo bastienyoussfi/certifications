@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which policy handles a temporary throttle without retrying forever?",
+    "o": [
+      "Use a provider-neutral adapter",
+      "Route using request requirements",
+      "Stream output chunks",
+      "Bound retries with backoff and jitter"
+    ],
+    "a": 3,
+    "e": "Bound retries with backoff and jitter. Retry eligible temporary failures within a deadline and limit concurrency. Fix validation and authorization errors at their source.",
+    "domain": "integration",
+    "task": "2.4"
+  },
+  {
+    "q": "Where should a common message format be translated into provider-specific fields?",
+    "o": [
+      "Route using request requirements",
+      "Stream output chunks",
+      "Use a provider-neutral adapter",
+      "Bound retries with backoff and jitter"
+    ],
+    "a": 2,
+    "e": "Use a provider-neutral adapter. Translate an application contract into supported provider requests, such as a Bedrock Converse message. Validate unsupported features at the edge.",
+    "domain": "integration",
+    "task": "2.4"
+  },
+  {
+    "q": "Which delivery mode makes the first generated words visible immediately?",
+    "o": [
+      "Stream output chunks",
+      "Bound retries with backoff and jitter",
+      "Route using request requirements",
+      "Use a provider-neutral adapter"
+    ],
+    "a": 0,
+    "e": "Stream output chunks. Deliver incremental content and handle cancellation and partial failure. Streaming reduces time to first visible output, not necessarily total processing time.",
+    "domain": "integration",
+    "task": "2.4"
+  }
+]

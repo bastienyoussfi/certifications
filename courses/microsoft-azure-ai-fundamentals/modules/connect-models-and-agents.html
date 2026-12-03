@@ -1,0 +1,81 @@
+<h2 id="task-2-1">Connect a Foundry model and a single agent</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A travel-desk assistant works in the Foundry playground. In Python the first request reports an unknown model. After that is fixed, follow-up questions lose the visitor’s chosen city. Which identifiers should the developer trace?</p>
+<details><summary>Check your reasoning</summary><p>Copy the project endpoint from the intended project and the model deployment name from its deployments. Try one minimal request with the authorized identity. For a stateful agent, select the intended agent version and carry the same visitor’s conversation identifier into the next turn. Test with a second visitor to verify separation.</p></details>
+<p><a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=2117s">Watch the source lesson at 35:17</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>System instructions</dt><dd>Keep durable behavior, scope and output rules in system instructions. Enforce access separately in application code.</dd>
+<dt>User message</dt><dd>Put the visitor’s current question and relevant task input in the user turn.</dd>
+<dt>Deployment name</dt><dd>The inference call identifies the deployment configured in the project. Its name can differ from the underlying model family.</dd>
+<dt>Project endpoint</dt><dd>Connect the project client to the intended Foundry project and use an identity authorized there.</dd>
+<dt>Conversation identifier</dt><dd>Keep the history of one session associated with that session. Continue a conversation only for its intended user.</dd>
+<dt>Agent name and version</dt><dd>An agent reference selects a configured assistant. Track the version tested, its instructions, model and tools.</dd>
+<dt>Playground test</dt><dd>Run a controlled prompt against the chosen portal deployment or agent. Compare its result with the same case through the app.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>In the portal test one ordinary question, one missing fact and one tool action that requires approval. Record the deployment, agent version, available tools and expected behavior. Repeat those inputs through the client so a portal configuration change can be distinguished from an application error.</p>
+<h3>Trace a Foundry model call</h3>
+<p>In a project with an authorized Azure identity, install azure-ai-projects and azure-identity. Set FOUNDRY_PROJECT_ENDPOINT to the project endpoint and MODEL_DEPLOYMENT to its deployed text model. The instruction controls the standing behavior and the input carries this turn’s evidence.</p>
+<pre><code>import os
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential
+
+project = AIProjectClient(endpoint=os.environ[&quot;FOUNDRY_PROJECT_ENDPOINT&quot;],
+                          credential=DefaultAzureCredential())
+with project.get_openai_client() as client:
+    answer = client.responses.create(
+        model=os.environ[&quot;MODEL_DEPLOYMENT&quot;],
+        instructions=&quot;Use the supplied notice. Say when it has no answer.&quot;,
+        input=&quot;Notice: the east wing opens at noon. When does it open?&quot;,
+    )
+    print(answer.output_text)</code></pre>
+<p><a href="https://learn.microsoft.com/en-us/python/api/overview/azure/ai-projects-readme">Foundry Python client</a></p>
+<h3>Continue a prompt agent conversation</h3>
+<p>In Foundry, create a prompt agent, choose its deployment, give it the exhibit instructions and test a two-turn exchange in the playground. Record the version you evaluated. With the current SDK, use the same project client as above and bind the OpenAI client to your agent’s name. The conversation carries history between turns.</p>
+<pre><code>with project.get_openai_client(agent_name=os.environ[&quot;AGENT_NAME&quot;]) as agent:
+    visit = agent.conversations.create()
+    for question in [&quot;I am visiting the map room.&quot;, &quot;Which room did I choose?&quot;]:
+        answer = agent.responses.create(conversation=visit.id, input=question)
+        print(answer.output_text)</code></pre>
+<p><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent">Microsoft prompt agent quickstart</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-1-1">Write standing instructions to answer from museum policy and a separate visitor question. Change the question and preserve the behavior rule. <a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=2117s">Watch 35:17</a></li>
+<li id="skill-2-1-2">In a Foundry project, select an available model in the catalog, deploy it under a named deployment, open the playground and test one answerable and one unanswerable prompt. <a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=2207s">Watch 36:47</a></li>
+<li id="skill-2-1-3">Trace the Python request from identity and project endpoint to deployment name and response text. Predict the failure if code uses a deployment from another project. <a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=2466s">Watch 41:06</a></li>
+<li id="skill-2-1-4">Create one prompt agent with bounded instructions and approved tools in the portal. Exercise one valid task and one request outside the agent’s remit. <a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=2823s">Watch 47:03</a></li>
+<li id="skill-2-1-5">Choose the tested agent revision, create a conversation and send two related turns. Start a separate conversation for another visitor and check the histories. <a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=2920s">Watch 48:40</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901#implement-generative-ai-apps-and-agents-by-using-foundry">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Keep two agent conversations separate</h2>
+<p>Trace this offline Python 3 fixture before running it. Two people share one deployed agent. Predict what its follow-up will resolve for each visitor. Change the version or delete the second visitor’s initial turn and inspect the resulting behavior.</p>
+<pre><code>agent = (&quot;gallery-guide&quot;, &quot;2&quot;)
+sessions = {}
+
+def respond(reference, conversation, exhibit=None):
+    if reference != agent:
+        return &quot;unknown agent version&quot;
+    if exhibit is not None:
+        sessions[conversation] = exhibit
+        return &quot;saved &quot; + exhibit
+    previous = sessions.get(conversation)
+    return &quot;follow up on &quot; + previous if previous else &quot;ask which exhibit&quot;
+
+requests = [
+    (agent, &quot;visit-a&quot;, &quot;map room&quot;),
+    (agent, &quot;visit-b&quot;, &quot;bronze horse&quot;),
+    (agent, &quot;visit-a&quot;, None),
+    (agent, &quot;visit-c&quot;, None),
+    ((&quot;gallery-guide&quot;, &quot;1&quot;), &quot;visit-b&quot;, None),
+    (agent, &quot;visit-b&quot;, None),
+]
+for reference, conversation, exhibit in requests:
+    print(conversation, respond(reference, conversation, exhibit))</code></pre>
+<details><summary>Check the result</summary><pre>visit-a saved map room
+visit-b saved bronze horse
+visit-a follow up on map room
+visit-c ask which exhibit
+visit-b unknown agent version
+visit-b follow up on bronze horse</pre><p>The reference selects the configured agent. The conversation distinguishes one visitor’s history from another’s. Replace visit-b with visit-a on the second request and explain the incorrect follow-up. In a real client, associate conversation IDs server-side with the authorized user and use Foundry’s conversation service.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-power-platform-fundamentals/modules/ground-and-publish-an-agent">Build and publish a grounded service agent</a></p>

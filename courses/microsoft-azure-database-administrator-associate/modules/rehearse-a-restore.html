@@ -1,0 +1,64 @@
+<h2 id="task-5-2">Rehearse a point-in-time restore</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A full backup was taken Sunday. Wednesday’s differential is based on Sunday’s full. An operator needs Thursday at 09:14, before a mistaken change at 09:15. Are the newest files always the right files?</p>
+<details><summary>Check your reasoning</summary><p>Choose the correct database and recovery fork, a usable full and a matching differential at or before the target, then a continuous log path from that restored state through the target time. Keep intermediate restores in NORECOVERY. Apply the last log with STOPAT and complete recovery. Validate integrity and business data in a separate restored database.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10419s">Watch the source lesson at 2:53:39</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Compatible restore base</dt><dd>Select the intended full backup and a differential based on that full where used. Verify identity, recovery fork and metadata.</dd>
+<dt>Continuous log sequence</dt><dd>Cover the interval from the restored state through the recovery point with compatible log backups. A missing interval can block the restore.</dd>
+<dt>NORECOVERY</dt><dd>Keep a database in the restoring state while more backups still need to be applied.</dd>
+<dt>STOPAT</dt><dd>Specify a supported target time when applying the final log backup, then recover and validate the database.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>For Azure SQL Database use the managed restore workflow and check available retention for the selected time. For native backups verify metadata, encryption material and storage access. A backup filename or success notification alone cannot prove recoverability.</p>
+<h3>Inspect a native backup chain</h3>
+<p>On a SQL Server instance that recorded the backups, review msdb backup history for the database and compare the headers of the available media. A differential must belong to its base and log backups must reach the requested time on a compatible recovery path. An actual restore to a separate destination tests the plan.</p>
+<p><a href="https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/restore-a-sql-server-database-to-a-point-in-time-full-recovery-model">Microsoft Learn · point-in-time restore</a></p>
+<h3>Read SQL Server backup history</h3>
+<pre><code>SELECT type, backup_start_date, backup_finish_date, first_lsn, last_lsn,
+       checkpoint_lsn, differential_base_lsn, last_recovery_fork_guid
+FROM msdb.dbo.backupset
+WHERE database_name = N&#x27;Orders&#x27;
+ORDER BY backup_finish_date;</code></pre>
+<details><summary>Check the result</summary><p>D, I and L identify full database, differential database and log backups. Use this history as an inventory. Check the actual backup media and encryption keys and test the restore before recording a recovery time. Managed Azure SQL Database point-in-time restore uses the service-managed restore workflow.</p></details>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-2-1">A database needs daily recoverability and a seven-year audit copy. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10419s">Watch 2:53:39</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10439s">Continue at 2:53:59</a><details><summary>Check your answer</summary><p>Set point-in-time retention for operational recovery and an appropriate long-term backup retention policy for the required snapshots. Validate restores separately.</p></details></li>
+<li id="skill-5-2-2">For a customer-managed SQL Server backup, what should operators capture? <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10535s">Watch 2:55:35</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10548s">Continue at 2:55:48</a><details><summary>Check your answer</summary><p>Choose supported full, differential or log backups based on recovery model and objectives. Inspect backup metadata, encryption keys and storage access.</p></details></li>
+<li id="skill-5-2-3">Lay out the sequence for a full, differential and log restore. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10559s">Watch 2:55:59</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10583s">Continue at 2:56:23</a><details><summary>Check your answer</summary><p>Restore the full backup with NORECOVERY, then the matching differential if used, then a continuous log sequence. Recover only on the final step.</p></details></li>
+<li id="skill-5-2-4">A mistaken update occurred just after 09:20. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10607s">Watch 2:56:47</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10648s">Continue at 2:57:28</a><details><summary>Check your answer</summary><p>Choose a target immediately before the transaction and apply the required chain using STOPAT on the final native log restore. For Azure SQL Database use the managed point-in-time restore workflow to a separate database.</p></details></li>
+<li id="skill-5-2-5">An audit owner wants the first monthly snapshot retained for years. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10673s">Watch 2:57:53</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10703s">Continue at 2:58:23</a><details><summary>Check your answer</summary><p>Configure an eligible long-term retention policy and document retention, region and redundancy. Confirm snapshots actually exist and test one restore.</p></details></li>
+<li id="skill-5-2-6">Explain the role of NORECOVERY and RECOVERY in T-SQL. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10548s">Watch 2:55:48</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10583s">Continue at 2:56:23</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10607s">Continue at 2:56:47</a><details><summary>Check your answer</summary><p>NORECOVERY leaves a database able to accept later backups. RECOVERY completes recovery for use and ends that restore sequence.</p></details></li>
+<li id="skill-5-2-7">A backup is written to Azure Blob Storage. What must a recovery drill prove? <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10490s">Watch 2:54:50</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=10552s">Continue at 2:55:52</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=2593s">Continue at 43:13</a><details><summary>Check your answer</summary><p>Validate the supported URL backup method, authorization, network access and encryption material from the recovery host. Perform a real restore into an isolated supported environment.</p></details></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-300#plan-and-perform-backup-and-restore-of-a-database">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Select a compatible restore chain and find a missing log</h2>
+<p>Save as restore.py and run python3 restore.py. The fixtures model a native SQL Server full-recovery restore. Backup labels encode a single database and recovery fork. The target transaction at 10:17 has synthetic LSN 197. Treat each log range as start-inclusive and end-exclusive. Predict what happens when the log covering the target disappears.</p>
+<pre><code>full = {&quot;id&quot;: &quot;F1&quot;, &quot;checkpoint&quot;: 100, &quot;fork&quot;: &quot;east&quot;}
+diffs = [(&quot;D1&quot;, 100, &quot;east&quot;, 150), (&quot;D2&quot;, 120, &quot;west&quot;, 175)]
+# label, recovery fork, first LSN, next LSN
+logs = [(&quot;L1&quot;, &quot;east&quot;, 145, 180), (&quot;L2&quot;, &quot;east&quot;, 180, 210),
+        (&quot;L3&quot;, &quot;east&quot;, 210, 235), (&quot;other&quot;, &quot;west&quot;, 180, 240)]
+
+def chain_to(target, available_logs):
+    eligible = [d for d in diffs if d[1] == full[&quot;checkpoint&quot;]
+                and d[2] == full[&quot;fork&quot;] and d[3] &lt;= target]
+    diff = max(eligible, key=lambda d: d[3])
+    chain = [full[&quot;id&quot;], diff[0]]
+    next_lsn = diff[3]
+    while next_lsn &lt;= target:
+        options = [log for log in available_logs if log[1] == full[&quot;fork&quot;]
+                   and log[2] &lt;= next_lsn &lt; log[3]]
+        if not options:
+            return f&quot;gap at {next_lsn} after &quot; + &quot; -&gt; &quot;.join(chain)
+        chosen = max(options, key=lambda log: log[3])
+        chain.append(chosen[0])
+        next_lsn = chosen[3]
+    return &quot; -&gt; &quot;.join(chain)
+
+print(chain_to(197, logs))
+print(chain_to(197, [log for log in logs if log[0] != &quot;L2&quot;]))</code></pre>
+<details><summary>Check the result</summary><pre>F1 -&gt; D1 -&gt; L1 -&gt; L2
+gap at 180 after F1 -&gt; D1 -&gt; L1</pre><p>The first log may overlap the end of the differential. A later log from another fork cannot fill the gap. This fixture assumes a compatible differential is available. In a real restore, inspect backup headers, restore to a separate destination, leave intermediate restores unrecovered, use the same STOPAT time for log restores and validate the application after recovery. Try target LSN 210 and explain why L3 is required.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/recovery-drills">Prove a backup restore and a regional failover</a></p>

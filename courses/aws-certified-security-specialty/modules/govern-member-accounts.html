@@ -1,0 +1,30 @@
+<h2 id="task-6-1">Set organization guardrails and account ownership</h2>
+<p>Group accounts, select Control Tower controls, contrast resource policies and delegated administration, and centrally manage root access.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An OU has an SCP prohibiting a service action. A member administrator adds an IAM allow and the operation still fails. Which team owns the effective boundary?</p>
+<details><summary>Check your reasoning</summary><p>The organization’s SCP sets an upper bound for affected principals in the member account. Inspect the policies inherited along the OU path and the explicit deny. A service-owned delegated administrator and an organization policy serve different purposes.</p></details>
+<p><a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=11331s">Cert Espresso · 3:08:51</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Service control policy</dt><dd>Caps permissions available to covered principals in member accounts. An allow in the SCP supplies no IAM grant by itself.</dd>
+<dt>Resource control policy</dt><dd>Sets a resource-side permissions ceiling for supported resources within the organization, including requests by external principals where applicable.</dd>
+<dt>Delegated administrator</dt><dd>A member account can manage an integrated security service for the organization within that service’s supported scope.</dd>
+<dt>Centralized root access</dt><dd>Organizations can centrally manage member root credentials and enable tightly scoped privileged tasks through temporary root sessions.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-6-1-1">Assign accounts to OUs by control needs. Trace the policies on the organization root, parent OUs and target account for an example request. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=11331s">Watch 3:08:51</a></li>
+<li id="skill-6-1-2">Choose preventive, detective and proactive Control Tower controls for a landing zone. Check how a new or enrolled account receives the appropriate controls. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=11385s">Watch 3:09:45</a></li>
+<li id="skill-6-1-3">Contrast service control policies bounding principals with resource control policies bounding access to supported resources. Identify which account and principal are in scope. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=11508s">Watch 3:11:48</a></li>
+<li id="skill-6-1-4">Choose the delegated administrator of an integrated security service. Verify trusted access and enrollment of both existing and newly added accounts. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=11368s">Watch 3:09:28</a></li>
+<li id="skill-6-1-5">Plan centralized member root access with short-lived privileged tasks, constrained operators and audit evidence. Treat management-account root recovery separately. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=11630s">Watch 3:13:50</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html">Official objectives for this lesson</a></p>
+<h3>Inspect a new account’s enrollment</h3>
+<p>A new workload account joins a monitored OU.</p>
+<pre><code>OU membership visible                 yes
+Security service enabled in Region A  yes
+Security service enabled in Region B  no
+Delegated administrator view          findings from Region A only</code></pre>
+<p>An empty Region B view cannot establish an absence of findings. Check supported service enrollment and regional coverage, then use a known test event to verify the path to the administrator.</p>
+<p>Related lesson · <a href="/courses/aws-certified-devops-engineer-professional/modules/account-factory">Onboard accounts with consistent controls</a></p>

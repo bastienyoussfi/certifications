@@ -1,0 +1,45 @@
+<h2 id="task-6-1">Compare releases on quality, latency and cost</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A candidate is cheaper per thousand tokens and wins on average relevance. It doubles the number of retries on the busiest route and misses a critical grounding requirement. Which evidence should decide release?</p>
+<details><summary>Check your reasoning</summary><p>Use the same labeled cases and comparable traffic, aggregate request costs including retries, and apply the mandatory quality gate before ranking passing candidates. Report p95 latency with its definition, volume and cohort. Inspect traces for cases where the candidate regressed.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=3203s">Watch the source lesson at 53:23</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Paired evaluation</dt><dd>Compare candidates on the same eligible cases under a defined scoring policy. Inspect segments as well as aggregate quality.</dd>
+<dt>Groundedness evaluation</dt><dd>Determine whether claims are supported by the supplied context. A well-supported answer may still address the wrong question.</dd>
+<dt>Request and trace correlation</dt><dd>Join the logged request and model version to stage-level traces, scorer outcomes and latency to localize production failures.</dd>
+<dt>Cost per accepted result</dt><dd>Include all material request and serving costs and divide by successful eligible outcomes. Consider retries, token mix and capacity.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Request logs establish what was served and when. A trace describes how the application reached the answer. A scorer supplies a judgment under a specified rule. Preserve model, prompt and index versions so these views can be joined.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-6-1-1">Compare a compact model and a larger model under the same business constraints. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=3203s">Watch 53:23</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7530s">Continue at 2:05:30</a><details><summary>Check your answer</summary><p>Use a fixed test set and realistic load, compute paired quality metrics plus p95 latency and cost per eligible request, and apply minimum acceptance criteria by critical segment.</p></details></li>
+<li id="skill-6-1-2">What should a live grounded assistant monitor? <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7647s">Watch 2:07:27</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7659s">Continue at 2:07:39</a><details><summary>Check your answer</summary><p>Track answer relevance, groundedness or citation support, abstention and safety alongside retrieval coverage, latency, errors and cost. Define thresholds and ownership for investigation.</p></details></li>
+<li id="skill-6-1-3">A quality score drops after a release. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=3695s">Watch 1:01:35</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7296s">Continue at 2:01:36</a><details><summary>Check your answer</summary><p>Locate the request trace, examine spans in order and compare the retrieved evidence and generated output with the scorer’s explanation. Review scorer calibration before attributing blame.</p></details></li>
+<li id="skill-6-1-4">What does endpoint inference logging provide? <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7688s">Watch 2:08:08</a><details><summary>Check your answer</summary><p>Where configured, retain governed request, response, time, identity or request ID and model version for analysis. Limit sensitive content and link related traces using stable identifiers.</p></details></li>
+<li id="skill-6-1-5">One model uses more tokens but produces fewer retries. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7850s">Watch 2:10:50</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7866s">Continue at 2:11:06</a><details><summary>Check your answer</summary><p>Calculate input and output charges, request count, retries and serving capacity for the workload. Compare cost per satisfactory answer at the same quality and latency constraints.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-gen-ai-associate-exam-guide-august-2026.pdf#page=5">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Gate an assistant release on grounding, latency and cost</h2>
+<p>Save as release.py and run python3 release.py. Both releases answer the same five labeled requests. Each row gives the grounding decision, end-to-end latency and a list of attempt costs in cents. The sample gate requires at least 80% grounded answers and p95 latency of at most 900 ms. Predict the eligible release and the cost per grounded answer.</p>
+<pre><code>from math import ceil
+
+runs = {
+    &quot;baseline&quot;: [(1, 620, [2]), (1, 680, [2]), (0, 800, [2, 1]),
+                 (1, 760, [2]), (1, 850, [2])],
+    &quot;candidate&quot;: [(1, 490, [1]), (0, 510, [1]), (0, 550, [1, 1]),
+                  (1, 610, [1]), (1, 640, [1])],
+}
+for name, rows in runs.items():
+    accepted = sum(row[0] for row in rows)
+    rate = accepted / len(rows)
+    durations = sorted(row[1] for row in rows)
+    p95 = durations[ceil(0.95 * len(rows)) - 1]
+    total = sum(sum(row[2]) for row in rows)
+    state = &quot;eligible&quot; if rate &gt;= 0.8 and p95 &lt;= 900 else &quot;hold&quot;
+    unit_cost = f&quot;{total / accepted:.2f}&quot; if accepted else &quot;undefined&quot;
+    print(f&quot;{name}: {rate:.0%} grounded, p95 {p95} ms, {unit_cost} cents/grounded, {state}&quot;)</code></pre>
+<details><summary>Check the result</summary><pre>baseline: 80% grounded, p95 850 ms, 2.75 cents/grounded, eligible
+candidate: 60% grounded, p95 640 ms, 2.00 cents/grounded, hold</pre><p>The candidate saves time and money but misses the grounding gate. Inspect the failed examples and their retrieval and generation spans. For a second run, mark the candidate’s second response grounded and change its latency to 940 ms. It now meets the quality threshold and misses the latency threshold. Five cases make nearest-rank p95 the maximum. Use a larger representative sample for a production decision.</p></details>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/troubleshooting">Troubleshooting and optimization</a></p>

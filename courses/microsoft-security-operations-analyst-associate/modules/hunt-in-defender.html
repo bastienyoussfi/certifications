@@ -1,0 +1,66 @@
+<h2 id="task-3-1">Write and interpret a bounded Defender hunt</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A policy team supplies a synthetic file digest from a controlled maintenance release. A query returns eighteen matching file-event rows. The coordinator reports eighteen devices. Which query change tests that conclusion?</p>
+<details><summary>Check your reasoning</summary><p>Filter the appropriate Defender hunting table by time, action and digest. Count events per stable DeviceId and inspect the first and last observations. Eighteen writes may come from one device. Use the source timestamps and coverage before claiming fleet-wide prevalence.</p></details>
+<p><a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=5535s">Watch the source lesson at 1:32:15</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Table selection</dt><dd>Choose a hunting table whose events actually represent the observation. Inspect its schema and reporting prerequisites.</dd>
+<dt>Bounded filtering</dt><dd>Restrict the interval, event type and indicator to define the population. Make time-zone and boundary behavior explicit.</dd>
+<dt>Grouped aggregation</dt><dd>Summarize records at an explicit grain, such as one row per device. Keep occurrence count distinct from number of reporting devices.</dd>
+<dt>Projection</dt><dd>Select fields required for a hypothesis, entity pivot or handoff. Keep the stable identifiers that a downstream workflow requires.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>For an endpoint file question, DeviceFileEvents supplies relevant fields such as Timestamp, DeviceId, ActionType and SHA1. Project just the fields required for handoff. Include stable event keys when results may later form the basis of a custom detection.</p>
+<h3>Check the source schema before counting devices</h3>
+<p>DeviceFileEvents is populated by Defender for Endpoint. Inspect Timestamp, ActionType, DeviceId and the available hash fields in the source schema. In the example, each grouping key represents a device. Compare the number of groups with the sum of their event counts.</p>
+<p><a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table">Microsoft Learn · DeviceFileEvents schema</a></p>
+<h3>Read the equivalent Defender KQL query</h3>
+<pre><code>let start_time = datetime(2026-10-22 08:00:00);
+let end_time = datetime(2026-10-22 09:00:00);
+DeviceFileEvents
+| where Timestamp &gt;= start_time and Timestamp &lt; end_time
+| where ActionType == &quot;FileCreated&quot; and SHA1 == &quot;1111111111111111111111111111111111111111&quot;
+| summarize Events=count(), LastSeen=max(Timestamp) by DeviceId
+| project DeviceId, Events, LastSeen
+| order by DeviceId asc</code></pre>
+<details><summary>Check the result</summary><p>The output has one row per matching device. The exercise below supplies the synthetic records to evaluate locally. A real tenant would only return rows if its devices actually recorded the selected digest within the time window.</p></details>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-1-1">Which table best addresses a question about files created on reporting endpoints? <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=5535s">Watch 1:32:15</a><details><summary>Check your answer</summary><p>Start with DeviceFileEvents and inspect its schema. Use the event source that records the activity of interest and verify device coverage.</p></details></li>
+<li id="skill-3-1-2">An indicator appears many times on one device. Count distinct devices affected. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=5583s">Watch 1:33:03</a><details><summary>Check your answer</summary><p>Filter by time and indicator first. Group by stable device identifier before counting unique devices, and distinguish occurrence count from breadth.</p></details></li>
+<li id="skill-3-1-3">Return the minimum fields needed for an endpoint handoff. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=5583s">Watch 1:33:03</a> · <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=5598s">Continue at 1:33:18</a><details><summary>Check your answer</summary><p>Project the timestamp, stable device identifier and relevant entity fields after filtering. Preserve the keys needed for a later pivot or custom detection.</p></details></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200#detect-threats-by-using-microsoft-defender-xdr">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Count matching devices in a bounded hunt</h2>
+<p>Use Python 3 with the fictional DeviceFileEvents-like records below. A maintenance release uses a known test digest. Count its FileCreated observations from 08:00 inclusive until 09:00 exclusive in UTC. Predict the event count, unique devices and behavior at the end boundary. This local exercise reproduces the filtering and grouping used in the KQL example.</p>
+<pre><code>from collections import Counter
+from datetime import datetime
+
+digest = &quot;1&quot; * 40
+# UTC timestamp, stable device ID, file event type, synthetic SHA-1
+rows = [
+    (&quot;2026-10-22T07:59:59+00:00&quot;, &quot;D1&quot;, &quot;FileCreated&quot;, digest),
+    (&quot;2026-10-22T08:02:00+00:00&quot;, &quot;D1&quot;, &quot;FileCreated&quot;, digest),
+    (&quot;2026-10-22T08:13:00+00:00&quot;, &quot;D1&quot;, &quot;FileCreated&quot;, digest),
+    (&quot;2026-10-22T08:17:00+00:00&quot;, &quot;D2&quot;, &quot;FileCreated&quot;, digest),
+    (&quot;2026-10-22T08:21:00+00:00&quot;, &quot;D2&quot;, &quot;FileModified&quot;, digest),
+    (&quot;2026-10-22T08:41:00+00:00&quot;, &quot;D3&quot;, &quot;FileCreated&quot;, &quot;2&quot; * 40),
+    (&quot;2026-10-22T09:00:00+00:00&quot;, &quot;D3&quot;, &quot;FileCreated&quot;, digest),
+]
+start = datetime.fromisoformat(&quot;2026-10-22T08:00:00+00:00&quot;)
+end = datetime.fromisoformat(&quot;2026-10-22T09:00:00+00:00&quot;)
+counts = Counter()
+for time_text, device, action, sha1 in rows:
+    time = datetime.fromisoformat(time_text)
+    if start &lt;= time &lt; end and action == &quot;FileCreated&quot; and sha1 == digest:
+        counts[device] += 1
+for device, count in sorted(counts.items()):
+    print(device, count)
+print(&quot;events:&quot;, sum(counts.values()))
+print(&quot;devices:&quot;, len(counts))</code></pre>
+<details><summary>Check the result</summary><pre>D1 2
+D2 1
+events: 3
+devices: 2</pre><p>D1 contributed two events. D2 has one matching creation and one excluded modification. D3 has a different digest inside the window and a qualifying event at the next window’s start. Move the end one second later and predict the result. The sample demonstrates presence on reporting devices; it says nothing about devices with missing telemetry.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-security-compliance-and-identity-fundamentals/modules/triage-sentinel-incidents">Move from collected events to a reviewed response</a></p>

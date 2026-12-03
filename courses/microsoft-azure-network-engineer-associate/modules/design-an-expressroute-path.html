@@ -1,0 +1,32 @@
+<h2 id="task-2-3">Design and validate an ExpressRoute path</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A rail operator wants private connectivity to Azure VNets from two data centers. Its carrier offers two links at one peering location. Does that cover a location-wide outage or guarantee encryption?</p>
+<details><summary>Check your reasoning</summary><p>Define the failure scenario first. Redundant links in one location cover a different failure domain from independent circuits in diverse peering locations. Select a connectivity model, bandwidth, tier, peering and gateway that support the geographic reach and traffic volume. Connect each intended VNet and verify both BGP sessions and advertised prefixes. Exercise failover under representative load.</p></details>
+<p><a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4004s">Watch the source lesson at 1:06:44</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Azure private peering</dt><dd>Exchange routes for authorized private VNet networks and connect the VNet through an ExpressRoute gateway. Review prefix overlap and advertisements.</dd>
+<dt>Microsoft peering</dt><dd>Use this peering for supported Microsoft public service prefixes with the required public routing and route filters. Validate service-specific requirements.</dd>
+<dt>ExpressRoute Global Reach</dt><dd>Use supported circuits to connect on-premises networks through the Microsoft backbone where the feature and locations are supported.</dd>
+<dt>Bidirectional Forwarding Detection</dt><dd>Use BFD with supported peer configuration to detect a forwarding failure more quickly than waiting for normal routing timers. Test actual convergence.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Private peering connects private VNet addresses. Microsoft peering reaches supported Microsoft public services under its routing requirements. An ExpressRoute circuit alone is not end-to-end encryption. Consider supported MACsec on ExpressRoute Direct links or an appropriate IPsec overlay for the required boundary.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-3-1">Select a provider, exchange or Direct model for a company with fixed physical handoff requirements. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4004s">Watch 1:06:44</a></li>
+<li id="skill-2-3-2">Compare geographic reach and feature requirements with circuit SKU, peering location and bandwidth. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4033s">Watch 1:07:13</a></li>
+<li id="skill-2-3-3">Draw two independent peering locations and show what happens if one entire site fails. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4432s">Watch 1:13:52</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4456s">Continue at 1:14:16</a></li>
+<li id="skill-2-3-4">Match branch interconnection, gateway data-path acceleration and dedicated ports to the appropriate optional features. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4484s">Watch 1:14:44</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4504s">Continue at 1:15:04</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4576s">Continue at 1:16:16</a></li>
+<li id="skill-2-3-5">Identify whether private VNet connectivity, Microsoft public service reachability or both are required. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4063s">Watch 1:07:43</a></li>
+<li id="skill-2-3-6">Prepare the private peering VLAN, BGP peer addresses and ASN for both links. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4079s">Watch 1:07:59</a></li>
+<li id="skill-2-3-7">Identify the public prefixes, validation and route filters needed for the Microsoft peering design. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4090s">Watch 1:08:10</a></li>
+<li id="skill-2-3-8">Select an ExpressRoute gateway SKU and subnet capacity based on the planned throughput. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4158s">Watch 1:09:18</a></li>
+<li id="skill-2-3-9">Trace a VNet gateway connection back to the circuit and identify who authorizes a cross-subscription link. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4188s">Watch 1:09:48</a></li>
+<li id="skill-2-3-10">List the prefixes that should be advertised and verify each against the peer’s learned routes. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4255s">Watch 1:10:55</a></li>
+<li id="skill-2-3-11">Compare MACsec on a supported Direct link with an IPsec overlay for end-to-end confidentiality. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4598s">Watch 1:16:38</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4615s">Continue at 1:16:55</a></li>
+<li id="skill-2-3-12">Identify which BGP peers should negotiate BFD and what failure it detects. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4681s">Watch 1:18:01</a></li>
+<li id="skill-2-3-13">Check provider provisioning, then ARP, BGP and learned routes in that order. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=4693s">Watch 1:18:13</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700#design-implement-and-manage-azure-expressroute">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/cisco-ccna/modules/read-routing-table">Decode an IOS routing table entry</a></p>

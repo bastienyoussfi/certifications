@@ -1,0 +1,58 @@
+<h2 id="task-2-2">Evaluate chunks, indexes and retrievers</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An exact query for part TX-12 finds the correct bulletin. A paraphrase about its brake cable returns an unrelated manual. Another query retrieves the right rule but omits its exception. Which failures need different changes?</p>
+<details><summary>Check your reasoning</summary><p>Use term matching for the distinctive code and evaluate semantic matching for paraphrases. Hybrid search combines these signals. Inspect chunk boundaries for the missing exception and preserve enough neighboring context. Evaluate a retriever change on a fixed query set so an improvement for synonyms cannot hide a regression on exact codes.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=2400s">Watch the source lesson at 40:00</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Chunk boundary</dt><dd>Segment source text so a returned passage contains a coherent rule, conditions and exceptions. Balance specificity with enough context to interpret it.</dd>
+<dt>Keyword search</dt><dd>Use lexical matching for exact identifiers, proper names and uncommon part numbers. Evaluate with the actual punctuation and codes users enter.</dd>
+<dt>Semantic search</dt><dd>Match meaning across different wording using vector representations. Verify retrieved passages on real examples and check precise identifiers separately.</dd>
+<dt>Hybrid search</dt><dd>Combine keyword and semantic signals when queries include precise identifiers as well as paraphrases. Compare top results on both categories.</dd>
+<dt>Retriever configuration</dt><dd>Configure which index and fields a retriever searches and which filters narrow the passages it returns. Inspect the selected evidence in a test query.</dd>
+<dt>Index refresh</dt><dd>Reprocess changed source material and check index freshness so a new or corrected passage can be found. A ranking adjustment cannot locate unindexed text.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>If a current bulletin never appears, check whether it reached the index before changing ranking. Filter by audience, product and effective date where supported. Query relevance is meaningful only among eligible, accessible passages.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-2-1">Split a bulletin into coherent passages, inspect an index entry and test a retriever with an exact code and a paraphrase. Compare keyword, vector and hybrid results and check the returned source revision. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=2400s">Watch 40:00</a></li>
+</ol>
+<p><a href="https://help.salesforce.com/s/articleView?id=005298924&amp;language=en_US&amp;type=1">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Score a retriever on known warranty questions</h2>
+<p>This offline Python fixture contains a small index export and the ranked IDs returned for three dealer questions. Each approved query has a known evidence ID. Compare the first result before and after the date and audience checks. A question outside the library should return no eligible passage.</p>
+<pre><code>passages = {
+    &quot;rev1&quot;: (&quot;dealer&quot;, False, &quot;Previous rim policy&quot;),
+    &quot;rev2&quot;: (&quot;dealer&quot;, True, &quot;Current rim policy and exception&quot;),
+    &quot;staff&quot;: (&quot;staff&quot;, True, &quot;Internal labor allowance&quot;),
+    &quot;axle&quot;: (&quot;dealer&quot;, True, &quot;Current axle procedure&quot;),
+}
+cases = [
+    (&quot;rim exception&quot;, [&quot;rev1&quot;, &quot;rev2&quot;], &quot;rev2&quot;),
+    (&quot;axle repair&quot;, [&quot;staff&quot;, &quot;axle&quot;], &quot;axle&quot;),
+    (&quot;internal rate&quot;, [&quot;staff&quot;], None),
+]
+
+def choose(ranked, enforce_scope):
+    for key in ranked:
+        audience, current, title = passages[key]
+        if not enforce_scope or (audience == &quot;dealer&quot; and current):
+            return key
+    return None
+
+for scoped in (False, True):
+    correct = 0
+    for query, ranking, expected in cases:
+        found = choose(ranking, scoped)
+        correct += found == expected
+        print(query, &quot;-&gt;&quot;, found or &quot;no evidence&quot;)
+    print(&quot;correct:&quot;, correct, &quot;/&quot;, len(cases))</code></pre>
+<details><summary>Check the result</summary><pre>rim exception -&gt; rev1
+axle repair -&gt; staff
+internal rate -&gt; staff
+correct: 0 / 3
+rim exception -&gt; rev2
+axle repair -&gt; axle
+internal rate -&gt; no evidence
+correct: 3 / 3</pre><p>Revise the first ranking to omit rev2 entirely. The scope checks still exclude withdrawn material but cannot recover a missing passage. Check ingestion, chunk boundaries and the underlying query. This exercise consumes fixture rankings. In Data 360, inspect the real index, retriever and platform access controls.</p></details>
+<p>Related lesson · <a href="/courses/google-cloud-generative-ai-leader/modules/choose-managed-retrieval">Choose the right level of control for an AI application</a></p>

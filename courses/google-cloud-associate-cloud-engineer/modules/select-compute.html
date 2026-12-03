@@ -1,0 +1,30 @@
+<h2 id="task-2-1">Select compute and failure boundaries</h2>
+<p>Choose regional Hyperdisk Balanced High Availability to survive a zone failure, then attach the disk to a standby VM.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An application needs an attached block device and must recover in a second zone after loss of the first. What must the design include beyond a second VM?</p>
+<details><summary>Check your reasoning</summary><p>Choose a disk type and region supporting synchronous two-zone replication, such as Hyperdisk Balanced High Availability. Plan and test failover attachment to the standby and application recovery separately.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OTgPlTCldKY&amp;t=426s">Part 5 · 7:06</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Regional replicated disk</dt><dd>A supported regional disk keeps copies in two zones. Recovery still needs compute capacity and an application failover procedure.</dd>
+<dt>Managed instance group</dt><dd>A template defines replaceable VMs. Health checks, an autoscaler and a regional placement policy can support a stateless tier.</dd>
+<dt>GKE Autopilot</dt><dd>Kubernetes manifests control workloads while Google handles node provisioning. Set realistic Pod requests.</dd>
+<dt>Cloud Run service</dt><dd>Deploy a request-driven container as revisions and let the platform scale it within configured limits.</dd>
+<dt>Spot VM</dt><dd>Interruptible capacity suits restartable work with durable checkpoints.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-1-1">Compare VM, GKE, Cloud Run service, event-driven function and Agent Runtime for a kernel-dependent workload, a Kubernetes controller, a web API, a storage event and a managed agent.</li>
+<li id="skill-2-1-2">Choose zone and availability settings, machine type, attached disk and recovery procedure. Explain when a Spot worker can resume and what must survive its termination.</li>
+<li id="skill-2-1-3">Plan a regional managed instance group from a versioned template. Separate its health checks, scaling signals and rollout policy.</li>
+<li id="skill-2-1-4">Decide who can log into a VM through OS Login, where IAM governs SSH access, and how VM Manager reports inventory and patch state.</li>
+<li id="skill-2-1-5">Get cluster credentials for kubectl, inspect the current context, and identify the deployment and Service needed for a container. Compare private networking, Autopilot and regional availability.</li>
+<li id="skill-2-1-6">Design an Eventarc trigger for an object-finalized event and select its invoking identity. Compare a GPU workload with a supported tensor workload before requesting TPU capacity.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf#page=2">Official objectives for this lesson</a></p>
+<h3>Check the current Kubernetes context</h3>
+<p>A rollout ticket names the staging cluster and the namespace checkout. Compare your current context and the workload inventory before selecting any target.</p>
+<pre><code>kubectl config current-context
+kubectl get deployments,services --namespace=checkout</code></pre>
+<p>A context selects cluster and credentials. A Deployment controls the desired replicas, while a Service gives clients a stable endpoint for matching Pods. Check that the selected namespace matches the release.</p>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/size-compute-for-demand">Pay for compute when the workload uses it</a></p>

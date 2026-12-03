@@ -1,0 +1,28 @@
+<h2 id="task-3-3">Deliver a web service through Azure Front Door</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Users around the world request personalized ticket balances and public timetable images through one hostname. The active origin may fail. Which content can safely share a cached response?</p>
+<details><summary>Check your reasoning</summary><p>Route requests through a Front Door endpoint and appropriate route to an origin group with configured probes, priority and weights. Cache only the explicitly public static assets using a key and lifetime that match the content. Keep account-specific responses out of a shared cache. Test health-based failover and do not equate acceleration of dynamic traffic with caching that traffic.</p></details>
+<p><a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=7099s">Watch the source lesson at 1:58:19</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Origin group</dt><dd>Group origins and configure health probes and selection behavior. Routes point to the group that can serve the request.</dd>
+<dt>Route cache policy</dt><dd>Define cache eligibility and key behavior for a route and its rules. Protect personalized output and validate actual cache headers and hits.</dd>
+<dt>Premium Private Link origin</dt><dd>Use a supported private origin connection on Front Door Premium, approve it and restrict unintended public access to the origin.</dd>
+<dt>Redirect rule</dt><dd>Return a new URL to the client when a visible change of scheme, host or path is required. A rewrite instead changes how the gateway forwards the request.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Terminate client TLS at the edge and configure HTTPS and certificate checks on the origin connection when end-to-end encryption is required. Select Premium if supported Private Link connectivity to the origin is a requirement. Approve the connection and verify origin access independently from the public edge route.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-3-1">Translate global latency, TLS termination and origin redundancy requirements into edge features. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=7099s">Watch 1:58:19</a></li>
+<li id="skill-3-3-2">Decide whether a single global hostname should serve customers across multiple regions. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=7099s">Watch 1:58:19</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=7194s">Continue at 1:59:54</a></li>
+<li id="skill-3-3-3">Compare the required private-origin and WAF features with Standard and Premium. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=7124s">Watch 1:58:44</a></li>
+<li id="skill-3-3-4">Map the incoming hostname and path to a route, origin group and healthy origin. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=7150s">Watch 1:59:10</a></li>
+<li id="skill-3-3-5">Check that each TLS leg uses the intended hostname and a trusted certificate. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=7231s">Watch 2:00:31</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=7246s">Continue at 2:00:46</a></li>
+<li id="skill-3-3-6">Decide which static responses may be shared across users and configure a cache key and duration. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=7258s">Watch 2:00:58</a></li>
+<li id="skill-3-3-7">Explain how a dynamic uncached request can still benefit from the global edge network. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=7271s">Watch 2:01:11</a></li>
+<li id="skill-3-3-8">Distinguish a client redirect from an internal rewrite and pick the right action for an old URL. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=7322s">Watch 2:02:02</a></li>
+<li id="skill-3-3-9">Sketch an approved Private Link connection between a Premium profile and a supported origin. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=7348s">Watch 2:02:28</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=7915s">Continue at 2:11:55</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700#design-and-implement-azure-front-door">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/dns-and-balancing">Resolve a service name and probe its backends</a></p>

@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which mechanism assigns a reading to the hour printed by the device?",
+    "o": [
+      "Keyed deduplication",
+      "Event-time window",
+      "Batch transformation",
+      "AI enrichment"
+    ],
+    "a": 1,
+    "e": "Event-time window. Group records by when the measurement happened. A watermark estimates event-time progress and an allowed-lateness policy bounds subsequent updates.",
+    "task": "2.2",
+    "domain": "ingest"
+  },
+  {
+    "q": "A retry has the same business event ID and a new transport message ID. Which operation preserves a single count?",
+    "o": [
+      "Keyed deduplication",
+      "Batch transformation",
+      "AI enrichment",
+      "Event-time window"
+    ],
+    "a": 0,
+    "e": "Keyed deduplication. Use the stable event identifier within an appropriate retention horizon so repeated delivery contributes once.",
+    "task": "2.2",
+    "domain": "ingest"
+  },
+  {
+    "q": "The team wants sentiment labels from free-text notes. Which transform needs sampled quality review?",
+    "o": [
+      "Keyed deduplication",
+      "Batch transformation",
+      "AI enrichment",
+      "Event-time window"
+    ],
+    "a": 2,
+    "e": "AI enrichment. Evaluate model-derived labels on a reviewed sample, constrain the output schema and budget for inference before scaling to the whole table.",
+    "task": "2.2",
+    "domain": "ingest"
+  }
+]

@@ -1,0 +1,29 @@
+<h2 id="task-6-1">Design dashboard datasets and parameters</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A dashboard has a city overview and a station detail page. The station selector changes the map but leaves the total at its all-stations value. The author believes both widgets automatically share a filter because they appear on one page. What should they inspect?</p>
+<details><summary>Check your reasoning</summary><p>Trace each widget to its dataset. Inspect whether a field filter or query parameter is mapped to that dataset and whether the control should affect both. Define the intended denominators with the business owner. An explicitly labeled citywide total may properly stay fixed, while a selected-station total must be recomputed.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=5554s">Watch the source lesson at 1:32:34</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Dashboard dataset</dt><dd>Define the rows and columns feeding one or more widgets. Establish the data grain and freshness before choosing chart encodings.</dd>
+<dt>Page and widget layout</dt><dd>Use pages to organize separate audience questions and widgets to communicate metrics, context or detail.</dd>
+<dt>Typed query parameter</dt><dd>Bind a defined value to the dataset query and connect controls to the intended parameter. Test range and empty-result behavior.</dd>
+<dt>Editor or notebook visualization</dt><dd>Use an exploratory chart on a verified result set to check units, categories and trend before publishing a dashboard.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Compare the SQL editor or notebook result with the widget using a known station and day. Test an unknown station and boundary dates. Use a typed parameter such as :service_day and inspect the resulting rows; do not build query text by concatenating raw user input.</p>
+<h3>Bind the reporting day to the query</h3>
+<pre><code>SELECT station_id, COUNT(*) AS boardings
+FROM ticketing.gold.boardings
+WHERE service_day = :service_day
+GROUP BY station_id
+ORDER BY boardings DESC, station_id</code></pre>
+<details><summary>Check the result</summary><p>Define service_day as a date parameter in the dataset and bind the dashboard control to it. Verify a known day, an empty day and a day with ties. The station key gives ties a predictable order.</p></details>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-6-1-1">Design a daily overview and a station drilldown in one AI/BI dashboard. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=5554s">Watch 1:32:34</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=5579s">Continue at 1:32:59</a><details><summary>Check your answer</summary><p>Use separate pages with purpose-built datasets and widgets. Define the scope and refresh time for each dataset, then keep metric definitions consistent across both pages.</p></details></li>
+<li id="skill-6-1-2">Compare weekly demand in a notebook and the SQL editor. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=5633s">Watch 1:33:53</a><details><summary>Check your answer</summary><p>Produce one row per week, select a line chart with a chronological horizontal axis and compare the result with a small tabular sample before sharing.</p></details></li>
+<li id="skill-6-1-3">Add day and station parameters. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=5878s">Watch 1:37:58</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=5899s">Continue at 1:38:19</a><details><summary>Check your answer</summary><p>Use typed parameters in the dataset query and connect dashboard controls to them. Test defaults, boundary dates, an empty result and the effect on each intended visualization.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Analyst-Associate-Exam-Guide-August-2026.pdf">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-power-bi-data-analyst-associate/modules/design-the-report">Choose a visual, calculation and delivery format for the reader</a></p>

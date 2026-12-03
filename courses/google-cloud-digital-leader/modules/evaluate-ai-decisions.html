@@ -1,0 +1,31 @@
+<h2 id="task-3-1">Separate rules, predictions and actions</h2>
+<p>An agent checks a disputed transaction and opens the case, with a person authorizing the refund.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A service proposes a refund by reading an order, ranking a complaint and drafting a message. The company requires approval before money moves. Which component should own that boundary?</p>
+<details><summary>Check your reasoning</summary><p>Separate prediction, content generation and execution. Give the agent only the tools and data it needs, require an authorized approval for the payment step and log the decision. Test false positives, missing data and performance across affected groups.</p></details>
+<p><a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=4019s">Cert Espresso · 1:06:59</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Deterministic rule</dt><dd>A known requirement can be implemented with explicit logic and tested at the decision boundary.</dd>
+<dt>Predictive model</dt><dd>Learns a relationship from historical examples to predict a label or value, requiring validation on representative data.</dd>
+<dt>Generative model</dt><dd>Produces new text or other content. Ground factual responses in suitable evidence and evaluate output quality.</dd>
+<dt>Agent with scoped tools</dt><dd>A goal-directed system can plan and call tools. Its authority and approval boundary must match business policy.</dd>
+<dt>Data quality review</dt><dd>Examine coverage, accuracy, timeliness, duplication and consistency before attributing results to the algorithm.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-1-1">Compare traditional prediction with a generative response for a customer-service case. Identify what the model learns and what output its users receive. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=3965s">Watch 1:06:05</a></li>
+<li id="skill-3-1-2">Draw a refund agent’s plan, data lookup, proposed action and human approval boundary. Identify the minimum permissions its tools need. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=4019s">Watch 1:06:59</a></li>
+<li id="skill-3-1-3">Choose an appropriate Google AI capability for a document, image or conversational task. State the quality measure and business decision that justify the pilot. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=4615s">Watch 1:16:55</a></li>
+<li id="skill-3-1-4">Choose a fixed rule for a published limit and a learned model for patterns without clear rules. Compare a labeled prediction task with grouping unlabeled records. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=4128s">Watch 1:08:48</a></li>
+<li id="skill-3-1-5">Inspect missing labels, stale records, duplicates and incompatible definitions across regions. Explain how bias in the training population can distort the measured result. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=4402s">Watch 1:13:22</a></li>
+<li id="skill-3-1-6">Specify what an affected customer should be able to understand or appeal. Test performance on relevant groups and assign a person to authorize consequential actions. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=4465s">Watch 1:14:25</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf#page=3">Official objectives for this lesson</a></p>
+<h3>Evaluate outcomes with unequal costs</h3>
+<p>A pilot reviews 200 claims. Ten should have been escalated. The model sends eight of those and twelve valid routine claims to reviewers.</p>
+<pre><code>True escalations found      8
+True escalations missed     2
+Unnecessary reviews        12</code></pre>
+<p>Recall for cases requiring escalation is 8/10 or 80%. Of the 20 cases sent to reviewers, 8/20 or 40% warranted escalation. Decide with the review team how much a missed case costs relative to an extra review.</p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-cloud-engineer/modules/delegate-identities">Use short-lived workload credentials</a></p>

@@ -1,0 +1,25 @@
+<h2 id="task-2-3">Identify directly connected neighbors</h2>
+<p>The discovery lesson compares directly attached neighbor discovery using Cisco and standards-based protocols.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A Cisco switch connects to a third-party access point. The link carries data, but CDP has no neighbor entry. What would establish a vendor-neutral discovery path?</p>
+<details><summary>Check your reasoning</summary><p>Enable LLDP as appropriate and verify transmit and receive settings on the connected interfaces. LLDP provides link-local neighbor advertisements. The absence of CDP alone says little about IP reachability.</p></details>
+<p><a href="https://www.youtube.com/watch?v=_hnMZBzXRRk&amp;t=1230s">Jeremy’s IT Lab · 20:30</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/72">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>LLDP</dt><dd>IEEE link-layer discovery allows supporting equipment from different vendors to exchange neighbor information.</dd>
+<dt>CDP</dt><dd>Cisco Discovery Protocol advertises information about directly attached devices on supported links.</dd>
+<dt>Local interface</dt><dd>The local port records where a neighbor advertisement arrived.</dd>
+<dt>Remote port ID</dt><dd>Identifies the interface reported by the advertising neighbor.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-3-1">Compare show cdp neighbors detail and show lldp neighbors detail for local port, remote port ID and system name.</li>
+<li id="skill-2-3-2">Check global and per-interface transmit/receive state. Explain why a routed device two hops away will not appear as a link-layer neighbor.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=2">Official objectives for this lesson</a></p>
+<h3>Read a local and remote port pair</h3>
+<p>A practice switch shows one LLDP neighbor.</p>
+<pre><code>Device ID     Local Intf    Hold-time    Capability    Port ID
+dist-02       Gi1/0/24      120          B,R           Gi2/0/7</code></pre>
+<p>The local cable end is Gi1/0/24, and the neighbor advertises Gi2/0/7. Use show lldp neighbors detail for more information and compare with the far-end report.</p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/select-network-devices">Place a switch, router and load balancer on the request path</a></p>

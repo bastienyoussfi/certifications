@@ -1,0 +1,31 @@
+<h2 id="task-3-2">Choose how to build a Google Cloud AI solution</h2>
+<p>The bank’s SQL analysts can use BigQuery ML to forecast monthly card spending from existing data.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A retailer’s analysts already know SQL and have several years of sales in BigQuery. They need a baseline forecast this month. Should the team begin by training a large custom model from scratch?</p>
+<details><summary>Check your reasoning</summary><p>Start with a model suited to the decision and the available team. BigQuery ML can train and evaluate supported forecasting models against data already in the warehouse. Compare with a simple baseline on a held-out period before committing to extra infrastructure.</p></details>
+<p><a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=5324s">Cert Espresso · 1:28:44</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>BigQuery ML</dt><dd>Uses SQL to create and evaluate supported models near data in BigQuery.</dd>
+<dt>Pre-trained API</dt><dd>Uses a managed capability for a defined task without training a bespoke model. Test performance on actual inputs and languages.</dd>
+<dt>AutoML</dt><dd>Trains a task-specific model from suitable labeled examples while managing much of the model-building process.</dd>
+<dt>Gemini Enterprise Agent Platform</dt><dd>Supports building and managing agents with tools, deployment and governance. Define execution identity and approval needs.</dd>
+<dt>AI Hypercomputer</dt><dd>Combines accelerator infrastructure, optimized software and consumption choices for demanding AI workloads.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-2-1">Compare a pre-trained API, a managed custom model and a hand-built solution by delivery time, staff expertise, cost and differentiation. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=4693s">Watch 1:18:13</a></li>
+<li id="skill-3-2-2">Sketch an agent using Gemini Enterprise Agent Platform, Agent Studio or the Agent Development Kit. Specify its tools, identity, test cases and approval policy. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=4740s">Watch 1:19:00</a></li>
+<li id="skill-3-2-3">Match image labeling, multilingual text, speech transcription and drafting to Vision, Translation, Speech-to-Text and a suitable Gemini model. Test quality on representative inputs. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=4835s">Watch 1:20:35</a></li>
+<li id="skill-3-2-4">For a proprietary defect dataset, compare visual agent authoring with training a supervised model using AutoML. Identify which task actually requires labeled examples. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=5145s">Watch 1:25:45</a></li>
+<li id="skill-3-2-5">Explain how GPUs or TPUs, optimized software and scheduling influence the cost and performance of a training run on AI Hypercomputer. Compare cost per completed run. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=468s">Watch 7:48</a></li>
+<li id="skill-3-2-6">Fit a baseline forecast with supported BigQuery ML functionality and SQL in the warehouse. Evaluate it against a held-out period before using it for inventory decisions. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=5324s">Watch 1:28:44</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf#page=3">Official objectives for this lesson</a></p>
+<h3>Choose a useful first forecast</h3>
+<p>A retailer evaluates demand forecasts for four weeks that were withheld from training.</p>
+<pre><code>Actual demand       100  120  110  130
+Simple baseline     100  100  120  110
+Candidate model      95  118  107  132</code></pre>
+<p>Mean absolute error falls from 12.5 units to 3 units in this small example. Evaluate enough holdout periods to represent seasonality, check the cost of large misses and decide whether the improvement justifies operating the model.</p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-cloud-engineer/modules/operate-compute">Operate revisions, clusters and agent deployments</a></p>

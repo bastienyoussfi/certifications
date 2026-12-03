@@ -1,0 +1,20 @@
+<h2 id="task-1-7">Recognize RFC 1918 boundaries</h2>
+<p>The NAT lesson identifies the lower and upper boundaries of the private 172.16/12 allocation.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A team labels all of 172.0.0.0/8 as private. Would that correctly classify 172.15.8.4 and 172.31.8.4?</p>
+<details><summary>Check your reasoning</summary><p>Only 172.16.0.0 through 172.31.255.255 belong to the RFC 1918 block in that range. The first example lies outside and the second inside. Check the prefix mask before making routing policy.</p></details>
+<p><a href="https://www.youtube.com/watch?v=2TZCfTgopeg&amp;t=183s">Jeremy’s IT Lab · 3:03</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/88">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>10.0.0.0/8</dt><dd>Every address whose first octet is 10 belongs to this private allocation.</dd>
+<dt>172.16.0.0/12</dt><dd>The private second-octet range is 16 through 31 when the first octet is 172.</dd>
+<dt>192.168.0.0/16</dt><dd>The first two octets identify this RFC 1918 block.</dd>
+<dt>Outside RFC 1918</dt><dd>An address outside the three private blocks may be public or belong to another special-use range.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-7-1">Classify 10.1.1.1, 172.15.255.255, 172.16.0.0, 172.32.0.0 and 192.168.3.8.</li>
+<li id="skill-1-7-2">Explain why independently chosen private blocks can collide during a merger and when translation may be needed for internet access.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/allocate-ipv4-subnets">Lay out non-overlapping IPv4 subnets for a branch</a></p>

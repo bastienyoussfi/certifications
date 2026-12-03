@@ -1,0 +1,24 @@
+<h2 id="task-4-2">Prepare model inputs that will also exist at prediction time</h2>
+<p>A useful feature must be computable from information available at serving time. A useful retrieval result must come from an authorized passage that actually supports the answer. Preserve time, source version and access metadata during preparation so both claims can be tested.</p>
+<h3>In the recording</h3>
+<p>Chunk policy documents, embed the question, retrieve matching passages and ground Gemini’s answer in them.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A team trains a late-arrival model using the actual arrival time as an input. A second team embeds policy documents for a support assistant. What must each team validate before reporting accuracy?</p>
+<details><summary>Check your reasoning</summary><p>For forecasting, keep only fields available at prediction time and evaluate on later unseen records. For document search, retain passage IDs and permissions, embed with a compatible model and evaluate whether the correct passage is retrieved before judging the generated answer.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FDkIgFUi1y8&amp;t=8094s">Cert Espresso · 2:14:54</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Point-in-time features</dt><dd>Join features as they existed at prediction time. Later outcomes used as inputs leak information into the evaluation.</dd>
+<dt>Time-based holdout</dt><dd>Reserve a later period outside training to measure performance under the intended prediction conditions.</dd>
+<dt>Passage embeddings</dt><dd>Split documents into identifiable chunks and encode them for similarity search. Preserve source, version and access metadata.</dd>
+<dt>Retrieval evaluation</dt><dd>Use questions with known supporting passages to measure whether relevant evidence is present in the returned set.</dd>
+</dl>
+<h3>Keep permissions attached to document passages</h3>
+<p>For a policy collection, store passage ID, text, document version and the permitted audience beside its embedding. Encode a test question with a compatible embedding model. Restrict retrieval to permitted passages, rank candidates, and pass their IDs and source text to the answer generator. An unrestricted vector search followed only by hiding the citations can expose content to the wrong reader.</p><p>Test two different user roles asking the same question. Record which passages each role can retrieve and whether the expected clause is among the first results. Repeat with a superseded clause to verify the version filter.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-2-1">Build one feature row with only data available at the scoring cutoff.</li>
+<li id="skill-4-2-2">Retrieve a permission-filtered supporting passage for a known question and inspect its source.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-data-practitioner/modules/train-and-evaluate">Train, evaluate and use a model without leaking the outcome</a></p>

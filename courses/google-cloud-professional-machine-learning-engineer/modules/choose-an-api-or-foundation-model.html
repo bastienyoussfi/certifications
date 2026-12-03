@@ -1,0 +1,23 @@
+<h2 id="task-1-2">Choose a specialized API or foundation model</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A catalog team needs fields from supplier invoices, translated descriptions and short promotional videos. Would one generative endpoint serve all three well?</p>
+<details><summary>Check your reasoning</summary><p>Measure each task separately. Test a Document AI processor on the invoices, Translation on approved descriptions, and a video-generation model such as Veo on creative briefs. Use Model Garden to check input and output types, supported regions, access terms and deployment choices. Imagen is a candidate for still images.</p></details>
+<p><a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=787s">Watch the source lesson at 13:07</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Document AI processor</dt><dd>Use a suitable managed processor for document structure and fields. Evaluate exactness and review cost on representative forms.</dd>
+<dt>Cloud Translation</dt><dd>Use a managed translation service for text language conversion, with glossaries where supported for consistent terminology.</dd>
+<dt>Model Garden evaluation</dt><dd>Compare candidate models on real inputs, required modalities, deployment options, regional availability and usage terms.</dd>
+<dt>Latency and cost benchmark</dt><dd>Measure representative lengths, concurrency, error rates and tail latency alongside cost per acceptable result. Test fallbacks under quota or availability constraints.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>If a hosted Gemini model meets the quality target on simple requests, measure p95 latency and cost per accepted answer at expected concurrency. Route more difficult cases to a larger model only after testing that policy. Consider supervised tuning for a stable behavior with enough labeled examples.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-2-1">Compare two Model Garden candidates on supported modalities, hosting responsibility, licensing and a fixed set of representative requests. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=787s">Watch 13:07</a></li>
+<li id="skill-1-2-2">Choose between Document AI, Vision and Translation for invoice fields, image labels and multilingual product descriptions. Specify a quality check for each. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=1026s">Watch 17:06</a></li>
+<li id="skill-1-2-3">Match Imagen, Veo and Gemini to still images, video and text reasoning. Decide whether managed inference or supervised tuning suits a stable output-format requirement. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=1113s">Watch 18:33</a></li>
+<li id="skill-1-2-4">Set a p95 deadline, minimum quality and maximum cost per accepted answer. Compare two Gemini deployments under steady load and a quota-limited burst. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=1151s">Watch 19:11</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf#page=2">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-generative-ai-leader/modules/select-a-model-family">Choose a model family by the deliverable</a></p>

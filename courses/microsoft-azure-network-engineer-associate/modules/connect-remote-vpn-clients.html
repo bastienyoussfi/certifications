@@ -1,0 +1,28 @@
+<h2 id="task-2-2">Connect individual users with point-to-site VPN</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Engineers work from home on managed laptops and need individual access to a private scheduling system. They can sign in to Microsoft 365, but the VPN client rejects its token. What should the engineer inspect?</p>
+<details><summary>Check your reasoning</summary><p>Choose a gateway SKU and supported tunnel protocol for the client and authentication combination. Microsoft Entra authentication uses OpenVPN with a compatible client. Check the intended tenant, audience and issuer and the actual sign-in event. Validate client address pool overlap, downloaded profile and advertised routes separately after authentication succeeds.</p></details>
+<p><a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3574s">Watch the source lesson at 59:34</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Microsoft Entra authentication</dt><dd>Use a supported OpenVPN client and the correct tenant, audience and issuer when the design requires Entra-based user authentication.</dd>
+<dt>Certificate authentication</dt><dd>Trust the appropriate root on the gateway and provision each client with its certificate and private key. Plan for certificate expiry and revocation.</dd>
+<dt>RADIUS authentication</dt><dd>Forward authentication to the designated RADIUS infrastructure and ensure the gateway can reach it. Verify the shared configuration and authentication policy.</dd>
+<dt>VPN client profile</dt><dd>Distribute the configuration matching the gateway, tunnel type and authentication settings. Reimport a current profile after material changes.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>For certificate authentication, trust the issuing root and deploy an appropriate client certificate and private key securely. For RADIUS, verify reachability to the configured server and identity policy. Distribute a new client profile when the gateway’s configuration changes and test on a representative device.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-2-1">Choose a P2S-compatible gateway SKU for the expected client count and authentication method. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3574s">Watch 59:34</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3588s">Continue at 59:48</a></li>
+<li id="skill-2-2-2">Build a client compatibility matrix for OpenVPN, IKEv2 and SSTP. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3613s">Watch 1:00:13</a></li>
+<li id="skill-2-2-3">Choose certificate, RADIUS or Microsoft Entra authentication for a given device fleet. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3629s">Watch 1:00:29</a></li>
+<li id="skill-2-2-4">Identify the RADIUS server address, shared secret and connectivity the gateway requires. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3661s">Watch 1:01:01</a></li>
+<li id="skill-2-2-5">Verify the tenant, issuer and audience in an Entra-based OpenVPN configuration. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3646s">Watch 1:00:46</a></li>
+<li id="skill-2-2-6">Regenerate the client profile after a material change and identify how a test user imports it. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3722s">Watch 1:02:02</a></li>
+<li id="skill-2-2-7">Separate failure to authenticate from a missing advertised route using the client log and route table. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3825s">Watch 1:03:45</a></li>
+<li id="skill-2-2-8">Check Windows device, certificate, tunnel and profile prerequisites for an Always On rollout. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3753s">Watch 1:02:33</a></li>
+<li id="skill-2-2-9">Check the Windows Server, Windows Admin Center and gateway prerequisites before planning Azure Network Adapter. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=3849s">Watch 1:04:09</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700#design-implement-and-manage-a-point-to-site-vpn-connection">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/network-boundaries">Evaluate security rules and private endpoints</a></p>

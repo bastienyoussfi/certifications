@@ -1,0 +1,26 @@
+<h2 id="task-3-1">Match the storage engine to reads and writes</h2>
+<p>Start with a representative request. A key lookup for one meter, a transaction across two accounts and an aggregate over three years stress different guarantees. Compare correctness first, then latency, throughput, storage class and the cost of the same volume at peak.</p>
+<h3>In the recording</h3>
+<p>Choose BigQuery for large analytical scans and another store for frequent transactional row updates.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A fleet platform serves one vehicle’s latest state in milliseconds, runs a daily scan across all trips and accepts bookings with relational constraints. Which measurements would you collect before choosing storage?</p>
+<details><summary>Check your reasoning</summary><p>Capture lookup keys, scan sizes, update frequency, consistency needs and growth. A warehouse fits large aggregates, a wide-column store fits well-keyed high-volume lookups, and a transactional database handles coordinated updates. Include the cost of reads, writes and retention in the comparison.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FDkIgFUi1y8&amp;t=4927s">Cert Espresso · 1:22:07</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>BigQuery</dt><dd>A columnar analytical warehouse supports large scans and aggregations. Partition filters and column selection can reduce bytes read.</dd>
+<dt>Bigtable</dt><dd>A wide-column store supports high-throughput, low-latency key or key-range access. Design keys to distribute activity and support the required reads.</dd>
+<dt>Spanner</dt><dd>A relational database with strong consistency and horizontal scaling suits distributed transactions across related records.</dd>
+<dt>Cloud Storage</dt><dd>Object storage holds durable files with lifecycle policies. Choose a storage class with retrieval frequency and minimum durations in mind.</dd>
+</dl>
+<h3>Test the services left on the shortlist</h3>
+<p>Cloud SQL fits familiar transactional engines where their supported scale and availability fit the workload. AlloyDB provides a managed PostgreSQL-compatible option. Firestore supports document-oriented applications. Memorystore can reduce repeated-read latency as a cache. Evaluate durability and consistency requirements before making cached values authoritative. For open lakehouse files, compare BigLake governance and supported query engines with the cost of loading a native warehouse table.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-1-1">Measure key lookups, range reads and scan sizes.</li>
+<li id="skill-3-1-2">Compare store guarantees for a transactional update and analytical scan.</li>
+<li id="skill-3-1-3">Estimate charges as the read/write mix changes.</li>
+<li id="skill-3-1-4">Set a retention and retrieval policy for the archive.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-data-practitioner/modules/select-stores-and-formats">Match data format, extraction method and serving store</a></p>

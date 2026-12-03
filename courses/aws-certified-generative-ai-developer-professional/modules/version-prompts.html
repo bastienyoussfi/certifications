@@ -1,0 +1,27 @@
+<h2 id="task-1-6">Release a prompt as a tested dependency</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A new summary template adds a disclaimer but breaks a downstream parser on 7 of 100 reviewed cases. Human raters still prefer the prose. Can it be promoted?</p>
+<details><summary>Check your reasoning</summary><p>Treat the response contract and human preference as separate gates. Validate machine-readable output, inspect the seven failures and pin the last verified prompt version. Re-run the same fixtures after a revision and record the prompt, model and decoding settings together.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=7756s">Watch the source lesson at 2:09:16</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Validate structured output</dt><dd>Specify the expected fields and validate generated output against the schema before downstream use. Route invalid output to repair or review.</dd>
+<dt>Scope conversation state</dt><dd>Store relevant turns under the authenticated session, summarize when context becomes too long, and expire state with its policy.</dd>
+<dt>Version prompts and run regression tests</dt><dd>Record prompt versions, model settings and test fixtures. Compare against a baseline and keep a rollback reference.</dd>
+<dt>Chain bounded prompt stages</dt><dd>Separate extraction, evidence checking and drafting. Validate intermediate outputs so later steps have an explicit contract.</dd>
+</dl>
+<h3>Define a release gate</h3>
+<p>Keep cases with empty evidence, conflicting dates and multiple entities in the test set. Check that the parser accepts the schema and reviewers approve the claims. A release with fewer factual errors still needs repair if it drops a required field in a critical workflow.</p>
+<h3>Apply it on AWS</h3>
+<p>In Amazon Bedrock Prompt management, keep a draft separate from a numbered version. Record the version and model ID in a release manifest. Validate generated fields before a Step Functions workflow passes them to a later step.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-6-1">Write a prompt specifying the input boundary and response schema. Validate required fields in application code. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=7756s">Watch 2:09:16</a></li>
+<li id="skill-1-6-2">Store the current topic and authorized history by session. Summarize older turns within the context budget. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=8556s">Watch 2:22:36</a></li>
+<li id="skill-1-6-3">Pin prompt versions, owners, model settings and approval state. Show how a previous version can be restored. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=8002s">Watch 2:13:22</a></li>
+<li id="skill-1-6-4">Run a regression suite containing typical inputs, ambiguous cases and known failures before publishing a revision. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=8283s">Watch 2:18:03</a></li>
+<li id="skill-1-6-5">Sort human feedback by failure type, change one instruction and compare on unseen cases. Keep examples used for tuning separate. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=7793s">Watch 2:09:53</a></li>
+<li id="skill-1-6-6">Chain extraction, checking and drafting. Validate the output of each step and record where errors first appear. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=8480s">Watch 2:21:20</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain1.html">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-ai-practitioner/modules/prompt-design">Create prompts that can be tested and rolled back</a></p>

@@ -1,0 +1,20 @@
+<h2 id="task-4-5">Filter syslog by facility and severity</h2>
+<p>The syslog lesson decodes the facility portion of an IOS message before reading the other fields.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A router sends messages up through severity 4 to a collector. Will severity 3 and severity 5 events both arrive?</p>
+<details><summary>Check your reasoning</summary><p>The configured threshold includes severity 0 through 4, so level 3 is included and level 5 is excluded. Read the facility and mnemonic separately when identifying the subsystem and event.</p></details>
+<p><a href="https://www.youtube.com/watch?v=RaQPSKQ4J5A&amp;t=250s">Jeremy’s IT Lab · 4:10</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/82">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Facility</dt><dd>Identifies the component or subsystem associated with a Cisco message, such as LINK.</dd>
+<dt>Severity</dt><dd>Ranges from 0, emergency, to 7, debugging. Lower values are more severe.</dd>
+<dt>Mnemonic</dt><dd>A short event name helps identify the particular message within its facility.</dd>
+<dt>Timestamp</dt><dd>Records when the device logged the event. Accurate synchronized clocks support cross-device correlation.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-5-1">For %LINK-3-UPDOWN identify facility, severity and mnemonic. List the messages admitted by thresholds 3 and 5.</li>
+<li id="skill-4-5-2">Compare local buffering, console output and remote collection, and check clock synchronization before correlating separate devices.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/measure-network-health">Choose telemetry that answers a specific operational question</a></p>

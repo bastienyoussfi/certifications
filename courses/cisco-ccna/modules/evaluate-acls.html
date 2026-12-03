@@ -1,0 +1,26 @@
+<h2 id="task-5-6">Evaluate an access list in order</h2>
+<p>The ACL lesson evaluates successive entries against a packet until one matches.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An inbound ACL first permits TCP from the training subnet to one server on port 443, then denies other traffic from that subnet. A training client sends HTTPS to that server. Which entry applies?</p>
+<details><summary>Check your reasoning</summary><p>Evaluate from the top and stop at the first matching entry. Verify both endpoints, the protocol, port, interface and direction. The later broader deny does not override the earlier match.</p></details>
+<p><a href="https://www.youtube.com/watch?v=z023_eRUtSo&amp;t=519s">Jeremy’s IT Lab · 8:39</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/68">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>First matching entry</dt><dd>ACL evaluation stops on the first statement whose conditions all match.</dd>
+<dt>Implicit deny</dt><dd>Traffic reaching the end of an ACL with no match is denied.</dd>
+<dt>Extended ACL</dt><dd>Can match protocol, source and destination addresses and TCP or UDP ports.</dd>
+<dt>Standard ACL</dt><dd>Matches source IPv4 address using an address and optional wildcard mask.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-6-1">Evaluate inbound and outbound traffic against a written ACL using source, destination, protocol and destination port. Apply wildcard masks bit by bit.</li>
+<li id="skill-5-6-2">Check interface and direction, entry order and match counters. Predict the implicit action for one unmatched packet.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4">Official objectives for this lesson</a></p>
+<h3>Trace the first match</h3>
+<p>Read this proposed inbound ACL for a practice user VLAN and evaluate each packet against the entries in order.</p>
+<pre><code>ip access-list extended TRAINING-IN
+ 10 permit tcp 192.0.2.0 0.0.0.255 host 198.51.100.8 eq 443
+ 20 deny ip any any</code></pre>
+<p>A packet from 192.0.2.7 to the server on TCP/443 matches line 10. A packet to TCP/22 continues to line 20. Use show ip access-lists and show ip interface to verify counters, attachment and direction.</p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/enforce-a-zone-policy">Write an access policy that can be verified from each zone</a></p>

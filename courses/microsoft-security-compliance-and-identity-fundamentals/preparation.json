@@ -1,0 +1,133 @@
+{
+  "label": "SC-900",
+  "published": "2026-12-02",
+  "summary": "Prepare for SC-900 through three worked decisions, offline practice and a timed review.",
+  "introduction": "Follow a finance team as it admits partners, approves privileged access, investigates service alerts and preserves evidence. For each decision, identify the actor, resource and evidence needed to justify the control.",
+  "startingPoint": "Try a decision in an unfamiliar domain. Check the worked case, then use its timestamp to investigate the deciding constraint.",
+  "schedule": "Microsoft allows 45 minutes for SC-900. Each practice paper uses that limit and a fixed set of 50 original questions. Microsoft’s delivered question count can vary. The practice result is a raw score. Microsoft reports a scaled score.",
+  "resources": "The publisher’s complete English caption track contains 1,875 timed passages in the 2:05:01 recording. The chapter index runs through the closing practice session. Each skill exercise links to its spoken explanation. Cases, lab data and assessment questions are original.",
+  "review": "Group missed items by objective. Rework the decision under a changed constraint before attempting the second paper.",
+  "practiceIntro": "Work through these SC-900 scenarios, then change one assumption and check whether your decision still holds.",
+  "steps": [
+    {
+      "module": "evaluate-access-policies",
+      "title": "Separate a sign-in condition from a role assignment",
+      "body": "Write the sign-in decision and resource permission on separate lines. Change the device state and predict which line changes."
+    },
+    {
+      "module": "triage-sentinel-incidents",
+      "title": "Move from collected events to a reviewed response",
+      "body": "Trace a pair of related events from their source through an analytics rule, incident and approved response."
+    },
+    {
+      "module": "protect-and-retain-records",
+      "title": "Separate classification, sharing controls and retention",
+      "body": "Compare two documents in one location. Record the baseline, the applied item label and any hold before deciding the next action."
+    }
+  ],
+  "cases": [
+    {
+      "module": "evaluate-access-policies",
+      "topic": "Separate a sign-in condition from a role assignment",
+      "question": "A contractor satisfies the device and MFA conditions but still cannot approve a payment. What should the finance app owner check?",
+      "options": [
+        "The role that grants payment approval",
+        "The building access list",
+        "Whether the contractor has an audit export"
+      ],
+      "answer": 0,
+      "reason": "The sign-in conditions were already met. The application still evaluates the permission for payment approval.",
+      "variant": "If the device becomes noncompliant, examine the Conditional Access result before investigating the app role.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "triage-sentinel-incidents",
+      "topic": "Move from collected events to a reviewed response",
+      "question": "A rule groups activity from two log sources into one incident. The SOC also wants a ticket assigned automatically. What should it configure next?",
+      "options": [
+        "A longer log retention period",
+        "A response automation triggered by qualifying incidents",
+        "A broader file sensitivity label"
+      ],
+      "answer": 1,
+      "reason": "Detection already produced an incident. A scoped automation rule and appropriate action or playbook can create and route the ticket.",
+      "variant": "If the incident was never created, check connector data and analytics rule conditions first.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "protect-and-retain-records",
+      "topic": "Separate classification, sharing controls and retention",
+      "question": "Two contracts share a site. A seven-year label is published to the site, but only one contract carries it. Which document receives the seven-year rule from that label?",
+      "options": [
+        "Both contracts",
+        "Neither contract",
+        "The labeled contract"
+      ],
+      "answer": 2,
+      "reason": "Publishing makes the label available. Applying it assigns item-level retention. Evaluate the site baseline and holds separately.",
+      "variant": "If an eDiscovery hold also covers the other contract, preserve it for the case while the hold applies.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-02",
+    "reviewed": "2026-12-02",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "SC-900 exam format and domain weights",
+    "summary": "Microsoft allows 45 minutes for SC-900. Each practice paper uses that limit and a fixed set of 50 original questions. Microsoft’s delivered question count can vary. The practice result is a raw score. Microsoft reports a scaled score.",
+    "heading": "Apply the SC-900 objectives",
+    "intro": "Follow a finance team as it admits partners, approves privileged access, investigates service alerts and preserves evidence. For each decision, identify the actor, resource and evidence needed to justify the control.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is the SC-900 exam?",
+        "answer": "Microsoft allows 45 minutes for SC-900. Each practice paper uses that limit and a fixed set of 50 original questions. Microsoft’s delivered question count can vary. The practice result is a raw score. Microsoft reports a scaled score.",
+        "sourceLabel": "Provider exam details",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the SC-900 domains weighted?",
+        "answer": "The guide assigns Security, compliance, and identity concepts 10–15%, Microsoft Entra capabilities 25–30%, Microsoft security solutions 35–40%, Microsoft compliance solutions 20–25%. Each local paper allocates 6, 14, 18, 12 scored questions across these domains in that order.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-900"
+      }
+    ],
+    "steps": [
+      {
+        "module": "evaluate-access-policies",
+        "heading": "Separate a sign-in condition from a role assignment",
+        "body": "Write the sign-in decision and resource permission on separate lines. Change the device state and predict which line changes."
+      },
+      {
+        "module": "triage-sentinel-incidents",
+        "heading": "Move from collected events to a reviewed response",
+        "body": "Trace a pair of related events from their source through an analytics rule, incident and approved response."
+      },
+      {
+        "module": "protect-and-retain-records",
+        "heading": "Separate classification, sharing controls and retention",
+        "body": "Compare two documents in one location. Record the baseline, the applied item label and any hold before deciding the next action."
+      }
+    ],
+    "worked": {
+      "title": "Separate a sign-in condition from a role assignment",
+      "prompt": "A contractor satisfies the device and MFA conditions but still cannot approve a payment. What should the finance app owner check?",
+      "answer": "The sign-in conditions were already met. The application still evaluates the permission for payment approval."
+    }
+  }
+}

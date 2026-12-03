@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which design keeps model traffic on a permitted private path and constrains the calling role?",
+    "o": [
+      "Use scoped pseudonyms",
+      "Propagate erasure to derived stores",
+      "Use private network access and narrow roles",
+      "Redact before inference and logging"
+    ],
+    "a": 2,
+    "e": "Use private network access and narrow roles. Use supported VPC endpoints and scoped permissions for the runtime, data stores and encryption keys. Evaluate network and identity controls separately.",
+    "domain": "safety",
+    "task": "3.2"
+  },
+  {
+    "q": "How should a team keep unneeded account numbers out of trace payloads?",
+    "o": [
+      "Use scoped pseudonyms",
+      "Use private network access and narrow roles",
+      "Redact before inference and logging",
+      "Propagate erasure to derived stores"
+    ],
+    "a": 2,
+    "e": "Redact before inference and logging. Identify and mask unnecessary sensitive fields before sending content to the model or recording diagnostics.",
+    "domain": "safety",
+    "task": "3.2"
+  },
+  {
+    "q": "Which step verifies that a deleted file cannot still be served from a vector index?",
+    "o": [
+      "Redact before inference and logging",
+      "Use scoped pseudonyms",
+      "Use private network access and narrow roles",
+      "Propagate erasure to derived stores"
+    ],
+    "a": 3,
+    "e": "Propagate erasure to derived stores. Track where records were copied or embedded; remove or invalidate derivatives and test that retrieval no longer serves them.",
+    "domain": "safety",
+    "task": "3.2"
+  }
+]

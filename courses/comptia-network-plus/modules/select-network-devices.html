@@ -1,0 +1,27 @@
+<h2 id="task-1-2">Place a switch, router and load balancer on the request path</h2>
+<p>Follow the packet from the access switch to the next-hop router, policy boundary and service endpoint. A reverse proxy or load balancer may terminate the client connection and create another upstream. The source address visible to a backend can therefore differ from the original client.</p>
+<h3>In the transcript</h3>
+<p>The device lesson uses a router joining networks with different physical interfaces to show why the next-hop decision uses network-layer addressing.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Clients reach one address for three web servers on a different subnet. Which component decides the next hop and which chooses a healthy server?</p>
+<details><summary>Check your reasoning</summary><p>Routing moves packets toward the service subnet. The load balancer checks backend health and directs requests to available members. A switch forwards frames within a segment. A firewall applies the access policy on the path.</p></details>
+<p><a href="https://www.youtube.com/watch?v=iqjj4ZSPV08&amp;t=0s">Networking Devices · video start</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/networking-devices-n10-009/">Read the instructor’s transcript</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Switch</dt><dd>Forward local Ethernet frames using the learned MAC address table within the VLAN.</dd>
+<dt>Router</dt><dd>Select a next hop using destination prefixes to connect different IP networks.</dd>
+<dt>Load balancer</dt><dd>Distribute connections over a pool of healthy service instances behind a common entry point.</dd>
+<dt>Firewall</dt><dd>Evaluate allowed traffic against security policy, often including connection state and zones.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-2-1">Draw the path through AP, switch, router, firewall and server pool.</li>
+<li id="skill-1-2-2">Compare a NAS file share with a SAN block device, and a caching proxy with a CDN edge.</li>
+<li id="skill-1-2-3">Trace how a VPN, TTL and quality-of-service marking affect different parts of a packet’s journey.</li>
+</ol>
+<p><a href="https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652#page=4">Official objectives for this lesson</a></p>
+<details><summary>Videos and transcripts for objective 1.2</summary><ul>
+<li><a href="https://www.youtube.com/watch?v=iqjj4ZSPV08&amp;t=0s">Networking Devices</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/networking-devices-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=9uDpWfMbAdQ&amp;t=0s">Networking Functions</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/networking-functions-n10-009/">Read transcript</a></li>
+</ul></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/dns-and-balancing">Resolve a service name and probe its backends</a></p>

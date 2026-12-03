@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What should be considered when several actions reuse a costly intermediate?",
+    "o": [
+      "Distributed aggregation",
+      "SparkSession",
+      "Executor",
+      "Persistence"
+    ],
+    "a": 3,
+    "e": "Persistence. Retain partitions of a repeatedly used intermediate under a chosen storage level. Materialize with an action and release them when no longer needed.",
+    "domain": "architecture",
+    "task": "1.1"
+  },
+  {
+    "q": "Which process is at risk when an enormous result is collected locally?",
+    "o": [
+      "Driver",
+      "Distributed aggregation",
+      "SparkSession",
+      "Persistence"
+    ],
+    "a": 0,
+    "e": "Driver. Construct and coordinate the application’s work and receive results requested locally. Keep driver-side result sizes bounded.",
+    "domain": "architecture",
+    "task": "1.1"
+  },
+  {
+    "q": "What object provides the SQL and DataFrame entry point in a PySpark application?",
+    "o": [
+      "Driver",
+      "Distributed aggregation",
+      "Executor",
+      "SparkSession"
+    ],
+    "a": 3,
+    "e": "SparkSession. Use the session as the entry point for DataFrame and SQL operations. Stop an application-owned session when its work is complete.",
+    "domain": "architecture",
+    "task": "1.1"
+  }
+]

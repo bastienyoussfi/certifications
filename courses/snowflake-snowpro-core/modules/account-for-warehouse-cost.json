@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What can suspend a specified warehouse at a credit threshold?",
+    "o": [
+      "ACCOUNT_USAGE latency",
+      "Resource monitor",
+      "Warehouse metering history",
+      "Budget"
+    ],
+    "a": 1,
+    "e": "Resource monitor. Track assigned warehouse credit quotas and configured notify or suspend actions at thresholds.",
+    "domain": "governance",
+    "task": "2.3"
+  },
+  {
+    "q": "How should an estimate account for two simultaneously active clusters?",
+    "o": [
+      "Query attribution history",
+      "ACCOUNT_USAGE latency",
+      "Warehouse metering history",
+      "Compute credit calculation"
+    ],
+    "a": 3,
+    "e": "Compute credit calculation. Multiply the applicable credit rate by billable cluster-hours, accounting for separate starts and clusters.",
+    "domain": "governance",
+    "task": "2.3"
+  },
+  {
+    "q": "What explains why a just-finished interval can be missing from an account history view?",
+    "o": [
+      "Query attribution history",
+      "Resource monitor",
+      "Compute credit calculation",
+      "ACCOUNT_USAGE latency"
+    ],
+    "a": 3,
+    "e": "ACCOUNT_USAGE latency. Account-level history views have documented refresh delays. Confirm completeness before interpreting a recent absence.",
+    "domain": "governance",
+    "task": "2.3"
+  }
+]

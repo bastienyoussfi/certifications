@@ -1,0 +1,28 @@
+<h2 id="task-2-2">Choose a table or a temporary view</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A notebook registers a DataFrame under the name daily_counts. A second job starts tomorrow in a different session and cannot find that name. Should the team increase cache retention?</p>
+<details><summary>Check your reasoning</summary><p>A local temporary view belongs to its SparkSession and exposes a DataFrame to SQL. It does not publish durable table metadata or write the rows. For tomorrow’s independent job, save data in an appropriate persistent table or durable location and arrange catalog access. Clearing cached data is separate from dropping a view or table.</p></details>
+<p><a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=3092s">Watch the source lesson at 51:32</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Session temporary view</dt><dd>Register a DataFrame with createOrReplaceTempView to query it from SQL in the same session. Its name disappears at the end of that session.</dd>
+<dt>Persistent catalog table</dt><dd>Write or register a table with durable data and metadata that authorized future sessions can resolve. Verify catalog, schema and storage lifecycle.</dd>
+<dt>Directory partitioning</dt><dd>Physically organize output by chosen column values so eligible filters can prune files. Watch partition cardinality and small files.</dd>
+<dt>Bucketing</dt><dd>Use a supported fixed-bucket layout when repeated compatible operations justify it. Confirm the table provider supports the intended write and reads exploit it.</dd>
+<dt>Explicit result ordering</dt><dd>Use orderBy or ORDER BY with tie breakers when consumers require a stable sorted result. Physical file order alone gives no cross-partition guarantee.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Choose partition columns that are frequently filtered and have manageable cardinality. A unique transaction ID can create excessive small partitions. Bucketing distributes rows into a fixed number of buckets using a key under supported table formats and catalogs. Sorting within buckets or partitions is distinct from a guaranteed final query order. Apply an explicit orderBy when output order is part of the contract.</p>
+<h3>Predict the busiest station before running the SQL</h3>
+<pre><code>trips = spark.createDataFrame([(&quot;A&quot;,), (&quot;B&quot;,), (&quot;A&quot;,)], &quot;station string&quot;)
+trips.createOrReplaceTempView(&quot;station_visits&quot;)
+spark.sql(&quot;&quot;&quot;SELECT station, COUNT(*) AS visits FROM station_visits
+             GROUP BY station ORDER BY visits DESC, station&quot;&quot;&quot;).show()</code></pre>
+<details><summary>Check the result</summary><p>A has two visits and B has one. The underlying data stays in the DataFrame plan. This local temporary view belongs to the current session. A catalog table is the appropriate contract if other sessions must find the result after this one ends.</p></details>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-2-1">Plan a catalog table and choose directory partitioning, table bucketing or sorting for a demonstrated access pattern. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=3092s">Watch 51:32</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=3185s">Continue at 53:05</a></li>
+<li id="skill-2-2-2">Register a DataFrame as a session-scoped view, query it with SQL and predict what another session can resolve. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=3055s">Watch 50:55</a></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-associate-developer-apache-spark-exam-guide-august-2026.pdf">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/tables-and-views">Tables and views</a></p>

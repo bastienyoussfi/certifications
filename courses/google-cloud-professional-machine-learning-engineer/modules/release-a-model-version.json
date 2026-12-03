@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which rollout limits exposure while watching the candidate’s production error rate?",
+    "o": [
+      "Custom serving container",
+      "Prebuilt serving container",
+      "Canary release",
+      "Randomized A/B experiment"
+    ],
+    "a": 2,
+    "e": "Canary release. Expose a limited traffic share to a candidate while monitoring guardrails, then expand or roll back. Choose enough traffic to observe meaningful signals.",
+    "domain": "serving",
+    "task": "4.1"
+  },
+  {
+    "q": "Which container approach can include a specialized prediction handler?",
+    "o": [
+      "Serving transformation contract",
+      "Canary release",
+      "Model Registry version",
+      "Custom serving container"
+    ],
+    "a": 3,
+    "e": "Custom serving container. Implement a prediction route and health handling and package required runtime dependencies when standard images cannot serve the model correctly.",
+    "domain": "serving",
+    "task": "4.1"
+  },
+  {
+    "q": "What should be recorded with each prediction to trace it to an exact model release?",
+    "o": [
+      "Serving transformation contract",
+      "Custom serving container",
+      "Canary release",
+      "Model Registry version"
+    ],
+    "a": 3,
+    "e": "Model Registry version. Associate an immutable model artifact and its serving configuration with a tracked version. Record the version that receives traffic.",
+    "domain": "serving",
+    "task": "4.1"
+  }
+]

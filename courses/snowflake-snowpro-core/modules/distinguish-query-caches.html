@@ -1,0 +1,23 @@
+<h2 id="task-4-3">Distinguish persisted results from warehouse cache</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>The same report is fast on its second run. After suspending the warehouse, an identical query still returns quickly. Does that prove local compute cache survived?</p>
+<details><summary>Check your reasoning</summary><p>A qualifying query may reuse a persisted result under the applicable conditions. Local warehouse data cache holds data for active compute and is lost on suspension. Metadata can also support certain operations without reading all table data. Examine query history and profile, then control result reuse in a test.</p></details>
+<p><a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=9901s">Watch the source lesson at 2:45:01</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Persisted query result</dt><dd>Reuse an eligible previous result when the query, data, privileges and other relevant conditions allow it.</dd>
+<dt>Warehouse-local cache</dt><dd>Reuse data read by active warehouse compute. Suspending the warehouse removes its local data cache.</dd>
+<dt>Metadata</dt><dd>Partition statistics and other platform metadata can help pruning and certain metadata-only operations.</dd>
+<dt>USE_CACHED_RESULT</dt><dd>Control persisted-result reuse for a session when designing a comparison. It does not disable warehouse-local data caching.</dd>
+<dt>Query Profile</dt><dd>Inspect actual execution evidence such as bytes scanned and the share read from local cache.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Run a representative scan with persisted-result reuse disabled. Keep the warehouse active for a repeat and observe the percentage read from cache. Suspend and resume, rerun with the same setting, and document the difference. Compare identical data and load levels.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-3-1">List conditions for persisted result reuse and change one condition in a controlled trial. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=9901s">Watch 2:45:01</a></li>
+<li id="skill-4-3-2">Compare a warm warehouse scan with a scan after suspension while controlling result reuse. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=10031s">Watch 2:47:11</a></li>
+<li id="skill-4-3-3">Identify which observations could come from persisted results, local data or metadata. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=10126s">Watch 2:48:46</a></li>
+</ol>
+<p><a href="https://publish-p93462-e887935.adobeaemcloud.com/content/dam/snowpro-sg/SnowProCoreStudyGuideC03.pdf#page=10">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/tune-bottleneck">Optimize the measured bottleneck</a></p>

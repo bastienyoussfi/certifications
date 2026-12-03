@@ -1,0 +1,27 @@
+<h2 id="task-4-2">Use short-lived workload credentials</h2>
+<p>Impersonate a service account with the Token Creator role, request a short-lived access token and trace both identities in the audit log.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A deployment pipeline outside Google Cloud needs access to one project and has a trusted OIDC issuer. How can it avoid a downloaded service-account key?</p>
+<details><summary>Check your reasoning</summary><p>Configure a workload identity pool and provider, restrict the mapped identity or attributes and grant only the target permissions. If impersonating a service account, authorize that exchange and scope the account’s resource roles.</p></details>
+<p><a href="https://www.youtube.com/watch?v=dYjNcYWj6d0&amp;t=1378s">Part 3 · 22:58</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Workload Identity Federation</dt><dd>An external workload exchanges a trusted identity assertion for short-lived Google credentials.</dd>
+<dt>Service Account Token Creator</dt><dd>An authorized principal with this role on the target account can mint short-lived impersonated credentials.</dd>
+<dt>Service Account User</dt><dd>The actAs permission lets a deployer attach the service account to an eligible resource. Resource access is governed by the attached identity’s roles.</dd>
+<dt>Attached service account</dt><dd>A workload on a supported Google Cloud resource can obtain credentials for its runtime identity without a key file.</dd>
+<dt>Workload Identity Federation for GKE</dt><dd>Grant access to a Kubernetes workload identity or authorize linkage to an IAM service account, avoiding shared node credentials.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-2-1">Create a user-managed runtime identity, distinguish it from a Google-managed service agent and identify the minimum resource-level permissions it needs.</li>
+<li id="skill-4-2-2">Separate permission to attach the account to a VM from permission to mint tokens and from the account’s own access to the target resource.</li>
+<li id="skill-4-2-3">Describe a short-lived impersonation exchange and audit both caller and target. Compare it with an attached runtime identity obtaining credentials from its environment.</li>
+<li id="skill-4-2-4">For GKE, identify the Kubernetes service account and its Google Cloud grants. For another cloud, restrict the workload identity pool provider by issuer, audience and mapped attributes.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf#page=5">Official objectives for this lesson</a></p>
+<h3>Trace the caller, runtime account and resource</h3>
+<p>A build system authenticates through a trusted OIDC issuer and uses service-account impersonation. Read the exchange from left to right.</p>
+<pre><code>external job → identity provider → workload pool → impersonated service account → artifact repository</code></pre>
+<p>Restrict the issuer, audience and attribute mapping to the intended job. Grant the external principal permission to impersonate the target account and grant that account only the repository access the job needs. Verify the delegation chain in audit records.</p>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/share-a-data-product">Share a maintained dataset with controlled subscriptions</a></p>

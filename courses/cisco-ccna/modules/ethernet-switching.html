@@ -1,0 +1,20 @@
+<h2 id="task-1-13">Predict Ethernet learning and flooding</h2>
+<p>The Ethernet lesson distinguishes flooding an unknown destination from forwarding traffic for a learned unicast address.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A switch receives a frame on Gi1/0/4 in VLAN 8. Its table has no entry for the destination. What gets learned and where does the frame go?</p>
+<details><summary>Check your reasoning</summary><p>Learn the source MAC against VLAN 8 and Gi1/0/4. Flood the unknown unicast within VLAN 8 over eligible forwarding ports except the ingress port. A later reply usually supplies the missing location.</p></details>
+<p><a href="https://www.youtube.com/watch?v=5q1pqdmdPjo&amp;t=1901s">Jeremy’s IT Lab · 31:41</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/10">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Source learning</dt><dd>The switch associates the incoming source address with a VLAN and ingress interface.</dd>
+<dt>Unknown-unicast flooding</dt><dd>An unknown unicast destination is copied to eligible ports of the same VLAN except its ingress port.</dd>
+<dt>Known-unicast forwarding</dt><dd>A known destination on another forwarding port in the VLAN selects that port.</dd>
+<dt>Dynamic aging</dt><dd>Inactive dynamic entries eventually expire and can be learned again.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-13-1">Build a MAC table from three frames in arrival order. Record source learning before deciding whether to flood, forward or filter.</li>
+<li id="skill-1-13-2">Age out one entry and repeat the final lookup. List only eligible egress ports in the ingress VLAN.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=2">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/carry-vlans-on-a-trunk">Trace a tagged VLAN across two switches</a></p>

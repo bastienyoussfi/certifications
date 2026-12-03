@@ -1,0 +1,25 @@
+<h2 id="task-3-1">Build a representative database baseline</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An alert says CPU exceeded 80% for five minutes during month-end close. The team compares it with a quiet Sunday and declares an incident. Which comparison would help establish whether users were affected?</p>
+<details><summary>Check your reasoning</summary><p>Match the metric to comparable periods, transaction volume, compute tier and workload mix. Examine request duration, errors, throughput and other resources. A threshold crossing is a lead. Compare the observed service level with the agreed objective and identify the resource that constrained throughput.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=5830s">Watch the source lesson at 1:37:10</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Operational baseline</dt><dd>Record representative distributions and workload context. Compare equivalent business intervals and volume.</dd>
+<dt>Azure Monitor metrics</dt><dd>Inspect service-level measures and thresholds with explicit resource, time granularity and aggregation.</dd>
+<dt>Database watcher</dt><dd>Collect supported Azure SQL performance and activity telemetry across a fleet. Verify collection health and data access for each target.</dd>
+<dt>Extended Events</dt><dd>Capture selected engine events with predicates and a bounded target. Limit overhead and include the fields needed to correlate activity.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Database watcher can collect telemetry across supported Azure SQL targets. For a narrow transient engine event, consider a filtered Extended Events session. For service-level trends, use Azure Monitor and record the time grain and scope.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-1-1">A monthly close is slower than a regular weekday. Design a fair baseline. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=5830s">Watch 1:37:10</a><details><summary>Check your answer</summary><p>Compare like periods with similar volume, query mix, service tier and concurrency. Keep distributions and workload context alongside CPU, I/O and completion time.</p></details></li>
+<li id="skill-3-1-2">Where can you compare resource pressure with query-level history? <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=5874s">Watch 1:37:54</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=5892s">Continue at 1:38:12</a><details><summary>Check your answer</summary><p>Combine Azure Monitor metrics for service behavior with Query Store for historical statements and plans. Use DMVs for an appropriate current or cumulative engine view.</p></details></li>
+<li id="skill-3-1-3">A database reports low CPU and high data I/O percentage. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=5935s">Watch 1:38:55</a><details><summary>Check your answer</summary><p>Compare the metric’s denominator, storage latency, scan volume and service limits. Check log write or file-space pressure separately before increasing compute.</p></details></li>
+<li id="skill-3-1-4">Design an actionable operations alert. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=5935s">Watch 1:38:55</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=6145s">Continue at 1:42:25</a><details><summary>Check your answer</summary><p>Select scope, interval, threshold and evaluation duration, then route notifications to an accountable owner. Test against a known event and include a link to the relevant diagnostics.</p></details></li>
+<li id="skill-3-1-5">Forty Azure SQL targets require consistent fleet-level observation. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=5984s">Watch 1:39:44</a><details><summary>Check your answer</summary><p>Evaluate database watcher, configure supported targets, data store, network and permissions, then validate recent collection from more than one target.</p></details></li>
+<li id="skill-3-1-6">A short sporadic event disappears before a manual inspection. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=6040s">Watch 1:40:40</a><details><summary>Check your answer</summary><p>Create a narrowly filtered Extended Events session with appropriate events, fields and target. Bound collection overhead and verify events for a known time range.</p></details></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-300#monitor-resource-activity-and-performance">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/monitoring-signals">Choose a signal and route an alert</a></p>

@@ -1,0 +1,29 @@
+<h2 id="task-2-2">Trace a tagged VLAN across two switches</h2>
+<p>At an access port, the switch assigns incoming untagged traffic to a VLAN. Across a trunk, both ends must agree on the permitted tags and the native VLAN. An SVI can provide a layer 3 gateway for that VLAN. A trunk alone does not route between VLANs.</p>
+<h3>In the transcript</h3>
+<p>In the VLAN walkthrough, groups of ports on one physical switch form separate broadcast domains. A trunk carries frames for multiple groups.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A workstation works on switch A. The same VLAN on switch B cannot reach its gateway. The trunk allows VLAN 20 only, but the workstation uses VLAN 30. What should be compared?</p>
+<details><summary>Check your reasoning</summary><p>Check access port membership and the allowed VLAN set at both ends. A tagged frame in VLAN 30 must traverse each relevant trunk. Confirm the VLAN exists and the gateway interface is up. Compare native VLAN settings for untagged traffic separately.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ATbzbST_OIw&amp;t=0s">VLANs and Trunking · video start</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/vlans-and-trunking-n10-009/">Read the instructor’s transcript</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Access VLAN</dt><dd>An access port normally associates untagged endpoint traffic with one VLAN.</dd>
+<dt>Tagged trunk</dt><dd>An 802.1Q link carries multiple VLANs, subject to allowed VLAN lists and consistent native VLAN handling.</dd>
+<dt>Spanning tree</dt><dd>STP blocks redundant forwarding paths when needed to prevent a layer 2 loop while retaining a recovery path.</dd>
+<dt>Link aggregation</dt><dd>Bundle compatible links into one logical connection. Verify member settings and the negotiation mode on both ends.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-2-1">Create a diagram with a VLAN database, access ports and an SVI gateway.</li>
+<li id="skill-2-2-2">Mark the voice/native VLAN, allowed tags, speed, duplex and link-bundle settings.</li>
+<li id="skill-2-2-3">Predict the blocked path before and after a link failure.</li>
+<li id="skill-2-2-4">Check MTU end to end before introducing jumbo frames.</li>
+</ol>
+<p><a href="https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652#page=8">Official objectives for this lesson</a></p>
+<details><summary>Videos and transcripts for objective 2.2</summary><ul>
+<li><a href="https://www.youtube.com/watch?v=ATbzbST_OIw&amp;t=0s">VLANs and Trunking</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/vlans-and-trunking-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=dno_MRp57UQ&amp;t=0s">Interface Configurations</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/interface-configurations-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=Jm0BOz1Ur28&amp;t=0s">Spanning Tree Protocol</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/spanning-tree-protocol-n10-009/">Read transcript</a></li>
+</ul></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/network-boundaries">Evaluate security rules and private endpoints</a></p>

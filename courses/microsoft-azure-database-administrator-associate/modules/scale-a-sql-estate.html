@@ -1,0 +1,24 @@
+<h2 id="task-1-2">Scale the constrained resource</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Forty branch databases peak at different hours. The team plans to double the compute of all forty because three branches exceeded their service objective last Friday. What evidence should change that proposal?</p>
+<details><summary>Check your reasoning</summary><p>Plot each database’s utilization alongside the aggregate over the same period. An elastic pool can absorb staggered peaks but must accommodate simultaneous demand as well as per-database limits. A pooled design cannot remove a bad query plan or a saturated disk path.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=1254s">Watch the source lesson at 20:54</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Elastic pool</dt><dd>Share provisioned capacity across compatible SQL databases with variable demand. Size for aggregate peaks and individual caps.</dd>
+<dt>VM and disk limits</dt><dd>Check both VM and disk limits, caching and file placement for SQL Server on Azure VMs. The narrower limit governs the effective path.</dd>
+<dt>Partition function and scheme</dt><dd>Map key ranges to partitions and place an aligned table or index on the scheme. Match the query filter and lifecycle to the chosen key.</dd>
+<dt>Data compression</dt><dd>Try a suitable row or page setting against real data distribution. Measure CPU, I/O and write costs as well as storage saved.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>For a large history table, test partition elimination with a date predicate and the actual plan. Compare compression savings with CPU cost on representative reads and writes. These decisions affect the data layout and can complement capacity changes.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-2-1">Two dozen independent databases have staggered daytime peaks. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=1254s">Watch 20:54</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=1302s">Continue at 21:42</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=1326s">Continue at 22:06</a><details><summary>Check your answer</summary><p>Compare an elastic pool with dedicated databases using peak overlap, per-database limits and aggregate capacity. Consider read scale for eligible read-heavy workloads.</p></details></li>
+<li id="skill-1-2-2">Managed Instance storage is approaching its limit and CPUs are idle. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=1389s">Watch 23:09</a><details><summary>Check your answer</summary><p>Compare storage, I/O and growth forecasts with tier limits. Choose appropriate storage or tier changes and plan for the operation’s duration before scaling compute.</p></details></li>
+<li id="skill-1-2-3">A SQL VM has high storage latency. What should the DBA size together? <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=1446s">Watch 24:06</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=1518s">Continue at 25:18</a><details><summary>Check your answer</summary><p>Check VM cached and uncached throughput, individual disk IOPS, caching settings and data/log/tempdb placement. Extra CPU cannot remove an exhausted I/O limit.</p></details></li>
+<li id="skill-1-2-4">A row dated July 1 must land in the July partition. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=1697s">Watch 28:17</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=1710s">Continue at 28:30</a><details><summary>Check your answer</summary><p>With a RANGE RIGHT monthly function the boundary value belongs to the new right-hand interval. Map the function through a partition scheme and test representative boundary values.</p></details></li>
+<li id="skill-1-2-5">Page compression cuts read I/O on a sample but uses more CPU. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=1864s">Watch 31:04</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=1878s">Continue at 31:18</a><details><summary>Check your answer</summary><p>Compare row and page compression on representative data, including writes. Estimate space savings and measure CPU, latency and throughput before applying the change to busy partitions.</p></details></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-300#configure-resources-for-scale-and-performance">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/monitoring-signals">Choose a signal and route an alert</a></p>

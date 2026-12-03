@@ -1,0 +1,31 @@
+<h2 id="task-2-3">Design VPC connectivity and firewall targets</h2>
+<p>Apply an IAM-controlled secure tag so Cloud NGFW can select the intended VMs or node pools.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A security team must apply an ingress policy only to approved payment workloads. Who should control the membership of that target set?</p>
+<details><summary>Check your reasoning</summary><p>Target an IAM-governed secure tag in the firewall policy. Grant tag-binding permission to authorized operators and test both a tagged and an untagged workload with equivalent routes.</p></details>
+<p><a href="https://www.youtube.com/watch?v=6fu3VBFhqig&amp;t=696s">Part 4 · 11:36</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Secure tag</dt><dd>IAM governs which principals may bind this tag for a firewall policy to match.</dd>
+<dt>Shared VPC</dt><dd>The host project owns networks and subnets. Service projects deploy workloads into delegated subnets.</dd>
+<dt>Cloud VPN</dt><dd>IPsec tunnels can carry private traffic between the VPC and a remote network over the internet.</dd>
+<dt>Application Load Balancer</dt><dd>Layer 7 routing can direct HTTP requests to different backends by host or path.</dd>
+<dt>Cloud Interconnect</dt><dd>Dedicated or Partner Interconnect supplies private connectivity through a physical or provider connection. Plan redundancy and encryption separately.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-3-1">Draw a custom VPC with non-overlapping regional subnets. Contrast host/service projects in Shared VPC with two independently peered VPCs; peering does not provide general transit.</li>
+<li id="skill-2-3-2">Specify direction, priority, source, destination, protocol, port, target and action for one firewall decision. Trace how secure tag binding or a target service account identifies eligible workloads.</li>
+<li id="skill-2-3-3">Choose VPN, peering or Interconnect for an encrypted branch, peer VPCs or a private carrier link. Verify routes independently from firewall permissions.</li>
+<li id="skill-2-3-4">Select an internal or external load balancer for a TCP service and an HTTP API. Check regional scope and Premium or Standard Tier support for that product.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf#page=3">Official objectives for this lesson</a></p>
+<h3>Trace the intended firewall decision</h3>
+<p>A hospital’s billing API should accept internal HTTPS from its application tier. Compare a broad description of the requirement with a rule that identifies both ends of the flow.</p>
+<pre><code>Direction       Ingress
+Source          Approved application tier
+Target          Secure tag bound to billing API VMs
+Protocol/port   TCP 443
+Action          Allow</code></pre>
+<p>Check which identities can bind the tag, then review the effective firewall policies and routes. Test an authorized source, an unauthorized source and an untagged target.</p>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/plan-sources-and-sinks">Start pipeline design with the consumer’s deadline</a></p>

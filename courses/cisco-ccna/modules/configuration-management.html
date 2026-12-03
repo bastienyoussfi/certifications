@@ -1,0 +1,20 @@
+<h2 id="task-6-6">Choose configuration management and review Terraform changes</h2>
+<p>The Terraform lecture follows the configuration, plan and apply workflow against provider APIs.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A Terraform plan proposes replacing a managed router. The change ticket expected only a description update. What should the reviewer do before allowing apply?</p>
+<details><summary>Check your reasoning</summary><p>Read the replacement-triggering attribute and check provider requirements, state and live configuration. Correct the proposal, regenerate the plan and approve the reviewed changes. Ansible playbooks can separately manage supported device configuration tasks.</p></details>
+<p><a href="https://www.youtube.com/watch?v=VAwUaffejWU&amp;t=1010s">Jeremy’s IT Lab · 16:50</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/124">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Terraform plan</dt><dd>Previews proposed resource creation, updates, replacement or removal for the desired configuration.</dd>
+<dt>Terraform state</dt><dd>Maps managed resource addresses to provider objects. Protect access and coordinate concurrent changes.</dd>
+<dt>Ansible playbook</dt><dd>A YAML playbook describes tasks for managed hosts using modules and inventory.</dd>
+<dt>Terraform apply</dt><dd>Executes reviewed actions to reconcile infrastructure with its desired state.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-6-6-1">Compare an Ansible inventory, playbook and module with a Terraform provider, configuration and state.</li>
+<li id="skill-6-6-2">Read a plan that updates one resource and replaces another. Define the review decision, apply scope and post-change verification.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/manage-network-changes">Maintain a change record that another operator can use</a></p>

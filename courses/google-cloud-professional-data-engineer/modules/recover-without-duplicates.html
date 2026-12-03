@@ -1,0 +1,26 @@
+<h2 id="task-5-5">Recover a failed pipeline without duplicating valid writes</h2>
+<p>Replication protects availability but also copies validly committed mistakes. Keep independent restoration points for logical corruption. For retries, persist the event key and its effect together so a failure between the sink commit and acknowledgment can be recovered safely.</p>
+<h3>In the recording</h3>
+<p>Use idempotent writes or deduplication by key to prevent downstream duplicates when a pipeline restarts.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A consumer committed order 42 then crashed before acknowledging the message. A second operator suggests restoring the entire database. Which failure actually occurred?</p>
+<details><summary>Check your reasoning</summary><p>The committed order is valid. Replay the delivery using a durable unique order key and acknowledge only after a successful commit. Use a historic restore for corrupted data and a tested standby for loss of availability, with recovery targets defined for each case.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FDkIgFUi1y8&amp;t=10140s">Cert Espresso · 2:49:00</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Idempotent replay</dt><dd>A stable event key and conditional insert or merge protect the sink when a committed event is delivered again.</dd>
+<dt>Point-in-time restore</dt><dd>Recover to an isolated known-good timestamp before a bad change, then reconcile legitimate later writes before cutover.</dd>
+<dt>Regional failover</dt><dd>Promote a prepared replica or standby after a regional outage, with a plan for routing, consistency and replication lag.</dd>
+<dt>Source reconciliation</dt><dd>Compare durable source records to sink keys and totals to locate missing deliveries and decide which intervals to replay.</dd>
+</dl>
+<h3>Choose an independent recovery point</h3>
+<p>Picture a valid write at 14:02, an erroneous update at 14:06 and a replica that applies it at 14:07. Failing over at 14:08 can preserve the error. A restore to a separate destination just before 14:06 can recover the earlier values. Reconcile valid changes after that point and use a controlled cutover. For an infrastructure outage with clean data, measure standby lag and promote according to the agreed recovery plan.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-5-1">Test a crash after the sink commit and before acknowledgment.</li>
+<li id="skill-5-5-2">Document zonal and regional failure behavior.</li>
+<li id="skill-5-5-3">Verify a restored copy against known good and bad records.</li>
+<li id="skill-5-5-4">Measure recovery point and failover time in a rehearsal.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf#page=5">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-data-practitioner/modules/recover-the-database">Choose failover or recovery based on what failed</a></p>

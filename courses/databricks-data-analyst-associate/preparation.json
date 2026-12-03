@@ -1,0 +1,133 @@
+{
+  "label": "Databricks Data Analyst Associate",
+  "published": "2026-12-03",
+  "summary": "Prepare for Databricks Data Analyst Associate through three worked decisions, offline practice and a timed review.",
+  "introduction": "A ticketing operator wants a daily revenue dashboard and a Genie agent for analysts. Establish which records count, how refunds affect totals and who can see the data. Use the same definitions to reconcile SQL, dashboard and Genie results.",
+  "startingPoint": "Try a decision in an unfamiliar domain. Check the worked case, then use its timestamp to investigate the deciding constraint.",
+  "schedule": "Databricks lists 45 scored multiple-choice questions and a 90-minute time limit. The certification exam can also include up to ten unscored items. Each local paper offers 45 original single-answer questions in 90 minutes and scores all 45.",
+  "resources": "The publisher’s complete English caption track contains 2,228 timed passages in the 2:25:02 recording. The chapter index runs through the closing practice session. Each skill exercise links to its spoken explanation. Cases, lab data and assessment questions are original.",
+  "review": "Group missed items by objective. Rework the decision under a changed constraint before attempting the second paper.",
+  "practiceIntro": "Work through these Databricks Data Analyst Associate scenarios, then change one assumption and check whether your decision still holds.",
+  "steps": [
+    {
+      "module": "reconcile-sql-results",
+      "title": "Reconcile SQL results at the right grain",
+      "body": "Identify the grain on each side before joining facts and aggregating."
+    },
+    {
+      "module": "choose-a-query-diagnosis",
+      "title": "Identify the expensive operator before tuning",
+      "body": "Find the operator responsible for elapsed time before changing compute or layout."
+    },
+    {
+      "module": "benchmark-a-genie-agent",
+      "title": "Benchmark a Genie agent against trusted answers",
+      "body": "Save representative questions with a vetted SQL answer and evaluate them after each change."
+    }
+  ],
+  "cases": [
+    {
+      "module": "reconcile-sql-results",
+      "topic": "Reconcile SQL results at the right grain",
+      "question": "A sale has two refund rows. Joining them directly repeats the sale amount. Which change preserves sale-level revenue?",
+      "options": [
+        "Set a smaller warehouse size",
+        "Aggregate refunds to sale grain before the join",
+        "Use DISTINCT on all dollar amounts"
+      ],
+      "answer": 1,
+      "reason": "A one-row-per-sale refund summary prevents multiplication of the sale amount and preserves both refund entries.",
+      "variant": "Add a second sale with the same amount to test whether a value-based DISTINCT shortcut loses real revenue.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "choose-a-query-diagnosis",
+      "topic": "Identify the expensive operator before tuning",
+      "question": "A query returns few rows but reads most files in a large table. Which evidence would best test a pruning problem?",
+      "options": [
+        "Scan metrics and filter predicates in the query profile",
+        "Color of the chart",
+        "Number of dashboard tabs"
+      ],
+      "answer": 0,
+      "reason": "Compare files and bytes read with the filters and data layout. Low result cardinality does not guarantee low scan cost.",
+      "variant": "If the scan prunes well, inspect joins and shuffles next.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "benchmark-a-genie-agent",
+      "topic": "Benchmark a Genie agent against trusted answers",
+      "question": "A Genie answer uses gross payments when the business defines revenue after refunds. How should the team test a correction?",
+      "options": [
+        "Count the number of words in the answer",
+        "Give all workspace users edit access",
+        "Evaluate a benchmark with known net revenue across cases that include refunds"
+      ],
+      "answer": 2,
+      "reason": "A known-answer benchmark tests the business definition against results. Validate trusted SQL and instructions before widening distribution.",
+      "variant": "Add a zero-refund case so a correction cannot pass by assuming every sale has a refund.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-03",
+    "reviewed": "2026-12-03",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "Databricks Data Analyst Associate exam format and domain weights",
+    "summary": "Databricks lists 45 scored multiple-choice questions and a 90-minute time limit. The certification exam can also include up to ten unscored items. Each local paper offers 45 original single-answer questions in 90 minutes and scores all 45.",
+    "heading": "Apply the Databricks Data Analyst Associate objectives",
+    "intro": "A ticketing operator wants a daily revenue dashboard and a Genie agent for analysts. Establish which records count, how refunds affect totals and who can see the data. Use the same definitions to reconcile SQL, dashboard and Genie results.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is a Databricks Data Analyst Associate practice exam?",
+        "answer": "Databricks lists 45 scored multiple-choice questions and a 90-minute time limit. The certification exam can also include up to ten unscored items. Each local paper offers 45 original single-answer questions in 90 minutes and scores all 45.",
+        "sourceLabel": "Databricks exam guide",
+        "url": "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Analyst-Associate-Exam-Guide-August-2026.pdf"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the Databricks Data Analyst Associate domains weighted?",
+        "answer": "Databricks publishes the following weights for the nine sections. Databricks Data Intelligence Platform 11%, Manage data 8%, Import data 5%, Execute queries with Databricks SQL 20%, Analyze queries 15%, Dashboards and visualizations 16%, Develop, share and maintain AI/BI Genie agents 12%, Data modeling with Databricks SQL 5%, Secure data 8%. Each local paper allocates 5, 4, 2, 9, 7, 7, 5, 2, 4 scored questions across these domains in that order.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Analyst-Associate-Exam-Guide-August-2026.pdf"
+      }
+    ],
+    "steps": [
+      {
+        "module": "reconcile-sql-results",
+        "heading": "Reconcile SQL results at the right grain",
+        "body": "Identify the grain on each side before joining facts and aggregating."
+      },
+      {
+        "module": "choose-a-query-diagnosis",
+        "heading": "Identify the expensive operator before tuning",
+        "body": "Find the operator responsible for elapsed time before changing compute or layout."
+      },
+      {
+        "module": "benchmark-a-genie-agent",
+        "heading": "Benchmark a Genie agent against trusted answers",
+        "body": "Save representative questions with a vetted SQL answer and evaluate them after each change."
+      }
+    ],
+    "worked": {
+      "title": "Reconcile SQL results at the right grain",
+      "prompt": "A sale has two refund rows. Joining them directly repeats the sale amount. Which change preserves sale-level revenue?",
+      "answer": "A one-row-per-sale refund summary prevents multiplication of the sale amount and preserves both refund entries."
+    }
+  }
+}

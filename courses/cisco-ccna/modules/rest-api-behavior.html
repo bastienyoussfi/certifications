@@ -1,0 +1,20 @@
+<h2 id="task-6-5">Interpret REST requests, responses and credentials</h2>
+<p>The REST authentication lesson compares credential schemes including a bearer token in the request header.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An inventory integration needs to read one interface record. Its API expects a bearer token in the HTTPS Authorization header. Which request design fits?</p>
+<details><summary>Check your reasoning</summary><p>Send a GET for the documented resource using the scoped token over TLS. Check the HTTP status and decode the documented response representation. Keep the token out of query strings and logs.</p></details>
+<p><a href="https://www.youtube.com/watch?v=bmqr_xpt6sc&amp;t=267s">Jeremy’s IT Lab · 4:27</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/121">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>GET</dt><dd>A documented GET retrieves a representation without requesting a state change.</dd>
+<dt>POST</dt><dd>Commonly submits a new resource to a collection or invokes a documented operation.</dd>
+<dt>DELETE</dt><dd>Requests removal of the identified resource when authorized and defined by the API.</dd>
+<dt>Bearer token</dt><dd>The client presents an access token in the Authorization header. Protect it in transit and at rest.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-6-5-1">Map create, read, update and delete to a documented API’s HTTP verbs, including the distinction between replacing with PUT and a partial PATCH.</li>
+<li id="skill-6-5-2">Read a TLS-protected request’s authentication, content type, status and JSON response. Compare basic, bearer and API-key requirements without logging secrets.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/manage-network-changes">Maintain a change record that another operator can use</a></p>

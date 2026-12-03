@@ -1,0 +1,31 @@
+<h2 id="task-2-1">Separate access, voice and routed VLAN traffic</h2>
+<p>The VLAN lesson sets a switch port to access mode before assigning its VLAN.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An access port carries a PC and an IP phone. Both devices use the PC subnet after provisioning. What should the technician check?</p>
+<details><summary>Check your reasoning</summary><p>Inspect the port’s access VLAN and voice VLAN, the phone’s tagging configuration and the upstream VLAN path. An ordinary phone deployment carries untagged PC frames in the access VLAN and tagged voice traffic in the advertised voice VLAN.</p></details>
+<p><a href="https://www.youtube.com/watch?v=cjFzOnm6u1g&amp;t=885s">Jeremy’s IT Lab · 14:45</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/28">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Access VLAN</dt><dd>Maps ordinary untagged traffic arriving on an access port to its data VLAN.</dd>
+<dt>Voice VLAN</dt><dd>Lets a phone send its tagged voice frames in a VLAN distinct from the PC’s data VLAN.</dd>
+<dt>Switched virtual interface</dt><dd>An SVI provides a Layer 3 endpoint for a VLAN. A multilayer switch can route between active SVIs with IP routing enabled.</dd>
+<dt>VLAN 1</dt><dd>This is the default access VLAN on a Cisco switch with default settings.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-1-1">Write the access and voice VLAN settings for a phone and downstream PC. Verify normal-range VLANs with show vlan brief and the port with show interfaces switchport.</li>
+<li id="skill-2-1-2">Trace a frame to another switch in the same VLAN and a packet to another VLAN through an active SVI or router subinterface.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=2">Official objectives for this lesson</a></p>
+<h3>Configure a phone and PC access port</h3>
+<p>On a practice switch, create data VLAN 20 and voice VLAN 30 first. The port connects to the phone, and the PC attaches to the phone’s switch port.</p>
+<pre><code>vlan 20
+ name DATA
+vlan 30
+ name VOICE
+interface GigabitEthernet1/0/7
+ switchport mode access
+ switchport access vlan 20
+ switchport voice vlan 30</code></pre>
+<p>Use show interfaces GigabitEthernet1/0/7 switchport to verify both VLAN assignments. Check show vlan brief for VLAN existence and verify that the uplink carries both VLANs.</p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/carry-vlans-on-a-trunk">Trace a tagged VLAN across two switches</a></p>

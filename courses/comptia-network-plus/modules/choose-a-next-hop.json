@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What rule chooses between installed /8 and /24 entries that both contain the destination?",
+    "o": [
+      "Default route",
+      "Longest prefix match",
+      "Routing metric",
+      "Administrative distance"
+    ],
+    "a": 1,
+    "e": "Longest prefix match. Among installed matching routes the most specific prefix wins, even when a less specific route has a lower numeric metric.",
+    "task": "2.1",
+    "domain": "implementation"
+  },
+  {
+    "q": "Which entry covers an otherwise unmatched destination?",
+    "o": [
+      "Default route",
+      "Administrative distance",
+      "Routing metric",
+      "Longest prefix match"
+    ],
+    "a": 0,
+    "e": "Default route. The zero-length prefix provides a next hop when a more specific installed route does not match.",
+    "task": "2.1",
+    "domain": "implementation"
+  },
+  {
+    "q": "Within OSPF, what ranks candidate paths to the same prefix?",
+    "o": [
+      "Administrative distance",
+      "Default route",
+      "Routing metric",
+      "Longest prefix match"
+    ],
+    "a": 2,
+    "e": "Routing metric. A routing protocol’s metric ranks candidate paths within that protocol, such as OSPF cost.",
+    "task": "2.1",
+    "domain": "implementation"
+  }
+]

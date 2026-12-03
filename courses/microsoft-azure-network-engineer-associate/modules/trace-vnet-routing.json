@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which configuration can direct an active branch prefix toward a specific NVA from a workload subnet?",
+    "o": [
+      "Azure Route Server",
+      "Gateway transit",
+      "Azure NAT Gateway",
+      "User-defined route"
+    ],
+    "a": 3,
+    "e": "User-defined route. Use a subnet-associated route table to direct matching destinations to an appropriate next hop. Verify effective routes on a source NIC and inspect return routing.",
+    "domain": "core",
+    "task": "1.3"
+  },
+  {
+    "q": "Which feature lets a spoke consume the hub’s virtual network gateway?",
+    "o": [
+      "Azure Route Server",
+      "User-defined route",
+      "Gateway transit",
+      "Azure NAT Gateway"
+    ],
+    "a": 2,
+    "e": "Gateway transit. Advertise the hub gateway to a peered spoke and configure that spoke to use the remote gateway. Verify the supported topology and effective routes.",
+    "domain": "core",
+    "task": "1.3"
+  },
+  {
+    "q": "Which choice provides managed outbound source address translation for a subnet?",
+    "o": [
+      "Azure NAT Gateway",
+      "Gateway transit",
+      "User-defined route",
+      "Azure Route Server"
+    ],
+    "a": 0,
+    "e": "Azure NAT Gateway. Associate the NAT gateway with source subnets and public IP capacity to provide explicit outbound translation for supported traffic. Track SNAT use and available ports.",
+    "domain": "core",
+    "task": "1.3"
+  }
+]

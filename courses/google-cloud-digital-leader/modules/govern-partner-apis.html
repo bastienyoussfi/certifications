@@ -1,0 +1,26 @@
+<h2 id="task-4-3">Publish a partner API as a managed product</h2>
+<p>The bank wants quotas, a developer portal and pricing for partner APIs. The speaker explains Apigee’s role.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Three partners use one inventory service. Each contract has its own monthly quota and onboarding process. Must the inventory team create three copies of the application?</p>
+<details><summary>Check your reasoning</summary><p>Define a consistent API contract, publish it through a management layer and attach partner-specific access and quota policies. Use analytics and, where needed, monetization plans to operate the API product. Keep backend authorization and data ownership explicit.</p></details>
+<p><a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=6901s">Cert Espresso · 1:55:01</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>API contract</dt><dd>Defines what the caller can send, what to expect back, and how errors and versions behave.</dd>
+<dt>API quota</dt><dd>Bounds how much a client or application can consume in a defined period.</dd>
+<dt>Developer portal</dt><dd>Helps developers discover APIs, read documentation and obtain approved application access.</dd>
+<dt>Apigee API Management</dt><dd>Manages API proxies, policies, analytics and API products, including support for monetization designs.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-3-1">Define an inventory API’s versioned request, response and error contract. Explain why a caller need not know which database implements the contract. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=6787s">Watch 1:53:07</a></li>
+<li id="skill-4-3-2">Build a partner offer with an approved use case, access tier, quota and billing measure. Model the effect of one high-volume partner on the others. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=6821s">Watch 1:53:41</a></li>
+<li id="skill-4-3-3">Identify which controls belong in Apigee, which belong in the backend, and which usage evidence the API owner needs for support and monetization. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=6852s">Watch 1:54:12</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf#page=5">Official objectives for this lesson</a></p>
+<h3>Read a partner contract</h3>
+<p>An inventory provider is onboarding a reseller with two independent limits.</p>
+<pre><code>Contract allowance          50,000 calls per month
+Backend burst tolerance        100 calls per second</code></pre>
+<p>Apply separate usage and short-interval rate controls. A consumer can stay within its monthly allocation and still overwhelm the backend in one minute. Use partner identity for attribution and define the visible response when a limit is reached.</p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-cloud-engineer/modules/implement-vpc">Design VPC connectivity and firewall targets</a></p>

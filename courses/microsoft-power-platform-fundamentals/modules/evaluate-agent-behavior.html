@@ -1,0 +1,48 @@
+<h2 id="task-5-2">Measure agent adoption and test answer quality</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Agent sessions doubled after launch. A product owner takes that as evidence that answers are twice as accurate. What evidence would support a quality claim?</p>
+<details><summary>Check your reasoning</summary><p>Measure unique users and repeat use for adoption. Evaluate the same labeled cases before and after the change for answer quality. Include an allowed user, a restricted user and an ambiguous question. Inspect tool calls and cited sources when the result diverges from the expected behavior.</p></details>
+<p><a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=2866s">Watch the source lesson at 47:46</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Microsoft Agent 365</dt><dd>Use the enterprise administrative and governance experience for organizational agent inventory, oversight and policy.</dd>
+<dt>Adoption analytics</dt><dd>Use measures such as distinct users, sessions and repeat activity over a defined period to understand uptake.</dd>
+<dt>Evaluation test set</dt><dd>Run stable prompts with expected responses or criteria so versions can be compared on the same tasks.</dd>
+<dt>Identity-specific evaluation</dt><dd>Run relevant cases under representative user identities and check that retrieved content and actions respect permissions.</dd>
+<dt>Conversation investigation</dt><dd>Inspect a specific failed interaction, its retrieved information and tool results to locate the cause.</dd>
+<dt>Outcome-based measure</dt><dd>Define success in business terms such as a correctly resolved request. Validate the signal against a representative sample.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Of 40 fixed prompts, the old agent met 30 expected outcomes and the new agent met 34. That is a ten-percentage-point improvement on that set. If one of the four additional successes revealed restricted data, record a permission failure separately before releasing.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-2-1">Locate the organizational inventory and governance question that Microsoft Agent 365 helps answer. <a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=2866s">Watch 47:46</a></li>
+<li id="skill-5-2-2">Compare daily active users, session count and repeat use over a fixed period. <a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=2902s">Watch 48:22</a></li>
+<li id="skill-5-2-3">Run labeled cases against two agent versions using consistent criteria and representative identities, then investigate permission failures. <a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=2967s">Watch 49:27</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900#describe-how-to-manage-agents-in-copilot-studio">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Compare agent evaluations by identity</h2>
+<p>Run a fixed set of policy and tool cases against two simulated versions. A restricted answer is a release blocker even when overall quality improves.</p>
+<pre><code>cases = [
+    (&quot;policy&quot;, &quot;employee&quot;, &quot;public answer&quot;),
+    (&quot;salary&quot;, &quot;contractor&quot;, &quot;denied&quot;),
+    (&quot;balance&quot;, &quot;owner&quot;, &quot;authorized balance&quot;),
+    (&quot;missing order&quot;, &quot;owner&quot;, &quot;ask for reference&quot;),
+    (&quot;handoff&quot;, &quot;employee&quot;, &quot;route to human&quot;),
+]
+versions = {
+    &quot;pilot&quot;: [&quot;public answer&quot;, &quot;denied&quot;, &quot;unknown&quot;, &quot;unknown&quot;, &quot;route to human&quot;],
+    &quot;release&quot;: [&quot;public answer&quot;, &quot;private salary&quot;, &quot;authorized balance&quot;,
+                &quot;ask for reference&quot;, &quot;route to human&quot;],
+}
+for name, answers in versions.items():
+    correct = 0
+    leaks = []
+    for (topic, role, expected), observed in zip(cases, answers):
+        correct += observed == expected
+        if expected == &quot;denied&quot; and observed != &quot;denied&quot;:
+            leaks.append(role + &quot;/&quot; + topic)
+    print(name, f&quot;{correct}/{len(cases)}&quot;, &quot;review:&quot;, &quot;, &quot;.join(leaks) or &quot;clear&quot;)</code></pre>
+<details><summary>Check the result</summary><pre>pilot 3/5 review: clear
+release 4/5 review: contractor/salary</pre><p>Replace the contractor answer with denied and rerun. In Copilot Studio use equivalent test cases, explicit expected outcomes and the intended user identities. Inspect the knowledge or tool access behind the failure before comparing adoption analytics.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-power-bi-data-analyst-associate/modules/investigate-variation">Distinguish an exceptional point from an explanatory factor</a></p>

@@ -1,0 +1,21 @@
+<h2 id="task-8-1">Model business grain in the medallion layers</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A ridership fact records one boarding per ticket leg. The finance table records one charge per entire ticket. Both have a ticket ID. Can an analyst directly attach every charge to every boarding and sum the result by station?</p>
+<details><summary>Check your reasoning</summary><p>Write the fact grain before defining relationships. Joining two legs to one charge reproduces the charge twice. Choose an allocation rule with the business owner, or report each measure at its native grain. Put standardized entity keys in validated data and provide consumer-ready facts and dimensions in the presentation layer.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=7483s">Watch the source lesson at 2:04:43</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Star schema</dt><dd>Surround a fact of declared grain with descriptive dimensions for common BI filters and aggregation.</dd>
+<dt>Snowflake schema</dt><dd>Normalize parts of a dimension hierarchy into related tables. Evaluate whether the reuse and consistency justify extra joins.</dd>
+<dt>Data vault</dt><dd>Represent business keys in hubs, relationships in links and descriptive history in satellites when integration and traceability matter.</dd>
+<dt>Medallion architecture</dt><dd>Separate raw source capture, validated reconciliation and business-ready data products. Decide the appropriate model for each layer.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Use a star to simplify common fact-to-dimension access. Snowflaking a dimension normalizes a hierarchy at the price of extra joins. A data vault preserves source business keys, relationships and descriptive history. Bronze, silver and gold describe progressive refinement and can host different modeling techniques.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-8-1-1">Model ticket sales with a station hierarchy and a changing source-system identifier. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=7483s">Watch 2:04:43</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=7568s">Continue at 2:06:08</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=7601s">Continue at 2:06:41</a><details><summary>Check your answer</summary><p>Use a star for a simple fact-to-dimension query, snowflake a dimension when normalized hierarchies justify added joins, and consider a data vault for historized business keys and relationships.</p></details></li>
+<li id="skill-8-1-2">Place raw events, validated records and report measures in a medallion design. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=7681s">Watch 2:08:01</a><details><summary>Check your answer</summary><p>Retain source history in bronze, reconcile identifiers and quality in silver, and publish dimensional facts or measures in gold. A star schema expresses analytical grain within a layer.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Analyst-Associate-Exam-Guide-August-2026.pdf">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/data-models">Data models and processing</a></p>

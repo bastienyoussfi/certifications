@@ -1,0 +1,51 @@
+<h2 id="task-5-2">Make an Airflow backfill repeatable</h2>
+<p>A pipeline needs to answer which interval it is processing and what to do if the previous attempt partly succeeded. Pass a fixed data interval to each task. Treat the publish operation as a named commit point and delay downstream release until that commit succeeds.</p>
+<h3>In the recording</h3>
+<p>Pass the logical date into Airflow tasks and replace that date’s output partition on a retry or backfill.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A Tuesday retry runs on Thursday. The task writes rows for the system date and the scheduled Tuesday partition is still incomplete. Which input should drive publication?</p>
+<details><summary>Check your reasoning</summary><p>Use the logical data interval supplied by the scheduler. Scope reads and writes to that interval and make replacement atomic or merge by stable keys. A dependency should release downstream consumers only after the interval passes its checks.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FDkIgFUi1y8&amp;t=9494s">Cert Espresso · 2:38:14</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Logical interval</dt><dd>Use the scheduled interval to choose input and destination partitions. A retry or backfill then targets the original period.</dd>
+<dt>Idempotent write</dt><dd>Replaying the same accepted input produces the same sink state. Replace a bounded partition atomically or merge on a stable business key.</dd>
+<dt>Dependency edge</dt><dd>Express which upstream tasks must succeed before validation and publication can run.</dd>
+<dt>Bounded retry policy</dt><dd>Limit retry attempts and apply a delay for a transient failure. Escalate persistent data or configuration problems.</dd>
+</dl>
+<h3>Carry the publication boundary into BigQuery</h3>
+<p>For a complete daily snapshot, first stage and reconcile the chosen interval. In the example below, @run_day is a DATE parameter. The target and staging tables are assumed to share the displayed columns. Use an isolated practice dataset for this pattern.</p><pre><code>BEGIN TRANSACTION;
+DELETE FROM study.daily_totals WHERE day = @run_day;
+INSERT INTO study.daily_totals (day, depot, units)
+SELECT day, depot, SUM(units)
+FROM study.accepted_events
+WHERE day = @run_day
+GROUP BY day, depot;
+COMMIT TRANSACTION;</code></pre><p>Readers see the committed result as a unit. Before publication, verify the input interval is complete and has the expected event keys. An atomic replacement of an incomplete source can still publish an incorrect total.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-2-1">Draw a DAG with independent loads, a join, a quality gate and one publish task.</li>
+<li id="skill-5-2-2">Run a retry and a backfill against fixed intervals and compare row-level outputs.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf#page=4">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Rebuild a daily partition twice</h2>
+<p>Save this exercise as replay.py and run it with Python 3. It uses an in-memory SQLite database. Predict how many rows the second run writes to the final result and which existing day survives. Compare the output before changing the interval.</p>
+<pre><code>import sqlite3
+
+db = sqlite3.connect(&quot;:memory:&quot;)
+db.execute(&quot;CREATE TABLE totals(day TEXT PRIMARY KEY, units INTEGER)&quot;)
+db.execute(&quot;INSERT INTO totals VALUES (&#x27;2026-03-01&#x27;, 9)&quot;)
+source = [(&quot;2026-03-02&quot;, 4), (&quot;2026-03-02&quot;, 7), (&quot;2026-03-03&quot;, 2)]
+
+def publish(day):
+    total = sum(units for record_day, units in source if record_day == day)
+    with db:
+        db.execute(&quot;DELETE FROM totals WHERE day = ?&quot;, (day,))
+        db.execute(&quot;INSERT INTO totals VALUES (?, ?)&quot;, (day, total))
+
+for attempt in range(2):
+    publish(&quot;2026-03-02&quot;)
+    print(list(db.execute(&quot;SELECT * FROM totals ORDER BY day&quot;)))</code></pre>
+<details><summary>Check the result</summary><pre>[(&#x27;2026-03-01&#x27;, 9), (&#x27;2026-03-02&#x27;, 11)]
+[(&#x27;2026-03-01&#x27;, 9), (&#x27;2026-03-02&#x27;, 11)]</pre><p>Both attempts commit the same partition contents, and March 1 stays at 9. Append a legitimate March 2 correction worth 3 and publish that day again. Expect 14. Change the second call to March 3 to confirm it adds a separate partition worth 2. In BigQuery, apply the same bounded-write contract with a transaction or an appropriate MERGE.</p></details>
+<p>Related lesson · <a href="/courses/google-cloud-associate-data-practitioner/modules/design-a-pipeline">Choose the transformation engine and its data contract</a></p>

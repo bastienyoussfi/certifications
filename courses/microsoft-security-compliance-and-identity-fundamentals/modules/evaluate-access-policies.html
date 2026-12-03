@@ -1,0 +1,45 @@
+<h2 id="task-2-3">Separate a sign-in condition from a role assignment</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A finance analyst signs in from a compliant laptop and satisfies MFA. She can view invoices but cannot change other users&#x27; accounts. Which controls explain the result?</p>
+<details><summary>Check your reasoning</summary><p>Conditional Access evaluates applicable signals and grant controls for the sign-in. A successful sign-in still leaves the user&#x27;s assigned roles and resource permissions in force. An Entra directory role governs tenant administration. An Azure role assigned to a subscription governs Azure resources at that scope.</p></details>
+<p><a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=1866s">Watch the source lesson at 31:06</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Conditional Access</dt><dd>Evaluate assigned users or workloads, target resources and applicable conditions. Grant controls can require MFA or a compliant device. An applicable block takes precedence.</dd>
+<dt>Microsoft Entra directory role</dt><dd>Delegate a bounded directory administration task, such as managing users, without giving global administrative authority.</dd>
+<dt>Azure resource RBAC</dt><dd>Assign a principal a role at a management group, subscription, resource group or resource scope. Check inheritance and the role&#x27;s permitted actions.</dd>
+<dt>Application role</dt><dd>Applications can define business permissions and evaluate assigned roles or claims. A user who passes sign-in checks still needs an appropriate business entitlement.</dd>
+</dl>
+<h3>Read the scope before granting a role</h3>
+<p>Subscription Reader grants visibility into Azure resources at that scope. It does not grant User Administrator in Entra or an application&#x27;s invoice-approval role. The analyst who passes Conditional Access still needs a business permission for the operation she requests.</p>
+<p><a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=2071s">Scope a role assignment at 34:31</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-3-1">Evaluate application, user, device and location signals against all applicable Conditional Access policies. Predict the grant, challenge or block in a small set of sign-ins. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=1866s">Watch 31:06</a></li>
+<li id="skill-2-3-2">Separate directory administration from Azure resource access and application permissions. Match role, principal and scope for a reader and an administrator. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=1986s">Watch 33:06</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-900#describe-access-management-capabilities-of-microsoft-entra-id">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Evaluate four sign-ins against a finance policy</h2>
+<p>An analyst is testing two proposed policies for the finance app. The first blocks unmanaged devices. The second requires MFA. Predict the result for each sign-in, then run this Python 3 model locally. Other applications are outside this exercise.</p>
+<pre><code>def evaluate(app, managed, mfa):
+    if app != &quot;Finance&quot;:
+        return &quot;outside modeled policies&quot;
+    if not managed:
+        return &quot;block unmanaged device&quot;
+    if not mfa:
+        return &quot;require MFA&quot;
+    return &quot;grant controls satisfied&quot;
+
+attempts = [
+    (&quot;Ada&quot;, &quot;Finance&quot;, True, False),
+    (&quot;Bo&quot;, &quot;Finance&quot;, False, True),
+    (&quot;Cy&quot;, &quot;Finance&quot;, True, True),
+    (&quot;Devi&quot;, &quot;Travel&quot;, False, False),
+]
+for person, app, managed, mfa in attempts:
+    print(person, evaluate(app, managed, mfa), sep=&quot; - &quot;)</code></pre>
+<details><summary>Check the result</summary><pre>Ada - require MFA
+Bo - block unmanaged device
+Cy - grant controls satisfied
+Devi - outside modeled policies</pre><p>Change Ada’s MFA evidence to True and run again. Her sign-in now satisfies both controls. She still needs an app role that authorizes the requested finance action. For Devi, check the policies assigned to Travel before deciding whether access is permitted.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/role-scopes">Explain effective resource access</a></p>

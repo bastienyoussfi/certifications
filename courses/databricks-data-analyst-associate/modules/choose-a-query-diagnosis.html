@@ -1,0 +1,34 @@
+<h2 id="task-5-1">Identify the expensive operator before tuning</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A report took 90 seconds yesterday and 10 seconds today. The team credits Photon. Yesterday’s warehouse was stopped, today’s result came from cache, and the underlying Delta table changed overnight. What would be a fair comparison?</p>
+<details><summary>Check your reasoning</summary><p>Hold the query, input version, compute configuration and cache conditions constant. Separate provisioning or queue time from execution in query history. Inspect the profile for scan bytes, pruning, join output and spill. A new execution engine can only accelerate work that actually ran on it.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=4909s">Watch the source lesson at 1:21:49</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Photon</dt><dd>Use eligible vectorized native execution for supported SQL operators. Inspect operator eligibility and compare like-for-like runs.</dd>
+<dt>Query profile</dt><dd>Inspect the operator graph and runtime metrics such as rows, bytes, pruning and spill. Identify the dominant operation.</dd>
+<dt>Delta table history</dt><dd>Inspect commit metadata, versions, operation types and times. Use retained snapshots to validate when a result changed.</dd>
+<dt>Query history</dt><dd>Locate past statements and their parameters, execution status and available timing details. Separate queue and run effects.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Use DESCRIBE HISTORY to identify commits, then compare the same reconciled measure at the relevant retained versions. A faster wrong result still requires a correctness investigation. A change to a table’s contents is different evidence from a change in the physical plan.</p>
+<h3>Compare a known table version</h3>
+<p>Run DESCRIBE HISTORY on the approved table and record its versions and operations. Re-run a fixed query for the relevant retained snapshots. Align filters, joins and time zones across runs. A recorded history entry can remain visible after old data files needed to query that snapshot are gone.</p>
+<p><a href="https://docs.databricks.com/aws/en/tables/history">Databricks · Table history and time travel</a></p>
+<h3>Hold the aggregation constant across versions</h3>
+<pre><code>DESCRIBE HISTORY ticketing.gold.sales;
+
+SELECT &#x27;before&#x27; AS snapshot, COUNT(*) AS sales, SUM(net_cents) AS net_cents
+FROM ticketing.gold.sales VERSION AS OF 18
+UNION ALL
+SELECT &#x27;after&#x27;, COUNT(*), SUM(net_cents)
+FROM ticketing.gold.sales VERSION AS OF 19</code></pre>
+<details><summary>Check the result</summary><p>Substitute retained versions from your own table history. Equal counts with different net cents justify comparing changed sale IDs and adjustment values. If an input file for an older version has expired, select a supported backup or retained snapshot.</p></details>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-1-1">Estimate whether Photon can help a SQL workload. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=4909s">Watch 1:21:49</a><details><summary>Check your answer</summary><p>Identify supported scans, joins and aggregations in the plan. Photon uses vectorized native execution for eligible operators. Compare the same input and compatible compute and inspect any fallback.</p></details></li>
+<li id="skill-5-1-2">A dashboard query is slow after its warehouse starts. Locate the bottleneck. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=5003s">Watch 1:23:23</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=5025s">Continue at 1:23:45</a><details><summary>Check your answer</summary><p>Separate waiting and execution using query history. In the query profile compare scan bytes, pruning, join cardinality, shuffle and spill. Prioritize the operator accounting for the observed cost.</p></details></li>
+<li id="skill-5-1-3">Determine whether a change in a report reflects a data update. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=5224s">Watch 1:27:04</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=5247s">Continue at 1:27:27</a><details><summary>Check your answer</summary><p>Inspect Delta history for the write operation and versions. Run the same query against both retained snapshots with the same parameters and compare the affected keys.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Analyst-Associate-Exam-Guide-August-2026.pdf">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/troubleshooting">Troubleshooting and optimization</a></p>

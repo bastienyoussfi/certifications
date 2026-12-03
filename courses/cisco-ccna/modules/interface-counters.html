@@ -1,0 +1,20 @@
+<h2 id="task-1-4">Diagnose interface counters and link settings</h2>
+<p>The interface lecture shows that opposite duplex settings can leave a link up with collisions and degraded throughput.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>One end of a link is forced full duplex and the other operates half duplex. Small pings succeed but file copies crawl. What should the technician compare?</p>
+<details><summary>Check your reasoning</summary><p>Inspect speed, duplex and error counters on both ends. A half-duplex interface can record late collisions while its peer sees receive errors. Correct both ends to compatible settings, then compare counter deltas.</p></details>
+<p><a href="https://www.youtube.com/watch?v=cCqluocfQe0&amp;t=1307s">Jeremy’s IT Lab · 21:47</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/15">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Duplex mismatch</dt><dd>A half/full mismatch can cause late collisions and poor throughput even when the link is up.</dd>
+<dt>Layer 1 signal fault</dt><dd>A damaged cable or failing optic can cause CRC errors. Check physical measurements and compare deltas after replacing one variable.</dd>
+<dt>Administrative shutdown</dt><dd>An administratively down interface has been disabled by configuration.</dd>
+<dt>Speed incompatibility</dt><dd>Interfaces without a common supported speed can fail to establish a physical link.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-4-1">Compare show interfaces on both sides for duplex, speed, CRC errors, late collisions and recent counter changes.</li>
+<li id="skill-1-4-2">Distinguish a disconnected cable from administrative shutdown. Replace one suspect component and repeat an identical transfer.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/diagnose-physical-links">Use error counters and power evidence to isolate a link fault</a></p>

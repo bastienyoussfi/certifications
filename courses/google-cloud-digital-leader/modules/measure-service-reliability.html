@@ -1,0 +1,47 @@
+<h2 id="task-6-2">Measure reliability with an error budget</h2>
+<p>The share of requests served within 300 ms is a service level indicator. The speaker distinguishes its objective, contractual agreement and error budget.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A team targets 99.9% successful requests over 100,000 eligible requests. During the window 75 requests fail. Is there room for a risky change?</p>
+<details><summary>Check your reasoning</summary><p>The objective permits 100 failures and 25 remain. Review burn rate, change risk and time left in the window before deploying. A daily average can hide a sharp recent increase, so compare short and long windows.</p></details>
+<p><a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=10511s">Cert Espresso · 2:55:11</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Service level indicator</dt><dd>A measured property of service, such as the fraction of eligible requests meeting a latency threshold.</dd>
+<dt>Service level objective</dt><dd>A target for an indicator over a defined population and time window.</dd>
+<dt>Service level agreement</dt><dd>A customer agreement specifies a service commitment and any contractual consequences.</dd>
+<dt>Error budget</dt><dd>The amount of unreliability permitted by the objective for the defined window.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-6-2-1">Match logs, metrics, request spans, sampled CPU use and grouped application errors to Logging, Monitoring, Trace, Profiler and Error Reporting. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=10318s">Watch 2:51:58</a></li>
+<li id="skill-6-2-2">Separate day-to-day operational excellence, availability during a component failure and recovery after a disruption. Give each a measurable criterion. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=10366s">Watch 2:52:46</a></li>
+<li id="skill-6-2-3">Design redundant serving capacity and an independent restore procedure. Exercise both live failover and recovery of a previously deleted record. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=10389s">Watch 2:53:09</a></li>
+<li id="skill-6-2-4">Inspect latency, traffic, errors and saturation in the same interval. Identify which signal measures user impact and which helps explain its cause. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=10451s">Watch 2:54:11</a></li>
+<li id="skill-6-2-5">Define an eligible request, good event, SLI, SLO and error budget. Distinguish the engineering target from a customer agreement with contractual remedies. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=10510s">Watch 2:55:10</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf#page=6">Official objectives for this lesson</a></p>
+<h3>Check what a success average hides</h3>
+<p>Two service windows each last an hour but have very different traffic.</p>
+<pre><code>Window A   9,000 requests    9 failures
+Window B   1,000 requests   10 failures</code></pre>
+<p>Pool counts to calculate one request-based indicator. Nineteen failures in 10,000 requests yields 99.81% success. Investigate the poorer local experience even if the contract’s aggregate remains within target.</p>
+<h2 id="local-lab">Lab · calculate a request-weighted error budget</h2>
+<p>Run this Python 3 fixture locally. A network of field-service depots pools its checkout requests into one 99.9% success objective for the reporting window. Predict whether the aggregate meets the objective before inspecting the low-volume depot.</p>
+<pre><code>from fractions import Fraction
+
+depots = {&quot;central&quot;: (95000, 57), &quot;coastal&quot;: (5000, 18)}
+total = sum(volume for volume, errors in depots.values())
+failed = sum(errors for volume, errors in depots.values())
+objective = Fraction(999, 1000)
+allowed = int(total * (1 - objective))
+for name, (volume, errors) in depots.items():
+    print(name, f&quot;{100 * (volume - errors) / volume:.3f}%&quot;)
+print(&quot;overall:&quot;, f&quot;{100 * (total - failed) / total:.3f}%&quot;)
+print(&quot;permitted failures:&quot;, allowed)
+print(&quot;remaining failures:&quot;, allowed - failed)</code></pre>
+<details><summary>Check the result</summary><pre>central 99.940%
+coastal 99.640%
+overall: 99.925%
+permitted failures: 100
+remaining failures: 25</pre><p>Keep the request counts fixed and change coastal failures from 18 to 44. Overall success falls to 99.899%, exceeding the failure allowance by one. Explain why averaging the two depot percentages equally gives the wrong SLI for this request-weighted objective.</p></details>
+<p>Related lesson · <a href="/courses/google-cloud-associate-cloud-engineer/modules/observe-workloads">Trace an incident from symptom to telemetry</a></p>

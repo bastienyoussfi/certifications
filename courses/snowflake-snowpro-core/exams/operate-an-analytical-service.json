@@ -1,0 +1,1326 @@
+[
+  {
+    "q": "Which edition addresses a contractual requirement for a distinct, isolated Snowflake environment?",
+    "o": [
+      "Enterprise Edition",
+      "Cloud services",
+      "Business Critical Edition",
+      "Virtual Private Snowflake"
+    ],
+    "a": 3,
+    "e": "Virtual Private Snowflake. Evaluate an isolated Snowflake environment for customers whose isolation requirement exceeds the other editions.",
+    "domain": "architecture",
+    "task": "1.1"
+  },
+  {
+    "q": "A user default is UTC, but a session explicitly sets a supported time-zone parameter to another value. What determines that session’s effective value?",
+    "o": [
+      "Qualified object name",
+      "Session variable",
+      "Schema-level object",
+      "Session parameter override"
+    ],
+    "a": 3,
+    "e": "Session parameter override. Set a supported session parameter to change behavior locally over an inherited default.",
+    "domain": "architecture",
+    "task": "1.3"
+  },
+  {
+    "q": "The same script must read closed orders from schema ARCHIVE while the session's default schema is LIVE. Which expression targets the intended table in database OPS?",
+    "o": [
+      "A session variable containing only the unqualified word ORDERS",
+      "CURRENT_SCHEMA() alone",
+      "OPS.ARCHIVE.ORDERS",
+      "OPS.LIVE.ORDERS"
+    ],
+    "a": 2,
+    "e": "The database and schema identify the desired object even if the session default changes.",
+    "domain": "architecture",
+    "task": "1.3"
+  },
+  {
+    "q": "A user starts a fresh warehouse and reads yesterday’s permanent table. Which layer retained the rows?",
+    "o": [
+      "Cloud services",
+      "Virtual Private Snowflake",
+      "Business Critical Edition",
+      "Database storage"
+    ],
+    "a": 3,
+    "e": "Database storage. Persist compressed table data independently of individual warehouse lifecycles.",
+    "domain": "architecture",
+    "task": "1.1"
+  },
+  {
+    "q": "A script needs repeatable settings for each environment without placing secrets in SQL files. What should the release owner configure?",
+    "o": [
+      "Session context functions",
+      "Snowflake extension for VS Code",
+      "Snowflake CLI",
+      "Named connection configuration"
+    ],
+    "a": 3,
+    "e": "Named connection configuration. Store nonsecret connection settings under an explicit profile and supply credentials through an approved mechanism.",
+    "domain": "architecture",
+    "task": "1.2"
+  },
+  {
+    "q": "A publisher wants product metadata and targeted distribution for a closed pilot. Which listing type fits?",
+    "o": [
+      "Public Marketplace listing",
+      "Private listing",
+      "Consumer permissions and references",
+      "Snowflake Native App"
+    ],
+    "a": 1,
+    "e": "Private listing. Offer a product to a specified audience of accounts with the relevant terms and access settings.",
+    "domain": "collaboration",
+    "task": "5.3"
+  },
+  {
+    "q": "An application needs a ranked set of matching policy excerpts to ground a response. What should provide them?",
+    "o": [
+      "Streamlit in Snowflake",
+      "Cortex Analyst",
+      "Snowpark",
+      "Cortex Search"
+    ],
+    "a": 3,
+    "e": "Cortex Search. Build low-latency retrieval over indexed content for a text-search or grounded-answer workload.",
+    "domain": "architecture",
+    "task": "1.6"
+  },
+  {
+    "q": "An application framework supplies a JDBC URL and Java connection pool. Which client package belongs in the design?",
+    "o": [
+      "ODBC driver",
+      "JDBC driver",
+      "Python Connector",
+      "Git repository object"
+    ],
+    "a": 1,
+    "e": "JDBC driver. Connect compatible Java applications using the Snowflake JDBC interface and supported authentication settings.",
+    "domain": "ingestion",
+    "task": "3.3"
+  },
+  {
+    "q": "A developer wants to push supported DataFrame operations to Snowflake instead of downloading all records. What should they use?",
+    "o": [
+      "Cortex Analyst",
+      "Model Registry",
+      "Snowpark",
+      "Cortex Search"
+    ],
+    "a": 2,
+    "e": "Snowpark. Use supported language APIs and DataFrames to express transformations whose work can execute in Snowflake.",
+    "domain": "architecture",
+    "task": "1.6"
+  },
+  {
+    "q": "An architecture review requires customer-managed key participation through Tri-Secret Secure. Which edition should procurement evaluate before VPS?",
+    "o": [
+      "Business Critical Edition",
+      "Enterprise Edition",
+      "Virtual warehouse compute",
+      "Database storage"
+    ],
+    "a": 0,
+    "e": "Business Critical Edition. Evaluate enhanced protection requirements such as Tri-Secret Secure and applicable regulated-data features with the vendor.",
+    "domain": "architecture",
+    "task": "1.1"
+  },
+  {
+    "q": "An owner wants to query expired historical versions directly. Which feature instead requires Snowflake-assisted recovery and has limited scope?",
+    "o": [
+      "Replication and failover",
+      "Fail-safe",
+      "Zero-copy clone",
+      "Time Travel"
+    ],
+    "a": 1,
+    "e": "Fail-safe. For eligible permanent data, Snowflake may attempt recovery after Time Travel under its documented terms. Customers cannot query it directly.",
+    "domain": "collaboration",
+    "task": "5.1"
+  },
+  {
+    "q": "Which pattern selects the highest-priced line per order while keeping its product identifier?",
+    "o": [
+      "FLATTEN",
+      "VARIANT path expression",
+      "Staged file reference",
+      "Window function with QUALIFY"
+    ],
+    "a": 3,
+    "e": "Window function with QUALIFY. Compute rank or another window value and filter the result while retaining row-level columns.",
+    "domain": "performance",
+    "task": "4.4"
+  },
+  {
+    "q": "A query only requests values from 100 through 120. Partition A ranges from 1 to 50, B from 90 to 110 and C from 130 to 180. Which partitions can be excluded using these bounds alone? Select two.",
+    "o": [
+      "Every partition including B",
+      "B",
+      "C",
+      "A"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "A ends below 100 and C starts above 120. B overlaps the requested range and cannot be excluded from its bounds alone.",
+    "domain": "architecture",
+    "task": "1.5"
+  },
+  {
+    "q": "A finance report attributes credits to shared compute pools by hour. What source is a better starting point than query counts?",
+    "o": [
+      "Warehouse metering history",
+      "ACCOUNT_USAGE latency",
+      "Query attribution history",
+      "Compute credit calculation"
+    ],
+    "a": 0,
+    "e": "Warehouse metering history. Inspect compute credit usage by warehouse for a defined period and check aggregation and reporting latency.",
+    "domain": "governance",
+    "task": "2.3"
+  },
+  {
+    "q": "A team wants automated observations that can guide performance analysis of a particular query. What should it consult?",
+    "o": [
+      "Query Insights",
+      "Overload queue time",
+      "Query attribution history",
+      "Join output cardinality"
+    ],
+    "a": 0,
+    "e": "Query Insights. Use platform-generated observations about a statement as leads, then validate them against profile evidence.",
+    "domain": "performance",
+    "task": "4.1"
+  },
+  {
+    "q": "Security needs an automatic notification when a scheduled evidence query detects a change. What pattern fits?",
+    "o": [
+      "Alert and notification",
+      "Replication and failover groups",
+      "Masking policy",
+      "Object tag"
+    ],
+    "a": 0,
+    "e": "Alert and notification. Evaluate a condition and use a supported action and notification integration to notify recipients.",
+    "domain": "governance",
+    "task": "2.2"
+  },
+  {
+    "q": "A Git integration works, but an external stage using the same domain name cannot read its cloud storage location. What should the engineer do?",
+    "o": [
+      "Increase the stage directory refresh rate to grant access",
+      "Assume repository permissions grant all bucket access",
+      "Use a warehouse resource monitor as a storage grant",
+      "Verify the stage’s storage integration and corresponding cloud authorization"
+    ],
+    "a": 3,
+    "e": "Repository connectivity and delegated object-storage access have separate trust arrangements. Verify the allowed path and cloud identity.",
+    "domain": "ingestion",
+    "task": "3.3"
+  },
+  {
+    "q": "A warehouse runs many short queries plus one independent ETL job. Which two measurements distinguish a concurrency problem from one slow operator? Select two.",
+    "o": [
+      "The warehouse comment and object creation date",
+      "Queue time in query history",
+      "The number of saved worksheets for this team",
+      "Operator timing and spill evidence in Query Profile"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "Queue time measures waiting for execution. Operator evidence identifies work and resource pressure inside a running statement.",
+    "domain": "architecture",
+    "task": "1.4"
+  },
+  {
+    "q": "A scan reads 90 of 100 partitions for a highly selective date predicate. Which next step directly tests a pruning hypothesis?",
+    "o": [
+      "Increase concurrency limits without checking the filter",
+      "Increase the number of date values returned by the query",
+      "Inspect filter expressions and partition overlap on the date column",
+      "Add warehouse clusters without inspecting the scan"
+    ],
+    "a": 2,
+    "e": "A selective filter should eliminate irrelevant ranges when metadata and filter expressions permit. Check the actual predicate and data organization.",
+    "domain": "performance",
+    "task": "4.1"
+  },
+  {
+    "q": "A customer owns the external storage location and its encryption configuration. What object can reference that path for COPY?",
+    "o": [
+      "Named file format",
+      "COPY INTO a location",
+      "External stage",
+      "Internal stage"
+    ],
+    "a": 2,
+    "e": "External stage. Reference files in supported external cloud storage with approved access and encryption settings.",
+    "domain": "ingestion",
+    "task": "3.1"
+  },
+  {
+    "q": "A team wants a managed refresh pipeline defined by SQL and freshness expectations. Which table type supplies that abstraction?",
+    "o": [
+      "Transient table",
+      "Dynamic table",
+      "Partition pruning",
+      "Temporary table"
+    ],
+    "a": 1,
+    "e": "Dynamic table. Maintain the result of a declared query against a target lag, subject to refresh capabilities and compute.",
+    "domain": "architecture",
+    "task": "1.5"
+  },
+  {
+    "q": "What setting should an owner tune after identifying long gaps between scheduled workloads?",
+    "o": [
+      "Workload isolation",
+      "Snowpark-optimized warehouse",
+      "Auto-suspend",
+      "Scale up"
+    ],
+    "a": 2,
+    "e": "Auto-suspend. Suspend inactive compute after the configured interval. Account for restart latency, cache loss and the minimum charge per resume.",
+    "domain": "architecture",
+    "task": "1.4"
+  },
+  {
+    "q": "A table lists PDFs but the original documents need controlled access outside ordinary scalar columns. Which representation fits?",
+    "o": [
+      "Window function with QUALIFY",
+      "Grouped aggregate",
+      "VARIANT path expression",
+      "Staged file reference"
+    ],
+    "a": 3,
+    "e": "Staged file reference. Represent unstructured files with governed staged locations or file references and handle their contents using suitable processing.",
+    "domain": "performance",
+    "task": "4.4"
+  },
+  {
+    "q": "Analysts may group customers by region while private email addresses should be redacted. Which control changes visible column values?",
+    "o": [
+      "Data lineage",
+      "Trust Center",
+      "Replication and failover groups",
+      "Masking policy"
+    ],
+    "a": 3,
+    "e": "Masking policy. Determine the visible column value at query time according to context and policy logic.",
+    "domain": "governance",
+    "task": "2.2"
+  },
+  {
+    "q": "A regional employee must see only their region’s records and a redacted national identifier. Which two controls should be tested as that employee? Select two.",
+    "o": [
+      "A masking policy on the identifier",
+      "A row access policy on the protected rows",
+      "A resource monitor on the warehouse",
+      "A clustering key on the identifier as an authorization control"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "The row access policy governs row visibility. The masking policy controls how the sensitive value appears.",
+    "domain": "governance",
+    "task": "2.2"
+  },
+  {
+    "q": "Which administrative surface helps security teams review scanners’ findings and track exposure?",
+    "o": [
+      "Object tag",
+      "Trust Center",
+      "Data lineage",
+      "Row access policy"
+    ],
+    "a": 1,
+    "e": "Trust Center. Review evaluated security findings and associated recommendations for the account.",
+    "domain": "governance",
+    "task": "2.2"
+  },
+  {
+    "q": "A release engineer wants a repeatable command-line process instead of clicking through worksheets. Which client should they consider?",
+    "o": [
+      "Named connection configuration",
+      "Snowflake CLI",
+      "Snowflake extension for VS Code",
+      "Snowsight"
+    ],
+    "a": 1,
+    "e": "Snowflake CLI. Use scripted commands and named connections from a terminal or automation job.",
+    "domain": "architecture",
+    "task": "1.2"
+  },
+  {
+    "q": "A maintained query result should follow upstream updates according to a target lag. Which declarative object should the team consider?",
+    "o": [
+      "Task",
+      "Stream",
+      "Snowpipe",
+      "Dynamic table"
+    ],
+    "a": 3,
+    "e": "Dynamic table. Declare the desired result with SQL and a target lag, and let Snowflake manage supported refreshes.",
+    "domain": "ingestion",
+    "task": "3.2"
+  },
+  {
+    "q": "Which two controls help isolate warehouse-local cache effects in an experiment? Select two.",
+    "o": [
+      "Change the dataset between the two runs",
+      "Compare two unrelated SQL statements with different result sizes",
+      "Disable eligible persisted-result reuse for the tested session",
+      "Compare identical scans on a warm warehouse and after suspension"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Holding the query and data constant and avoiding final-result reuse makes a local-data-cache comparison more interpretable.",
+    "domain": "performance",
+    "task": "4.3"
+  },
+  {
+    "q": "Finance needs visibility into spending beyond the user-managed warehouses covered by a resource monitor. Which feature should it evaluate?",
+    "o": [
+      "Compute credit calculation",
+      "Resource monitor",
+      "Budget",
+      "ACCOUNT_USAGE latency"
+    ],
+    "a": 2,
+    "e": "Budget. Monitor supported spend, including eligible serverless services, against a spending target and alert on forecast usage.",
+    "domain": "governance",
+    "task": "2.3"
+  },
+  {
+    "q": "A worksheet needs a temporary named value for a region code with no new persistent table. What should it use?",
+    "o": [
+      "Session variable",
+      "Schema-level object",
+      "Session parameter override",
+      "Context function"
+    ],
+    "a": 0,
+    "e": "Session variable. Hold a reusable session-scoped value such as a filter date, commonly referenced with a dollar prefix in SQL.",
+    "domain": "architecture",
+    "task": "1.3"
+  },
+  {
+    "q": "The operator wants row-level data loaded from files on an external stage into a target table. Which command direction is required?",
+    "o": [
+      "External stage",
+      "Named file format",
+      "Internal stage",
+      "COPY INTO a table"
+    ],
+    "a": 3,
+    "e": "COPY INTO a table. Load staged file contents according to mappings, file format and error behavior. Inspect the returned load result.",
+    "domain": "ingestion",
+    "task": "3.1"
+  },
+  {
+    "q": "A reviewer asks which architectural layer coordinates authorization and query optimization. What should the diagram show?",
+    "o": [
+      "Virtual Private Snowflake",
+      "Enterprise Edition",
+      "Database storage",
+      "Cloud services"
+    ],
+    "a": 3,
+    "e": "Cloud services. Coordinate authentication, metadata, optimization and other platform services.",
+    "domain": "architecture",
+    "task": "1.1"
+  },
+  {
+    "q": "A sales manager wants natural-language access to approved measures over structured tables. Which service addresses this?",
+    "o": [
+      "Cortex Search",
+      "Streamlit in Snowflake",
+      "Snowpark",
+      "Cortex Analyst"
+    ],
+    "a": 3,
+    "e": "Cortex Analyst. Answer questions about structured data using governed semantic definitions and generated analytical SQL.",
+    "domain": "architecture",
+    "task": "1.6"
+  },
+  {
+    "q": "Operations needs a small interactive front end over Snowflake data rather than a notebook for editing code. Which tool fits?",
+    "o": [
+      "Cortex Search",
+      "Snowpark",
+      "Streamlit in Snowflake",
+      "Cortex Analyst"
+    ],
+    "a": 2,
+    "e": "Streamlit in Snowflake. Deliver an interactive Python data application with widgets and visual output.",
+    "domain": "architecture",
+    "task": "1.6"
+  },
+  {
+    "q": "A storage event indicates a closed CSV file is ready. Which Snowflake ingestion service is designed for files at a stage?",
+    "o": [
+      "Dynamic table",
+      "Snowpipe",
+      "Snowflake Openflow",
+      "Stream"
+    ],
+    "a": 1,
+    "e": "Snowpipe. Load arriving staged files through a pipe using supported notification or submission mechanisms.",
+    "domain": "ingestion",
+    "task": "3.2"
+  },
+  {
+    "q": "Two layouts contain the same rows but one reads far fewer partitions for the same filter. Which mechanism explains the difference?",
+    "o": [
+      "Partition pruning",
+      "Dynamic table",
+      "Materialized view",
+      "Transient table"
+    ],
+    "a": 0,
+    "e": "Partition pruning. Use partition metadata and applicable predicates to avoid scanning impossible ranges.",
+    "domain": "architecture",
+    "task": "1.5"
+  },
+  {
+    "q": "The security team must constrain source networks for a service connection. Which mechanism should it evaluate?",
+    "o": [
+      "Network policy",
+      "Role privilege chain",
+      "Key-pair authentication",
+      "Federated sign-in"
+    ],
+    "a": 0,
+    "e": "Network policy. Restrict eligible connection origins using supported network controls. A permitted origin still needs valid credentials and authorization.",
+    "domain": "governance",
+    "task": "2.1"
+  },
+  {
+    "q": "A team works primarily in VS Code and wants worksheet results inside the editor. What integration meets that requirement?",
+    "o": [
+      "Snowflake extension for VS Code",
+      "Session context functions",
+      "Snowsight",
+      "Snowflake CLI"
+    ],
+    "a": 0,
+    "e": "Snowflake extension for VS Code. Inspect objects, execute SQL and see results from the editor that contains the project files.",
+    "domain": "architecture",
+    "task": "1.2"
+  },
+  {
+    "q": "The release team needs to fetch an updated branch into Snowflake. Which object refers to the remote repository?",
+    "o": [
+      "JDBC driver",
+      "Storage integration",
+      "API integration",
+      "Git repository object"
+    ],
+    "a": 3,
+    "e": "Git repository object. Represent an authorized Git repository in Snowflake using an appropriate API integration and supported authentication for the remote.",
+    "domain": "ingestion",
+    "task": "3.3"
+  },
+  {
+    "q": "A permanent table needs a configurable retention period beyond one day. Which edition tier first provides this capability?",
+    "o": [
+      "Business Critical Edition",
+      "Enterprise Edition",
+      "Virtual warehouse compute",
+      "Database storage"
+    ],
+    "a": 1,
+    "e": "Enterprise Edition. Evaluate features such as multi-cluster compute and extended Time Travel against edition and object support.",
+    "domain": "architecture",
+    "task": "1.1"
+  },
+  {
+    "q": "A partnership permits specific analytical templates over participants’ data. Which environment is designed to enforce that collaboration model?",
+    "o": [
+      "Provider-authorized resharing",
+      "Reader account",
+      "Data clean room",
+      "Direct share"
+    ],
+    "a": 2,
+    "e": "Data clean room. Constrain collaborative analytics with permitted queries, templates and output controls for participants.",
+    "domain": "collaboration",
+    "task": "5.2"
+  },
+  {
+    "q": "A qualifying table statistic can be answered from maintained information about the table. Which source might avoid a full scan?",
+    "o": [
+      "Query Profile",
+      "Persisted query result",
+      "Warehouse-local cache",
+      "Metadata"
+    ],
+    "a": 3,
+    "e": "Metadata. Partition statistics and other platform metadata can help pruning and certain metadata-only operations.",
+    "domain": "performance",
+    "task": "4.3"
+  },
+  {
+    "q": "An auditor asks where a reported value originated and which transformations consumed it. What evidence should they seek?",
+    "o": [
+      "Trust Center",
+      "Alert and notification",
+      "Row access policy",
+      "Data lineage"
+    ],
+    "a": 3,
+    "e": "Data lineage. Trace upstream and downstream dependencies to assess the impact of a schema or policy change.",
+    "domain": "governance",
+    "task": "2.2"
+  },
+  {
+    "q": "A role holds table SELECT but cannot use its parent schema. Which review catches the missing effective privilege?",
+    "o": [
+      "Network policy",
+      "Key-pair authentication",
+      "Database role",
+      "Role privilege chain"
+    ],
+    "a": 3,
+    "e": "Role privilege chain. Authorize access through an active role and applicable inherited privileges on parent containers and the object.",
+    "domain": "governance",
+    "task": "2.1"
+  },
+  {
+    "q": "A producer uses a supported streaming client to deliver records through channels. What Snowflake ingestion capability matches that design?",
+    "o": [
+      "Snowpipe",
+      "Task",
+      "Snowflake Openflow",
+      "Snowpipe Streaming"
+    ],
+    "a": 3,
+    "e": "Snowpipe Streaming. Send rows through a supported streaming interface without staging each batch as files.",
+    "domain": "ingestion",
+    "task": "3.2"
+  },
+  {
+    "q": "A supported materialized view saves an estimated 14 credits per week on reads but takes 17 credits per week to maintain, before storage. How does weekly compute spend change if both estimates hold?",
+    "o": [
+      "It decreases by 3 credits",
+      "It increases by 3 credits",
+      "It decreases by 14 credits",
+      "It increases by 31 credits"
+    ],
+    "a": 1,
+    "e": "Maintenance costs exceed the avoided query compute by three credits. Evaluate latency benefits and storage separately.",
+    "domain": "performance",
+    "task": "4.2"
+  },
+  {
+    "q": "A supported table was dropped this morning while protected by retention. What feature supports user-directed recovery?",
+    "o": [
+      "Zero-copy clone",
+      "Replication and failover",
+      "Time Travel",
+      "Fail-safe"
+    ],
+    "a": 2,
+    "e": "Time Travel. Query eligible historical states or restore dropped objects within the effective retention window.",
+    "domain": "collaboration",
+    "task": "5.1"
+  },
+  {
+    "q": "A product answers questions about sales metrics and retrieves policy passages. Which two services most directly support the separate evidence types? Select two.",
+    "o": [
+      "Time Travel as a natural-language semantic model",
+      "Cortex Search for text retrieval",
+      "A resource monitor for policy passages",
+      "Cortex Analyst for governed structured metrics"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "Cortex Analyst uses semantic definitions to support structured analysis. Cortex Search retrieves relevant content from an index.",
+    "domain": "architecture",
+    "task": "1.6"
+  },
+  {
+    "q": "A team must restore only damaged keys from a table while preserving legitimate writes after the incident. Which two steps support that goal? Select two.",
+    "o": [
+      "Inspect the historical state within available retention",
+      "Use Fail-safe as a SQL-accessible scratch table",
+      "Compare keys and reconcile affected rows against current data",
+      "Replace all current rows without examining intervening writes"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "The historical state provides an earlier reference. A targeted reconciliation preserves valid current changes.",
+    "domain": "collaboration",
+    "task": "5.1"
+  },
+  {
+    "q": "An engineer needs a separate historical table for comparing damaged keys while production remains writable. What can initialize that copy efficiently?",
+    "o": [
+      "Fail-safe",
+      "Time Travel",
+      "Replication and failover",
+      "Zero-copy clone"
+    ],
+    "a": 3,
+    "e": "Zero-copy clone. Create an independent object referencing existing data initially, with divergence on later changes.",
+    "domain": "collaboration",
+    "task": "5.1"
+  },
+  {
+    "q": "Which operation exposes individual array elements for a join to a product dimension?",
+    "o": [
+      "VARIANT path expression",
+      "Window function with QUALIFY",
+      "Grouped aggregate",
+      "FLATTEN"
+    ],
+    "a": 3,
+    "e": "FLATTEN. Expand an array or object into rows and preserve a link to the parent record.",
+    "domain": "performance",
+    "task": "4.4"
+  },
+  {
+    "q": "A stage directory lists ten objects, but nine source files appear in a successful load. Which two checks directly investigate the discrepancy? Select two.",
+    "o": [
+      "Compare source paths and load history",
+      "Change warehouse size before checking the COPY outcome",
+      "Assume directory entries prove committed target rows",
+      "Review COPY output and the error policy for the missing file"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "Stage inventory establishes that an object is visible. Load history and COPY results establish how the file was handled.",
+    "domain": "ingestion",
+    "task": "3.1"
+  },
+  {
+    "q": "A team measured repeated expensive reads for the same eligible subset and accepts extra maintenance. Which view type should it evaluate?",
+    "o": [
+      "Partition pruning",
+      "Temporary table",
+      "Dynamic table",
+      "Materialized view"
+    ],
+    "a": 3,
+    "e": "Materialized view. Maintain stored results for a supported view definition, trading maintenance cost for repeated query savings.",
+    "domain": "architecture",
+    "task": "1.5"
+  },
+  {
+    "q": "An isolated query repeatedly exceeds available memory on its small warehouse. Which capacity test directly targets the single run?",
+    "o": [
+      "Auto-suspend",
+      "Workload isolation",
+      "Scale out",
+      "Scale up"
+    ],
+    "a": 3,
+    "e": "Scale up. Increase per-cluster resources for an individual workload when evidence shows it needs more capacity.",
+    "domain": "architecture",
+    "task": "1.4"
+  },
+  {
+    "q": "Which operator evidence suggests intermediate state exceeds available execution memory?",
+    "o": [
+      "Overload queue time",
+      "Partitions scanned",
+      "Join output cardinality",
+      "Spill metrics"
+    ],
+    "a": 3,
+    "e": "Spill metrics. Inspect bytes spilled locally or remotely to identify operators under memory pressure.",
+    "domain": "performance",
+    "task": "4.1"
+  },
+  {
+    "q": "A provider wants to offer selected tables to a known Snowflake customer without publishing a marketplace listing. What can it create?",
+    "o": [
+      "Data clean room",
+      "Direct share",
+      "Reader account",
+      "Provider-authorized resharing"
+    ],
+    "a": 1,
+    "e": "Direct share. Grant access to selected data to an identified consumer account through a share, using supported fulfillment for the account location.",
+    "domain": "collaboration",
+    "task": "5.2"
+  },
+  {
+    "q": "A file inventory should list objects on a stage even before anyone copies their contents into a table. What should the owner enable?",
+    "o": [
+      "Directory table",
+      "Internal stage",
+      "Named file format",
+      "COPY INTO a table"
+    ],
+    "a": 0,
+    "e": "Directory table. Maintain queryable file-level metadata on a supported stage, with an appropriate refresh strategy.",
+    "domain": "ingestion",
+    "task": "3.1"
+  },
+  {
+    "q": "A support ticket only includes SQL text. Which diagnostic can reveal the active role and schema that influenced the result?",
+    "o": [
+      "Snowflake extension for VS Code",
+      "Snowsight",
+      "Snowflake CLI",
+      "Session context functions"
+    ],
+    "a": 3,
+    "e": "Session context functions. Check the current account, role, warehouse, database or schema to reproduce a session precisely.",
+    "domain": "architecture",
+    "task": "1.2"
+  },
+  {
+    "q": "A script already handles Python connection objects and parameterized SQL calls. Which Snowflake library fits that contract?",
+    "o": [
+      "ODBC driver",
+      "JDBC driver",
+      "API integration",
+      "Python Connector"
+    ],
+    "a": 3,
+    "e": "Python Connector. Connect Python applications using the supported connector for sessions, parameter binding and result fetching.",
+    "domain": "ingestion",
+    "task": "3.3"
+  },
+  {
+    "q": "Two teams require independent suspend schedules and cost ownership over the same source tables. What compute arrangement fits?",
+    "o": [
+      "Scale out",
+      "Auto-suspend",
+      "Workload isolation",
+      "Snowpark-optimized warehouse"
+    ],
+    "a": 2,
+    "e": "Workload isolation. Use separate warehouses to control scheduling and budgets for workloads with different service levels.",
+    "domain": "architecture",
+    "task": "1.4"
+  },
+  {
+    "q": "A same-hour dashboard briefly shows zero while warehouse activity is known to have occurred. Which property of the history source should be checked?",
+    "o": [
+      "Query attribution history",
+      "Warehouse metering history",
+      "Budget",
+      "ACCOUNT_USAGE latency"
+    ],
+    "a": 3,
+    "e": "ACCOUNT_USAGE latency. Account-level history views have documented refresh delays. Confirm completeness before interpreting a recent absence.",
+    "domain": "governance",
+    "task": "2.3"
+  },
+  {
+    "q": "A team uploads its source files to a named location maintained inside Snowflake storage. What type of stage is it?",
+    "o": [
+      "Named file format",
+      "COPY INTO a table",
+      "Internal stage",
+      "COPY INTO a location"
+    ],
+    "a": 2,
+    "e": "Internal stage. Store staged files in Snowflake-managed storage, using the appropriate user, table or named stage.",
+    "domain": "ingestion",
+    "task": "3.1"
+  },
+  {
+    "q": "Two users run identical SQL but should receive different regional sets of records. What policy can implement the entitlement?",
+    "o": [
+      "Row access policy",
+      "Replication and failover groups",
+      "Trust Center",
+      "Data lineage"
+    ],
+    "a": 0,
+    "e": "Row access policy. Use policy conditions to decide whether a row is returned to the querying context.",
+    "domain": "governance",
+    "task": "2.2"
+  },
+  {
+    "q": "One approved transformation must run after its predecessor succeeds. Which Snowflake orchestration object can define that dependency?",
+    "o": [
+      "Snowflake Openflow",
+      "Snowpipe Streaming",
+      "Dynamic table",
+      "Task"
+    ],
+    "a": 3,
+    "e": "Task. Run SQL or procedures on a defined schedule or supported trigger and structure dependent steps into a graph.",
+    "domain": "ingestion",
+    "task": "3.2"
+  },
+  {
+    "q": "A task should process new or modified source rows incrementally. What object can expose their change set?",
+    "o": [
+      "Task",
+      "Snowpipe",
+      "Snowpipe Streaming",
+      "Stream"
+    ],
+    "a": 3,
+    "e": "Stream. Expose changes relative to a tracked offset on a supported source. Transactional consumption determines offset advancement.",
+    "domain": "ingestion",
+    "task": "3.2"
+  },
+  {
+    "q": "A SQL procedure is referenced with database, schema and name. What kind of object is it?",
+    "o": [
+      "Session parameter override",
+      "Session variable",
+      "Context function",
+      "Schema-level object"
+    ],
+    "a": 3,
+    "e": "Schema-level object. Locate tables, views, file formats, stages, procedures and similar database objects in their containing schema.",
+    "domain": "architecture",
+    "task": "1.3"
+  },
+  {
+    "q": "A daily table should contain one count per store. What transformation sets that output grain?",
+    "o": [
+      "Staged file reference",
+      "FLATTEN",
+      "Grouped aggregate",
+      "VARIANT path expression"
+    ],
+    "a": 2,
+    "e": "Grouped aggregate. Produce a result at the grouping grain, such as one row per department and month.",
+    "domain": "performance",
+    "task": "4.4"
+  },
+  {
+    "q": "An account owner wants a warning and subsequent suspension for targeted user-managed warehouses. What should be configured?",
+    "o": [
+      "Compute credit calculation",
+      "Resource monitor",
+      "Warehouse metering history",
+      "Query attribution history"
+    ],
+    "a": 1,
+    "e": "Resource monitor. Track assigned warehouse credit quotas and configured notify or suspend actions at thresholds.",
+    "domain": "governance",
+    "task": "2.3"
+  },
+  {
+    "q": "A vendor tool explicitly requires the ODBC API to execute SQL. Which Snowflake interface matches?",
+    "o": [
+      "ODBC driver",
+      "Git repository object",
+      "API integration",
+      "JDBC driver"
+    ],
+    "a": 0,
+    "e": "ODBC driver. Connect BI or other clients built around the Open Database Connectivity interface.",
+    "domain": "ingestion",
+    "task": "3.3"
+  },
+  {
+    "q": "Two analysts independently create transient working data that must exist only in their individual connections. Which table type suits the session boundary?",
+    "o": [
+      "Dynamic table",
+      "Transient table",
+      "Temporary table",
+      "Partition pruning"
+    ],
+    "a": 2,
+    "e": "Temporary table. Keep a session-specific object with a lifecycle tied to that session.",
+    "domain": "architecture",
+    "task": "1.5"
+  },
+  {
+    "q": "Authentication succeeds, SELECT succeeds in a tested role, but the client connects to the wrong organization/account pair. What should the operator correct first?",
+    "o": [
+      "The warehouse size in the intended account",
+      "The connection identifier or named connection profile",
+      "The masking policy on the intended account’s table",
+      "The source table's clustering key"
+    ],
+    "a": 1,
+    "e": "Privileges or compute changes on the intended account cannot fix a connection established to a different account.",
+    "domain": "governance",
+    "task": "2.1"
+  },
+  {
+    "q": "An analyst uses ROW_NUMBER over each account ordered by event time descending. Two events have identical timestamps. What improves reproducibility when keeping one row per account?",
+    "o": [
+      "Replace the timestamp with the account name alone",
+      "Add a deterministic, unique secondary ordering key",
+      "Use COUNT(*) over the entire table",
+      "Drop the partition expression entirely"
+    ],
+    "a": 1,
+    "e": "A unique tie breaker makes the selected row stable when event times tie within an account.",
+    "domain": "performance",
+    "task": "4.4"
+  },
+  {
+    "q": "A rewrite is intended to skip irrelevant partitions. What should the team compare in the two profiles?",
+    "o": [
+      "Query Insights",
+      "Join output cardinality",
+      "Spill metrics",
+      "Partitions scanned"
+    ],
+    "a": 3,
+    "e": "Partitions scanned. Compare scanned partitions with total partitions and the selectivity of the filter.",
+    "domain": "performance",
+    "task": "4.1"
+  },
+  {
+    "q": "An aggregate doubles after adding a dimension table. Which operator-level measurement should the engineer inspect?",
+    "o": [
+      "Query attribution history",
+      "Overload queue time",
+      "Partitions scanned",
+      "Join output cardinality"
+    ],
+    "a": 3,
+    "e": "Join output cardinality. Examine input and output row counts to find multiplication from duplicate keys or incomplete join conditions.",
+    "domain": "performance",
+    "task": "4.1"
+  },
+  {
+    "q": "A downstream product would include data obtained through a listing. What should the team verify before enabling onward distribution?",
+    "o": [
+      "Direct share",
+      "Reader account",
+      "Data clean room",
+      "Provider-authorized resharing"
+    ],
+    "a": 3,
+    "e": "Provider-authorized resharing. Use an expressly supported and permitted onward-sharing path. Check listing settings, entitlements and provider consent.",
+    "domain": "collaboration",
+    "task": "5.2"
+  },
+  {
+    "q": "What should a diagnostic statement use to report the active warehouse instead of assuming connection defaults?",
+    "o": [
+      "Qualified object name",
+      "Schema-level object",
+      "Context function",
+      "Session variable"
+    ],
+    "a": 2,
+    "e": "Context function. Evaluate active execution context, such as CURRENT_DATABASE() or CURRENT_ROLE().",
+    "domain": "architecture",
+    "task": "1.3"
+  },
+  {
+    "q": "A batch load runs in parallel with reporting on separate warehouses. What makes their execution capacity independent?",
+    "o": [
+      "Virtual warehouse compute",
+      "Cloud services",
+      "Enterprise Edition",
+      "Business Critical Edition"
+    ],
+    "a": 0,
+    "e": "Virtual warehouse compute. Supply independent resources for query execution and loading. Several warehouses can access the same stored data.",
+    "domain": "architecture",
+    "task": "1.1"
+  },
+  {
+    "q": "An Openflow pipeline delivers a delete at version 8 and later redelivers an older update at version 7 for the same key. Under a strictly increasing per-key version contract, what should a destination do?",
+    "o": [
+      "Reinsert the row because the update arrived later",
+      "Discard every future update for that key including version 9",
+      "Retain the delete version and ignore the stale update",
+      "Treat an event's arrival time as its source version"
+    ],
+    "a": 2,
+    "e": "Keeping the latest seen source version, including a tombstone, prevents replay from restoring stale data. A later valid version can still take effect.",
+    "domain": "ingestion",
+    "task": "3.2"
+  },
+  {
+    "q": "Most expensive queries filter by the same range key, but current partitions are poorly clustered. What should the team evaluate?",
+    "o": [
+      "Query Acceleration Service",
+      "Search optimization service",
+      "SQL rewrite",
+      "Clustering key"
+    ],
+    "a": 3,
+    "e": "Clustering key. Organize related values to improve pruning on recurring filter patterns when the workload justifies maintenance.",
+    "domain": "performance",
+    "task": "4.2"
+  },
+  {
+    "q": "Owners need to identify every object tagged as containing financial data. Which metadata mechanism should they use?",
+    "o": [
+      "Replication and failover groups",
+      "Data lineage",
+      "Alert and notification",
+      "Object tag"
+    ],
+    "a": 3,
+    "e": "Object tag. Attach classification or business metadata to governed objects and use supported tag-based policy assignment where appropriate.",
+    "domain": "governance",
+    "task": "2.2"
+  },
+  {
+    "q": "A scan is slower after resuming compute even though the data is unchanged and result reuse is disabled. Which cache was cold?",
+    "o": [
+      "Warehouse-local cache",
+      "Metadata",
+      "Query Profile",
+      "USE_CACHED_RESULT"
+    ],
+    "a": 0,
+    "e": "Warehouse-local cache. Reuse data read by active warehouse compute. Suspending the warehouse removes its local data cache.",
+    "domain": "performance",
+    "task": "4.3"
+  },
+  {
+    "q": "A query scans unnecessary columns and filters late despite an equivalent selective expression. Which intervention targets the query itself?",
+    "o": [
+      "Search optimization service",
+      "SQL rewrite",
+      "Materialized view",
+      "Clustering key"
+    ],
+    "a": 1,
+    "e": "SQL rewrite. Correct excessive work in the statement before paying to accelerate an inefficient or incorrect operation.",
+    "domain": "performance",
+    "task": "4.2"
+  },
+  {
+    "q": "A team accepts background maintenance in exchange for faster repeated eligible aggregates. Which view type should it test?",
+    "o": [
+      "Materialized view",
+      "Query Acceleration Service",
+      "SQL rewrite",
+      "Clustering key"
+    ],
+    "a": 0,
+    "e": "Materialized view. Precompute supported results and maintain them as underlying data changes. Compare recurring read savings with write-time costs.",
+    "domain": "performance",
+    "task": "4.2"
+  },
+  {
+    "q": "Three loads must use identical header and timestamp parsing settings. What should the team define once?",
+    "o": [
+      "Internal stage",
+      "Directory table",
+      "Named file format",
+      "COPY INTO a location"
+    ],
+    "a": 2,
+    "e": "Named file format. Centralize parsing or serialization options that match the actual file structure.",
+    "domain": "ingestion",
+    "task": "3.1"
+  },
+  {
+    "q": "Privileges maintained by the dataset owner should be packaged within the database and inherited by an account role. Which object supports this?",
+    "o": [
+      "Key-pair authentication",
+      "Role privilege chain",
+      "Network policy",
+      "Database role"
+    ],
+    "a": 3,
+    "e": "Database role. Group privileges scoped to one database, then grant the database role to a suitable account role.",
+    "domain": "governance",
+    "task": "2.1"
+  },
+  {
+    "q": "A publisher has completed listing requirements and wants broad discovery of its data product. Which listing should it publish?",
+    "o": [
+      "Public Marketplace listing",
+      "Snowflake Native App",
+      "Private listing",
+      "Consumer permissions and references"
+    ],
+    "a": 0,
+    "e": "Public Marketplace listing. Make an approved offering discoverable to the intended Marketplace audience under applicable terms.",
+    "domain": "collaboration",
+    "task": "5.3"
+  },
+  {
+    "q": "The app installed successfully but cannot use the consumer’s confidential source. What should be assessed before granting access to the app?",
+    "o": [
+      "Private listing",
+      "Snowflake Native App",
+      "Public Marketplace listing",
+      "Consumer permissions and references"
+    ],
+    "a": 3,
+    "e": "Consumer permissions and references. Review an installed application’s requested privileges and explicitly bind only authorized consumer objects.",
+    "domain": "collaboration",
+    "task": "5.3"
+  },
+  {
+    "q": "A Java procedure's runtime span is needed for an investigation into a processing error. Which telemetry destination should be examined?",
+    "o": [
+      "Key-pair authentication",
+      "Event table",
+      "Database role",
+      "Network policy"
+    ],
+    "a": 1,
+    "e": "Event table. Collect supported logs and traces emitted by instrumented code when telemetry is enabled.",
+    "domain": "governance",
+    "task": "2.1"
+  },
+  {
+    "q": "Which metric can explain why a fast query's end-to-end response worsens only during a dashboard surge?",
+    "o": [
+      "Spill metrics",
+      "Overload queue time",
+      "Join output cardinality",
+      "Partitions scanned"
+    ],
+    "a": 1,
+    "e": "Overload queue time. Distinguish time spent waiting for execution capacity from time spent in query operators.",
+    "domain": "performance",
+    "task": "4.1"
+  },
+  {
+    "q": "A cloud administrator needs to authorize Snowflake’s delegated principal to a restricted storage prefix. What Snowflake object defines that relationship?",
+    "o": [
+      "Python Connector",
+      "JDBC driver",
+      "Storage integration",
+      "ODBC driver"
+    ],
+    "a": 2,
+    "e": "Storage integration. Define a delegated identity and allowed storage locations for supported external stages.",
+    "domain": "ingestion",
+    "task": "3.3"
+  },
+  {
+    "q": "Two identical clusters run concurrently for one hour. What method accounts for both clusters in a usage estimate?",
+    "o": [
+      "Budget",
+      "Resource monitor",
+      "ACCOUNT_USAGE latency",
+      "Compute credit calculation"
+    ],
+    "a": 3,
+    "e": "Compute credit calculation. Multiply the applicable credit rate by billable cluster-hours, accounting for separate starts and clusters.",
+    "domain": "governance",
+    "task": "2.3"
+  },
+  {
+    "q": "Under unchanged conditions a statement returns an earlier final output without executing its scan. What mechanism supplied the rows?",
+    "o": [
+      "USE_CACHED_RESULT",
+      "Persisted query result",
+      "Warehouse-local cache",
+      "Metadata"
+    ],
+    "a": 1,
+    "e": "Persisted query result. Reuse an eligible previous result when the query, data, privileges and other relevant conditions allow it.",
+    "domain": "performance",
+    "task": "4.3"
+  },
+  {
+    "q": "An engineer wants to compare local data-cache effects without reusing final output. What result-reuse setting should be controlled?",
+    "o": [
+      "Warehouse-local cache",
+      "USE_CACHED_RESULT",
+      "Metadata",
+      "Persisted query result"
+    ],
+    "a": 1,
+    "e": "USE_CACHED_RESULT. Control persisted-result reuse for a session when designing a comparison. It does not disable warehouse-local data caching.",
+    "domain": "performance",
+    "task": "4.3"
+  },
+  {
+    "q": "A model-building job repeatedly exhausts memory while processing its data on standard compute. Which specialized warehouse family could fit?",
+    "o": [
+      "Snowpark-optimized warehouse",
+      "Scale out",
+      "Workload isolation",
+      "Auto-suspend"
+    ],
+    "a": 0,
+    "e": "Snowpark-optimized warehouse. Evaluate memory-oriented configurations for supported resource-intensive Snowpark workloads.",
+    "domain": "architecture",
+    "task": "1.4"
+  },
+  {
+    "q": "Staff already authenticate at a corporate IdP and want a single-sign-on flow into Snowflake. What integration should be assessed?",
+    "o": [
+      "Federated sign-in",
+      "OAuth",
+      "Key-pair authentication",
+      "Role privilege chain"
+    ],
+    "a": 0,
+    "e": "Federated sign-in. Trust a configured identity provider for human sign-in and apply the appropriate MFA and session policies.",
+    "domain": "governance",
+    "task": "2.1"
+  },
+  {
+    "q": "A CLI job and an IDE worksheet show different results. Which two values help establish that they queried the same target under equivalent authority? Select two.",
+    "o": [
+      "Resolved account and fully qualified object name",
+      "Active role and applicable privileges",
+      "The casing used in local file names",
+      "Whether both worksheets use the same local filename"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Different targets or privileges can change the observed rows even with identical SQL text.",
+    "domain": "architecture",
+    "task": "1.2"
+  },
+  {
+    "q": "An engineer sees a positive eligibility estimate for acceleration of an occasional large query. What service should they trial?",
+    "o": [
+      "Clustering key",
+      "Query Acceleration Service",
+      "Materialized view",
+      "SQL rewrite"
+    ],
+    "a": 1,
+    "e": "Query Acceleration Service. Offload eligible portions of warehouse query processing to additional compute. Verify eligibility and measured benefit.",
+    "domain": "performance",
+    "task": "4.2"
+  },
+  {
+    "q": "One cluster at two credits per hour runs for an hour. A second identical cluster is active for only the final 30 minutes. What is the combined compute estimate?",
+    "o": [
+      "1.5 credits",
+      "4 credits",
+      "3 credits",
+      "2 credits"
+    ],
+    "a": 2,
+    "e": "The first cluster uses two credits. The second runs for half an hour and adds one credit.",
+    "domain": "governance",
+    "task": "2.3"
+  },
+  {
+    "q": "A supported application receives an access token from the configured issuer. Which authentication mechanism should the integration validate?",
+    "o": [
+      "Key-pair authentication",
+      "Federated sign-in",
+      "Event table",
+      "OAuth"
+    ],
+    "a": 3,
+    "e": "OAuth. Authorize a compatible client with a scoped token and a configured security integration.",
+    "domain": "governance",
+    "task": "2.1"
+  }
+]

@@ -1,0 +1,20 @@
+<h2 id="task-4-7">Predict queuing, shaping and policing behavior</h2>
+<p>The QoS lecture compares rate control that buffers traffic with policies that act immediately on excess packets.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Traffic briefly exceeds a 20 Mb/s contracted rate. One policy buffers excess packets and sends them later. Another immediately drops or remarks them. How do these differ?</p>
+<details><summary>Check your reasoning</summary><p>Shaping uses a queue to smooth the outgoing rate, adding delay. Policing enforces the rate by applying actions to excess traffic, often drop or remark. Classify and mark packets separately from selecting a congestion behavior.</p></details>
+<p><a href="https://www.youtube.com/watch?v=4vurfhVjcMM&amp;t=1890s">Jeremy’s IT Lab · 31:30</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/94">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Shaping</dt><dd>Buffers excess traffic and sends it later to conform to a configured rate.</dd>
+<dt>Policing</dt><dd>Measures rate and applies a configured conform/exceed action such as dropping or remarking excess packets.</dd>
+<dt>Marking</dt><dd>Writes a class indicator, such as DSCP, for subsequent devices to interpret according to policy.</dd>
+<dt>Queuing</dt><dd>Schedules transmission from buffers during contention according to configured service rules.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-7-1">Classify voice and bulk traffic, mark DSCP at a trusted boundary and select a queue treatment at a congested egress.</li>
+<li id="skill-4-7-2">Compare delay and drops under shaping, policing and congestion avoidance. Identify which decision is taken independently on each hop.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/interpret-performance-evidence">Separate delay, delay variation, loss and throughput</a></p>

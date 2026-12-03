@@ -1,0 +1,72 @@
+<h2 id="task-2-4">Extract evidence from forms and media</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A receiving clerk uploads an invoice. The first response acknowledges the request but contains no amount. Should the importer post a record?</p>
+<details><summary>Check your reasoning</summary><p>Keep the operation reference and obtain its terminal status. On success, read the analyzer’s structured fields and validate the amount, currency and document identity. On failure, record the error and present a review path. Acknowledgment only means the analysis was accepted.</p></details>
+<p><a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=3768s">Watch the source lesson at 1:02:48</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Analyzer schema</dt><dd>Define named fields, expected types and descriptions for the extraction task. Test representative missing or ambiguous values.</dd>
+<dt>Resource endpoint</dt><dd>Initialize ContentUnderstandingClient with the intended service resource endpoint and an identity with the needed access.</dd>
+<dt>Long-running operation poller</dt><dd>Keep the poller returned when analysis starts. Wait for successful completion and handle terminal errors before reading contents.</dd>
+<dt>Typed field validation</dt><dd>Check field presence, type and domain rules before committing a value. Route uncertain or contradictory evidence to review.</dd>
+<dt>Image analyzer</dt><dd>Use a suitable visual analyzer and schema for facts visible in still images, then check extracted values against the source photo.</dd>
+<dt>Audio or video analyzer</dt><dd>Extract fields or events from media with a matching analyzer. Retain time evidence where available for human verification.</dd>
+<dt>Document or form analyzer</dt><dd>Use a document-oriented analyzer for invoices, tables, forms and their page evidence. Verify field relationships across pages.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Define different schemas for a shipment form, a photograph of a crate and a recorded handoff. A document can supply line items, an image can supply visible condition, and a recording can supply spoken commitments or timestamped events. Reference source evidence so staff can check disputed values.</p>
+<h3>Inspect a completed analyzer result</h3>
+<p>With azure-ai-contentunderstanding and azure-identity installed, use the resource endpoint and an analyzer configured for invoices. Set INVOICE_ANALYZER to its ID. The local lab below exercises downstream checks without cloud resources.</p>
+<pre><code>import os
+from pathlib import Path
+from azure.ai.contentunderstanding import ContentUnderstandingClient
+from azure.identity import DefaultAzureCredential
+
+client = ContentUnderstandingClient(endpoint=os.environ[&quot;CONTENT_ENDPOINT&quot;],
+                                    credential=DefaultAzureCredential())
+operation = client.begin_analyze_binary(os.environ[&quot;INVOICE_ANALYZER&quot;],
+    Path(&quot;delivery-invoice.pdf&quot;).read_bytes(), content_type=&quot;application/pdf&quot;)
+for document in operation.result().contents:
+    invoice_date = (document.fields or {}).get(&quot;InvoiceDate&quot;)
+    print(invoice_date.value if invoice_date is not None else &quot;review date&quot;)</code></pre>
+<p><a href="https://learn.microsoft.com/en-us/python/api/azure-ai-contentunderstanding/azure.ai.contentunderstanding.contentunderstandingclient">Content Understanding client methods</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-4-1">Define invoice date, currency, total and line items in an analyzer schema. Reconcile the reported total and capture which page supports it. <a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=3768s">Watch 1:02:48</a></li>
+<li id="skill-2-4-2">Extract the condition and visible identifier of a crate from a labeled photo. Flag obscured characters for review. <a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=3782s">Watch 1:03:02</a></li>
+<li id="skill-2-4-3">Design an audio field for a spoken commitment and a video field for a handoff event. Locate the corresponding moments in the source clip. <a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=3785s">Watch 1:03:05</a></li>
+<li id="skill-2-4-4">Trace resource endpoint, analyzer ID, poller, terminal result and typed fields. Try a genuine zero, a missing amount and a failed operation. <a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=3846s">Watch 1:04:06</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901#implement-ai-solutions-for-information-extraction-by-using-foundry">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Reconcile extracted invoice fields</h2>
+<p>Run this offline Python 3 exercise on normalized extraction fixtures. Decide which invoices a clerk should review. The acceptance rule requires a completed operation, a USD total and agreement with the sum of the lines to the cent.</p>
+<pre><code>from decimal import Decimal
+
+records = [
+    (&quot;A&quot;, &quot;Succeeded&quot;, &quot;USD&quot;, &quot;12.50&quot;, [&quot;5.00&quot;, &quot;7.50&quot;]),
+    (&quot;B&quot;, &quot;Running&quot;, None, None, []),
+    (&quot;C&quot;, &quot;Succeeded&quot;, &quot;USD&quot;, None, [&quot;4.00&quot;]),
+    (&quot;D&quot;, &quot;Succeeded&quot;, &quot;USD&quot;, &quot;0.00&quot;, [&quot;0.00&quot;]),
+    (&quot;E&quot;, &quot;Succeeded&quot;, &quot;USD&quot;, &quot;15.00&quot;, [&quot;10.00&quot;, &quot;4.00&quot;]),
+    (&quot;F&quot;, &quot;Failed&quot;, None, None, []),
+]
+
+def route(status, currency, total, lines):
+    if status == &quot;Running&quot;:
+        return &quot;poll again&quot;
+    if status != &quot;Succeeded&quot;:
+        return &quot;operation error&quot;
+    if currency != &quot;USD&quot; or total is None or not lines:
+        return &quot;review fields&quot;
+    expected = sum(Decimal(value) for value in lines)
+    return &quot;ready&quot; if Decimal(total) == expected else &quot;review totals&quot;
+
+for invoice, *fields in records:
+    print(invoice, route(*fields))</code></pre>
+<details><summary>Check the result</summary><pre>A ready
+B poll again
+C review fields
+D ready
+E review totals
+F operation error</pre><p>The zero-dollar record passes because it contains an explicit total that reconciles. Missing and contradictory fields require distinct review paths. Change A to EUR or remove one line. This fixture assumes line amounts already include all taxes and discounts. Adapt the reconciliation rule to the actual invoice schema.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-power-platform-fundamentals/modules/model-dataverse-records">Model records and relationships in Dataverse</a></p>

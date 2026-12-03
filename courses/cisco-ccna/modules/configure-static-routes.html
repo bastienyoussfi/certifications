@@ -1,0 +1,26 @@
+<h2 id="task-3-3">Design static routes and a floating backup</h2>
+<p>The floating-route lab raises a backup static route’s administrative distance above the dynamic route.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A branch learns 10.9.0.0/16 from OSPF at distance 110. A secondary link should carry the same prefix only if OSPF withdraws it. What static route preference fits?</p>
+<details><summary>Check your reasoning</summary><p>Use a reachable backup next hop with a static distance greater than 110, for example 200. Verify that the static entry appears when the primary route disappears and is withdrawn when the preferred route returns.</p></details>
+<p><a href="https://www.youtube.com/watch?v=KuKC0G3LZc8&amp;t=490s">Jeremy’s IT Lab · 8:10</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/49">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Floating static route</dt><dd>A higher administrative distance makes the backup lose to a preferred source for exactly the same prefix.</dd>
+<dt>Host route</dt><dd>An IPv4 /32 or IPv6 /128 matches one destination address.</dd>
+<dt>IPv4 default route</dt><dd>0.0.0.0 with mask 0.0.0.0 matches any IPv4 destination when no more specific route applies.</dd>
+<dt>IPv6 default route</dt><dd>The all-zero prefix ::/0 provides the IPv6 fallback.</dd>
+<dt>Network static route</dt><dd>A fixed route for a specific network prefix points matching addresses toward its next hop.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-3-1">Write a specific network, host and default route for IPv4 and IPv6. If the IPv6 next hop is link-local, include the outbound interface.</li>
+<li id="skill-3-3-2">Give a backup static route a higher distance than its primary for the same prefix; inspect the route table before failure, during failover and after recovery.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=3">Official objectives for this lesson</a></p>
+<h3>Install a primary and a standby path in a lab</h3>
+<p>Two reachable next hops connect a practice router to 198.51.100.0/24. Use one by default and the other as a floating static backup.</p>
+<pre><code>ip route 198.51.100.0 255.255.255.0 192.0.2.1
+ip route 198.51.100.0 255.255.255.0 192.0.2.5 200</code></pre>
+<p>With both next hops resolved, show ip route 198.51.100.0 should prefer the first route at distance 1. If its next hop becomes unreachable, the route via .5 can enter at distance 200. A remote outage beyond a still-reachable next hop requires additional failure detection.</p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/choose-a-next-hop">Read the most specific matching route before comparing metrics</a></p>

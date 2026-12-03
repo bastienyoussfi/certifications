@@ -1,0 +1,29 @@
+<h2 id="task-3-1">Maintain a change record that another operator can use</h2>
+<p>Link each physical port label to an inventory entry, its expected configuration and an approved change record. A useful rollback record names the trigger, who can act and how service will be verified. Treat a restored configuration as a new observation to reconcile with the baseline.</p>
+<h3>In the transcript</h3>
+<p>The documentation lesson shows why rack position and device placement belong on physical records while logical diagrams describe connectivity.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An on-call engineer must replace a failed uplink module. The logical map shows the right subnets but omits the rack position and cable ends. Which records will make the change repeatable?</p>
+<details><summary>Check your reasoning</summary><p>Use the physical diagram and cable labels to locate the link. Verify the approved configuration, change window, impact and rollback plan. Record the replacement serial number, test result and resulting topology so the next shift can trust the inventory.</p></details>
+<p><a href="https://www.youtube.com/watch?v=CEZyq-fBn3w&amp;t=0s">Network Documentation · video start</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/network-documentation-n10-009/">Read the instructor’s transcript</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Physical diagram</dt><dd>Record rack, port and cabling relationships so someone can locate equipment and trace a physical connection.</dd>
+<dt>Logical diagram</dt><dd>Represent VLANs, routing boundaries and logical connectivity independent of physical placement.</dd>
+<dt>Configuration baseline</dt><dd>Keep a versioned known-good configuration and compare running state before or after a change.</dd>
+<dt>Lifecycle inventory</dt><dd>Track model, serial, software, license and support dates to schedule replacement and controlled decommissioning.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-1-1">Document physical, logical, rack and cable views and IP address allocations.</li>
+<li id="skill-3-1-2">Track asset support dates, licensing, upgrades and disposal.</li>
+<li id="skill-3-1-3">Draft a change request with an owner, rollback trigger and verification window.</li>
+<li id="skill-3-1-4">Version the approved configuration and reconcile it after the change.</li>
+</ol>
+<p><a href="https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652#page=10">Official objectives for this lesson</a></p>
+<details><summary>Videos and transcripts for objective 3.1</summary><ul>
+<li><a href="https://www.youtube.com/watch?v=CEZyq-fBn3w&amp;t=0s">Network Documentation</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/network-documentation-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=E8423-hdsHg&amp;t=0s">Life Cycle Management</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/life-cycle-management-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=cbHcjzlLjuc&amp;t=0s">Configuration Management</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/configuration-management-n10-009/">Read transcript</a></li>
+</ul></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/governance-controls">Apply policy, locks and cost controls</a></p>

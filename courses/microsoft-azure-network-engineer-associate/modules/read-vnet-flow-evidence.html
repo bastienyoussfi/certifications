@@ -1,0 +1,68 @@
+<h2 id="task-5-1">Read VNet flow evidence and effective security rules</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A monitoring panel shows denied inbound connections to a service. An administrator proposes opening a broad port range before identifying the affected clients. What evidence should narrow the change?</p>
+<details><summary>Check your reasoning</summary><p>Select a relevant time window and source network, then inspect the VNet flow records for direction, source and destination, protocol, destination port, flow state and the recorded rule. Compare with the intended connection contract. Check effective NSG rules on both subnet and NIC, applicable administrative rules and the relevant ASG memberships. Use Network Watcher IP flow verify on a specific expected VM flow to check the current rule decision.</p></details>
+<p><a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8771s">Watch the source lesson at 2:26:11</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>NSG rule priority</dt><dd>Order specific allowed or denied flows against broader rules within the same NSG. Compare direction, protocol, source, destination and port.</dd>
+<dt>Application security group</dt><dd>Group supported workload NIC IP configurations by role and reference those roles in NSG rules. Maintain membership as the application scales.</dd>
+<dt>Virtual network flow logs</dt><dd>Collect flow-level evidence at supported scopes to storage and optionally analyze aggregated patterns. Interpret captured states and counters within their schema.</dd>
+<dt>IP flow verify</dt><dd>Check whether a specified VM flow is allowed or denied under applicable security rules and identify the deciding rule. It evaluates a particular tuple.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>An NSG evaluates matching rules by priority for new flows. Smaller priority numbers run first within that rule list. Stateful behavior affects replies. Baseline a known permitted request and a known denied request, then test a narrowly scoped correction. Use the Bastion management path for appropriate administrative access and account for its required service flows.</p>
+<h3>Interpret the flow-log version</h3>
+<p>Inspect flowLogVersion before selecting tuple positions. For the version used below, the flow state follows the direction. C and E records carry counter changes since the last update. A deny record identifies a network disposition. Use the timestamp, address pair, ports and rule to find the corresponding application or firewall evidence.</p>
+<p><a href="https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-overview">Microsoft Learn · VNet flow log format and counters</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-1-1">Build a minimal NSG rule set with named priorities for a web tier’s expected traffic. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8771s">Watch 2:26:11</a></li>
+<li id="skill-5-1-2">Determine which subnet and NIC NSGs participate in an inbound decision. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8801s">Watch 2:26:41</a></li>
+<li id="skill-5-1-3">Define application security groups for frontend, application and data roles. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8819s">Watch 2:26:59</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8884s">Continue at 2:28:04</a></li>
+<li id="skill-5-1-4">Assign workload NIC configurations to those groups and replace a fragile address list in a rule. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8821s">Watch 2:27:01</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8884s">Continue at 2:28:04</a></li>
+<li id="skill-5-1-5">Evaluate the first matching rule for an inbound tuple, then inspect the independent outbound rules. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8771s">Watch 2:26:11</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8801s">Continue at 2:26:41</a></li>
+<li id="skill-5-1-6">Choose the target VNet, supported storage account and retention plan for VNet flow logs. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8830s">Watch 2:27:10</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8843s">Continue at 2:27:23</a></li>
+<li id="skill-5-1-7">Read a versioned flow tuple and compare its time window and direction with Traffic Analytics. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8830s">Watch 2:27:10</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8855s">Continue at 2:27:35</a></li>
+<li id="skill-5-1-8">Use IP flow verify on a specified VM, direction, protocol and ports to identify the deciding NSG rule. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8868s">Watch 2:27:48</a></li>
+<li id="skill-5-1-9">Draw the permitted Bastion-to-VM management path and required subnet rules. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8924s">Watch 2:28:44</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8961s">Continue at 2:29:21</a></li>
+<li id="skill-5-1-10">Compare a central security admin rule with the workload NSG and predict whether NSG evaluation continues. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=9033s">Watch 2:30:33</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700#implement-and-manage-network-security-groups">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Investigate a VNet flow log</h2>
+<p>A depot reports failed HTTPS connections to 10.8.1.4. Use Python 3 to analyze this synthetic excerpt of the version 4 VNet flow-log schema. Predict the number of inbound denies for the service and the response bytes in its permitted flow.</p>
+<pre><code>from collections import Counter
+
+groups = [
+    {&quot;rule&quot;: &quot;DenyOtherInbound&quot;, &quot;flowTuples&quot;: [
+        &quot;1796288400000,192.0.2.18,10.8.1.4,41001,443,6,I,D,NX,0,0,0,0&quot;,
+        &quot;1796288402000,192.0.2.19,10.8.1.4,41002,443,6,I,D,NX,0,0,0,0&quot;,
+        &quot;1796288404000,192.0.2.18,10.8.1.4,41003,80,6,I,D,NX,0,0,0,0&quot;,
+    ]},
+    {&quot;rule&quot;: &quot;AllowDepotWeb&quot;, &quot;flowTuples&quot;: [
+        &quot;1796288405000,198.51.100.12,10.8.1.4,43001,443,6,I,B,NX,0,0,0,0&quot;,
+        &quot;1796288407000,198.51.100.12,10.8.1.4,43001,443,6,I,C,NX,2,160,1,80&quot;,
+        &quot;1796288409000,198.51.100.12,10.8.1.4,43001,443,6,I,E,NX,1,70,2,180&quot;,
+    ]},
+]
+record = {&quot;flowLogVersion&quot;: 4, &quot;flowRecords&quot;: {&quot;flows&quot;: [{&quot;flowGroups&quot;: groups}]}}
+assert record[&quot;flowLogVersion&quot;] == 4
+denies = Counter()
+response_bytes = 0
+for flow in record[&quot;flowRecords&quot;][&quot;flows&quot;]:
+    for group in flow[&quot;flowGroups&quot;]:
+        for entry in group[&quot;flowTuples&quot;]:
+            (time, src, dst, sport, dport, proto, direction, state,
+             encryption, sent_pkts, sent_bytes, recv_pkts, recv_bytes) = entry.split(&quot;,&quot;)
+            if (dst, dport, proto, direction) != (&quot;10.8.1.4&quot;, &quot;443&quot;, &quot;6&quot;, &quot;I&quot;):
+                continue
+            if state == &quot;D&quot;:
+                denies[group[&quot;rule&quot;]] += 1
+            if state in (&quot;C&quot;, &quot;E&quot;):
+                response_bytes += int(recv_bytes)
+for rule, count in sorted(denies.items()):
+    print(rule, count)
+print(&quot;response bytes:&quot;, response_bytes)</code></pre>
+<details><summary>Check the result</summary><pre>DenyOtherInbound 2
+response bytes: 260</pre><p>The port-80 record is outside the incident. Beginning, continuing and ending records can describe one permitted connection. Its byte updates are deltas, so 80 + 180 = 260 response bytes. Correlate with the application log to establish the HTTP outcome. Change the destination-port filter to 80 and predict both outputs.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/network-boundaries">Evaluate security rules and private endpoints</a></p>

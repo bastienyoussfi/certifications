@@ -1,0 +1,51 @@
+<h2 id="task-4-3">Separate classification, sharing controls and retention</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An HR file needs encryption when it leaves the tenant, protection against accidental disclosure and retention for seven years. A label exists in the tenant but staff cannot select it. Which policies should the administrator check?</p>
+<details><summary>Check your reasoning</summary><p>A sensitivity label can classify and protect a document. Publish it to the correct users and groups so it is available. DLP can act on sensitive activity at a sharing boundary. For item-level lifecycle treatment, configure a retention label and its publication or supported automatic application. Check the retention start event as well as the duration.</p></details>
+<p><a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=5888s">Watch the source lesson at 1:38:08</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Sensitivity label and publishing policy</dt><dd>Define the classification and protection settings, then publish the label to the intended audience. Users need an available label before they can select it.</dd>
+<dt>Data loss prevention</dt><dd>Detect configured sensitive information and evaluate the activity, destination and policy. A rule can warn, block or permit a justified override according to its settings.</dd>
+<dt>Retention policy</dt><dd>Apply lifecycle settings broadly to locations such as selected mailboxes or sites. Check where it applies and which content is included.</dd>
+<dt>Retention label</dt><dd>Apply an item-level retention setting, optionally including record controls. Publishing makes labels available in chosen locations. Applying the label governs a specific item.</dd>
+</dl>
+<h3>Choose an explorer for a precise question</h3>
+<p>To find the locations where classified payroll files are present, start with Content explorer under appropriate permissions. To examine related label or DLP activities over time, use Activity explorer. Publishing a retention label makes it available. When applied to a document, its item-level settings govern that document.</p>
+<p><a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=6010s">Investigate label activity at 1:40:10</a> · <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=6100s">Publish sensitivity labels at 1:41:40</a> · <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=6389s">Publish retention labels at 1:46:29</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-3-1">Match sensitive information types and classifiers to sample content. Review false matches using approved access. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=5888s">Watch 1:38:08</a></li>
+<li id="skill-4-3-2">Use Content explorer to inspect classified content and Activity explorer to examine relevant actions on it. Identify the permissions needed for either view. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=5995s">Watch 1:39:55</a></li>
+<li id="skill-4-3-3">Choose sensitivity settings such as markings or encryption. Publish the label to the intended users and test whether a representative author can apply it. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=6022s">Watch 1:40:22</a></li>
+<li id="skill-4-3-4">Evaluate a DLP condition against the data type, recipient and channel. Specify the response for an external share. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=6233s">Watch 1:43:53</a></li>
+<li id="skill-4-3-5">Identify a record&#x27;s retention trigger, declaration and disposition process. Decide who may review the disposal decision. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=6465s">Watch 1:47:45</a></li>
+<li id="skill-4-3-6">Compare a location-wide retention policy with a retention label attached to a specific item. Publish labels to selected locations or evaluate supported automatic application. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=6373s">Watch 1:46:13</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-900#describe-information-protection-data-lifecycle-management-and-data-governance-capabilities-of-microsoft-purview">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Decide which records are eligible for deletion review</h2>
+<p>A fictional site retains every document for 90 days. An applied contract label extends that minimum to 365 days. The label is published to everyone. Use the fixed review date to identify records ready for a human deletion review.</p>
+<pre><code>from datetime import date
+
+review_date = date(2026, 12, 1)
+records = [
+    (&quot;invoice&quot;, date(2026, 6, 1), None, False),
+    (&quot;contract&quot;, date(2026, 6, 1), &quot;Contract&quot;, False),
+    (&quot;case-file&quot;, date(2025, 5, 1), &quot;Contract&quot;, True),
+    (&quot;new-note&quot;, date(2026, 11, 25), None, False),
+]
+for name, created, applied_label, on_hold in records:
+    minimum = 365 if applied_label == &quot;Contract&quot; else 90
+    age = (review_date - created).days
+    if on_hold:
+        result = &quot;preserve for case&quot;
+    elif age &lt; minimum:
+        result = f&quot;retain for {minimum - age} more days&quot;
+    else:
+        result = &quot;eligible for review&quot;
+    print(name, result, sep=&quot; - &quot;)</code></pre>
+<details><summary>Check the result</summary><pre>invoice - eligible for review
+contract - retain for 182 more days
+case-file - preserve for case
+new-note - retain for 84 more days</pre><p>Publishing made the contract label available. Only the contract and case file carry it. Apply it to the invoice and run again. Its effective minimum changes while the held case file remains preserved. This model reports eligibility for review. In Purview the configured start trigger, end action and applicable holds determine actual disposition.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/blob-and-file-lifecycle">Recover and tier blobs and file shares</a></p>

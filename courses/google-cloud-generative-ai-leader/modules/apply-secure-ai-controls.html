@@ -1,0 +1,22 @@
+<h2 id="task-4-2">Place security controls across the AI lifecycle</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An internal assistant is encrypted at rest but retrieves HR passages for any employee. The team also has no alert for unusual reads. Where do controls belong?</p>
+<details><summary>Check your reasoning</summary><p>Use caller identity to restrict retrieval before passages reach the model. Apply least privilege to service accounts and review storage, ingestion and deployment permissions. Use workload monitoring and Security Command Center findings to investigate anomalies. Google&#x27;s Secure AI Framework organizes controls and ownership across the lifecycle.</p></details>
+<p><a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=21963s">Watch the source lesson at 6:06:03</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Apply least-privilege IAM</dt><dd>Give humans and workloads only the permissions their role needs. Enforce document access where retrieval occurs.</dd>
+<dt>Use the Secure AI Framework</dt><dd>SAIF helps organizations plan controls across data, models, deployment and operation and assign ownership over time.</dd>
+<dt>Review Security Command Center findings</dt><dd>Use posture and risk findings to prioritize cloud issues and coordinate response; verify scope and remediation with the owner.</dd>
+<dt>Monitor workload activity</dt><dd>Collect appropriately scoped access and runtime events, establish baselines, alert and investigate unexpected changes.</dd>
+</dl>
+<h3>Trace controls through the lifecycle</h3>
+<p>At intake, verify provenance and restrict source access. During tuning, version datasets and protect pipelines. At deployment, use narrow service identities and approved endpoints. During operation, monitor unusual access and investigate findings with the named owner.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-2-1">Map controls across data collection, training or tuning, deployment and operation. Assign an owner to test each one. <a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=22065s">Watch 6:07:45</a></li>
+<li id="skill-4-2-2">Explain how SAIF helps a team identify AI-specific risks, layer controls and monitor gaps throughout the lifecycle. <a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=21963s">Watch 6:06:03</a></li>
+<li id="skill-4-2-3">Use IAM for authorized access, Security Command Center for findings and workload monitoring for operational signals. Identify which control should catch an abnormal read. <a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=22195s">Watch 6:09:55</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf#page=5">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-digital-leader/modules/assign-security-controls">Assign cloud security responsibilities and verify access</a></p>

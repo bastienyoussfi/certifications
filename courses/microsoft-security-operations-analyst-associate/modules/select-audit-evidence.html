@@ -1,0 +1,22 @@
+<h2 id="task-2-4">Choose Microsoft 365 activity and content evidence</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Legal asks which user changed a sharing setting, then asks what specific messages existed in the resulting case. The directory team separately suspects an application called Microsoft Graph. Can one search answer all three?</p>
+<details><summary>Check your reasoning</summary><p>Use Purview Audit for recorded operations, an authorized eDiscovery search for content, and Microsoft Graph activity logs for recorded API requests. Use UTC, tenant and workload scope, actor or application IDs and correlation fields. Check when collection started and what retention and licensing apply.</p></details>
+<p><a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=4712s">Watch the source lesson at 1:18:32</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Purview Audit</dt><dd>Search recorded Microsoft 365 activities by operation, actor, workload and time. Retention and event availability vary.</dd>
+<dt>eDiscovery content search</dt><dd>Locate responsive stored content across authorized locations under a case. Validate search terms, custodians and permissions.</dd>
+<dt>Microsoft Graph activity logs</dt><dd>Investigate recorded API calls by application, actor, request and status where the diagnostic data is available.</dd>
+<dt>Collection and retention review</dt><dd>Establish whether the required source was enabled and covers the dates in question before interpreting missing evidence.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Write down the observation each source supports. A successful API response records request handling. It cannot alone identify the content that a person later viewed. Document coverage gaps so the case reviewer can distinguish missing evidence from evidence that an event did not occur.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-4-1">Find who changed a Microsoft 365 sharing setting last month. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=4712s">Watch 1:18:32</a> · <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=4758s">Continue at 1:19:18</a><details><summary>Check your answer</summary><p>Search Purview Audit by operation, workload, user and UTC window. Check licensing and retention for that event before drawing conclusions from an empty search.</p></details></li>
+<li id="skill-2-4-2">A case requires locating stored messages containing a specific phrase. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=4828s">Watch 1:20:28</a><details><summary>Check your answer</summary><p>Use an authorized eDiscovery search with the correct locations, custodians and terms. Preserve the search scope separately from audit evidence about actions.</p></details></li>
+<li id="skill-2-4-3">Trace an application’s Microsoft Graph API requests. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=4910s">Watch 1:21:50</a><details><summary>Check your answer</summary><p>Use Microsoft Graph activity logs if collection was enabled. Filter by application or request identifiers and time, then correlate with Entra sign-in and consent records.</p></details></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200#investigate-microsoft-365-activities-to-identify-threats">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-security-compliance-and-identity-fundamentals/modules/select-investigation-evidence">Choose between audit, eDiscovery and insider risk</a></p>

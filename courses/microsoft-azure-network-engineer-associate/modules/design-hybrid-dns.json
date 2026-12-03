@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What should a branch DNS forwarder target to resolve an Azure private zone?",
+    "o": [
+      "Public NS delegation",
+      "Inbound resolver endpoint",
+      "Private DNS zone link",
+      "Outbound forwarding ruleset"
+    ],
+    "a": 1,
+    "e": "Inbound resolver endpoint. Accept forwarded DNS queries on a private address in Azure so reachable on-premises clients can resolve Azure-visible private namespaces.",
+    "domain": "core",
+    "task": "1.2"
+  },
+  {
+    "q": "Which relationship makes private records available to Azure-provided DNS clients in a VNet?",
+    "o": [
+      "Public NS delegation",
+      "Inbound resolver endpoint",
+      "Private DNS zone link",
+      "Outbound forwarding ruleset"
+    ],
+    "a": 2,
+    "e": "Private DNS zone link. Make the private zone visible to the appropriate VNet. Enable registration only where automatic VM registrations are desired and supported.",
+    "domain": "core",
+    "task": "1.2"
+  },
+  {
+    "q": "What directs a matching Azure DNS lookup toward a corporate DNS server?",
+    "o": [
+      "Private DNS zone link",
+      "Public NS delegation",
+      "Outbound forwarding ruleset",
+      "Inbound resolver endpoint"
+    ],
+    "a": 2,
+    "e": "Outbound forwarding ruleset. Link a ruleset to the client VNet and use an outbound endpoint to forward selected suffixes to reachable target DNS servers.",
+    "domain": "core",
+    "task": "1.2"
+  }
+]

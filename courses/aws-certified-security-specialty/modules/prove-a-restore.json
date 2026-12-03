@@ -1,0 +1,41 @@
+[
+  {
+    "q": "A protected object version has five years left in S3 Object Lock compliance retention. A lifecycle rule requests deletion next month. Which control governs early deletion of that version?",
+    "o": [
+      "The default retention selected for future object versions",
+      "The active compliance-mode retention period",
+      "The most recently created lifecycle rule",
+      "The expiry of a temporary credential used to list the bucket"
+    ],
+    "a": 1,
+    "e": "A lifecycle expiration cannot delete a protected version before its retain-until date. Versioning and delete markers can affect what readers see separately.",
+    "domain": "protection",
+    "task": "5.2"
+  },
+  {
+    "q": "What enforces an immutable period on selected S3 object versions?",
+    "o": [
+      "Customer managed KMS key",
+      "S3 Object Lock compliance mode",
+      "Backup restore test",
+      "Integrity digest"
+    ],
+    "a": 1,
+    "e": "S3 Object Lock compliance mode. Prevents a protected object version from being deleted or having its retention shortened during the retention period.",
+    "domain": "protection",
+    "task": "5.2"
+  },
+  {
+    "q": "What helps validate that a restored object matches the preserved original?",
+    "o": [
+      "Customer managed KMS key",
+      "S3 Object Lock compliance mode",
+      "Integrity digest",
+      "Backup restore test"
+    ],
+    "a": 2,
+    "e": "Integrity digest. Comparing a retrieved artifact to a trusted digest detects changes to its bytes. Preserve the reference independently.",
+    "domain": "protection",
+    "task": "5.2"
+  }
+]

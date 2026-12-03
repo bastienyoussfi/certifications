@@ -1,0 +1,41 @@
+[
+  {
+    "q": "How can an Enterprise warehouse admit more independent short queries during a traffic burst?",
+    "o": [
+      "Auto-suspend",
+      "Scale up",
+      "Snowpark-optimized warehouse",
+      "Scale out"
+    ],
+    "a": 3,
+    "e": "Scale out. Add multi-cluster capacity for eligible concurrent workloads. Observe queues and configure supported minimum, maximum and policy.",
+    "domain": "architecture",
+    "task": "1.4"
+  },
+  {
+    "q": "What can stop an idle warehouse after a configured period?",
+    "o": [
+      "Scale out",
+      "Workload isolation",
+      "Snowpark-optimized warehouse",
+      "Auto-suspend"
+    ],
+    "a": 3,
+    "e": "Auto-suspend. Suspend inactive compute after the configured interval. Account for restart latency, cache loss and the minimum charge per resume.",
+    "domain": "architecture",
+    "task": "1.4"
+  },
+  {
+    "q": "How can ETL and reporting keep independent compute schedules while reading the same table?",
+    "o": [
+      "Snowpark-optimized warehouse",
+      "Workload isolation",
+      "Scale up",
+      "Auto-suspend"
+    ],
+    "a": 1,
+    "e": "Workload isolation. Use separate warehouses to control scheduling and budgets for workloads with different service levels.",
+    "domain": "architecture",
+    "task": "1.4"
+  }
+]

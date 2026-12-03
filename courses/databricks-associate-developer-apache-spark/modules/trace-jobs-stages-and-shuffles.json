@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which operation moves data between partitions to group equal keys?",
+    "o": [
+      "Lazy transformation",
+      "Stage task",
+      "Action",
+      "Shuffle exchange"
+    ],
+    "a": 3,
+    "e": "Shuffle exchange. Redistribute rows among partitions so matching keys can be processed together. Look for an Exchange operator and shuffle read and write metrics.",
+    "domain": "architecture",
+    "task": "1.2"
+  },
+  {
+    "q": "What category includes counting the materialized rows of a DataFrame?",
+    "o": [
+      "Narrow transformation",
+      "Action",
+      "Shuffle exchange",
+      "Lazy transformation"
+    ],
+    "a": 1,
+    "e": "Action. Request a materialized result or output, for example count or a write. Examine the actual jobs and stages created by the query.",
+    "domain": "architecture",
+    "task": "1.2"
+  },
+  {
+    "q": "Which unit executes one partition’s work within a stage?",
+    "o": [
+      "Lazy transformation",
+      "Action",
+      "Shuffle exchange",
+      "Stage task"
+    ],
+    "a": 3,
+    "e": "Stage task. A task runs a stage’s work for a partition, with retries possible. Compare task count and duration to understand concurrency and skew.",
+    "domain": "architecture",
+    "task": "1.2"
+  }
+]

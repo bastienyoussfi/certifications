@@ -1,0 +1,782 @@
+[
+  {
+    "q": "Two users see each other’s previous messages in a custom UI. Which integration boundary needs repair?",
+    "o": [
+      "Human escalation",
+      "Employee Agent",
+      "Service Agent",
+      "Session lifecycle"
+    ],
+    "a": 3,
+    "e": "Session lifecycle. Start an authorized session, keep its identifier for related turns and end or expire it appropriately. Bind session state to the correct caller.",
+    "domain": "agents",
+    "task": "3.4"
+  },
+  {
+    "q": "A test case selected the expected subagent and action. The action returned “ineligible”, but the reply promised approval. What part of the test should fail?",
+    "o": [
+      "The subagent routing check",
+      "The response or outcome evaluation",
+      "The action selection check",
+      "The test suite import step"
+    ],
+    "a": 1,
+    "e": "The route and action were correct. The final response contradicted the action result, so the response criterion must detect it.",
+    "domain": "release",
+    "task": "4.1"
+  },
+  {
+    "q": "Which permission set supports the person responsible for maintaining the team’s prompt definitions?",
+    "o": [
+      "Prompt Template User permission set",
+      "Sales email template",
+      "Prompt Template Manager permission set",
+      "Flex template"
+    ],
+    "a": 2,
+    "e": "Prompt Template Manager permission set. Authorize designated designers to create and maintain templates. Validate that their users can run the activated version in its delivery context.",
+    "domain": "prompt",
+    "task": "1.1"
+  },
+  {
+    "q": "A branch renders the right instructions but the lookup action receives an empty claim key. What should the developer inspect?",
+    "o": [
+      "Whether the response is long enough",
+      "Whether the agent has more subagents than before",
+      "Where the confirmed key is assigned and how the action input references that variable",
+      "Whether an unrelated billing policy changed"
+    ],
+    "a": 2,
+    "e": "Correct prompt text does not establish that the action receives its required state. Trace assignment, scope and binding.",
+    "domain": "agents",
+    "task": "3.1"
+  },
+  {
+    "q": "A user reports an incorrect handoff at a precise time. Which record can show the sequence leading to it?",
+    "o": [
+      "Session trace",
+      "Cohort comparison",
+      "Usage volume",
+      "Task completion rate"
+    ],
+    "a": 0,
+    "e": "Session trace. Inspect the sequence of reasoning steps, routing, action calls and outcomes in a particular conversation. Protect trace contents and limit access.",
+    "domain": "governance",
+    "task": "5.1"
+  },
+  {
+    "q": "Approval is mandatory whenever the claim exceeds a limit. Which part of the design should enforce that branch?",
+    "o": [
+      "State variable",
+      "Natural-language instructions",
+      "Canvas and Script views",
+      "Deterministic logic"
+    ],
+    "a": 3,
+    "e": "Deterministic logic. Use explicit conditions, ordered steps and transitions for mandatory checks. Verify critical invariants in the action as well.",
+    "domain": "agents",
+    "task": "3.1"
+  },
+  {
+    "q": "An organization wants an assistant to answer dealer support requests through an external service channel. Which type fits?",
+    "o": [
+      "Human escalation",
+      "Service Agent",
+      "Agent API",
+      "Session lifecycle"
+    ],
+    "a": 1,
+    "e": "Service Agent. Choose a service agent for supported external customer and partner channels. Design verification, escalation and the agent user’s scope.",
+    "domain": "agents",
+    "task": "3.4"
+  },
+  {
+    "q": "Which component should express preferred wording and conversational clarification guidance?",
+    "o": [
+      "Canvas and Script views",
+      "Agent action",
+      "State variable",
+      "Natural-language instructions"
+    ],
+    "a": 3,
+    "e": "Natural-language instructions. Guide reasoning about variable input, clarification and language. Use precise boundaries and examples for the assigned job.",
+    "domain": "agents",
+    "task": "3.1"
+  },
+  {
+    "q": "Which element lets a later scripted step reuse the confirmed claim identifier?",
+    "o": [
+      "Canvas and Script views",
+      "Subagent scope",
+      "Natural-language instructions",
+      "State variable"
+    ],
+    "a": 3,
+    "e": "State variable. Store typed state such as a verified dealer ID or approval result for use by later logic. Keep trusted facts separate from unverified user text.",
+    "domain": "agents",
+    "task": "3.1"
+  },
+  {
+    "q": "Which process lets a team compare a candidate instruction on known records and make only the reviewed version available?",
+    "o": [
+      "Flow-based grounding",
+      "Record grounding",
+      "Related-list grounding",
+      "Version preview and activation"
+    ],
+    "a": 3,
+    "e": "Version preview and activation. Inspect the resolved prompt and generated output on representative records, then activate the tested version for execution. Keep a known version for recovery.",
+    "domain": "prompt",
+    "task": "1.2"
+  },
+  {
+    "q": "The agent must pass the stored claim number rather than a new value inferred from conversation. Which mechanism can reference it?",
+    "o": [
+      "Action filter",
+      "Custom action",
+      "Standard action",
+      "Template expression"
+    ],
+    "a": 3,
+    "e": "Template expression. Reference or evaluate variables in scripted conditions, instructions and inputs. Check the expression against missing and unexpected values.",
+    "domain": "agents",
+    "task": "3.2"
+  },
+  {
+    "q": "A small pilot shows worse completion than a broad launch with different case types. What comparison would make the rates interpretable?",
+    "o": [
+      "Grounded response quality",
+      "Cohort comparison",
+      "Usage volume",
+      "Task completion rate"
+    ],
+    "a": 1,
+    "e": "Cohort comparison. Compare equivalent channels, task types, versions and time windows. Retain sample sizes so a changing traffic mix cannot hide a local regression.",
+    "domain": "governance",
+    "task": "5.1"
+  },
+  {
+    "q": "A service experience uses supported credential-based user verification and the site user context. Whose record access should be checked?",
+    "o": [
+      "Dedicated agent user",
+      "Channel connection and routing",
+      "Logged-in user",
+      "Verified customer record filter"
+    ],
+    "a": 2,
+    "e": "Logged-in user. An Employee Agent generally runs with the signed-in employee’s permissions. Supported credential-based verification on Experience Cloud can also make the site user the execution identity.",
+    "domain": "agents",
+    "task": "3.3"
+  },
+  {
+    "q": "A public Service Agent sees the contact name from a messaging session. Which condition must hold before returning a private claim?",
+    "o": [
+      "The agent has successfully answered a public FAQ",
+      "The claim was the most recently viewed record",
+      "A trusted verification result matches the record owner and the action has permission",
+      "The visitor types the same name twice"
+    ],
+    "a": 2,
+    "e": "A contextual name alone is insufficient to identify and authorize the customer. Enforce verified ownership and runtime permissions.",
+    "domain": "agents",
+    "task": "3.3"
+  },
+  {
+    "q": "The template references a custom field that only exists in sandbox. Which check should catch it before deployment?",
+    "o": [
+      "Metadata dependency inventory",
+      "Target smoke test",
+      "Version activation",
+      "Target-org configuration"
+    ],
+    "a": 0,
+    "e": "Metadata dependency inventory. List referenced actions, templates, flows and schema before packaging a release. Include target-specific configuration that must be established separately.",
+    "domain": "release",
+    "task": "4.2"
+  },
+  {
+    "q": "A new model fails a regional compliance review while another from the same provider is approved. What should the admin restrict?",
+    "o": [
+      "Provider-level control",
+      "Model-specific restriction",
+      "Configured prompt masking",
+      "Provider zero data retention"
+    ],
+    "a": 1,
+    "e": "Model-specific restriction. Disallow a particular model while preserving approved alternatives, then test dependent templates and agents.",
+    "domain": "prompt",
+    "task": "1.3"
+  },
+  {
+    "q": "The answer depends on wording in a collection of current warranty policies. How should the author supply evidence?",
+    "o": [
+      "Retrieval grounding",
+      "Flow-based grounding",
+      "Version preview and activation",
+      "Record grounding"
+    ],
+    "a": 0,
+    "e": "Retrieval grounding. Retrieve selected passages from indexed approved content when the answer depends on unstructured knowledge. Check the returned passage, date and source.",
+    "domain": "prompt",
+    "task": "1.2"
+  },
+  {
+    "q": "An answer cites the correct manual but invents a second year of coverage. Which quality dimension should be investigated?",
+    "o": [
+      "Usage volume",
+      "Grounded response quality",
+      "Task completion rate",
+      "Session trace"
+    ],
+    "a": 1,
+    "e": "Grounded response quality. Evaluate faithfulness to the returned evidence and relevance to the user’s request. A valid citation may still refer to the wrong product.",
+    "domain": "governance",
+    "task": "5.1"
+  },
+  {
+    "q": "A date is already stored on the current repair record. What should the template use before attempting to infer it?",
+    "o": [
+      "Version preview and activation",
+      "Retrieval grounding",
+      "Record grounding",
+      "Flow-based grounding"
+    ],
+    "a": 2,
+    "e": "Record grounding. Use a merge field for an authoritative value already present on the target record. Respect field visibility and plan for empty values.",
+    "domain": "prompt",
+    "task": "1.2"
+  },
+  {
+    "q": "An inventory tool returns stock in one call. A logistics partner’s agent negotiates a pickup over several turns. Which pairing fits?",
+    "o": [
+      "A2A for both because both systems use HTTP",
+      "MCP for agent delegation and A2A only for database reads",
+      "Two new agents with no defined task owner",
+      "MCP for tool access and A2A for the delegated agent task"
+    ],
+    "a": 3,
+    "e": "MCP exposes tools and resources. A2A supports interoperable agent task handoffs with an explicit lifecycle.",
+    "domain": "orchestration",
+    "task": "6.1"
+  },
+  {
+    "q": "The source is searchable in its library but the new agent never consults it. Which agent configuration should the admin verify?",
+    "o": [
+      "Source eligibility",
+      "Library assignment",
+      "Evidence inspection",
+      "Source selection"
+    ],
+    "a": 1,
+    "e": "Library assignment. Associate the intended library with the agent’s knowledge capability. A populated library alone does not make every agent use it.",
+    "domain": "data",
+    "task": "2.1"
+  },
+  {
+    "q": "The document never completed processing after a format error. Which stage explains the empty retrieval result?",
+    "o": [
+      "Evidence inspection",
+      "Library assignment",
+      "Ingestion status",
+      "Source selection"
+    ],
+    "a": 2,
+    "e": "Ingestion status. Confirm that source content has been ingested successfully and that updated material has reached the searchable index. Inspect errors and timestamps.",
+    "domain": "data",
+    "task": "2.1"
+  },
+  {
+    "q": "A semantic search finds the correct policy page but its top chunk omits the condition that limits coverage. What change should be tested?",
+    "o": [
+      "Chunk along policy structure so a rule and its exception remain together",
+      "Change every product identifier in the source documents",
+      "Expand model access for all users",
+      "Permit the model to infer all omitted restrictions"
+    ],
+    "a": 0,
+    "e": "The missing evidence lies at the passage boundary. Preserve the relevant context and compare the resulting answers and citations.",
+    "domain": "data",
+    "task": "2.2"
+  },
+  {
+    "q": "A discount action must remain unavailable until approval is recorded. What should the admin configure?",
+    "o": [
+      "Template expression",
+      "Custom action",
+      "Standard action",
+      "Action filter"
+    ],
+    "a": 3,
+    "e": "Action filter. Make a capability available only when explicit conditions on trusted state hold. Reinforce the rule at the operation boundary.",
+    "domain": "agents",
+    "task": "3.2"
+  },
+  {
+    "q": "The answer disputes a current manual. What check separates a retrieval error from a generation error?",
+    "o": [
+      "Source eligibility",
+      "Ingestion status",
+      "Library assignment",
+      "Evidence inspection"
+    ],
+    "a": 3,
+    "e": "Evidence inspection. Examine returned source IDs, passages and revisions for a known request. Distinguish an incorrect retrieval from an unsupported statement introduced during generation.",
+    "domain": "data",
+    "task": "2.1"
+  },
+  {
+    "q": "A partner portal wants a server-side connection to an agent without embedding the Salesforce chat widget. What interface should be evaluated?",
+    "o": [
+      "Service Agent",
+      "Agent API",
+      "Employee Agent",
+      "Human escalation"
+    ],
+    "a": 1,
+    "e": "Agent API. Use the supported headless conversation interface when an external application controls presentation and needs agent reasoning and actions. Validate session and identity requirements.",
+    "domain": "agents",
+    "task": "3.4"
+  },
+  {
+    "q": "The provider contract specifies zero retention. The service owner finds a trace in Salesforce. What should the reviewer conclude?",
+    "o": [
+      "The trace proves the provider retained the full prompt",
+      "The trace has its own Salesforce access and retention controls to inspect",
+      "All trace records may be shared publicly",
+      "The org must disable every approved model"
+    ],
+    "a": 1,
+    "e": "Provider retention and Salesforce-side observability have different boundaries. Review trace access and retention under the organization’s policy.",
+    "domain": "prompt",
+    "task": "1.3"
+  },
+  {
+    "q": "A reviewer evaluates the redaction behavior of a directly called template. Which setting and invocation scope should be verified?",
+    "o": [
+      "Provider-level control",
+      "Provider zero data retention",
+      "Model-specific restriction",
+      "Configured prompt masking"
+    ],
+    "a": 3,
+    "e": "Configured prompt masking. Check supported direct-template use and regional and language settings. Agent invocations have documented masking limitations, so reduce sensitive input at its source.",
+    "domain": "prompt",
+    "task": "1.3"
+  },
+  {
+    "q": "A flow must pass several named inputs to a reusable generative instruction. Which template should the author consider?",
+    "o": [
+      "Field generation template",
+      "Prompt Template Manager permission set",
+      "Prompt Template User permission set",
+      "Flex template"
+    ],
+    "a": 3,
+    "e": "Flex template. Define custom inputs for a reusable generation task that does not fit a specialized template type. Check how the calling flow or action provides each input.",
+    "domain": "prompt",
+    "task": "1.1"
+  },
+  {
+    "q": "The retriever must handle both an exact regulation number and a natural-language description. What approach should be benchmarked?",
+    "o": [
+      "Chunk boundary",
+      "Index refresh",
+      "Retriever configuration",
+      "Hybrid search"
+    ],
+    "a": 3,
+    "e": "Hybrid search. Combine keyword and semantic signals when queries include precise identifiers as well as paraphrases. Compare top results on both categories.",
+    "domain": "data",
+    "task": "2.2"
+  },
+  {
+    "q": "The same user cannot open a record in the UI but an invoked flow reads it. Which execution setting merits review?",
+    "o": [
+      "Dedicated agent user",
+      "Logged-in user",
+      "Channel connection and routing",
+      "Flow execution context"
+    ],
+    "a": 3,
+    "e": "Flow execution context. Inspect the run mode and record and field checks in the invoked automation. A flow can have different effective privileges from its caller.",
+    "domain": "agents",
+    "task": "3.3"
+  },
+  {
+    "q": "One long passage combines unrelated warranties and the assistant mixes their terms. Which content design should be tested?",
+    "o": [
+      "Keyword search",
+      "Index refresh",
+      "Retriever configuration",
+      "Chunk boundary"
+    ],
+    "a": 3,
+    "e": "Chunk boundary. Segment source text so a returned passage contains a coherent rule, conditions and exceptions. Balance specificity with enough context to interpret it.",
+    "domain": "data",
+    "task": "2.2"
+  },
+  {
+    "q": "A warehouse employee asks an internal assistant about permitted CRM work. Which agent type fits?",
+    "o": [
+      "Session lifecycle",
+      "Employee Agent",
+      "Service Agent",
+      "Human escalation"
+    ],
+    "a": 1,
+    "e": "Employee Agent. Choose an internal employee-facing assistant for work carried out in the context of authenticated staff and the records they can access.",
+    "domain": "agents",
+    "task": "3.4"
+  },
+  {
+    "q": "Which agreement should identify who handles a timeout after delegating a task and what result may return?",
+    "o": [
+      "Orchestration contract",
+      "Single-agent design",
+      "Agent-to-Agent (A2A)",
+      "Model Context Protocol (MCP)"
+    ],
+    "a": 0,
+    "e": "Orchestration contract. Specify routing, permissions, approved handoff fields, task identity, completion and failure behavior when multiple agents cooperate.",
+    "domain": "orchestration",
+    "task": "6.1"
+  },
+  {
+    "q": "A new agent answers correctly in preview using a privileged employee account. What additional test is needed before dealer release?",
+    "o": [
+      "Ask the same questions under the intended dealer context and inspect cited records",
+      "Validate only that the agent returns a nonempty string",
+      "Skip source checks because the text is correct",
+      "Grant all dealers broad read access for consistency"
+    ],
+    "a": 0,
+    "e": "The production audience and action context can differ from a preview identity. Recheck source eligibility, permissions and evidence.",
+    "domain": "data",
+    "task": "2.1"
+  },
+  {
+    "q": "Which search method is a strong starting point for exact bulletin numbers?",
+    "o": [
+      "Retriever configuration",
+      "Index refresh",
+      "Chunk boundary",
+      "Keyword search"
+    ],
+    "a": 3,
+    "e": "Keyword search. Use lexical matching for exact identifiers, proper names and uncommon part numbers. Evaluate with the actual punctuation and codes users enter.",
+    "domain": "data",
+    "task": "2.2"
+  },
+  {
+    "q": "A claim requests an exception that has no support in the retrieved policy. Which prompt requirement best meets the business need?",
+    "o": [
+      "Prefer the most generous interpretation of the claim",
+      "Identify the missing evidence and send the exception for human review",
+      "Remove the requirement to cite the governing rule",
+      "Draft an approval using a similar product’s terms"
+    ],
+    "a": 1,
+    "e": "An explicit no-evidence path keeps an unsupported exception from becoming an apparent commitment.",
+    "domain": "prompt",
+    "task": "1.2"
+  },
+  {
+    "q": "Which specialized template should a sales team assess for a seller-authored email introducing a renewal?",
+    "o": [
+      "Prompt Template Manager permission set",
+      "Field generation template",
+      "Flex template",
+      "Sales email template"
+    ],
+    "a": 3,
+    "e": "Sales email template. Use the sales email template type when the intended experience is composing a personalized sales email with relevant CRM context. Review the draft before sending.",
+    "domain": "prompt",
+    "task": "1.1"
+  },
+  {
+    "q": "The owner must decide between a published article collection and a governed set of PDF manuals. What decision comes first?",
+    "o": [
+      "Evidence inspection",
+      "Missing-evidence handling",
+      "Ingestion status",
+      "Source selection"
+    ],
+    "a": 3,
+    "e": "Source selection. Choose a supported library source that matches how approved content is published and maintained, such as Knowledge articles or curated files. Confirm prerequisites and publication status.",
+    "domain": "data",
+    "task": "2.1"
+  },
+  {
+    "q": "A designer can preview a template, but a rep cannot run it. The rep has access to the record and fields. What should the administrator check next?",
+    "o": [
+      "Whether the rep has access to every service case",
+      "The template’s active version and the rep’s execution permission",
+      "The number of passages in a different data library",
+      "Whether the rep can administer every template"
+    ],
+    "a": 1,
+    "e": "Builder access differs from end-user execution. Verify the active template and its execution permission using the rep’s identity.",
+    "domain": "prompt",
+    "task": "1.1"
+  },
+  {
+    "q": "A trace shows the right subagent and action but the retrieved passages belong to a discontinued product. Which change should be investigated first?",
+    "o": [
+      "The wording of the initial greeting",
+      "Source eligibility, metadata filters and index freshness",
+      "Whether the admin has a different display name",
+      "The length of every session in the org"
+    ],
+    "a": 1,
+    "e": "The trace locates the first failure at retrieval. Confirm why superseded product text was eligible before rewriting the response prompt.",
+    "domain": "governance",
+    "task": "5.1"
+  },
+  {
+    "q": "Two replies use different wording for the same eligibility result. Which assessment should judge whether the meaning is acceptable?",
+    "o": [
+      "Testing Center batch suite",
+      "Action expectation",
+      "Response evaluation",
+      "Routing expectation"
+    ],
+    "a": 2,
+    "e": "Response evaluation. Evaluate whether the returned answer satisfies defined relevance, correctness or other quality criteria. Sample and review judgments where language varies.",
+    "domain": "release",
+    "task": "4.1"
+  },
+  {
+    "q": "A trace identifies a reproducible dropped authorization step. Which lasting test artifact should the release owner add?",
+    "o": [
+      "Session trace",
+      "Task completion rate",
+      "Usage volume",
+      "Regression case"
+    ],
+    "a": 3,
+    "e": "Regression case. Turn a confirmed failure into an input, expected route, action and outcome for future runs. Use it to validate the correction and protect adjacent behavior.",
+    "domain": "governance",
+    "task": "5.1"
+  },
+  {
+    "q": "A customer explicitly asks for a representative after unsuccessful self-service. Which part of the service design should be exercised?",
+    "o": [
+      "Service Agent",
+      "Session lifecycle",
+      "Agent API",
+      "Human escalation"
+    ],
+    "a": 3,
+    "e": "Human escalation. Route an unresolved or high-impact service case to a staffed destination with the permitted context. Test the handoff and unavailable queue behavior.",
+    "domain": "agents",
+    "task": "3.4"
+  },
+  {
+    "q": "Two topics both claim responsibility for damaged incoming shipments. Which definitions need clearer boundaries?",
+    "o": [
+      "Topic classification and scope",
+      "Action filter",
+      "Template expression",
+      "Standard action"
+    ],
+    "a": 0,
+    "e": "Topic classification and scope. Specify when a standard or custom topic should be selected and what the agent must do inside it. Test overlapping descriptions using ambiguous utterances.",
+    "domain": "agents",
+    "task": "3.2"
+  },
+  {
+    "q": "One library includes an internal exception memo that dealers should never receive. Which scope should the team revise?",
+    "o": [
+      "Ingestion status",
+      "Library assignment",
+      "Evidence inspection",
+      "Source eligibility"
+    ],
+    "a": 3,
+    "e": "Source eligibility. Limit searchable content to approved, applicable material and apply appropriate access controls. Verify applicability and access as the intended audience.",
+    "domain": "data",
+    "task": "2.1"
+  },
+  {
+    "q": "What should be evaluated when the workflow fails before the intended subagent is ever entered?",
+    "o": [
+      "Testing Center batch suite",
+      "Response evaluation",
+      "Action expectation",
+      "Routing expectation"
+    ],
+    "a": 3,
+    "e": "Routing expectation. Define which scoped topic or subagent should handle an utterance, then compare the selected route. Keep ambiguous and off-topic cases in the suite.",
+    "domain": "release",
+    "task": "4.1"
+  },
+  {
+    "q": "Requests about returns regularly go to the product-recommendation assistant. Which routing boundary needs clarification?",
+    "o": [
+      "Subagent scope",
+      "Natural-language instructions",
+      "Canvas and Script views",
+      "Agent action"
+    ],
+    "a": 0,
+    "e": "Subagent scope. Define a bounded job and the circumstances under which the agent should route a request to it. Scope separates warranty service from unrelated sales work.",
+    "domain": "agents",
+    "task": "3.1"
+  },
+  {
+    "q": "A proposed second planner only wraps a one-step existing action. Which architecture should the team benchmark first?",
+    "o": [
+      "Agent-to-Agent (A2A)",
+      "Model Context Protocol (MCP)",
+      "Orchestration contract",
+      "Single-agent design"
+    ],
+    "a": 3,
+    "e": "Single-agent design. Use one scoped agent and direct actions when one owner, one policy boundary and a small set of deterministic operations suffice.",
+    "domain": "orchestration",
+    "task": "6.1"
+  },
+  {
+    "q": "A public chat can reach a Flow when the dedicated agent account gains a permission set. Which identity’s access changed?",
+    "o": [
+      "Flow execution context",
+      "Dedicated agent user",
+      "Channel connection and routing",
+      "Logged-in user"
+    ],
+    "a": 1,
+    "e": "Dedicated agent user. On an unauthenticated service channel the configured agent user needs minimum necessary object, field and action access. Also scope individual customer requests to their verified records.",
+    "domain": "agents",
+    "task": "3.3"
+  },
+  {
+    "q": "A business must remove an entire model provider from approved choices. What configuration scope fits?",
+    "o": [
+      "Configured prompt masking",
+      "Provider-level control",
+      "Model-specific restriction",
+      "Provider zero data retention"
+    ],
+    "a": 1,
+    "e": "Provider-level control. Disable access to a provider when policy excludes every model from that provider. Check existing references and approved alternatives.",
+    "domain": "prompt",
+    "task": "1.3"
+  },
+  {
+    "q": "A new agent definition is present in production but the channel still uses its prior active revision. Which step should be verified?",
+    "o": [
+      "Version activation",
+      "Target smoke test",
+      "Target-org configuration",
+      "Metadata dependency inventory"
+    ],
+    "a": 0,
+    "e": "Version activation. Confirm the intended deployed agent or prompt version is active where it will be called. Test callers after switching versions.",
+    "domain": "release",
+    "task": "4.2"
+  },
+  {
+    "q": "A messaging incident needs a working transfer to the staffed support queue. What should the administrator test?",
+    "o": [
+      "Dedicated agent user",
+      "Channel connection and routing",
+      "Verified customer record filter",
+      "Logged-in user"
+    ],
+    "a": 1,
+    "e": "Channel connection and routing. Configure the supported connection, audience, deployment and routing for the chosen channel. Test escalation and unavailability where people actually converse.",
+    "domain": "agents",
+    "task": "3.3"
+  },
+  {
+    "q": "The metadata deployment succeeded and dependencies exist. What validates the production behavior before broad rollout?",
+    "o": [
+      "Metadata dependency inventory",
+      "Target smoke test",
+      "Version activation",
+      "Target-org configuration"
+    ],
+    "a": 1,
+    "e": "Target smoke test. Run a representative end-to-end request with the target user and known data. Record routing, action output and response before increasing exposure.",
+    "domain": "release",
+    "task": "4.2"
+  },
+  {
+    "q": "A builder wants a supported out-of-the-box capability with no new business logic. Which action type fits?",
+    "o": [
+      "Custom action",
+      "Topic classification and scope",
+      "Standard action",
+      "Template expression"
+    ],
+    "a": 2,
+    "e": "Standard action. Reuse a supplied capability when its contract already satisfies the job. Verify its permissions, supported objects and outputs.",
+    "domain": "agents",
+    "task": "3.2"
+  },
+  {
+    "q": "A colleague changes a conditional block visually. Where can the developer review the equivalent agent logic?",
+    "o": [
+      "Deterministic logic",
+      "Canvas and Script views",
+      "Natural-language instructions",
+      "State variable"
+    ],
+    "a": 1,
+    "e": "Canvas and Script views. Use the visual and textual views to edit and inspect the same Agent Script definition. Recheck the resolved behavior after changes in either view.",
+    "domain": "agents",
+    "task": "3.1"
+  },
+  {
+    "q": "A manager asks how often a requested replacement claim was successfully filed. Which outcome measure fits?",
+    "o": [
+      "Usage volume",
+      "Regression case",
+      "Grounded response quality",
+      "Task completion rate"
+    ],
+    "a": 3,
+    "e": "Task completion rate. Define success using an observable business outcome. Divide completed eligible tasks by the appropriate eligible attempts, with a consistent window.",
+    "domain": "governance",
+    "task": "5.1"
+  },
+  {
+    "q": "The approved index exists, yet the application queries an obsolete index. Which data-access component should be reconfigured?",
+    "o": [
+      "Retriever configuration",
+      "Chunk boundary",
+      "Keyword search",
+      "Index refresh"
+    ],
+    "a": 0,
+    "e": "Retriever configuration. Configure which index and fields a retriever searches and which filters narrow the passages it returns. Inspect the selected evidence in a test query.",
+    "domain": "data",
+    "task": "2.2"
+  },
+  {
+    "q": "A distinctive phrase from a revised manual cannot be found even by exact lookup. Which processing stage merits inspection?",
+    "o": [
+      "Retriever configuration",
+      "Chunk boundary",
+      "Index refresh",
+      "Semantic search"
+    ],
+    "a": 2,
+    "e": "Index refresh. Reprocess changed source material and check index freshness so a new or corrected passage can be found. A ranking adjustment cannot locate unindexed text.",
+    "domain": "data",
+    "task": "2.2"
+  },
+  {
+    "q": "The service team already owns a vetted flow for issuing a replacement. Which capability can expose that flow to an agent?",
+    "o": [
+      "Action filter",
+      "Custom action",
+      "Topic classification and scope",
+      "Standard action"
+    ],
+    "a": 1,
+    "e": "Custom action. Expose a specific flow, Apex operation or other supported implementation with a clear contract when built-in behavior is insufficient.",
+    "domain": "agents",
+    "task": "3.2"
+  }
+]

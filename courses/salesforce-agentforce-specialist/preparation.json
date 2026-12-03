@@ -1,0 +1,133 @@
+{
+  "label": "Agentforce Specialist",
+  "published": "2026-12-03",
+  "summary": "Prepare for Agentforce Specialist through three worked decisions, offline practice and a timed review.",
+  "introduction": "A bicycle manufacturer wants service representatives and dealers to get accurate warranty answers. Trace a claim from its grounding data through an authorized action, then test the agent and check the production evidence.",
+  "startingPoint": "Try a decision in an unfamiliar domain. Check the worked case, then use its timestamp to investigate the deciding constraint.",
+  "schedule": "Salesforce allows 105 minutes for 60 scored multiple-choice questions and may include up to five additional unscored items. Each practice paper uses 60 original single-answer questions in 105 minutes. All practice questions count toward the raw result. Salesforce lists a 72% passing score.",
+  "resources": "The publisher’s complete English caption track contains 2,059 timed passages in the 2:08:20 recording. The chapter index runs through the closing practice session. Each skill exercise links to its spoken explanation. Cases, lab data and assessment questions are original.",
+  "review": "Group missed items by objective. Rework the decision under a changed constraint before attempting the second paper.",
+  "practiceIntro": "Work through these Agentforce Specialist scenarios, then change one assumption and check whether your decision still holds.",
+  "steps": [
+    {
+      "module": "evaluate-retrieved-passages",
+      "title": "Evaluate chunks, indexes and retrievers",
+      "body": "Test an exact part code and a paraphrased question against current approved documents. Inspect the returned evidence."
+    },
+    {
+      "module": "verify-channel-and-action-access",
+      "title": "Verify channel identity and action access",
+      "body": "Identify the running principal and trace the customer restriction into the action that reads the record."
+    },
+    {
+      "module": "interpret-session-evidence",
+      "title": "Interpret agent traces and outcome metrics",
+      "body": "Trace a failed user goal, find the earliest wrong decision and rerun a matching test after the fix."
+    }
+  ],
+  "cases": [
+    {
+      "module": "evaluate-retrieved-passages",
+      "topic": "Evaluate chunks, indexes and retrievers",
+      "question": "A policy search finds the correct page but the returned passage ends before the eligibility exception. What change should the team test first?",
+      "options": [
+        "Increase the agent’s write permissions",
+        "Keep the rule and its exception together when chunking",
+        "Deploy another service agent"
+      ],
+      "answer": 1,
+      "reason": "The source exists and is being found. A boundary that preserves the exception gives the generator the evidence needed to answer accurately.",
+      "variant": "If the passage is absent from the index, inspect ingestion and index freshness first.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "verify-channel-and-action-access",
+      "topic": "Verify channel identity and action access",
+      "question": "An unauthenticated service channel uses a dedicated agent user with read access to many claims. What should the action use to select a dealer’s claims?",
+      "options": [
+        "The verified dealer identity checked against the claim owner",
+        "A dealer name typed into chat",
+        "The latest claim in the org"
+      ],
+      "answer": 0,
+      "reason": "The agent user’s broad visibility makes ownership checks essential. Derive the filter from verified context and enforce it in the action.",
+      "variant": "If the channel instead uses credential-based site verification, inspect the logged-in user’s access and the flow execution mode.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "interpret-session-evidence",
+      "topic": "Interpret agent traces and outcome metrics",
+      "question": "Completed conversations rose while successful warranty lookups fell. Which evidence can pinpoint why?",
+      "options": [
+        "The number of agents in the org",
+        "The length of every greeting",
+        "Failed session traces joined to the lookup outcome"
+      ],
+      "answer": 2,
+      "reason": "Follow the chosen subagent, action inputs, retrieved context and result for sessions where the requested lookup failed.",
+      "variant": "Compare against successful sessions from the same channel and agent version.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-03",
+    "reviewed": "2026-12-03",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "Agentforce Specialist exam format and domain weights",
+    "summary": "Salesforce allows 105 minutes for 60 scored multiple-choice questions and may include up to five additional unscored items. Each practice paper uses 60 original single-answer questions in 105 minutes. All practice questions count toward the raw result. Salesforce lists a 72% passing score.",
+    "heading": "Apply the Agentforce Specialist objectives",
+    "intro": "A bicycle manufacturer wants service representatives and dealers to get accurate warranty answers. Trace a claim from its grounding data through an authorized action, then test the agent and check the production evidence.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is a Agentforce Specialist practice exam?",
+        "answer": "Salesforce allows 105 minutes for 60 scored multiple-choice questions and may include up to five additional unscored items. Each practice paper uses 60 original single-answer questions in 105 minutes. All practice questions count toward the raw result. Salesforce lists a 72% passing score.",
+        "sourceLabel": "Salesforce exam guide",
+        "url": "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the Agentforce Specialist domains weighted?",
+        "answer": "Salesforce assigns the following weights to the six domains. Prompt engineering 20%, Data 360 fundamentals 20%, AI agents 35%, Testing, deployment, and maintenance 10%, Governance and observability 10%, Multi-agent orchestration 5%. Each local paper allocates 12, 12, 21, 6, 6, 3 scored questions across these domains in that order.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
+      }
+    ],
+    "steps": [
+      {
+        "module": "evaluate-retrieved-passages",
+        "heading": "Evaluate chunks, indexes and retrievers",
+        "body": "Test an exact part code and a paraphrased question against current approved documents. Inspect the returned evidence."
+      },
+      {
+        "module": "verify-channel-and-action-access",
+        "heading": "Verify channel identity and action access",
+        "body": "Identify the running principal and trace the customer restriction into the action that reads the record."
+      },
+      {
+        "module": "interpret-session-evidence",
+        "heading": "Interpret agent traces and outcome metrics",
+        "body": "Trace a failed user goal, find the earliest wrong decision and rerun a matching test after the fix."
+      }
+    ],
+    "worked": {
+      "title": "Evaluate chunks, indexes and retrievers",
+      "prompt": "A policy search finds the correct page but the returned passage ends before the eligibility exception. What change should the team test first?",
+      "answer": "The source exists and is being found. A boundary that preserves the exception gives the generator the evidence needed to answer accurately."
+    }
+  }
+}

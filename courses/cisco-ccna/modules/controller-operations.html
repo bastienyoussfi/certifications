@@ -1,0 +1,20 @@
+<h2 id="task-6-2">Compare distributed and controller-based networks</h2>
+<p>The SDN lecture compares centralized coordination with traditional distributed control-plane decisions.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A campus operator enters a policy once in a dashboard and the system distributes configurations to selected switches. Do packets now pass through the dashboard?</p>
+<details><summary>Check your reasoning</summary><p>The controller coordinates policy and programs devices. Forwarding still occurs in the data plane. Compare this with distributed operation where each router makes control decisions using its own process and peer information.</p></details>
+<p><a href="https://www.youtube.com/watch?v=7HhWCeXDTpA&amp;t=91s">Jeremy’s IT Lab · 1:31</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/122">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Controller-based policy</dt><dd>A central policy interface can express intent and coordinate changes across managed devices.</dd>
+<dt>Distributed control</dt><dd>Each device can exchange routing information and compute its own forwarding state.</dd>
+<dt>Data-plane forwarding</dt><dd>Switch or router forwarding hardware processes packets using installed state.</dd>
+<dt>Management telemetry</dt><dd>Operational data flows from devices to management systems for observation and validation.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-6-2-1">Trace how one policy reaches several switches under each model, and identify what role an operator still has in testing the result.</li>
+<li id="skill-6-2-2">Separate device telemetry, control decisions and local packet forwarding when the controller’s management connection fails.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/modern-network-design">Separate centralized decisions from packet forwarding</a></p>

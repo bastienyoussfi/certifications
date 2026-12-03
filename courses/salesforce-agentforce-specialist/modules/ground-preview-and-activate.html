@@ -1,0 +1,23 @@
+<h2 id="task-1-2">Ground, preview and activate a prompt</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A template drafts a warranty reply from a claim number. It invents a delivery date and repeats an obsolete returns policy. The claim object has a delivery field and the current policy is in a maintained library. How should the author fix the evidence?</p>
+<details><summary>Check your reasoning</summary><p>Insert the permitted record value for the delivery date. Retrieve a relevant passage from the current policy library and tell the model to cite it when answering coverage questions. Give the template an explicit fallback for a missing date or absent passage. In preview, inspect the resolved prompt as well as the generated reply for known test records.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=680s">Watch the source lesson at 11:20</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Record grounding</dt><dd>Use a merge field for an authoritative value already present on the target record. Respect field visibility and plan for empty values.</dd>
+<dt>Related-list grounding</dt><dd>Bring in relevant child records associated with the parent, with appropriate access, filtering and limits.</dd>
+<dt>Flow-based grounding</dt><dd>Use a template-triggered prompt flow for approved retrieval or business logic when simple merge fields are insufficient. Return a concise, authorized result.</dd>
+<dt>Retrieval grounding</dt><dd>Retrieve selected passages from indexed approved content when the answer depends on unstructured knowledge. Check the returned passage, date and source.</dd>
+<dt>Version preview and activation</dt><dd>Inspect the resolved prompt and generated output on representative records, then activate the tested version for execution. Keep a known version for recovery.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Save a new version, test a claim with a date, one without, and two conflicting policy editions. Check content and access as the intended user. Activate the tested version and exercise the real field or action that invokes it.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-2-1">For one claim reply, source the serial number from its record, visits from related records, a calculated exception from a flow and policy text from a retriever. Explain why each source fits. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=680s">Watch 11:20</a></li>
+<li id="skill-1-2-2">Build a draft version with expected inputs, inspect the resolved prompt and output in preview, activate it, then repeat the call through the end-user interface. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=796s">Watch 13:16</a></li>
+<li id="skill-1-2-3">Rewrite “handle the claim” as an instruction with an audience, evidence, output format and missing-data behavior. Compare results on a known claim and an incomplete claim. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=916s">Watch 15:16</a></li>
+</ol>
+<p><a href="https://help.salesforce.com/s/articleView?id=005298924&amp;language=en_US&amp;type=1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-power-platform-fundamentals/modules/model-dataverse-records">Model records and relationships in Dataverse</a></p>

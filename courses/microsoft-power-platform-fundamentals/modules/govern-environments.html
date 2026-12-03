@@ -1,0 +1,26 @@
+<h2 id="task-2-2">Govern data and promote a solution</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A purchasing flow works in development but fails after deployment. The owner asks for an administrator role and permission to use a personal email connector. What should the release owner inspect first?</p>
+<details><summary>Check your reasoning</summary><p>Inspect the target environment, solution dependencies, connection reference, connection identity and data policies. Correct the specific missing connection or permission. Keep organizational and personal data apart wherever policy requires. Use separate development, test and production environments to rehearse deployment.</p></details>
+<p><a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=760s">Watch the source lesson at 12:40</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Environment</dt><dd>Use the proper environment boundary for development, test or production resources and associated data.</dd>
+<dt>Dataverse security role</dt><dd>Grant table privileges and appropriate access depth. Sharing an app and authorizing its records are separate operations.</dd>
+<dt>Connector data policy</dt><dd>Group connectors and restrict incompatible combinations or blocked connectors to reduce unintended data movement.</dd>
+<dt>Power Platform pipelines</dt><dd>Deploy solution components along configured stages with checks and target-specific bindings.</dd>
+<dt>Monitoring and analytics</dt><dd>Inspect usage, errors, service health and run history to distinguish reliability problems from low adoption.</dd>
+<dt>Accessible design review</dt><dd>Test keyboard navigation, control names, contrast and focus with the intended interface and users.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Two flows use the same schema with different connection references. One fails only in production. Read its run history, compare its target binding and test with the real service identity. Passing a development run says little about a production identity’s access.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-2-1">Assign separate environments to development, test and production and identify what should move between them. <a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=760s">Watch 12:40</a></li>
+<li id="skill-2-2-2">Test the solution as its real user and check app sharing, Dataverse roles and record access. <a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=788s">Watch 13:08</a></li>
+<li id="skill-2-2-3">Classify connectors for data policy, keep unnecessary personal data out of the workflow, and test keyboard and screen-reader access. <a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=852s">Watch 14:12</a></li>
+<li id="skill-2-2-4">Distinguish adoption analytics from individual run failures and locate evidence for each. <a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=928s">Watch 15:28</a></li>
+<li id="skill-2-2-5">Trace a solution through pipeline stages, checking connection references and environment variables after deployment. <a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=939s">Watch 15:39</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900#describe-microsoft-power-platform-administration-and-governance">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-power-bi-data-analyst-associate/modules/publish-and-refresh">Distribute the report and refresh its model under the correct identity</a></p>

@@ -1,0 +1,26 @@
+<h2 id="task-1-4">Choose evidence for a connectivity incident</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An application owner reports that calls from one depot failed for six minutes overnight. A test succeeds now. Which evidence could explain the earlier incident?</p>
+<details><summary>Check your reasoning</summary><p>Compare Connection Monitor measurements for the source, destination and port with gateway metrics and configuration changes over the same period. A current point test establishes present behavior only. Azure Monitor network insights helps correlate health and topology across resources. Enable required diagnostics ahead of time and check the collection window.</p></details>
+<p><a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=2229s">Watch the source lesson at 37:09</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Connection Monitor</dt><dd>Collect repeated connectivity measurements between defined endpoints. Compare success rate and latency by time and test group.</dd>
+<dt>Connection troubleshoot</dt><dd>Run a point-in-time reachability diagnostic for a specified source, destination and port. Interpret it with routing and security evidence.</dd>
+<dt>DDoS protection telemetry</dt><dd>Check protection scope, applicable public IP metrics and mitigation evidence to investigate a suspected traffic flood and its effect on availability.</dd>
+<dt>Defender for Cloud posture evidence</dt><dd>Use Secure Score recommendations, exposure relationships and Cloud Security Explorer to prioritize corrective work on owned resources. Confirm the affected resource and the proposed control.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>For public endpoints under DDoS protection, inspect protection state, attack metrics and mitigation reports for the affected resource and interval. Defender for Cloud recommendations and security graph relationships help prioritize exposure remediation. They serve a different question from whether a particular connection succeeded last night.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-4-1">Select the Network Watcher region and the resource, diagnostic data and time window needed for an incident. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=2229s">Watch 37:09</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=2279s">Continue at 37:59</a></li>
+<li id="skill-1-4-2">Define two endpoints, transport port and baseline for a recurring Connection Monitor test. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=2247s">Watch 37:27</a></li>
+<li id="skill-1-4-3">Find a network dependency in Azure Monitor Insights and identify a metric for confirming its health. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=2286s">Watch 38:06</a></li>
+<li id="skill-1-4-4">Choose a DDoS protection scope for public workloads and an alert that would detect mitigation activity. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=2372s">Watch 39:32</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=2410s">Continue at 40:10</a></li>
+<li id="skill-1-4-5">Prioritize one Defender for Cloud recommendation by its affected resources and contribution to posture. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=2464s">Watch 41:04</a></li>
+<li id="skill-1-4-6">In Defender for Cloud attack path analysis, compare two identified exposures by asset sensitivity and identify the recommended control that breaks each path. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=2491s">Watch 41:31</a></li>
+<li id="skill-1-4-7">In Cloud Security Explorer, describe a query that finds internet-exposed VMs connected to sensitive resources. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=2505s">Watch 41:45</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700#monitor-networks">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/monitoring-signals">Choose a signal and route an alert</a></p>

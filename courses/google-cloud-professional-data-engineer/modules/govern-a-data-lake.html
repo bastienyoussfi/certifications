@@ -1,0 +1,23 @@
+<h2 id="task-3-3">Keep lake files discoverable and access consistent</h2>
+<p>Separate the bytes, their table metadata and the identity allowed to read them. A table policy protects reads through that table. Independent permission to read raw objects is a second path with its own rules. Test both with a representative reader before publishing.</p>
+<h3>In the recording</h3>
+<p>Put open files in a lake and expose them to BigQuery and other engines with a governed lakehouse table.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Two teams need to query the same Parquet files. One has been granted access through a governed external table. The other can also list the raw bucket. What should the owner check?</p>
+<details><summary>Check your reasoning</summary><p>Inventory both access paths. Publish a catalog entry with schema and partition layout, grant the table’s connection the required storage access and review direct bucket grants. Inspect scan bytes and file counts to identify expensive layouts.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FDkIgFUi1y8&amp;t=5967s">Cert Espresso · 1:39:27</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Catalog metadata</dt><dd>Publish schema, ownership, partitions and discovery information so consumers can locate and interpret files.</dd>
+<dt>Governed external table</dt><dd>A BigLake table can delegate access to underlying files through a connection and expose table-level governance to readers.</dd>
+<dt>Partition pruning</dt><dd>Filter on the partition key and check scanned data to confirm that irrelevant partitions are skipped.</dd>
+<dt>Compaction</dt><dd>Rewrite many tiny files into fewer appropriately sized files to reduce listing and per-file overhead.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-3-1">Record discovery, storage permissions and cost controls for one lake table.</li>
+<li id="skill-3-3-2">Run a bounded read of a partition and check the schema.</li>
+<li id="skill-3-3-3">Track file counts, scan bytes and errors as data accumulates.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-data-practitioner/modules/select-stores-and-formats">Match data format, extraction method and serving store</a></p>

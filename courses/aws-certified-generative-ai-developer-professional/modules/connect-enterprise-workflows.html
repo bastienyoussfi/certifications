@@ -1,0 +1,26 @@
+<h2 id="task-2-3">Carry a user&#x27;s authority through the workflow</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A sales portal in one account calls a knowledge service in another. Every salesperson gets the same result because retrieval runs as the shared application role. How should the team enforce account and document boundaries?</p>
+<details><summary>Check your reasoning</summary><p>Authenticate the caller at the entry point, pass an authorized identity context and constrain the downstream role and retrieval filter. Derive department membership from trusted claims. Keep the model endpoint, data plane and diagnostic destinations inside the permitted geography.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=12937s">Watch the source lesson at 3:35:37</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Use an event adapter</dt><dd>Bridge a legacy producer with a queue or event bus and a small adapter. Persist correlation IDs and make delivery retries safe.</dd>
+<dt>Propagate the authorized caller</dt><dd>Carry trusted claims into downstream access decisions. The agent execution role grants service access while the caller determines eligible records.</dd>
+<dt>Constrain region and destination</dt><dd>Check permitted regions for model invocation, storage, backups, logs and any cross-region inference profiles.</dd>
+<dt>Gate releases in CI/CD</dt><dd>Evaluate versioned configuration, prompts and models against agreed policy and quality thresholds before promotion.</dd>
+</dl>
+<h3>Trace one caller</h3>
+<p>A seller in team East asks for quote Q7. The application&#x27;s role can reach the store but the seller&#x27;s trusted scope allows only East. Filter on that scope before retrieval, then log the decision and source ID. If the quote changes teams, invalidate affected cached answers.</p>
+<h3>Apply it on AWS</h3>
+<p>An EventBridge rule and SQS queue can decouple a CRM change from enrichment. Record the source event ID to deduplicate delivery. In a cross-account design, the assumed role establishes service access; use trusted end-user scope to enforce document authorization before the model sees the results.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-3-1">Translate a legacy event into a queued enrichment request with a stable ID. A retry should leave the business transaction intact. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=12937s">Watch 3:35:37</a></li>
+<li id="skill-2-3-2">Add a suggested summary to the existing case screen with its evidence and a human acceptance action. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=13025s">Watch 3:37:05</a></li>
+<li id="skill-2-3-3">Carry trusted user context from the front end to the downstream account. Verify a reader cannot inherit the service role&#x27;s wider document access. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=13280s">Watch 3:41:20</a></li>
+<li id="skill-2-3-4">Trace model routes, logs and backups against allowed jurisdictions. Test the failover route separately. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=13596s">Watch 3:46:36</a></li>
+<li id="skill-2-3-5">Gate prompt and model versions with evaluation results and approval. Put identity, quotas and audit events at the enterprise API boundary. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=13887s">Watch 3:51:27</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain2.html">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-ai-practitioner/modules/protecting-ai-data">Protect the data path and validate model outputs</a></p>

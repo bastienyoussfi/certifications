@@ -1,0 +1,20 @@
+<h2 id="task-1-9">Distinguish IPv6 address scopes and delivery</h2>
+<p>The address-types lesson introduces anycast as delivery to one member of a set sharing the address.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Two DNS servers advertise the same IPv6 service address from different sites. A client reaches just one server along the best route. Which delivery model is this?</p>
+<details><summary>Check your reasoning</summary><p>Anycast assigns one address to multiple interfaces. Routing selects a destination instance. Multicast sends to members of a group and has different addressing and forwarding behavior.</p></details>
+<p><a href="https://www.youtube.com/watch?v=BrTMMOXFhDU&amp;t=1457s">Jeremy’s IT Lab · 24:17</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/64">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Anycast</dt><dd>Several interfaces share an address and routing delivers to a topologically preferred instance.</dd>
+<dt>Link-local unicast</dt><dd>Addresses in fe80::/10 serve the local link, including neighbor and router communication.</dd>
+<dt>Multicast</dt><dd>IPv6 group delivery uses ff00::/8. Membership and scope determine eligible receivers.</dd>
+<dt>Unique local unicast</dt><dd>The fc00::/7 allocation includes locally generated fd00::/8 prefixes for internal addressing.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-9-1">Classify a global unicast, unique-local, link-local and link-local multicast address; compare their scopes.</li>
+<li id="skill-1-9-2">Explain why an anycast destination can change with routing. For modified EUI-64 insert fffe into a 48-bit MAC and invert the universal/local bit in the first byte.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=2">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/choose-a-next-hop">Read the most specific matching route before comparing metrics</a></p>

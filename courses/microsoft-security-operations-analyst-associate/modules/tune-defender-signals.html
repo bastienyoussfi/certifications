@@ -1,0 +1,25 @@
+<h2 id="task-1-1">Tune Defender alerts and collect the right evidence</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Every morning a signed maintenance process on the depot’s kiosk group triggers an alert. The on-call mailbox also receives a message. The team asks you to stop waking people up. Which observation changes what you should configure?</p>
+<details><summary>Check your reasoning</summary><p>Look up the alert and its incident first. If the underlying behavior needs investigation but the recipient or urgency is wrong, change notification routing. If the behavior is verified as expected in a narrow scope, evaluate an alert tuning rule. Inspect events outside that scope before activating it. Keep the owner, justification and review date.</p></details>
+<p><a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=223s">Watch the source lesson at 3:43</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Notification settings</dt><dd>Select the recipients, event types and severity that generate email. The underlying alerts and incidents remain available for investigation.</dd>
+<dt>Alert tuning</dt><dd>Constrain a known benign pattern using the relevant entities and conditions. Confirm the change does not hide unrelated activity.</dd>
+<dt>Advanced feature settings</dt><dd>Enable a supported Defender for Endpoint capability after checking device onboarding, prerequisites and effective policy.</dd>
+<dt>Indicators</dt><dd>Represent a specific known entity such as a file hash with scope, action and expiry. Validate support on the target platform.</dd>
+<dt>Custom data collection</dt><dd>Configure a filtered collection rule, target supported devices through tags and verify events in the connected Sentinel workspace. Use the smallest source population needed to answer the question.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Test three records against the proposed condition: the maintenance identity on a kiosk, a different identity on the same kiosk, and the same executable on an office laptop. Only the first should match. If the default event stream omits the needed behavior, define a narrow custom data collection rule for the pilot device tags and examine the resulting custom events in the connected Sentinel workspace before tuning.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-1-1">A closed incident generates follow-up email. Find which subscription sent it. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=223s">Watch 3:43</a> · <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=253s">Continue at 4:13</a><details><summary>Check your answer</summary><p>Inspect incident, action and threat analytics notification settings independently. Match the event type, severity and device-group scope to the intended recipients.</p></details></li>
+<li id="skill-1-1-2">A known payroll tool triggers the same alert on a managed device group. Reduce noise while retaining evidence. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=318s">Watch 5:18</a> · <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=418s">Continue at 6:58</a><details><summary>Check your answer</summary><p>Start with a narrowly scoped tuning condition, review matched examples and expiry, and confirm unrelated devices still alert. Incident correlation groups related alerts for review.</p></details></li>
+<li id="skill-1-1-3">A licensed endpoint feature is enabled but a lab device produces no data. List prerequisites to check. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=557s">Watch 9:17</a><details><summary>Check your answer</summary><p>Verify supported platform, onboarding, device health, feature settings and assigned scope before changing unrelated rules.</p></details></li>
+<li id="skill-1-1-4">Choose how to handle a confirmed unwanted file on managed devices. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=601s">Watch 10:01</a><details><summary>Check your answer</summary><p>Use an appropriate scoped indicator with a supported response, justification and expiry. Validate device policy and record the result in Action center.</p></details></li>
+<li id="skill-1-1-5">A pilot requires extra endpoint telemetry beyond the defaults. Define a custom data collection rule. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=674s">Watch 11:14</a><details><summary>Check your answer</summary><p>Narrow its filters and target devices by tag. Confirm prerequisites and the connected Sentinel workspace, then check the custom destination table for a known event.</p></details></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200#configure-automation-for-microsoft-defender-xdr-and-microsoft-sentinel">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-security-compliance-and-identity-fundamentals/modules/correlate-defender-signals">Correlate signals across Microsoft Defender services</a></p>

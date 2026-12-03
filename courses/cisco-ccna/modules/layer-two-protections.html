@@ -1,0 +1,20 @@
+<h2 id="task-5-7">Validate Layer 2 security controls</h2>
+<p>The ARP inspection lesson examines a static server without a DHCP snooping binding.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An access port serves DHCP clients. After enabling Dynamic ARP Inspection, a statically addressed printer fails while leased clients still work. What evidence should the operator inspect?</p>
+<details><summary>Check your reasoning</summary><p>Check VLAN scope, trusted interfaces and the DHCP snooping binding table. A static printer may need an authorized ARP ACL or supported static mapping. Preserve validation for other clients.</p></details>
+<p><a href="https://www.youtube.com/watch?v=HwbTKaIvL6s&amp;t=1172s">Jeremy’s IT Lab · 19:32</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/102">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>DHCP snooping</dt><dd>Filters DHCP server messages on untrusted ports and can build IP-to-MAC bindings from valid leases.</dd>
+<dt>Dynamic ARP Inspection</dt><dd>Validates ARP on untrusted interfaces using bindings or approved static information.</dd>
+<dt>Port security</dt><dd>Restricts the number or identity of source MAC addresses accepted on a switchport.</dd>
+<dt>Trusted DHCP uplink</dt><dd>A port toward the authorized server or relay may need to admit server messages under the trust design.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-7-1">Mark trusted server-facing and untrusted client-facing ports, then inspect snooping bindings and DAI validation for a static host.</li>
+<li id="skill-5-7-2">Specify an allowed MAC count and violation behavior for a phone plus PC. Compare port security, snooping and ARP inspection by the evidence each uses.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/enforce-a-zone-policy">Write an access policy that can be verified from each zone</a></p>

@@ -1,0 +1,44 @@
+[
+  {
+    "q": "What selects between a matching installed /16 and /24?",
+    "o": [
+      "Longest prefix",
+      "Lower OSPF cost",
+      "No matching route",
+      "Equal-cost multipath",
+      "Lower administrative distance"
+    ],
+    "a": 0,
+    "e": "Longest prefix. Among matching installed routes the one with the greatest prefix length is the most specific.",
+    "domain": "connectivity",
+    "task": "3.2"
+  },
+  {
+    "q": "Static AD 1 and OSPF AD 110 offer the same /24. What criterion favors static?",
+    "o": [
+      "Lower OSPF cost",
+      "Equal-cost multipath",
+      "Lower administrative distance",
+      "Longest prefix",
+      "No matching route"
+    ],
+    "a": 2,
+    "e": "Lower administrative distance. For the same prefix, the router normally prefers the candidate with the lower administrative distance across sources.",
+    "domain": "connectivity",
+    "task": "3.2"
+  },
+  {
+    "q": "Two intra-area OSPF paths to the same prefix have costs 14 and 22. What breaks the tie?",
+    "o": [
+      "No matching route",
+      "Longest prefix",
+      "Lower administrative distance",
+      "Lower OSPF cost",
+      "Equal-cost multipath"
+    ],
+    "a": 3,
+    "e": "Lower OSPF cost. Within OSPF, compare eligible routes of the same type by accumulated cost.",
+    "domain": "connectivity",
+    "task": "3.2"
+  }
+]

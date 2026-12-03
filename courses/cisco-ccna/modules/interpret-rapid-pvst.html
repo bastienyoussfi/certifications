@@ -1,0 +1,27 @@
+<h2 id="task-2-5">Interpret spanning tree and edge protections</h2>
+<p>The root guard lesson shows how a superior BPDU can change the intended traffic path.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A downstream switch should never become root for VLAN 20. Its uplink starts advertising a superior bridge ID. Which protection should the upstream designated port use?</p>
+<details><summary>Check your reasoning</summary><p>Root guard puts the affected spanning-tree instance into a root-inconsistent state on receipt of a superior BPDU. Check the planned root, bridge ID and port roles for that VLAN before restoring the intended topology.</p></details>
+<p><a href="https://www.youtube.com/watch?v=2XE_PgkvSic&amp;t=467s">Jeremy’s IT Lab · 7:47</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/41">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Root guard</dt><dd>Prevents a designated port from becoming the root port in response to superior BPDUs.</dd>
+<dt>BPDU guard</dt><dd>An edge port receiving a BPDU can be error-disabled to protect the edge assumption.</dd>
+<dt>Loop guard</dt><dd>Prevents an expected BPDU-receiving port from becoming designated merely because BPDUs cease.</dd>
+<dt>Root port</dt><dd>The nonroot bridge selects its best path toward the root for each spanning-tree instance.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-5-1">Elect primary and secondary roots from bridge IDs for one VLAN. Mark root, designated and alternate ports; compare discarding, learning and forwarding states.</li>
+<li id="skill-2-5-2">Distinguish PortFast’s immediate edge forwarding, BPDU guard’s edge protection, root guard’s superior-BPDU response and loop guard’s lost-BPDU response. BPDU filtering can suppress the very information STP needs, so explain the loop risk.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=2">Official objectives for this lesson</a></p>
+<h3>Read roles for one VLAN</h3>
+<p>In a stable Rapid PVST+ instance, a nonroot switch reports these port roles and states.</p>
+<pre><code>Interface     Role   State
+Gi1/0/23      Root   FWD
+Gi1/0/24      Altn   BLK
+Gi1/0/7       Desg   FWD</code></pre>
+<p>Gi1/0/23 is the selected path to the root. The alternate path is discarding user traffic and can be reconsidered if the root port fails. Inspect the same VLAN on both neighbors before assuming a physical fault.</p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/carry-vlans-on-a-trunk">Trace a tagged VLAN across two switches</a></p>

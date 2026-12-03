@@ -1,0 +1,46 @@
+<h2 id="task-3-2">Select the longest matching route</h2>
+<p>The routing fundamentals lesson compares matching entries and selects the most specific prefix for the packet.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A packet goes to 10.8.4.77. Installed routes include 10.0.0.0/8 through A, 10.8.0.0/16 through B and 10.8.4.64/26 through C. Which router receives it?</p>
+<details><summary>Check your reasoning</summary><p>The /26 spans 10.8.4.64 through .127, so all three match and C wins on prefix length. At .128 the /26 no longer matches and B wins. Administrative distance helps choose routes for the same prefix when building the table.</p></details>
+<p><a href="https://www.youtube.com/watch?v=aHwAm8GYbn8&amp;t=1462s">Jeremy’s IT Lab · 24:22</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/18">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Longest prefix</dt><dd>Among matching installed routes the one with the greatest prefix length is the most specific.</dd>
+<dt>Lower administrative distance</dt><dd>For the same prefix, the router normally prefers the candidate with the lower administrative distance across sources.</dd>
+<dt>Lower OSPF cost</dt><dd>Within OSPF, compare eligible routes of the same type by accumulated cost.</dd>
+<dt>Equal-cost multipath</dt><dd>A supported routing process can install several eligible paths when cost and preference match.</dd>
+<dt>No matching route</dt><dd>A router with no matching prefix and no default cannot forward the packet normally.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-2-1">Make two decisions in order: choose which candidates enter the table for each prefix, then use the destination for a longest-prefix lookup.</li>
+<li id="skill-3-2-2">Change one address across a /26 boundary, remove one route and compare both results with the offline forwarding lab.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=3">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · replay a forwarding-table lookup</h2>
+<p>The list below contains installed routes, so source preference has already been resolved. Use Python 3 to predict the egress for three packet destinations before running the lookup. Only the standard library is needed.</p>
+<pre><code>from ipaddress import ip_address, ip_network
+
+routes = {
+    ip_network(&quot;0.0.0.0/0&quot;): &quot;transit&quot;,
+    ip_network(&quot;10.8.0.0/16&quot;): &quot;campus&quot;,
+    ip_network(&quot;10.8.4.64/26&quot;): &quot;lab&quot;,
+}
+
+def lookup(address):
+    matches = [prefix for prefix in routes if ip_address(address) in prefix]
+    if not matches:
+        return &quot;no route&quot;
+    selected = max(matches, key=lambda prefix: prefix.prefixlen)
+    return f&quot;{selected} via {routes[selected]}&quot;
+
+for dest in [&quot;10.8.4.77&quot;, &quot;10.8.4.128&quot;, &quot;192.0.2.9&quot;]:
+    print(dest, lookup(dest))
+del routes[ip_network(&quot;10.8.4.64/26&quot;)]
+print(&quot;after withdrawal:&quot;, lookup(&quot;10.8.4.77&quot;))</code></pre>
+<details><summary>Check the result</summary><pre>10.8.4.77 10.8.4.64/26 via lab
+10.8.4.128 10.8.0.0/16 via campus
+192.0.2.9 0.0.0.0/0 via transit
+after withdrawal: 10.8.0.0/16 via campus</pre><p>Add a 10.8.4.77/32 route toward diagnostics and repeat. Only the first destination changes, and its host route survives withdrawal of the /26. Remove the default route to verify how an unmatched destination is handled.</p></details>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/choose-a-next-hop">Read the most specific matching route before comparing metrics</a></p>

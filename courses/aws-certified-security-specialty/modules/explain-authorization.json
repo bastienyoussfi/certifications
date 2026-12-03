@@ -1,0 +1,43 @@
+[
+  {
+    "q": "A reviewer removed an identity grant for writing a report. A boundary still lists the action as permitted. No other grant applies. What happens to the write?",
+    "o": [
+      "The role trust policy automatically grants data access",
+      "It lacks an effective allow",
+      "The boundary independently grants the write",
+      "The action becomes available to everyone in the OU"
+    ],
+    "a": 1,
+    "e": "The boundary limits identity grants. Leaving an action within that limit does not supply an absent allow.",
+    "domain": "identity",
+    "task": "4.2"
+  },
+  {
+    "q": "What caps the permissions that an application team can delegate through a role’s identity policies?",
+    "o": [
+      "Explicit deny",
+      "Attribute-based access control",
+      "IAM Access Analyzer",
+      "Trust policy",
+      "Permissions boundary"
+    ],
+    "a": 4,
+    "e": "Permissions boundary. Limits the identity permissions that can be effective for a principal. It does not supply the underlying identity grant.",
+    "domain": "identity",
+    "task": "4.2"
+  },
+  {
+    "q": "Which design grants team members access to resources with a matching department tag?",
+    "o": [
+      "IAM Access Analyzer",
+      "Permissions boundary",
+      "Trust policy",
+      "Explicit deny",
+      "Attribute-based access control"
+    ],
+    "a": 4,
+    "e": "Attribute-based access control. Conditions can compare trusted principal attributes with resource tags. Control who can change the attributes.",
+    "domain": "identity",
+    "task": "4.2"
+  }
+]

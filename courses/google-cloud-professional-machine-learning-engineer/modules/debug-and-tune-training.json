@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Training fails before producing a validation metric. Which first step helps locate the cause?",
+    "o": [
+      "Supervised foundation-model tuning",
+      "Custom training container",
+      "Hyperparameter search",
+      "Failure diagnosis from logs"
+    ],
+    "a": 3,
+    "e": "Failure diagnosis from logs. Find the first failing worker and correlate its error with resource use, permissions and input records. Reproduce on a small shard.",
+    "domain": "training",
+    "task": "3.2"
+  },
+  {
+    "q": "Which method fits a stable language behavior with a reliable collection of training pairs?",
+    "o": [
+      "Custom training container",
+      "Versioned ingestion manifest",
+      "Hyperparameter search",
+      "Supervised foundation-model tuning"
+    ],
+    "a": 3,
+    "e": "Supervised foundation-model tuning. Use representative curated input/output pairs for stable task behavior where prompting falls short. Evaluate on unseen cases and monitor regression.",
+    "domain": "training",
+    "task": "3.2"
+  },
+  {
+    "q": "What should connect media objects, labels and splits to the version trained?",
+    "o": [
+      "Hyperparameter search",
+      "Custom training container",
+      "Versioned ingestion manifest",
+      "Supervised foundation-model tuning"
+    ],
+    "a": 2,
+    "e": "Versioned ingestion manifest. Record exact source objects or snapshots, checksums or generations, schemas and split assignment. Validate the manifest before training.",
+    "domain": "training",
+    "task": "3.2"
+  }
+]

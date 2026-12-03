@@ -1,0 +1,27 @@
+<h2 id="task-3-1">Place controls on the network path and at the secret store</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A public benefits portal needs protection against excessive network traffic and unsafe web requests. Operators also need administrative access to private VMs, and the application needs a protected signing key. Which control belongs at each boundary?</p>
+<details><summary>Check your reasoning</summary><p>Start with the traffic type. DDoS Protection helps defend supported public resources against volumetric network attacks. A WAF evaluates HTTP requests. Azure Bastion provides managed access to a VM without giving the VM its own public IP. Keep the signing material in Azure Key Vault and grant only the needed operations.</p></details>
+<p><a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=3107s">Watch the source lesson at 51:47</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Azure Web Application Firewall</dt><dd>Apply web-specific protections at a supported HTTP endpoint. This control examines application requests.</dd>
+<dt>Azure Firewall</dt><dd>Use managed, centralized network filtering with network and application rules across connected networks.</dd>
+<dt>Network security group</dt><dd>Apply stateful allow and deny rules for network traffic at a subnet or network interface. Priority determines which matching rule applies first.</dd>
+<dt>Azure Bastion</dt><dd>Provide managed administrative connectivity to supported VMs over their private IP addresses. The user still needs appropriate authentication and authorization.</dd>
+<dt>Azure Key Vault</dt><dd>Store secrets, keys and certificates with scoped access and auditing. A managed identity can request an allowed operation.</dd>
+</dl>
+<h3>Trace the whole path</h3>
+<p>For an internet-facing web workload, network volume protection and HTTP inspection address different layers. Permit only required application-to-data paths with subnet design and NSGs. A Bastion connection used by an administrator follows a separate management path and still requires VM access.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-1-1">Choose network-level protection for a supported public resource facing exceptional traffic volume. Distinguish application inspection from traffic absorption. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=3107s">Watch 51:47</a></li>
+<li id="skill-3-1-2">Put a managed firewall at the network boundary that centralizes egress rules for several spokes. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=3208s">Watch 53:28</a></li>
+<li id="skill-3-1-3">Locate web application firewall inspection on the HTTP path to an exposed web workload. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=3131s">Watch 52:11</a></li>
+<li id="skill-3-1-4">Divide frontend, application and data services into appropriate virtual networks or subnets. Identify which paths also need enforcement. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=3247s">Watch 54:07</a></li>
+<li id="skill-3-1-5">Read a pair of NSG rules in priority order, checking source, destination, port, protocol and direction. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=3267s">Watch 54:27</a></li>
+<li id="skill-3-1-6">Show the managed path an authorized administrator can use to reach a private VM through Azure Bastion. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=3362s">Watch 56:02</a></li>
+<li id="skill-3-1-7">Choose a secret, key or certificate in Key Vault. Assign the calling workload only the operations it needs. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=3389s">Watch 56:29</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-900#describe-core-infrastructure-security-services-in-azure">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/network-boundaries">Evaluate security rules and private endpoints</a></p>

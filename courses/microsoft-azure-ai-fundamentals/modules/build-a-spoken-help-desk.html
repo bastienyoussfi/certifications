@@ -1,0 +1,71 @@
+<h2 id="task-2-2">Build a spoken help desk</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A visitor asks a spoken question. The desk needs both a verbatim transcript for correction and an answer drawn from museum policy. How would you make both outputs inspectable?</p>
+<details><summary>Check your reasoning</summary><p>Use speech recognition with the expected locale to obtain a transcript, inspect its result status and let the visitor correct critical names. Pass the approved text and relevant policy to the answer model. For a direct response to an audio prompt, use a deployment that accepts the recording’s format and modality.</p></details>
+<p><a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=3091s">Watch the source lesson at 51:31</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Text analysis client</dt><dd>Send a text document to the intended analysis operation and inspect its per-document result. Preserve IDs so batch results map to their inputs.</dd>
+<dt>Audio-capable model input</dt><dd>Send actual audio content in a supported representation with a task instruction to a deployment that supports audio.</dd>
+<dt>Speech recognizer</dt><dd>Configure the Speech SDK for the locale, audio source and service resource. Inspect the recognized result before using its text.</dd>
+<dt>Speech synthesizer</dt><dd>Supply text and voice settings and send the synthesized audio to the chosen output.</dd>
+<dt>No-match handling</dt><dd>A completed recognition attempt can yield no recognized speech. Offer another attempt or a typed path and avoid treating silence as text.</dd>
+<dt>Cancellation diagnostics</dt><dd>Read the cancellation details on a canceled operation and inspect the reported configuration, network or authentication error.</dd>
+<dt>Recognition locale</dt><dd>Select the expected language or configure appropriate language detection. Test domain vocabulary and accents with representative clips.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Test silence, an unsupported codec and an unfamiliar exhibit name separately. A silence result should trigger a retry or a typed alternative. Log a diagnostic identifier for a canceled operation and retain raw audio only when justified.</p>
+<h3>Read a text analysis result</h3>
+<p>With the azure-ai-textanalytics package and an authorized Azure identity, build a client for the Language resource endpoint. Analyze a batch and handle each document independently. One invalid item need not hide successful siblings.</p>
+<pre><code>import os
+from azure.ai.textanalytics import TextAnalyticsClient
+from azure.identity import DefaultAzureCredential
+
+language = TextAnalyticsClient(os.environ[&quot;LANGUAGE_ENDPOINT&quot;],
+                               DefaultAzureCredential())
+documents = [{&quot;id&quot;: &quot;desk-17&quot;, &quot;language&quot;: &quot;en&quot;,
+              &quot;text&quot;: &quot;The tour was excellent but the queue was long.&quot;}]
+for item in language.analyze_sentiment(documents):
+    if item.is_error:
+        print(item.id, item.error.code)
+    else:
+        print(item.id, [(s.text, s.sentiment) for s in item.sentences])</code></pre>
+<p><a href="https://learn.microsoft.com/en-us/python/api/overview/azure/ai-textanalytics-readme">Azure Text Analytics Python library</a></p>
+<h3>Recognize a short utterance</h3>
+<p>With the azure-cognitiveservices-speech package, set SPEECH_KEY and SPEECH_REGION for the same resource. Use a short supported PCM WAV file. For a spoken reply, pass approved text to a SpeechSynthesizer with the desired output device or file.</p>
+<pre><code>import os
+import azure.cognitiveservices.speech as speech
+
+config = speech.SpeechConfig(subscription=os.environ[&quot;SPEECH_KEY&quot;],
+                             region=os.environ[&quot;SPEECH_REGION&quot;])
+config.speech_recognition_language = &quot;en-US&quot;
+source = speech.audio.AudioConfig(filename=&quot;question.wav&quot;)
+recognizer = speech.SpeechRecognizer(speech_config=config, audio_config=source)
+result = recognizer.recognize_once_async().get()
+if result.reason == speech.ResultReason.RecognizedSpeech:
+    print(result.text)
+elif result.reason == speech.ResultReason.NoMatch:
+    print(&quot;Please repeat or type your question.&quot;)
+else:
+    print(result.cancellation_details.reason)</code></pre>
+<p><a href="https://learn.microsoft.com/en-us/azure/ai-services/speech-service/get-started-speech-to-text">Microsoft Speech quickstart</a></p>
+<h3>Send audio as model input</h3>
+<p>For an audio-capable Azure OpenAI Chat Completions deployment, a message can contain both an instruction and the encoded recording. This fragment assumes client is authenticated for the deployment. Request text output when the interface displays the answer.</p>
+<pre><code>import base64
+from pathlib import Path
+
+encoded = base64.b64encode(Path(&quot;question.wav&quot;).read_bytes()).decode(&quot;ascii&quot;)
+parts = [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Answer the spoken visitor question.&quot;},
+         {&quot;type&quot;: &quot;input_audio&quot;, &quot;input_audio&quot;: {&quot;data&quot;: encoded, &quot;format&quot;: &quot;wav&quot;}}]
+reply = client.chat.completions.create(model=audio_deployment,
+    modalities=[&quot;text&quot;], messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: parts}])
+print(reply.choices[0].message.content)</code></pre>
+<p><a href="https://learn.microsoft.com/en-us/azure/foundry/openai/audio-completions-quickstart">Azure audio completions</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-2-1">Prepare two text documents with IDs, submit them to a sentiment operation and inspect the per-document result including any error. <a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=3091s">Watch 51:31</a></li>
+<li id="skill-2-2-2">Give an audio-capable deployment a spoken request and an instruction. Compare an actual audio input with a filename supplied as plain text. <a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=3154s">Watch 52:34</a></li>
+<li id="skill-2-2-3">Configure a Speech SDK recognizer for a test clip, inspect recognized, no-match and canceled outcomes, then send an approved reply to a synthesizer. <a href="https://www.youtube.com/watch?v=1Xs0dpS_1V8&amp;t=3179s">Watch 52:59</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901#implement-ai-solutions-for-text-and-speech-by-using-foundry">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-generative-ai-leader/modules/design-customer-assistance">Choose where AI belongs in a customer interaction</a></p>

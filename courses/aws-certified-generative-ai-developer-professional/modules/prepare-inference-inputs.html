@@ -1,0 +1,25 @@
+<h2 id="task-1-3">Convert mixed evidence into a valid model request</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A scanned repair order combines a blurry serial number, a spoken note and a parts table. A valid JSON response still names the wrong asset. Where should the team start?</p>
+<details><summary>Check your reasoning</summary><p>Trace the source through extraction and the model request. Preserve the page and row each field came from, mark uncertain characters and request review when the identifier is ambiguous. A schema-valid response can preserve a mistaken input perfectly.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=3793s">Watch the source lesson at 1:03:13</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Quarantine invalid records</dt><dd>Check required fields, types and bounds at ingestion. Record a failure reason and only replay after repair.</dd>
+<dt>Extract by modality</dt><dd>Use appropriate document, speech or image processing, preserve locations and confidence, and validate the resulting representation.</dd>
+<dt>Validate the inference request schema</dt><dd>Construct the provider&#x27;s expected role and typed content blocks, enforce supported media and check payload size before sending.</dd>
+<dt>Normalize and redact context</dt><dd>Canonicalize units and identifiers, remove irrelevant repeated text and mask unnecessary personal data before building the prompt.</dd>
+</dl>
+<h3>Preserve a disputed source field</h3>
+<p>Store the original page reference, the extracted string “31O7” and its confidence alongside the normalized field. If the asset registry contains both 3107 and 31O7, send the ambiguity to review. Silently replacing the letter O with zero can assign the repair to the wrong machine.</p>
+<h3>Apply it on AWS</h3>
+<p>Use Amazon Transcribe for spoken notes and Amazon Textract for forms or tables. An AWS Glue Data Quality rule can catch required-field gaps before enrichment. For Bedrock Converse, send supported content blocks and preserve the extraction confidence outside the model response.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-3-1">Apply required-field, type and content checks to each source record. Quarantine rejects and record their reasons. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=3793s">Watch 1:03:13</a></li>
+<li id="skill-1-3-2">Pair an audio transcript with speaker turns, image-derived fields with page coordinates and table entries with row keys. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=3986s">Watch 1:06:26</a></li>
+<li id="skill-1-3-3">Build a typed Converse message for the selected model. Check role, content blocks, type and size before invocation. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=4323s">Watch 1:12:03</a></li>
+<li id="skill-1-3-4">Normalize units and dates, remove repeated boilerplate and redact unnecessary personal fields. Compare quality on held-out records. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=4514s">Watch 1:15:14</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain1.html">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-ai-practitioner/modules/ml-lifecycle">Follow a model from data to a production decision</a></p>

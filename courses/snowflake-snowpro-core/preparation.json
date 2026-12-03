@@ -1,0 +1,133 @@
+{
+  "label": "COF-C03",
+  "published": "2026-12-02",
+  "summary": "Prepare for COF-C03 through three worked decisions, offline practice and a timed review.",
+  "introduction": "Trace sales data from its source to a governed Snowflake data product. Choose the landing and compute architecture, explain query behavior, protect sensitive records and decide how a consumer may use the result.",
+  "startingPoint": "Try a decision in an unfamiliar domain. Check the worked case, then use its timestamp to investigate the deciding constraint.",
+  "schedule": "Each COF-C03 practice paper contains 100 original single-answer and multiple-select questions and allows 115 minutes. All practice items count toward a raw score. The question allocation follows the five percentages in Snowflake’s guide.",
+  "resources": "The publisher’s complete English caption track contains 3,364 timed passages in the 3:39:58 recording. The chapter index runs through the closing practice session. Each skill exercise links to its spoken explanation. Cases, lab data and assessment questions are original.",
+  "review": "Group missed items by objective. Rework the decision under a changed constraint before attempting the second paper.",
+  "practiceIntro": "Work through these COF-C03 scenarios, then change one assumption and check whether your decision still holds.",
+  "steps": [
+    {
+      "module": "route-ingestion-with-openflow",
+      "title": "Choose an ingestion path with Snowflake Openflow",
+      "body": "Trace a connector from source access to destination writes. Replay one update after a later delete."
+    },
+    {
+      "module": "read-a-query-profile",
+      "title": "Use query evidence to explain a slowdown",
+      "body": "Trace queued time and operator row counts before changing warehouse capacity."
+    },
+    {
+      "module": "govern-consumer-sharing",
+      "title": "Grant consumer access and control onward sharing",
+      "body": "Identify the data owner and consumer and record who may authorize any onward access."
+    }
+  ],
+  "cases": [
+    {
+      "module": "route-ingestion-with-openflow",
+      "topic": "Choose an ingestion path with Snowflake Openflow",
+      "question": "A supported database connector can collect source changes, and the team wants a NiFi-based flow runtime. Which Snowflake service should it evaluate?",
+      "options": [
+        "Query Acceleration Service",
+        "Openflow",
+        "Time Travel"
+      ],
+      "answer": 1,
+      "reason": "Openflow provides connectors and a runtime for integration flows. Check source and deployment prerequisites plus the connector-specific change delivery contract.",
+      "variant": "If the producer instead drops completed files on a stage, compare a Snowpipe design.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "read-a-query-profile",
+      "topic": "Use query evidence to explain a slowdown",
+      "question": "A join returns 40,000 rows when the business grain predicts 4,000. What should the investigator examine first?",
+      "options": [
+        "The join keys and uniqueness on each side",
+        "The retention window of the persisted result",
+        "The provider listing entitlement"
+      ],
+      "answer": 0,
+      "reason": "Compare actual input and output grain. Duplicate dimension keys or an incomplete join can multiply rows and distort downstream totals.",
+      "variant": "If row counts are correct but queries wait before execution, analyze queue history and competing workloads.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "govern-consumer-sharing",
+      "topic": "Grant consumer access and control onward sharing",
+      "question": "A consumer wants to distribute data from a listing to another organization. What should it establish before doing so?",
+      "options": [
+        "That both companies use the same warehouse size",
+        "That the source has never changed",
+        "That the provider permits a supported resharing path"
+      ],
+      "answer": 2,
+      "reason": "Consumer read access alone does not grant onward distribution. Check provider authorization, listing settings and applicable product terms.",
+      "variant": "If parties only need approved aggregate comparisons, evaluate a data clean room.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-02",
+    "reviewed": "2026-12-02",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "COF-C03 exam format and domain weights",
+    "summary": "Each COF-C03 practice paper contains 100 original single-answer and multiple-select questions and allows 115 minutes. All practice items count toward a raw score. The question allocation follows the five percentages in Snowflake’s guide.",
+    "heading": "Apply the COF-C03 objectives",
+    "intro": "Trace sales data from its source to a governed Snowflake data product. Choose the landing and compute architecture, explain query behavior, protect sensitive records and decide how a consumer may use the result.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is a COF-C03 practice exam?",
+        "answer": "Each COF-C03 practice paper contains 100 original single-answer and multiple-select questions and allows 115 minutes. All practice items count toward a raw score. The question allocation follows the five percentages in Snowflake’s guide.",
+        "sourceLabel": "Recording · exam timing",
+        "url": "https://www.youtube.com/watch?v=JyX8ZEzzHvs&t=25s"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the COF-C03 domains weighted?",
+        "answer": "The guide assigns Snowflake AI Data Cloud features and architecture 31%, Account management and data governance 20%, Data loading, unloading, and connectivity 18%, Performance optimization, querying, and transformation 21%, Data collaboration 10%. Each local paper allocates 31, 20, 18, 21, 10 scored questions across these domains in that order.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://publish-p93462-e887935.adobeaemcloud.com/content/dam/snowpro-sg/SnowProCoreStudyGuideC03.pdf"
+      }
+    ],
+    "steps": [
+      {
+        "module": "route-ingestion-with-openflow",
+        "heading": "Choose an ingestion path with Snowflake Openflow",
+        "body": "Trace a connector from source access to destination writes. Replay one update after a later delete."
+      },
+      {
+        "module": "read-a-query-profile",
+        "heading": "Use query evidence to explain a slowdown",
+        "body": "Trace queued time and operator row counts before changing warehouse capacity."
+      },
+      {
+        "module": "govern-consumer-sharing",
+        "heading": "Grant consumer access and control onward sharing",
+        "body": "Identify the data owner and consumer and record who may authorize any onward access."
+      }
+    ],
+    "worked": {
+      "title": "Choose an ingestion path with Snowflake Openflow",
+      "prompt": "A supported database connector can collect source changes, and the team wants a NiFi-based flow runtime. Which Snowflake service should it evaluate?",
+      "answer": "Openflow provides connectors and a runtime for integration flows. Check source and deployment prerequisites plus the connector-specific change delivery contract."
+    }
+  }
+}

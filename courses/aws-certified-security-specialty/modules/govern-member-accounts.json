@@ -1,0 +1,41 @@
+[
+  {
+    "q": "An SCP allows a service action and the workload’s IAM role has no identity or resource grant for it. No denial applies. Is the service action authorized?",
+    "o": [
+      "Yes, because the role belongs to an OU",
+      "Only if the IAM role was created before the SCP was attached",
+      "Yes, any SCP allow is a direct IAM grant",
+      "No, the SCP supplies a permissions ceiling"
+    ],
+    "a": 3,
+    "e": "An SCP bounds available permissions for covered principals. A separate applicable grant must authorize the action.",
+    "domain": "governance",
+    "task": "6.1"
+  },
+  {
+    "q": "Which organization policy can constrain access to supported member-account resources on the resource side?",
+    "o": [
+      "Delegated administrator",
+      "Centralized root access",
+      "Resource control policy",
+      "Service control policy"
+    ],
+    "a": 2,
+    "e": "Resource control policy. Sets a resource-side permissions ceiling for supported resources within the organization, including requests by external principals where applicable.",
+    "domain": "governance",
+    "task": "6.1"
+  },
+  {
+    "q": "Which arrangement lets the security account centrally administer an integrated service?",
+    "o": [
+      "Delegated administrator",
+      "Resource control policy",
+      "Centralized root access",
+      "Service control policy"
+    ],
+    "a": 0,
+    "e": "Delegated administrator. A member account can manage an integrated security service for the organization within that service’s supported scope.",
+    "domain": "governance",
+    "task": "6.1"
+  }
+]

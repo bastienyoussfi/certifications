@@ -1,0 +1,26 @@
+<h2 id="task-3-3">Connect a client or authorize an external service</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A dashboard can authenticate to Snowflake. An external stage nevertheless cannot read its bucket, and a repository integration needs separate credentials. Should the dashboard password be shared with those services?</p>
+<details><summary>Check your reasoning</summary><p>Start with the connection boundary. A driver or connector lets the client talk to Snowflake. A storage integration establishes delegated cloud-storage access for allowed locations. An API integration or a Git repository integration has a different purpose and its own permitted endpoints and credentials.</p></details>
+<p><a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=8156s">Watch the source lesson at 2:15:56</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>JDBC driver</dt><dd>Connect compatible Java applications using the Snowflake JDBC interface and supported authentication settings.</dd>
+<dt>ODBC driver</dt><dd>Connect BI or other clients built around the Open Database Connectivity interface.</dd>
+<dt>Python Connector</dt><dd>Connect Python applications using the supported connector for sessions, parameter binding and result fetching.</dd>
+<dt>Storage integration</dt><dd>Define a delegated identity and allowed storage locations for supported external stages.</dd>
+<dt>API integration</dt><dd>Authorize supported external API access, including relevant external-function or Git integration configurations.</dd>
+<dt>Git repository object</dt><dd>Represent an authorized Git repository in Snowflake using an appropriate API integration and supported authentication for the remote.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>For an external stage, record its storage integration, permitted path and the matching cloud trust grant. Connecting successfully from a Python client verifies that client’s session. It does not demonstrate that Snowflake can assume the cloud identity for storage.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-3-1">Match JDBC and ODBC drivers to the consuming application&#x27;s supported interface. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=8156s">Watch 2:15:56</a></li>
+<li id="skill-3-3-2">Choose a supported client connector and identify its authentication method and session defaults. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=8181s">Watch 2:16:21</a></li>
+<li id="skill-3-3-3">Check allowed storage locations and the matching external cloud identity in a storage integration. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=8256s">Watch 2:17:36</a></li>
+<li id="skill-3-3-4">Match an API integration&#x27;s provider and allowed prefixes to the approved service. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=8292s">Watch 2:18:12</a></li>
+<li id="skill-3-3-5">Trace a Snowflake Git repository object through its API integration to an authorized remote and branch. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=8374s">Watch 2:19:34</a></li>
+</ol>
+<p><a href="https://publish-p93462-e887935.adobeaemcloud.com/content/dam/snowpro-sg/SnowProCoreStudyGuideC03.pdf#page=9">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/workspace-boundaries">Configure a workspace for its workloads</a></p>

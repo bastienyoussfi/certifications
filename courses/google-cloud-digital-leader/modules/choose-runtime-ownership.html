@@ -1,0 +1,29 @@
+<h2 id="task-4-2">Match infrastructure control to the application</h2>
+<p>Cloud Run can scale a variable-traffic application down to zero running instances.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A reporting API runs in a container and receives intermittent HTTPS traffic. Another service needs a kernel module and fixed VM settings. Which controls make the two choices different?</p>
+<details><summary>Check your reasoning</summary><p>The API can use a managed request-driven runtime if it meets the platform constraints. The second workload needs control of the guest operating system. Compare the operating burden, scaling behavior and service needs before choosing Cloud Run, GKE or Compute Engine.</p></details>
+<p><a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=6487s">Cert Espresso · 1:48:07</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Compute Engine</dt><dd>Provides configurable VMs for workloads needing guest OS access, machine configuration or legacy software.</dd>
+<dt>Google Kubernetes Engine</dt><dd>Provides managed Kubernetes for workloads requiring Kubernetes APIs or orchestration features.</dd>
+<dt>Cloud Run</dt><dd>Runs supported containers with managed request-driven scaling and can scale idle services to zero under the appropriate configuration.</dd>
+<dt>Cloud Run functions</dt><dd>Provides a managed function model for tasks triggered by supported events or HTTP requests.</dd>
+<dt>AlloyDB Omni</dt><dd>Provides an AlloyDB-compatible PostgreSQL engine deployable outside the Google Cloud managed service, including supported on-premises environments.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-2-1">List which OS-level controls a legacy application requires from Compute Engine and which maintenance work remains with the operator. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=6399s">Watch 1:46:39</a></li>
+<li id="skill-4-2-2">Split one release dependency in a monolith and identify which component could scale independently. Include the extra operational cost of distributed services. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=6454s">Watch 1:47:34</a></li>
+<li id="skill-4-2-3">Choose GKE when Kubernetes APIs or orchestration features are required. Separate application configuration from cluster or node operations. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=6422s">Watch 1:47:02</a></li>
+<li id="skill-4-2-4">For a bursty HTTPS service and an object-triggered function, compare Cloud Run services and Cloud Run functions. Identify trigger, concurrency and cold-start implications. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=6487s">Watch 1:48:07</a></li>
+<li id="skill-4-2-5">Evaluate hybrid and multicloud options such as AlloyDB Omni, BigQuery Omni, GKE Enterprise and Looker against actual deployment and data-location requirements for the product. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=6684s">Watch 1:51:24</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf#page=4">Official objectives for this lesson</a></p>
+<h3>Translate an operating constraint into a platform choice</h3>
+<p>Two teams estimate how much platform control they actually require.</p>
+<pre><code>Public lookup API   stateless HTTP container, bursts during launches
+Factory connector   vendor-supported guest image and special kernel requirement</code></pre>
+<p>Test Cloud Run scaling and startup latency for the first workload. Evaluate Compute Engine for the second because the guest OS requirement changes what the operator must control. Compare ongoing patch and support work in the cost model.</p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-cloud-engineer/modules/select-compute">Select compute and failure boundaries</a></p>

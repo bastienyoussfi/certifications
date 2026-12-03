@@ -1,0 +1,717 @@
+[
+  {
+    "q": "Which hosting option reduces container maintenance when the exported artifact exactly matches a supported framework image?",
+    "o": [
+      "Canary release",
+      "Serving transformation contract",
+      "Model Registry version",
+      "Prebuilt serving container"
+    ],
+    "a": 3,
+    "e": "Prebuilt serving container. Use a supported prebuilt image when model format, framework version and expected input contract match. Validate serialization and output on a fixture.",
+    "domain": "serving",
+    "task": "4.1"
+  },
+  {
+    "q": "The framework supports two accelerator types. What experiment should decide which to reserve?",
+    "o": [
+      "Model parallelism",
+      "Data parallelism",
+      "Matched hardware benchmark",
+      "Input pipeline profiling"
+    ],
+    "a": 2,
+    "e": "Matched hardware benchmark. Compare compatible CPU, GPU and TPU options using the same model, quality target, batch policy and workload. Include initialization and communication.",
+    "domain": "training",
+    "task": "3.3"
+  },
+  {
+    "q": "A category mapping changes with each notebook run. What should both the pipeline and endpoint load?",
+    "o": [
+      "Data validation gate",
+      "Model validation gate",
+      "Shared transformation artifact",
+      "Managed Service for Apache Airflow"
+    ],
+    "a": 2,
+    "e": "Shared transformation artifact. Version a common preprocessing definition and apply it at training and inference. Check parity using the same raw examples.",
+    "domain": "pipelines",
+    "task": "5.1"
+  },
+  {
+    "q": "The consumer reads a daily table and never requests individual scores. Which inference pattern fits?",
+    "o": [
+      "Interpretable baseline",
+      "Managed custom training",
+      "Edge inference",
+      "Batch prediction"
+    ],
+    "a": 3,
+    "e": "Batch prediction. Score a collection asynchronously when the consumer has a deadline measured in hours. Size the job against the delivery window.",
+    "domain": "training",
+    "task": "3.1"
+  },
+  {
+    "q": "An automated grader prefers longer answers regardless of accuracy. Which evaluation design can expose that bias?",
+    "o": [
+      "Precision",
+      "Calibrated LLM judge",
+      "Experiment lineage",
+      "Recall"
+    ],
+    "a": 1,
+    "e": "Calibrated LLM judge. Use a specific rubric, representative inputs and human checks for agreement and bias. Freeze judge configuration when comparing runs.",
+    "domain": "collaboration",
+    "task": "2.3"
+  },
+  {
+    "q": "A team already operates cross-system DAGs and wants a managed Apache Airflow service. Which option fits?",
+    "o": [
+      "Shared transformation artifact",
+      "Data validation gate",
+      "Model validation gate",
+      "Managed Service for Apache Airflow"
+    ],
+    "a": 3,
+    "e": "Managed Service for Apache Airflow. Use DAG scheduling for dependencies that span ML and external business processes, such as a warehouse close, a training job and a report.",
+    "domain": "pipelines",
+    "task": "5.1"
+  },
+  {
+    "q": "A tuned Gemini model generates a new invoice category vocabulary in BigQuery. Which check supports a decision to retain the tuning?",
+    "o": [
+      "Select the result with the longest output",
+      "Choose the model with the latest tuning timestamp",
+      "Evaluate the exact tuning pairs alone",
+      "Compare tuned and base outputs on unseen labeled examples using the same rubric"
+    ],
+    "a": 3,
+    "e": "A matched held-out comparison measures generalization and whether tuning improves the target behavior.",
+    "domain": "lowcode",
+    "task": "1.1"
+  },
+  {
+    "q": "Group A misses 8 of 80 actual positives. Group B misses 8 of 20. What should the team report?",
+    "o": [
+      "False-negative rates of 10% and 40%, with sample sizes",
+      "Evidence that the model caused a disparity regardless of label quality",
+      "A 4% error rate in both groups",
+      "Identical rates because both groups missed eight"
+    ],
+    "a": 0,
+    "e": "The denominator is the actual positive count in each group. The result warrants investigation of sample size, labels and context.",
+    "domain": "monitoring",
+    "task": "6.1"
+  },
+  {
+    "q": "The team wants to compare dropout and batch size without using the final test set. What procedure should it configure?",
+    "o": [
+      "Failure diagnosis from logs",
+      "Supervised foundation-model tuning",
+      "Versioned ingestion manifest",
+      "Hyperparameter search"
+    ],
+    "a": 3,
+    "e": "Hyperparameter search. Define the validation objective, ranges and trial budget. Compare completed trials on the same split and reserve a final holdout.",
+    "domain": "training",
+    "task": "3.2"
+  },
+  {
+    "q": "A team has approved paired examples for a specialized writing style. Which adaptation method can learn the pattern?",
+    "o": [
+      "Versioned ingestion manifest",
+      "Supervised foundation-model tuning",
+      "Failure diagnosis from logs",
+      "Hyperparameter search"
+    ],
+    "a": 1,
+    "e": "Supervised foundation-model tuning. Use representative curated input/output pairs for stable task behavior where prompting falls short. Evaluate on unseen cases and monitor regression.",
+    "domain": "training",
+    "task": "3.2"
+  },
+  {
+    "q": "Stable input distributions coexist with a changed label relationship after a policy update. What should the team investigate?",
+    "o": [
+      "Training-serving skew",
+      "Data drift",
+      "Generative response evaluation",
+      "Concept drift"
+    ],
+    "a": 3,
+    "e": "Concept drift. The conditional relationship between inputs and outcomes changes. Investigate it with mature labels after accounting for input mix and data defects.",
+    "domain": "monitoring",
+    "task": "6.2"
+  },
+  {
+    "q": "A reproducible build passed yet its model fails the business benchmark. Which step should block traffic promotion?",
+    "o": [
+      "Continuous training",
+      "Gated delivery",
+      "Data-arrival trigger",
+      "Scheduled retraining"
+    ],
+    "a": 1,
+    "e": "Gated delivery. Promote a validated version through environments under a documented release policy. Preserve the incumbent and stop on failed quality checks.",
+    "domain": "pipelines",
+    "task": "5.2"
+  },
+  {
+    "q": "A team must reach private model infrastructure without a public route. Which part of the notebook design needs planning?",
+    "o": [
+      "Private connectivity",
+      "Matched prototype inputs",
+      "Pinned runtime",
+      "Execution identity"
+    ],
+    "a": 0,
+    "e": "Private connectivity. Constrain runtime network paths and configure access to required Google APIs or private endpoints. IAM and connectivity are separate checks.",
+    "domain": "collaboration",
+    "task": "2.2"
+  },
+  {
+    "q": "The team doubles maximum replicas without knowing its quota or scaling lag. What should it run to validate that change?",
+    "o": [
+      "Minimum warm replicas",
+      "Inference optimization",
+      "Online feature retrieval",
+      "Autoscaling and load tests"
+    ],
+    "a": 3,
+    "e": "Autoscaling and load tests. Set scaling signals, min/max bounds and quotas using representative traffic. Measure tail latency and errors during ramp-up and recovery.",
+    "domain": "serving",
+    "task": "4.2"
+  },
+  {
+    "q": "A remote sensor cannot send its raw measurement to the cloud and needs an immediate local result. Where should inference run?",
+    "o": [
+      "Batch prediction",
+      "Edge inference",
+      "Managed custom training",
+      "Interpretable baseline"
+    ],
+    "a": 1,
+    "e": "Edge inference. Run a compatible artifact locally when connectivity or device latency requires it. Test runtime, memory and update procedures on the device.",
+    "domain": "training",
+    "task": "3.1"
+  },
+  {
+    "q": "A prediction needs the latest customer aggregate in milliseconds. What form of feature access fits?",
+    "o": [
+      "Private endpoint",
+      "Online feature retrieval",
+      "Inference optimization",
+      "Minimum warm replicas"
+    ],
+    "a": 1,
+    "e": "Online feature retrieval. Serve current features by entity key with a defined freshness target, missing-value policy and monitored synchronization.",
+    "domain": "serving",
+    "task": "4.2"
+  },
+  {
+    "q": "An auditor requests the precise release that served last Tuesday’s predictions. What reference should the logs contain?",
+    "o": [
+      "Randomized A/B experiment",
+      "Model Registry version",
+      "Prebuilt serving container",
+      "Custom serving container"
+    ],
+    "a": 1,
+    "e": "Model Registry version. Associate an immutable model artifact and its serving configuration with a tracked version. Record the version that receives traffic.",
+    "domain": "serving",
+    "task": "4.1"
+  },
+  {
+    "q": "Four GPUs cut a run from 80 to 30 minutes at the same validation quality. How did accelerator-minutes change?",
+    "o": [
+      "They fell from 80 to 30",
+      "They rose from 80 to 120",
+      "They stayed at 80",
+      "They rose from 30 to 80"
+    ],
+    "a": 1,
+    "e": "Four accelerators for 30 minutes consume 120 accelerator-minutes. Wall time fell but accelerator consumption rose.",
+    "domain": "training",
+    "task": "3.3"
+  },
+  {
+    "q": "A second region should reuse the established training graph with different input paths. Which orchestration pattern fits?",
+    "o": [
+      "Managed ML pipeline",
+      "Data validation gate",
+      "Managed Service for Apache Airflow",
+      "Model validation gate"
+    ],
+    "a": 0,
+    "e": "Managed ML pipeline. Use reusable components, tracked inputs and artifacts for a managed train-evaluate-register workflow. Parameterize a tested template for new datasets.",
+    "domain": "pipelines",
+    "task": "5.1"
+  },
+  {
+    "q": "A model artifact is readable by identities outside the approved team. Which control should be reviewed first?",
+    "o": [
+      "Slice-based bias evaluation",
+      "Local feature attribution",
+      "Model Armor screening",
+      "Least-privilege model access"
+    ],
+    "a": 3,
+    "e": "Least-privilege model access. Restrict model endpoints, datasets and artifacts to authorized identities. Apply controls at the service boundary and audit their use.",
+    "domain": "monitoring",
+    "task": "6.1"
+  },
+  {
+    "q": "A feed starts sending negative quantities that violate the business contract. Which pipeline stage should stop it?",
+    "o": [
+      "Managed Service for Apache Airflow",
+      "Model validation gate",
+      "Data validation gate",
+      "Shared transformation artifact"
+    ],
+    "a": 2,
+    "e": "Data validation gate. Check the incoming schema, ranges, categories, units, missingness and distribution against a versioned contract. Quarantine unexpected input.",
+    "domain": "pipelines",
+    "task": "5.1"
+  },
+  {
+    "q": "A team has modest tabular data and needs to explain input coefficients directly. Which first experiment is appropriate?",
+    "o": [
+      "Batch prediction",
+      "Edge inference",
+      "Managed custom training",
+      "Interpretable baseline"
+    ],
+    "a": 3,
+    "e": "Interpretable baseline. Test a transparent model such as a shallow decision tree or linear model when a faithful account of the decision is required.",
+    "domain": "training",
+    "task": "3.1"
+  },
+  {
+    "q": "The second notebook uses different prompts and reports higher quality. What should be standardized first?",
+    "o": [
+      "Matched prototype inputs",
+      "Pinned runtime",
+      "Execution identity",
+      "Private connectivity"
+    ],
+    "a": 0,
+    "e": "Matched prototype inputs. Compare hosted and self-deployed candidates on the same representative prompts, output rubric and latency measurements.",
+    "domain": "collaboration",
+    "task": "2.2"
+  },
+  {
+    "q": "A distributed job reports a generic failure after one worker exits. What should the engineer examine first?",
+    "o": [
+      "Hyperparameter search",
+      "Custom training container",
+      "Failure diagnosis from logs",
+      "Versioned ingestion manifest"
+    ],
+    "a": 2,
+    "e": "Failure diagnosis from logs. Find the first failing worker and correlate its error with resource use, permissions and input records. Reproduce on a small shard.",
+    "domain": "training",
+    "task": "3.2"
+  },
+  {
+    "q": "An operations team has dated demand history and needs a horizon of future values. What should it build?",
+    "o": [
+      "BigQuery ML TRANSFORM",
+      "Binary classification",
+      "Time-series forecasting",
+      "Agent Platform AutoML"
+    ],
+    "a": 2,
+    "e": "Time-series forecasting. Order observations by time and evaluate future horizons using an earlier training window. Compare against a simple seasonal baseline.",
+    "domain": "lowcode",
+    "task": "1.1"
+  },
+  {
+    "q": "A team needs structured form fields and page evidence from scanned applications. Which service is closest to the task?",
+    "o": [
+      "Latency and cost benchmark",
+      "Cloud Translation",
+      "Document AI processor",
+      "Model Garden evaluation"
+    ],
+    "a": 2,
+    "e": "Document AI processor. Use a suitable managed processor for document structure and fields. Evaluate exactness and review cost on representative forms.",
+    "domain": "lowcode",
+    "task": "1.2"
+  },
+  {
+    "q": "A burst is shorter than model startup time. Which capacity floor can preserve response time?",
+    "o": [
+      "Private endpoint",
+      "Online feature retrieval",
+      "Inference optimization",
+      "Minimum warm replicas"
+    ],
+    "a": 3,
+    "e": "Minimum warm replicas. Maintain enough ready capacity for baseline traffic and known spikes. Compare idle cost with the cost of startup delays.",
+    "domain": "serving",
+    "task": "4.2"
+  },
+  {
+    "q": "A label-arrival notification is delivered twice for the same dataset snapshot. How should the retraining workflow respond?",
+    "o": [
+      "Deduplicate by snapshot and pipeline version before starting the logical run",
+      "Drop every subsequent dataset notification",
+      "Publish both candidates directly to production",
+      "Always train twice and select the higher training accuracy"
+    ],
+    "a": 0,
+    "e": "A stable run identity allows safe retries while preserving the ability to process future snapshots.",
+    "domain": "pipelines",
+    "task": "5.2"
+  },
+  {
+    "q": "A team must compare a managed foundation model with a self-deployed alternative. Which discovery and evaluation path fits?",
+    "o": [
+      "Latency and cost benchmark",
+      "Document AI processor",
+      "Cloud Translation",
+      "Model Garden evaluation"
+    ],
+    "a": 3,
+    "e": "Model Garden evaluation. Compare candidate models on real inputs, required modalities, deployment options, regional availability and usage terms.",
+    "domain": "lowcode",
+    "task": "1.2"
+  },
+  {
+    "q": "A new model artifact is created from fresh data without changing training code. Which process ran?",
+    "o": [
+      "Scheduled retraining",
+      "Data-arrival trigger",
+      "Gated delivery",
+      "Continuous training"
+    ],
+    "a": 3,
+    "e": "Continuous training. Run an approved training pipeline on a new version of data. Track the candidate and evaluation artifacts independently of deployment.",
+    "domain": "pipelines",
+    "task": "5.2"
+  },
+  {
+    "q": "A request spends 140 ms fetching features, 10 ms in inference and 5 ms serializing. Making inference twice as fast saves how much before other effects?",
+    "o": [
+      "70 ms",
+      "140 ms",
+      "77.5 ms",
+      "5 ms"
+    ],
+    "a": 3,
+    "e": "Halving the 10 ms inference stage saves 5 ms. Feature retrieval is the dominant measured stage.",
+    "domain": "serving",
+    "task": "4.2"
+  },
+  {
+    "q": "Which managed approach can benchmark a new tabular classifier when the team has limited custom training capacity?",
+    "o": [
+      "Time-series forecasting",
+      "BigQuery ML TRANSFORM",
+      "Agent Platform AutoML",
+      "Binary classification"
+    ],
+    "a": 2,
+    "e": "Agent Platform AutoML. Train a managed model for a supported task with labeled data, an appropriate split, an objective and training budget. Evaluate it against a baseline.",
+    "domain": "lowcode",
+    "task": "1.1"
+  },
+  {
+    "q": "Which evaluation captures answer quality that token counts and uptime cannot measure?",
+    "o": [
+      "Training-serving skew",
+      "Data drift",
+      "Concept drift",
+      "Generative response evaluation"
+    ],
+    "a": 3,
+    "e": "Generative response evaluation. Monitor representative prompts and sampled outputs against a rubric for relevance, groundedness, safety and user outcomes. Calibrate with human reviewers.",
+    "domain": "monitoring",
+    "task": "6.2"
+  },
+  {
+    "q": "A team has forbidden public ingress for its internal prediction service. Which access design should it evaluate?",
+    "o": [
+      "Online feature retrieval",
+      "Inference optimization",
+      "Minimum warm replicas",
+      "Private endpoint"
+    ],
+    "a": 3,
+    "e": "Private endpoint. Provide approved private network access when clients may not use a public ingress. Validate routing, identity and authorization separately.",
+    "domain": "serving",
+    "task": "4.2"
+  },
+  {
+    "q": "Two versions emit the same score but the app interprets one as a class index. Which deployment artifact must define that mapping?",
+    "o": [
+      "Serving transformation contract",
+      "Model Registry version",
+      "Randomized A/B experiment",
+      "Prebuilt serving container"
+    ],
+    "a": 0,
+    "e": "Serving transformation contract. Package feature encoding and output interpretation with the version. Contract-test incoming types, category fallbacks and score-to-action conversion.",
+    "domain": "serving",
+    "task": "4.1"
+  },
+  {
+    "q": "Every worker holds identical parameters and processes distinct examples. Which training strategy is this?",
+    "o": [
+      "Model parallelism",
+      "Input pipeline profiling",
+      "Matched hardware benchmark",
+      "Data parallelism"
+    ],
+    "a": 3,
+    "e": "Data parallelism. Replicate a model across devices, split minibatches, then aggregate updates. Communication and input supply limit scaling.",
+    "domain": "training",
+    "task": "3.3"
+  },
+  {
+    "q": "A creative team asks for a short moving product scene generated from a prompt. Which candidate should the team evaluate first?",
+    "o": [
+      "A Document AI invoice processor",
+      "Veo",
+      "A Translation glossary",
+      "A tabular forecasting model"
+    ],
+    "a": 1,
+    "e": "Veo targets video generation. The request asks for newly generated moving imagery.",
+    "domain": "lowcode",
+    "task": "1.2"
+  },
+  {
+    "q": "A stock feature occurred at 09:00, arrived at 11:00 and was backfilled at 15:00. Can a 10:00 training example include its 11:00 value?",
+    "o": [
+      "Yes, if the final values are accurate",
+      "Yes, any earlier event timestamp qualifies",
+      "Only if enough examples share the same entity",
+      "No, the source value was unavailable at the prediction cutoff"
+    ],
+    "a": 3,
+    "e": "The feature’s event predates the decision but its availability does not. Reconstruct the information the service could actually use.",
+    "domain": "collaboration",
+    "task": "2.1"
+  },
+  {
+    "q": "Two authors share a notebook whose code can read more data than either expected. Which identity determines the excess access?",
+    "o": [
+      "Matched prototype inputs",
+      "Pinned runtime",
+      "Private connectivity",
+      "Execution identity"
+    ],
+    "a": 3,
+    "e": "Execution identity. Audit the service account used by the runtime. Grant narrow permissions on required data and endpoints and control who can act as that identity.",
+    "domain": "collaboration",
+    "task": "2.2"
+  },
+  {
+    "q": "A reimport silently changes label membership. Which artifact makes the old split reproducible?",
+    "o": [
+      "Custom training container",
+      "Hyperparameter search",
+      "Failure diagnosis from logs",
+      "Versioned ingestion manifest"
+    ],
+    "a": 3,
+    "e": "Versioned ingestion manifest. Record exact source objects or snapshots, checksums or generations, schemas and split assignment. Validate the manifest before training.",
+    "domain": "training",
+    "task": "3.2"
+  },
+  {
+    "q": "Dispatch wants to know how often an alert is actually correct. Which metric answers that?",
+    "o": [
+      "Calibrated LLM judge",
+      "Recall",
+      "Experiment lineage",
+      "Precision"
+    ],
+    "a": 3,
+    "e": "Precision. Of predicted positives, measure the fraction that were truly positive. This matters when an unnecessary intervention is expensive.",
+    "domain": "collaboration",
+    "task": "2.3"
+  },
+  {
+    "q": "Operations needs a small initial exposure with a fast route back to the champion. Which technique fits?",
+    "o": [
+      "Serving transformation contract",
+      "Randomized A/B experiment",
+      "Model Registry version",
+      "Canary release"
+    ],
+    "a": 3,
+    "e": "Canary release. Expose a limited traffic share to a candidate while monitoring guardrails, then expand or roll back. Choose enough traffic to observe meaningful signals.",
+    "domain": "serving",
+    "task": "4.1"
+  },
+  {
+    "q": "The data pass every schema check but the candidate loses on the frozen benchmark. Which pipeline stage should reject it?",
+    "o": [
+      "Shared transformation artifact",
+      "Data validation gate",
+      "Managed Service for Apache Airflow",
+      "Model validation gate"
+    ],
+    "a": 3,
+    "e": "Model validation gate. Compare candidate metrics and safety constraints with agreed thresholds and a baseline before promotion. Preserve the evaluation artifacts.",
+    "domain": "pipelines",
+    "task": "5.1"
+  },
+  {
+    "q": "Which Cloud Build role catches a broken component import on a pull request before a training job tries to run?",
+    "o": [
+      "Data-arrival trigger",
+      "Scheduled retraining",
+      "Continuous training",
+      "Continuous integration"
+    ],
+    "a": 3,
+    "e": "Continuous integration. Validate source changes, test component contracts and build versioned artifacts before a training pipeline can use them.",
+    "domain": "pipelines",
+    "task": "5.2"
+  },
+  {
+    "q": "The team must bring its own loss function and container while delegating job scheduling. Which training option fits?",
+    "o": [
+      "Interpretable baseline",
+      "Edge inference",
+      "Managed custom training",
+      "Batch prediction"
+    ],
+    "a": 2,
+    "e": "Managed custom training. Use a managed training job when custom architecture, losses or dependencies exceed the managed low-code workflow. Package code and outputs reproducibly.",
+    "domain": "training",
+    "task": "3.1"
+  },
+  {
+    "q": "The privacy owner needs to locate and mask identifiers before researchers receive a sample. Which capability fits?",
+    "o": [
+      "Dataflow",
+      "Point-in-time feature join",
+      "Sensitive Data Protection",
+      "Feature Store"
+    ],
+    "a": 2,
+    "e": "Sensitive Data Protection. Discover and classify sensitive fields, then redact or pseudonymize according to the purpose and approved access policy.",
+    "domain": "collaboration",
+    "task": "2.1"
+  },
+  {
+    "q": "The feature job must update windowed counts from unbounded events. Which managed processing engine supports this?",
+    "o": [
+      "Point-in-time feature join",
+      "Sensitive Data Protection",
+      "Feature Store",
+      "Dataflow"
+    ],
+    "a": 3,
+    "e": "Dataflow. Use a managed Beam pipeline for streaming transforms with windows, event timestamps and late data. Choose it when those semantics matter.",
+    "domain": "collaboration",
+    "task": "2.1"
+  },
+  {
+    "q": "Each labeled claim is either accepted or returned. Which task estimates its class?",
+    "o": [
+      "Time-series forecasting",
+      "Agent Platform AutoML",
+      "Binary classification",
+      "BigQuery ML TRANSFORM"
+    ],
+    "a": 2,
+    "e": "Binary classification. Use labeled examples when the target has two outcomes, then select a decision threshold based on the costs of errors.",
+    "domain": "lowcode",
+    "task": "1.1"
+  },
+  {
+    "q": "A costly event must seldom be missed. Which metric measures the fraction of true events detected?",
+    "o": [
+      "Experiment lineage",
+      "Recall",
+      "Calibrated LLM judge",
+      "Precision"
+    ],
+    "a": 1,
+    "e": "Recall. Of actual positives, measure the fraction the model detected. Inspect it alongside false positives when adjusting a decision threshold.",
+    "domain": "collaboration",
+    "task": "2.3"
+  },
+  {
+    "q": "A platform owner wants consistent content inspection across supported applications. Which managed screening layer fits?",
+    "o": [
+      "Model Armor screening",
+      "Local feature attribution",
+      "Least-privilege model access",
+      "Slice-based bias evaluation"
+    ],
+    "a": 0,
+    "e": "Model Armor screening. Inspect supported prompt and response content under a configured template. Test guardrails with approved samples and review false positives.",
+    "domain": "monitoring",
+    "task": "6.1"
+  },
+  {
+    "q": "Which rollout design supports a controlled comparison of conversion across model versions?",
+    "o": [
+      "Canary release",
+      "Prebuilt serving container",
+      "Serving transformation contract",
+      "Randomized A/B experiment"
+    ],
+    "a": 3,
+    "e": "Randomized A/B experiment. Assign comparable experimental units to variants, hold assignment stable and evaluate a defined outcome over a sufficient duration.",
+    "domain": "serving",
+    "task": "4.1"
+  },
+  {
+    "q": "The finance cycle has one predictable training opportunity per month. Which trigger best matches it?",
+    "o": [
+      "Data-arrival trigger",
+      "Continuous training",
+      "Scheduled retraining",
+      "Continuous integration"
+    ],
+    "a": 2,
+    "e": "Scheduled retraining. Choose a cadence when data and business deadlines are predictable. Validate freshness and label maturity on each run.",
+    "domain": "pipelines",
+    "task": "5.2"
+  },
+  {
+    "q": "A supported framework image cannot load the model’s native extension. Which deployment option gives the team control over dependencies?",
+    "o": [
+      "Custom serving container",
+      "Serving transformation contract",
+      "Prebuilt serving container",
+      "Canary release"
+    ],
+    "a": 0,
+    "e": "Custom serving container. Implement a prediction route and health handling and package required runtime dependencies when standard images cannot serve the model correctly.",
+    "domain": "serving",
+    "task": "4.1"
+  },
+  {
+    "q": "The model owner needs an explanation accompanying an individual prediction. Which technique should be evaluated?",
+    "o": [
+      "Least-privilege model access",
+      "Local feature attribution",
+      "Slice-based bias evaluation",
+      "Model Armor screening"
+    ],
+    "a": 1,
+    "e": "Local feature attribution. Return an explanation for a specific prediction with a supported model and method. Treat attribution as model dependence under its assumptions.",
+    "domain": "monitoring",
+    "task": "6.1"
+  },
+  {
+    "q": "Which shift can be flagged by comparing feature contribution distributions over time?",
+    "o": [
+      "Generative response evaluation",
+      "Concept drift",
+      "Attribution drift",
+      "Training-serving skew"
+    ],
+    "a": 2,
+    "e": "Attribution drift. Compare distributions of feature contributions using consistent methods and versions. Investigate changed explanations alongside inputs and outcomes.",
+    "domain": "monitoring",
+    "task": "6.2"
+  }
+]

@@ -1,0 +1,22 @@
+<h2 id="task-9-1">Secure analytical assets and verify effective access</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An operations supervisor can open a dashboard but sees an authorization error for finance.gold.ticket_sales. The author can query it. Should the supervisor become the table owner?</p>
+<details><summary>Check your reasoning</summary><p>Determine which identity runs the query. Test warehouse access, navigation privileges for the catalog and schema, and SELECT on the object or governed view. Grant the relevant group only what it needs. Keep ownership with an accountable group that can manage the asset throughout staff changes.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=7916s">Watch the source lesson at 2:11:56</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Unity Catalog privileges</dt><dd>Check the necessary catalog, schema and object permissions for the executing identity. A workspace object grant alone may be insufficient.</dd>
+<dt>Three-part object name</dt><dd>Qualify a table or view by catalog, schema and object so its identity remains stable across session defaults.</dd>
+<dt>Group ownership</dt><dd>Assign responsibility and authority to an appropriate managed group so stewardship persists when an individual leaves.</dd>
+<dt>Protected projection or mask</dt><dd>Expose approved fields or masked values to the intended audience while restricting access to the underlying sensitive data.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Use the three-part namespace to disambiguate data across environments. Restrict base tables containing personal information and expose only approved fields or masked values. A shared link needs the correct publication and credential model. Test with identities representing both the allowed and restricted audiences.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-9-1-1">A user can open a workspace dashboard but a dataset query fails under the viewer’s identity. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=7916s">Watch 2:11:56</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=7980s">Continue at 2:13:00</a><details><summary>Check your answer</summary><p>Check warehouse access plus the relevant USE CATALOG, USE SCHEMA and SELECT privileges. Workspace sharing and Unity Catalog grants affect different resources.</p></details></li>
+<li id="skill-9-1-2">Two schemas expose a table called sales. How should a scheduled query resolve it? <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=7831s">Watch 2:10:31</a><details><summary>Check your answer</summary><p>Use a three-part catalog.schema.object identifier and verify its type and owner. For volume files use the supported volume path within that namespace.</p></details></li>
+<li id="skill-9-1-3">Restrict customer contact data in a reporting product. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=7942s">Watch 2:12:22</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=8044s">Continue at 2:14:04</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=8064s">Continue at 2:14:24</a><details><summary>Check your answer</summary><p>Assign ownership to a managed group, limit access to the base table, and publish a governed view or column mask as appropriate. Test both authorized and restricted roles using synthetic records.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Analyst-Associate-Exam-Guide-August-2026.pdf">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/access-control">Access control</a></p>

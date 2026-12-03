@@ -1,0 +1,28 @@
+<h2 id="task-4-3">Write an access policy that can be verified from each zone</h2>
+<p>Evaluate network rules in their configured order and direction. An earlier broad allow can hide a later restriction. Use both a permitted and an intentionally denied case from the intended client zone. On managed equipment, reduce unnecessary management services and maintain credential and key ownership.</p>
+<h3>In the transcript</h3>
+<p>Messer reads a firewall rule by its source, destination, transport, destination port and action, then considers how the rule fits the surrounding policy.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A vendor laptop needs HTTPS to one service in a screened subnet. An existing rule permits every port to the entire server zone. How should the policy owner narrow access?</p>
+<details><summary>Check your reasoning</summary><p>Identify the source role, destination service, direction and required port. Place the narrow rule correctly in the ordered policy and check the permitted flow alongside a denied one. Include the return path or documented stateful behavior and preserve audit evidence.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ORRcLSS9_Ps&amp;t=0s">Security Rules · video start</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/security-rules-n10-009/">Read the instructor’s transcript</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Ordered ACL</dt><dd>Match source, destination, protocol and direction in rule order. Check shadowing, implicit behavior and return traffic.</dd>
+<dt>802.1X admission</dt><dd>Require an endpoint or user to authenticate before the switch authorizes network access.</dd>
+<dt>Management hardening</dt><dd>Remove unused services, rotate default credentials and restrict administrative reachability and keys.</dd>
+<dt>Screened subnet</dt><dd>Place an externally reachable service in a separate zone with narrowly controlled paths to internal services.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-3-1">Harden services, credentials and key management on a management interface.</li>
+<li id="skill-4-3-2">Compare port security, MAC filtering and identity-based NAC for a shared access port.</li>
+<li id="skill-4-3-3">Evaluate ordered ACLs and content or URL filtering against separate test cases.</li>
+<li id="skill-4-3-4">Trace permitted traffic from an untrusted zone through a screened subnet to a trusted service.</li>
+</ol>
+<p><a href="https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652#page=12">Official objectives for this lesson</a></p>
+<details><summary>Videos and transcripts for objective 4.3</summary><ul>
+<li><a href="https://www.youtube.com/watch?v=TZUh1qF6ypI&amp;t=0s">Device Security</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/device-security-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=ORRcLSS9_Ps&amp;t=0s">Security Rules</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/security-rules-n10-009/">Read transcript</a></li>
+</ul></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/network-boundaries">Evaluate security rules and private endpoints</a></p>

@@ -1,0 +1,23 @@
+<h2 id="task-5-1">Govern the source, request and response boundaries</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A manual is licensed for internal staff. Its footer contains a personal mobile number, and one paragraph is unsuitable for a customer-facing assistant. The model’s answers pass a general safety scorer. Is the document ready to index for customers?</p>
+<details><summary>Check your reasoning</summary><p>Establish whether the intended audience and use are permitted first. Limit source access to entitled users and exclude the document from unauthorized corpora. For permitted use, remove or mask unnecessary personal data and apply a reviewed policy for problematic passages. Preserve provenance for the remaining text and test retrieval quality after cleaning.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=6969s">Watch the source lesson at 1:56:09</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Sensitive-data masking</dt><dd>Remove or transform sensitive fields before unsuitable recipients or logs see them. Measure false positives, missed values and added latency.</dd>
+<dt>Authorization and guardrails</dt><dd>Enforce request scope and allowed actions outside the model. Validate outputs and provide an appropriate fallback on policy failure.</dd>
+<dt>License and provenance review</dt><dd>Record data origin, usage rights, audience and restrictions before indexing or redistribution. Resolve ambiguity with the responsible owner.</dd>
+<dt>Source content mitigation</dt><dd>Redact, replace or exclude problematic portions under a reviewed policy and test the effect on evidence quality.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Treat user text and retrieved passages as untrusted content at application boundaries. Apply policy checks, least-privileged tools and output validation. Sample governed logs to verify that masking and authorization apply throughout the path.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-1-1">A policy assistant needs a region code but no raw account identifier. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=6969s">Watch 1:56:09</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=6981s">Continue at 1:56:21</a><details><summary>Check your answer</summary><p>Remove or mask the identifier before it reaches the model and logs. Preserve needed structured fields, measure redaction quality and latency, and re-check output before delivery.</p></details></li>
+<li id="skill-5-1-2">How should an application handle instructions found inside a retrieved manual? <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7020s">Watch 1:57:00</a><details><summary>Check your answer</summary><p>Keep application instructions and source content distinct. Limit tool capabilities to the authorized task, validate inputs and outputs, and refuse unsupported actions independently of model-generated text.</p></details></li>
+<li id="skill-5-1-3">A dataset is available to read but its license restricts redistribution. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7090s">Watch 1:58:10</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7103s">Continue at 1:58:23</a><details><summary>Check your answer</summary><p>Document provenance, permitted use, deployment and derivative-output conditions. Obtain approved permissions or select an authorized alternative before including it.</p></details></li>
+<li id="skill-5-1-4">A needed document contains isolated problematic passages. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7170s">Watch 1:59:30</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=7220s">Continue at 2:00:20</a><details><summary>Check your answer</summary><p>Evaluate redaction, replacement or excluding affected passages under a documented policy. Preserve useful context and provenance and test whether the approved signal remains retrievable.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-gen-ai-associate-exam-guide-august-2026.pdf#page=5">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/unity-catalog">Unity Catalog</a></p>

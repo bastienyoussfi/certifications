@@ -1,0 +1,35 @@
+<h2 id="task-7-1">Choose pandas API on Spark or a vectorized UDF</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A pandas notebook currently runs on one machine. The team wants familiar operations on a much larger table and one custom numerical transformation. Does calling toPandas on the whole table meet either scaling requirement?</p>
+<details><summary>Check your reasoning</summary><p>Use pandas API on Spark for supported pandas-style operations backed by Spark execution. Inspect plans for expensive shuffles and index operations. Converting the full result to local pandas materializes it in one process. Keep that conversion bounded to a small sample or final result that fits.</p></details>
+<p><a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=8820s">Watch the source lesson at 2:27:00</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>pandas API on Spark</dt><dd>Use distributed Spark-backed pandas-style DataFrames for supported operations. Check semantics, index costs and partition movement when porting code.</dd>
+<dt>Scalar pandas UDF</dt><dd>Declare a column function operating on batches of values using pandas and Arrow, with a matching return type and output length for the scalar form.</dd>
+<dt>Built-in column expression</dt><dd>Prefer a supported native expression when it already provides the transformation. It can participate in Spark SQL planning and avoids a Python boundary.</dd>
+<dt>Bounded local conversion</dt><dd>Convert only a bounded result known to fit in memory when a local pandas consumer is required. toPandas collects the selected output locally.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>For a custom element-wise transformation on batches, declare a scalar pandas UDF with a precise return type, accept a pandas Series, and return a Series of the same length for that UDF form. Spark uses Arrow for columnar transfer. A vectorized UDF still requires compatible Python dependencies on the workers and explicit handling of nulls. Compare with built-in expressions first.</p>
+<h3>Cross the Python boundary deliberately</h3>
+<p>A scalar pandas UDF receives batches of values. Declare its return type and return one element per input element in each batch. Activate your Python virtual environment before starting the local SparkSession so its workers use the same interpreter. Install the SQL dependencies there using python -m pip install &quot;pyspark[sql]==4.0.1&quot;. The two-row sample is safe to inspect locally.</p>
+<p><a href="https://spark.apache.org/docs/4.0.1/api/python/tutorial/sql/arrow_pandas.html">Apache Spark · Arrow and pandas UDFs</a></p>
+<h3>Predict the fares returned by the vectorized function</h3>
+<pre><code>import pandas as pd
+from pyspark.sql.functions import pandas_udf
+
+@pandas_udf(&quot;double&quot;)
+def dollars(cents: pd.Series) -&gt; pd.Series:
+    return cents / 100.0
+
+fares = spark.createDataFrame([(425,), (150,)], &quot;cents long&quot;)
+fares.select(dollars(&quot;cents&quot;).alias(&quot;dollars&quot;)).orderBy(&quot;dollars&quot;).show()</code></pre>
+<details><summary>Check the result</summary><p>The sorted values are 1.50 and 4.25. Arrow transfers batches between Spark and Python. Series arithmetic preserves the batch length. For this simple division, a built-in Spark column expression is sufficient.</p></details>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-7-1-1">Replace a full toPandas collection with a pandas API on Spark groupby and identify the remaining distributed boundary. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=8820s">Watch 2:27:00</a></li>
+<li id="skill-7-1-2">Declare a scalar pandas UDF, apply it to a column and check that each input batch yields the same number of output values. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=8940s">Watch 2:29:00</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=8964s">Continue at 2:29:24</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=9116s">Continue at 2:31:56</a></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-associate-developer-apache-spark-exam-guide-august-2026.pdf">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/spark-dataframes">Spark DataFrame API</a></p>

@@ -1,0 +1,22 @@
+<h2 id="task-2-3">Track experiments and evaluate competing models</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A rare-delay classifier achieves 99% accuracy by predicting on-time for every delivery. Meanwhile a new explanation generator gets a better average rating from an automated judge. Should either be promoted?</p>
+<details><summary>Check your reasoning</summary><p>For the classifier inspect recall on actual delays, precision at the operating threshold and the cost of mistakes. For generated explanations define a rubric for factual support and usefulness, compare outputs on the same prompts, and calibrate the judge against human ratings. Record which evaluation set and judge version produced the result.</p></details>
+<p><a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=2889s">Watch the source lesson at 48:09</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Precision</dt><dd>Of predicted positives, measure the fraction that were truly positive. This matters when an unnecessary intervention is expensive.</dd>
+<dt>Recall</dt><dd>Of actual positives, measure the fraction the model detected. Inspect it alongside false positives when adjusting a decision threshold.</dd>
+<dt>Experiment lineage</dt><dd>Associate each run with dataset version, code, parameters, environment, metrics and artifacts. Preserve enough detail for a replay.</dd>
+<dt>Calibrated LLM judge</dt><dd>Use a specific rubric, representative inputs and human checks for agreement and bias. Freeze judge configuration when comparing runs.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Use Experiments to compare runs and parameters, managed Pipelines for repeatable workflows, or self-managed Kubeflow when the organization needs and can operate Kubernetes-level control. Link source data snapshots, code, environment, parameters, metrics and produced model artifacts.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-3-1">Choose Experiments for tracking runs, managed Pipelines for a repeatable graph or self-managed Kubeflow for a cluster-level requirement. Name the operating work each choice leaves with the team. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=2889s">Watch 48:09</a></li>
+<li id="skill-2-3-2">Compute precision and recall at a decision threshold. For a generator, define an LLM-judge rubric and compare its judgments with blinded human ratings. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=2999s">Watch 49:59</a> · <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=3094s">Continue at 51:34</a></li>
+<li id="skill-2-3-3">Follow a registered version back to its training run, code revision, dataset and environment. Identify the missing link if the result cannot be reproduced. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=2915s">Watch 48:35</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf#page=2">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/validate-pipeline-output">Make a clean delivery reproducible</a></p>

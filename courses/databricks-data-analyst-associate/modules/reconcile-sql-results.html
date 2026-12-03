@@ -1,0 +1,53 @@
+<h2 id="task-4-2">Reconcile SQL results at the right grain</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A daily dashboard subtracts refunds from sales. Yesterday one sale received two partial refunds. The joined result now reports more gross revenue even though no sales were added. How should the query be repaired?</p>
+<details><summary>Check your reasoning</summary><p>Write down one row per sale as the required grain. Aggregate refunds by sale ID first, then left join that summary to sales. Replace a missing refund total with zero only because the business definition treats absence of refunds that way. Check both row count and monetary totals, including a sale with no refunds.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=3032s">Watch the source lesson at 50:32</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Preaggregate and left join</dt><dd>Reduce many-side transactions to one row per business key and retain unmatched facts. Verify counts and sums at the declared grain.</dd>
+<dt>UNION ALL</dt><dd>Append compatible result sets while preserving duplicate rows. Use deduplication only under an explicit business rule.</dd>
+<dt>Deterministic top-N ordering</dt><dd>Sort by the business metric and a stable tie breaker before applying LIMIT. Use a defined period and grouping grain.</dd>
+<dt>Delta time travel</dt><dd>Query a specified retained historical version or timestamp. Ensure required data and transaction history remain available for the relevant inputs.</dd>
+<dt>Managed CTAS</dt><dd>Use CREATE TABLE AS SELECT with a suitable managed destination to persist a governed result from compatible sources. Consider independent lifecycle when choosing external storage.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Filter input dates with an explicit boundary and use a stable tie breaker for top-N results. Use the right table type for output ownership and storage lifecycle. To reproduce an older report, record versions for every relevant input and verify the underlying Delta data files remain available.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-2-1">Reconcile ticket and known-fare counts. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=3032s">Watch 50:32</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=3144s">Continue at 52:24</a><details><summary>Check your answer</summary><p>COUNT(*) includes all rows, COUNT(fare) skips nulls, AVG ignores nulls and approximate distinct counts trade exactness for efficiency. Compare aggregates at the same grain.</p></details></li>
+<li id="skill-4-2-2">Combine ticket sales and refunds without losing unrefunded sales. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=3348s">Watch 55:48</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=3418s">Continue at 56:58</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=3525s">Continue at 58:45</a><details><summary>Check your answer</summary><p>Aggregate the many-side to the sale key, then LEFT JOIN. Validate composite keys where necessary. UNION ALL preserves repeated rows, whereas UNION removes duplicate result rows.</p></details></li>
+<li id="skill-4-2-3">Select the top three stations for a given service day. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=3217s">Watch 53:37</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=3236s">Continue at 53:56</a><details><summary>Check your answer</summary><p>Filter the day before grouping, order by revenue descending and add a stable station tie breaker before LIMIT. Use HAVING for conditions on computed groups.</p></details></li>
+<li id="skill-4-2-4">Unify CSV references and Parquet or Delta sales under Unity Catalog. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=672s">Watch 11:12</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=699s">Continue at 11:39</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=3667s">Continue at 1:01:07</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=3696s">Continue at 1:01:36</a><details><summary>Check your answer</summary><p>Read each source with a suitable schema and type alignment, then use a managed CTAS when the catalog should control storage. Use a registered external location for an external table and agree on its independent file lifecycle.</p></details></li>
+<li id="skill-4-2-5">Reproduce a prior Delta report. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=4141s">Watch 1:09:01</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=4189s">Continue at 1:09:49</a><details><summary>Check your answer</summary><p>Identify the committed version through table history and use VERSION AS OF or TIMESTAMP AS OF with a retained snapshot. Required data files must still exist.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Analyst-Associate-Exam-Guide-August-2026.pdf">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Reconcile sales and partial refunds in SQL</h2>
+<p>Run this Python 3 script with its built-in SQLite engine. The SQL uses joins and aggregates shared with Databricks SQL. The fixture has three sales, two partial refunds for one sale and an unrefunded sale with the same price as another. Predict the gross and net totals before running python lab.py.</p>
+<pre><code>import sqlite3
+
+with sqlite3.connect(&quot;:memory:&quot;) as db:
+    db.executescript(&quot;&quot;&quot;
+        CREATE TABLE sales(id INTEGER PRIMARY KEY, cents INTEGER NOT NULL);
+        CREATE TABLE refunds(id INTEGER PRIMARY KEY, sale_id INTEGER, cents INTEGER);
+        INSERT INTO sales VALUES (1, 1200), (2, 800), (3, 1200);
+        INSERT INTO refunds VALUES (11, 1, 200), (12, 1, 100), (13, 2, 50);
+    &quot;&quot;&quot;)
+    direct = &quot;&quot;&quot;
+        SELECT COUNT(*), SUM(s.cents), SUM(s.cents - COALESCE(r.cents, 0))
+        FROM sales AS s LEFT JOIN refunds AS r ON s.id = r.sale_id
+    &quot;&quot;&quot;
+    repaired = &quot;&quot;&quot;
+        WITH by_sale AS (
+            SELECT sale_id, SUM(cents) AS refund_cents
+            FROM refunds GROUP BY sale_id
+        )
+        SELECT COUNT(*), SUM(s.cents),
+               SUM(s.cents - COALESCE(r.refund_cents, 0))
+        FROM sales AS s LEFT JOIN by_sale AS r ON s.id = r.sale_id
+    &quot;&quot;&quot;
+    for label, query in [(&quot;direct&quot;, direct), (&quot;reconciled&quot;, repaired)]:
+        print(label, *db.execute(query).fetchone())</code></pre>
+<details><summary>Check the result</summary><pre>direct 4 4400 4050
+reconciled 3 3200 2850</pre><p>Gross receipts are 1,200 + 800 + 1,200 = 3,200 cents. Refunds total 350, giving net revenue of 2,850. The direct join repeats sale 1. SUM(DISTINCT amount) would also be wrong because two legitimate sales have the same price. Add a 25-cent refund to sale 3. The corrected row count and gross should hold steady while net falls by 25.</p></details>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/spark-sql">SQL commands and logic</a></p>

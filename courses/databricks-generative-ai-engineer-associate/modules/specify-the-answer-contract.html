@@ -1,0 +1,22 @@
+<h2 id="task-1-1">Specify the answer contract before choosing a model</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A work-order form needs an asset ID and a deadline from a technician’s note. The note supplies the asset but says nothing about a deadline. The prototype invents a date to complete its JSON. How should the system behave?</p>
+<details><summary>Check your reasoning</summary><p>Choose extraction for fields present in the note. Define a nullable date, accepted formats and an explicit missing-information outcome. Parse and validate the model response before writing to the form. Re-run a case with no date as well as one with an ambiguous date and one with a valid date.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=339s">Watch the source lesson at 5:39</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Structured output contract</dt><dd>Define required fields, types and allowed missing values. Use parsing and schema validation before downstream use.</dd>
+<dt>Classification</dt><dd>Map an input to one or more permitted categories and define how to handle uncertain cases.</dd>
+<dt>Information extraction</dt><dd>Identify fields supported by the input source, retaining missing values and evidence as appropriate.</dd>
+<dt>Retrieval-augmented generation</dt><dd>Retrieve relevant authorized material and condition the answer on it. Track source IDs to verify support.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Classification assigns one of a bounded set of labels. Extraction locates a value in evidence. Generation composes an answer. Retrieval brings outside evidence into the request. An application can combine these tasks while keeping each contract testable.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-1-1">A downstream system expects JSON with a nullable effective date. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=339s">Watch 5:39</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=412s">Continue at 6:52</a><details><summary>Check your answer</summary><p>Provide the field names, types, allowable nulls and one representative example. Parse and validate the returned object before passing it on, and handle invalid output explicitly.</p></details></li>
+<li id="skill-1-1-2">A user wants one of six approved request categories. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=305s">Watch 5:05</a><details><summary>Check your answer</summary><p>Treat it as classification with a bounded label set. Use extraction for fields present in the input and generation for a new narrative. Provide an uncertainty path for ambiguous cases.</p></details></li>
+<li id="skill-1-1-3">An application must quote current manuals and output a source ID. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=563s">Watch 9:23</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=619s">Continue at 10:19</a><details><summary>Check your answer</summary><p>Assemble query preparation, authorized retrieval, a context-bearing prompt, generation and output validation. Carry the passage IDs through to the final verifier.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-gen-ai-associate-exam-guide-august-2026.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/databricks-platform">The Databricks platform</a></p>

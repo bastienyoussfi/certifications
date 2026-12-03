@@ -1,0 +1,36 @@
+<h2 id="task-5-2">Use error counters and power evidence to isolate a link fault</h2>
+<p>Absolute error counters can reflect old faults. Capture two readings over a known interval while reproducing the user’s symptom. Separate loss of power from loss of signal and from policy-disabled interfaces. Each leaves a different trace in link state, counters or PoE allocation.</p>
+<h3>In the transcript</h3>
+<p>The interface lesson interprets Ethernet size and error counters and distinguishes malformed traffic from a port that is disabled or suspended.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A camera drops offline when several new phones power up. Its interface has no new CRC errors, but the switch reports its power allocation is exhausted. What should the technician test?</p>
+<details><summary>Check your reasoning</summary><p>Compare the switch’s available PoE watts and per-port standard with device demand. A clean frame-error counter and a denied power request point to the power path. Use current and historical counters together before replacing a data cable.</p></details>
+<p><a href="https://www.youtube.com/watch?v=7b4RkdITO4Q&amp;t=0s">Interface Issues · video start</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/interface-issues-n10-009/">Read the instructor’s transcript</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>PoE budget</dt><dd>Compare total and per-port power allocation with the device requirement and required PoE standard.</dd>
+<dt>Physical signal integrity</dt><dd>Rising CRC errors, excessive attenuation or marginal receive power warrant checking cable type, termination, optics and length.</dd>
+<dt>Administrative state</dt><dd>An administratively disabled interface requires checking intended configuration and change history before enabling it.</dd>
+<dt>MTU consistency</dt><dd>An oversized frame relative to the configured path limit can be dropped. Compare supported frame sizes at each hop.</dd>
+</dl>
+<h3>Read two observations together</h3>
+<div class="tbl"><table><thead><tr><th>Evidence</th><th>Next comparison</th></tr></thead><tbody>
+<tr><td>CRC errors increase while optical receive power is marginal</td><td>Check compatible fiber and optics, polarity, cleanliness, bend radius and loss budget.</td></tr>
+<tr><td>A pair map fails or errors rise near electrical equipment</td><td>Inspect termination, twists, shielding requirements and run length.</td></tr>
+<tr><td>Small frames pass while large frames drop</td><td>Compare interface MTUs and giant counters along the path.</td></tr>
+<tr><td>A port reports error-disabled or suspended</td><td>Read the stated reason, the aggregation state and approved configuration before restoring service.</td></tr>
+<tr><td>A powered device fails only after adding another load</td><td>Compare required standard and per-port limit with total remaining switch power.</td></tr>
+</tbody></table></div>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-2-1">Check copper category, shielding, pair termination and interference or fiber type, polarity and attenuation.</li>
+<li id="skill-5-2-2">Compare deltas in CRC, runt, giant and drop counters with port state.</li>
+<li id="skill-5-2-3">Check PoE class, total budget, optical power and transceiver compatibility.</li>
+</ol>
+<p><a href="https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652#page=13">Official objectives for this lesson</a></p>
+<details><summary>Videos and transcripts for objective 5.2</summary><ul>
+<li><a href="https://www.youtube.com/watch?v=L6P6ovTEPvU&amp;t=0s">Cable Issues</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/cable-issues-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=7b4RkdITO4Q&amp;t=0s">Interface Issues</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/interface-issues-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=_IeIUxDe1fo&amp;t=0s">Hardware Issues</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/hardware-issues-n10-009/">Read transcript</a></li>
+</ul></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/monitoring-signals">Choose a signal and route an alert</a></p>

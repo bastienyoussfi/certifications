@@ -1,0 +1,18 @@
+# Add Associate Cloud Engineer, then A+
+
+**Publish Google Cloud Associate Cloud Engineer first and CompTIA A+ V15 second.** Associate Cloud Engineer connects both recent releases. Network+ learners can apply routing and subnetting to a Google Cloud network, while data engineers can learn to operate the infrastructure their pipelines depend on. A+ gives beginning IT technicians a route into Network+ through device connectivity and troubleshooting. It belongs in the catalog as one credential with two required exams. [Google credential](https://cloud.google.com/learn/certification/cloud-engineer) · [CompTIA credential](https://www.comptia.org/en-us/certifications/a/) · [Live catalog](https://letsgetcertified.com/courses)
+
+## Associate Cloud Engineer covers the June 2026 guide
+
+Aliaksandr Arashkevich’s November 2026 series runs **6h 16m 14s**. We checked the full English automatic captions for all ten YouTube videos against Google’s **June 30, 2026** standard exam guide. The 8,880 timed captions contain spoken instruction for **all 12 numbered objectives across four domains**. Part 4 explains how to expand an exhausted subnet after checking for overlapping address ranges. Part 8 covers the current guide’s Agent Runtime objective by explaining how to deploy an agent with a service identity limited to the tools it needs. [Official exam guide](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf) · [YouTube playlist and transcripts](https://www.youtube.com/playlist?list=PLfRBIDGccslM) · [First video](https://www.youtube.com/watch?v=JK5Eq4qD9yM) · [Subnet example at 2:14](https://www.youtube.com/watch?v=6fu3VBFhqig&t=134s) · [Agent Runtime example at 9:19](https://www.youtube.com/watch?v=tU43qCj8Bcs&t=559s)
+
+## A+ covers both required V15 exams
+
+Professor Messer publishes a full English transcript for every video in his two A+ playlists. We matched **137 videos and transcripts**, totaling **23h 52m**, to CompTIA’s two current exam guides, both document version 4.0. [Core 1 official guide](https://lecbyo.files.cmp.optimizely.com/download/34be017cb73211ef8985a6f347fbf652) · [Core 2 official guide](https://lecbyo.files.cmp.optimizely.com/download/cefedfb2b8a511ef809306d06d323538)
+
+| Required exam | Verified coverage | Example from the transcript |
+|---|---|---|
+| Core 1 (220-1201) | 63 videos, **27 of 27** numbered objectives. [YouTube playlist](https://www.youtube.com/playlist?list=PLG49S3nxzAnnes8ZGI-OBlKEukHCX46N8) · [Transcripts](https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/) | Objective 5.6 distinguishes a worn printer pickup roller from a stalled print queue. [Printer troubleshooting](https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-printers-220-1201/) |
+| Core 2 (220-1202) | 74 videos, **36 of 36** numbered objectives. [YouTube playlist](https://www.youtube.com/playlist?list=PLG49S3nxzAnn7PDGQ17m5AYbDRhnW7vOb) · [Transcripts](https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/220-1202-training-course/) | Objective 4.10 explains the risk of entering private customer data into a public AI service. [Managing AI](https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/managing-ai-220-1202/) |
+
+We verified spoken coverage at the numbered-objective level for both credentials. Hands-on execution of each individual exam-guide bullet remains unverified. [Cloud Engineer objective map](../research_notes/Next%20cloud%20and%20infrastructure%20certifications/engineer.md) · [A+ transcript checks](../research_notes/Next%20cloud%20and%20infrastructure%20certifications/infra.md)

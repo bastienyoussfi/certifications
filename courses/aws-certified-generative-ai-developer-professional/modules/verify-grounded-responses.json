@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What checks a factual claim against its source passage?",
+    "o": [
+      "Screen incoming content",
+      "Isolate untrusted context and restrict tools",
+      "Verify contextual grounding",
+      "Screen outgoing content"
+    ],
+    "a": 2,
+    "e": "Verify contextual grounding. Compare answer claims with authorized reference passages and check relevance to the question; abstain when support is missing.",
+    "domain": "safety",
+    "task": "3.1"
+  },
+  {
+    "q": "What screens a generated response immediately before delivery?",
+    "o": [
+      "Verify contextual grounding",
+      "Screen outgoing content",
+      "Screen incoming content",
+      "Isolate untrusted context and restrict tools"
+    ],
+    "a": 1,
+    "e": "Screen outgoing content. Check generated responses before delivery and define a safe fallback when output violates policy.",
+    "domain": "safety",
+    "task": "3.1"
+  },
+  {
+    "q": "Which control limits what a document-reading assistant can actually change?",
+    "o": [
+      "Screen incoming content",
+      "Screen outgoing content",
+      "Verify contextual grounding",
+      "Isolate untrusted context and restrict tools"
+    ],
+    "a": 3,
+    "e": "Isolate untrusted context and restrict tools. Mark external content as data, enforce independent tool permissions and validate actions at the service. Layer these controls with screening.",
+    "domain": "safety",
+    "task": "3.1"
+  }
+]

@@ -1,0 +1,22 @@
+<h2 id="task-5-2">Choose an optimization and verify correctness</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A weekly report usually filters by depot and week. Older data was clustered on an unrelated key. One repeated run looks fast while the first query of the morning still scans nearly every file. What should the analyst measure?</p>
+<details><summary>Check your reasoning</summary><p>Inspect query history, cache status, relevant predicates and files or bytes read on comparable executions. A warm result can conceal the cost of the physical scan. Capture the representative workload before considering clustering. Compare scan metrics after a supported layout change and validate that the answer is unchanged.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=4995s">Watch the source lesson at 1:23:15</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Cached result reuse</dt><dd>Recognize when a compatible previous result is reused. Record input version, compute state and cache status in comparisons.</dd>
+<dt>Predictive optimization</dt><dd>Use managed maintenance on eligible tables. Confirm feature eligibility and inspect operations and their costs.</dd>
+<dt>Automatic liquid clustering</dt><dd>Consider automatic clustering for supported tables and workloads with evolving filters. Validate with representative scan metrics.</dd>
+<dt>Semantic reconciliation</dt><dd>Compare known reference results and intermediate grains. Correct joins, null rules or boundaries before changing performance settings.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>For eligible Unity Catalog managed tables, predictive optimization can manage maintenance. Automatic liquid clustering uses workload information for clustering choices on supported tables. Neither corrects a missing join predicate or an incorrect date boundary. Reconcile data at defined grain before interpreting performance gains.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-2-1">A developer wants to reuse an earlier SQL statement. Does its old duration predict a cold run? <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=4995s">Watch 1:23:15</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=5098s">Continue at 1:24:58</a><details><summary>Check your answer</summary><p>Recover the statement and parameters from query history. Inspect cache use and compare runs with matching compute state and input versions.</p></details></li>
+<li id="skill-5-2-2">A large managed Delta table has changing filter patterns. How should the team decide on maintenance? <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=5304s">Watch 1:28:24</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=5353s">Continue at 1:29:13</a><details><summary>Check your answer</summary><p>Check access patterns, eligibility and existing layout. Predictive optimization manages supported table maintenance. Automatic liquid clustering can select clustering keys for eligible tables using observed workload patterns.</p></details></li>
+<li id="skill-5-2-3">A calculated revenue falls after a lookup table gains a row. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=5422s">Watch 1:30:22</a><details><summary>Check your answer</summary><p>Test keys and join direction, inspect unmatched records, and reconcile intermediate row counts and sums against a small reference output before tuning performance.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Analyst-Associate-Exam-Guide-August-2026.pdf">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/delta-lake">Delta Lake</a></p>

@@ -1,0 +1,30 @@
+<h2 id="task-3-3">Measure data loss and service restoration separately</h2>
+<p>Start the recovery clock at disruption and stop it when the agreed service is actually usable. Measure data loss from the most recent consistent recoverable point. Replication, application dependencies and DNS or traffic cutover can each change the outcome of a rehearsal.</p>
+<h3>In the transcript</h3>
+<p>The recovery lesson measures restoration time and the age of recoverable data independently. A design can satisfy one business requirement and miss the other.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A site loses power at 10:00. A replacement serves clients at 10:35 with data current to 09:52. The targets are 30 minutes to restore and 10 minutes of data loss. Which target was missed?</p>
+<details><summary>Check your reasoning</summary><p>The time to restore service was 35 minutes, five beyond its target. The eight-minute recovery-point gap stayed within tolerance. Record the two observations separately and repeat the exercise with the actual dependencies and traffic cutover.</p></details>
+<p><a href="https://www.youtube.com/watch?v=NaXMohP4-vU&amp;t=0s">Disaster Recovery · video start</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/disaster-recovery-n10-009/">Read the instructor’s transcript</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Recovery time objective</dt><dd>The maximum acceptable delay to restore service. Compare the outage and service-ready times.</dd>
+<dt>Recovery point objective</dt><dd>The maximum tolerable loss of data measured in time. Compare failure time with the latest consistent recoverable state.</dd>
+<dt>Mean time to repair</dt><dd>Average time required to restore operation after a failure, measured across incidents.</dd>
+<dt>Mean time between failures</dt><dd>Average operating time between failures of a repairable component. A long interval says little about the duration of a particular recovery.</dd>
+</dl>
+<h3>Decide what must already exist at the recovery site</h3>
+<p>A cold site supplies space and basic facilities. A warm site has some systems or data ready. A hot site is prepared for rapid service. In active-passive operation, traffic must move to the standby. Active-active operation shares live work but still needs consistency and capacity after one site fails. Test whether the surviving site can carry the full load.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-3-1">Separate recovery targets from observed repair and failure metrics.</li>
+<li id="skill-3-3-2">Choose hot, warm or cold recovery facilities for required time and budget.</li>
+<li id="skill-3-3-3">Compare active-active and active-passive behavior when a member fails.</li>
+<li id="skill-3-3-4">Run a tabletop exercise and then validate the real failover path and dependency order.</li>
+</ol>
+<p><a href="https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652#page=11">Official objectives for this lesson</a></p>
+<details><summary>Videos and transcripts for objective 3.3</summary><ul>
+<li><a href="https://www.youtube.com/watch?v=NaXMohP4-vU&amp;t=0s">Disaster Recovery</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/disaster-recovery-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=dsvNPjK0ihM&amp;t=0s">Network Redundancy</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/network-redundancy-n10-009/">Read transcript</a></li>
+</ul></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/recovery-drills">Prove a backup restore and a regional failover</a></p>

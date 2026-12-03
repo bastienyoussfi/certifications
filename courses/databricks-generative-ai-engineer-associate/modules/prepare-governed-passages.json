@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which stage needs attention when scanned pages yield no extracted text?",
+    "o": [
+      "Format-aware parsing",
+      "Structure-aware chunking",
+      "Boilerplate filtering",
+      "Governed Delta chunk table"
+    ],
+    "a": 0,
+    "e": "Format-aware parsing. Choose a parser or OCR approach appropriate to source format and validate reading order, tables and lost characters.",
+    "domain": "data",
+    "task": "2.1"
+  },
+  {
+    "q": "What should preserve stable chunk IDs and document revisions?",
+    "o": [
+      "Governed Delta chunk table",
+      "Structure-aware chunking",
+      "Format-aware parsing",
+      "Boilerplate filtering"
+    ],
+    "a": 0,
+    "e": "Governed Delta chunk table. Persist stable keys, text, document revision, provenance and access metadata. Support refresh, deletion and reproducible evaluation.",
+    "domain": "data",
+    "task": "2.1"
+  },
+  {
+    "q": "What removes confirmed repeated content that pollutes retrieval?",
+    "o": [
+      "Boilerplate filtering",
+      "Format-aware parsing",
+      "Governed Delta chunk table",
+      "Structure-aware chunking"
+    ],
+    "a": 0,
+    "e": "Boilerplate filtering. Remove repeated noninformative material after confirming it carries no meaningful conditions. Preserve source offsets or other citation metadata.",
+    "domain": "data",
+    "task": "2.1"
+  }
+]

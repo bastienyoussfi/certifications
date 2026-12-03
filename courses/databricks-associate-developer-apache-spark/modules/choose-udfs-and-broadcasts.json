@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What strategy uses a small relation as the local join build side?",
+    "o": [
+      "Broadcast variable",
+      "Stateful streaming operator",
+      "Broadcast join",
+      "Accumulator"
+    ],
+    "a": 2,
+    "e": "Broadcast join. Broadcast a sufficiently small eligible relation for a join and inspect the physical plan. Confirm the build side fits each executor and semantics permit the strategy.",
+    "domain": "dataframes",
+    "task": "3.3"
+  },
+  {
+    "q": "What distributes a read-only Python lookup object to worker tasks?",
+    "o": [
+      "Broadcast join",
+      "Scalar UDF",
+      "Broadcast variable",
+      "Stateful streaming operator"
+    ],
+    "a": 2,
+    "e": "Broadcast variable. Distribute a small, read-only object to workers for reuse within tasks. Treat the broadcast contents as immutable on the workers.",
+    "domain": "dataframes",
+    "task": "3.3"
+  },
+  {
+    "q": "What should maintain keyed information for a query spanning multiple streaming batches?",
+    "o": [
+      "Scalar UDF",
+      "Stateful streaming operator",
+      "Broadcast join",
+      "Broadcast variable"
+    ],
+    "a": 1,
+    "e": "Stateful streaming operator. Use supported keyed state APIs or built-in streaming operations when a result depends on records from earlier batches. Persist query progress through checkpoints.",
+    "domain": "dataframes",
+    "task": "3.3"
+  }
+]

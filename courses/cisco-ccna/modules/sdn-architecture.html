@@ -1,0 +1,20 @@
+<h2 id="task-6-3">Trace overlay, underlay and controller interfaces</h2>
+<p>The SDN lecture identifies the device-facing controller interface used to program or inspect network state.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Two overlay endpoints cannot exchange tunneled traffic after an underlay route disappears. Should the application team rewrite its overlay policy first?</p>
+<details><summary>Check your reasoning</summary><p>Verify reachability between the tunnel endpoints in the transport network. The overlay encapsulates tenant traffic and depends on functioning underlay forwarding. Check policy distribution separately through the controller interfaces.</p></details>
+<p><a href="https://www.youtube.com/watch?v=7HhWCeXDTpA&amp;t=149s">Jeremy’s IT Lab · 2:29</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/122">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Underlay</dt><dd>The transport network supplies IP reachability between fabric or tunnel endpoints.</dd>
+<dt>Overlay</dt><dd>Logical connectivity and segmentation are built over the transport network, often through encapsulation.</dd>
+<dt>Northbound API</dt><dd>An application uses the controller’s northbound interface to request information or express intent.</dd>
+<dt>Southbound interface</dt><dd>A controller uses device-facing interfaces to read state or program forwarding behavior.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-6-3-1">Draw application, controller, transport fabric and tunnel endpoints. Label northbound and southbound API interactions.</li>
+<li id="skill-6-3-2">Trace the outer underlay packet and inner overlay packet separately, including where the control plane programs a data-plane entry.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/modern-network-design">Separate centralized decisions from packet forwarding</a></p>

@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which SQL object remains local to the SparkSession that registered the DataFrame?",
+    "o": [
+      "Explicit result ordering",
+      "Directory partitioning",
+      "Session temporary view",
+      "Bucketing"
+    ],
+    "a": 2,
+    "e": "Session temporary view. Register a DataFrame with createOrReplaceTempView to query it from SQL in the same session. Its name disappears at the end of that session.",
+    "domain": "sql",
+    "task": "2.2"
+  },
+  {
+    "q": "Which layout can prune entire date directories when the date filter is known?",
+    "o": [
+      "Session temporary view",
+      "Directory partitioning",
+      "Bucketing",
+      "Explicit result ordering"
+    ],
+    "a": 1,
+    "e": "Directory partitioning. Physically organize output by chosen column values so eligible filters can prune files. Watch partition cardinality and small files.",
+    "domain": "sql",
+    "task": "2.2"
+  },
+  {
+    "q": "Which object can be visible by catalog name to future authorized sessions?",
+    "o": [
+      "Bucketing",
+      "Directory partitioning",
+      "Persistent catalog table",
+      "Session temporary view"
+    ],
+    "a": 2,
+    "e": "Persistent catalog table. Write or register a table with durable data and metadata that authorized future sessions can resolve. Verify catalog, schema and storage lifecycle.",
+    "domain": "sql",
+    "task": "2.2"
+  }
+]

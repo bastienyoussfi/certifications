@@ -1,0 +1,30 @@
+<h2 id="task-3-1">Balance transport traffic and steer DNS clients</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A ticket service exposes a TCP protocol inside a region. A separate public hostname should direct clients to a healthy region. Will changing a DNS profile also move an existing TCP connection?</p>
+<details><summary>Check your reasoning</summary><p>Use a regional Standard Load Balancer for the TCP endpoint. Define its frontend, backend pool, health probe and rule. Decide whether clients need a public or private frontend. For global DNS steering, configure a Traffic Manager profile with appropriate routing and endpoint monitoring. DNS changes affect subsequent lookups subject to caching and the client’s reconnection behavior.</p></details>
+<p><a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=5848s">Watch the source lesson at 1:37:28</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Regional Load Balancer</dt><dd>Distribute TCP or UDP flows through a regional frontend and health-probed backend pool. Choose a private frontend for internal consumers.</dd>
+<dt>Traffic Manager</dt><dd>Answer DNS queries according to profile routing and endpoint health. TTL and client caching affect how quickly new lookups move to another endpoint.</dd>
+<dt>Inbound NAT rule</dt><dd>Map a particular frontend port to a backend address and port for a specific service endpoint. Apply appropriate access controls.</dd>
+<dt>Gateway Load Balancer</dt><dd>Chain supported network virtual appliances transparently into the supported traffic path using a service chain. Verify the appliance and frontend integration.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>A load-balancing rule distributes a frontend flow to an eligible pool member. An inbound NAT rule maps a frontend port to a particular backend endpoint. For explicit egress, compare Load Balancer outbound rules and NAT Gateway against the needed SNAT capacity. Gateway Load Balancer serves a separate purpose when supported appliances must sit transparently in the traffic path.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-1-1">Separate TCP or UDP needs from HTTP host or path routing in the requirements. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=5848s">Watch 1:37:28</a></li>
+<li id="skill-3-1-2">Choose an internal TCP service for a Load Balancer backend pool. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=5907s">Watch 1:38:27</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=5923s">Continue at 1:38:43</a></li>
+<li id="skill-3-1-3">Match the SKU and tier to address family, availability and regional scope requirements. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=5864s">Watch 1:37:44</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=5933s">Continue at 1:38:53</a></li>
+<li id="skill-3-1-4">Select a private frontend for the internal ledger and a public frontend for the public entry point. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=5907s">Watch 1:38:27</a></li>
+<li id="skill-3-1-5">Decide whether frontends in multiple regions need a cross-region distribution layer. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=5933s">Watch 1:38:53</a></li>
+<li id="skill-3-1-6">Trace one frontend through the backend pool to a probe that tests service readiness. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6005s">Watch 1:40:05</a></li>
+<li id="skill-3-1-7">Create a Traffic Manager routing design and predict the effect of DNS TTL during failover. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6333s">Watch 1:45:33</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6419s">Continue at 1:46:59</a></li>
+<li id="skill-3-1-8">Place a supported appliance pair in the Gateway Load Balancer chain and trace the return path. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6505s">Watch 1:48:25</a></li>
+<li id="skill-3-1-9">Specify the frontend port, backend port, protocol and probe for a load-balancing rule. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6013s">Watch 1:40:13</a></li>
+<li id="skill-3-1-10">Pick an inbound NAT mapping for one named backend and distinguish it from the pooled service rule. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6098s">Watch 1:41:38</a></li>
+<li id="skill-3-1-11">Estimate SNAT demand and identify the explicit outbound configuration for the backend instances. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=6114s">Watch 1:41:54</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700#design-and-implement-azure-load-balancer-and-azure-traffic-manager">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/dns-and-balancing">Resolve a service name and probe its backends</a></p>

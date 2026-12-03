@@ -1,0 +1,24 @@
+<h2 id="task-1-3">Apply Trust Layer and model controls</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A privacy reviewer asks whether the service model can retain prompts, which fields leave the org and whether a prohibited model family is available. What evidence answers each question?</p>
+<details><summary>Check your reasoning</summary><p>Review the provider retention boundary, the invocation path and the allowed models independently. Classify data needed for the task and exclude unnecessary fields before assembling the prompt. Salesforce documents configurable masking for directly invoked templates and disables pattern- and field-based masking for agents, including template actions. Inspect the actual path used by the app.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=1109s">Watch the source lesson at 18:29</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Provider zero data retention</dt><dd>The external provider’s contractual handling of prompts and responses is distinct from records and audit evidence retained inside Salesforce.</dd>
+<dt>Configured prompt masking</dt><dd>Check supported direct-template use and regional and language settings. Agent invocations have documented masking limitations, so reduce sensitive input at its source.</dd>
+<dt>Model-specific restriction</dt><dd>Disallow a particular model while preserving approved alternatives, then test dependent templates and agents.</dd>
+<dt>Provider-level control</dt><dd>Disable access to a provider when policy excludes every model from that provider. Check existing references and approved alternatives.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Inventory model references before restricting a model or disabling a provider. Test the approved replacement with the same grounded cases. A provider restriction can break a template still configured to use that provider. Check Salesforce-side traces and their retention and access separately from the external provider agreement.</p>
+<h3>Review the actual invocation path</h3>
+<p>Run the same direct-template and agent-action scenarios in a test org using fictitious identifiers. Record which fields enter the resolved prompt and what the feature supports for each path. Remove unnecessary input fields before evaluating either path. Apply the external provider’s contractual retention commitments and your own Salesforce trace policies to the appropriate system.</p>
+<p><a href="https://help.salesforce.com/s/articleView?id=ai.agent_trust_data_masking.htm&amp;language=en_US&amp;type=5">Salesforce Help · data masking limitations in Agentforce</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-3-1">Trace an identifier from a directly executed prompt through configured masking to the model provider. Repeat the analysis for an agent-invoked prompt, and distinguish provider zero retention from Salesforce-side audit data. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=1109s">Watch 18:29</a></li>
+<li id="skill-1-3-2">Compare disabling one model with disabling an entire provider. Inventory dependent templates and test an approved alternative before switching access. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=1322s">Watch 22:02</a></li>
+</ol>
+<p><a href="https://help.salesforce.com/s/articleView?id=005298924&amp;language=en_US&amp;type=1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-power-platform-fundamentals/modules/govern-environments">Govern data and promote a solution</a></p>

@@ -1,0 +1,28 @@
+<h2 id="task-6-2">Deploy consistent controls across accounts</h2>
+<p>Deploy StackSets, group resources by tag, enforce consistent perimeter policy and share resources through AWS RAM.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Security requires an alarm and a role in every workload account, including new accounts added to a designated OU. How can the team prove deployment succeeded across accounts?</p>
+<details><summary>Check your reasoning</summary><p>Use a service-managed CloudFormation StackSet with appropriate OU targets, Regions and automatic deployment. Inspect each stack instance’s operation result, retain failed targets for remediation, and detect drift separately. Organization membership alone proves neither successful provisioning nor continued conformity.</p></details>
+<p><a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=11820s">Cert Espresso · 3:17:00</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>CloudFormation StackSets</dt><dd>Deploys the same versioned infrastructure template to selected accounts and Regions and reports each target’s result.</dd>
+<dt>AWS Resource Access Manager</dt><dd>Shares supported resources with authorized accounts or organizations without copying each resource.</dd>
+<dt>Tag-based grouping</dt><dd>Controlled resource tags can identify a fleet or owner for operational scope. Validate tag policy and completeness before relying on the group.</dd>
+<dt>AWS Firewall Manager</dt><dd>Centrally manages supported firewall policies across enrolled accounts and resources in scope.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-6-2-1">Roll out a versioned StackSet to a small OU and two Regions. Inspect individual stack instances and decide what to do if just one target fails. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=11820s">Watch 3:17:00</a></li>
+<li id="skill-6-2-2">Use governed tags to select a resource group. Check how missing or untrusted tags change the target set before applying a broad control. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=11895s">Watch 3:18:15</a></li>
+<li id="skill-6-2-3">Use centrally owned policy where the service supports it. Compare policy assignment with member-account compliance and exception status. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=11987s">Watch 3:19:47</a></li>
+<li id="skill-6-2-4">Identify resources eligible for AWS RAM sharing, the owning account and the access principals. Check the resource share and consumer permissions independently. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=12094s">Watch 3:21:34</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html">Official objectives for this lesson</a></p>
+<h3>Read a partial StackSet operation</h3>
+<p>The baseline targets twelve accounts in two Regions.</p>
+<pre><code>Required stack instances    24
+Current and successful      23
+Failed                       1   account 019 / recovery Region</code></pre>
+<p>Inspect the failed stack event and resolve the local dependency or permissions issue. Retry the affected target and confirm all 24 meet the intended version. Later drift detection addresses changes made after successful provisioning.</p>
+<p>Related lesson · <a href="/courses/aws-certified-devops-engineer-professional/modules/infrastructure-review">Review infrastructure as a versioned product</a></p>

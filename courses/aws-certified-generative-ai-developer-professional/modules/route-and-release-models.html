@@ -1,0 +1,25 @@
+<h2 id="task-1-2">Choose a model and plan its fallback</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A support tool proposes sending all traffic to a cheaper text model. Eight percent of requests contain a photo, and all traffic must stay in the approved region. How would you change the route safely?</p>
+<details><summary>Check your reasoning</summary><p>Partition evaluation by modality. Put only eligible text traffic on the cheaper route after measuring answer quality and tail latency. Keep an approved image-capable route and test that the fallback accepts the same inputs and respects residency.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=750s">Watch the source lesson at 12:30</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Benchmark by workload</dt><dd>Compare candidate models on representative modalities, context sizes, quality, latency and total cost under the intended load.</dd>
+<dt>Externalize model routing</dt><dd>A versioned routing configuration maps workload classes to approved model IDs behind a stable request interface.</dd>
+<dt>Test a compatible fallback</dt><dd>Exercise loss of the preferred endpoint and check capabilities, data location, timeouts and quality on the recovery route.</dd>
+<dt>Register and promote a model version</dt><dd>Track lineage, evaluation results, approval and rollback targets for customized artifacts before moving traffic.</dd>
+</dl>
+<h3>A fallback matrix</h3>
+<p>The primary accepts text and photos in region A. Backup B handles text in A. Backup C handles photos only in an unapproved region. Route text to B during an outage and queue or escalate photo requests. Test this with a photo; a successful text-only drill would miss the gap.</p>
+<h3>Apply it on AWS</h3>
+<p>One pattern uses API Gateway for the application boundary, Lambda to adapt requests, and AWS AppConfig to change approved routing rules. A SageMaker Model Registry package can identify a custom version. Before using a cross-Region inference profile, check every possible destination against the workload policy.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-2-1">Measure accuracy, context fit, p95 latency and cost for two eligible models on identical inputs. Reject models that cannot accept the required modality. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=750s">Watch 12:30</a></li>
+<li id="skill-1-2-2">Place approved model IDs behind a compatible adapter and configuration flag. Exercise a route change without rebuilding clients. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=1866s">Watch 31:06</a></li>
+<li id="skill-1-2-3">Disable the preferred route in a tabletop test. Verify fallback capacity, feature compatibility, geography and caller-visible behavior. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=1809s">Watch 30:09</a></li>
+<li id="skill-1-2-4">Record the base model, customization data version, evaluation and approval. Promote by immutable identifier and retain the prior deployment. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=2984s">Watch 49:44</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain1.html">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-ai-practitioner/modules/foundation-model-design">Design retrieval, generation and authorized actions</a></p>

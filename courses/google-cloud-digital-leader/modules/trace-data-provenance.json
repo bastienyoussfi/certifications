@@ -1,0 +1,43 @@
+[
+  {
+    "q": "A dashboard counts orders and a warehouse table counts order lines. Both use the same time range. Why is the warehouse count higher?",
+    "o": [
+      "The two records have different grains",
+      "The warehouse necessarily duplicated the entire dataset",
+      "The timestamp filter proves that both counts must match",
+      "An order line is always a separate customer"
+    ],
+    "a": 0,
+    "e": "An order can contain multiple lines. Agree on the entity being counted before diagnosing missing or duplicate events.",
+    "domain": "data",
+    "task": "2.1"
+  },
+  {
+    "q": "A carrier supplies its own booking records to a hotel partner. What are those records to the hotel?",
+    "o": [
+      "Data lake",
+      "Data governance",
+      "First-party data",
+      "Data warehouse",
+      "Second-party data"
+    ],
+    "a": 4,
+    "e": "Second-party data. Another organization shares data it collected directly under a relationship or agreement.",
+    "domain": "data",
+    "task": "2.1"
+  },
+  {
+    "q": "Where should analysts maintain reconciled historical sales for repeated cross-store comparisons?",
+    "o": [
+      "Data lake",
+      "First-party data",
+      "Data warehouse",
+      "Data governance",
+      "Second-party data"
+    ],
+    "a": 2,
+    "e": "Data warehouse. An analytical store supports structured queries and historical aggregation across sources.",
+    "domain": "data",
+    "task": "2.1"
+  }
+]

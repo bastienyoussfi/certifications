@@ -1,0 +1,251 @@
+{
+  "id": "aws-certified-security-specialty",
+  "catalogOrder": 5,
+  "title": "AWS Certified Security – Specialty",
+  "shortTitle": "AWS Certified Security – Specialty",
+  "pageTitle": "AWS Certified Security – Specialty certification study guide",
+  "provider": "AWS",
+  "logo": "aws",
+  "type": "Certification prep",
+  "level": "Specialty",
+  "version": "SCS-C03 · exam guide v1.0",
+  "reviewed": "2026-12-02",
+  "description": "Prepare for AWS Certified Security – Specialty (SCS-C03) with 16 objective lessons, two local security labs, scored quizzes and two timed 65-question practice exams.",
+  "socialImage": {
+    "path": "/assets/scs-c03-social.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "AWS Certified Security – Specialty SCS-C03 certification study guide"
+  },
+  "domains": {
+    "detection": "Detection",
+    "response": "Incident response",
+    "infrastructure": "Infrastructure security",
+    "identity": "Identity and access management",
+    "protection": "Data protection",
+    "governance": "Security foundations and governance"
+  },
+  "sources": [
+    {
+      "official": true,
+      "title": "SCS-C03 official exam objectives",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html"
+    },
+    {
+      "title": "SCS-C03 exam details",
+      "url": "https://aws.amazon.com/certification/certified-security-specialty/"
+    },
+    {
+      "title": "Cert Espresso · full SCS-C03 course",
+      "url": "https://www.youtube.com/watch?v=NfBNqlYMOhU"
+    },
+    {
+      "title": "Cert Espresso · publisher chapter guide",
+      "url": "https://certespresso.com/scs-c03/"
+    }
+  ],
+  "transcriptReview": {
+    "recording": "https://www.youtube.com/watch?v=NfBNqlYMOhU",
+    "anchor": "recording-map",
+    "edition": "SCS-C03 covers six domains and 16 tasks. Each of its 70 numbered skills links to a teaching passage in Cert Espresso’s complete English course and a practice step in the corresponding lesson."
+  },
+  "modules": [
+    {
+      "id": "exam-field-guide",
+      "title": "SCS-C03 objective and recording map",
+      "description": "Trace SCS-C03 objectives to source lessons, worked cases, quizzes, labs and both timed papers.",
+      "domain": "detection",
+      "group": "Exam orientation"
+    },
+    {
+      "id": "design-detection",
+      "title": "Design alerts that reach the right responder",
+      "description": "A clinic needs to know when many patient records are read by one identity. Its dashboard shows that the application is healthy. What signal would actually support the investigation?",
+      "domain": "detection",
+      "group": "Detection",
+      "objectives": [
+        "1.1"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=NfBNqlYMOhU&t=313s"
+    },
+    {
+      "id": "design-log-coverage",
+      "title": "Design a queryable security log archive",
+      "description": "An auditor asks which role read a particular S3 object yesterday. An organization trail contains IAM policy changes but no object reads. Why could the requested event be missing?",
+      "domain": "detection",
+      "group": "Detection",
+      "objectives": [
+        "1.2"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=NfBNqlYMOhU&t=759s"
+    },
+    {
+      "id": "trace-log-delivery",
+      "title": "Trace a missing monitoring event",
+      "description": "One workload stopped sending its logs after a role change. Other workloads still reach the same destination. What evidence should narrow the fault before editing the alarm?",
+      "domain": "detection",
+      "group": "Detection",
+      "objectives": [
+        "1.3"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=NfBNqlYMOhU&t=1332s"
+    },
+    {
+      "id": "rehearse-response",
+      "title": "Rehearse a bounded incident response",
+      "description": "Two notifications describe the same finding. An automatic workflow proposes applying the same quarantine twice. How should the runbook handle the duplicate?",
+      "domain": "response",
+      "group": "Incident response",
+      "objectives": [
+        "2.1"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=NfBNqlYMOhU&t=2163s"
+    },
+    {
+      "id": "reconstruct-an-event",
+      "title": "Reconstruct an incident from preserved evidence",
+      "description": "A finding refers to an IAM policy change at 09:11. The application first rejected requests at 09:15. Which record should anchor the timeline?",
+      "domain": "response",
+      "group": "Incident response",
+      "objectives": [
+        "2.2"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=NfBNqlYMOhU&t=2777s"
+    },
+    {
+      "id": "protect-the-edge",
+      "title": "Protect a public endpoint and its origin",
+      "description": "A distribution fronts a private S3 bucket. Requests through CloudFront work. The requirement is that viewers cannot fetch the same objects directly from S3. Which boundary enforces it?",
+      "domain": "infrastructure",
+      "group": "Infrastructure security",
+      "objectives": [
+        "3.1"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=NfBNqlYMOhU&t=3893s"
+    },
+    {
+      "id": "secure-workload-builds",
+      "title": "Build a workload with a verifiable security baseline",
+      "description": "A release pipeline signed an image last week. Today Inspector identifies a newly disclosed issue in that digest. How should the owner handle a still-running deployment?",
+      "domain": "infrastructure",
+      "group": "Infrastructure security",
+      "objectives": [
+        "3.2"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=NfBNqlYMOhU&t=4714s"
+    },
+    {
+      "id": "verify-private-paths",
+      "title": "Trace an authorized path across network boundaries",
+      "description": "A private application has a route to its service endpoint. Its TCP connection still times out. What checks distinguish a valid route from an allowed conversation?",
+      "domain": "infrastructure",
+      "group": "Infrastructure security",
+      "objectives": [
+        "3.3"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=NfBNqlYMOhU&t=5951s"
+    },
+    {
+      "id": "federate-identities",
+      "title": "Choose a temporary identity for each caller",
+      "description": "A deployment job runs outside AWS and has an OIDC identity from its build system. A developer also needs console access through the corporate directory. Should they share a long-lived IAM user?",
+      "domain": "identity",
+      "group": "Identity and access management",
+      "objectives": [
+        "4.1"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=NfBNqlYMOhU&t=7441s"
+    },
+    {
+      "id": "explain-authorization",
+      "title": "Explain an IAM decision from the applicable policies",
+      "description": "A role can assume its target role successfully. Its first write fails even though an identity policy allows the operation. The account’s SCP explicitly denies that write. Which change would actually matter?",
+      "domain": "identity",
+      "group": "Identity and access management",
+      "objectives": [
+        "4.2"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=NfBNqlYMOhU&t=7932s"
+    },
+    {
+      "id": "verify-encrypted-hops",
+      "title": "Verify privacy and encryption on every hop",
+      "description": "An application accepts HTTPS at its load balancer and forwards HTTP to the target. An audit requires encryption from the client through to the application. Does the public certificate establish compliance?",
+      "domain": "protection",
+      "group": "Data protection",
+      "objectives": [
+        "5.1"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=NfBNqlYMOhU&t=9310s"
+    },
+    {
+      "id": "prove-a-restore",
+      "title": "Combine retention, integrity and recovery controls",
+      "description": "A company stores seven-year audit records and must restore its application within four hours. Would a locked archive prove both requirements?",
+      "domain": "protection",
+      "group": "Data protection",
+      "objectives": [
+        "5.2"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=NfBNqlYMOhU&t=9802s"
+    },
+    {
+      "id": "manage-key-material",
+      "title": "Manage secrets and encryption material through rotation",
+      "description": "A database password was rotated in storage, but new application connections fail. The service retries using a cached value. Which parts of the rotation should the operator verify?",
+      "domain": "protection",
+      "group": "Data protection",
+      "objectives": [
+        "5.3"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=NfBNqlYMOhU&t=10232s"
+    },
+    {
+      "id": "govern-member-accounts",
+      "title": "Set organization guardrails and account ownership",
+      "description": "An OU has an SCP prohibiting a service action. A member administrator adds an IAM allow and the operation still fails. Which team owns the effective boundary?",
+      "domain": "governance",
+      "group": "Security foundations and governance",
+      "objectives": [
+        "6.1"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=NfBNqlYMOhU&t=11331s"
+    },
+    {
+      "id": "roll-out-controls",
+      "title": "Deploy consistent controls across accounts",
+      "description": "Security requires an alarm and a role in every workload account, including new accounts added to a designated OU. How can the team prove deployment succeeded across accounts?",
+      "domain": "governance",
+      "group": "Security foundations and governance",
+      "objectives": [
+        "6.2"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=NfBNqlYMOhU&t=11820s"
+    },
+    {
+      "id": "evaluate-control-evidence",
+      "title": "Turn compliance findings into reviewable evidence",
+      "description": "A dashboard says that a storage control passes today. The auditor asks whether it held throughout the prior quarter. What additional evidence is needed?",
+      "domain": "governance",
+      "group": "Security foundations and governance",
+      "objectives": [
+        "6.3"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=NfBNqlYMOhU&t=12272s"
+    }
+  ],
+  "exams": [
+    {
+      "id": "secure-a-multi-account-estate",
+      "title": "SCS-C03 · Secure a multi-account estate",
+      "description": "Choose detection, network, identity and data controls for a growing AWS organization.",
+      "minutes": 170
+    },
+    {
+      "id": "investigate-and-recover",
+      "title": "SCS-C03 · Investigate and recover",
+      "description": "Interpret new evidence from workloads, response automation, encrypted backups and organization policies.",
+      "minutes": 170
+    }
+  ]
+}

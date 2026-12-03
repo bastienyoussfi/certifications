@@ -1,0 +1,24 @@
+<h2 id="task-2-2">Match inference capacity to the traffic shape</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A service handles interactive requests all day and 80,000 summaries overnight. Buying peak interactive capacity for the entire backlog looks expensive. How should the workloads be separated?</p>
+<details><summary>Check your reasoning</summary><p>Measure peak tokens per second and the live latency target. Serve interactive traffic on an eligible real-time model. Submit delay-tolerant independent records through an asynchronous batch path. Compare actual utilization with the cost of a capacity commitment before purchasing one.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=11759s">Watch the source lesson at 3:15:59</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Use on-demand inference</dt><dd>Pay for inference as requests arrive. Check service quotas and cold traffic behavior for the selected model.</dd>
+<dt>Reserve provisioned throughput</dt><dd>For supported models, predictable sustained load can justify dedicated capacity. Size from measured token demand, availability and commitment cost.</dd>
+<dt>Submit a batch inference job</dt><dd>Independent records with a delay-tolerant deadline can be processed together and reconciled by record ID.</dd>
+<dt>Optimize a self-hosted endpoint</dt><dd>Measure accelerator memory, model load time, context size, quantization effects and scaling delay before provisioning a custom runtime.</dd>
+</dl>
+<h3>Calculate baseline demand</h3>
+<p>If 30 requests per minute each consume 1,000 input and 200 output tokens, the workload generates 30,000 input and 6,000 output tokens per minute. Compare those dimensions separately with the applicable quota or capacity model. A burst at three times the average can break a sizing plan based on daily totals.</p>
+<h3>Apply it on AWS</h3>
+<p>On Bedrock, check model and region eligibility for batch inference or Provisioned Throughput before comparing prices. For a self-hosted SageMaker endpoint include model loading, accelerator memory and autoscaling lag. Test a representative mixed-length batch to expose a single long input delaying its peers.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-2-1">Compare interactive on-demand, provisioned and asynchronous batch options against the model&#x27;s availability, load shape and latency deadline. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=11759s">Watch 3:15:59</a></li>
+<li id="skill-2-2-2">Estimate accelerator memory including model weights and context cache. Measure warmup and test quantization against a quality threshold. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=11996s">Watch 3:19:56</a></li>
+<li id="skill-2-2-3">Separate the live queue from overnight work. Test concurrency and capacity against measured token demand, utilization and deadline. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=12240s">Watch 3:24:00</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain2.html">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-ai-practitioner/modules/managed-generative-ai">Choose an AWS delivery model for generative AI</a></p>

@@ -1,0 +1,23 @@
+<h2 id="task-4-2">Restrict PaaS access with service endpoints</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A workload in Azure needs access to a storage account’s public service endpoint from an approved subnet. Operations also wants the subnet to send storage traffic only to approved accounts. Which settings belong on each side?</p>
+<details><summary>Check your reasoning</summary><p>Enable the applicable service endpoint on the source subnet. On the storage account, configure networking rules to allow that subnet under the intended public network access configuration. A service endpoint identifies the subnet to the service while the service keeps its public DNS endpoint. It supplies neither a private IP in the subnet nor a replacement for data-plane authorization.</p></details>
+<p><a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8391s">Watch the source lesson at 2:19:51</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Subnet service endpoint</dt><dd>Enable the supported service on the source subnet to extend its identity to that service over the Azure backbone.</dd>
+<dt>Resource network rule</dt><dd>Configure the supported PaaS resource to allow the intended subnet under its networking policy. Enabling the endpoint alone does not grant resource access.</dd>
+<dt>Service endpoint policy</dt><dd>For a supported service and scenario, restrict the destination resources reachable through the endpoint from the associated subnet.</dd>
+<dt>Data-plane authorization</dt><dd>Authorize the application identity for the required operations on the target resource. Network admission and application permission are independent decisions.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Where supported, associate a service endpoint policy that limits which storage resources are allowed from the subnet. Test the authorized and an out-of-scope account with the same workload identity. A failure only when accessing data may concern RBAC or credentials even when the network path is allowed.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-2-1">Compare subnet identity at a public endpoint with assigning a private address in the consumer VNet. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8391s">Watch 2:19:51</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8414s">Continue at 2:20:14</a></li>
+<li id="skill-4-2-2">Record the service and originating subnet before enabling its service endpoint. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8436s">Watch 2:20:36</a></li>
+<li id="skill-4-2-3">Scope an endpoint policy to the supported storage accounts the subnet may reach. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8618s">Watch 2:23:38</a></li>
+<li id="skill-4-2-4">Add the allowed subnet at the target service and predict the result from a second subnet. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=8521s">Watch 2:22:01</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700#design-and-implement-service-endpoints">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/storage-accounts">Choose storage redundancy and movement</a></p>

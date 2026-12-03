@@ -1,0 +1,20 @@
+<h2 id="task-1-1">Follow a packet through network devices</h2>
+<p>The opening device lesson connects a switched LAN to a router for communication beyond the local network.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Two PCs on one VLAN exchange frames successfully. A PC cannot reach a server on another subnet. Which device’s forwarding decision becomes relevant?</p>
+<details><summary>Check your reasoning</summary><p>The source sends off-subnet traffic to its default gateway. Inspect the router or multilayer switch that owns the gateway, then its destination route. A working local switch path proves only the local segment.</p></details>
+<p><a href="https://www.youtube.com/watch?v=H8W9oMNSuwo&amp;t=844s">Jeremy’s IT Lab · 14:04</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/0">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Router</dt><dd>Uses a Layer 3 routing table to forward packets between IP networks.</dd>
+<dt>Access switch</dt><dd>Learns source MAC addresses and forwards Ethernet frames within a VLAN.</dd>
+<dt>Wireless access point</dt><dd>Bridges wireless stations onto the distribution network.</dd>
+<dt>Power over Ethernet</dt><dd>Carries DC power over supported Ethernet cabling to compatible endpoints.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-1-1">Draw a client-to-server path and identify the AP, access switch and routed gateway. Separate endpoints and servers from the devices forwarding the request.</li>
+<li id="skill-1-1-2">Place an NGFW or inline IPS where its inspection policy applies. Identify the controller that manages APs and the PoE switch budget needed to power them.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/select-network-devices">Place a switch, router and load balancer on the request path</a></p>

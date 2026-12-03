@@ -1,0 +1,22 @@
+<h2 id="task-3-3">Move from collected events to a reviewed response</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A security team collects identity logs from two systems. It wants one incident for related activity and a ticket for the on-call analyst. Which part of Sentinel gathers the records, and which part performs the response?</p>
+<details><summary>Check your reasoning</summary><p>Connect and validate the event sources, then apply detection logic to the ingested data. Group related alerts into an incident for triage. An automation rule can assign or tag the incident, or run a playbook for a richer response such as creating an approved service ticket.</p></details>
+<p><a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=3905s">Watch the source lesson at 1:05:05</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Data connector</dt><dd>Bring supported source events into the workspace. Check data availability and time coverage before diagnosing an empty detection result.</dd>
+<dt>Analytics rule</dt><dd>Use detection logic over security data to generate alerts and, where configured, incidents. Tune it on representative evidence.</dd>
+<dt>Incident</dt><dd>Group related alerts and entities into an investigation with an owner, status and timeline.</dd>
+<dt>Playbook</dt><dd>Implement an orchestrated response using Azure Logic Apps. An automation rule can invoke it when a specified incident condition holds.</dd>
+</dl>
+<h3>Use time as evidence</h3>
+<p>A mail alert is created at 08:04 and a related sign-in event is ingested at 08:11, although it occurred at 08:01. Sort by occurrence time before interpreting the sequence. Keep ingestion times for pipeline troubleshooting and confirm the events actually refer to the same identity.</p>
+<p><a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=3927s">Follow an automated response at 1:05:27</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-3-1">Trace collection and correlation to a SIEM, then distinguish a SOAR response that coordinates authorized actions. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=3905s">Watch 1:05:05</a></li>
+<li id="skill-3-3-2">Follow an alert into an incident, identify the affected entity and connect a reviewed automation rule or playbook to the response. <a href="https://www.youtube.com/watch?v=DNBjtZef4EA&amp;t=4023s">Watch 1:07:03</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-900#describe-capabilities-of-microsoft-sentinel">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-fundamentals/modules/observe-and-diagnose">Choose evidence for an Azure incident</a></p>

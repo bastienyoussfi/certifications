@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which mechanism uses value ranges to avoid reading irrelevant micro-partitions?",
+    "o": [
+      "Partition pruning",
+      "Temporary table",
+      "Dynamic table",
+      "Materialized view"
+    ],
+    "a": 0,
+    "e": "Partition pruning. Use partition metadata and applicable predicates to avoid scanning impossible ranges.",
+    "domain": "architecture",
+    "task": "1.5"
+  },
+  {
+    "q": "Which cross-session table type fits rebuildable work with no Fail-safe requirement?",
+    "o": [
+      "Partition pruning",
+      "Materialized view",
+      "Transient table",
+      "Temporary table"
+    ],
+    "a": 2,
+    "e": "Transient table. Persist across sessions without Fail-safe and with limited Time Travel. Use it for reconstructible data.",
+    "domain": "architecture",
+    "task": "1.5"
+  },
+  {
+    "q": "What object maintains a declarative transformation under a target-lag policy?",
+    "o": [
+      "Materialized view",
+      "Partition pruning",
+      "Dynamic table",
+      "Transient table"
+    ],
+    "a": 2,
+    "e": "Dynamic table. Maintain the result of a declared query against a target lag, subject to refresh capabilities and compute.",
+    "domain": "architecture",
+    "task": "1.5"
+  }
+]

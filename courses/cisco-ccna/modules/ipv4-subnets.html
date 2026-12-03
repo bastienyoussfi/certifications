@@ -1,0 +1,26 @@
+<h2 id="task-1-6">Allocate and verify IPv4 host ranges</h2>
+<p>The VLSM lab assigns a router interface a usable host from a calculated subnet.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A router port is 192.0.2.65/26. Can a host at 192.0.2.126/26 use it as an on-link gateway, and is .127 available to a second host?</p>
+<details><summary>Check your reasoning</summary><p>The /26 block extends from .64 through .127. The gateway and .126 are usable addresses in the block. The all-ones host part makes .127 the directed broadcast.</p></details>
+<p><a href="https://www.youtube.com/watch?v=Rn_E1Qv8--I&amp;t=358s">Jeremy’s IT Lab · 5:58</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/27">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>192.0.2.64</dt><dd>A /26 has 64-address boundaries. The .64 through .127 block has .64 as its network address.</dd>
+<dt>192.0.2.127</dt><dd>The final address in the .64/26 block is its directed broadcast address.</dd>
+<dt>192.0.2.126</dt><dd>The last usable host in the .64/26 block is one below its broadcast.</dd>
+<dt>192.0.2.128</dt><dd>The next /26 boundary after .64 begins at .128.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-6-1">For 198.51.100.96/27 calculate the network, broadcast and highest usable host. Check the lowest host against a proposed router address.</li>
+<li id="skill-1-6-2">Write an IOS interface address and mask for the gateway. Use show ip interface brief and the connected route to verify state and prefix.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=1">Official objectives for this lesson</a></p>
+<h3>Configure a gateway in an isolated IOS topology</h3>
+<p>An Ethernet LAN uses 198.51.100.96/27. Give the router its first usable address. These lines illustrate the interface configuration in a lab.</p>
+<pre><code>interface GigabitEthernet0/0
+ ip address 198.51.100.97 255.255.255.224
+ no shutdown</code></pre>
+<p>After returning to privileged EXEC, use show ip interface brief and show ip route connected. Expect the interface address .97 and the connected network .96/27 when the interface is up/up.</p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/allocate-ipv4-subnets">Lay out non-overlapping IPv4 subnets for a branch</a></p>

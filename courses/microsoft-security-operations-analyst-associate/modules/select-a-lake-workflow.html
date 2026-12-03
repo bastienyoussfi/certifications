@@ -1,0 +1,26 @@
+<h2 id="task-3-3">Choose the right Sentinel hunting workflow</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>The watch floor needs hourly device counts every day. Separately, a senior analyst wants to test a new hypothesis on three months of retained records. Should both consume the same aggregate table?</p>
+<details><summary>Check your reasoning</summary><p>Design a summary with the time bins and grouping keys needed by the repeated operational report. Validate it against raw records and monitor its last completed interval. For the historical investigation, run a KQL job on the retained data at the grain the hypothesis requires. A rollup may already have discarded relevant evidence.</p></details>
+<p><a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=5884s">Watch the source lesson at 1:38:04</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Tracked hunt</dt><dd>Document the hypothesis, data sources, work done and resulting evidence. Revisit open questions and preserve bookmarks for review.</dd>
+<dt>Data-lake KQL job</dt><dd>Run a bounded analysis over historical lake data and monitor job status and output. Select a schedule only when repeated execution is required.</dd>
+<dt>Summary rule and table</dt><dd>Persist a recurring aggregate for a stable question. Choose grouping keys, interval and destination, and account for missing or incomplete bins.</dd>
+<dt>Notebook and scoped MCP access</dt><dd>Use a notebook for repeatable analysis and an authorized MCP client for supported tools. Validate permissions and outputs against source evidence.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Use a hunt to track the question, evidence, bookmarks and outcome. A notebook can combine repeatable analytical steps. A supported Sentinel MCP client can access approved tools under its authorized identity. Review the original evidence before recording a consequential finding.</p>
+<h3>Define a lake job’s output</h3>
+<p>Specify the source tables, time range and destination before scheduling a job. Record its last successful run, access scope and output freshness. If you rerun an overlapping interval, check how the destination handles repeated rows before treating results as a new population.</p>
+<p><a href="https://learn.microsoft.com/en-us/azure/sentinel/datalake/kql-jobs">Microsoft Learn · Sentinel data-lake KQL jobs</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-3-1">Test whether the same unusual event recurs across depots. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=5884s">Watch 1:38:04</a> · <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=5913s">Continue at 1:38:33</a><details><summary>Check your answer</summary><p>Define the hypothesis, expected baseline, time window and relevant tables. Save the hunt, evaluate the results and record supported findings as bookmarks or evidence.</p></details></li>
+<li id="skill-3-3-2">Query retained lake data outside the interactive window. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=5941s">Watch 1:39:01</a> · <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=5962s">Continue at 1:39:22</a><details><summary>Check your answer</summary><p>Select a scheduled or on-demand KQL job for the required time range and output. Monitor execution and validate the returned scope and freshness.</p></details></li>
+<li id="skill-3-3-3">Create a recurring hourly measure from a high-volume table. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=6014s">Watch 1:40:14</a> · <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=6034s">Continue at 1:40:34</a><details><summary>Check your answer</summary><p>Choose grouping keys, interval and summary destination. Check the first and last bins against raw data, including late arrivals and incomplete intervals.</p></details></li>
+<li id="skill-3-3-4">An investigation needs a notebook and a supported assistant client. <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=6096s">Watch 1:41:36</a> · <a href="https://www.youtube.com/watch?v=3pN7jCd6laY&amp;t=6118s">Continue at 1:41:58</a><details><summary>Check your answer</summary><p>Use the notebook for reproducible analysis and a permission-scoped Sentinel MCP connection for supported tools. Review the identity and source results before acting on an assistant’s conclusion.</p></details></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200#detect-threats-by-using-the-microsoft-sentinel-platform">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-security-compliance-and-identity-fundamentals/modules/select-investigation-evidence">Choose between audit, eDiscovery and insider risk</a></p>

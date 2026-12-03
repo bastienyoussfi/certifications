@@ -1,0 +1,20 @@
+<h2 id="task-5-9">Compare WLAN protection generations</h2>
+<p>The wireless security lecture introduces SAE as a WPA3-Personal authentication mechanism.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A new WLAN requires WPA3-Personal only. A legacy device supports WPA2-Personal with AES but has no SAE implementation. Why does it fail to authenticate?</p>
+<details><summary>Check your reasoning</summary><p>WPA3-Personal requires SAE. Check supplicant capabilities and the configured mode before changing credentials. Choose any transition policy deliberately and verify what protection each client actually negotiates.</p></details>
+<p><a href="https://www.youtube.com/watch?v=wHXKo9So5y8&amp;t=1571s">Jeremy’s IT Lab · 26:11</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/114">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>WPA3-Personal</dt><dd>Uses simultaneous authentication of equals for password-based authentication.</dd>
+<dt>WPA2-Personal</dt><dd>Commonly uses a pre-shared key and AES-CCMP to protect a WLAN.</dd>
+<dt>Legacy WPA with TKIP</dt><dd>The earlier WPA generation provided TKIP for legacy equipment. Prefer a modern configuration for supported clients.</dd>
+<dt>Enterprise authentication</dt><dd>Uses 802.1X/EAP and an authentication backend for individual identities.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-9-1">Compare legacy WPA/TKIP, WPA2/AES and WPA3-Personal/SAE. Check both device capabilities and the profile’s allowed modes.</li>
+<li id="skill-5-9-2">Distinguish personal shared authentication from enterprise 802.1X and identify the role of the authentication server.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/plan-wireless-cells">Design a wireless cell around clients, interference and identity</a></p>

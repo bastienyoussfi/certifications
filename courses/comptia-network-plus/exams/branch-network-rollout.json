@@ -1,0 +1,655 @@
+[
+  {
+    "q": "Applications reject otherwise valid tickets because the clocks disagree. Which service should be validated?",
+    "o": [
+      "DNS record",
+      "Time synchronization",
+      "DHCP reservation",
+      "DHCP relay"
+    ],
+    "a": 1,
+    "e": "Use an appropriate time source such as NTP for ordinary synchronization or PTP where precision requirements justify it.",
+    "task": "3.4",
+    "domain": "operations"
+  },
+  {
+    "q": "A host’s only route beyond its subnet names a nonexistent next hop. Which setting explains the failure?",
+    "o": [
+      "Default gateway error",
+      "Duplicate address",
+      "VLAN assignment error",
+      "DHCP pool exhaustion"
+    ],
+    "a": 0,
+    "e": "A host may reach same-subnet peers while remote traffic fails if its configured gateway is absent or points to the wrong router.",
+    "task": "5.3",
+    "domain": "troubleshooting"
+  },
+  {
+    "q": "An employee changes teams and signs in successfully with obsolete privileges. Which policy decision needs review?",
+    "o": [
+      "Accounting",
+      "Segmentation",
+      "Authorization",
+      "Authentication"
+    ],
+    "a": 2,
+    "e": "Apply policy to determine which resources and actions the authenticated identity may use.",
+    "task": "4.1",
+    "domain": "security"
+  },
+  {
+    "q": "Small test frames pass but large frames exceed a switch’s configured maximum. Which path property needs comparison?",
+    "o": [
+      "Physical signal integrity",
+      "Administrative state",
+      "MTU consistency",
+      "PoE budget"
+    ],
+    "a": 2,
+    "e": "An oversized frame relative to the configured path limit can be dropped. Compare supported frame sizes at each hop.",
+    "task": "5.2",
+    "domain": "troubleshooting"
+  },
+  {
+    "q": "The ticket says only that the network is down. Which step should establish the testable symptom?",
+    "o": [
+      "Verify and document",
+      "Identify scope",
+      "Plan and implement",
+      "Test the theory"
+    ],
+    "a": 1,
+    "e": "Establish symptoms, affected users, timing and recent changes before selecting a likely cause.",
+    "task": "5.1",
+    "domain": "troubleshooting"
+  },
+  {
+    "q": "Two inventoried devices claim the same IPv4 address after a static printer install. Which conflict needs resolving?",
+    "o": [
+      "Default gateway error",
+      "VLAN assignment error",
+      "Duplicate address",
+      "DHCP pool exhaustion"
+    ],
+    "a": 2,
+    "e": "Intermittent reachability and conflicting ownership of one address can indicate a duplicate. Compare legitimate leases, reservations and neighbor observations.",
+    "task": "5.3",
+    "domain": "troubleshooting"
+  },
+  {
+    "q": "A rule permits UDP 53 to an approved resolver. Large responses fail after truncation. Which additional flow supports conventional DNS fallback?",
+    "o": [
+      "TCP 53 to the resolver",
+      "UDP 67 to the name server",
+      "TCP 443 to every host",
+      "UDP 123 to the gateway"
+    ],
+    "a": 0,
+    "e": "A client can retry a truncated response over TCP using the DNS service port.",
+    "task": "1.4",
+    "domain": "concepts"
+  },
+  {
+    "q": "Unknown laptops should receive production connectivity only after identity validation. Which access control fits?",
+    "o": [
+      "802.1X admission",
+      "Ordered ACL",
+      "Management hardening",
+      "Screened subnet"
+    ],
+    "a": 0,
+    "e": "Require an endpoint or user to authenticate before the switch authorizes network access.",
+    "task": "4.3",
+    "domain": "security"
+  },
+  {
+    "q": "A broad allow appears above a carefully written deny. Which mechanism’s evaluation order explains the result?",
+    "o": [
+      "802.1X admission",
+      "Ordered ACL",
+      "Management hardening",
+      "Screened subnet"
+    ],
+    "a": 1,
+    "e": "Match source, destination, protocol and direction in rule order. Check shadowing, implicit behavior and return traffic.",
+    "task": "4.3",
+    "domain": "security"
+  },
+  {
+    "q": "A cause is confirmed but the remedy affects every floor. Which step addresses impact, timing and reversal?",
+    "o": [
+      "Verify and document",
+      "Test the theory",
+      "Plan and implement",
+      "Identify scope"
+    ],
+    "a": 2,
+    "e": "Evaluate dependencies, impact and rollback; secure the required approval and apply the chosen change.",
+    "task": "5.1",
+    "domain": "troubleshooting"
+  },
+  {
+    "q": "A branch requires contracted private capacity to the cloud and can wait for provisioning. Which link fits?",
+    "o": [
+      "Site-to-site VPN",
+      "NAT gateway",
+      "Transit hub",
+      "Dedicated private circuit"
+    ],
+    "a": 3,
+    "e": "Use a provider connection for predictable private connectivity when the cost and provisioning lead time fit.",
+    "task": "1.3",
+    "domain": "concepts"
+  },
+  {
+    "q": "Several rack outlets lose power together even though only one source strip is involved. Which distribution component should be traced?",
+    "o": [
+      "UPS",
+      "PDU",
+      "Airflow plan",
+      "Patch panel"
+    ],
+    "a": 1,
+    "e": "Distribute power to rack devices. A distribution unit alone does not imply battery backup or independent upstream power.",
+    "task": "2.4",
+    "domain": "implementation"
+  },
+  {
+    "q": "A full scope has 200 active leases and no exclusions available to reclaim. New clients fail. Which failure should be addressed?",
+    "o": [
+      "VLAN assignment error",
+      "DHCP pool exhaustion",
+      "Default gateway error",
+      "Duplicate address"
+    ],
+    "a": 1,
+    "e": "Existing leases may work while new clients fail to get addresses. Check available leases in the correct scope.",
+    "task": "5.3",
+    "domain": "troubleshooting"
+  },
+  {
+    "q": "DHCP works in the server’s own subnet and fails only beyond the gateway. Which function belongs on the remote client network?",
+    "o": [
+      "DHCP reservation",
+      "Time synchronization",
+      "DHCP relay",
+      "DNS record"
+    ],
+    "a": 2,
+    "e": "Forward client DHCP requests to a server across a routed boundary and return replies to the client subnet.",
+    "task": "3.4",
+    "domain": "operations"
+  },
+  {
+    "q": "Three interchangeable backends must share a single service endpoint. Which device handles that requirement?",
+    "o": [
+      "Load balancer",
+      "Router",
+      "Switch",
+      "Firewall"
+    ],
+    "a": 0,
+    "e": "Distribute connections over a pool of healthy service instances behind a common entry point.",
+    "task": "1.2",
+    "domain": "concepts"
+  },
+  {
+    "q": "Only the application tier may start a database connection. Which appliance enforces that policy at the tier boundary?",
+    "o": [
+      "Switch",
+      "Load balancer",
+      "Router",
+      "Firewall"
+    ],
+    "a": 3,
+    "e": "Evaluate allowed traffic against security policy, often including connection state and zones.",
+    "task": "1.2",
+    "domain": "concepts"
+  },
+  {
+    "q": "A workstation uses the wrong resolver after a VPN reconnect. Which tool checks the response for a specific internal name?",
+    "o": [
+      "DNS lookup utility",
+      "Cable tester",
+      "Route table inspection",
+      "Interface status and counters"
+    ],
+    "a": 0,
+    "e": "Use a targeted dig or nslookup for a known record to see the responding resolver, result and response status.",
+    "task": "5.5",
+    "domain": "troubleshooting"
+  },
+  {
+    "q": "A trunk should carry tagged VLANs 10 and 30. Switch A allows 10,30 and switch B allows only 10. Which two observations are expected?",
+    "o": [
+      "VLAN 30 cannot traverse the entire trunk as configured",
+      "VLAN 10 can traverse this trunk if the rest of the path is healthy",
+      "STP converts missing VLAN tags to VLAN 10",
+      "Both VLANs are routed automatically"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Both ends admit 10. The missing VLAN 30 at B prevents a complete path for that VLAN.",
+    "task": "2.2",
+    "domain": "implementation"
+  },
+  {
+    "q": "The allocated range is 192.0.2.96 through 192.0.2.127 inclusive. What prefix describes that block?",
+    "o": [
+      "A /28 prefix",
+      "A /25 prefix",
+      "A /26 prefix",
+      "A /27 prefix"
+    ],
+    "a": 3,
+    "e": "A /27 contains 32 addresses and normally provides 30 usable hosts. The block size is 32.",
+    "task": "1.7",
+    "domain": "concepts"
+  },
+  {
+    "q": "A device learns the same prefix from static configuration and a dynamic protocol. Which source preference typically distinguishes them?",
+    "o": [
+      "Routing metric",
+      "Default route",
+      "Longest prefix match",
+      "Administrative distance"
+    ],
+    "a": 3,
+    "e": "On platforms using this preference, route sources for the same prefix are ranked before installation.",
+    "task": "2.1",
+    "domain": "implementation"
+  },
+  {
+    "q": "A workload needs outbound package downloads and has no inbound service requirement. What address-translation component fits?",
+    "o": [
+      "Transit hub",
+      "Dedicated private circuit",
+      "NAT gateway",
+      "Site-to-site VPN"
+    ],
+    "a": 2,
+    "e": "Translate private source addresses for outbound connectivity. Return traffic belongs to the initiated flows.",
+    "task": "1.3",
+    "domain": "concepts"
+  },
+  {
+    "q": "A contractor must identify both ends of a specific fiber in rack C. Which record fits?",
+    "o": [
+      "Physical diagram",
+      "Logical diagram",
+      "Lifecycle inventory",
+      "Configuration baseline"
+    ],
+    "a": 0,
+    "e": "Record rack, port and cabling relationships so someone can locate equipment and trace a physical connection.",
+    "task": "3.1",
+    "domain": "operations"
+  },
+  {
+    "q": "A host has 192.0.2.77/27. Which pair gives its network and directed broadcast?",
+    "o": [
+      "192.0.2.64 and 192.0.2.95",
+      "192.0.2.72 and 192.0.2.79",
+      "192.0.2.64 and 192.0.2.127",
+      "192.0.2.0 and 192.0.2.255"
+    ],
+    "a": 0,
+    "e": "A /27 has blocks of 32. The address .77 falls within .64 through .95.",
+    "task": "1.7",
+    "domain": "concepts"
+  },
+  {
+    "q": "Guest wireless has been placed on the same unrestricted network as building controls. Which design boundary is missing?",
+    "o": [
+      "Segmentation",
+      "Accounting",
+      "Authentication",
+      "Authorization"
+    ],
+    "a": 0,
+    "e": "Separate devices and workloads into zones, then enforce permitted flows at their boundaries.",
+    "task": "4.1",
+    "domain": "security"
+  },
+  {
+    "q": "A one-gigabit uplink delivers 310 Mbit/s of application data. Which measurement is 310 Mbit/s?",
+    "o": [
+      "Throughput",
+      "Packet loss",
+      "Latency",
+      "Jitter"
+    ],
+    "a": 0,
+    "e": "Useful data delivered per unit time. Compare measured goodput with link capacity and competing demand.",
+    "task": "5.4",
+    "domain": "troubleshooting"
+  },
+  {
+    "q": "All stores reach head office directly but reach one another through head office. Which layout is drawn?",
+    "o": [
+      "Full mesh",
+      "Collapsed core",
+      "Spine and leaf",
+      "Hub and spoke"
+    ],
+    "a": 3,
+    "e": "Spokes connect through a central hub. Account for hub capacity and its role in the failure domain.",
+    "task": "1.6",
+    "domain": "concepts"
+  },
+  {
+    "q": "A desk move leaves a host on the printer subnet. Which untagged edge-port setting should be checked?",
+    "o": [
+      "Link aggregation",
+      "Spanning tree",
+      "Tagged trunk",
+      "Access VLAN"
+    ],
+    "a": 3,
+    "e": "An access port normally associates untagged endpoint traffic with one VLAN.",
+    "task": "2.2",
+    "domain": "implementation"
+  },
+  {
+    "q": "A stub office sends all unknown networks to its only WAN router. Which route is appropriate?",
+    "o": [
+      "Administrative distance",
+      "Routing metric",
+      "Default route",
+      "Longest prefix match"
+    ],
+    "a": 2,
+    "e": "The zero-length prefix provides a next hop when a more specific installed route does not match.",
+    "task": "2.1",
+    "domain": "implementation"
+  },
+  {
+    "q": "Of 4,000 sequential test packets, 3,920 distinct packets arrive. What is the loss percentage?",
+    "o": [
+      "8%",
+      "0.2%",
+      "20%",
+      "2%"
+    ],
+    "a": 3,
+    "e": "Eighty packets are missing. 80 divided by 4,000 is 0.02 or 2%.",
+    "task": "5.4",
+    "domain": "troubleshooting"
+  },
+  {
+    "q": "A PoE switch can allocate 120 W. Existing devices reserve 104 W and a new camera requests 24 W. What is the shortfall?",
+    "o": [
+      "8 W",
+      "24 W",
+      "0 W",
+      "16 W"
+    ],
+    "a": 0,
+    "e": "Only 16 W remains. The new request is 8 W above the available budget.",
+    "task": "5.2",
+    "domain": "troubleshooting"
+  },
+  {
+    "q": "Equal average call delay hides large changes in packet spacing. Which measure should be investigated?",
+    "o": [
+      "Latency",
+      "Throughput",
+      "Jitter",
+      "Packet loss"
+    ],
+    "a": 2,
+    "e": "Variation in packet delay or arrival spacing. A stable average can hide bursts that interrupt real-time media.",
+    "task": "5.4",
+    "domain": "troubleshooting"
+  },
+  {
+    "q": "After a small UDP name response is truncated, the client retries its query over TCP port 53. Which service is involved?",
+    "o": [
+      "DNS",
+      "NTP",
+      "HTTPS",
+      "DHCPv4"
+    ],
+    "a": 0,
+    "e": "Name resolution commonly uses UDP or TCP port 53. Inspect the requested name and record type.",
+    "task": "1.4",
+    "domain": "concepts"
+  },
+  {
+    "q": "A server must speak IPv4 to legacy clients and native IPv6 to new ones. Which transition design fits?",
+    "o": [
+      "Dual stack",
+      "SD-WAN",
+      "VXLAN",
+      "Infrastructure as code"
+    ],
+    "a": 0,
+    "e": "Run IPv4 and IPv6 alongside each other during migration. A separate translation or tunneling design serves different interoperability requirements.",
+    "task": "1.8",
+    "domain": "concepts"
+  },
+  {
+    "q": "Visitors can reach internal printers after accepting a portal. Which control should limit that reachability?",
+    "o": [
+      "Directional antenna",
+      "Guest isolation",
+      "Channel reuse plan",
+      "Enterprise authentication"
+    ],
+    "a": 1,
+    "e": "Separate visitors from protected networks and restrict their permitted destinations. A captive portal alone does not enforce segmentation.",
+    "task": "2.3",
+    "domain": "implementation"
+  },
+  {
+    "q": "A portal might be unreachable from one branch even though its uplink is active. Which repeatable measurement tests the user path?",
+    "o": [
+      "Flow records",
+      "SNMP counters",
+      "Central event logs",
+      "Synthetic probe"
+    ],
+    "a": 3,
+    "e": "Run a repeatable service check from a known vantage point to measure user-facing reachability or response time.",
+    "task": "3.2",
+    "domain": "operations"
+  },
+  {
+    "q": "A newly terminated copper run may have a split pair. Which instrument should the installer use?",
+    "o": [
+      "Cable tester",
+      "Route table inspection",
+      "Interface status and counters",
+      "DNS lookup utility"
+    ],
+    "a": 0,
+    "e": "Test the conductors, termination or wire map of a disconnected copper run using appropriate equipment.",
+    "task": "5.5",
+    "domain": "troubleshooting"
+  },
+  {
+    "q": "A public reverse proxy must be reachable without granting unsolicited access to the internal tier. Which zone design fits?",
+    "o": [
+      "802.1X admission",
+      "Management hardening",
+      "Ordered ACL",
+      "Screened subnet"
+    ],
+    "a": 3,
+    "e": "Place an externally reachable service in a separate zone with narrowly controlled paths to internal services.",
+    "task": "4.3",
+    "domain": "security"
+  },
+  {
+    "q": "A client completes the TCP handshake with the expected host and receives HTTP 403. Which layer produced the status code?",
+    "o": [
+      "Transport",
+      "Data link",
+      "Application",
+      "Network"
+    ],
+    "a": 2,
+    "e": "The HTTP service issued a response after the lower layers delivered the exchange. Investigate the application’s access decision.",
+    "task": "1.1",
+    "domain": "concepts"
+  },
+  {
+    "q": "Legitimate users time out as a link saturates. Attribution is unknown. Which incident classification describes the established impact?",
+    "o": [
+      "Name resolution integrity issue",
+      "Rogue DHCP service",
+      "Social engineering report",
+      "Availability incident"
+    ],
+    "a": 3,
+    "e": "High demand, a fault or hostile traffic may exhaust a resource. Correlate utilization, errors and service impact before assigning a cause.",
+    "task": "4.2",
+    "domain": "security"
+  },
+  {
+    "q": "VLAN 40 is missing from one side of the inter-switch allowed list. Which link configuration should be corrected?",
+    "o": [
+      "Tagged trunk",
+      "Spanning tree",
+      "Link aggregation",
+      "Access VLAN"
+    ],
+    "a": 0,
+    "e": "An 802.1Q link carries multiple VLANs, subject to allowed VLAN lists and consistent native VLAN handling.",
+    "task": "2.2",
+    "domain": "implementation"
+  },
+  {
+    "q": "Service fails at 11:10 and returns at 11:38 using a consistent 11:06 copy. Which observed recovery time and data-loss window apply?",
+    "o": [
+      "4 min and 28 min",
+      "32 min and 28 min",
+      "38 min and 6 min",
+      "28 min and 4 min"
+    ],
+    "a": 3,
+    "e": "Service is unavailable for 28 minutes. The latest recoverable data precedes failure by four minutes.",
+    "task": "3.3",
+    "domain": "operations"
+  },
+  {
+    "q": "A classroom router starts offering a gateway outside the documented scope. Which service should be investigated?",
+    "o": [
+      "Rogue DHCP service",
+      "Availability incident",
+      "Name resolution integrity issue",
+      "Social engineering report"
+    ],
+    "a": 0,
+    "e": "An unexpected server identifier supplying inconsistent lease options can indicate an unauthorized DHCP service. Verify against the inventory and investigate its location.",
+    "task": "4.2",
+    "domain": "security"
+  },
+  {
+    "q": "A short optical installation already uses OM4 cable and compatible short-reach optics. Which medium is present?",
+    "o": [
+      "Direct-attach copper",
+      "Twisted-pair copper",
+      "Single-mode fiber",
+      "Multimode fiber"
+    ],
+    "a": 3,
+    "e": "Shorter optical links often use multimode fiber with compatible short-reach optics. Match the fiber grade to the speed and distance.",
+    "task": "1.5",
+    "domain": "concepts"
+  },
+  {
+    "q": "A merger design needs subnet relationships without rack positions. Which diagram should be shared?",
+    "o": [
+      "Lifecycle inventory",
+      "Configuration baseline",
+      "Logical diagram",
+      "Physical diagram"
+    ],
+    "a": 2,
+    "e": "Represent VLANs, routing boundaries and logical connectivity independent of physical placement.",
+    "task": "3.1",
+    "domain": "operations"
+  },
+  {
+    "q": "An administrator opens SSH to a switch over the same production VLAN used by business traffic. Which management model is this?",
+    "o": [
+      "Site-to-site VPN",
+      "Remote-access VPN",
+      "Out-of-band management",
+      "In-band management"
+    ],
+    "a": 3,
+    "e": "Manage a device over the normal network path. It depends on the data-plane reachability used by the session.",
+    "task": "3.5",
+    "domain": "operations"
+  },
+  {
+    "q": "An interface counter rises by 90,000,000 bytes in 60 seconds with no reset. What average rate does that represent in decimal Mbit/s?",
+    "o": [
+      "12",
+      "1.5",
+      "90",
+      "7.5"
+    ],
+    "a": 0,
+    "e": "Multiply the byte delta by eight and divide by 60 seconds to obtain 12 million bits per second.",
+    "task": "3.2",
+    "domain": "operations"
+  },
+  {
+    "q": "A vendor claims a long average period between equipment failures. Which reliability measure is being described?",
+    "o": [
+      "Mean time to repair",
+      "Recovery time objective",
+      "Mean time between failures",
+      "Recovery point objective"
+    ],
+    "a": 2,
+    "e": "Average operating time between failures of a repairable component. A long interval says little about the duration of a particular recovery.",
+    "task": "3.3",
+    "domain": "operations"
+  },
+  {
+    "q": "Installed routes for 10.1.4.99 include 10.0.0.0/8 via A, 10.1.0.0/16 via B and 10.1.4.64/26 via C. Which next hop wins?",
+    "o": [
+      "B",
+      "The default route",
+      "C",
+      "A"
+    ],
+    "a": 2,
+    "e": "The /26 covers .64 through .127 and is the longest matching installed route.",
+    "task": "2.1",
+    "domain": "implementation"
+  },
+  {
+    "q": "A rack draws 400 W and must bridge a five-minute outage. Which device must be sized for both watts and runtime?",
+    "o": [
+      "PDU",
+      "UPS",
+      "Airflow plan",
+      "Patch panel"
+    ],
+    "a": 1,
+    "e": "Provide battery-backed runtime during an interruption and size both power capacity and energy for the load.",
+    "task": "2.4",
+    "domain": "implementation"
+  },
+  {
+    "q": "Clients have adequate RSSI but neighboring cells compete for the same airtime. Which design adjustment should be evaluated?",
+    "o": [
+      "Guest isolation",
+      "Channel reuse plan",
+      "Enterprise authentication",
+      "Directional antenna"
+    ],
+    "a": 1,
+    "e": "Choose widths, channels and spacing so overlapping cells contend as little as practicable within regulatory limits.",
+    "task": "2.3",
+    "domain": "implementation"
+  }
+]

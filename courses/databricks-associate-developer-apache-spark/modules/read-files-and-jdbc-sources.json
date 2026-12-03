@@ -1,0 +1,41 @@
+[
+  {
+    "q": "What should define how a CSV string identifier with leading zeros is read?",
+    "o": [
+      "Direct file query",
+      "Append mode",
+      "Explicit input schema",
+      "JDBC partition settings"
+    ],
+    "a": 2,
+    "e": "Explicit input schema. Declare expected names and types when parsing text or creating a DataFrame. Validate rejected or null fields and handle schema drift intentionally.",
+    "domain": "sql",
+    "task": "2.1"
+  },
+  {
+    "q": "What should cap parallel pressure from a JDBC source scan?",
+    "o": [
+      "Overwrite mode",
+      "Direct file query",
+      "Explicit input schema",
+      "JDBC partition settings"
+    ],
+    "a": 3,
+    "e": "JDBC partition settings. Choose supported partition column and bounds, partition count and source query carefully. Coordinate connection concurrency with the source database.",
+    "domain": "sql",
+    "task": "2.1"
+  },
+  {
+    "q": "Which save mode adds the next batch without replacing existing output?",
+    "o": [
+      "Overwrite mode",
+      "Direct file query",
+      "JDBC partition settings",
+      "Append mode"
+    ],
+    "a": 3,
+    "e": "Append mode. Add output rows to an existing destination when its provider supports the operation. Prevent duplicate writes if the same input batch can be replayed.",
+    "domain": "sql",
+    "task": "2.1"
+  }
+]

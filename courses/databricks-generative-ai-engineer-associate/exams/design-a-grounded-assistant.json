@@ -1,0 +1,608 @@
+[
+  {
+    "q": "Two documents match the same product nickname in different regions. What step should disambiguate retrieval?",
+    "o": [
+      "Application guardrails",
+      "Context enrichment",
+      "Citation validation",
+      "Prompt specification"
+    ],
+    "a": 1,
+    "e": "Context enrichment. Resolve trusted product, edition and intent fields and supply them to retrieval and prompt assembly. Handle missing fields explicitly.",
+    "domain": "development",
+    "task": "3.2"
+  },
+  {
+    "q": "A model suggests a tool outside the user’s entitlements. Which layer must enforce the actual boundary?",
+    "o": [
+      "Application guardrails",
+      "Citation validation",
+      "Context enrichment",
+      "Prompt specification"
+    ],
+    "a": 0,
+    "e": "Application guardrails. Check scope, permissions, tool arguments and prohibited outputs in application logic. Use approved fallback behavior on failure.",
+    "domain": "development",
+    "task": "3.2"
+  },
+  {
+    "q": "A reviewer identifies four relevant passages. Three of the first five results are relevant. What are precision@5 and recall@5 for this query?",
+    "o": [
+      "0.75 and 0.60",
+      "0.60 and 0.75",
+      "0.60 and 0.60",
+      "0.75 and 0.75"
+    ],
+    "a": 1,
+    "e": "Precision divides the three hits by five retrieved results. Recall divides the same hits by four known relevant passages.",
+    "domain": "data",
+    "task": "2.2"
+  },
+  {
+    "q": "A night job must classify 200,000 stored notes with no interactive latency requirement. Which SQL inference approach fits?",
+    "o": [
+      "Batch ai_query",
+      "Foundation Model API",
+      "Delta Sync index",
+      "Vector capacity planning"
+    ],
+    "a": 0,
+    "e": "Batch ai_query. Evaluate a supported model endpoint from SQL across a set of input rows. Record output keys, failures and retry boundaries.",
+    "domain": "deployment",
+    "task": "4.2"
+  },
+  {
+    "q": "A validated artifact must become a versioned model under a governed three-part name. What action fits?",
+    "o": [
+      "Pyfunc wrapper",
+      "Resource authorization",
+      "Unity Catalog model registration",
+      "Signature and input example"
+    ],
+    "a": 2,
+    "e": "Unity Catalog model registration. Register a tested model as a versioned governed object under a catalog and schema. Grant access at the appropriate boundary and record the serving version.",
+    "domain": "deployment",
+    "task": "4.1"
+  },
+  {
+    "q": "The assistant should answer in one sentence and include a supporting passage ID. What should define this behavior for the model?",
+    "o": [
+      "Citation validation",
+      "Application guardrails",
+      "Context enrichment",
+      "Prompt specification"
+    ],
+    "a": 3,
+    "e": "Prompt specification. State the desired answer, format, examples and abstention conditions. Compare against a baseline and validate separately.",
+    "domain": "development",
+    "task": "3.2"
+  },
+  {
+    "q": "A generic leaderboard disagrees with internal policy-answer accuracy. What evidence should determine model selection?",
+    "o": [
+      "Embedding context limit",
+      "Embedding-space compatibility",
+      "Model card",
+      "Task-specific benchmark"
+    ],
+    "a": 3,
+    "e": "Task-specific benchmark. Measure paired candidates on representative labeled workload cases under comparable conditions. Apply release constraints before ranking survivors.",
+    "domain": "development",
+    "task": "3.3"
+  },
+  {
+    "q": "All gold passages are present among the candidates but most appear below the context cutoff. Which stage can improve their order?",
+    "o": [
+      "Recall at k",
+      "Source eligibility filtering",
+      "Reciprocal rank",
+      "Reranking"
+    ],
+    "a": 3,
+    "e": "Reranking. Rescore a bounded set of retrieved candidates using a stronger relevance signal. Measure latency and quality against the original ordering.",
+    "domain": "data",
+    "task": "2.2"
+  },
+  {
+    "q": "A dataset is technically downloadable but restricts commercial reuse. What should happen before using it in a customer product?",
+    "o": [
+      "License and provenance review",
+      "Source content mitigation",
+      "Sensitive-data masking",
+      "Authorization and guardrails"
+    ],
+    "a": 0,
+    "e": "License and provenance review. Record data origin, usage rights, audience and restrictions before indexing or redistribution. Resolve ambiguity with the responsible owner.",
+    "domain": "governance",
+    "task": "5.1"
+  },
+  {
+    "q": "A project must turn inspection forms into a structured dataset. Which Agent Brick should be evaluated?",
+    "o": [
+      "Input and tool contract",
+      "Information Extraction Brick",
+      "Knowledge Assistant",
+      "Multi-Agent Supervisor"
+    ],
+    "a": 1,
+    "e": "Information Extraction Brick. Use an extraction-focused workflow for structured fields from unstructured documents. Evaluate field-level accuracy.",
+    "domain": "design",
+    "task": "1.2"
+  },
+  {
+    "q": "Which service interface lets an authorized Databricks application invoke a supported hosted foundation model?",
+    "o": [
+      "Foundation Model API",
+      "Vector capacity planning",
+      "Batch ai_query",
+      "Delta Sync index"
+    ],
+    "a": 0,
+    "e": "Foundation Model API. Invoke a supported hosted foundation model with appropriate endpoint access and request schema. Select an appropriate serving mode for traffic.",
+    "domain": "deployment",
+    "task": "4.2"
+  },
+  {
+    "q": "Endpoint invocation succeeds but its authorized index query fails with a permission error. What boundary should be inspected?",
+    "o": [
+      "Pyfunc wrapper",
+      "Resource authorization",
+      "Unity Catalog model registration",
+      "Signature and input example"
+    ],
+    "a": 1,
+    "e": "Resource authorization. Grant the effective serving identity only the downstream privileges needed by the application. Check the separate endpoint invocation permission.",
+    "domain": "deployment",
+    "task": "4.1"
+  },
+  {
+    "q": "A team wants reusable retriever, prompt and model stages with supported trace integration. Which development tool category fits?",
+    "o": [
+      "Qualitative error analysis",
+      "Controlled chunk experiment",
+      "Orchestration framework",
+      "Pipeline tracing"
+    ],
+    "a": 2,
+    "e": "Orchestration framework. Use a framework when its composition, tool interfaces or tracing simplify the required workflow. Pin dependencies and test boundaries.",
+    "domain": "development",
+    "task": "3.1"
+  },
+  {
+    "q": "Which evaluation dimension asks whether each material claim follows from the retrieved evidence?",
+    "o": [
+      "Paired evaluation",
+      "Request and trace correlation",
+      "Groundedness evaluation",
+      "Cost per accepted result"
+    ],
+    "a": 2,
+    "e": "Groundedness evaluation. Determine whether claims are supported by the supplied context. A well-supported answer may still address the wrong question.",
+    "domain": "evaluation",
+    "task": "6.1"
+  },
+  {
+    "q": "An aggregate pass rate hides recurring errors on rare manual editions. What analysis can expose the failure pattern?",
+    "o": [
+      "Qualitative error analysis",
+      "Controlled chunk experiment",
+      "Orchestration framework",
+      "Pipeline tracing"
+    ],
+    "a": 0,
+    "e": "Qualitative error analysis. Read representative failures and label failure modes such as missing evidence, unsupported claims, wrong units or unsafe content. Use those labels to guide a focused test.",
+    "domain": "development",
+    "task": "3.1"
+  },
+  {
+    "q": "An availability lookup requires an SKU that a user omitted. Which design boundary should prevent an ungrounded tool call?",
+    "o": [
+      "Input and tool contract",
+      "Multi-Agent Supervisor",
+      "Knowledge Assistant",
+      "Information Extraction Brick"
+    ],
+    "a": 0,
+    "e": "Input and tool contract. Define required arguments, permissions, outputs and side effects before choosing the tool order. Ask for missing identifiers before a dependent lookup.",
+    "domain": "design",
+    "task": "1.2"
+  },
+  {
+    "q": "A release spends 600 cents over 100 requests, including retries, and 80 requests meet the quality bar. What is the observed cost per qualifying answer?",
+    "o": [
+      "4.80 cents",
+      "1.25 cents",
+      "7.50 cents",
+      "6.00 cents"
+    ],
+    "a": 2,
+    "e": "The qualifying-answer denominator is 80. The full spend is 600 cents, including the attempts that produced unacceptable results.",
+    "domain": "evaluation",
+    "task": "6.1"
+  },
+  {
+    "q": "Which activity detects a new class of live questions that was absent from the evaluation corpus?",
+    "o": [
+      "Genie specialist",
+      "Offline evaluation",
+      "MLflow trace",
+      "Production monitoring"
+    ],
+    "a": 3,
+    "e": "Production monitoring. Observe real traffic and track drift, quality, latency, errors and cost over time. Investigate with governed samples.",
+    "domain": "development",
+    "task": "3.4"
+  },
+  {
+    "q": "The final answer is wrong and engineers disagree whether context was ever retrieved. Which diagnostic should come first?",
+    "o": [
+      "Pipeline tracing",
+      "Orchestration framework",
+      "Qualitative error analysis",
+      "Controlled chunk experiment"
+    ],
+    "a": 0,
+    "e": "Pipeline tracing. Inspect inputs and outputs of each stage under a stable request ID to locate the first divergence from the reference behavior.",
+    "domain": "development",
+    "task": "3.1"
+  },
+  {
+    "q": "An application needs an approved tool unavailable from its managed MCP servers. Which integration choice should be assessed?",
+    "o": [
+      "Release regression suite",
+      "MCP server selection",
+      "Prompt version control",
+      "Scoped persistent memory"
+    ],
+    "a": 1,
+    "e": "MCP server selection. Choose a managed, external or custom tool server based on supported operations, permissions and operational ownership. Audit what is exposed.",
+    "domain": "deployment",
+    "task": "4.3"
+  },
+  {
+    "q": "A response cites an obsolete policy, and the stored trace contains only that obsolete passage. Which two checks most directly investigate the failure? Select two.",
+    "o": [
+      "Check whether the current policy reached the searchable index",
+      "Measure token generation speed as the primary diagnostic",
+      "Replay first-stage retrieval with the original identity and filters",
+      "Immediately fine-tune the generator on its own answer"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "The evidence is already wrong before generation. Source freshness and an equivalent retrieval replay can localize the missing current passage.",
+    "domain": "development",
+    "task": "3.1"
+  },
+  {
+    "q": "The required result is a JSON object with an optional event date. Which two checks belong in the application's acceptance test? Select two.",
+    "o": [
+      "Verify that a missing date produces the specified missing-value outcome",
+      "Insert the current date whenever the note omits the date",
+      "Parse the result against the consumer schema",
+      "Treat any response containing braces as valid"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "Parsing detects malformed output. An explicit missing-value test checks that the extractor does not invent an unsupported date.",
+    "domain": "design",
+    "task": "1.1"
+  },
+  {
+    "q": "A small section is unsuitable while the remainder of an authorized manual is valuable. What data-preparation decision should be evaluated?",
+    "o": [
+      "Source content mitigation",
+      "Sensitive-data masking",
+      "Authorization and guardrails",
+      "License and provenance review"
+    ],
+    "a": 0,
+    "e": "Source content mitigation. Redact, replace or exclude problematic portions under a reviewed policy and test the effect on evidence quality.",
+    "domain": "governance",
+    "task": "5.1"
+  },
+  {
+    "q": "A supervisor picked the correct specialist but its tool arguments appear wrong. Which artifact exposes the failing request-level step?",
+    "o": [
+      "Offline evaluation",
+      "Production monitoring",
+      "Genie specialist",
+      "MLflow trace"
+    ],
+    "a": 3,
+    "e": "MLflow trace. Follow spans within one request, including tool calls, retrieval and model outputs, under appropriate access and retention controls.",
+    "domain": "development",
+    "task": "3.4"
+  },
+  {
+    "q": "A model needs equipment type but no passenger phone number. Which processing control should be considered?",
+    "o": [
+      "Authorization and guardrails",
+      "Source content mitigation",
+      "Sensitive-data masking",
+      "License and provenance review"
+    ],
+    "a": 2,
+    "e": "Sensitive-data masking. Remove or transform sensitive fields before unsuitable recipients or logs see them. Measure false positives, missed values and added latency.",
+    "domain": "governance",
+    "task": "5.1"
+  },
+  {
+    "q": "A live answer failed a scorer. Which workflow identifies whether retrieval, prompting or generation changed for that specific request?",
+    "o": [
+      "Groundedness evaluation",
+      "Cost per accepted result",
+      "Paired evaluation",
+      "Request and trace correlation"
+    ],
+    "a": 3,
+    "e": "Request and trace correlation. Join the logged request and model version to stage-level traces, scorer outcomes and latency to localize production failures.",
+    "domain": "evaluation",
+    "task": "6.1"
+  },
+  {
+    "q": "A retrieval service’s latency rises when chunk counts triple. Which sizing analysis should precede a capacity change?",
+    "o": [
+      "Foundation Model API",
+      "Vector capacity planning",
+      "Delta Sync index",
+      "Batch ai_query"
+    ],
+    "a": 1,
+    "e": "Vector capacity planning. Estimate indexed vectors, dimensions, update cadence, concurrent queries and cost. Benchmark the actual top-k and filtering pattern.",
+    "domain": "deployment",
+    "task": "4.2"
+  },
+  {
+    "q": "The response cites a real document ID that was not authorized for this request. Which output check should catch it?",
+    "o": [
+      "Citation validation",
+      "Application guardrails",
+      "Prompt specification",
+      "Context enrichment"
+    ],
+    "a": 0,
+    "e": "Citation validation. Check returned references against the allowed retrieved evidence and whether the passage supports the claim. Treat unresolved references as failures.",
+    "domain": "development",
+    "task": "3.2"
+  },
+  {
+    "q": "A RAG model resolves a local notebook path during prediction and fails on a clean worker. Which two changes directly improve release reproducibility? Select two.",
+    "o": [
+      "Test loading and predicting from the logged artifact in a clean environment",
+      "Package the required code and dependencies with the model",
+      "Raise the retrieval result count to fill the missing module",
+      "Rely on the notebook execution history on each serving worker"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "Packaging removes hidden local dependencies. A clean-environment smoke test verifies the artifact that will actually be served.",
+    "domain": "deployment",
+    "task": "4.1"
+  },
+  {
+    "q": "Two endpoints meet the same quality floor on a held-out set. Which two measurements help choose a serving configuration under a budget and response-time limit? Select two.",
+    "o": [
+      "Maximum prompt length as a substitute for actual cost",
+      "Cost per successful request including retries",
+      "Total parameter count as a substitute for latency",
+      "End-to-end tail latency under the expected concurrency"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "Measure user-visible service and cost at representative load. Model size and input limits alone cannot establish either quantity.",
+    "domain": "development",
+    "task": "3.3"
+  },
+  {
+    "q": "A manual splits a warning from the step it qualifies. Which two experiments best test a chunking fix? Select two.",
+    "o": [
+      "Double every chunk until all manuals fit into individual passages",
+      "Try section-aware boundaries with bounded overlap",
+      "Evaluate only the number of embedded tokens",
+      "Measure retrieval on labeled queries that require the warning and step together"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "Preserving local structure can retain dependencies. Evidence-focused judgments show whether the change actually improves retrieval.",
+    "domain": "data",
+    "task": "2.1"
+  },
+  {
+    "q": "An obsolete policy outranks its current revision for a present-day question. Which control should limit candidate eligibility?",
+    "o": [
+      "Recall at k",
+      "Reciprocal rank",
+      "Source eligibility filtering",
+      "Reranking"
+    ],
+    "a": 2,
+    "e": "Source eligibility filtering. Restrict candidates to approved, applicable, permitted revisions. Keep the eligibility rule consistent across retrieval and evaluation.",
+    "domain": "data",
+    "task": "2.2"
+  },
+  {
+    "q": "A cross-channel assistant must resume the same authorized conversation after a process restart. What mechanism fits?",
+    "o": [
+      "Prompt version control",
+      "Scoped persistent memory",
+      "MCP server selection",
+      "Release regression suite"
+    ],
+    "a": 1,
+    "e": "Scoped persistent memory. Store state under an authorized user and session key, with retention and concurrency rules. Isolate conversations across callers.",
+    "domain": "deployment",
+    "task": "4.3"
+  },
+  {
+    "q": "A service assistant must answer only from the caller’s permitted manuals. Which two checks belong in the release suite? Select two.",
+    "o": [
+      "Ask the model to conceal forbidden passages after retrieving everything",
+      "Inspect the passages returned before generation for each identity",
+      "Validate only that the login screen appears",
+      "Run the same query as identities with different entitlements"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "e": "Authorization must affect evidence access. Testing multiple identities and inspecting retrieval can catch leakage even when final wording appears harmless.",
+    "domain": "governance",
+    "task": "5.1"
+  },
+  {
+    "q": "Stored vectors were produced by one encoder and new queries use a different incompatible encoder. Which property is violated?",
+    "o": [
+      "Model card",
+      "Task-specific benchmark",
+      "Embedding-space compatibility",
+      "Embedding context limit"
+    ],
+    "a": 2,
+    "e": "Embedding-space compatibility. Use matching encoding conventions for indexed passages and query vectors. Recompute and validate the index when the embedding space changes.",
+    "domain": "development",
+    "task": "3.3"
+  },
+  {
+    "q": "A prompt revision passed smoke tests but regressed on one user group. Which two release records are most helpful for a controlled rollback? Select two.",
+    "o": [
+      "The previously promoted prompt and model versions",
+      "Only the timestamp of the latest notebook save",
+      "The total lifetime number of tokens for the workspace",
+      "The environment or alias binding that selected the new versions"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "Version records identify the prior known configuration. The binding shows what must be restored and tested.",
+    "domain": "deployment",
+    "task": "4.3"
+  },
+  {
+    "q": "The application must identify the product code and invoice number written in a service report. Which task fits?",
+    "o": [
+      "Structured output contract",
+      "Information extraction",
+      "Retrieval-augmented generation",
+      "Classification"
+    ],
+    "a": 1,
+    "e": "Information extraction. Identify fields supported by the input source, retaining missing values and evidence as appropriate.",
+    "domain": "design",
+    "task": "1.1"
+  },
+  {
+    "q": "Which strategy can preserve a safety exception with the maintenance rule it qualifies?",
+    "o": [
+      "Structure-aware chunking",
+      "Boilerplate filtering",
+      "Governed Delta chunk table",
+      "Format-aware parsing"
+    ],
+    "a": 0,
+    "e": "Structure-aware chunking. Split at meaningful headings, clauses or units while respecting token budgets. Keep closely related exceptions and context together.",
+    "domain": "data",
+    "task": "2.1"
+  },
+  {
+    "q": "Which specialist is appropriate for a natural-language question asking the total in a governed sales table?",
+    "o": [
+      "MLflow trace",
+      "Genie specialist",
+      "Offline evaluation",
+      "Production monitoring"
+    ],
+    "a": 1,
+    "e": "Genie specialist. Use governed structured data and vetted business definitions for quantitative questions. Preserve filters, audience and execution permissions.",
+    "domain": "development",
+    "task": "3.4"
+  },
+  {
+    "q": "Scanned image-only pages produce empty strings under a text PDF parser. What part of data preparation should change?",
+    "o": [
+      "Format-aware parsing",
+      "Governed Delta chunk table",
+      "Structure-aware chunking",
+      "Boilerplate filtering"
+    ],
+    "a": 0,
+    "e": "Format-aware parsing. Choose a parser or OCR approach appropriate to source format and validate reading order, tables and lost characters.",
+    "domain": "data",
+    "task": "2.1"
+  },
+  {
+    "q": "Serving receives a list where the chain expects a string field. Which logged interface artifacts should help expose that mismatch?",
+    "o": [
+      "Unity Catalog model registration",
+      "Signature and input example",
+      "Resource authorization",
+      "Pyfunc wrapper"
+    ],
+    "a": 1,
+    "e": "Signature and input example. Describe and exercise the expected input and output types. Validate a representative request in a clean environment.",
+    "domain": "deployment",
+    "task": "4.1"
+  },
+  {
+    "q": "Which capability can reveal consumption by workload and enforce configured throughput limits?",
+    "o": [
+      "AI Gateway usage and rate controls",
+      "Reference-based correctness",
+      "Custom scorer and expert feedback",
+      "Inference tables and monitoring"
+    ],
+    "a": 0,
+    "e": "AI Gateway usage and rate controls. Inspect usage and enforce supported request or token limits. Treat throttling, cost and answer quality as separate signals.",
+    "domain": "evaluation",
+    "task": "6.2"
+  },
+  {
+    "q": "Users combine policy and governed sales-data questions handled by different specialists. Which Agent Brick addresses coordination?",
+    "o": [
+      "Multi-Agent Supervisor",
+      "Information Extraction Brick",
+      "Input and tool contract",
+      "Knowledge Assistant"
+    ],
+    "a": 0,
+    "e": "Multi-Agent Supervisor. Coordinate distinct specialist agents or tools under a common front door. Test routing as well as each specialist’s accuracy.",
+    "domain": "design",
+    "task": "1.2"
+  },
+  {
+    "q": "Tickets must be routed to one of five approved work queues based on their description. What model task fits?",
+    "o": [
+      "Retrieval-augmented generation",
+      "Structured output contract",
+      "Classification",
+      "Information extraction"
+    ],
+    "a": 2,
+    "e": "Classification. Map an input to one or more permitted categories and define how to handle uncertain cases.",
+    "domain": "design",
+    "task": "1.1"
+  },
+  {
+    "q": "Which evaluation requires an SME-approved target answer for each question being scored?",
+    "o": [
+      "Inference tables and monitoring",
+      "Reference-based correctness",
+      "AI Gateway usage and rate controls",
+      "Custom scorer and expert feedback"
+    ],
+    "a": 1,
+    "e": "Reference-based correctness. Evaluate an output against an approved expected answer when the chosen judge requires ground truth. Verify the reference remains valid.",
+    "domain": "evaluation",
+    "task": "6.2"
+  }
+]

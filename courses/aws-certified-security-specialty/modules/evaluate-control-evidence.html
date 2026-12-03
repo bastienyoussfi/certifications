@@ -1,0 +1,27 @@
+<h2 id="task-6-3">Turn compliance findings into reviewable evidence</h2>
+<p>Evaluate rules, collect control evidence in Audit Manager and derive an improvement plan from a workload review.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A dashboard says that a storage control passes today. The auditor asks whether it held throughout the prior quarter. What additional evidence is needed?</p>
+<details><summary>Check your reasoning</summary><p>Identify the covered resources and time interval, collect historical evaluations and evidence of exceptions or remediation, and link them to the control owner. A current compliant snapshot does not establish historical coverage.</p></details>
+<p><a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=12272s">Cert Espresso · 3:24:32</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>AWS Config rule</dt><dd>Evaluates supported resource configurations against a specified requirement and records compliance state.</dd>
+<dt>AWS Audit Manager</dt><dd>Collects and organizes evidence against controls in an assessment for review by control owners.</dd>
+<dt>AWS Well-Architected Tool</dt><dd>Records workload review answers and improvement items, including gaps in security design.</dd>
+<dt>Remediation verification</dt><dd>Reevaluate the affected resource and retain the result after an approved repair. Successful invocation alone does not establish compliance.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-6-3-1">Choose a managed or custom Config rule for a resource condition. Review evaluations, notify an owner and reevaluate the resource after an approved repair. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=12272s">Watch 3:24:32</a></li>
+<li id="skill-6-3-2">Build an Audit Manager evidence set for a specified population and time period. Include exceptions and manual evidence where automation cannot establish effectiveness. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=12463s">Watch 3:27:43</a></li>
+<li id="skill-6-3-3">Turn a Well-Architected security finding into a named owner, an improvement action and a verifiable completion criterion. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=12568s">Watch 3:29:28</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html">Official objectives for this lesson</a></p>
+<h3>Test the population and time period</h3>
+<p>An audit requires all 24 production accounts for October. A November export lists 24 compliant accounts today.</p>
+<pre><code>October recording coverage       22 accounts
+October exception records         1 approved temporary exception
+November current-state view      24 accounts</code></pre>
+<p>The current count does not fill the historical gaps. Identify the two missing observation intervals, reconcile whether the exception falls within the covered population, and seek independent dated evidence with its provenance.</p>
+<p>Related lesson · <a href="/courses/aws-certified-devops-engineer-professional/modules/audit-evidence">Verify security monitoring coverage</a></p>

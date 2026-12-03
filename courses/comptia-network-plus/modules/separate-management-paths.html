@@ -1,0 +1,27 @@
+<h2 id="task-3-5">Reach the management plane when the production route fails</h2>
+<p>Draw each path from operator to management interface. A jump host may centralize access and logging but still depend on the production route. For VPNs, a full tunnel carries all designated client traffic through the gateway, while split routing sends only selected destinations there.</p>
+<h3>In the transcript</h3>
+<p>The remote access lesson compares interactive device management with interfaces used to manage equipment at larger scale.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A routed configuration change disconnects the management subnet. The team has a console server on a separate management network. Which access path will still work?</p>
+<details><summary>Check your reasoning</summary><p>Use the approved out-of-band path to the device console, authenticate with the authorized operator identity and restore the known-good configuration. An encrypted remote session over the failed production route would still depend on that route.</p></details>
+<p><a href="https://www.youtube.com/watch?v=QbEDRTjcom4&amp;t=0s">Remote Access · video start</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/remote-access-n10-009/">Read the instructor’s transcript</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Out-of-band management</dt><dd>Use a physically or logically independent path, such as a separate console network, that survives the specific production fault.</dd>
+<dt>In-band management</dt><dd>Manage a device over the normal network path. It depends on the data-plane reachability used by the session.</dd>
+<dt>Remote-access VPN</dt><dd>Authenticate individual remote endpoints to a network tunnel and grant routes and access according to policy.</dd>
+<dt>Site-to-site VPN</dt><dd>Link two network gateways so traffic between designated site prefixes uses the tunnel.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-5-1">Compare client-to-site, site-to-site, clientless, split and full tunnel access.</li>
+<li id="skill-3-5-2">Choose console, jump host, SSH, API or GUI for an approved task.</li>
+<li id="skill-3-5-3">Draw exactly which components an in-band path and an out-of-band recovery path share.</li>
+</ol>
+<p><a href="https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652#page=11">Official objectives for this lesson</a></p>
+<details><summary>Videos and transcripts for objective 3.5</summary><ul>
+<li><a href="https://www.youtube.com/watch?v=tm7i0zEitPQ&amp;t=0s">VPNs</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/vpns-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=QbEDRTjcom4&amp;t=0s">Remote Access</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/remote-access-n10-009/">Read transcript</a></li>
+</ul></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/network-paths">Trace the effective network route</a></p>

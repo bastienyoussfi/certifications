@@ -1,0 +1,21 @@
+<h2 id="task-4-1">Evaluate an agent in Testing Center</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A release summary says 92% of answers were acceptable. A dealer reports that the bot promised a replacement without creating a claim. Which additional evaluation would reveal the failure?</p>
+<details><summary>Check your reasoning</summary><p>Specify expected subagent or topic, action and observable outcome for the test utterance. Evaluate the language of the reply separately. Use Testing Center to run representative cases in a safe test environment with controlled data. Include paraphrases, missing evidence, ineligible claims and successful escalation. Inspect the failed criterion for each case before changing prompts.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=5851s">Watch the source lesson at 1:37:31</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Testing Center batch suite</dt><dd>Run a defined collection of cases against the same candidate version and record outcomes. Use fixed inputs and expected behavior for regression comparisons.</dd>
+<dt>Action expectation</dt><dd>Specify the capability the agent is expected to select and inspect its invocation and result. A fluent response can accompany a missing write.</dd>
+<dt>Response evaluation</dt><dd>Evaluate whether the returned answer satisfies defined relevance, correctness or other quality criteria. Sample and review judgments where language varies.</dd>
+<dt>Routing expectation</dt><dd>Define which scoped topic or subagent should handle an utterance, then compare the selected route. Keep ambiguous and off-topic cases in the suite.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Use a sandbox fixture with a known record key for actions that write data. Compare the same suite before and after the change. Review the trace and the resulting record to distinguish a wrong action choice from a correctly selected operation that failed.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-1-1">Create a sandbox test suite with an ordinary claim, a paraphrase, missing customer verification, an ineligible claim and a handoff. Specify input context and expected behavior for each. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=5851s">Watch 1:37:31</a></li>
+<li id="skill-4-1-2">Read a test result separately for chosen subagent, expected action and answer quality. Diagnose a case where the wording sounds right but the action was never invoked. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=5941s">Watch 1:39:01</a></li>
+</ol>
+<p><a href="https://help.salesforce.com/s/articleView?id=005298924&amp;language=en_US&amp;type=1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-power-platform-fundamentals/modules/evaluate-agent-behavior">Measure agent adoption and test answer quality</a></p>

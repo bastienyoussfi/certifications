@@ -1,0 +1,29 @@
+<h2 id="task-1-1">Allocate address space before connecting sites</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A depot and a future Azure spoke both use 10.24.0.0/16. The team plans to peer them into a common hub and wants one allow-listed range for outbound traffic. What should the address plan establish before deployment?</p>
+<details><summary>Check your reasoning</summary><p>Inventory every connected prefix, including future branches, and assign nonoverlapping space to the spoke. VNet peering requires nonoverlapping address spaces. Reserve room for growth and the required dedicated or delegated service subnets. Azure reserves five IPv4 addresses per ordinary subnet, so a /27 has 27 usable addresses before service-specific limits. Check the actual service’s subnet requirements.</p></details>
+<p><a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=276s">Watch the source lesson at 4:36</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Subnet delegation</dt><dd>Assign a subnet to a supported platform service when that service needs authority to manage its deployment there. Check permitted sharing and size before delegation.</dd>
+<dt>Dedicated service subnet</dt><dd>Allocate a separate subnet with the prescribed name and size for services that require one, such as a virtual network gateway or Azure Firewall. Keep workload NICs elsewhere.</dd>
+<dt>Public IP prefix</dt><dd>Reserve a contiguous Azure-provided range for compatible public IP resources or supported NAT deployments. This simplifies allow lists when several addresses are needed.</dd>
+<dt>Custom IP address prefix</dt><dd>Bring an owned public prefix through validation, provisioning and commissioning when the organization must advertise its own range using Azure.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>For predictable public egress, distinguish a public IP resource from a public IP prefix. An Azure-assigned prefix reserves a contiguous block from which addresses can be allocated. Bringing an organization-owned prefix requires ownership validation and commissioning. Choose compatible region, allocation, SKU and zone settings for the consuming resource.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-1-1">Sketch two nonoverlapping VNet prefixes alongside the branch ranges and leave one block for growth. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=276s">Watch 4:36</a></li>
+<li id="skill-1-1-2">For a depot in West Europe, record the region and VNet prefix before choosing its subnets. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=310s">Watch 5:10</a></li>
+<li id="skill-1-1-3">Mark the subnets for gateways, Bastion, firewalls, private endpoints, service endpoints and VNet-integrated platform services. Check which require dedicated address space. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=396s">Watch 6:36</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=489s">Continue at 8:09</a></li>
+<li id="skill-1-1-4">For a managed application, identify its required subnet delegation and verify that the subnet supports it. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=486s">Watch 8:06</a></li>
+<li id="skill-1-1-5">Decide whether two services may share a subnet after checking delegation, isolation and address needs. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=516s">Watch 8:36</a></li>
+<li id="skill-1-1-6">Size a public IP prefix for eight addresses and show which addresses would be reserved together. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=722s">Watch 12:02</a></li>
+<li id="skill-1-1-7">Give a partner one prefix to allow-list, then plan the allocation of individual public IPs within it. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=742s">Watch 12:22</a></li>
+<li id="skill-1-1-8">List the proof of ownership and validation steps before commissioning an organization-owned address range. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=805s">Watch 13:25</a></li>
+<li id="skill-1-1-9">Choose region, IP version, SKU, allocation and zone settings for the intended frontend. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=681s">Watch 11:21</a></li>
+<li id="skill-1-1-10">Identify the frontend or NIC configuration to associate with the public IP and verify the binding. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=664s">Watch 11:04</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700#design-and-implement-ip-addressing-for-azure-resources">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/network-paths">Trace the effective network route</a></p>

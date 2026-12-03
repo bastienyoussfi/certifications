@@ -1,0 +1,37 @@
+<h2 id="task-1-2">Check whether a pilot dataset represents the people it will serve</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An evaluation file has 1,000 labeled support calls, all from weekday English shifts. Half of future calls will arrive at weekends or in another language. Does the sample support a broad launch?</p>
+<details><summary>Check your reasoning</summary><p>Inspect coverage by shift, language and call type, not only record count. Add representative cases and agreed labels before estimating those groups&#x27; outcomes. Keep unstructured recordings linked to structured metadata and confirm permission to use both.</p></details>
+<p><a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=3144s">Watch the source lesson at 52:24</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Check representation and coverage</dt><dd>Compare the evaluation population with the deployment population; report missing groups and uncertainty before drawing conclusions.</dd>
+<dt>Preserve structure and identifiers</dt><dd>Keep typed fields such as timestamps, counts and case IDs alongside unstructured audio, images or prose. Define reliable links between them.</dd>
+<dt>Validate labels and definitions</dt><dd>Labels supply a target for supervised learning or evaluation. Sample disagreements, resolve the rubric and keep assessments independent.</dd>
+<dt>Check access, cost and freshness</dt><dd>Establish rights, availability, retrieval cost, age and delivery format. High-quality data helps only if the intended team can use it in time.</dd>
+</dl>
+<h3>Distinguish an empty field from an observed value</h3>
+<p>An order file records a refund of zero on one transaction and no refund field on another. Zero is observed. The missing field might mean unknown or inapplicable; verify the data contract. Converting both to zero can make a completeness report falsely optimistic.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-2-1">Compare completeness, consistency and relevance by language, shift and source. Verify cost, freshness and permission to access the data. <a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=3420s">Watch 57:00</a></li>
+<li id="skill-1-2-2">Classify a structured invoice row, a PDF scan and free-text notes. Explain how each can preserve the original source identifier. <a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=3200s">Watch 53:20</a></li>
+<li id="skill-1-2-3">Label a sample using a shared rubric. Set aside examples that reviewers never used when refining it. <a href="https://www.youtube.com/watch?v=qm1FFrZ17EI&amp;t=3310s">Watch 55:10</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf#page=2">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Local lab · Audit the coverage of an evaluation sample</h2>
+<p>Save the following as coverage.py and run python3 coverage.py. The rows contain language, reviewed cases, acceptable answers and expected traffic share. Predict how the score changes when traffic weights replace sample weights.</p>
+<pre><code>groups = [
+    (&quot;English&quot;, 90, 81, 0.60),
+    (&quot;Spanish&quot;, 10, 5, 0.40),
+]
+
+observed = sum(good for _, _, good, _ in groups) / sum(n for _, n, _, _ in groups)
+weighted = sum(share * good / n for _, n, good, share in groups)
+for language, n, good, share in groups:
+    print(f&quot;{language}: {good}/{n} accepted, expected share {share:.0%}&quot;)
+print(f&quot;sample {observed:.0%}; traffic-weighted estimate {weighted:.0%}&quot;)</code></pre>
+<details><summary>Check the result</summary><pre>English: 81/90 accepted, expected share 60%
+Spanish: 5/10 accepted, expected share 40%
+sample 86%; traffic-weighted estimate 74%</pre><p>The smaller group is underrepresented in the sample and has a lower acceptance rate. Changing its expected share changes the estimate even with identical answers. Try 50% in each group and collect more Spanish cases before relying on its rate.</p></details>
+<p>Related lesson · <a href="/courses/google-cloud-digital-leader/modules/trace-data-provenance">Trace data from its source to a business decision</a></p>

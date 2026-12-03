@@ -1,0 +1,133 @@
+{
+  "label": "AIP-C01",
+  "published": "2026-12-02",
+  "summary": "Prepare for AIP-C01 through three worked decisions, offline practice and a timed review.",
+  "introduction": "Follow a document assistant from source validation and retrieval to a guarded release. Decide which evidence belongs in its context, who can invoke tools, what to measure and when to roll back.",
+  "startingPoint": "Try a decision in an unfamiliar domain. Check the worked case, then use its timestamp to investigate the deciding constraint.",
+  "schedule": "AWS allows 180 minutes for 75 questions. Each practice paper has 65 scored questions and ten unscored items, with single-answer and multiple-response questions. The local result reports raw scores. AWS uses a scaled score.",
+  "resources": "The complete English automatic caption track has 12,357 timed cues across the 9:14:18 recording, from its introduction through its closing words. The map uses the speaker’s explanations and the official guide’s terminology. The cases, labs and questions are original practice material.",
+  "review": "Group missed items by objective. Rework the decision under a changed constraint before attempting the second paper.",
+  "practiceIntro": "Work through these AIP-C01 scenarios, then change one assumption and check whether your decision still holds.",
+  "steps": [
+    {
+      "module": "retrieve-and-rerank",
+      "title": "Find the passage that supports an answer",
+      "body": "Label the evidence before comparing search configurations."
+    },
+    {
+      "module": "bound-agent-actions",
+      "title": "Give an agent a bounded tool contract",
+      "body": "Replay a delayed transaction with the same authorization and key."
+    },
+    {
+      "module": "evaluate-retrieval-and-answers",
+      "title": "Distinguish retrieval failure from answer failure",
+      "body": "Compare evidence recall, conditional answer support and overall success."
+    }
+  ],
+  "cases": [
+    {
+      "module": "retrieve-and-rerank",
+      "topic": "Find the passage that supports an answer",
+      "question": "For ten test queries, the expected source appears in the first three results six times. Reranking brings two more sources into the first three. What is the new hit rate?",
+      "options": [
+        "60%",
+        "80%",
+        "20%"
+      ],
+      "answer": 1,
+      "reason": "Eight of ten queries now have supporting material in the top three. Assess answer support separately.",
+      "variant": "If the two sources were absent from the candidate pool, improve retrieval before tuning the reranker.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "bound-agent-actions",
+      "topic": "Give an agent a bounded tool contract",
+      "question": "A booking service wrote a reservation but its reply timed out. What should a retry consult before creating a reservation?",
+      "options": [
+        "A fresh random key",
+        "The approved operation and the result recorded under its idempotency key",
+        "The model’s confidence"
+      ],
+      "answer": 1,
+      "reason": "The ledger distinguishes a committed operation from one that has not run. Reuse its original transaction identity.",
+      "variant": "If the passenger or price has changed, obtain a new approval for the changed transaction.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "evaluate-retrieval-and-answers",
+      "topic": "Distinguish retrieval failure from answer failure",
+      "question": "In a test of 20 questions, the correct evidence was retrieved for 16. Twelve answers correctly used it. What fraction of all questions had supported answers?",
+      "options": [
+        "75%",
+        "80%",
+        "60%"
+      ],
+      "answer": 2,
+      "reason": "Twelve supported answers out of twenty is 60%. The 75% figure uses only the sixteen questions with evidence.",
+      "variant": "Repeat with fixed passages for all twenty cases to investigate generation separately.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-02",
+    "reviewed": "2026-12-02",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "AIP-C01 exam format and domain weights",
+    "summary": "AWS allows 180 minutes for 75 questions. Each practice paper has 65 scored questions and ten unscored items, with single-answer and multiple-response questions. The local result reports raw scores. AWS uses a scaled score.",
+    "heading": "Apply the AIP-C01 objectives",
+    "intro": "Follow a document assistant from source validation and retrieval to a guarded release. Decide which evidence belongs in its context, who can invoke tools, what to measure and when to roll back.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is the AIP-C01 exam?",
+        "answer": "AWS allows 180 minutes for 75 questions. Each practice paper has 65 scored questions and ten unscored items, with single-answer and multiple-response questions. The local result reports raw scores. AWS uses a scaled score.",
+        "sourceLabel": "Provider exam details",
+        "url": "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the AIP-C01 domains weighted?",
+        "answer": "The guide assigns Foundation model integration, data management and compliance 31%, Implementation and integration 26%, AI safety, security and governance 20%, Operational efficiency and optimization for generative AI applications 12%, Testing, validation and troubleshooting 11%. Each local paper allocates 20, 17, 13, 8, 7 scored questions across these domains in that order.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html"
+      }
+    ],
+    "steps": [
+      {
+        "module": "retrieve-and-rerank",
+        "heading": "Find the passage that supports an answer",
+        "body": "Label the evidence before comparing search configurations."
+      },
+      {
+        "module": "bound-agent-actions",
+        "heading": "Give an agent a bounded tool contract",
+        "body": "Replay a delayed transaction with the same authorization and key."
+      },
+      {
+        "module": "evaluate-retrieval-and-answers",
+        "heading": "Distinguish retrieval failure from answer failure",
+        "body": "Compare evidence recall, conditional answer support and overall success."
+      }
+    ],
+    "worked": {
+      "title": "Find the passage that supports an answer",
+      "prompt": "For ten test queries, the expected source appears in the first three results six times. Reranking brings two more sources into the first three. What is the new hit rate?",
+      "answer": "Eight of ten queries now have supporting material in the top three. Assess answer support separately."
+    }
+  }
+}

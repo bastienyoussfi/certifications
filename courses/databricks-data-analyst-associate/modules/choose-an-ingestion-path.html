@@ -1,0 +1,21 @@
+<h2 id="task-3-1">Choose an intake path that fits the source</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A partner offers read access to a governed dataset. Another source drops new files hourly in S3. A third sends a 10 KB reference CSV once. Which paths avoid treating all three as recurring file-copy jobs?</p>
+<details><summary>Check your reasoning</summary><p>Evaluate Delta Sharing for provider-managed access. For continuously arriving files, choose Auto Loader and keep checkpoint state in the pipeline design. Use the workspace upload flow for the small static reference with an explicit destination. Validate inferred schema, row count and duplicate handling independently of the transport.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=1699s">Watch the source lesson at 28:19</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Auto Loader</dt><dd>Discover and incrementally process supported new files in cloud storage, with checkpointed progress and a plan for schema changes.</dd>
+<dt>Delta Sharing</dt><dd>Provide governed access to shared data across compatible organizations or platforms. Review recipient access and provider terms.</dd>
+<dt>Workspace file upload</dt><dd>Import a small user-provided file through the workspace interface, inspect types and confirm catalog and schema before creation.</dd>
+<dt>Lakeflow Connect</dt><dd>Use a supported managed connector to ingest from an application or database. Confirm source prerequisites, credentials and incremental behavior.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>For a supported source database, evaluate Lakeflow Connect and its permissions and refresh behavior. An API feed needs pagination, durable progress and allowance for repeated responses. Marketplace can lead to a shared product, but a listing and an ingestion engine answer different questions.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-1-1">Choose an intake path for files, a managed database feed and a shared dataset. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=1699s">Watch 28:19</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=1790s">Continue at 29:50</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=1837s">Continue at 30:37</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=1186s">Continue at 19:46</a><details><summary>Check your answer</summary><p>Use Auto Loader for incremental arrivals in cloud storage such as S3, Lakeflow Connect for supported managed sources and Delta Sharing for governed access to shared data. For REST responses define pagination and checkpoints. Evaluate Marketplace listings when acquiring provider data.</p></details></li>
+<li id="skill-3-1-2">Import a small reference file from a laptop. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=1920s">Watch 32:00</a><details><summary>Check your answer</summary><p>Use the workspace upload flow, confirm the destination catalog and schema, inspect the inferred column types and verify row count. Import station codes as strings if leading zeros matter.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Analyst-Associate-Exam-Guide-August-2026.pdf">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/data-sources">Data sources</a></p>

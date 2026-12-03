@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which signal isolates a slow tool from a slow model?",
+    "o": [
+      "Monitor index freshness and recall",
+      "Inspect tool-level spans",
+      "Track quality alongside service health",
+      "Segment metrics by release and route"
+    ],
+    "a": 1,
+    "e": "Inspect tool-level spans. Measure each tool's duration, arguments schema status and failure outcome with a shared trace ID.",
+    "domain": "operations",
+    "task": "4.3"
+  },
+  {
+    "q": "How should an operator attribute rising error rates to a single deployed variant?",
+    "o": [
+      "Track quality alongside service health",
+      "Segment metrics by release and route",
+      "Monitor index freshness and recall",
+      "Inspect tool-level spans"
+    ],
+    "a": 1,
+    "e": "Segment metrics by release and route. Separate performance by model, prompt, toolchain or cohort to isolate a regression hidden by aggregate traffic.",
+    "domain": "operations",
+    "task": "4.3"
+  },
+  {
+    "q": "What catches an index that is online but weeks behind its source?",
+    "o": [
+      "Monitor index freshness and recall",
+      "Track quality alongside service health",
+      "Inspect tool-level spans",
+      "Segment metrics by release and route"
+    ],
+    "a": 0,
+    "e": "Monitor index freshness and recall. Track ingestion lag, document versions, retrieval quality and index resource pressure. Test a known query with an expected document.",
+    "domain": "operations",
+    "task": "4.3"
+  }
+]

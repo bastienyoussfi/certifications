@@ -1,0 +1,58 @@
+<h2 id="task-7-1">Benchmark a Genie agent against trusted answers</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A Genie agent answers “net ticket sales” using gross receipts. The generated SQL is valid and runs successfully. A product manager suggests rating it correct because it returned an answer quickly. What test would detect the business error?</p>
+<details><summary>Check your reasoning</summary><p>Ask the finance owner to define net sales, the accounting period, refunds and excluded records. Add curated governed tables or views, source descriptions and vetted query logic to the agent. Benchmark against expected results for refund, no-refund and boundary-date cases. Record question, expected answer and observed differences before and after the change.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=6781s">Watch the source lesson at 1:53:01</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Curated source set</dt><dd>Limit inputs to documented, relevant governed assets at a known grain. Exclude ambiguous obsolete definitions and configure appropriate compute.</dd>
+<dt>Business instructions</dt><dd>Define vocabulary, time conventions, join rules and exclusions. Ask the owner to resolve contradictory definitions.</dd>
+<dt>Trusted SQL asset</dt><dd>Vet a parameterized query or supported expression for an important question and maintain it with its business owner.</dd>
+<dt>Known-answer benchmark</dt><dd>Evaluate actual answers against reference outputs across representative and difficult cases. Re-run after changing sources, instructions or metadata.</dd>
+<dt>Distribution and access settings</dt><dd>Grant only required space, data and compute privileges and test the destination interface as an authorized viewer.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Look at question history and feedback to prioritize misunderstandings, then test on cases beyond the exact training examples. Refresh metadata after data contracts change. Test the actual audience permissions and warehouse access before embedding or distributing the agent.</p>
+<h3>Run a known-answer test in Genie</h3>
+<p>In the agent’s monitoring and benchmark workflow, enter a representative business question and its reviewed SQL answer. Run the benchmark and inspect the generated SQL and result for mismatches. Edit the business instructions or trusted asset, then rerun the same questions on comparable data. Use the feedback queue to identify new questions for the suite.</p>
+<p><a href="https://docs.databricks.com/aws/en/genie-agents/monitor">Databricks · Test and monitor a Genie agent</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-7-1-1">Explain what an AI/BI Genie agent can answer for the finance team. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=6781s">Watch 1:53:01</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=6862s">Continue at 1:54:22</a><details><summary>Check your answer</summary><p>Define a bounded domain, curated tables and measures, business instructions and a warehouse. Users ask questions in natural language and should be able to inspect the generated query and supporting data.</p></details></li>
+<li id="skill-7-1-2">Build a trusted answer for daily net sales. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=6913s">Watch 1:55:13</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=6984s">Continue at 1:56:24</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=7007s">Continue at 1:56:47</a><details><summary>Check your answer</summary><p>State how returns affect the measure, select governed inputs, supply representative questions, vet the parameterized query and test known totals before promoting it as a trusted asset.</p></details></li>
+<li id="skill-7-1-3">Distribute a Genie agent to another team or channel. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=7139s">Watch 1:58:59</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=7218s">Continue at 2:00:18</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=7235s">Continue at 2:00:35</a><details><summary>Check your answer</summary><p>Grant access to the agent, compute and required data with the appropriate execution identity. Test the actual published entry point with a representative least-privileged user.</p></details></li>
+<li id="skill-7-1-4">Track regressions when column definitions change. <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=7262s">Watch 2:01:02</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=7328s">Continue at 2:02:08</a> · <a href="https://www.youtube.com/watch?v=ithrNyUhnN8&amp;t=7355s">Continue at 2:02:35</a><details><summary>Check your answer</summary><p>Review question history and feedback, update metadata and trusted definitions, then rerun benchmark questions with approved answers. Record which cases changed and whether the business owner accepts the result.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Analyst-Associate-Exam-Guide-August-2026.pdf">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Test a Genie answer against trusted SQL</h2>
+<p>Use Python 3 and SQLite to model the result comparison in a Genie benchmark. The candidate queries are supplied examples of possible answers. No warehouse, Genie service or network connection is required. Finance defines net revenue as paid cents less refunds for completed sales. Predict which case fails for each query version.</p>
+<pre><code>import sqlite3
+
+cases = [(&quot;north&quot;, 1200), (&quot;south&quot;, 0), (&quot;west&quot;, 800)]
+gross = &quot;&quot;&quot;
+    SELECT COALESCE(SUM(paid), 0) FROM tickets
+    WHERE depot = ? AND state = &#x27;complete&#x27;
+&quot;&quot;&quot;
+net = &quot;&quot;&quot;
+    SELECT COALESCE(SUM(paid - refunded), 0) FROM tickets
+    WHERE depot = ? AND state = &#x27;complete&#x27;
+&quot;&quot;&quot;
+with sqlite3.connect(&quot;:memory:&quot;) as db:
+    db.executescript(&quot;&quot;&quot;
+        CREATE TABLE tickets(depot TEXT, state TEXT, paid INTEGER, refunded INTEGER);
+        INSERT INTO tickets VALUES
+            (&#x27;north&#x27;, &#x27;complete&#x27;, 1000, 200), (&#x27;north&#x27;, &#x27;complete&#x27;, 400, 0),
+            (&#x27;south&#x27;, &#x27;canceled&#x27;, 900, 0), (&#x27;west&#x27;, &#x27;complete&#x27;, 800, 0);
+    &quot;&quot;&quot;)
+    for version, query in [(&quot;gross&quot;, gross), (&quot;net&quot;, net)]:
+        passed = 0
+        for depot, expected in cases:
+            actual, = db.execute(query, (depot,)).fetchone()
+            passed += actual == expected
+            if actual != expected:
+                print(version, depot, &quot;expected&quot;, expected, &quot;observed&quot;, actual)
+        print(version, &quot;passed&quot;, passed, &quot;of&quot;, len(cases))</code></pre>
+<details><summary>Check the result</summary><pre>gross north expected 1200 observed 1400
+gross passed 2 of 3
+net passed 3 of 3</pre><p>The canceled-only and no-refund cases pass even when the candidate ignores refunds. Including north exposes the error. Add a fully refunded completed sale in a fourth depot with expected net zero. In a real Genie agent, curate the definition and trusted SQL, run the questions against governed data, inspect failed answers and retain the accepted benchmark for later revisions.</p></details>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/unity-catalog">Unity Catalog</a></p>

@@ -1,0 +1,24 @@
+<h2 id="task-2-3">Reconcile warehouse credits and apply usage controls</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A team projects six credits from a warehouse and sees a different amount on the account bill. How should it establish what the estimate actually included?</p>
+<details><summary>Check your reasoning</summary><p>Calculate the active time per cluster at its applicable rate, allowing for the minimum billed interval on each start. Compare the estimate with warehouse metering for the same time range. Investigate separate serverless, storage, transfer or cloud-services charges independently. Resource monitors can act on assigned warehouses.</p></details>
+<p><a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=5633s">Watch the source lesson at 1:33:53</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Warehouse metering history</dt><dd>Inspect compute credit usage by warehouse for a defined period and check aggregation and reporting latency.</dd>
+<dt>Resource monitor</dt><dd>Track assigned warehouse credit quotas and configured notify or suspend actions at thresholds.</dd>
+<dt>Budget</dt><dd>Monitor supported spend, including eligible serverless services, against a spending target and alert on forecast usage.</dd>
+<dt>Compute credit calculation</dt><dd>Multiply the applicable credit rate by billable cluster-hours, accounting for separate starts and clusters.</dd>
+<dt>ACCOUNT_USAGE latency</dt><dd>Account-level history views have documented refresh delays. Confirm completeness before interpreting a recent absence.</dd>
+<dt>Query attribution history</dt><dd>Attribute eligible warehouse compute to query executions. Reconcile idle time and other costs separately.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>A warehouse rated at four credits per hour runs for 30 minutes as a single cluster. Its compute estimate is two credits before other services or adjustments. Two clusters at that rate running the whole period give four credits. Use matching time zones when comparing usage windows.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-3-1">Calculate expected credits from warehouse rate, billable runtime and active clusters. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=5633s">Watch 1:33:53</a></li>
+<li id="skill-2-3-2">Assign a resource monitor and choose notify or suspend actions appropriate to that warehouse. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=5739s">Watch 1:35:39</a></li>
+<li id="skill-2-3-3">Reconcile time-bounded ACCOUNT_USAGE records with available billing evidence and documented reporting latency. <a href="https://www.youtube.com/watch?v=JyX8ZEzzHvs&amp;t=5840s">Watch 1:37:20</a></li>
+</ol>
+<p><a href="https://publish-p93462-e887935.adobeaemcloud.com/content/dam/snowpro-sg/SnowProCoreStudyGuideC03.pdf#page=8">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/monitor-freshness">Follow freshness from landing to report</a></p>

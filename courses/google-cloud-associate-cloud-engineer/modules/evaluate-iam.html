@@ -1,0 +1,49 @@
+<h2 id="task-4-1">Determine effective IAM access through the hierarchy</h2>
+<p>Work through an employee’s effective access to a bucket by combining organization, folder, group and project bindings.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A bucket role is granted to a group at a folder. An engineer removes a project-level grant, yet a group member can still read objects. Why?</p>
+<details><summary>Check your reasoning</summary><p>The folder grant still applies to descendant resources. Inspect group membership, inherited and direct policies, conditions and applicable denies. Change the grant at the scope that actually confers the permission.</p></details>
+<p><a href="https://www.youtube.com/watch?v=dYjNcYWj6d0&amp;t=479s">Part 3 · 7:59</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Inherited allow binding</dt><dd>An allow binding at an ancestor can grant its permissions on descendants.</dd>
+<dt>Predefined role</dt><dd>Google maintains a product-specific permission set. Review the current permissions for the work required.</dd>
+<dt>Custom role</dt><dd>Bundle supported permissions into a user-managed role when no suitable predefined role meets a strict permission boundary.</dd>
+<dt>IAM condition</dt><dd>A binding can restrict when or for which eligible resource the grant applies.</dd>
+<dt>Deny policy</dt><dd>An applicable deny of a supported permission takes precedence over an allow, subject to configured exceptions.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-1-1">Read the principal, role and condition in a policy binding and trace each ancestor’s grants. Check group membership and any applicable deny policies.</li>
+<li id="skill-4-1-2">Compare basic, predefined and custom roles for a specific pair of required permissions. Remove an unnecessary permission at its actual source.</li>
+<li id="skill-4-1-3">Test a proposed grant with two identities, including one outside the authorized group, and record the resource and operation for each check.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf#page=5">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · trace access to its granting scope</h2>
+<p>An allow-policy review covers an organization, a folder, a project and one bucket. Run the Python 3 fixture locally. Find why editing the project alone fails to remove Mina’s read access. The fixture models unconditional allow grants and group membership.</p>
+<pre><code>groups = {&quot;warehouse-readers&quot;: {&quot;mina&quot;, &quot;sol&quot;}}
+parents = [&quot;org&quot;, &quot;finance&quot;, &quot;ledger&quot;, &quot;receipts-bucket&quot;]
+grants = {
+    &quot;finance&quot;: [(&quot;group:warehouse-readers&quot;, &quot;read&quot;)],
+    &quot;ledger&quot;: [(&quot;user:mina&quot;, &quot;read&quot;)],
+    &quot;receipts-bucket&quot;: [(&quot;user:sol&quot;, &quot;write&quot;)],
+}
+
+def granting_scopes(user, action):
+    principals = {&quot;user:&quot; + user}
+    principals.update(&quot;group:&quot; + name for name, members in groups.items()
+                      if user in members)
+    return [scope for scope in parents
+            if any(who in principals and verb == action
+                   for who, verb in grants.get(scope, []))]
+
+print(&quot;Mina before:&quot;, granting_scopes(&quot;mina&quot;, &quot;read&quot;))
+grants[&quot;ledger&quot;] = []
+print(&quot;Mina after:&quot;, granting_scopes(&quot;mina&quot;, &quot;read&quot;))
+print(&quot;Sol write:&quot;, granting_scopes(&quot;sol&quot;, &quot;write&quot;))
+print(&quot;Guest read:&quot;, granting_scopes(&quot;guest&quot;, &quot;read&quot;))</code></pre>
+<details><summary>Check the result</summary><pre>Mina before: [&#x27;finance&#x27;, &#x27;ledger&#x27;]
+Mina after: [&#x27;finance&#x27;]
+Sol write: [&#x27;receipts-bucket&#x27;]
+Guest read: []</pre><p>Remove Mina from warehouse-readers and rerun after the project edit. She loses the final allow path while Sol keeps the bucket grant. Real IAM expands permissions from roles and evaluates conditions, deny policies and other applicable restrictions.</p></details>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/scope-data-access">Separate the right to run a query from the right to read data</a></p>

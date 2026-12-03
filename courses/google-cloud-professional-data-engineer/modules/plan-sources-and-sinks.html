@@ -1,0 +1,24 @@
+<h2 id="task-2-1">Start pipeline design with the consumer’s deadline</h2>
+<p>Draw a boundary around each producer and consumer. For a five-second alert, budget time for source emission, queueing, processing and delivery. A daily accounting export has a separate requirement for completeness, including what happens when a correction arrives after the close.</p>
+<h3>In the recording</h3>
+<p>Plan separate sinks for the live map and analytical tables from freshness, source volume and private networking requirements.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Dispatchers need locations within seconds. Finance wants a corrected daily total. A single nightly export is inexpensive. Which parts of the design can be shared?</p>
+<details><summary>Check your reasoning</summary><p>Use a shared event contract and a durable intake, then assign each sink its own update and acceptance policy. Budget for message delay, processing, delivery and retries. Validate the network path and identity from the runtime to each sink.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FDkIgFUi1y8&amp;t=2571s">Cert Espresso · 42:51</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Streaming sink</dt><dd>An incrementally updated destination fits low-latency operational views. Specify the delay a consumer can tolerate.</dd>
+<dt>Batch sink</dt><dd>A scheduled output can use a closed interval and a reconciliation step when the consumer accepts delayed updates.</dd>
+<dt>Private network path</dt><dd>Verify routing, name resolution and service reachability from the runtime when sources have no public endpoint.</dd>
+<dt>Transport encryption</dt><dd>Authenticate the peer and protect data in transit across each hop, including private connections.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-1-1">Name the source, event key, expected rate and both sinks.</li>
+<li id="skill-2-1-2">Draw the dependencies between transform, close and publish.</li>
+<li id="skill-2-1-3">Test DNS, routing and service reachability from the worker.</li>
+<li id="skill-2-1-4">Identify trust boundaries and encryption requirements in transit and at rest.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf#page=2">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-data-practitioner/modules/design-a-pipeline">Choose the transformation engine and its data contract</a></p>

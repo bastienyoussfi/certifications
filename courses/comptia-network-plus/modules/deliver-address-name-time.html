@@ -1,0 +1,41 @@
+<h2 id="task-3-4">Distinguish an addressing problem from a naming or clock problem</h2>
+<p>A lease includes more than an address. Verify its prefix, gateway, DNS options and lifetime. IPv6 router advertisements can supply a default router and support SLAAC. A valid lease or address does not establish that the resolver returns a useful record or that the local clock is accurate.</p>
+<h3>In the transcript</h3>
+<p>In the DHCP walkthrough, a scope groups lease settings, reservations and the options supplied to clients.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>After moving to a new VLAN, a client has a 169.254 address. A colleague sets a DNS server manually. Which evidence would you collect before changing name resolution?</p>
+<details><summary>Check your reasoning</summary><p>A link-local IPv4 address suggests a DHCP failure if the client expects a lease. Check the VLAN, relay, pool capacity and exchange from the client subnet. Once the client has a valid address, gateway and resolver, test names and time as separate services.</p></details>
+<p><a href="https://www.youtube.com/watch?v=Zu70w3YTtpg&amp;t=0s">Configuring DHCP · video start</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/configuring-dhcp-n10-009/">Read the instructor’s transcript</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>DHCP relay</dt><dd>Forward client DHCP requests to a server across a routed boundary and return replies to the client subnet.</dd>
+<dt>DHCP reservation</dt><dd>Associate a client identifier with a predictable lease address centrally while retaining the DHCP options.</dd>
+<dt>DNS record</dt><dd>Publish a name-to-address record, alias, mail exchanger or reverse mapping as appropriate to the lookup.</dd>
+<dt>Time synchronization</dt><dd>Use an appropriate time source such as NTP for ordinary synchronization or PTP where precision requirements justify it.</dd>
+</dl>
+<h3>Interpret a positive address lookup and a failed reverse lookup</h3>
+<div class="tbl"><table><thead><tr><th>Record or mechanism</th><th>Question it answers</th></tr></thead><tbody>
+<tr><td>A / AAAA</td><td>Which IPv4 or IPv6 address is published for this name?</td></tr>
+<tr><td>CNAME</td><td>Which canonical name does this alias reference?</td></tr>
+<tr><td>MX / NS</td><td>Which host accepts mail, or which servers are authoritative for the zone?</td></tr>
+<tr><td>PTR / TXT</td><td>What name is associated with this reverse record, or what text policy or verification value was published?</td></tr>
+<tr><td>DHCP scope options</td><td>Which prefix, router and resolvers should a client receive along with its lease?</td></tr>
+<tr><td>SLAAC / router advertisement</td><td>Which IPv6 prefix may the host use, and which router announces itself as a default?</td></tr>
+</tbody></table></div><p>A caching resolver may keep the previous answer through its TTL. Compare it with the authoritative answer and check which server actually answered. DNSSEC validates signed DNS data. DNS over HTTPS or TLS protects the resolver connection. A protected connection alone cannot prove the underlying record is correct.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-4-1">Trace discover, offer, request and acknowledgment and inspect options, exclusions and lease duration.</li>
+<li id="skill-3-4-2">Compare SLAAC router advertisements with stateful DHCPv6.</li>
+<li id="skill-3-4-3">Choose A, AAAA, CNAME, MX, TXT, PTR or NS records for a stated query and distinguish authoritative from recursive service.</li>
+<li id="skill-3-4-4">Select a clock source and check measured offset on two hosts.</li>
+</ol>
+<p><a href="https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652#page=11">Official objectives for this lesson</a></p>
+<details><summary>Videos and transcripts for objective 3.4</summary><ul>
+<li><a href="https://www.youtube.com/watch?v=b7fiXM3vO18&amp;t=0s">DHCP</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/dhcp-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=Zu70w3YTtpg&amp;t=0s">Configuring DHCP</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/configuring-dhcp-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=A6WVj82by3Y&amp;t=0s">IPv6 and SLAAC</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/ipv6-and-slaac-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=S4s3vgm4h84&amp;t=0s">An Overview of DNS</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/an-overview-of-dns-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=qAyVND44jaE&amp;t=0s">DNS Records</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/dns-records-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=9MwHexC3Fkc&amp;t=0s">Time Protocols</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/time-protocols-n10-009/">Read transcript</a></li>
+</ul></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/dns-and-balancing">Resolve a service name and probe its backends</a></p>

@@ -1,0 +1,59 @@
+<h2 id="task-2-2">Reconstruct an incident from preserved evidence</h2>
+<p>Preserve evidence, correlate events, verify scope, restore a clean workload and trace the initiating event.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A finding refers to an IAM policy change at 09:11. The application first rejected requests at 09:15. Which record should anchor the timeline?</p>
+<details><summary>Check your reasoning</summary><p>Preserve the original CloudTrail event and application records in a controlled evidence location. Join on identity, resource and event time, track delivery time separately, and test whether the policy change affected the failing request. Temporal order suggests a hypothesis and does not alone prove cause.</p></details>
+<p><a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=2777s">Cert Espresso · 46:17</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Evidence manifest</dt><dd>Record source identifiers, capture times, custody and hashes of preserved artifacts so later analysis can be verified.</dd>
+<dt>Event-time correlation</dt><dd>Align occurrence times and stable event or request identifiers. Distinguish delayed delivery from a later action.</dd>
+<dt>Scope validation</dt><dd>Check which identities, accounts, Regions and resources share the indicator before choosing a containment boundary.</dd>
+<dt>Controlled recovery</dt><dd>Restore from a trusted source, validate behavior and monitor before reconnecting the workload to normal service.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-2-1">Create an evidence manifest for an audit record and a snapshot. Specify original identifiers, acquisition time, checksum where applicable, storage and authorized custodians. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=2777s">Watch 46:17</a></li>
+<li id="skill-2-2-2">Correlate a simulated finding, a CloudTrail event and application evidence by stable identifier and time. Retain the original arrival order separately. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=2813s">Watch 46:53</a></li>
+<li id="skill-2-2-3">Check account, Region, role session and affected resources before extending the containment boundary. Explicitly record which assets remain unconfirmed. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=2961s">Watch 49:21</a></li>
+<li id="skill-2-2-4">Sequence preservation, narrowly scoped containment, replacement from trusted artifacts and a monitored return to service according to urgency and business impact. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=3122s">Watch 52:02</a></li>
+<li id="skill-2-2-5">Write a causal claim supported by two records, identify an alternative explanation and propose one observation that would distinguish the two. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=3154s">Watch 52:34</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain2.html">Official objectives for this lesson</a></p>
+<h3>Separate causal evidence from timing</h3>
+<p>A fictional application recovers at 09:20 after a permission change is reversed.</p>
+<pre><code>09:11  role policy removes WriteReport
+09:15  service session for that role receives AccessDenied on WriteReport
+09:19  approved policy revision reinstates the action on the required resource
+09:20  validated report write succeeds</code></pre>
+<p>The identity, action and resource link the configuration change to the failing request more strongly than event order alone. Preserve the observed policy versions and success evidence. Investigate concurrent changes before treating this as the only cause.</p>
+<h2 id="local-lab">Lab · rebuild the timeline from delayed evidence</h2>
+<p>Download nothing and use Python 3 locally. A synthetic event export arrived in several batches. Identify the first permission change, decide how many distinct events occurred in the selected request, and keep a different request outside the timeline.</p>
+<pre><code>from datetime import datetime
+
+# Event ID, case correlation ID, event time UTC, delivery time UTC, observation.
+records = [
+    (&quot;e3&quot;, &quot;case-7&quot;, &quot;09:15:12&quot;, &quot;09:15:20&quot;, &quot;application denial&quot;),
+    (&quot;e2&quot;, &quot;case-7&quot;, &quot;09:12:30&quot;, &quot;09:17:05&quot;, &quot;configuration reload&quot;),
+    (&quot;e1&quot;, &quot;case-7&quot;, &quot;09:11:04&quot;, &quot;09:18:01&quot;, &quot;role policy changed&quot;),
+    (&quot;e3&quot;, &quot;case-7&quot;, &quot;09:15:12&quot;, &quot;09:19:00&quot;, &quot;application denial&quot;),
+    (&quot;e4&quot;, &quot;case-9&quot;, &quot;09:09:10&quot;, &quot;09:09:20&quot;, &quot;unrelated deployment&quot;),
+]
+seen = {}
+for event_id, case_id, event_time, delivered, action in records:
+    if case_id == &quot;case-7&quot;:
+        seen.setdefault(event_id, (event_time, action))
+
+for event_id, (time, action) in sorted(seen.items(), key=lambda item: item[1][0]):
+    print(time, event_id, action)
+times = sorted(time for time, _ in seen.values())
+first, last = times[0], times[-1]
+elapsed = datetime.strptime(last, &quot;%H:%M:%S&quot;) - datetime.strptime(first, &quot;%H:%M:%S&quot;)
+print(&quot;distinct events:&quot;, len(seen))
+print(&quot;first-to-last seconds:&quot;, int(elapsed.total_seconds()))</code></pre>
+<details><summary>Check the result</summary><pre>09:11:04 e1 role policy changed
+09:12:30 e2 configuration reload
+09:15:12 e3 application denial
+distinct events: 3
+first-to-last seconds: 248</pre><p>Add an earlier delivery of e2 with the same event time. The timeline and elapsed time stay the same. Add a distinct event to case-9 and explain why it remains outside this view. The order supports investigation of the role change. Proving causation also requires matching the changed permission to the specific denied request.</p></details>
+<p>Related lesson · <a href="/courses/aws-certified-devops-engineer-professional/modules/incident-timeline">Reconstruct a failed change</a></p>

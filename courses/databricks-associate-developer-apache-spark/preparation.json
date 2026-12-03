@@ -1,0 +1,133 @@
+{
+  "label": "Spark Developer Associate",
+  "published": "2026-12-03",
+  "summary": "Prepare for Spark Developer Associate through three worked decisions, offline practice and a timed review.",
+  "introduction": "A ticketing team processes station entries and service alerts in Spark. Follow the records through typed input, joins, aggregation and streaming state. Predict the result of each transformation before tuning the execution plan.",
+  "startingPoint": "Try a decision in an unfamiliar domain. Check the worked case, then use its timestamp to investigate the deciding constraint.",
+  "schedule": "Databricks lists 45 scored multiple-choice questions in 90 minutes, with up to ten additional unscored items on the certification exam. Each practice paper uses 45 original single-answer questions in 90 minutes. All practice items count toward the result.",
+  "resources": "The publisher’s complete English caption track contains 2,433 timed passages in the 2:40:51 recording. The chapter index runs through the closing practice session. Each skill exercise links to its spoken explanation. Cases, lab data and assessment questions are original.",
+  "review": "Group missed items by objective. Rework the decision under a changed constraint before attempting the second paper.",
+  "practiceIntro": "Work through these Spark Developer Associate scenarios, then change one assumption and check whether your decision still holds.",
+  "steps": [
+    {
+      "module": "preserve-grain-in-joins",
+      "title": "Preserve grain when combining DataFrames",
+      "body": "Write down the intended output grain, then predict the row count before and after the join."
+    },
+    {
+      "module": "diagnose-spark-stages",
+      "title": "Diagnose Spark stages before tuning",
+      "body": "Find the long-running stage and compare its task sizes with the median before changing cluster size."
+    },
+    {
+      "module": "bound-streaming-deduplication",
+      "title": "Bound deduplication with event time",
+      "body": "Replay the same event ID with a slightly different timestamp and inspect the state retained for that key."
+    }
+  ],
+  "cases": [
+    {
+      "module": "preserve-grain-in-joins",
+      "topic": "Preserve grain when combining DataFrames",
+      "question": "Two events use station A. The station table unexpectedly has two matching rows for A. How many rows do those two events produce in an inner join on station alone?",
+      "options": [
+        "Two",
+        "Four",
+        "One"
+      ],
+      "answer": 1,
+      "reason": "Each event matches both dimension rows. Two events times two matches produces four rows. Fix the key or version rule before aggregating.",
+      "variant": "If one event has an unknown station, compare left join and inner join results.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "diagnose-spark-stages",
+      "topic": "Diagnose Spark stages before tuning",
+      "question": "One reduce task reads 8 GB while its peers read about 80 MB. What should the engineer investigate?",
+      "options": [
+        "Skew in the shuffle keys",
+        "The notebook font size",
+        "Whether every executor should be the driver"
+      ],
+      "answer": 0,
+      "reason": "A few large shuffle partitions can dominate completion time. Inspect partition metrics and key frequencies.",
+      "variant": "If task sizes are balanced but all spill heavily, reassess partition sizing and memory.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    },
+    {
+      "module": "bound-streaming-deduplication",
+      "topic": "Bound deduplication with event time",
+      "question": "A producer repeats an ID with a new event time within ten minutes. The query must deduplicate on ID and bound state. Which design fits a compatible Spark release?",
+      "options": [
+        "Collect all IDs to the driver",
+        "Group by processing time only",
+        "Use an event-time watermark and dropDuplicatesWithinWatermark on ID"
+      ],
+      "answer": 2,
+      "reason": "This operator can track an ID across different event timestamps within the watermark delay. Choose a delay large enough for the expected duplicate interval.",
+      "variant": "For all-time uniqueness, define a durable business key store or sink contract beyond a bounded streaming window.",
+      "lessonSection": {
+        "id": "recording-case",
+        "label": "Recording and worked answer"
+      }
+    }
+  ],
+  "examBrief": {
+    "slug": "exam-format-and-objectives",
+    "published": "2026-12-03",
+    "reviewed": "2026-12-03",
+    "scope": "Independent practice materials.",
+    "leadSources": [
+      "testing-time",
+      "exam-scope"
+    ],
+    "title": "Spark Developer Associate exam format and domain weights",
+    "summary": "Databricks lists 45 scored multiple-choice questions in 90 minutes, with up to ten additional unscored items on the certification exam. Each practice paper uses 45 original single-answer questions in 90 minutes. All practice items count toward the result.",
+    "heading": "Apply the Spark Developer Associate objectives",
+    "intro": "A ticketing team processes station entries and service alerts in Spark. Follow the records through typed input, joins, aggregation and streaming state. Predict the result of each transformation before tuning the execution plan.",
+    "facts": [
+      {
+        "id": "testing-time",
+        "question": "How long is a Spark Developer Associate practice exam?",
+        "answer": "Databricks lists 45 scored multiple-choice questions in 90 minutes, with up to ten additional unscored items on the certification exam. Each practice paper uses 45 original single-answer questions in 90 minutes. All practice items count toward the result.",
+        "sourceLabel": "Databricks exam guide",
+        "url": "https://www.databricks.com/sites/default/files/2026-10/databricks-certified-associate-developer-apache-spark-exam-guide-august-2026.pdf"
+      },
+      {
+        "id": "exam-scope",
+        "question": "How are the Spark Developer Associate domains weighted?",
+        "answer": "Databricks publishes the following weights for the seven sections. Spark architecture and components 20%, Spark SQL 20%, DataFrame and Dataset APIs 30%, Troubleshooting and tuning 10%, Structured Streaming 10%, Spark Connect and deployment 5%, pandas API on Spark 5%. Each local paper allocates 9, 9, 14, 5, 4, 2, 2 scored questions across these domains in that order.",
+        "sourceLabel": "Official exam outline",
+        "url": "https://www.databricks.com/sites/default/files/2026-10/databricks-certified-associate-developer-apache-spark-exam-guide-august-2026.pdf"
+      }
+    ],
+    "steps": [
+      {
+        "module": "preserve-grain-in-joins",
+        "heading": "Preserve grain when combining DataFrames",
+        "body": "Write down the intended output grain, then predict the row count before and after the join."
+      },
+      {
+        "module": "diagnose-spark-stages",
+        "heading": "Diagnose Spark stages before tuning",
+        "body": "Find the long-running stage and compare its task sizes with the median before changing cluster size."
+      },
+      {
+        "module": "bound-streaming-deduplication",
+        "heading": "Bound deduplication with event time",
+        "body": "Replay the same event ID with a slightly different timestamp and inspect the state retained for that key."
+      }
+    ],
+    "worked": {
+      "title": "Preserve grain when combining DataFrames",
+      "prompt": "Two events use station A. The station table unexpectedly has two matching rows for A. How many rows do those two events produce in an inner join on station alone?",
+      "answer": "Each event matches both dimension rows. Two events times two matches produces four rows. Fix the key or version rule before aggregating."
+    }
+  }
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which step catches a generated SQL query that changes the grain of accepted invoices?",
+    "o": [
+      "Recovery rehearsal",
+      "Atomic publish",
+      "Quality gate",
+      "Quarantine"
+    ],
+    "a": 2,
+    "e": "Quality gate. Check types, keys, ranges and reconciled totals against explicit acceptance criteria before promoting a batch.",
+    "task": "1.2",
+    "domain": "design"
+  },
+  {
+    "q": "A malformed line has business value after the vendor corrects it. Where should it go?",
+    "o": [
+      "Recovery rehearsal",
+      "Quality gate",
+      "Quarantine",
+      "Atomic publish"
+    ],
+    "a": 2,
+    "e": "Quarantine. Keep the original invalid payload, batch identifier and rejection reason so the producer can correct it and the operator can replay it.",
+    "task": "1.2",
+    "domain": "design"
+  },
+  {
+    "q": "Readers must never see half of today’s replacement. Which release method fits?",
+    "o": [
+      "Recovery rehearsal",
+      "Quality gate",
+      "Quarantine",
+      "Atomic publish"
+    ],
+    "a": 3,
+    "e": "Atomic publish. Stage a complete replacement and commit a validated result as a unit so readers see one coherent version.",
+    "task": "1.2",
+    "domain": "design"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "q": "What lets an external CI workload authenticate with its OIDC token?",
+    "o": [
+      "Service Account User",
+      "Workload Identity Federation for GKE",
+      "Attached service account",
+      "Workload Identity Federation",
+      "Service Account Token Creator"
+    ],
+    "a": 3,
+    "e": "Workload Identity Federation. An external workload exchanges a trusted identity assertion for short-lived Google credentials.",
+    "domain": "access",
+    "task": "4.2"
+  },
+  {
+    "q": "Which predefined role allows a human operator to obtain short-lived access tokens for a target service account?",
+    "o": [
+      "Attached service account",
+      "Service Account User",
+      "Service Account Token Creator",
+      "Workload Identity Federation",
+      "Workload Identity Federation for GKE"
+    ],
+    "a": 2,
+    "e": "Service Account Token Creator. An authorized principal with this role on the target account can mint short-lived impersonated credentials.",
+    "domain": "access",
+    "task": "4.2"
+  },
+  {
+    "q": "Which role commonly supplies permission to attach a service account when deploying a VM?",
+    "o": [
+      "Attached service account",
+      "Service Account User",
+      "Workload Identity Federation for GKE",
+      "Service Account Token Creator",
+      "Workload Identity Federation"
+    ],
+    "a": 1,
+    "e": "Service Account User. The actAs permission lets a deployer attach the service account to an eligible resource. Resource access is governed by the attached identity’s roles.",
+    "domain": "access",
+    "task": "4.2"
+  }
+]

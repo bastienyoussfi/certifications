@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which source-side feature communicates a subnet’s identity to a supported service?",
+    "o": [
+      "Service endpoint policy",
+      "Subnet service endpoint",
+      "Resource network rule",
+      "Data-plane authorization"
+    ],
+    "a": 1,
+    "e": "Subnet service endpoint. Enable the supported service on the source subnet to extend its identity to that service over the Azure backbone.",
+    "domain": "private",
+    "task": "4.2"
+  },
+  {
+    "q": "Which control restricts which eligible storage accounts a subnet may reach through its endpoint?",
+    "o": [
+      "Service endpoint policy",
+      "Subnet service endpoint",
+      "Data-plane authorization",
+      "Resource network rule"
+    ],
+    "a": 0,
+    "e": "Service endpoint policy. For a supported service and scenario, restrict the destination resources reachable through the endpoint from the associated subnet.",
+    "domain": "private",
+    "task": "4.2"
+  },
+  {
+    "q": "Which check follows successful network admission when the identity cannot read a blob?",
+    "o": [
+      "Subnet service endpoint",
+      "Resource network rule",
+      "Service endpoint policy",
+      "Data-plane authorization"
+    ],
+    "a": 3,
+    "e": "Data-plane authorization. Authorize the application identity for the required operations on the target resource. Network admission and application permission are independent decisions.",
+    "domain": "private",
+    "task": "4.2"
+  }
+]

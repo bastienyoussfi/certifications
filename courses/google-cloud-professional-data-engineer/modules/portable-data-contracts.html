@@ -1,0 +1,23 @@
+<h2 id="task-1-3">Choose a file and table contract that multiple engines can read</h2>
+<p>A successful file read proves that an engine understands the encoding. Test more than that by publishing a schema change, checking a snapshot and reconciling counts in both engines. Include location, catalog permissions and field meanings in the portability test.</p>
+<h3>In the recording</h3>
+<p>Use Iceberg, Parquet or Avro so several engines can read one copy of the mobility data.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A city needs two compute engines to analyze the same trip history and wants to change engines next year. What must travel with the files?</p>
+<details><summary>Check your reasoning</summary><p>Use interoperable files and agree on schema and table semantics. For concurrent changes, choose a table format supported by both engines. Publish lineage, ownership and compatibility tests so future readers can find and interpret the data.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FDkIgFUi1y8&amp;t=1421s">Cert Espresso · 23:41</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Parquet</dt><dd>Columnar open files suit analytical scans in several engines. Files alone do not define concurrent table commits.</dd>
+<dt>Iceberg</dt><dd>An open table format tracks schemas, snapshots and table metadata over data files for engines that implement it.</dd>
+<dt>Catalog entry</dt><dd>Document schema, owner, classification and lineage so another team can discover the dataset and understand its contract.</dd>
+<dt>Regional replica</dt><dd>Place an authorized copy near an eligible consumer when latency and residency rules allow it. Track replication lag.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-3-1">Translate tomorrow’s second engine and latency target into acceptance tests.</li>
+<li id="skill-1-3-2">Check portability and regional processing restrictions together.</li>
+<li id="skill-1-3-3">Profile the staging sample and publish a discoverable schema contract.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf#page=1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-data-practitioner/modules/select-stores-and-formats">Match data format, extraction method and serving store</a></p>

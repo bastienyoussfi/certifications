@@ -1,0 +1,26 @@
+<h2 id="task-2-1">Model records and relationships in Dataverse</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A maker proposes one table with repeated owner names and three inspection-date columns per permit. The team expects repeated inspections and wants to find every open permit for one owner. How should the model change?</p>
+<details><summary>Check your reasoning</summary><p>Use an Owner table and a Permit lookup to Owner. Add an Inspection table with a lookup to Permit so a permit can acquire any number of inspections. Use a view to find open permits and a form to edit a selected permit. Review AI-generated tables, data types and relationship directions with sample rows.</p></details>
+<p><a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=483s">Watch the source lesson at 8:03</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Lookup relationship</dt><dd>A lookup on the many side points to the one side and preserves each record’s independent identity.</dd>
+<dt>Dataverse view</dt><dd>Choose the rows, columns, filters and sorting for a reusable list of records.</dd>
+<dt>Dataverse form</dt><dd>Define the fields and sections used to inspect or edit an individual record.</dd>
+<dt>Business rule</dt><dd>Apply supported conditional logic such as validation and field requirements. Confirm the rule&#x27;s scope and test each intended entry path.</dd>
+<dt>Power Fx formula column</dt><dd>Compute a supported expression from row data and expose the result as a column.</dd>
+<dt>AI-assisted table design</dt><dd>Describe the desired entities and let the maker experience propose a schema. Inspect keys, types and relationship cardinality before using it.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Owner O7 has permits P4 and P8. P4 has two inspections and P8 has none. Adding an inspection creates one child row. A formula column can calculate a value from supported fields while a business rule can require an explanation when a status changes.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-1-1">Compare creating a table in a relational database with using Dataverse’s table model, built-in security and integration with apps. <a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=483s">Watch 8:03</a></li>
+<li id="skill-2-1-2">Model the relationship between an inspection and its permit, then add a second inspection without duplicating permit data. <a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=476s">Watch 7:56</a></li>
+<li id="skill-2-1-3">Build a filtered open-permits view and identify the form fields needed to edit one permit. <a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=522s">Watch 8:42</a></li>
+<li id="skill-2-1-4">Choose a business rule for conditional validation and a Power Fx formula column for a supported derived value. <a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=574s">Watch 9:34</a></li>
+<li id="skill-2-1-5">Describe the schema to the AI assistant, compare its proposal to sample records, and correct the lookup direction. <a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=638s">Watch 10:38</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900#describe-microsoft-dataverse">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-power-bi-data-analyst-associate/modules/relationships-and-dates">Model ordered and shipped sales against a shared calendar</a></p>

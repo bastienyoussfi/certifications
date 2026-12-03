@@ -1,0 +1,20 @@
+<h2 id="task-5-3">Apply IOS local login and privileged access</h2>
+<p>The device security lab distinguishes the secret for privileged EXEC from other forms of device login.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A switch has a local user entry, but the console uses a shared line password. How should the operator make console access identify individuals?</p>
+<details><summary>Check your reasoning</summary><p>Select local login on the console line and give each authorized operator a separate local account. Verify a second authorized session before changing the current management path. Control privileged EXEC access separately.</p></details>
+<p><a href="https://www.youtube.com/watch?v=SDocmq1c05s&amp;t=476s">Jeremy’s IT Lab · 7:56</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/8">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Local username secret</dt><dd>Defines a named local credential for account-specific authentication.</dd>
+<dt>login local</dt><dd>Tells the line to use the local username database during login.</dd>
+<dt>enable secret</dt><dd>Protects escalation to privileged EXEC when that method is used.</dd>
+<dt>exec-timeout</dt><dd>Terminates an idle EXEC session on a line after its configured interval.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-3-1">Compare a shared line password with login local and a named local user. Distinguish user EXEC, privileged EXEC and configuration access.</li>
+<li id="skill-5-3-2">Verify approved console and remote login paths and the idle timeout under the intended policy.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/control-network-identities">Separate proving identity from granting network access</a></p>

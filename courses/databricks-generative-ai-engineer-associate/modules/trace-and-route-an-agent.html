@@ -1,0 +1,38 @@
+<h2 id="task-3-4">Trace and route an agent across knowledge sources</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A maintenance question asks for the policy and the total labor cost last quarter. The document assistant gives a plausible currency amount with no query behind it. Which specialist should own that part?</p>
+<details><summary>Check your reasoning</summary><p>Route the policy portion to an authorized document retriever and the numerical portion to a curated Genie space or its conversational API. Carry a precise fiscal-period definition and the caller’s effective privileges. Attach evidence for each part before composing the final answer.</p></details>
+<p><a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=3690s">Watch the source lesson at 1:01:30</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>MLflow trace</dt><dd>Follow spans within one request, including tool calls, retrieval and model outputs, under appropriate access and retention controls.</dd>
+<dt>Genie specialist</dt><dd>Use governed structured data and vetted business definitions for quantitative questions. Preserve filters, audience and execution permissions.</dd>
+<dt>Offline evaluation</dt><dd>Score a fixed representative dataset before promotion. Preserve reference outputs, configurations and per-case outcomes.</dd>
+<dt>Production monitoring</dt><dd>Observe real traffic and track drift, quality, latency, errors and cost over time. Investigate with governed samples.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Use trace spans to inspect routing, tool inputs and outputs, and generation. Offline evaluation checks a controlled case before release. Live monitoring detects changes in real usage. Move representative production failures into the regression suite after privacy review and adjudication.</p>
+<h3>Inspect a nested MLflow trace</h3>
+<p>In a Databricks notebook with MLflow 3.1 or later and an experiment selected, trace the route decision separately from the parent request. Start with a synthetic request. By default, tracing records function inputs and outputs, so decide which fields are appropriate to capture before enabling it on user data.</p>
+<p><a href="https://docs.databricks.com/aws/en/mlflow3/genai/tracing/manual-tracing">Databricks · manual and custom tracing</a></p>
+<h3>Instrument a routing decision</h3>
+<pre><code>import mlflow
+
+@mlflow.trace
+def choose_route(has_order_id):
+    return &quot;order_lookup&quot; if has_order_id else &quot;policy_search&quot;
+
+@mlflow.trace
+def handle_request(request):
+    return {&quot;route&quot;: choose_route(bool(request.get(&quot;order_id&quot;)))}
+
+print(handle_request({&quot;order_id&quot;: &quot;DEMO-17&quot;}))</code></pre>
+<details><summary>Check the result</summary><p>The response names order_lookup. The parent span calls a child span for choose_route. Repeat with an empty dictionary and compare those spans. A wrong route can be diagnosed before changing retrieval or generation settings.</p></details>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-4-1">A multi-stage application answers incorrectly after a tool call. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=3690s">Watch 1:01:30</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=3758s">Continue at 1:02:38</a><details><summary>Check your answer</summary><p>Use MLflow traces and Agent Framework integration to capture the request, retrieval and tool spans, their outputs and the final response under suitable data controls. Version the logged application before comparison.</p></details></li>
+<li id="skill-3-4-2">When should offline evaluation give way to live monitoring? <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=3900s">Watch 1:05:00</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=3977s">Continue at 1:06:17</a><details><summary>Check your answer</summary><p>Run repeatable labeled cases before promotion. After release monitor real traffic, latency, error and quality signals and send representative failures through the offline suite again.</p></details></li>
+<li id="skill-3-4-3">A question asks for last quarter’s actual repair cost as well as policy text. <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=3818s">Watch 1:03:38</a> · <a href="https://www.youtube.com/watch?v=OgR8aa8FNLY&amp;t=3828s">Continue at 1:03:48</a><details><summary>Check your answer</summary><p>Route the governed numerical question to a curated Genie space or its conversational API and the policy part to a document specialist. Preserve caller permissions, time filters and source provenance when composing the response.</p></details></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-gen-ai-associate-exam-guide-august-2026.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-analyst-associate/modules/benchmark-a-genie-agent">Benchmark a Genie agent against trusted answers</a></p>

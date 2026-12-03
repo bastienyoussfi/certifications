@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Where can a developer inspect join output rows and spill for a specific execution?",
+    "o": [
+      "Query history",
+      "Query profile",
+      "Photon",
+      "Delta table history"
+    ],
+    "a": 1,
+    "e": "Query profile. Inspect the operator graph and runtime metrics such as rows, bytes, pruning and spill. Identify the dominant operation.",
+    "domain": "analysis",
+    "task": "5.1"
+  },
+  {
+    "q": "Which engine targets supported vectorized analytical execution?",
+    "o": [
+      "Photon",
+      "Query profile",
+      "Query history",
+      "Delta table history"
+    ],
+    "a": 0,
+    "e": "Photon. Use eligible vectorized native execution for supported SQL operators. Inspect operator eligibility and compare like-for-like runs.",
+    "domain": "analysis",
+    "task": "5.1"
+  },
+  {
+    "q": "Which history identifies the data version at a particular write?",
+    "o": [
+      "Photon",
+      "Query profile",
+      "Query history",
+      "Delta table history"
+    ],
+    "a": 3,
+    "e": "Delta table history. Inspect commit metadata, versions, operation types and times. Use retained snapshots to validate when a result changed.",
+    "domain": "analysis",
+    "task": "5.1"
+  }
+]

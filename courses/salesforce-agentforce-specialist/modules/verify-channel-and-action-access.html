@@ -1,0 +1,54 @@
+<h2 id="task-3-3">Verify channel identity and action access</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A website visitor types a dealer name and asks an Agentforce Service Agent for a repair invoice. Its dedicated agent user can read invoices across the region. Does the supplied name authorize the lookup?</p>
+<details><summary>Check your reasoning</summary><p>Use the channel’s supported verification flow to establish customer identity. Bind the resulting verified ID to the record lookup and enforce ownership at the action boundary. On an unauthenticated service channel the agent user’s permissions define what it can access. A visitor’s statement or a messaging context field is insufficient proof of ownership.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=4535s">Watch the source lesson at 1:15:35</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Dedicated agent user</dt><dd>On an unauthenticated service channel the configured agent user needs minimum necessary object, field and action access. Also scope individual customer requests to their verified records.</dd>
+<dt>Logged-in user</dt><dd>An Employee Agent generally runs with the signed-in employee’s permissions. Supported credential-based verification on Experience Cloud can also make the site user the execution identity.</dd>
+<dt>Verified customer record filter</dt><dd>Bind a trusted verified identity to an ownership check in the record operation. Reject missing identities and records belonging to another customer.</dd>
+<dt>Flow execution context</dt><dd>Inspect the run mode and record and field checks in the invoked automation. A flow can have different effective privileges from its caller.</dd>
+<dt>Channel connection and routing</dt><dd>Configure the supported connection, audience, deployment and routing for the chosen channel. Test escalation and unavailability where people actually converse.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>For web messaging, configure the agent connection, deployment, routing and escalation to a staffed queue. Email needs the supported service routing and verified addresses. For Slack, verify workspace and channel access. For voice, test fallback and human transfer. Repeat a record test under each actual running identity and check any invoked flow’s execution context.</p>
+<h3>Trace a service action from channel to record</h3>
+<p>Begin with a public chat and a claim shared with the agent user. Verify the customer through the supported channel, bind that verified identity to the lookup, and inspect its execution mode. Repeat with an authenticated site channel using credential-based user verification. Record the principal and the enforced record filter in each run.</p>
+<p><a href="https://developer.salesforce.com/blogs/2025/05/best-practices-for-building-agentforce-apex-actions">Salesforce Developers · action execution contexts</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-3-1">Compare a website chat deployment and escalation queue, an Email-to-Case route, a Slack connection and a voice handoff. Test reachability and fallback for the intended channel. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=4535s">Watch 1:15:35</a></li>
+<li id="skill-3-3-2">Trace the running identity through an Employee Agent, an unauthenticated Service Agent and a credential-verified site experience. Inspect sharing, field access, flow execution mode and the record-ownership check. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=4662s">Watch 1:17:42</a></li>
+</ol>
+<p><a href="https://help.salesforce.com/s/articleView?id=005298924&amp;language=en_US&amp;type=1">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Authorize a claim lookup</h2>
+<p>Run the Python 3 model with a public service channel and a read-only claims action. A session must have a verified dealer, the runtime principal must be able to read claims, and the claim must belong to that dealer. Predict each result before running it.</p>
+<pre><code>claims = {&quot;W10&quot;: (&quot;north&quot;, &quot;received&quot;), &quot;W20&quot;: (&quot;south&quot;, &quot;approved&quot;)}
+actors = {&quot;warranty-bot&quot;: {&quot;claim.read&quot;}, &quot;catalog-bot&quot;: {&quot;catalog.read&quot;}}
+
+def lookup(actor, verified_dealer, claim_id):
+    if not verified_dealer:
+        return &quot;verify dealer&quot;
+    if &quot;claim.read&quot; not in actors.get(actor, set()):
+        return &quot;action unavailable&quot;
+    record = claims.get(claim_id)
+    if record is None or record[0] != verified_dealer:
+        return &quot;claim unavailable&quot;
+    return record[1]
+
+checks = [
+    (&quot;anonymous&quot;, &quot;warranty-bot&quot;, None, &quot;W10&quot;),
+    (&quot;own claim&quot;, &quot;warranty-bot&quot;, &quot;north&quot;, &quot;W10&quot;),
+    (&quot;other dealer&quot;, &quot;warranty-bot&quot;, &quot;north&quot;, &quot;W20&quot;),
+    (&quot;unknown claim&quot;, &quot;warranty-bot&quot;, &quot;north&quot;, &quot;W99&quot;),
+    (&quot;restricted actor&quot;, &quot;catalog-bot&quot;, &quot;north&quot;, &quot;W10&quot;),
+]
+for name, actor, dealer, claim_id in checks:
+    print(name, &quot;-&gt;&quot;, lookup(actor, dealer, claim_id))</code></pre>
+<details><summary>Check the result</summary><pre>anonymous -&gt; verify dealer
+own claim -&gt; received
+other dealer -&gt; claim unavailable
+unknown claim -&gt; claim unavailable
+restricted actor -&gt; action unavailable</pre><p>Switch the verified dealer to south on the third row and rerun it. Test that unknown and out-of-scope claim IDs receive the same answer. The fixture takes verified identity from a trusted harness. In Salesforce, validate the actual channel, customer verification, sharing, field permissions and the execution mode of the invoked flow.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-power-platform-fundamentals/modules/govern-environments">Govern data and promote a solution</a></p>

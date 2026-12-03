@@ -1,0 +1,31 @@
+<h2 id="task-3-1">Operate revisions, clusters and agent deployments</h2>
+<p>Package an agent, deploy it to a region with a service identity limited to its tools, declare its dependencies, then update the same resource for a new release.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A Cloud Run release is healthy in a test revision, but support wants only one request in twenty to reach it initially. How should traffic be handled?</p>
+<details><summary>Check your reasoning</summary><p>Keep the previous revision available and direct 5 percent of traffic to the new revision. Compare errors and latency by revision before increasing the proportion or sending traffic back.</p></details>
+<p><a href="https://www.youtube.com/watch?v=tU43qCj8Bcs&amp;t=559s">Part 8 · 9:19</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Revision traffic split</dt><dd>Allocate a percentage to each eligible revision and measure results separately.</dd>
+<dt>Horizontal Pod Autoscaler</dt><dd>Adjusts the number of workload replicas in response to configured metrics.</dd>
+<dt>Snapshot schedule</dt><dd>Recurring disk snapshots provide dated recovery points. Verify restoration on a separate disk.</dd>
+<dt>Agent Runtime deployment</dt><dd>Package agent dependencies, select a region and an execution identity, then update the managed agent resource for a new release.</dd>
+<dt>Node pool autoscaling</dt><dd>Changes available GKE Standard nodes when Pod scheduling requirements exceed or release capacity.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-1-1">List VM instances and zones, check authorized remote access and restore a scheduled disk snapshot to a separate test disk. Compare a snapshot with an image for a new VM.</li>
+<li id="skill-3-1-2">Check GKE nodes, Pods and Services, their events and rollout status. For an image pull error, verify the registry path and the identity that needs Artifact Registry read access.</li>
+<li id="skill-3-1-3">Compare a StatefulSet with a Deployment. Add or drain a Standard node pool and separate node autoscaling from horizontal replica scaling and vertical request changes.</li>
+<li id="skill-3-1-4">Inspect Autopilot resource requests, supported accelerators and placement constraints before deploying a GPU or TPU workload.</li>
+<li id="skill-3-1-5">Release a Cloud Run revision with min/max instances, split traffic and compare revision metrics. Identify how function revisions or GKE traffic routing change the rollout procedure.</li>
+<li id="skill-3-1-6">Package an Agent Runtime update with pinned dependencies, region and runtime identity. Check notebook lifecycle and access for Workbench or BigQuery notebooks and compare Cloud Workstations for team development.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf#page=3">Official objectives for this lesson</a></p>
+<h3>Check a Cloud Run canary</h3>
+<p>A service received 10,000 requests during its first release window. The previous revision produced 19 errors and the candidate produced 8.</p>
+<pre><code>Revision          Requests   Errors
+stable                9500       19
+candidate              500        8</code></pre>
+<p>The error rates are 0.2% and 1.6%, respectively. The candidate’s rate is eight times the stable rate. Check the actual failure modes before increasing its traffic share.</p>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/size-compute-for-demand">Pay for compute when the workload uses it</a></p>

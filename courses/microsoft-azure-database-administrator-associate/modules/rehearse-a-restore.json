@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which option leaves a database ready for the next restore step?",
+    "o": [
+      "NORECOVERY",
+      "STOPAT",
+      "Continuous log sequence",
+      "Compatible restore base"
+    ],
+    "a": 0,
+    "e": "NORECOVERY. Keep a database in the restoring state while more backups still need to be applied.",
+    "domain": "recovery",
+    "task": "5.2"
+  },
+  {
+    "q": "What controls the desired time within the last log backup?",
+    "o": [
+      "Continuous log sequence",
+      "Compatible restore base",
+      "STOPAT",
+      "NORECOVERY"
+    ],
+    "a": 2,
+    "e": "STOPAT. Specify a supported target time when applying the final log backup, then recover and validate the database.",
+    "domain": "recovery",
+    "task": "5.2"
+  },
+  {
+    "q": "What must match when selecting a differential for a full backup?",
+    "o": [
+      "NORECOVERY",
+      "STOPAT",
+      "Compatible restore base",
+      "Continuous log sequence"
+    ],
+    "a": 2,
+    "e": "Compatible restore base. Select the intended full backup and a differential based on that full where used. Verify identity, recovery fork and metadata.",
+    "domain": "recovery",
+    "task": "5.2"
+  }
+]

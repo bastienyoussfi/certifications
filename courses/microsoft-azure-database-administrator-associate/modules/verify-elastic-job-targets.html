@@ -1,0 +1,23 @@
+<h2 id="task-4-3">Track maintenance across database targets</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A compliance query runs against thirty Azure SQL databases. The job starts successfully, but the dashboard receives only twenty-nine results. What should be checked before declaring compliance?</p>
+<details><summary>Check your reasoning</summary><p>Compare the target group at execution time with the inventory. Inspect per-target steps, retries and connection status. Check the execution identity inside the missing database, firewall or private connectivity and timeout. Orchestrator success alone cannot establish that every target returned a result.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=9531s">Watch the source lesson at 2:38:51</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Elastic job target group</dt><dd>Define databases, servers or pools included and excluded for fleet execution. Check dynamic membership at run time.</dd>
+<dt>Per-target execution record</dt><dd>Inspect individual database and step outcomes to locate partial failures and retries.</dd>
+<dt>Automation runbook</dt><dd>Use a managed workflow when a task spans database operations and Azure resource management. Configure identity, trigger and durable output.</dd>
+<dt>Idempotent checkpoint</dt><dd>Record completed work under a stable target and run key, with a durable commit boundary. Retry only incomplete or safely repeatable operations.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Use an elastic job for supported database fleet tasks or Azure Automation when the workflow also needs resource-management actions. Give retries a stable work identifier and update a completion record per target only after its work commits.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-3-1">Apply the same maintenance step to a changing set of Azure SQL databases. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=9531s">Watch 2:38:51</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=9592s">Continue at 2:39:52</a><details><summary>Check your answer</summary><p>Configure an elastic job agent, job database, target group and supported execution identity. Confirm which databases are included at run time.</p></details></li>
+<li id="skill-4-3-2">An Azure runbook should start after ingestion completes. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=9678s">Watch 2:41:18</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=9707s">Continue at 2:41:47</a><details><summary>Check your answer</summary><p>Use an appropriate schedule or event trigger, validate dependencies and define an idempotent checkpoint for retries. Set job timeouts and capture output.</p></details></li>
+<li id="skill-4-3-3">An automation platform returned success but two database targets failed. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=9728s">Watch 2:42:08</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=9752s">Continue at 2:42:32</a><details><summary>Check your answer</summary><p>Alert on per-target job results as well as orchestration status. Include target, step, run ID and an actionable owner.</p></details></li>
+<li id="skill-4-3-4">Only one elastic job target fails after a credential change. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=9812s">Watch 2:43:32</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=9837s">Continue at 2:43:57</a><details><summary>Check your answer</summary><p>Compare that target’s database user, effective grants, network path and job-step history. Retry only after checking whether earlier steps committed.</p></details></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-300#create-and-manage-database-tasks-in-azure">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/role-scopes">Explain effective resource access</a></p>

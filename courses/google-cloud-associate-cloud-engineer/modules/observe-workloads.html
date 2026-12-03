@@ -1,0 +1,32 @@
+<h2 id="task-3-4">Trace an incident from symptom to telemetry</h2>
+<p>Use Gemini Cloud Assist to draft a PromQL alert or explain a chart and correlate changes during an incident.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Request latency rose at 09:14 after a deployment. The CPU chart looks normal. Which evidence would distinguish a database wait from a slow downstream service?</p>
+<details><summary>Check your reasoning</summary><p>Inspect distributed traces and compare slow spans across revisions. Correlate timestamps with logs and request rates before changing resources. Verify any assistant-generated query against known requests.</p></details>
+<p><a href="https://www.youtube.com/watch?v=gxvxCYvGdk4&amp;t=958s">Part 9 · 15:58</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Cloud Trace</dt><dd>Distributed traces split request time into spans across services, exposing which call dominates latency.</dd>
+<dt>Log Router sink</dt><dd>Filters and routes matching log entries to a supported destination such as BigQuery.</dd>
+<dt>Personalized Service Health</dt><dd>Shows provider-reported service events relevant to the project and location.</dd>
+<dt>Ops Agent</dt><dd>Collects system and application telemetry from supported virtual machines.</dd>
+<dt>Managed Service for Prometheus</dt><dd>Ingest and query Prometheus-compatible time series using PromQL.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-3-4-1">Build an alert from a metric threshold, evaluation window and notification channel. Define labels and units for a custom application or logs-based metric.</li>
+<li id="skill-3-4-2">Trace one request through Logging filters, resource labels and the detailed entry. Compare Cloud Audit Logs, VPC Flow Logs and firewall rule logs by what each records.</li>
+<li id="skill-3-4-3">Choose a Log Router filter, destination and writer permissions. Compare a log bucket with Log Analytics, a BigQuery sink and a Pub/Sub export for an external consumer.</li>
+<li id="skill-3-4-4">Use Cloud Trace for spans, Cloud Profiler for sampled resource use, and Query Insights or an index advisor for database latency. Match each to a specific symptom.</li>
+<li id="skill-3-4-5">Verify Ops Agent guest telemetry and Managed Service for Prometheus ingestion. Test an assistant-drafted PromQL query against a known workload.</li>
+<li id="skill-3-4-6">Compare project-relevant incidents in Personalized Service Health with active events in Cloud Hub and optimization recommendations in Active Assist.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/063026_associate_cloud_engineer_exam_guide_english.pdf#page=4">Official objectives for this lesson</a></p>
+<h3>Read a per-request trace</h3>
+<p>A checkout request takes 830 ms. Its child spans run consecutively in this simplified trace.</p>
+<pre><code>Validate token      20 ms
+Read cart           42 ms
+Payment call       710 ms
+Write receipt       38 ms</code></pre>
+<p>The payment call accounts for about 86% of the request. Compare traces for slow and typical requests and correlate the payment span with dependency logs at the same timestamp.</p>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/trace-pipeline-freshness">Find the stage where work starts to accumulate</a></p>

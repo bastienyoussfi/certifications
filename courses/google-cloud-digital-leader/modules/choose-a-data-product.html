@@ -1,0 +1,28 @@
+<h2 id="task-2-2">Select a data service from its access pattern</h2>
+<p>A multi-region payment ledger needs strong consistency. The speaker selects Spanner.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A distributor runs a single-region PostgreSQL ordering application and a separate global reservation ledger. Why might each need a different managed service?</p>
+<details><summary>Check your reasoning</summary><p>For the ordering application, weigh engine compatibility and operational burden. For the ledger, test distributed transaction requirements and writer latency in each region. Specify consistency, schema, query pattern and availability before choosing a product.</p></details>
+<p><a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=2272s">Cert Espresso · 37:52</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Cloud SQL</dt><dd>A managed relational database supports familiar engines, transactions and common application patterns. Choose a suitable availability configuration.</dd>
+<dt>Spanner</dt><dd>Provides distributed relational transactions and strong consistency, with multi-region configurations for appropriate workloads.</dd>
+<dt>Cloud Storage</dt><dd>Stores objects by bucket and name. Storage class trades storage cost against access frequency, retrieval and minimum duration.</dd>
+<dt>BigQuery</dt><dd>A managed analytical warehouse supports SQL scans and aggregation over large data sets.</dd>
+<dt>Bigtable</dt><dd>A wide-column database supports high-throughput, low-latency key-based reads and writes with a well-designed row key.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-2-1">Compare Cloud SQL or AlloyDB, Spanner, Firestore, Bigtable, BigQuery and Cloud Storage against transactions, document lookups, key-range reads, large scans and object retrieval. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=2272s">Watch 37:52</a></li>
+<li id="skill-2-2-2">Design one relational record with a key and one document with optional fields. Explain how the access pattern influences a relational or NoSQL choice. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=2247s">Watch 37:27</a></li>
+<li id="skill-2-2-3">Compare Standard, Nearline, Coldline and Archive for monthly versus rare access. Include retrieval, minimum storage duration and the option of Autoclass. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=2912s">Watch 48:32</a></li>
+<li id="skill-2-2-4">Choose between moving a compatible engine, moving to a managed service and converting a schema to a different engine. Validate data and application queries before switching. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=2764s">Watch 46:04</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf#page=2">Official objectives for this lesson</a></p>
+<h3>Separate the transaction path from analytics</h3>
+<p>A reservation system has two workload contracts.</p>
+<pre><code>Reserve a seat   prevent two confirmed bookings for the same seat
+Weekly report    summarize 18 months of bookings by route and fare</code></pre>
+<p>Use the transaction and consistency requirements to choose the operational store. Replicate or load an analytical copy for large historical scans. Specify reporting freshness and reconcile finalized bookings between the systems.</p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-cloud-engineer/modules/choose-data-services">Match storage and databases to access patterns</a></p>

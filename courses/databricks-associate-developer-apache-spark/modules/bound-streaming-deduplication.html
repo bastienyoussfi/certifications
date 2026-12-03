@@ -1,0 +1,64 @@
+<h2 id="task-5-2">Bound deduplication with event time</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A station sends the same event ID at 10:00 and 10:03. An unrelated event at 10:30 later advances observed event time. The team wants duplicate suppression with a ten-minute lateness allowance. Why does adding event time to the duplicate key change the result?</p>
+<details><summary>Check your reasoning</summary><p>With the pair (ID, timestamp) as the key, the two timestamps are distinct. To deduplicate on ID across nearby event times on a compatible Spark release, apply withWatermark to the event-time column and use dropDuplicatesWithinWatermark on ID. Choose a delay large enough to cover the expected difference between copies. A watermark follows observed event-time progress rather than a wall-clock timer.</p></details>
+<p><a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=7629s">Watch the source lesson at 2:07:09</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Event-time watermark</dt><dd>Define a lateness delay on an event-time column so eligible operators can finalize results or evict state as observed event time advances. Beyond the guarantee, arrival alone cannot determine acceptance.</dd>
+<dt>Within-watermark key deduplication</dt><dd>Use dropDuplicatesWithinWatermark with a watermark and the business ID when duplicates can have different event times inside the delay bound.</dd>
+<dt>Unbounded key history</dt><dd>A streaming deduplication keyed only by ID without state eviction may retain keys indefinitely. Estimate growth and decide whether durable uniqueness belongs downstream.</dd>
+<dt>Event-time window aggregation</dt><dd>Assign events to time windows from their event timestamps and aggregate by window and optional key. Define window length, slide and acceptable lateness.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>A query without a watermark may need to retain all historical keys. With bounded state, very late records can be dropped, and the query does not promise all-time uniqueness. For windowed counts derive a proper timestamp, select the needed columns, group by event-time window and key, and choose a compatible output mode and sink.</p>
+<h3>Choose a deduplication horizon</h3>
+<p>Measure the largest event-time difference between legitimate repeats of one ID. Choose a watermark delay exceeding that difference and check the resulting state size under representative traffic. The operator requires a streaming DataFrame with an event-time watermark. Advancing wall-clock time alone does not advance the event-time watermark.</p>
+<p><a href="https://spark.apache.org/docs/4.0.1/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.dropDuplicatesWithinWatermark.html">Apache Spark · dropDuplicatesWithinWatermark</a></p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-2-1">Project station and fare, group events into event-time windows and predict when a window becomes eligible for final output. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=7629s">Watch 2:07:09</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=7711s">Continue at 2:08:31</a></li>
+<li id="skill-5-2-2">Replay an ID with a changed timestamp and contrast unbounded key tracking with watermark-bounded deduplication. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=7842s">Watch 2:10:42</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=7863s">Continue at 2:11:03</a></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-associate-developer-apache-spark-exam-guide-august-2026.pdf">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Replay duplicate and late events</h2>
+<p>Use a Python 3 virtual environment with JDK 17 or 21 available. Install PySpark with python -m pip install pyspark==4.0.1. Save the code as lab.py and run python lab.py. Run a local Structured Streaming query over a temporary JSON directory. Predict which IDs the memory sink will retain after each arrival. The checkpoint, input and in-memory table are disposable.</p>
+<pre><code>import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from pyspark.sql import SparkSession
+
+spark = (SparkSession.builder.master(&quot;local[2]&quot;).appName(&quot;ReplayEvents&quot;)
+         .config(&quot;spark.sql.shuffle.partitions&quot;, &quot;2&quot;)
+         .config(&quot;spark.sql.session.timeZone&quot;, &quot;UTC&quot;).getOrCreate())
+try:
+    with TemporaryDirectory() as tmp:
+        inbox = Path(tmp) / &quot;inbox&quot;
+        inbox.mkdir()
+        stream = (spark.readStream.schema(&quot;event_id string, event_time timestamp&quot;)
+                  .json(str(inbox)).withWatermark(&quot;event_time&quot;, &quot;10 minutes&quot;)
+                  .dropDuplicatesWithinWatermark([&quot;event_id&quot;]))
+        query = (stream.writeStream.format(&quot;memory&quot;).queryName(&quot;replay_result&quot;)
+                 .outputMode(&quot;append&quot;).option(&quot;checkpointLocation&quot;, tmp + &quot;/checkpoint&quot;)
+                 .start())
+        try:
+            batches = [[(&quot;A&quot;, &quot;10:00&quot;)], [(&quot;A&quot;, &quot;10:03&quot;), (&quot;B&quot;, &quot;10:04&quot;)],
+                       [(&quot;C&quot;, &quot;10:30&quot;)], [(&quot;late&quot;, &quot;10:01&quot;)]]
+            for number, batch in enumerate(batches, 1):
+                rows = [{&quot;event_id&quot;: key, &quot;event_time&quot;: &quot;2026-10-09T&quot; + clock + &quot;:00Z&quot;}
+                        for key, clock in batch]
+                staged = Path(tmp) / &quot;next.json&quot;
+                staged.write_text(&quot;\n&quot;.join(json.dumps(row) for row in rows))
+                staged.rename(inbox / f&quot;part-{number}.json&quot;)
+                query.processAllAvailable()
+                ids = spark.table(&quot;replay_result&quot;).select(&quot;event_id&quot;).orderBy(&quot;event_id&quot;)
+                print(number, &quot;,&quot;.join(row.event_id for row in ids.collect()))
+        finally:
+            query.stop()
+finally:
+    spark.stop()</code></pre>
+<details><summary>Check the result</summary><pre>1 A
+2 A,B
+3 A,B,C
+4 A,B,C</pre><p>The second A is a repeat inside the delay even though its event timestamp changed. C advances the maximum event time. After Spark advances the watermark, the final 10:01 record is too late for this run. Change its time to 10:28 and run again. A watermark bounds how long keys are remembered, so this design cannot promise uniqueness across all history.</p></details>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/incremental-ingestion">Auto Loader, COPY INTO, and Lakeflow Connect</a></p>

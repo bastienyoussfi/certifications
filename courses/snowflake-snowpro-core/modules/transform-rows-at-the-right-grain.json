@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which operation changes sales data to one row per region?",
+    "o": [
+      "Grouped aggregate",
+      "FLATTEN",
+      "Window function with QUALIFY",
+      "VARIANT path expression"
+    ],
+    "a": 0,
+    "e": "Grouped aggregate. Produce a result at the grouping grain, such as one row per department and month.",
+    "domain": "performance",
+    "task": "4.4"
+  },
+  {
+    "q": "How should an analyst return all fields from exactly one latest record per customer?",
+    "o": [
+      "VARIANT path expression",
+      "Window function with QUALIFY",
+      "FLATTEN",
+      "Grouped aggregate"
+    ],
+    "a": 1,
+    "e": "Window function with QUALIFY. Compute rank or another window value and filter the result while retaining row-level columns.",
+    "domain": "performance",
+    "task": "4.4"
+  },
+  {
+    "q": "How can a query turn nested line items into rows while retaining their parent order?",
+    "o": [
+      "Grouped aggregate",
+      "Staged file reference",
+      "Window function with QUALIFY",
+      "FLATTEN"
+    ],
+    "a": 3,
+    "e": "FLATTEN. Expand an array or object into rows and preserve a link to the parent record.",
+    "domain": "performance",
+    "task": "4.4"
+  }
+]

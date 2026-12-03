@@ -1,0 +1,22 @@
+<h2 id="task-6-1">Review ML risks and explain predictions</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A support model occasionally echoes account identifiers. The release report also shows worse routing recall for one language. Can a single content filter resolve both findings?</p>
+<details><summary>Check your reasoning</summary><p>Restrict which data the application and its service identities can access, then test request and response screening with representative fixtures. For the routing issue, compare labeled outcomes and counts by language at the decision threshold. Investigate representation, annotation quality and impact. Document the owner of the release decision.</p></details>
+<p><a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=8478s">Watch the source lesson at 2:21:18</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Model Armor screening</dt><dd>Inspect supported prompt and response content under a configured template. Test guardrails with approved samples and review false positives.</dd>
+<dt>Least-privilege model access</dt><dd>Restrict model endpoints, datasets and artifacts to authorized identities. Apply controls at the service boundary and audit their use.</dd>
+<dt>Slice-based bias evaluation</dt><dd>Compare task-specific outcomes across relevant groups with denominators and uncertainty. Investigate data quality and downstream consequences.</dd>
+<dt>Local feature attribution</dt><dd>Return an explanation for a specific prediction with a supported model and method. Treat attribution as model dependence under its assumptions.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Use pattern matching for well-defined identifier formats, Model Armor for supported prompt and response screening, and model safety settings for supported categories. Pair explanations with individual predictions when appropriate. A feature attribution describes model behavior and needs careful interpretation before anyone infers a cause.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-6-1-1">Design separate controls for sensitive data access, deterministic identifier patterns, Model Armor screening and supported model safety settings. Check the false-positive path. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=8478s">Watch 2:21:18</a> · <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=8524s">Continue at 2:22:04</a></li>
+<li id="skill-6-1-2">Calculate a false-negative rate for two meaningful population slices. Record counts and inspect label quality before choosing a remediation. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=8610s">Watch 2:23:30</a></li>
+<li id="skill-6-1-3">Attach a local explanation to one prediction and compare its main feature contributions with a reference example. Describe the limits of causal interpretation. <a href="https://www.youtube.com/watch?v=HLIRDRTt868&amp;t=8681s">Watch 2:24:41</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf#page=5">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-professional-data-engineer/modules/scope-data-access">Separate the right to run a query from the right to read data</a></p>

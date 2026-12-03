@@ -1,0 +1,55 @@
+<h2 id="task-2-2">Handle late readings and enrich text without changing its grain</h2>
+<p>An event has a business identifier, an event timestamp and a processing timestamp. They answer different questions. A watermark indicates estimated progress through event time. Late corrections and deduplication require an explicit policy both in the transform and at the final sink.</p>
+<h3>In the recording</h3>
+<p>Classify riders’ free-text comments with a Gemini-backed BigQuery function and review a sample before running it across the table.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A sensor sends event E17 at 09:59. The network delivers it at 10:03 and again at 10:04. Operators want the hourly count, plus a category for each maintenance note. How should the pipeline treat the copies?</p>
+<details><summary>Check your reasoning</summary><p>Assign the reading to its event-time interval. Declare how long the window accepts corrections and deduplicate by a durable event ID. Enrich each accepted note separately and inspect null, unexpected and low-quality classifications before downstream use.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FDkIgFUi1y8&amp;t=3884s">Cert Espresso · 1:04:44</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Event-time window</dt><dd>Group records by when the measurement happened. A watermark estimates event-time progress and an allowed-lateness policy bounds subsequent updates.</dd>
+<dt>Keyed deduplication</dt><dd>Use the stable event identifier within an appropriate retention horizon so repeated delivery contributes once.</dd>
+<dt>Batch transformation</dt><dd>Run a bounded computation when the full input is available. Use a managed Spark job for existing Spark code or SQL for warehouse-native transformations.</dd>
+<dt>AI enrichment</dt><dd>Evaluate model-derived labels on a reviewed sample, constrain the output schema and budget for inference before scaling to the whole table.</dd>
+</dl>
+<h3>Decide where the transformation should run</h3>
+<p>Pub/Sub and Kafka provide message intake and delivery. A Beam pipeline on Dataflow can apply event-time windows and state to a stream. An existing Spark job can process bounded inputs, and a warehouse SQL transformation suits data already loaded into BigQuery. A managed integration pipeline can connect disparate sources. Include retry semantics, the volume of late events and the ability to investigate individual rejections in the decision.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-2-1">Validate required fields and route invalid inputs with reasons.</li>
+<li id="skill-2-2-2">Match Pub/Sub, Kafka, Beam/Dataflow, Spark or SQL to ordering, latency and existing code.</li>
+<li id="skill-2-2-3">Compare a bounded recompute with a live window.</li>
+<li id="skill-2-2-4">Test an event just inside and outside the lateness policy.</li>
+<li id="skill-2-2-5">Run a repeat delivery through the transformation logic.</li>
+<li id="skill-2-2-6">Evaluate generated labels with a held-out reviewed sample.</li>
+<li id="skill-2-2-7">Check the initial import against a manifest.</li>
+<li id="skill-2-2-8">Test schema compatibility before admitting a second producer.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf#page=2">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Count events in their business hour</h2>
+<p>Save the script as stream.py and run it with Python 3. Before running it, predict the two hourly totals. The operator permits ten minutes of lateness after the hour closes. Times are minutes since midnight and identifiers are unique for the day.</p>
+<pre><code>from collections import Counter
+
+# Event ID, event minute, arrival minute, units
+deliveries = [(&quot;a&quot;, 59, 61, 4), (&quot;a&quot;, 59, 62, 4),
+              (&quot;b&quot;, 58, 69, 3), (&quot;c&quot;, 57, 71, 8),
+              (&quot;d&quot;, 62, 72, 2)]
+totals = Counter()
+seen = set()
+late = []
+for key, event_minute, arrival_minute, units in deliveries:
+    hour = event_minute // 60
+    deadline = (hour + 1) * 60 + 10
+    if key in seen:
+        continue
+    if arrival_minute &gt; deadline:
+        late.append(key)
+        continue
+    seen.add(key)
+    totals[hour] += units
+print(sorted(totals.items()))
+print(&quot;late:&quot;, late)</code></pre>
+<details><summary>Check the result</summary><pre>[(0, 7), (1, 2)]
+late: [&#x27;c&#x27;]</pre><p>The second delivery of a adds nothing. Both a and b belong to hour zero. Move c’s arrival from 71 to 70 and run it again. The first total becomes 15 and the late list is empty. This fixture uses a fixed deadline to isolate the business rule. A streaming runner uses watermarks, triggers and sink update semantics to implement its chosen policy.</p></details>
+<p>Related lesson · <a href="/courses/google-cloud-associate-data-practitioner/modules/prepare-incoming-data">Move and clean source data under real transfer constraints</a></p>

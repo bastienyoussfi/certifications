@@ -1,0 +1,46 @@
+<h2 id="task-5-3">Replay an import using a stable coalesce key</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A supplier sends the same three devices twice. A test import creates six records because the display names changed. What should an administrator decide before running another transform?</p>
+<details><summary>Check your reasoning</summary><p>Stage the incoming rows in an import set. Map a durable source identifier to a target field and configure coalescing so an existing match is updated. Define how to handle blank or ambiguous keys and verify counts in a test instance. Transform history distinguishes inserts, updates and rejected rows.</p></details>
+<p><a href="https://www.youtube.com/watch?v=YMemdtmUzxQ&amp;t=8081s">Watch the source lesson at 2:14:41</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Import set table</dt><dd>Land incoming rows in a staging area so source values can be inspected before conversion into target records.</dd>
+<dt>Transform map</dt><dd>Define how staged fields map to target fields and how values should be converted. Verify types and reference resolution.</dd>
+<dt>Coalesce field</dt><dd>Use a stable identifying value, or a supported combination of values, to decide whether to match an existing target record. No match normally leads to insertion under the configured transform.</dd>
+<dt>Transform history</dt><dd>Review row-level outcomes and counts after transformation. Reconcile updates and inserts against source expectations before approving the load.</dd>
+</dl>
+<h3>Interpret an unexpected count</h3>
+<p>A source has keys D7, D8 and a blank. The target already contains D7. Under a policy that rejects blank keys, expect one update, one insert and one rejection. Replaying only the two valid rows should leave the target count unchanged.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-3-1">Stage two deliveries of an asset feed. Map fields, coalesce on a stable key, reconcile inserted and updated rows and isolate a row without an acceptable key. <a href="https://www.youtube.com/watch?v=YMemdtmUzxQ&amp;t=8081s">Watch 2:14:41</a></li>
+</ol>
+<p><a href="https://learning.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB0011554">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Reconcile two deliveries of an asset feed</h2>
+<p>A transform should match assets by a stable external ID. Predict the insert and update counts before running this local Python 3 model. The feed owner requires missing keys to be rejected explicitly.</p>
+<pre><code>assets = {&quot;A17&quot;: &quot;Design&quot;}
+delivery = [(&quot;A17&quot;, &quot;Operations&quot;), (&quot;B29&quot;, &quot;Sales&quot;), (&quot;&quot;, &quot;Finance&quot;)]
+
+def reconcile(rows):
+    counts = dict(inserted=0, updated=0, unchanged=0, rejected=0)
+    for external_id, team in rows:
+        if not external_id:
+            counts[&quot;rejected&quot;] += 1
+        elif external_id not in assets:
+            assets[external_id] = team
+            counts[&quot;inserted&quot;] += 1
+        elif assets[external_id] != team:
+            assets[external_id] = team
+            counts[&quot;updated&quot;] += 1
+        else:
+            counts[&quot;unchanged&quot;] += 1
+    return &quot;, &quot;.join(f&quot;{key}={value}&quot; for key, value in counts.items())
+
+for batch in (&quot;first&quot;, &quot;replay&quot;):
+    print(batch, reconcile(delivery))
+print(&quot;target IDs&quot;, &quot;, &quot;.join(sorted(assets)))</code></pre>
+<details><summary>Check the result</summary><pre>first inserted=1, updated=1, unchanged=0, rejected=1
+replay inserted=0, updated=0, unchanged=2, rejected=1
+target IDs A17, B29</pre><p>Supply a verified new key for the rejected row and rerun. Exactly one extra asset should exist after both passes. In an instance, stage the source, map its ID to the coalescing target field, enforce the missing-key policy and compare transform history with the target records.</p></details>
+<p>Related lesson · <a href="/courses/sql-querying-with-sqlite/modules/joins-and-grain">Keep the right rows in a join</a></p>

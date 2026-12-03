@@ -1,0 +1,24 @@
+<h2 id="task-5-4">Find the stage where work starts to accumulate</h2>
+<p>Compare rates at consecutive stages over the same interval. A consumer seeing 25 messages per second cannot clear a queue receiving 30 per second. Increasing a later stage that already keeps up will leave the first bottleneck unchanged. Validate the fix by watching age as well as count.</p>
+<h3>In the recording</h3>
+<p>Monitor Dataflow freshness and backlog, the age of the oldest unacknowledged Pub/Sub message and failed Airflow tasks.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>The dashboard is 20 minutes behind. The intake queue is growing, and the sink commits everything it receives within one second. Would doubling sink capacity fix the backlog?</p>
+<details><summary>Check your reasoning</summary><p>Compare event age, arrival rate, processing rate and sink latency at adjacent stages. If the transform consumes fewer messages than arrive, inspect key skew, resource limits and errors there. Check the effect on the oldest outstanding message after a change.</p></details>
+<p><a href="https://www.youtube.com/watch?v=FDkIgFUi1y8&amp;t=9813s">Cert Espresso · 2:43:33</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>Oldest unacknowledged message age</dt><dd>Observe how long the oldest outstanding delivery has waited. Combine age with backlog and processing rate.</dd>
+<dt>Stage throughput</dt><dd>Compare input and output rates at each boundary to locate where a queue grows.</dd>
+<dt>Quota or billing error</dt><dd>Inspect structured failure details when a service rejects work for a stated resource limit or billing state.</dd>
+<dt>Slot usage and queue metrics</dt><dd>Use BigQuery job and reservation telemetry to identify saturated capacity or jobs waiting to start.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-5-4-1">Follow a single run through logs, Dataflow metrics and Airflow status.</li>
+<li id="skill-5-4-2">Alert before forecast usage reaches a quota.</li>
+<li id="skill-5-4-3">Read one failing job’s error reason and billing context.</li>
+<li id="skill-5-4-4">Compare running queries and reservations to a normal period.</li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf#page=4">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-data-practitioner/modules/observe-the-pipeline">Schedule work, trace a growing backlog and recover from retries</a></p>

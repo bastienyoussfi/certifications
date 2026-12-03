@@ -1,0 +1,23 @@
+<h2 id="task-4-1">Choose between connector flows and desktop automation</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An emailed invoice must be checked, approved and entered into a legacy program that has no supported API. Where should the steps run?</p>
+<details><summary>Check your reasoning</summary><p>Use a cloud flow for the incoming event and routing. Extract candidate fields from the document, check confidence and send uncertain values to a reviewer. Capture the approval outcome explicitly before posting. For the legacy program, use a desktop flow with a scoped identity and test the interface after updates.</p></details>
+<p><a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=2050s">Watch the source lesson at 34:10</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Automated cloud flow</dt><dd>React to a supported event through a connector and chain actions in the cloud.</dd>
+<dt>Scheduled cloud flow</dt><dd>Start at defined times or intervals for recurring processing.</dd>
+<dt>Instant cloud flow</dt><dd>Let an authorized person start an on-demand cloud operation, such as a selected-record action.</dd>
+<dt>Desktop flow</dt><dd>Automate interactions on a machine when a required program exposes a suitable UI and lacks a supported connector or API.</dd>
+<dt>Approval action</dt><dd>Create a request for a human decision and use the recorded approve or reject output in downstream conditions.</dd>
+<dt>Document processing</dt><dd>Extract structured values from document content and route low-confidence results for human review.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>A message that a supervisor has seen an invoice is different from an approval outcome linked to that invoice. Store the invoice ID, amount, reviewer, decision and date. Route a denial away from the posting action and verify the audit trail.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-1-1">Choose a connector-based cloud flow for a supported service and a desktop flow for a controlled legacy UI interaction. <a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=2050s">Watch 34:10</a></li>
+<li id="skill-4-1-2">Sketch a Forms submission, SharePoint record, approval, Teams or Outlook notification and document extraction step. Define what happens when extraction confidence is low. <a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=2133s">Watch 35:33</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900#describe-power-automate-use-cases-and-capabilities">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/servicenow-certified-system-administrator/modules/automate-an-approved-request">Design a flow and hand off a conversation</a></p>

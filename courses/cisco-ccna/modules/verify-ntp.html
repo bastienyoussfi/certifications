@@ -1,0 +1,26 @@
+<h2 id="task-4-2">Synchronize clocks and interpret NTP status</h2>
+<p>The NTP lesson relates stratum to distance from the reference time source.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A router shows an NTP server in its configuration, but its clock status says unsynchronized. What evidence should the operator collect?</p>
+<details><summary>Check your reasoning</summary><p>Check reachability to the server, NTP associations and the selected peer, then inspect synchronization status. A configured address alone does not demonstrate that the router accepted that source.</p></details>
+<p><a href="https://www.youtube.com/watch?v=qGJaJx7OfUo&amp;t=944s">Jeremy’s IT Lab · 15:44</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/74">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>NTP client</dt><dd>Obtains time from an upstream time source.</dd>
+<dt>NTP server</dt><dd>Offers time synchronization to downstream clients. A synchronized router may serve clients while also using an upstream source.</dd>
+<dt>Stratum</dt><dd>Describes distance in the NTP time hierarchy. Unsynchronized stratum 16 is unusable as a reference.</dd>
+<dt>Selected association</dt><dd>A selected peer and synchronized status provide evidence that the upstream source is in use.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-2-1">Configure an upstream source on a client and identify a downstream device using that client as a server.</li>
+<li id="skill-4-2-2">Compare show ntp associations with show ntp status. Record selected peer, stratum and synchronization before trusting log timestamps.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=3">Official objectives for this lesson</a></p>
+<h3>Read the selected peer</h3>
+<p>An abbreviated association table contains two reachable servers.</p>
+<pre><code>     address          st     reach
+*    192.0.2.10        2      377
++    192.0.2.11        2      377</code></pre>
+<p>The asterisk identifies the selected system peer. The reach value is an octal register summarizing recent poll responses. Confirm synchronized status with show ntp status.</p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/deliver-address-name-time">Distinguish an addressing problem from a naming or clock problem</a></p>

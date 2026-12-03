@@ -1,0 +1,20 @@
+<h2 id="task-2-8">Select a management access path</h2>
+<p>The wireless architecture lecture separates cloud management traffic from locally forwarded client data.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A cloud-managed switch keeps forwarding local frames while its cloud dashboard becomes unreachable. Which path should the operator test?</p>
+<details><summary>Check your reasoning</summary><p>Test management-plane connectivity, DNS, time and the switch’s path to the cloud service. The working local forwarding path shows that existing data-plane operation and cloud management have different dependencies.</p></details>
+<p><a href="https://www.youtube.com/watch?v=uX1h0F6wpBY&amp;t=1519s">Jeremy’s IT Lab · 25:19</a> · <a href="https://ccna-study-guide.vercel.app/course/jitl/113">Read the synchronized transcript</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Console</dt><dd>A direct or out-of-band console path can provide management when device IP reachability is unavailable.</dd>
+<dt>SSH</dt><dd>Provides encrypted interactive CLI management over IP.</dd>
+<dt>HTTPS</dt><dd>Protects a browser-based management session using TLS.</dd>
+<dt>Cloud dashboard</dt><dd>Device management uses connectivity to the vendor service while local forwarding may continue during loss of management connectivity.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-2-8-1">Choose console, SSH or HTTPS by required path and interface. Compare the exposure of cleartext Telnet or HTTP with encrypted management.</li>
+<li id="skill-2-8-2">Compare RADIUS and TACACS+ for centralized access, command authorization and accounting. Identify what a cloud-managed device needs to reach its dashboard.</li>
+</ol>
+<p><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=3">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/comptia-network-plus/modules/separate-management-paths">Reach the management plane when the production route fails</a></p>

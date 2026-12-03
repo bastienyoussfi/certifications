@@ -1,0 +1,23 @@
+<h2 id="task-4-2">Make database deployments repeatable</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A Bicep deployment creates a logical SQL server and then fails on the database tier because of a regional constraint. A second run starts with a server already present. How should the release handle partial success?</p>
+<details><summary>Check your reasoning</summary><p>Read deployment operations to identify the failed resource and provider message. Confirm the selected region, quota and allowed SKU. Correct the parameter and redeploy the intended state. Check the actual server and database rather than treating a failed deployment as an automatic rollback.</p></details>
+<p><a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=9123s">Watch the source lesson at 2:32:03</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>ARM or Bicep template</dt><dd>Describe Azure resources, dependencies and parameterized desired state. Review changes and validate deployment scope.</dd>
+<dt>Azure PowerShell</dt><dd>Use the Az modules in an authenticated, scoped context and verify the resulting resource properties.</dd>
+<dt>Azure CLI</dt><dd>Use authorized az commands with explicit target context and checked exit codes. Verify the resulting state.</dd>
+<dt>Deployment operations</dt><dd>Inspect resource-level failures, provider messages and correlation identifiers to distinguish invalid input from policy, permission or quota.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>PowerShell and CLI automation need an explicit subscription and identity. Use an end-state check and make procedural steps safe to rerun. Keep credentials outside the template and its output.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-2-1">Provision consistent SQL servers and databases in two environments. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=9123s">Watch 2:32:03</a> · <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=9166s">Continue at 2:32:46</a><details><summary>Check your answer</summary><p>Parameterize ARM or Bicep resources, specify dependencies and validate the planned changes against the target subscription.</p></details></li>
+<li id="skill-4-2-2">An approved runbook needs Azure PowerShell. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=9240s">Watch 2:34:00</a><details><summary>Check your answer</summary><p>Use a scoped identity, set the intended context and apply the relevant Az cmdlets with explicit resource names. Verify resource state after completion.</p></details></li>
+<li id="skill-4-2-3">A release uses Azure CLI from an automation runner. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=9286s">Watch 2:34:46</a><details><summary>Check your answer</summary><p>Authenticate the workload identity, set the subscription, use explicit parameters and handle nonzero status. Read back the database configuration to check success.</p></details></li>
+<li id="skill-4-2-4">A deployment reports a generic template failure. <a href="https://www.youtube.com/watch?v=ApSJkVJXx5A&amp;t=9375s">Watch 2:36:15</a><details><summary>Check your answer</summary><p>Open the deployment operations for the failed resource, inspect the nested provider error and correlation ID, and distinguish quota, policy, permissions and invalid parameters.</p></details></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-300#automate-deployment-of-database-resources">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/declarative-deployments">Read and preview a Bicep deployment</a></p>

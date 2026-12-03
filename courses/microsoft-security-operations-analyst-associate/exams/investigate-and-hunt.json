@@ -1,0 +1,667 @@
+[
+  {
+    "q": "Which reusable workflow can notify an approved external ticket system after a Sentinel rule fires?",
+    "o": [
+      "Logic Apps playbook",
+      "Automation rule",
+      "Device groups",
+      "Action center"
+    ],
+    "a": 0,
+    "e": "Logic Apps playbook. Run a workflow with supported connectors. Check who can invoke it and what its managed identity or connector can do downstream.",
+    "domain": "environment",
+    "task": "1.2"
+  },
+  {
+    "q": "A visual shows zero rows while its source query returns incidents in another workspace. What presentation object’s parameters should be checked?",
+    "o": [
+      "Workbooks",
+      "Retention and tier configuration",
+      "Sentinel Responder",
+      "SOC optimization"
+    ],
+    "a": 0,
+    "e": "Workbooks. Use query-backed visualizations to summarize operational data. Validate the selected workspace, parameter bindings and underlying read access.",
+    "domain": "environment",
+    "task": "1.3"
+  },
+  {
+    "q": "An analyst needs to show whether a sign-in preceded an endpoint event on a related device. Which method best supports the chronology?",
+    "o": [
+      "Incident record",
+      "Defender for Identity evidence",
+      "Evidence-grounded Copilot review",
+      "Entity timeline correlation"
+    ],
+    "a": 3,
+    "e": "Entity timeline correlation. Align timestamps, stable identities and sources. Separate observed activity from a plausible relationship inferred solely from co-occurrence.",
+    "domain": "response",
+    "task": "2.2"
+  },
+  {
+    "q": "Which device action gathers diagnostics when the current timeline alone cannot explain a finding?",
+    "o": [
+      "Device isolation",
+      "Entity page pivot",
+      "Device timeline",
+      "Investigation package"
+    ],
+    "a": 3,
+    "e": "Investigation package. Gather diagnostic files for later analysis under appropriate authorization. Track collection status and handling.",
+    "domain": "response",
+    "task": "2.3"
+  },
+  {
+    "q": "Which control can narrow the impact of a documented false positive while retaining detection for other contexts?",
+    "o": [
+      "Advanced feature settings",
+      "Custom data collection",
+      "Notification settings",
+      "Alert tuning"
+    ],
+    "a": 3,
+    "e": "Alert tuning. Constrain a known benign pattern using the relevant entities and conditions. Confirm the change does not hide unrelated activity.",
+    "domain": "environment",
+    "task": "1.1"
+  },
+  {
+    "q": "A sign-in question was answered using file events alone. What should the reviewer revisit first?",
+    "o": [
+      "Table selection",
+      "Grouped aggregation",
+      "Projection",
+      "Bounded filtering"
+    ],
+    "a": 0,
+    "e": "Table selection. Choose a hunting table whose events actually represent the observation. Inspect its schema and reporting prerequisites.",
+    "domain": "hunting",
+    "task": "3.1"
+  },
+  {
+    "q": "A UTC hunt should include the complete 08:00 hour, and consecutive hourly reports must not double-count 09:00 exactly. Which predicate fits?",
+    "o": [
+      "Timestamp < 08:00",
+      "Timestamp >= 08:00 and Timestamp < 09:00",
+      "Timestamp > 08:00 and Timestamp <= 09:00",
+      "Timestamp >= 08:00 and Timestamp <= 09:00 in both hours"
+    ],
+    "a": 1,
+    "e": "A half-open range includes the start and excludes the next interval’s boundary.",
+    "domain": "hunting",
+    "task": "3.1"
+  },
+  {
+    "q": "A detection change reduces alerts from 110 to 15. What should the owner check before calling it an improvement?",
+    "o": [
+      "Whether the 95 removed matches were all expected noise and known required detections still fire",
+      "Whether only the median alert age changed",
+      "Whether the total incident count fell by the same proportion",
+      "Whether the existing rule template has a newer display name"
+    ],
+    "a": 0,
+    "e": "Volume reduction alone cannot show retained sensitivity. Review both removed matches and required positive cases.",
+    "domain": "environment",
+    "task": "1.5"
+  },
+  {
+    "q": "What two pieces of evidence should support releasing a contained asset? Select two.",
+    "o": [
+      "Its display name changed",
+      "Recovery was coordinated with the appropriate owner and monitoring is ready",
+      "The initiating cause was remediated and current evidence was reviewed",
+      "No one has opened the incident for ten minutes"
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "e": "Restoration is a deliberate response decision. Verify remediation and plan a monitored return to service.",
+    "domain": "response",
+    "task": "2.3"
+  },
+  {
+    "q": "An analyst needs a precisely defined aggregation window for recurring alert creation in Sentinel. Which analytic should be considered?",
+    "o": [
+      "Defender custom detection",
+      "Anomaly flighting",
+      "Near-real-time analytics",
+      "Scheduled Sentinel analytics"
+    ],
+    "a": 3,
+    "e": "Scheduled Sentinel analytics. Use an explicit lookback, frequency and logic for a recurring analytics query. Understand overlaps and ingestion latency.",
+    "domain": "environment",
+    "task": "1.5"
+  },
+  {
+    "q": "Which check determines whether a zero-result historical search can support an incident finding?",
+    "o": [
+      "Purview Audit",
+      "eDiscovery content search",
+      "Collection and retention review",
+      "Microsoft Graph activity logs"
+    ],
+    "a": 2,
+    "e": "Collection and retention review. Establish whether the required source was enabled and covers the dates in question before interpreting missing evidence.",
+    "domain": "response",
+    "task": "2.4"
+  },
+  {
+    "q": "What can schedule a recurring historical KQL analysis in the lake and expose run status?",
+    "o": [
+      "Data-lake KQL job",
+      "Notebook and scoped MCP access",
+      "Tracked hunt",
+      "Summary rule and table"
+    ],
+    "a": 0,
+    "e": "Data-lake KQL job. Run a bounded analysis over historical lake data and monitor job status and output. Select a schedule only when repeated execution is required.",
+    "domain": "hunting",
+    "task": "3.3"
+  },
+  {
+    "q": "A team can view incident details but needs an incident-management role to change ownership. Which role should be evaluated?",
+    "o": [
+      "SOC optimization",
+      "Sentinel Responder",
+      "Retention and tier configuration",
+      "Workbooks"
+    ],
+    "a": 1,
+    "e": "Sentinel Responder. Use an incident-management role for updating incidents. Scope assignments to the intended workspace and check effective portal access.",
+    "domain": "environment",
+    "task": "1.3"
+  },
+  {
+    "q": "Which analytical view helps describe a possible blast radius from a selected starting entity?",
+    "o": [
+      "Independent corroboration",
+      "Threat analytics report",
+      "Hunting graph",
+      "Sentinel Graph"
+    ],
+    "a": 2,
+    "e": "Hunting graph. Explore connections between incident entities and potential blast radius. Inspect relationship semantics and validate premises with underlying telemetry.",
+    "domain": "hunting",
+    "task": "3.2"
+  },
+  {
+    "q": "Which workload should an analyst consult for an alert attached to a particular Azure subscription and protected resource?",
+    "o": [
+      "Defender for Office 365",
+      "Defender for Cloud Apps",
+      "Entra ID Protection",
+      "Defender for Cloud"
+    ],
+    "a": 3,
+    "e": "Defender for Cloud. Pivot from a workload alert to its cloud resource, security context and relevant evidence.",
+    "domain": "response",
+    "task": "2.1"
+  },
+  {
+    "q": "Which item contains the status and assignment for an individual investigation in the incident queue?",
+    "o": [
+      "Security case",
+      "Defender for Identity evidence",
+      "Incident record",
+      "Evidence-grounded Copilot review"
+    ],
+    "a": 2,
+    "e": "Incident record. Group related alerts and entities, assign a responder, maintain classification and document resolution. Preserve component alert identities.",
+    "domain": "response",
+    "task": "2.2"
+  },
+  {
+    "q": "What should a governance team use to deploy missing supported diagnostic settings across a resource scope?",
+    "o": [
+      "Diagnostic settings with Azure Policy",
+      "CEF via AMA",
+      "Windows Event Forwarding",
+      "AMA data collection rule"
+    ],
+    "a": 0,
+    "e": "Diagnostic settings with Azure Policy. Route supported Azure activity or resource logs to their destination and use policy to apply settings consistently at scale.",
+    "domain": "environment",
+    "task": "1.4"
+  },
+  {
+    "q": "Two incident alerts contain the name Alex Chen. Which two comparisons help decide whether the events support one sequence? Select two.",
+    "o": [
+      "Normalized event times and source observations",
+      "Whether both alerts have the same default severity",
+      "Stable account and device identifiers",
+      "Whether the alert titles use identical wording"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "Names can collide. Stable identities, timestamps and corroborating source activity support defensible correlation.",
+    "domain": "response",
+    "task": "2.2"
+  },
+  {
+    "q": "Which mechanism lets a team assess a proposed anomaly-rule revision alongside its original?",
+    "o": [
+      "Near-real-time analytics",
+      "Anomaly flighting",
+      "Defender custom detection",
+      "Scheduled Sentinel analytics"
+    ],
+    "a": 1,
+    "e": "Anomaly flighting. Evaluate a modified anomaly alongside a production baseline and compare alerts on representative history before a rollout.",
+    "domain": "environment",
+    "task": "1.5"
+  },
+  {
+    "q": "Which workload supplies context for a suspicious account event observed by a monitored domain controller?",
+    "o": [
+      "Incident record",
+      "Evidence-grounded Copilot review",
+      "Entity timeline correlation",
+      "Defender for Identity evidence"
+    ],
+    "a": 3,
+    "e": "Defender for Identity evidence. Inspect on-premises identity and directory telemetry and its associated accounts and machines. Correlate with independent endpoint or cloud evidence.",
+    "domain": "response",
+    "task": "2.2"
+  },
+  {
+    "q": "Threat analytics updates should reach a specialist distribution list. Which configuration controls the email recipients?",
+    "o": [
+      "Notification settings",
+      "Alert tuning",
+      "Custom data collection",
+      "Advanced feature settings"
+    ],
+    "a": 0,
+    "e": "Notification settings. Select the recipients, event types and severity that generate email. The underlying alerts and incidents remain available for investigation.",
+    "domain": "environment",
+    "task": "1.1"
+  },
+  {
+    "q": "A reviewer wants only records with a known digest and action in a specified interval. Which query step defines those rows?",
+    "o": [
+      "Table selection",
+      "Grouped aggregation",
+      "Projection",
+      "Bounded filtering"
+    ],
+    "a": 3,
+    "e": "Bounded filtering. Restrict the interval, event type and indicator to define the population. Make time-zone and boundary behavior explicit.",
+    "domain": "hunting",
+    "task": "3.1"
+  },
+  {
+    "q": "A current membership edge is used to infer access three months ago. What should the analyst seek before making that claim?",
+    "o": [
+      "Threat analytics report",
+      "Independent corroboration",
+      "Hunting graph",
+      "Sentinel Graph"
+    ],
+    "a": 1,
+    "e": "Independent corroboration. Confirm a suspected connection using relevant timestamped evidence. Report relationships as hypotheses until evidence meets the incident standard.",
+    "domain": "hunting",
+    "task": "3.2"
+  },
+  {
+    "q": "An alert was created and correctly grouped, but a notification did not reach the duty team. Which two checks address notification delivery? Select two.",
+    "o": [
+      "The incident owner’s incident-closure classification",
+      "The device’s antivirus scan schedule",
+      "Configured recipient address or group",
+      "Enabled notification category and severity"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "e": "Correct alert creation separates the detection from the delivery problem. Verify which events generate email and where it is sent.",
+    "domain": "environment",
+    "task": "1.1"
+  },
+  {
+    "q": "Which logs are directly relevant when tracing a recorded API request ID against a time window?",
+    "o": [
+      "Microsoft Graph activity logs",
+      "Purview Audit",
+      "Collection and retention review",
+      "eDiscovery content search"
+    ],
+    "a": 0,
+    "e": "Microsoft Graph activity logs. Investigate recorded API calls by application, actor, request and status where the diagnostic data is available.",
+    "domain": "response",
+    "task": "2.4"
+  },
+  {
+    "q": "A responder needs to examine the type of the edge connecting two nodes in Sentinel’s security graph. Which capability applies?",
+    "o": [
+      "Threat analytics report",
+      "Sentinel Graph",
+      "Hunting graph",
+      "Independent corroboration"
+    ],
+    "a": 1,
+    "e": "Sentinel Graph. Use supported graph data to analyze entity relationships across available sources. Check the direction, type and provenance of each edge.",
+    "domain": "hunting",
+    "task": "3.2"
+  },
+  {
+    "q": "Where would an analyst investigate the use and risk of a newly discovered cloud application?",
+    "o": [
+      "Defender for Cloud",
+      "Defender for Cloud Apps",
+      "Purview DLP",
+      "Entra ID Protection"
+    ],
+    "a": 1,
+    "e": "Defender for Cloud Apps. Inspect SaaS activity, app identities, sessions and cloud app risks when the source supports them.",
+    "domain": "response",
+    "task": "2.1"
+  },
+  {
+    "q": "A collector sends events from many machines. Which Windows capability explains that topology?",
+    "o": [
+      "Diagnostic settings with Azure Policy",
+      "Windows Event Forwarding",
+      "CEF via AMA",
+      "AMA data collection rule"
+    ],
+    "a": 1,
+    "e": "Windows Event Forwarding. Consolidate selected Windows events on a collector and configure ingestion there. Preserve the originating host in the record.",
+    "domain": "environment",
+    "task": "1.4"
+  },
+  {
+    "q": "A case owner has permission to find documents matching a content query. Which search serves that objective?",
+    "o": [
+      "Purview Audit",
+      "eDiscovery content search",
+      "Microsoft Graph activity logs",
+      "Collection and retention review"
+    ],
+    "a": 1,
+    "e": "eDiscovery content search. Locate responsive stored content across authorized locations under a case. Validate search terms, custodians and permissions.",
+    "domain": "response",
+    "task": "2.4"
+  },
+  {
+    "q": "A SOC pilot needs to review which identity and tools supply a Sentinel-connected assistant’s evidence. Which integration is involved?",
+    "o": [
+      "Summary rule and table",
+      "Data-lake KQL job",
+      "Notebook and scoped MCP access",
+      "Tracked hunt"
+    ],
+    "a": 2,
+    "e": "Notebook and scoped MCP access. Use a notebook for repeatable analysis and an authorized MCP client for supported tools. Validate permissions and outputs against source evidence.",
+    "domain": "hunting",
+    "task": "3.3"
+  },
+  {
+    "q": "Which capability uses scoped endpoint rules to populate a connected Sentinel workspace with additional device events?",
+    "o": [
+      "Notification settings",
+      "Advanced feature settings",
+      "Alert tuning",
+      "Custom data collection"
+    ],
+    "a": 3,
+    "e": "Custom data collection. Configure a filtered collection rule, target supported devices through tags and verify events in the connected Sentinel workspace. Use the smallest source population needed to answer the question.",
+    "domain": "environment",
+    "task": "1.1"
+  },
+  {
+    "q": "The IAM team wants to validate a risky-user record before requiring remediation. Which Entra capability should it review?",
+    "o": [
+      "Entra ID Protection",
+      "Purview DLP",
+      "Defender for Office 365",
+      "Defender for Cloud Apps"
+    ],
+    "a": 0,
+    "e": "Entra ID Protection. Investigate risky users and sign-ins. Correlate underlying detections and remediate through approved identity procedures.",
+    "domain": "response",
+    "task": "2.1"
+  },
+  {
+    "q": "What should record a short-lived restriction on a verified file identity and an expiration date?",
+    "o": [
+      "Advanced feature settings",
+      "Notification settings",
+      "Alert tuning",
+      "Indicators"
+    ],
+    "a": 3,
+    "e": "Indicators. Represent a specific known entity such as a file hash with scope, action and expiry. Validate support on the target platform.",
+    "domain": "environment",
+    "task": "1.1"
+  },
+  {
+    "q": "Which final query step controls which fields a reviewer can use to pivot to the device?",
+    "o": [
+      "Grouped aggregation",
+      "Projection",
+      "Bounded filtering",
+      "Table selection"
+    ],
+    "a": 1,
+    "e": "Projection. Select fields required for a hypothesis, entity pivot or handoff. Keep the stable identifiers that a downstream workflow requires.",
+    "domain": "hunting",
+    "task": "3.1"
+  },
+  {
+    "q": "Where should a reviewer check whether a malicious email was removed after delivery?",
+    "o": [
+      "Purview DLP",
+      "Entra ID Protection",
+      "Defender for Cloud Apps",
+      "Defender for Office 365"
+    ],
+    "a": 3,
+    "e": "Defender for Office 365. Trace messages, recipients, delivery and post-delivery actions. Use message identifiers to distinguish copies of a campaign.",
+    "domain": "response",
+    "task": "2.1"
+  },
+  {
+    "q": "Which feature needs a compatible query and source-specific identifiers when scheduling Defender XDR alerts?",
+    "o": [
+      "Near-real-time analytics",
+      "Defender custom detection",
+      "Scheduled Sentinel analytics",
+      "Anomaly flighting"
+    ],
+    "a": 1,
+    "e": "Defender custom detection. Turn an eligible advanced hunting query into recurring alerts. Preserve required event and entity identifiers so matches can be attributed.",
+    "domain": "environment",
+    "task": "1.5"
+  },
+  {
+    "q": "A Purview DLP alert references a sensitive document. Which two checks are appropriate for the responder? Select two.",
+    "o": [
+      "The responder’s authorization to inspect the protected evidence",
+      "Assuming every external share meets the same policy condition",
+      "The matched policy and recorded sharing operation",
+      "Using the alert severity alone to determine the exact content"
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "The decision depends on policy and activity context. Inspect sensitive content only within authorized access.",
+    "domain": "response",
+    "task": "2.1"
+  },
+  {
+    "q": "No Graph activity records appear for an application on a date before diagnostics were enabled. What is the sound conclusion?",
+    "o": [
+      "The application made no requests",
+      "Every request was blocked",
+      "The application was deleted that day",
+      "The logs available here cannot establish the application’s requests for that time"
+    ],
+    "a": 3,
+    "e": "A coverage gap limits the conclusion. Investigate other retained sources within the authorized scope.",
+    "domain": "response",
+    "task": "2.4"
+  },
+  {
+    "q": "A threat analytics report lists vulnerable devices, but no incident events have been observed on one of them. How should the device be described?",
+    "o": [
+      "Confirmed compromised",
+      "Unaffected with certainty",
+      "Automatically remediated",
+      "Potentially exposed and prioritized for validation"
+    ],
+    "a": 3,
+    "e": "Exposure and incident activity describe different evidence. Validate sensor coverage, mitigation state and observations.",
+    "domain": "hunting",
+    "task": "3.2"
+  },
+  {
+    "q": "A firewall emits structured CEF and a collector receives it. Where should the team look for parsed security events after configuring the matching connector?",
+    "o": [
+      "CommonSecurityLog",
+      "SecurityIncident",
+      "DeviceFileEvents",
+      "OfficeActivity"
+    ],
+    "a": 0,
+    "e": "CEF via AMA supplies parsed records to CommonSecurityLog. Confirm the forwarder, source host and expected time range.",
+    "domain": "environment",
+    "task": "1.4"
+  },
+  {
+    "q": "Which Sentinel configuration orders conditional actions when incidents are created or updated?",
+    "o": [
+      "Automation rule",
+      "Action center",
+      "Device groups",
+      "Logic Apps playbook"
+    ],
+    "a": 0,
+    "e": "Automation rule. Evaluate trigger, conditions and priority for incident or alert handling. Inspect rule execution when ownership or tags do not change as expected.",
+    "domain": "environment",
+    "task": "1.2"
+  },
+  {
+    "q": "Endpoint operations wants different investigation automation levels for lab devices and production. Which grouping supports that boundary?",
+    "o": [
+      "Action center",
+      "Automation rule",
+      "Logic Apps playbook",
+      "Device groups"
+    ],
+    "a": 3,
+    "e": "Device groups. Scope endpoints, access and automation behavior to the intended population. Test membership and priorities with a representative device.",
+    "domain": "environment",
+    "task": "1.2"
+  },
+  {
+    "q": "Several related incidents must retain distinct classifications while management tracks the broader investigation. What object fits?",
+    "o": [
+      "Evidence-grounded Copilot review",
+      "Security case",
+      "Defender for Identity evidence",
+      "Incident record"
+    ],
+    "a": 1,
+    "e": "Security case. Organize several incidents, artifacts, assignments and investigation notes across a prolonged response.",
+    "domain": "response",
+    "task": "2.2"
+  },
+  {
+    "q": "An analyst following an old endpoint runbook looks for a manual standalone AIR investigation after September 1, 2026. Which action fits the current on-demand endpoint check?",
+    "o": [
+      "Create a Sentinel workbook as the investigation engine",
+      "Start a new eDiscovery case for the device",
+      "Run a full antivirus scan and inspect relevant actions in Action center",
+      "Disable default antivirus protection first"
+    ],
+    "a": 2,
+    "e": "Microsoft integrated endpoint investigation into default antivirus protection. A full scan is the current on-demand path and Action center shows remediation status.",
+    "domain": "environment",
+    "task": "1.2"
+  },
+  {
+    "q": "Which object controls which Windows security events an Azure Monitor Agent collects for this workspace?",
+    "o": [
+      "CEF via AMA",
+      "Diagnostic settings with Azure Policy",
+      "Windows Event Forwarding",
+      "AMA data collection rule"
+    ],
+    "a": 3,
+    "e": "AMA data collection rule. Select event channels, event IDs and associated machines. Confirm the expected Windows event reaches the correct table.",
+    "domain": "environment",
+    "task": "1.4"
+  },
+  {
+    "q": "An assistant connected through Sentinel MCP produces a claim with no verifiable source row. Which two steps support a defensible decision? Select two.",
+    "o": [
+      "Check the connected identity, tool scope and data source",
+      "Automatically classify the incident from the summary",
+      "Increase its privileges until it repeats the claim",
+      "Validate the claim against authorized source evidence"
+    ],
+    "a": [
+      0,
+      3
+    ],
+    "e": "Tool scope affects what the assistant could see. Validate the underlying observation before recording a consequential determination.",
+    "domain": "hunting",
+    "task": "3.3"
+  },
+  {
+    "q": "Which response can disrupt legitimate work and therefore warrants checking asset criticality and successful execution?",
+    "o": [
+      "Investigation package",
+      "Device timeline",
+      "Device isolation",
+      "Entity page pivot"
+    ],
+    "a": 2,
+    "e": "Device isolation. Restrict network communication on a supported device for containment, subject to authorization and service prerequisites. Verify whether the action completed.",
+    "domain": "response",
+    "task": "2.3"
+  },
+  {
+    "q": "A device timeline references an account with related alerts elsewhere. Which navigation step expands the evidence scope?",
+    "o": [
+      "Entity page pivot",
+      "Device timeline",
+      "Investigation package",
+      "Device isolation"
+    ],
+    "a": 0,
+    "e": "Entity page pivot. Use a stable file, identity or device reference to compare related evidence across the incident. Verify time, identity and source coverage.",
+    "domain": "response",
+    "task": "2.3"
+  },
+  {
+    "q": "A recommendation proposes lowering ingestion cost. Which capability surfaces that proposal for analysis?",
+    "o": [
+      "Workbooks",
+      "Retention and tier configuration",
+      "SOC optimization",
+      "Sentinel Responder"
+    ],
+    "a": 2,
+    "e": "SOC optimization. Review recommendations against detection dependencies, coverage gaps and ingestion cost. Validate the impact before implementing a change.",
+    "domain": "environment",
+    "task": "1.3"
+  },
+  {
+    "q": "An analyst should assign incidents in one workspace but should not edit analytics rules. Which assignment is the best starting point?",
+    "o": [
+      "Workspace-wide contribution to every resource",
+      "Global Administrator",
+      "Subscription Owner",
+      "Sentinel Responder at the needed scope"
+    ],
+    "a": 3,
+    "e": "Responder supports incident handling while avoiding a much broader configuration role. Verify effective access in the deployed portal.",
+    "domain": "environment",
+    "task": "1.3"
+  }
+]

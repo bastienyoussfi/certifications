@@ -1,0 +1,46 @@
+<h2 id="task-4-2">Test the trigger and both approval branches</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A generated cloud flow sends an approval email on every change to a request. One request generates six emails and a denied request creates a purchase order. What would a small test expose?</p>
+<details><summary>Check your reasoning</summary><p>Specify the transition that makes a request eligible, carry its ID through the actions and branch on the approval result. Include a repeated delivery in the test. For a desktop step, verify the expected window, UI element and final state. A generated flow is a draft that requires inspection and replay.</p></details>
+<p><a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=2321s">Watch the source lesson at 38:41</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Trigger condition</dt><dd>Narrow the events that should start an eligible run and consider transitions that might retrigger it.</dd>
+<dt>Connector action</dt><dd>Invoke an operation exposed by a service using the configured connection and supplied inputs.</dd>
+<dt>Outcome condition</dt><dd>Branch on the returned decision so that rejected work follows its own path.</dd>
+<dt>Stable operation key</dt><dd>Use a durable identity for the business operation when recording completion so redelivery can be recognized.</dd>
+<dt>Desktop element selector</dt><dd>Identify the target UI element and expected window in the desktop flow, then test against realistic state changes.</dd>
+<dt>Run history</dt><dd>Inspect actual inputs, outputs, branch decisions and failing steps, taking care with sensitive fields.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Run request R41 through Submitted, In review and Rejected. Its trace should contain one approval and no purchase order. Retry the original submission with the same event identity. If it produces another order, add an operation-level duplicate check before the write.</p>
+<p>In Power Automate, start a test run with a sample request and then inspect the trigger payload. Expand the approval action and condition in run history. Verify the input ID, outcome and the skipped branch. For the desktop part, inspect the target window and selector in the designer and run on representative test data before enabling unattended operation.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-2-1">Trace a cloud flow’s connector trigger, inputs, action outputs and connection identity in a test run. <a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=2321s">Watch 38:41</a></li>
+<li id="skill-4-2-2">Use a natural-language request to draft a cloud flow, refine its condition and inspect both approved and denied results. <a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=2401s">Watch 40:01</a></li>
+<li id="skill-4-2-3">Describe a desktop task to the AI authoring experience, verify generated actions and selectors, and test a missing-window case. <a href="https://www.youtube.com/watch?v=0NGZ7p9nGUU&amp;t=2458s">Watch 40:58</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900#describe-how-to-build-basic-flows-by-using-power-automate">Official objectives for this lesson</a></p>
+<h2 id="local-lab">Lab · Replay an approval flow</h2>
+<p>Predict which events cause a purchase order. This offline Python model uses a request ID as the purchase operation key and records orders only after approval. Try a duplicate approval and a reviewer denial.</p>
+<pre><code>events = [(&quot;R8&quot;, &quot;Submitted&quot;), (&quot;R9&quot;, &quot;Rejected&quot;),
+          (&quot;R8&quot;, &quot;Approved&quot;), (&quot;R8&quot;, &quot;Approved&quot;), (&quot;R10&quot;, &quot;Approved&quot;)]
+orders = {}
+for request, outcome in events:
+    if outcome != &quot;Approved&quot;:
+        action = &quot;no order&quot;
+    elif request in orders:
+        action = &quot;already processed&quot;
+    else:
+        orders[request] = &quot;PO-&quot; + request
+        action = orders[request]
+    print(request, outcome, action)
+print(&quot;orders:&quot;, len(orders))</code></pre>
+<details><summary>Check the result</summary><pre>R8 Submitted no order
+R9 Rejected no order
+R8 Approved PO-R8
+R8 Approved already processed
+R10 Approved PO-R10
+orders: 2</pre><p>Add another approval for R10 and predict the final count. A real flow needs a durable key and an atomic create or downstream idempotency guarantee across concurrent runs. Use run history to check each branch. The local dictionary models sequential delivery.</p></details>
+<p>Related lesson · <a href="/courses/microsoft-fabric-data-engineer-associate/modules/schedule-dependencies">Design a parameterized orchestration</a></p>

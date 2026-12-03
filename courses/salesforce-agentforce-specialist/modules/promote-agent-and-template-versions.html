@@ -1,0 +1,21 @@
+<h2 id="task-4-2">Promote agent and template versions</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A warranty agent works in a sandbox. After a release to production its new topic appears but fails when generating the reply. What should the release owner compare between orgs?</p>
+<details><summary>Check your reasoning</summary><p>Build a dependency inventory covering the agent definition and subagents, actions, flows, prompt templates and referenced fields. Check required permissions, target-org connections, approved model and data library configuration. Deploy prerequisites with the referencing metadata using the supported release mechanism, then verify the intended versions are active and accessible in the target.</p></details>
+<p><a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=6236s">Watch the source lesson at 1:43:56</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Metadata dependency inventory</dt><dd>List referenced actions, templates, flows and schema before packaging a release. Include target-specific configuration that must be established separately.</dd>
+<dt>Target-org configuration</dt><dd>Verify local prerequisites such as service enablement, credentials, permissions and data source associations in the destination. Use the intended target principal.</dd>
+<dt>Version activation</dt><dd>Confirm the intended deployed agent or prompt version is active where it will be called. Test callers after switching versions.</dd>
+<dt>Target smoke test</dt><dd>Run a representative end-to-end request with the target user and known data. Record routing, action output and response before increasing exposure.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>Run a smoke test with the real production role and a permitted test record. Verify the rendered prompt and source data. If activation or authorization fails, preserve the prior working configuration and record the precise missing dependency for the next release.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-2-1">Inventory agent metadata, referenced flows, permission sets, runtime user and channel configuration. Test the deployed agent in the target org with a representative role. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=6236s">Watch 1:43:56</a></li>
+<li id="skill-4-2-2">Promote a prompt template together with its referenced fields, data and flow dependencies. Check its active version, access and generated output in the target org. <a href="https://www.youtube.com/watch?v=mpAB_nU3TNg&amp;t=6326s">Watch 1:45:26</a></li>
+</ol>
+<p><a href="https://help.salesforce.com/s/articleView?id=005298924&amp;language=en_US&amp;type=1">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-power-platform-fundamentals/modules/govern-environments">Govern data and promote a solution</a></p>

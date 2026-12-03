@@ -1,0 +1,27 @@
+<h2 id="task-4-2">Separate the wait for the first token from the whole response</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>Customers see the first word after four seconds and the full answer after five. A smaller output limit saves little. What should the team measure next?</p>
+<details><summary>Check your reasoning</summary><p>Time authorization, retrieval, reranking and model time to first token separately. A slow pre-generation stage remains even if fewer tokens are generated. Compare p95 over realistic concurrency; record total latency and answer quality as separate acceptance checks.</p></details>
+<p><a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=19164s">Watch the source lesson at 5:19:24</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Measure stage latency and stream</dt><dd>Trace time to first token, generation time and total time. Stream when incremental display helps the user.</dd>
+<dt>Filter candidates early</dt><dd>Apply correct metadata or access predicates during retrieval and tune ranking depth against measured relevance.</dd>
+<dt>Control concurrency and size throughput</dt><dd>Measure peak tokens and requests, queue or limit work, and size quota or capacity for the measured bottleneck.</dd>
+<dt>Parallelize independent work</dt><dd>Overlap calls only when one result does not depend on the other. Budget concurrency and join results with deadlines.</dd>
+</dl>
+<h3>Identify the critical path</h3>
+<p>Two independent lookups take 400 and 500 ms. Serial execution adds 900 ms; concurrent execution approaches 500 ms plus overhead. If the second lookup uses a key from the first, the 900 ms dependency remains. Verify actual timings after adding concurrency.</p>
+<h3>Apply it on AWS</h3>
+<p>Record application timestamps before retrieval, before ConverseStream, at the first content event and at completion. Compare the traces with Bedrock invocation metrics and quota signals. A larger output budget will not fix a slow query before invocation.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-2-1">Record time to first token and total latency. Test incremental display while holding answer quality constant. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=19164s">Watch 5:19:24</a></li>
+<li id="skill-4-2-2">Filter ineligible candidates and measure retrieval depth against p95 and recall. Tune the reranker on remaining candidates. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=5924s">Watch 1:38:44</a></li>
+<li id="skill-4-2-3">Compare peak token demand to throughput quotas. Introduce a queue or bounded concurrency and remeasure saturation. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=10880s">Watch 3:01:20</a></li>
+<li id="skill-4-2-4">Benchmark eligible inference modes, batch settings or custom-serving optimizations on actual prompt and output lengths. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=19364s">Watch 5:22:44</a></li>
+<li id="skill-4-2-5">Plan resources for peak concurrent contexts and generation rate, then verify headroom through load tests. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=19375s">Watch 5:22:55</a></li>
+<li id="skill-4-2-6">Overlap independent tool calls with bounded concurrency. Compare the longest dependency chain before and after the change. <a href="https://www.youtube.com/watch?v=rB7JkxM3D-w&amp;t=19201s">Watch 5:20:01</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain4.html">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/aws-certified-ai-practitioner/modules/foundation-model-design">Design retrieval, generation and authorized actions</a></p>

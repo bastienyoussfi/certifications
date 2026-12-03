@@ -1,0 +1,29 @@
+<h2 id="task-1-2">Place a workload across regions, zones and service models</h2>
+<p>Keeping an application in several zones of a region allows it to survive loss of a data center.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A retailer runs two copies of checkout in different zones of one region. Leadership asks whether the service can survive loss of that entire region. What would you check?</p>
+<details><summary>Check your reasoning</summary><p>List the shared regional dependencies, including data, identity configuration and traffic entry points. Multiple zones can protect against a zonal failure. Regional recovery also requires a usable second location, replication, traffic redirection and a tested recovery process.</p></details>
+<p><a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=851s">Cert Espresso · 14:11</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Multi-zone deployment</dt><dd>Distributes resources across failure domains within one region. Check whether each dependency tolerates the loss of a zone.</dd>
+<dt>Hybrid cloud</dt><dd>Connects an on-premises environment with cloud resources. Address routing, identity and data movement across that boundary.</dd>
+<dt>Multicloud</dt><dd>Uses more than one public cloud provider. Governance, skills and data transfer can become more complex.</dd>
+<dt>Latency</dt><dd>Elapsed time to complete a request includes network travel and processing. Moving a frontend nearer the user may reduce this time.</dd>
+<dt>Managed platform</dt><dd>The provider operates more of the runtime stack, while the customer still owns application behavior, configuration and access.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-2-1">Choose private, hybrid or multicloud for three cases: local hardware dependencies, connected cloud analytics and operations across two public providers. Mark data crossing each boundary. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=648s">Watch 10:48</a></li>
+<li id="skill-1-2-2">Trace a request from a domain name through DNS to an IP endpoint. Compare transfer time on a limited-bandwidth link with the cost of many high-latency round trips. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=685s">Watch 11:25</a></li>
+<li id="skill-1-2-3">Sketch two zones inside one region and a second region. Add an edge location and distinguish nearby content delivery from regional data residency and disaster recovery. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=748s">Watch 12:28</a></li>
+<li id="skill-1-2-4">Assign responsibility for guest patching, runtime updates, application code and user access under IaaS, PaaS and SaaS. Explain how each choice affects operating effort. <a href="https://www.youtube.com/watch?v=K5jfTXR8BRE&amp;t=936s">Watch 15:36</a></li>
+</ol>
+<p><a href="https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf#page=1">Official objectives for this lesson</a></p>
+<h3>Identify the shared dependency</h3>
+<p>Read the design from the customer’s point of view.</p>
+<pre><code>Region A / zone 1   frontend A, database primary
+Region A / zone 2   frontend B
+Region B            backup files only</code></pre>
+<p>Losing zone 1 leaves a frontend but may take away the database service. Losing region A requires a restore and traffic redirection. Measure both scenarios independently before advertising a failover time.</p>
+<p>Related lesson · <a href="/courses/google-cloud-associate-cloud-engineer/modules/implement-vpc">Design VPC connectivity and firewall targets</a></p>

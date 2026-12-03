@@ -1,0 +1,58 @@
+<h2 id="task-4-2">Explain an IAM decision from the applicable policies</h2>
+<p>Define trust and permission policies, compare attribute- and role-based choices, simulate a refusal and identify unused access.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A role can assume its target role successfully. Its first write fails even though an identity policy allows the operation. The account’s SCP explicitly denies that write. Which change would actually matter?</p>
+<details><summary>Check your reasoning</summary><p>The explicit deny governs this request. A second identity allow will have no effect. Determine whether the SCP is intentional. If the operation is authorized, change the relevant control through its owner and retest only the required action.</p></details>
+<p><a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=7932s">Cert Espresso · 2:12:12</a></p></section>
+<h3 id="decisions">Interpret the evidence</h3>
+<dl>
+<dt>Trust policy</dt><dd>Defines which principals and conditions may assume a role. It governs entry into the role.</dd>
+<dt>Permissions boundary</dt><dd>Limits the identity permissions that can be effective for a principal. It does not supply the underlying identity grant.</dd>
+<dt>Attribute-based access control</dt><dd>Conditions can compare trusted principal attributes with resource tags. Control who can change the attributes.</dd>
+<dt>Explicit deny</dt><dd>An applicable explicit deny overrides an allow for the same action and resource.</dd>
+<dt>IAM Access Analyzer</dt><dd>External-access findings highlight resource policies allowing access beyond a chosen trust zone. Unused-access analysis helps review excess privileges.</dd>
+</dl>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-4-2-1">Separate who may assume a role from what the resulting session can do. Check the target resource policy when access crosses accounts. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=7932s">Watch 2:12:12</a></li>
+<li id="skill-4-2-2">Compare a fixed job-function role with tag-based access across many projects. Restrict who can set the attribute that conveys access. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=8124s">Watch 2:15:24</a></li>
+<li id="skill-4-2-3">Write a plain-language allow statement specifying action, resource and condition for a task. Check boundaries and organization policies for additional constraints. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=8351s">Watch 2:19:11</a></li>
+<li id="skill-4-2-4">Trace a denied request through applicable identity, session, resource and organization policies. Use policy simulation as supporting evidence and check service-specific behavior. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=8477s">Watch 2:21:17</a></li>
+<li id="skill-4-2-5">Review external and unused access findings, verify dependencies with the owner and remove unnecessary permissions in a measured change. <a href="https://www.youtube.com/watch?v=NfBNqlYMOhU&amp;t=8572s">Watch 2:22:52</a></li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain4.html">Official objectives for this lesson</a></p>
+<h3>Distinguish a missing grant from an explicit deny</h3>
+<p>A same-account role uses identity permissions with no applicable resource grant. Read the controls from left to right.</p>
+<pre><code>Action          Identity allow    Boundary permits    SCP explicit deny
+ReadReport      yes               yes                 no
+WriteReport     yes               yes                 yes
+DeleteReport    yes               no                  no</code></pre>
+<p>ReadReport is allowed under these assumptions. WriteReport is explicitly denied and DeleteReport exceeds the boundary. Adding another identity allow cannot resolve either failure.</p>
+<h2 id="local-lab">Lab · trace an identity permission through three controls</h2>
+<p>Use Python 3 and the supplied fictional requests. The fixture models same-account requests controlled by an identity allow, a permissions boundary and an explicit deny in an otherwise permissive SCP. Print the reason for each decision before changing the grants.</p>
+<pre><code>identity = {&quot;read-report&quot;, &quot;write-report&quot;, &quot;delete-report&quot;}
+boundary = {&quot;read-report&quot;, &quot;write-report&quot;}
+org_denies = {&quot;write-report&quot;}
+
+def decide(action):
+    if action in org_denies:
+        return &quot;denied by organization policy&quot;
+    if action not in identity:
+        return &quot;no identity allow&quot;
+    if action not in boundary:
+        return &quot;outside boundary&quot;
+    return &quot;allowed&quot;
+
+for action in [&quot;read-report&quot;, &quot;write-report&quot;, &quot;delete-report&quot;, &quot;list-admins&quot;]:
+    print(action, decide(action))
+
+boundary.add(&quot;delete-report&quot;)
+print(&quot;after boundary update:&quot;, decide(&quot;delete-report&quot;))
+print(&quot;write after update:&quot;, decide(&quot;write-report&quot;))</code></pre>
+<details><summary>Check the result</summary><pre>read-report allowed
+write-report denied by organization policy
+delete-report outside boundary
+list-admins no identity allow
+after boundary update: allowed
+write after update: denied by organization policy</pre><p>Remove read-report from the identity set. The boundary alone cannot grant it. Restore the original and change only the SCP deny to predict the write decision. Real evaluation can also include resource policies, session policies, conditions and service-specific checks.</p></details>
+<p>Related lesson · <a href="/courses/aws-certified-devops-engineer-professional/modules/delegated-identity">Delegate access within enforceable limits</a></p>

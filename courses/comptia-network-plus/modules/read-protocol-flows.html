@@ -1,0 +1,40 @@
+<h2 id="task-1-4">Identify a service from its traffic and transport</h2>
+<p>Ports identify transport endpoints. ICMP reports reachability and errors without TCP or UDP ports. A single exchange can also involve several services, such as a DNS lookup before an HTTPS request. Separate a failed dependency from the application the user intended to reach.</p>
+<h3>In the transcript</h3>
+<p>The ports lesson compares encrypted remote access with older services and relates common server ports to the application listening on them.</p>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>A workstation acquires an address, asks for a server name and opens a secure site. Which exchanges should a network operator expect?</p>
+<details><summary>Check your reasoning</summary><p>A typical IPv4 client first exchanges DHCP messages, then queries its resolver and opens a TLS-protected HTTP session. Use transport and destination port together with the application response. A port number is a convention, and services can use alternative ports.</p></details>
+<p><a href="https://www.youtube.com/watch?v=jX1pobYmZdE&amp;t=0s">Common Ports · video start</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/common-ports-n10-009/">Read the instructor’s transcript</a></p></section>
+<h3 id="decisions">Decisions and tradeoffs</h3>
+<dl>
+<dt>DNS</dt><dd>Name resolution commonly uses UDP or TCP port 53. Inspect the requested name and record type.</dd>
+<dt>DHCPv4</dt><dd>Clients and servers exchange configuration using UDP ports 68 and 67 respectively. A relay can carry requests across a router.</dd>
+<dt>HTTPS</dt><dd>HTTP protected by TLS commonly uses port 443. TCP supports HTTP/1.1 and HTTP/2, while HTTP/3 uses QUIC over UDP.</dd>
+<dt>NTP</dt><dd>Time synchronization commonly uses UDP port 123. Consistent clocks help correlate logs across systems.</dd>
+</dl>
+<h3>Read the destination port in context</h3>
+<div class="tbl"><table><thead><tr><th>Service</th><th>Common port or ports</th><th>What to verify</th></tr></thead><tbody>
+<tr><td>FTP and secure file transfer</td><td>FTP 20/21, SFTP 22</td><td>FTP uses separate control and data connections. SFTP runs over SSH. Passive FTP negotiates a separate data port.</td></tr>
+<tr><td>Interactive administration</td><td>SSH 22, Telnet 23, RDP 3389</td><td>Identify the protocol actually listening. SSH provides encrypted terminal access.</td></tr>
+<tr><td>Mail and directory</td><td>SMTP 25, implicit TLS submission 465, LDAP 389, LDAPS 636</td><td>Distinguish mail relay or submission from directory queries.</td></tr>
+<tr><td>Web and file sharing</td><td>HTTP 80, HTTPS 443, SMB 445</td><td>A successful TCP handshake alone does not establish that the requested page or share is authorized.</td></tr>
+<tr><td>Network services</td><td>DNS 53, DHCPv4 67/68, TFTP 69, NTP 123</td><td>Check the request, reply, source address and direction.</td></tr>
+<tr><td>Monitoring</td><td>SNMP 161/162, Syslog commonly 514</td><td>Polling and notifications have different destinations. Record whether the configured transport provides protection.</td></tr>
+<tr><td>Databases and sessions</td><td>SQL Server commonly 1433, SIP 5060/5061</td><td>A reachable signaling service does not establish successful media or a working database query.</td></tr>
+</tbody></table></div><p>Unicast selects one destination, broadcast addresses a local broadcast domain, multicast addresses a receiver group and anycast routes to one of several instances advertising the same address. GRE encapsulates traffic. IPsec uses IKE for negotiation and can use ESP for protected payloads.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-4-1">Compare FTP and SFTP, SSH and Telnet, and LDAP and LDAPS in the port table.</li>
+<li id="skill-1-4-2">Group mail, file sharing, monitoring, remote desktop and voice services by purpose and usual port.</li>
+<li id="skill-1-4-3">Distinguish ICMP, TCP, UDP, GRE and the IPsec family by their roles.</li>
+<li id="skill-1-4-4">Choose unicast, broadcast, multicast or anycast for four different delivery needs.</li>
+</ol>
+<p><a href="https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652#page=5">Official objectives for this lesson</a></p>
+<details><summary>Videos and transcripts for objective 1.4</summary><ul>
+<li><a href="https://www.youtube.com/watch?v=ueth6WvFVMU&amp;t=0s">Introduction to IP</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/introduction-to-ip-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=jX1pobYmZdE&amp;t=0s">Common Ports</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/common-ports-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=5BahWbszVAY&amp;t=0s">Other Useful Protocols</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/other-useful-protocols-n10-009/">Read transcript</a></li>
+<li><a href="https://www.youtube.com/watch?v=9Vx-awO6qfc&amp;t=0s">Network Communication</a> · <a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/network-communication-n10-009/">Read transcript</a></li>
+</ul></details>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/dns-and-balancing">Resolve a service name and probe its backends</a></p>

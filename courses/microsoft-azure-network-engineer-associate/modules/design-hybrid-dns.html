@@ -1,0 +1,26 @@
+<h2 id="task-1-2">Resolve public and private service names</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>The same storage hostname resolves to a private address in Azure and a public address in a depot. The private endpoint is already reachable by IP from both locations. Where is the difference?</p>
+<details><summary>Check your reasoning</summary><p>Query each client’s configured resolver and inspect the alias chain and final record. Link the private zone containing the service’s private endpoint record to the VNet where resolution occurs. For branch clients, configure conditional forwarding of the appropriate service zone to a reachable Azure DNS Private Resolver inbound endpoint. An outbound endpoint and linked ruleset serve the reverse direction, forwarding Azure-originated queries for selected on-premises suffixes.</p></details>
+<p><a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=1086s">Watch the source lesson at 18:06</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Inbound resolver endpoint</dt><dd>Accept forwarded DNS queries on a private address in Azure so reachable on-premises clients can resolve Azure-visible private namespaces.</dd>
+<dt>Outbound forwarding ruleset</dt><dd>Link a ruleset to the client VNet and use an outbound endpoint to forward selected suffixes to reachable target DNS servers.</dd>
+<dt>Private DNS zone link</dt><dd>Make the private zone visible to the appropriate VNet. Enable registration only where automatic VM registrations are desired and supported.</dd>
+<dt>Public NS delegation</dt><dd>Publish the child zone’s assigned nameservers at its parent so public resolvers reach the correct authoritative service.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>For a public domain, verify delegation at the parent and compare authoritative answers with cached answers. For a private zone, check the exact record and network links. Changing the VNet DNS setting may require clients to renew their network configuration before they use the new resolver.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-2-1">Trace a VM’s default name lookup and identify the boundary encountered when it queries a peered VNet. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=1086s">Watch 18:06</a></li>
+<li id="skill-1-2-2">After changing VNet DNS servers, pick a client and verify its renewed DNS configuration. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=1112s">Watch 18:32</a></li>
+<li id="skill-1-2-3">Compare the public zone’s assigned name servers with the parent zone’s delegation. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=1135s">Watch 18:55</a></li>
+<li id="skill-1-2-4">Decide which internal namespace needs a private zone and which VNets must resolve it. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=1219s">Watch 20:19</a></li>
+<li id="skill-1-2-5">Design an A record for an internal host and a public alias or CNAME appropriate to its target. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=1148s">Watch 19:08</a> · <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=1256s">Continue at 20:56</a></li>
+<li id="skill-1-2-6">Link a consumer VNet for resolution, then decide separately whether its VM records should register automatically. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=1231s">Watch 20:31</a></li>
+<li id="skill-1-2-7">Draw inbound and outbound Resolver endpoints and the forwarding rule that carries branch-bound queries. <a href="https://www.youtube.com/watch?v=z0JtdkDAoBM&amp;t=1310s">Watch 21:50</a></li>
+</ol>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700#design-and-implement-name-resolution">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/microsoft-azure-administrator-associate/modules/dns-and-balancing">Resolve a service name and probe its backends</a></p>

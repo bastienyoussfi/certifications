@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Dispatchers need fresh vehicle positions between daily closes. Which delivery pattern fits their map?",
+    "o": [
+      "Batch sink",
+      "Transport encryption",
+      "Streaming sink",
+      "Private network path"
+    ],
+    "a": 2,
+    "e": "Streaming sink. An incrementally updated destination fits low-latency operational views. Specify the delay a consumer can tolerate.",
+    "task": "2.1",
+    "domain": "ingest"
+  },
+  {
+    "q": "The worker resolves a private database name but a route is missing. Which part of the design needs correction?",
+    "o": [
+      "Private network path",
+      "Transport encryption",
+      "Streaming sink",
+      "Batch sink"
+    ],
+    "a": 0,
+    "e": "Private network path. Verify routing, name resolution and service reachability from the runtime when sources have no public endpoint.",
+    "task": "2.1",
+    "domain": "ingest"
+  },
+  {
+    "q": "What protects event contents crossing an intermediate network?",
+    "o": [
+      "Streaming sink",
+      "Batch sink",
+      "Private network path",
+      "Transport encryption"
+    ],
+    "a": 3,
+    "e": "Transport encryption. Authenticate the peer and protect data in transit across each hop, including private connections.",
+    "task": "2.1",
+    "domain": "ingest"
+  }
+]

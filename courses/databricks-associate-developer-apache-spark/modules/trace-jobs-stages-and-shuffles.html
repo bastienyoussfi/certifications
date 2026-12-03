@@ -1,0 +1,24 @@
+<h2 id="task-1-2">Trace jobs, stages and shuffles</h2>
+<section><h3 id="recording-case">Work through the decision</h3>
+<p>An engineer filters ticket records, groups by station and calls count on the result. The filter statement returned immediately. The next line triggers tasks and a shuffle. What explains the timing?</p>
+<details><summary>Check your reasoning</summary><p>DataFrame transformations build a logical plan lazily. The action requests a materialized result, allowing Spark to optimize and execute work. Narrow transformations such as an ordinary row filter can operate on existing partitions. A grouping commonly needs matching keys brought together through an exchange. Inspect the physical plan and the stage DAG for the actual query.</p></details>
+<p><a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=1460s">Watch the source lesson at 24:20</a></p></section>
+<h3>Compare the choices</h3>
+<dl>
+<dt>Lazy transformation</dt><dd>Build a plan without demanding the full result. Spark can combine or reorder compatible operations before execution.</dd>
+<dt>Action</dt><dd>Request a materialized result or output, for example count or a write. Examine the actual jobs and stages created by the query.</dd>
+<dt>Shuffle exchange</dt><dd>Redistribute rows among partitions so matching keys can be processed together. Look for an Exchange operator and shuffle read and write metrics.</dd>
+<dt>Stage task</dt><dd>A task runs a stage’s work for a partition, with retries possible. Compare task count and duration to understand concurrency and skew.</dd>
+<dt>Narrow transformation</dt><dd>Process input partitions without a full key-based redistribution when the operation permits it. A simple filter or projection often has this property.</dd>
+</dl>
+<h3>Test the decision</h3>
+<p>A submitted application can run multiple jobs. A job comprises stages, and a stage schedules tasks over its partitions. An action can involve more than one job depending on the plan. More partitions can improve parallelism but tiny tasks increase scheduling overhead. Choose modules by workload, such as Spark SQL for structured analytics, Structured Streaming for incremental results and MLlib for machine learning.</p>
+<h3 id="guide-skills">Practice the guide skills</h3>
+<ol>
+<li id="skill-1-2-1">For one action, identify the job, the stages separated by an exchange and the tasks within one stage. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=1460s">Watch 24:20</a></li>
+<li id="skill-1-2-2">Sketch the record movement when grouping by station after partitioning by event date. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=1605s">Watch 26:45</a> · <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=1700s">Continue at 28:20</a></li>
+<li id="skill-1-2-3">Predict whether selecting a column, filtering, counting and collecting each starts computation. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=1270s">Watch 21:10</a></li>
+<li id="skill-1-2-4">Match scheduling, relational queries, column transformations, pandas-style operations, continuous input and model fitting to the corresponding Spark components. <a href="https://www.youtube.com/watch?v=UW_pL0qpIoE&amp;t=420s">Watch 7:00</a></li>
+</ol>
+<p><a href="https://www.databricks.com/sites/default/files/2026-10/databricks-certified-associate-developer-apache-spark-exam-guide-august-2026.pdf">Official objectives for this lesson</a></p>
+<p>Related lesson · <a href="/courses/databricks-data-engineer-associate/modules/spark-dataframes">Spark DataFrame API</a></p>

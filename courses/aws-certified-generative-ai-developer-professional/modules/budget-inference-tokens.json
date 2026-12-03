@@ -1,0 +1,41 @@
+[
+  {
+    "q": "Which action saves tokens when source passages contain duplicate headers?",
+    "o": [
+      "Route by complexity",
+      "Batch independent work",
+      "Cache reusable results safely",
+      "Trim redundant context"
+    ],
+    "a": 3,
+    "e": "Trim redundant context. Remove duplication and select only relevant passages under a measured token budget, then test answer quality.",
+    "domain": "operations",
+    "task": "4.1"
+  },
+  {
+    "q": "What can eliminate repeat inference for identical authorized requests?",
+    "o": [
+      "Cache reusable results safely",
+      "Batch independent work",
+      "Trim redundant context",
+      "Route by complexity"
+    ],
+    "a": 0,
+    "e": "Cache reusable results safely. Key by request context, model and source version, entitlement and freshness needs. Invalidate when the answer's assumptions change.",
+    "domain": "operations",
+    "task": "4.1"
+  },
+  {
+    "q": "How can a team reserve an expensive model for tasks that need its capabilities?",
+    "o": [
+      "Batch independent work",
+      "Cache reusable results safely",
+      "Route by complexity",
+      "Trim redundant context"
+    ],
+    "a": 2,
+    "e": "Route by complexity. Send simpler eligible work to a cheaper model and escalate requests that need greater capability. Measure cost per acceptable result.",
+    "domain": "operations",
+    "task": "4.1"
+  }
+]
